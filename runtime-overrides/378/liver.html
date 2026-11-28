@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10171f">
+  <title>Печень · MRI Atlas</title>
+  <link rel="stylesheet" href="clinical239.css">
+  <link rel="stylesheet" href="liver-menu.css">
+  <script type="module" src="liver-menu.js"></script>
+</head>
+<body class="liver-menu">
+<header><a href="region.html?area=abdomen">‹ Брюшная полость</a><span>MRI Atlas</span></header>
+<main>
+  <h1>Печень</h1>
+  <nav id="liver-sections" class="liver-grid organ-sections" aria-label="Разделы печени"></nav>
+
+  <section id="anatomy">
+    <h2>Нормальная анатомия</h2>
+    <p>Печёночные вены задают границы секторов, а ветви воротной вены проходят внутри сегментов. Ориентируйтесь на ход сосудов по соседним срезам.</p>
+    <ul>
+      <li>S I — хвостатая доля у нижней полой вены.</li>
+      <li>S II и III — левый латеральный сектор, S IVa и IVb — левый медиальный.</li>
+      <li>S V и VIII — правый передний сектор, S VI и VII — правый задний.</li>
+      <li>Для планирования вмешательства сопоставьте сегмент с расстоянием до ворот, печёночных вен и крупных протоков.</li>
+    </ul>
+    <div class="liver-links"><a href="abdomen-ct.html">КТ-атлас с метками сегментов</a><a href="liver-lesions.html#location">Локализация очага в описании</a></div>
+  </section>
+
+  <section id="benign">
+    <h2>Доброкачественные образования</h2>
+    <div id="benign-cases" class="liver-grid"></div>
+    <div class="liver-links">
+      <a href="#hemangioma-course">Гемангиома до и после гиалинизации</a>
+      <a href="liver-lesions.html?case252=hemangioma-dwi&amp;tab252=cases">Гемангиома на DWI и ADC</a>
+      <a href="liver-lesions.html?case252=adenomas&amp;tab252=cases">Аденома на in-phase и opposed-phase</a>
+      <a href="liver-lesions.html?case252=blood-cyst&amp;tab252=cases">Геморрагическая киста и субтракция</a>
+    </div>
+    <details>
+      <summary>Гемангиома с быстрым артериальным заполнением</summary>
+      <p>У небольшого очага сравните артериальное усиление с сосудистым пулом, а T2-сигнал и DWI сопоставьте с ADC. При гадоксетате описаны случаи преходящей гипоинтенсивности даже в портальную фазу. Оцените все фазы и клинический фон.</p>
+      <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4878935/" target="_blank" rel="noopener">Опубликованные МР-примеры Becker-Weidman et al., рис. 1 и 3</a></p>
+    </details>
+  </section>
+
+  <section id="malignant">
+    <h2>Злокачественные образования</h2>
+    <div id="malignant-cases" class="liver-grid"></div>
+    <div class="liver-links">
+      <a href="liver-lesions.html?case252=nodule&amp;tab252=cases">ГЦР с паттерном «узел в узле»</a>
+      <a href="liver-lesions.html?case252=mucinous&amp;tab252=cases">Муцинозные метастазы</a>
+      <a href="#li-rads">Критерии LI-RADS</a>
+    </div>
+  </section>
+
+  <section id="diffuse">
+    <h2>Диффузные изменения</h2>
+    <div id="diffuse-cases" class="liver-grid"></div>
+    <dl class="liver-notes">
+      <dt>Жир</dt><dd>Оценивайте падение сигнала на opposed-phase и распределение жира. Для количества используйте валидированную карту PDFF с поправкой на конфаундеры.</dd>
+      <dt>Железо</dt><dd>При наличии валидированной R2*‑методики укажите концентрацию железа (LIC), метод, единицы и ограничения измерения.</dd>
+      <dt>Фиброз и цирроз</dt><dd>Оцените контуры, перераспределение объёмов, портальные коллатерали, селезёнку и асцит. Для MRE проверьте карту доверия и распределение жёсткости.</dd>
+      <dt>Сосуды</dt><dd>Проверьте проходимость воротной и печёночных вен. При тромбозе оцените распространённость и наличие усиливающегося мягкотканного компонента.</dd>
+    </dl>
+    <div class="liver-links"><a href="diffuse-liver.html">Все признаки, схемы и протокол</a><a href="abdomen-pelvis-ct.html">КТ · цирроз и асцит</a><a href="spleen.html#case-congestion">Спленомегалия при портальной гипертензии</a></div>
+  </section>
+
+  <section id="li-rads">
+    <h2>LI-RADS · диагностика на КТ и МРТ v2018</h2>
+    <p><strong>Применимость.</strong> Взрослые с циррозом, хронической HBV-инфекцией либо текущим или перенесённым ГЦР. Учитывайте исключения ACR, в том числе цирроз при сосудистых заболеваниях и врождённом фиброзе печени.</p>
+    <p>Проверьте диагностическое качество фаз, размер, неободковое артериальное гиперусиление (APHE), непериферическое вымывание, усиливающуюся капсулу и пороговый рост (≥50% за ≤6 месяцев).</p>
+    <details open><summary>Как выбрать категорию</summary>
+      <div class="liver-table"><table>
+        <thead><tr><th scope="col">Категория</th><th scope="col">Когда рассматривать</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">LR-NC</th><td>Качество или отсутствие серий не позволяет категоризировать наблюдение.</td></tr>
+          <tr><th scope="row">LR-1 / LR-2</th><td>Определённо / вероятно доброкачественное наблюдение.</td></tr>
+          <tr><th scope="row">LR-3 / LR-4</th><td>Промежуточная вероятность злокачественности / вероятный ГЦР. Категорию уточняют по сочетанию размера и основных признаков.</td></tr>
+          <tr><th scope="row">LR-5</th><td>Определённый ГЦР по критериям. При неободковом APHE для 10–19 мм нужны непериферическое вымывание или пороговый рост. При размере ≥20 мм достаточно одного дополнительного основного признака.</td></tr>
+          <tr><th scope="row">LR-M</th><td>Вероятно или определённо злокачественное наблюдение с признаками, неспецифичными для ГЦР. Примеры мишеневидности включают ободковое APHE и периферическое вымывание.</td></tr>
+          <tr><th scope="row">LR-TIV</th><td>Убедительно усиливающаяся опухолевая ткань в просвете вены. Оцените связь с паренхиматозным наблюдением.</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+    <p>С гадоксетатом непериферическое вымывание оценивают в портальную фазу. Гипоинтенсивность в переходную и гепатобилиарную фазы описывается отдельно. Вспомогательные признаки сами по себе не повышают категорию до LR-5.</p>
+    <div id="lirads-cases" class="liver-grid"></div>
+    <div class="liver-links">
+      <a href="https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/LI-RADS/LI-RADS-CT-MRI-2018-Core.pdf">Полный алгоритм ACR</a>
+      <a href="https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/LI-RADS">Все материалы ACR по LI-RADS</a>
+      <a href="https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/LI-RADS/LI-RADS-CTMR-Nonradiation-TRA-v2024-Core.pdf">TRA v2024 · после абляции и других нелучевых методов</a>
+      <a href="https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/LI-RADS/LI-RADS-CTMR-Radiation-TRA-v2024-Core.pdf">TRA v2024 · после лучевой терапии</a>
+    </div>
+  </section>
+
+  <section id="comparisons">
+    <h2>Сравнительные галереи</h2>
+    <div id="comparison-list"></div>
+  </section>
+
+  <section id="navigator">
+    <h2>Диагностический навигатор</h2>
+    <label for="liver-pattern">Ведущий МР-паттерн</label>
+    <select class="organ-pattern" id="liver-pattern"></select>
+    <div id="liver-result" aria-live="polite"></div>
+    <div class="liver-links"><a href="liver-lesions.html#diagnosticNavigator252">Расширенный навигатор с уточняющими признаками</a></div>
+  </section>
+
+  <footer>
+    <div class="liver-links"><a href="liver-lesions.html">Полная галерея очагов</a><a href="liver-lesions.html#scanning">Протокол МРТ</a><a href="liver-lesions.html#report">Шаблоны описания</a></div>
+    <details><summary>Источники и лицензии</summary><ul id="liver-sources"></ul></details>
+  </footer>
+</main>
+
+<dialog class="organ-zoom" id="liver-zoom" aria-labelledby="liver-zoom-title">
+  <button id="liver-zoom-close" type="button">Закрыть</button>
+  <h2 id="liver-zoom-title"></h2>
+  <label for="liver-scale">Масштаб 1–4×</label>
+  <input class="organ-scale" id="liver-scale" type="range" value="1" min="1" max="4" step=".25">
+  <div class="organ-zoom-scroll" id="liver-zoom-scroll"></div>
+  <p id="liver-zoom-caption"></p>
+</dialog>
+</body>
+</html>

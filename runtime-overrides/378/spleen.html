@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10171f">
+  <title>Селезёнка · MRI Atlas</title>
+  <link rel="stylesheet" href="clinical239.css">
+  <link rel="stylesheet" href="liver-menu.css">
+  <script type="module" src="spleen-menu.js"></script>
+</head>
+<body class="liver-menu">
+<header><a href="region.html?area=abdomen">‹ Брюшная полость</a><span>MRI Atlas</span></header>
+<main>
+  <h1>Селезёнка</h1>
+  <nav id="spleen-sections" class="liver-grid organ-sections" aria-label="Разделы селезёнки"></nav>
+  <section id="anatomy">
+    <h2>Анатомия и нормальные варианты</h2>
+    <div id="anatomy-cases" class="liver-grid"></div>
+    <p>Оцените контур, ворота, селезёночную артерию и вену. У добавочной селезёнки сопоставьте сигнал и динамику усиления с основной селезёнкой на всех доступных сериях.</p>
+    <details>
+      <summary>Серии для характеристики очага</summary>
+      <ul>
+        <li>T2 в двух плоскостях, доконтрастная T1, DWI с картой ИКД. Селезёнка в норме ограничивает диффузию, поэтому оценка очага по одной DWI ненадёжна.</li>
+        <li>При показаниях к контрастированию сопоставьте артериальную, портально-венозную и более позднюю фазы. Очаг в раннюю фазу перепроверьте после выравнивания усиления паренхимы.</li>
+        <li>T2* или SWI при подозрении на гемосидерин. Сопоставьте сигнал с печенью, рисунок отложений и данные КТ, если они доступны.</li>
+      </ul>
+    </details>
+    <div class="liver-links"><a href="abdomen-ct.html">Анатомия верхнего этажа на КТ</a><a href="https://doi.org/10.5334/jbr-btr.1187" target="_blank" rel="noopener">МРТ внутрипанкреатической добавочной селезёнки</a><a href="pancreas.html#solid">Солидные образования поджелудочной</a></div>
+  </section>
+  <section id="benign">
+    <h2>Доброкачественные образования</h2>
+    <div id="benign-cases" class="liver-grid"></div>
+    <div class="liver-links"><a href="#hemangioma-sant">Гемангиома и SANT рядом</a><a href="#cyst-abscess">Киста и абсцесс рядом</a></div>
+  </section>
+  <section id="malignant">
+    <h2>Лимфома и злокачественные образования</h2>
+    <div id="malignant-cases" class="liver-grid"></div>
+    <p>При лимфоме возможны очаги, милиарный рисунок или диффузное поражение. Оцените лимфоузлы, печень и другие доступные зоны. При подозрении на метастазы сопоставьте характер очагов с первичной опухолью и прежними исследованиями.</p>
+  </section>
+  <section id="vascular">
+    <h2>Инфаркт, инфекция и травма</h2>
+    <div id="vascular-cases" class="liver-grid"></div>
+    <div id="post-infarct">
+      <h3>Постинфарктные изменения</h3>
+      <p>Сравните с прежними исследованиями. В пользу рубцового исхода говорят уменьшение очага и локальная потеря объёма с втяжением капсулы. Возможна псевдокистозная трансформация. Увеличение зоны или новые признаки воспаления требуют оценки осложнений.</p>
+      <figure class="abdominal-case-diagram">
+        <img src="abdominal-schemes/spl-infarct-course.svg" alt="" loading="lazy">
+        <figcaption>Схема · клиновидный дефект усиления и возможный рубцовый исход с втяжением контура.</figcaption>
+      </figure>
+      <div id="sequelae-cases" class="liver-grid"></div>
+      <div class="liver-links">
+        <a href="https://epos.myesr.org/poster/esr/ecr2019/C-3212/Findings%20and%20procedure%20details" target="_blank" rel="noopener">КТ с рубцом и втяжением капсулы в динамике · рис. 17–18</a>
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13672812/" target="_blank" rel="noopener">КТ псевдокистозной трансформации · рис. 1–2</a>
+      </div>
+    </div>
+    <details>
+      <summary>Что описать на КТ при травме</summary>
+      <p>При острой травме у гемодинамически стабильного пациента основное исследование — КТ с внутривенным контрастированием.</p>
+      <p>Локализацию и глубину разрыва, субкапсулярную или внутрипаренхиматозную гематому, зоны деваскуляризации, псевдоаневризму, экстравазацию и гемоперитонеум. Сопоставьте фазы, чтобы различить сосудистое повреждение и активное кровотечение.</p>
+      <p><a href="https://doi.org/10.1186/s13017-017-0151-4" target="_blank" rel="noopener">WSES · травма селезёнки</a></p>
+    </details>
+    <div class="liver-links"><a href="#infarct-abscess">Инфаркт и абсцесс рядом</a><a href="#post-infarct">Постинфарктные изменения</a></div>
+  </section>
+  <section id="diffuse">
+    <h2>Спленомегалия и диффузные изменения</h2>
+    <div id="diffuse-cases" class="liver-grid"></div>
+    <p>Укажите размер в воспроизводимой плоскости, динамику и однородность паренхимы. При увеличении оцените печень, воротную и селезёночную вены, портосистемные коллатерали и лимфоузлы.</p>
+    <div class="liver-links"><a href="liver.html#diffuse">Цирроз и портальная гипертензия</a></div>
+  </section>
+  <section id="comparisons">
+    <h2>Сравнительные галереи</h2>
+    <div id="comparison-list"></div>
+  </section>
+  <section id="navigator">
+    <h2>Диагностический навигатор</h2>
+    <label for="spleen-pattern">Ведущий признак</label>
+    <select class="organ-pattern" id="spleen-pattern"></select>
+    <div id="spleen-result" aria-live="polite"></div>
+  </section>
+  <footer>
+    <details><summary>Источники и лицензии</summary><ul id="spleen-sources"></ul></details>
+  </footer>
+</main>
+<dialog class="organ-zoom" id="spleen-zoom" aria-labelledby="spleen-zoom-title">
+  <button id="spleen-zoom-close" type="button">Закрыть</button>
+  <h2 id="spleen-zoom-title"></h2>
+  <label for="spleen-scale">Масштаб 1–4×</label>
+  <input class="organ-scale" id="spleen-scale" type="range" value="1" min="1" max="4" step=".25">
+  <div class="organ-zoom-scroll" id="spleen-zoom-scroll"></div>
+  <p id="spleen-zoom-caption"></p>
+</dialog>
+</body>
+</html>

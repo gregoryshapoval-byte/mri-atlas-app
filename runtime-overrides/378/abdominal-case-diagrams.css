@@ -1,0 +1,16 @@
+figure.abdominal-case-diagram {
+  margin: 12px 0;
+  padding: 9px;
+  border: 1px solid #365466;
+  border-radius: 10px;
+  background: #101f2a;
+  color: #d3e8f0;
+}
+.abdominal-case-diagram img {
+  display: block;
+  width: min(100%, 480px);
+  height: auto;
+  margin: auto;
+}
+.abdominal-case-diagram figcaption { margin-top: 7px; }
+.abdominal-case-diagram ol { padding-inline-start: 1.35rem; margin-block: 6px 2px; }

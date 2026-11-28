@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 235">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#62d8ef"/></marker></defs>
+<rect width="440" height="235" rx="16" fill="#101a24"/>
+<path d="M295 43Q316 112 300 194" stroke="#778ea6" fill="none" opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224 91Q286 89 290 150Q297 201 245 207Q181 207 161 162Q143 110 224 91Z" stroke="#f7d38a" fill="#5d4d30" opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M169 168Q233 130 276 179M203 98Q195 127 183 142M236 152Q260 126 279 129" stroke="#f7d38a" fill="none" opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M260 43Q232 18 208 40Q184 66 214 88Q247 99 265 69Q237 64 260 43Z" stroke="#daba97" fill="#675449" opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g><circle cx="221" cy="152" r="13" fill="#162631" stroke="#e4f1f7" stroke-width="1.8"/><text x="221" y="157" text-anchor="middle" fill="#f1f8ff" font-family="sans-serif" font-size="14" font-weight="700">1</text></g>
+<g><circle cx="220" cy="62" r="13" fill="#162631" stroke="#e4f1f7" stroke-width="1.8"/><text x="220" y="67" text-anchor="middle" fill="#f1f8ff" font-family="sans-serif" font-size="14" font-weight="700">2</text></g>
+</svg>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10171f">
+<title>Почки · MRI Atlas</title>
+<link rel="stylesheet" href="clinical239.css">
+<link rel="stylesheet" href="liver-menu.css">
+<script type="module" src="kidneys-menu.js"></script>
+</head>
+<body class="liver-menu">
+<header><a href="region.html?area=abdomen">‹ Брюшная полость</a><span>MRI Atlas</span></header>
+<main>
+<h1>Почки</h1>
+<nav id="kidneys-sections" class="liver-grid organ-sections" aria-label="Разделы"></nav>
+<section id="anatomy">
+<h2>Анатомия и протокол</h2>
+<p>Оцените паренхиму, чашечки и лоханку, синус, ворота, почечные вены и НПВ. Для очага укажите сторону, полюс, положение и отношение к синусу и чашечно-лоханочной системе.</p>
+<details><summary>Серии для характеристики образования</summary>
+<ul><li>T2 в двух плоскостях, T1 in-phase/opposed-phase или Dixon, DWI и ИКД.</li>
+<li>Сопоставимые 3D T1 FS до контраста и в кортикомедуллярную, нефрографическую и позднюю фазы. На GE для этой задачи используйте доступную 3D T1 FS последовательность, например LAVA.</li>
+<li>Для T1-яркого содержимого оцените субтракцию и совмещение. Если субтракция доступна только на станции лаборанта, сохраните её вместе с исходными сериями для просмотра.</li></ul></details><div class="liver-links"><a href="abdomen-ct.html">КТ-анатомия</a><a href="renal-bosniak.html#scan">Подробный протокол МРТ</a></div>
+</section>
+<section id="cysts">
+<h2>Кистозные образования · Bosniak v2019</h2>
+<p>Классификацию применяют к кистозному образованию с долей усиливающейся ткани менее ~25% после исключения воспалительного, сосудистого процесса и некротической солидной массы.</p>
+<details open><summary>Ключевые признаки IIF, III и IV</summary>
+<ul><li><b>IIF.</b> ≥4 тонких гладких усиливающихся перегородок либо гладкое усиливающееся утолщение стенки или септы до 3 мм. На МРТ сюда также относятся соответствующие неоднородно T1-гиперинтенсивные образования без признаков III или IV.</li>
+<li><b>III.</b> Усиливающаяся стенка или септа толщиной ≥4 мм либо неровность в виде выпуклого выступа ≤3 мм с тупыми углами.</li>
+<li><b>IV.</b> Усиливающийся выпуклый узел любого размера при острых углах со стенкой или септой либо ≥4 мм при тупых углах.</li></ul>
+<p>Перегородки на T2 сверяйте с контрастными сериями. Для подсчёта по критериям IIF учитывают усиливающиеся септы.</p></details><div id="cysts-cases" class="liver-grid"></div><div class="liver-links"><a href="renal-bosniak.html#local">Полная классификация и схемы</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8017011/#F5">Опубликованные МР-примеры IIF</a><a href="#wall-nodule">Стенка и узел рядом</a></div>
+</section>
+<section id="solid">
+<h2>Солидные образования</h2>
+<div id="solid-cases" class="liver-grid"></div><p>Сравните раннее и позднее усиление, T2-сигнал, макроскопический жир и распространение в синус и вену. Падение сигнала на opposed-phase само по себе не отличает ангиомиолипому от ПКР.</p><div class="liver-links"><a href="renal-bosniak.html?focus252=rn-fat&tab252=spread">Макроскопический жир и ловушки</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11885927/" target="_blank" rel="noopener">МР-примеры ангиомиолипомы · опубликованные кадры</a><a href="#clear-papillary">Светлоклеточный и папиллярный ПКР</a><a href="retroperitoneum.html#liposarcoma-aml">Ангиомиолипома и забрюшинная липосаркома</a></div>
+</section>
+<section id="diffuse">
+<h2>Диффузные изменения и имитаторы</h2>
+<div id="diffuse-cases" class="liver-grid"></div><p>При множественных кистах оцените распределение, размеры почек и внепочечные кисты. При подозрении на инфекцию сопоставьте перифокальное воспаление, клинические данные и динамику.</p><div class="liver-links"><a href="#cyst-abscess">Простая киста и абсцесс рядом</a><a href="retroperitoneum.html#case-urinoma">Мочевой затёк на КТ</a></div>
+</section>
+<section id="comparisons">
+<h2>Сравнительные галереи</h2>
+<div id="comparison-list"></div>
+</section>
+<section id="navigator">
+<h2>Диагностический навигатор</h2>
+<label for="kidneys-pattern">Ведущий признак</label>
+<select class="organ-pattern" id="kidneys-pattern"></select>
+<div id="kidneys-result" aria-live="polite"></div>
+</section>
+<footer>
+<div class="liver-links"><a href="renal-bosniak.html#report">Шаблоны описания почек</a><a href="adrenals.html">Надпочечники</a></div>
+<details><summary>Источники и лицензии</summary><ul id="kidneys-sources"></ul></details>
+</footer>
+</main>
+<dialog class="organ-zoom" id="kidneys-zoom" aria-labelledby="kidneys-zoom-title">
+<button id="kidneys-zoom-close" type="button">Закрыть</button>
+<h2 id="kidneys-zoom-title"></h2>
+<label for="kidneys-scale">Масштаб 1–4×</label>
+<input class="organ-scale" id="kidneys-scale" type="range" value="1" min="1" max="4" step=".25">
+<div class="organ-zoom-scroll" id="kidneys-zoom-scroll"></div>
+<p id="kidneys-zoom-caption"></p>
+</dialog>
+</body>
+</html>

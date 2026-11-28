@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 235">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#62d8ef"/></marker></defs>
+<rect width="440" height="235" rx="16" fill="#101a24"/>
+<path d="M299 37L310 64L298 92L311 122L299 151L324 181L310 207" stroke="#778ea6" fill="none" opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M205 79Q180 125 190 159Q198 178 225 181Q250 185 253 160Q267 112 237 83Z" stroke="#ffa69c" fill="#66454b" opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218 32Q213 78 204 114Q187 146 208 157Q233 167 237 142Q242 124 227 99L230 32Z" stroke="#eb8187" fill="#b0656e" opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g><circle cx="251" cy="136" r="13" fill="#162631" stroke="#e4f1f7" stroke-width="1.8"/><text x="251" y="141" text-anchor="middle" fill="#f1f8ff" font-family="sans-serif" font-size="14" font-weight="700">1</text></g>
+<g><circle cx="220" cy="135" r="13" fill="#162631" stroke="#e4f1f7" stroke-width="1.8"/><text x="220" y="140" text-anchor="middle" fill="#f1f8ff" font-family="sans-serif" font-size="14" font-weight="700">2</text></g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 210" role="img" aria-label="Киста надпочечника с однородным содержимым">
+  <rect width="460" height="210" rx="12" fill="#102332"/>
+  <path d="M147 63q-43 13-55 62 15 19 34 0 20-27 45 0 12 15 26 0-12-43-50-62z" fill="#507785" stroke="#b7d9df" stroke-width="3"/>
+  <circle cx="148" cy="60" r="31" fill="#9ee9de" stroke="#d4f4f4" stroke-width="3"/>
+  <path d="M171 57h60m-61 27 60 31" fill="none" stroke="#b7d9df" stroke-width="2"/>
+  <g fill="#e5edf1" font-family="sans-serif" font-size="16">
+    <text x="235" y="61">Однородная жидкость</text><text x="235" y="119">Тонкая стенка</text>
+  </g>
+</svg>

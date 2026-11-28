@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10171f">
+  <title>Поджелудочная железа · MRI Atlas</title>
+  <link rel="stylesheet" href="clinical239.css">
+  <link rel="stylesheet" href="liver-menu.css">
+  <script type="module" src="pancreas-menu.js"></script>
+</head>
+<body class="liver-menu">
+<header><a href="region.html?area=abdomen">‹ Брюшная полость</a><span>MRI Atlas</span></header>
+<main>
+  <h1>Поджелудочная железа</h1>
+  <nav id="pancreas-sections" class="liver-grid organ-sections" aria-label="Разделы поджелудочной железы"></nav>
+  <section id="anatomy">
+    <h2>Анатомия и МРХПГ</h2>
+    <ul>
+      <li>Оцените головку, крючковидный отросток, шейку, тело и хвост. Портомезентериальное слияние находится позади шейки, а селезёночная вена идёт вдоль заднего контура железы.</li>
+      <li>Проследите главный панкреатический проток (ГПП) от хвоста до большого сосочка. Отдельно оцените холедох, добавочный проток при его визуализации и уровень обструкции.</li>
+      <li>На МРХПГ сверяйте MIP с исходными тонкими срезами. На них ищите связь кисты с протоком, стриктуру и дефекты наполнения.</li>
+    </ul>
+    <details>
+      <summary>Рабочий набор серий для МРТ</summary>
+      <ul>
+        <li>T2 в двух плоскостях, T1 до контраста с подавлением жира, DWI с картой ИКД.</li>
+        <li>3D МРХПГ с тонкими исходными срезами. 2D thick slab под несколькими углами помогает проследить ход протоков.</li>
+        <li>По показаниям — динамическая 3D T1 FS, например LAVA, с фазой усиления паренхимы железы, портальной и отсроченной фазами. Для T1-яркого содержимого полезна субтракция при достаточном совмещении серий.</li>
+      </ul>
+    </details>
+    <div class="liver-links"><a href="abdomen-ct.html">Нормальная анатомия на КТ</a><a href="biliary-mrcp.html">Жёлчные протоки · МРХПГ</a><a href="pancreatic-solid.html#scan">Детальный протокол МРТ</a></div>
+  </section>
+  <section id="cysts">
+    <h2>Кистозные образования</h2>
+    <div id="cysts-cases" class="liver-grid"></div>
+    <div class="liver-links"><a href="pancreatic-cysts.html">Все 16 разборов кист и имитаторов</a><a href="#kyoto">Критерии Kyoto 2024</a><a href="#pseudo-won">Псевдокиста и WON</a></div>
+  </section>
+  <section id="solid">
+    <h2>Солидные образования</h2>
+    <div id="solid-cases" class="liver-grid"></div>
+    <details>
+      <summary>Что описать при подозрении на PDAC</summary>
+      <p>Укажите сегмент железы и размер опухоли, обрыв ГПП и холедоха, атрофию выше препятствия. Для SMA, чревного ствола, общей печёночной артерии, воротной вены и SMV опишите угол и протяжённость контакта, деформацию, окклюзию и венозные коллатерали. Отдельно проверьте печень, брюшину и лимфоузлы.</p>
+    </details>
+    <div class="liver-links"><a href="pancreatic-solid.html">Признаки, схемы и шаблоны описания</a><a href="pancreatic-solid.html#spread">Протоки и сосуды</a><a href="spleen.html#case-accessory">Добавочная селезёнка как имитатор</a><a href="#pdac-aip">PDAC и очаговый АИП на МРТ</a></div>
+  </section>
+  <section id="inflammation">
+    <h2>Панкреатит и осложнения</h2>
+    <h3>Острый и хронический панкреатит</h3>
+    <div id="inflammation-types-cases" class="liver-grid"></div>
+    <div class="liver-links">
+      <a href="#acute-types">Отёчный и некротизирующий панкреатит рядом</a>
+      <a href="#groove-pdac">Парадуоденальный панкреатит и PDAC</a>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12752320/#Fig3" target="_blank" rel="noopener">МРТ геморрагического и перипанкреатического некроза · Zhang et al.</a>
+    </div>
+    <h3>Аутоиммунный панкреатит</h3>
+    <div id="autoimmune-cases" class="liver-grid"></div>
+    <h3>Осложнения острого панкреатита</h3>
+    <div class="liver-links"><a href="retroperitoneum.html#case-pancreatic-spread">Забрюшинные и тазовые затёки на КТ</a></div>
+    <div id="inflammation-collections-cases" class="liver-grid"></div>
+    <details>
+      <summary>Скопления по пересмотренной Atlanta</summary>
+      <div class="liver-table"><table>
+        <thead><tr><th scope="col">Исходный тип</th><th scope="col">Раннее скопление</th><th scope="col">После формирования стенки, обычно ≥4 недель</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Интерстициальный отёчный</th><td>APFC. Жидкостное скопление без сформированной стенки.</td><td>Псевдокиста. Инкапсулированная жидкость без некротического компонента.</td></tr>
+          <tr><th scope="row">Некротизирующий</th><td>ANC. Скопление с жидкостью и некротическим материалом без зрелой стенки.</td><td>WON. Инкапсулированный некроз с жидкостным и нежидкостным содержимым.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Сопоставьте срок с морфологией стенки и содержимого. В ранние сроки границы некроза могут ещё формироваться.</p>
+    </details>
+    <div class="liver-links"><a href="#pdac-aip">Очаговый АИП и PDAC</a><a href="#dwi-pdac-aip">DWI и ИКД при АИП и PDAC</a><a href="#pseudo-won">Псевдокиста и WON</a></div>
+  </section>
+  <section id="kyoto">
+    <h2>Kyoto 2024 · стратификация риска при IPMN</h2>
+    <p>Сначала проверьте, что картина соответствует IPMN. Запишите максимальный размер кисты, калибр и характер расширения ГПП, размер и усиление пристеночного узла, признаки обструкции и изменение по сопоставимым исследованиям.</p>
+    <div class="liver-table"><table>
+      <thead><tr><th scope="col">Группа</th><th scope="col">Признаки</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">HRS · признаки высокого риска</th><td>Усиливающийся пристеночный узел ≥5 мм или солидный компонент, ГПП ≥10 мм, обструктивная желтуха при кистозном образовании головки, цитология с подозрением на дисплазию высокой степени или рак либо с их подтверждением.</td></tr>
+        <tr><th scope="row">WF · настораживающие признаки</th><td>Киста ≥30 мм, рост ≥2,5 мм/год, ГПП ≥5 и &lt;10 мм, усиливающийся пристеночный узел &lt;5 мм, утолщённая усиливающаяся стенка, резкая смена калибра протока с дистальной атрофией, лимфаденопатия. Из клинических признаков — острый панкреатит, повышенный CA 19‑9, впервые выявленный или ухудшившийся диабет в течение последнего года.</td></tr>
+      </tbody>
+    </table></div>
+    <div id="kyoto-cases" class="liver-grid"></div>
+    <div class="liver-links"><a href="https://doi.org/10.1016/j.pan.2023.12.009" target="_blank" rel="noopener">Оригинал рекомендаций Kyoto 2024</a><a href="#nodule-mucin">Усиливающийся узел и муцин</a></div>
+  </section>
+  <section id="comparisons">
+    <h2>Сравнительные галереи</h2>
+    <div id="comparison-list"></div>
+  </section>
+  <section id="navigator">
+    <h2>Диагностический навигатор</h2>
+    <label for="pancreas-pattern">Ведущий МР-паттерн</label>
+    <select class="organ-pattern" id="pancreas-pattern"></select>
+    <div id="pancreas-result" aria-live="polite"></div>
+  </section>
+  <footer>
+    <div class="liver-links"><a href="pancreatic-solid.html#report">Шаблоны описания солидных образований</a><a href="pancreatic-cysts.html#report">Шаблоны описания кист</a></div>
+    <details><summary>Источники и лицензии</summary><ul id="pancreas-sources"></ul></details>
+  </footer>
+</main>
+<dialog class="organ-zoom" id="pancreas-zoom" aria-labelledby="pancreas-zoom-title">
+  <button id="pancreas-zoom-close" type="button">Закрыть</button>
+  <h2 id="pancreas-zoom-title"></h2>
+  <label for="pancreas-scale">Масштаб 1–4×</label>
+  <input class="organ-scale" id="pancreas-scale" type="range" value="1" min="1" max="4" step=".25">
+  <div class="organ-zoom-scroll" id="pancreas-zoom-scroll"></div>
+  <p id="pancreas-zoom-caption"></p>
+</dialog>
+</body>
+</html>

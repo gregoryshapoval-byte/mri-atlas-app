@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10171f">
+<title>Забрюшинное пространство · MRI Atlas</title>
+<link rel="stylesheet" href="clinical239.css">
+<link rel="stylesheet" href="liver-menu.css">
+<link rel="stylesheet" href="abdominal-case-diagrams.css">
+<script type="module" src="retroperitoneum-menu.js"></script>
+</head>
+<body class="liver-menu">
+<header><a href="region.html?area=abdomen">‹ Брюшная полость</a><span>MRI Atlas</span></header>
+<main>
+<h1>Забрюшинное пространство</h1>
+<nav id="retroperitoneum-sections" class="liver-grid organ-sections" aria-label="Разделы"></nav>
+
+<section id="anatomy">
+<h2>Анатомия и фасциальные плоскости</h2>
+<p>В классической КТ-модели на уровне почек выделяют переднее и заднее параренальные и периренальное пространства. Для оценки распространения полезно отдельно проследить ретромезентериальную, ретроренальную и латероконическую плоскости. Границы вариабельны и лучше различимы, когда их очерчивает патологическая жидкость.</p>
+<div id="anatomy-cases" class="liver-grid"></div>
+<details>
+<summary>Границы и ориентиры</summary>
+<div class="liver-table"><table>
+<thead><tr><th scope="col">Пространство</th><th scope="col">Ориентиры</th></tr></thead>
+<tbody>
+<tr><th scope="row">Переднее параренальное</th><td>Кпереди от передней почечной фасции. Ориентиры — поджелудочная, фиксированные отделы ДПК, восходящая и нисходящая кишка.</td></tr>
+<tr><th scope="row">Периренальное</th><td>Между передней и задней почечными фасциями. Оцените почку, периренальный жир, ворота и проксимальный мочеточник.</td></tr>
+<tr><th scope="row">Заднее параренальное</th><td>Между задней почечной и поперечной фасциями. Обычно содержит жир. Сопоставьте с расположением квадратной мышцы поясницы и поясничной мышцы.</td></tr>
+<tr><th scope="row">Межфасциальные плоскости</th><td>Проверьте, очерчивает ли жидкость листки фасций и прослеживается ли каудально до таза. Последовательные срезы помогают уточнить путь.</td></tr>
+</tbody></table></div>
+</details>
+<div class="liver-links">
+<a href="peritoneum-spaces.html#atlas">Фасции и пространства · интерактивная карта</a>
+<a href="peritoneum-spaces.html#connections">Сообщения между пространствами</a>
+<a href="abdomen-ct.html">КТ-анатомия по уровням</a>
+</div>
+</section>
+
+<section id="fluid">
+<h2>Жидкость, кровь и воспаление</h2>
+<div id="fluid-cases" class="liver-grid"></div>
+<details>
+<summary>Как уточнить происхождение скопления</summary>
+<ul>
+<li>Найдите исходный орган и проследите скопление по аксиальным и корональным срезам.</li>
+<li>При подозрении на мочевой затёк проверьте экскреторную фазу. Поступление контраста в скопление подтверждает связь с мочевыми путями.</li>
+<li>При подозрении на гематому сопоставьте нативную КТ с контрастными фазами, когда они доступны. В МРТ оценивайте зависимость сигнала от давности крови.</li>
+<li>При подозрении на абсцесс оцените стенку, окружающие ткани, DWI и ИКД, если они получены, и ищите источник в органе, мышце или кости.</li>
+</ul>
+</details>
+<div class="liver-links"><a href="pancreas.html#inflammation">Панкреатиты и осложнения</a><a href="kidneys.html#diffuse">Почки · воспалительные имитаторы</a></div>
+</section>
+
+<section id="masses">
+<h2>Объёмные процессы</h2>
+<div id="masses-cases" class="liver-grid"></div>
+<details>
+<summary>Что описать у забрюшинной массы</summary>
+<p>Эпицентр, размеры, наличие жира, ткани и некроза. Оцените, откуда растёт образование, какие органы смещает, распространяется ли вдоль сосудов и мочеточников, есть ли обструкция или венозный компонент. Границы и вовлечение органов уточняйте по полному исследованию в нескольких плоскостях.</p>
+</details>
+<div class="liver-links"><a href="kidneys.html#solid">Солидные образования почек</a><a href="adrenals.html#malignant">Надпочечники · злокачественные образования</a></div>
+</section>
+
+<section id="comparisons">
+<h2>Сравнительные галереи</h2>
+<div id="comparison-list"></div>
+</section>
+<section id="navigator">
+<h2>Диагностический навигатор</h2>
+<label for="retroperitoneum-pattern">Где эпицентр процесса?</label>
+<select class="organ-pattern" id="retroperitoneum-pattern"></select>
+<div id="retroperitoneum-result" aria-live="polite"></div>
+</section>
+<footer>
+<details><summary>Источники и лицензии</summary><ul id="retroperitoneum-sources"></ul></details>
+</footer>
+</main>
+<dialog class="organ-zoom" id="retroperitoneum-zoom" aria-labelledby="retroperitoneum-zoom-title">
+<button id="retroperitoneum-zoom-close" type="button">Закрыть</button>
+<h2 id="retroperitoneum-zoom-title"></h2>
+<label for="retroperitoneum-scale">Масштаб 1–4×</label>
+<input class="organ-scale" id="retroperitoneum-scale" type="range" value="1" min="1" max="4" step=".25">
+<div class="organ-zoom-scroll" id="retroperitoneum-zoom-scroll"></div>
+<p id="retroperitoneum-zoom-caption"></p>
+</dialog>
+</body>
+</html>

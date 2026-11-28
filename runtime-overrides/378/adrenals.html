@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10171f">
+<title>Надпочечники · MRI Atlas</title>
+<link rel="stylesheet" href="clinical239.css">
+<link rel="stylesheet" href="liver-menu.css">
+<script type="module" src="adrenals-menu.js"></script>
+</head>
+<body class="liver-menu">
+<header><a href="region.html?area=abdomen">‹ Брюшная полость</a><span>MRI Atlas</span></header>
+<main>
+<h1>Надпочечники</h1>
+<nav id="adrenals-sections" class="liver-grid organ-sections" aria-label="Разделы"></nav>
+<section id="approach">
+<h2>Анатомия и инциденталома</h2>
+<p>Проверьте орган происхождения узла, оба надпочечника, прежние исследования и онкологический контекст. Для химического сдвига сопоставьте одну и ту же область узла на T1 in-phase и opposed-phase.</p>
+<details open><summary>Что меняет интерпретацию</summary>
+<ul><li>По ESE 2023 однородная масса с плотностью ≤10 HU на нативной КТ имеет доброкачественный визуализационный фенотип.</li><li>Падение сигнала в однородном узле на opposed-phase поддерживает липидсодержащую аденому. При отсутствии падения сигнала узел может остаться неопределённым.</li><li>Гормональную активность оценивают отдельно. Если рассматривается биопсия, феохромоцитому предварительно исключают биохимически.</li></ul></details><div class="liver-links"><a href="abdomen-ct.html">КТ-анатомия</a><a href="adrenal-masses.html#scan">Протокол МРТ</a><a href="https://doi.org/10.1093/ejendo/lvad066">Рекомендации ESE 2023</a></div>
+</section>
+<section id="benign">
+<h2>Аденома, гиперплазия, миелолипома и киста</h2>
+<div id="benign-cases" class="liver-grid"></div><div class="liver-links"><a href="#adenoma-myelo">Внутриклеточный и макроскопический жир</a></div>
+</section>
+<section id="pheo-bleed">
+<h2>Феохромоцитома и кровоизлияние</h2>
+<div id="pheo-bleed-cases" class="liver-grid"></div><p>T2-сигнал феохромоцитомы вариабелен. При кровоизлиянии оцените исходную T1, усиливающуюся ткань и динамику размеров.</p><div class="liver-links"><a href="#hemorrhage-met">Гематома и геморрагический метастаз</a></div>
+</section>
+<section id="malignant">
+<h2>Метастазы и адренокортикальный рак</h2>
+<div id="malignant-cases" class="liver-grid"></div><p>Опишите контуры, некроз, кровь, анатомическое распространение, сосудистый компонент, лимфоузлы и другие очаги. При двустороннем поражении оцените каждый надпочечник отдельно.</p>
+</section>
+<section id="comparisons">
+<h2>Сравнительные галереи</h2>
+<div id="comparison-list"></div>
+</section>
+<section id="navigator">
+<h2>Диагностический навигатор</h2>
+<label for="adrenals-pattern">Ведущий признак</label>
+<select class="organ-pattern" id="adrenals-pattern"></select>
+<div id="adrenals-result" aria-live="polite"></div>
+</section>
+<footer>
+<div class="liver-links"><a href="adrenal-masses.html#report">Шаблоны описания надпочечников</a><a href="kidneys.html">Почки</a></div>
+<details><summary>Источники и лицензии</summary><ul id="adrenals-sources"></ul></details>
+</footer>
+</main>
+<dialog class="organ-zoom" id="adrenals-zoom" aria-labelledby="adrenals-zoom-title">
+<button id="adrenals-zoom-close" type="button">Закрыть</button>
+<h2 id="adrenals-zoom-title"></h2>
+<label for="adrenals-scale">Масштаб 1–4×</label>
+<input class="organ-scale" id="adrenals-scale" type="range" value="1" min="1" max="4" step=".25">
+<div class="organ-zoom-scroll" id="adrenals-zoom-scroll"></div>
+<p id="adrenals-zoom-caption"></p>
+</dialog>
+</body>
+</html>

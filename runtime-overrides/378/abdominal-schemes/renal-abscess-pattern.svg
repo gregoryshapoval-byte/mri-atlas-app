@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 210" role="img" aria-label="Почечный абсцесс с усиливающимся краем">
+  <rect width="460" height="210" rx="12" fill="#102332"/>
+  <path d="M216 24c-66-22-126 39-121 94 5 44 51 69 92 45 33-18 30-41 5-51-18-7-12-23 7-35 29-19 38-41 17-53z" fill="#597f91" stroke="#b9d5df" stroke-width="3"/>
+  <path d="M121 67c8-15 33-19 43-6 11 13 8 32-6 41-18 12-49-7-37-35z" fill="#1f3241" stroke="#f4ae74" stroke-width="6"/>
+  <path d="M159 63l102-20m-110 42l110 37" fill="none" stroke="#b9d5df" stroke-width="2"/>
+  <g fill="#e0edf0" font-family="sans-serif" font-size="16">
+    <text x="266" y="47">Утолщённый край</text><text x="266" y="127">Содержимое полости</text>
+  </g>
+</svg>

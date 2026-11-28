@@ -1535,27 +1535,11 @@ export const regions=[
         "contentKind": "ct"
       },
       {
-        "title": "КТ · цирроз и асцит",
-        "description": "303 среза · три плоскости · органы, сосуды и брюшина",
-        "url": "abdomen-pelvis-ct.html",
-        "type": "КТ",
-        "thumb": "menu-thumbs/abdomen-pelvis-ct.webp",
-        "contentKind": "ct"
-      },
-      {
-        "title": "Диффузные заболевания печени",
-        "description": "Стеатоз · PDFF · железо / LIC · цирроз · портальные и печёночные вены",
-        "url": "diffuse-liver.html",
+        "title": "Печень",
+        "description": "Анатомия · очаговые и диффузные изменения · LI-RADS · МРТ-сравнения",
+        "url": "liver.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
-        "thumb": "menu-thumbs/diffuse-liver.svg",
-        "contentKind": "clinical"
-      },
-      {
-        "title": "Очаговые образования печени",
-        "description": "Киста · гемангиома · ФНГ · аденома · ГЦР · метастазы",
-        "url": "liver-lesions.html",
-        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
-        "thumb": "menu-thumbs/liver-lesions.svg",
+        "thumb": "liver-cases/frontiers-01.jpg",
         "contentKind": "clinical"
       },
       {
@@ -1567,35 +1551,43 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
-        "title": "Кистозные образования поджелудочной",
-        "description": "IPMN · SCN · MCN · Kyoto2024 · узелки · наблюдение",
-        "url": "pancreatic-cysts.html",
+        "title": "Поджелудочная железа",
+        "description": "Кисты, солидные образования, панкреатиты, МРХПГ и Kyoto 2024",
+        "url": "pancreas.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
-        "thumb": "menu-thumbs/pancreatic-cysts.svg",
+        "thumb": "pancreas-mri/pdac-head.jpg",
         "contentKind": "clinical"
       },
       {
-        "title": "Солидные образования поджелудочной и имитаторы",
-        "description": "PDAC · Pan-NET · панкреатит / AIP · протоки · сосуды",
-        "url": "pancreatic-solid.html",
+        "title": "Селезёнка",
+        "description": "Анатомия и варианты нормы, очаги, инфаркт, спленомегалия",
+        "url": "spleen.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
-        "thumb": "menu-thumbs/pancreatic-solid.svg",
+        "thumb": "spleen-mri/sant.jpg",
         "contentKind": "clinical"
       },
       {
-        "title": "Образования почек · Bosniak",
+        "title": "Почки",
         "description": "Bosniak2019 I–IV · усиление · субтракция · солидные массы",
-        "url": "renal-bosniak.html",
+        "url": "kidneys.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
-        "thumb": "menu-thumbs/renal-bosniak.svg",
+        "thumb": "renal-adrenal-mri/renal-nodule.jpg",
         "contentKind": "clinical"
       },
       {
-        "title": "Образования надпочечников",
+        "title": "Надпочечники",
         "description": "Аденома · CSI · жир / кровь · феохромоцитома · рост",
-        "url": "adrenal-masses.html",
+        "url": "adrenals.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
-        "thumb": "menu-thumbs/adrenal-masses.svg",
+        "thumb": "renal-adrenal-mri/adrenal-hyperplasia.jpg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Забрюшинное пространство",
+        "description": "Фасциальные плоскости · затёки · гематома и абсцесс · объёмные процессы",
+        "url": "retroperitoneum.html",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "retroperitoneum-imaging/anatomy-mr.jpg",
         "contentKind": "clinical"
       },
       {

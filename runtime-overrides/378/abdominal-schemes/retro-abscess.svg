@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 235">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#62d8ef"/></marker></defs>
+<rect width="440" height="235" rx="16" fill="#101a24"/>
+<path d="M28 118C18 60 77 34 142 36Q218 19 295 36C363 38 416 74 412 118Q411 203 319 214H124Q39 211 28 118Z" stroke="#485f74" fill="none" opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122 148Q159 158 173 133L193 135L187 188Q131 193 99 167Z" stroke="#778ea6" fill="none" opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M184 140L164 178" stroke="#b4c7d9" fill="none" opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<ellipse cx="150" cy="101" rx="39" ry="33" fill="#ffa69c" fill-opacity="0.18" stroke="#ffa69c" stroke-width="3"/>
+<ellipse cx="150" cy="101" rx="23" ry="18" fill="#62d8ef" fill-opacity="0.38" stroke="#62d8ef" stroke-width="3"/>
+<g><circle cx="150" cy="101" r="13" fill="#162631" stroke="#e4f1f7" stroke-width="1.8"/><text x="150" y="106" text-anchor="middle" fill="#f1f8ff" font-family="sans-serif" font-size="14" font-weight="700">1</text></g>
+<g><circle cx="181" cy="95" r="13" fill="#162631" stroke="#e4f1f7" stroke-width="1.8"/><text x="181" y="100" text-anchor="middle" fill="#f1f8ff" font-family="sans-serif" font-size="14" font-weight="700">2</text></g>
+<g><circle cx="179" cy="170" r="13" fill="#162631" stroke="#e4f1f7" stroke-width="1.8"/><text x="179" y="175" text-anchor="middle" fill="#f1f8ff" font-family="sans-serif" font-size="14" font-weight="700">3</text></g>
+</svg>

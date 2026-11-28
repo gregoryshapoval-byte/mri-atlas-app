@@ -1,0 +1,54 @@
+.liver-menu main { max-width: 1120px; }
+.liver-menu main > section { margin: 32px 0; scroll-margin-top: 82px; }
+.liver-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px; }
+.liver-tile, .liver-case, .liver-comparison { background: #14232e; border: 1px solid #344b5b; border-radius: 14px; overflow: hidden; }
+.liver-tile { display: block; color: #eef7fb; text-decoration: none; }
+.liver-tile:focus-visible, .liver-tile:hover { border-color: #82d8d1; }
+.liver-tile .liver-frame { aspect-ratio: 16/7; }
+.liver-tile .liver-frame img { object-fit: cover; }
+.liver-tile .liver-crop { aspect-ratio: auto; }
+.liver-tile .liver-crop img { object-fit: fill; }
+.liver-tile strong, .liver-tile small { display: block; padding: 8px 13px; }
+.liver-tile small { padding-top: 0; color: #bed3dd; }
+.liver-case, .liver-comparison { padding: 14px; min-width: 0; }
+.liver-case h3 { margin: 0 0 10px; }
+.liver-case figure, .liver-comparison figure { margin: 0; min-width: 0; }
+.liver-case figcaption, .liver-comparison figcaption { margin-top: .5rem; color: #c8dae6; }
+.liver-frame { display: block; overflow: hidden; position: relative; line-height: 0; background: #05080c; }
+.liver-frame img { display: block; width: 100%; max-width: none; max-height: none; height: auto; object-fit: contain; }
+.liver-frame.liver-crop img { position: absolute; object-fit: fill; }
+.liver-image { display: block; width: 100%; padding: 0; overflow: hidden; cursor: zoom-in; border: 1px solid #476476; border-radius: 8px; background: #05080c; }
+.liver-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 1rem 0; }
+.liver-links a { display: inline-flex; align-items: center; min-height: 40px; }
+.liver-comparison { margin-bottom: 10px; }
+.liver-comparison summary { cursor: pointer; }
+.liver-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin-top: 12px; }
+.liver-credit { font-size: .86rem; color: #adc4d1; overflow-wrap: anywhere; }
+.liver-notes dt { font-weight: 700; }
+.liver-notes dd { margin: .15rem 0 .8rem; }
+.liver-table { overflow-x: auto; }
+.liver-table th, .liver-table td { text-align: left; padding: 8px; vertical-align: top; }
+.organ-pattern { display: block; width: 100%; max-width: 550px; min-height: 44px; background: #13242f; color: #edf8ff; margin: 8px 0 14px; }
+.organ-zoom { box-sizing: border-box; width: min(100% - 20px, 1050px); max-height: 93dvh; max-width: none; background: #101c26; color: #ecf5fa; border: 1px solid #496875; border-radius: 12px; }
+.organ-zoom::backdrop { background: #000c; }
+.organ-scale { width: 100%; }
+.organ-zoom-scroll { overflow: auto; max-height: 60dvh; }
+.liver-tile-preview { height: clamp(84px, 16vw, 146px); overflow: hidden; position: relative; background: #05080c; }
+.liver-tile-preview .liver-frame { position: absolute; inset-inline: 0; top: 50%; transform: translateY(-50%); }
+.liver-case, .liver-comparison { scroll-margin-top: 82px; }
+.liver-comparison figure + figure { margin-top: 12px; }
+.liver-comparison h3 { margin: 4px 0 9px; }
+@media (max-width: 580px) {
+  .organ-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .liver-tile strong, .liver-tile small { padding-inline: 8px; }
+  .liver-tile strong { font-size: .9rem; overflow-wrap: anywhere; }
+}
+.liver-comparison .liver-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 450px) {
+  .liver-comparison { padding: 8px; }
+  .liver-comparison .liver-pair { gap: 8px; }
+  .liver-comparison h3 { font-size: .96rem; }
+  .liver-comparison figcaption, .liver-comparison .liver-credit { font-size: .8rem; }
+}
+.liver-menu main > section[hidden] { display: none; }
+.liver-tile[aria-current="location"] { border-color: #82d8d1; }
