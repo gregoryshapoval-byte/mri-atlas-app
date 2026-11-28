@@ -1,6 +1,6 @@
-# MRIAtlas 3.45
+# MRIAtlas 3.79
 
-Актуальная точка входа — [START-HERE.md](START-HERE.md). Версия проекта 3.45/245. Полный runtime воспроизводится из закреплённого APK 3.44 и проверяемых runtime-overrides; старое app/src/main/assets 2.64 исключено из сборки. Подготовка: `python3 tools/prepare_runtime.py`. Сборка: `bash build-apk.sh` с прежним ключом. Текущие workflow — Verify current MRIAtlas APK и Publish current signed MRIAtlas, оба ручные.
+Актуальная точка входа — [START-HERE.md](START-HERE.md). Ресурсы восстанавливаются из закреплённого APK 3.78 и зарегистрированных правок. Состав выпуска описан в [CURRENT-SNAPSHOT.md](CURRENT-SNAPSHOT.md).
 
 ## Историческое описание
 

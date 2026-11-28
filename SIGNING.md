@@ -1,6 +1,6 @@
-# Подпись MRIAtlas 3.57
+# Подпись MRIAtlas 3.79
 
-В 3.57 подтверждены прежний сертификат и схемы v1/v2/v3. Они закреплены в release-inputs/current.json. Сборка: `python3 tools/restore_signing_key.py`, затем `APKSIGNER_JAR=/path/apksigner.jar bash build-apk.sh`. Подробности актуальной основы — START-HERE.md. Ниже сохранены параметры постоянного резервного архива.
+В 3.79 подтверждены прежний сертификат и схемы v1/v2/v3. Они закреплены в release-inputs/current.json. Сборка: `python3 tools/restore_signing_key.py`, затем `APKSIGNER_JAR=/path/apksigner.jar bash build-apk.sh`. Подробности актуальной основы — START-HERE.md. Ниже сохранены параметры постоянного резервного архива.
 
 # Подпись актуального MRI Atlas
 

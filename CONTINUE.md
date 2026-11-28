@@ -1,3 +1,3 @@
-# Продолжение MRIAtlas 3.57 / 257
+# Продолжение MRIAtlas 3.79 / 279
 
-Сначала [START-HERE.md](START-HERE.md). Подготовьте рабочий runtime из закреплённого APK 3.57. Регистрируйте изменения в `runtime-overrides/357/` и `release-inputs/current.json`.
+Точка входа — [START-HERE.md](START-HERE.md). Основа 3.78 закреплена в `release-inputs/current.json`, правки находятся в `runtime-overrides/378/`. Блоки ТБС, колена и нейрофиброматоза включены в сборку 3.79.

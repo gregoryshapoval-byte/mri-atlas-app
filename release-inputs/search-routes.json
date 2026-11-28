@@ -1,4 +1,80 @@
 {
-  "existing": [],
-  "additions": []
+  "existing": [
+    {
+      "url": "hip-mri.html",
+      "text": "Три плоскости · T1 и PD-SPIR · большой вертел, ягодичные сухожилия, латеральная, задневерхняя и передняя фасетки, три вертельные сумки."
+    },
+    {
+      "url": "hip-impingement.html",
+      "title": "Импинджменты ТБС и суставная губа",
+      "prependText": "Внутри- и внесуставные импинджменты ТБС: Subspine AIIS НППО, ишиофеморальный (квадратная мышца бедра), подвздошно-поясничный, вертельно-тазовый. "
+    }
+  ],
+  "additions": [
+    {
+      "id": "neurofibromatosis.html",
+      "url": "neurofibromatosis.html",
+      "title": "Нейрофиброматоз · NF1 и NF2",
+      "kind": "Модуль",
+      "area": "Головной мозг",
+      "text": "Диагностические критерии, МРТ примеры и дифференциальная диагностика. Болезнь Реклингхаузена, нейрофиброматоз первого и второго типа."
+    },
+    {
+      "id": "neurofibromatosis.html#nf1",
+      "url": "neurofibromatosis.html#nf1",
+      "title": "NF1 · критерии и МРТ",
+      "kind": "Модуль",
+      "area": "Головной мозг",
+      "text": "Нейрофиброматоз 1 типа. Глиома зрительного пути, FASI, UBO, плексиформная нейрофиброма, дисплазия крыла клиновидной кости, ANNUBP, MPNST. Legius."
+    },
+    {
+      "id": "neurofibromatosis.html#nf2",
+      "url": "neurofibromatosis.html#nf2",
+      "title": "NF2-ассоциированная шванноматозная болезнь",
+      "kind": "Модуль",
+      "area": "Головной мозг",
+      "text": "Нейрофиброматоз 2 типа, NF2-related schwannomatosis, шванноматоз. Двусторонние вестибулярные шванномы, менингиомы, эпендимомы, Plotkin."
+    },
+    {
+      "id": "neurofibromatosis.html#differential",
+      "url": "neurofibromatosis.html#differential",
+      "title": "NF1 и NF2 · дифференциальная диагностика",
+      "kind": "Модуль",
+      "area": "Головной мозг",
+      "text": "FASI или глиома, плексиформная нейрофиброма или MPNST, мозаичный NF2, LZTR1, SMARCB1."
+    },
+    {
+      "id": "patella-atlas.html",
+      "url": "patella-atlas.html",
+      "title": "Надколенник и пателлофеморальный сустав",
+      "kind": "Модуль",
+      "area": "Коленный сустав",
+      "text": "Калькулятор высоты надколенника, Insall–Salvati, Wiberg I–III, Saupe I–III. МРТ и схемы. Bipartite patella, костномозговой отёк, диастаз синхондроза, перелом надколенника."
+    },
+    {
+      "id": "patella-atlas.html#insall-salvati",
+      "url": "patella-atlas.html#insall-salvati",
+      "title": "Калькулятор Insall–Salvati",
+      "kind": "Модуль",
+      "area": "Коленный сустав",
+      "text": "Высота надколенника. Patella alta, patella baja, отношение длины связки к длине надколенника."
+    },
+    {
+      "id": "patella-atlas.html#wiberg",
+      "url": "patella-atlas.html#wiberg",
+      "title": "Надколенник · Wiberg I–III",
+      "kind": "Модуль",
+      "area": "Коленный сустав",
+      "text": "Морфология надколенника. Медиальная и латеральная фасетки, аксиальная МРТ."
+    },
+    {
+      "id": "patella-atlas.html#saupe",
+      "url": "patella-atlas.html#saupe",
+      "title": "Patella bipartita · Saupe I–III",
+      "kind": "Модуль",
+      "area": "Коленный сустав",
+      "text": "Двудольчатый надколенник, добавочный фрагмент, дифференциация симптомной формы и перелома."
+    }
+  ],
+  "prependAdditions": true
 }

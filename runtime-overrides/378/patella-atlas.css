@@ -1,0 +1,38 @@
+html { scroll-behavior: smooth; }
+body { background: #0e1721; color: #e8eef5; }
+main { max-width: 1040px; }
+main > section { scroll-margin-top: 1rem; margin-block: 2rem; }
+h1 { line-height: 1.15; }
+.patella-nav, .patella-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.patella-nav a, .patella-actions button {
+  display: inline-block; min-height: 2.65rem; padding: .55rem .85rem;
+  border-radius: .5rem; border: 1px solid #476271; background: #162a36;
+  color: #a0e8db; font: inherit;
+}
+#insall-form, .patella-grid article, .patella-cases figure {
+  border: 1px solid #354c5d; border-radius: .75rem; padding: 1rem; background: #132230;
+}
+#insall-form { max-width: 38rem; }
+.patella-formula { margin-top: 0; color: #a0e8db; font-weight: 750; }
+.patella-inputs, .patella-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: .85rem;
+}
+#insall-form label { display: block; margin-block: .4rem .25rem; }
+#insall-form input, #insall-form select {
+  display: block; width: 100%; padding: .6rem; border: 1px solid #577283;
+  border-radius: .45rem; background: #0e1721; color: #f0f4fa; font: inherit;
+}
+#insall-form input[aria-invalid="true"] { border-color: #ff9b92; }
+#insall-result { display: block; color: #a0e8db; margin-top: .75rem; font-weight: 650; }
+#insall-result:empty { display: none; }
+.patella-grid figure, .patella-grid article > h3 { margin: 0; }
+.patella-grid img { width: 100%; height: auto; display: block; background: #0a1119; border-radius: .45rem; }
+.patella-measure { margin-block: 1rem; }
+.patella-measure img { max-height: 21rem; object-fit: contain; }
+.patella-grid figcaption, .patella-small { color: #c0cedc; font-size: .88rem; margin-block: .45rem; }
+.patella-cases { grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); }
+.patella-differential { margin: 0 0 1rem; }
+.patella-differential dt { font-weight: 700; color: #a0e8db; }
+.patella-differential dd { margin: .2rem 0 .85rem; }
+.patella-references { margin-block: 1.5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

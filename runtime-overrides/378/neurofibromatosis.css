@@ -1,0 +1,38 @@
+html { scroll-behavior: smooth; }
+body { background: #0e1721; color: #e8eef5; }
+h1, h2, h3 { line-height: 1.2; }
+section { margin-block: 2rem; scroll-margin-top: 1rem; }
+.nf-nav, .nf-filters { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: .8rem; }
+.nf-nav a, .nf-filters button, #zoom-close {
+  display: inline-block; min-height: 2.6rem; padding: .55rem .85rem; border: 1px solid #476271;
+  border-radius: .5rem; background: #162a36; color: #a0e8db; font: inherit;
+}
+.nf-filters button[aria-pressed="true"] { background: #9be4d7; color: #102530; border-color: #9be4d7; font-weight: 650; }
+.nf-grid, .nf-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr)); gap: .85rem; }
+.nf-grid article, .nf-criteria, .nf-alert {
+  border: 1px solid #354c5d; border-radius: .75rem; padding: 1rem; background: #132230; margin: .8rem 0;
+}
+.nf-grid article { margin: 0; }
+.nf-grid article[hidden] { display: none; }
+.nf-grid h3, .nf-alert h3 { margin: 0 0 .6rem; }
+.nf-grid figure { margin: 0; }
+.nf-grid img { width: 100%; height: auto; display: block; background: #0a1119; border-radius: .4rem; }
+.nf-grid figcaption, .nf-muted { color: #c1cfdb; font-size: .9rem; margin-block: .5rem; }
+.nf-criteria summary { cursor: pointer; font-weight: 720; color: #ace8dd; }
+.nf-criteria li { margin-bottom: .4rem; }
+.nf-alert { border-color: #957751; }
+.nf-alert h3 { color: #ffd198; }
+.nf-findings dt { font-weight: 700; color: #a0e8db; }
+.nf-findings dd { margin: .15rem 0 .85rem; }
+.nf-table { overflow-x: auto; }
+.nf-table table { min-width: 642px; width: 100%; border-collapse: collapse; }
+.nf-table th, .nf-table td { text-align: left; vertical-align: top; padding: .7rem; border-bottom: 1px solid #354c5d; }
+.nf-table thead { background: #1a3440; }
+.nf-table tbody th { color: #ade5dd; }
+#nf-zoom { width: min(94vw, 1150px); max-height: 92dvh; background: #132230; color: inherit; border: 1px solid #527587; border-radius: .65rem; padding: .8rem; }
+#nf-zoom::backdrop { background: #000c; }
+#nf-zoom > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; }
+#nf-zoom h2 { font-size: 1.12rem; margin: 0; }
+#nf-zoom img { display: block; max-width: 100%; max-height: 74dvh; margin: .6rem auto 0; object-fit: contain; }
+.nf-sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

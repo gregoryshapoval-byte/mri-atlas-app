@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 118">
+ <rect width="245" height="118" rx="10" fill="#101b27"/>
+ <path d="M27 50Q45 24 120 26Q188 25 218 52L208 69Q165 66 122 88Q83 67 40 69Z" fill="#354957" stroke="#9eb1bf" stroke-width="2"/>
+ <g fill="none" stroke-width="4" stroke-linecap="round"><path d="M40 69Q83 67 122 88" stroke="#78a6df"/><path d="M122 88Q165 66 208 69" stroke="#74ddcc"/></g>
+ <g font-family="system-ui,sans-serif" font-size="13" font-weight="650"><text x="32" y="105" fill="#9fc2ed">Латерально</text><text x="135" y="105" fill="#8ae3d4">Медиально</text></g>
+</svg>

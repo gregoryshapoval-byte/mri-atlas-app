@@ -12,6 +12,7 @@ try{
   }
   await page.goto(origin+'/assets/index.html');for(const q of ['PI-RR','pirr','пи рр']){await page.locator('#areaSearch').fill(q);assert.equal(await page.locator('.searchCard252 a').first().getAttribute('href'),'prostate-recurrence.html');}
   await page.goto(origin+'/assets/nvc310.html');
+  await page.getByText('Сравнить контакт и конфликт на снимках',{exact:true}).click();
   const comparison=page.locator('#nvc-compare');
   assert.equal(await comparison.locator('img:visible').count(),4);
   await comparison.getByText('Сравнить в аксиальной и косой сагиттальной плоскостях').click();
@@ -21,6 +22,7 @@ try{
   await comparison.getByRole('link',{name:'Три реконструкции одного случая'}).click();
   await page.locator('#n306-case-v-indentation').waitFor();
   await page.goto(origin+'/assets/nvc310.html');
+  await page.getByText('Сравнить контакт и конфликт на снимках',{exact:true}).click();
   await comparison.getByRole('link',{name:'Все три плоскости',exact:true}).last().click();
   await page.locator('#n306-case-vii-deformity').waitFor();
   await page.goto(origin+'/assets/brain-oncology247.html');
@@ -57,8 +59,32 @@ try{
   await abscess.getByRole('button',{name:'Снимки и сравнение'}).click();
   const example=page.locator('[data-example="brain-infections--abscess-gd"]');
   await example.waitFor();
-  assert.match(await example.textContent(),/Совпадает по разметке случая: .*DWI и ADC/);
-  assert.deepEqual(errors,[]);results.push({viewport,searchAndDeepLinks:true,nvcComparison:true,diffusionComparison:true,noOverflow:true});await context.close();
+  assert.match(await example.textContent(),/Совпадает по разметке случая: .*DWI \/ ИКД/);
+  await page.goto(origin+'/assets/region.html?area=brain');
+  await page.locator('a[href="neurofibromatosis.html"]').first().click();
+  const gallery=page.locator('#case-grid');
+  assert.equal(await gallery.locator('article:visible').count(),7);
+  await page.getByRole('button',{name:'NF2',exact:true}).click();
+  assert.equal(await gallery.locator('article:visible').count(),2);
+  await gallery.locator('article:visible [data-zoom]').first().click();
+  await page.locator('#nf-zoom[open] img').evaluate(img=>img.decode());
+  await page.getByRole('button',{name:'Закрыть',exact:true}).click();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'NF1/NF2 overflow');
+
+  await page.goto(origin+'/assets/region.html?area=knee');
+  await page.locator('a[href="patella-atlas.html"]').first().click();
+  await page.locator('#tendon-length').fill('48,0');
+  await page.locator('#patellar-length').fill('44');
+  await page.getByRole('button',{name:'Рассчитать'}).click();
+  assert.match(await page.locator('#insall-result').textContent(),/1,0909/);
+  assert.equal(await page.locator('#wiberg article').count(),3);
+  assert.equal(await page.locator('#saupe article').count(),3);
+
+  await page.goto(origin+'/assets/region.html?area=hip');
+  await page.locator('a[href="hip-impingement.html"]').first().click();
+  await page.locator('#extra-articular h2').waitFor();
+  assert.equal(await page.locator('#extra-articular .a274-case').count(),3);
+  assert.deepEqual(errors,[]);results.push({viewport,searchAndDeepLinks:true,nvcComparison:true,diffusionComparison:true,updatedModules:true,noOverflow:true});await context.close();
  }
- fs.writeFileSync(path.join(repo,'build/browser-current345.json'),JSON.stringify({pass:true,results},null,2));console.log('PASS browser current search and SMART targets at four viewport sizes.');
+ fs.writeFileSync(path.join(repo,'build/browser-current345.json'),JSON.stringify({pass:true,results},null,2));console.log('PASS current browser navigation, clinical comparisons and updates at four viewport sizes.');
 }finally{await browser.close();}

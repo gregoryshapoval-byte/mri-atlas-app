@@ -11,19 +11,39 @@ function readBase(name) {
 }
 const original=readBase('search252-data.js');
 if(!/^export const searchEntries\s*=/.test(original))throw Error('Unexpected pinned index format');
-const list=JSON.parse(original.replace(/^export const searchEntries\s*=/,'').trim().replace(/;$/,''));
+const published=JSON.parse(original.replace(/^export const searchEntries\s*=/,'').trim().replace(/;$/,''));
 const routes=JSON.parse(fs.readFileSync(path.join(repo,'release-inputs/search-routes.json'),'utf8'));
-for(const row of routes.existing){const e=list.find(e=>e.url===row.url);if(!e)throw Error('Missing existing destination '+row.url);e.aliases=row.aliases;}
+const publishedCatalog=readBase('search252-catalog.js');
+const catalogRows=JSON.parse(publishedCatalog.replace(/^export const catalog\s*=/,'').trim().replace(/;$/,''));
+for (const row of routes.existing) {
+ const entry = published.find(e => e.url === row.url);
+ const catalogEntry = catalogRows.find(e => e.url === row.url);
+ if (!entry || !catalogEntry) throw Error('Missing existing destination '+row.url);
+ for (const field of ['title', 'aliases']) {
+  if (Object.hasOwn(row, field)) entry[field] = catalogEntry[field] = row[field];
+ }
+ if (Object.hasOwn(row, 'text')) entry.text = row.text;
+ if (row.prependText) entry.text = row.prependText + entry.text;
+}
 const clean=s=>s.replace(/<script\b[\s\S]*?<\/script>/gi,' ').replace(/<style\b[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&(?:nbsp|amp|lt|gt|quot);/g,' ').replace(/\s+/g,' ').trim();
+const additions=[];
 for(const row of routes.additions){
+ if (Object.hasOwn(row, 'text')) {
+  const {url, title, kind, area, text} = row;
+  additions.push({id:url,url,title,kind,area,text});
+  continue;
+ }
  const html=fs.readFileSync(path.join(root,row.source),'utf8');const marker='id="'+row.sourceAnchor+'"';const start=html.indexOf(marker),end=html.indexOf('</details>',start);
  if(start<0||end<start)throw Error('Missing source block '+row.sourceAnchor);
- const {source,sourceAnchor,...fields}=row;list.push({id:row.url,...fields,text:clean(html.slice(start+marker.length+1,end))});
+ const {source,sourceAnchor,...fields}=row;additions.push({id:row.url,...fields,text:clean(html.slice(start+marker.length+1,end))});
 }
+const combine = (originalRows, newRows) => routes.prependAdditions ? [...newRows, ...originalRows] : [...originalRows, ...newRows];
+const list=combine(published,additions);
+const combinedCatalog=combine(catalogRows,additions.map(({text,...entry}) => entry));
 const ids=new Set();for(const e of list){if(ids.has(e.id))throw Error('Duplicate search id '+e.id);ids.add(e.id);const file=e.url.split(/[?#]/)[0];if(!fs.existsSync(path.join(root,file)))throw Error('Missing route '+e.url);}
 const changed=routes.existing.length || routes.additions.length;
 const data=changed ? 'export const searchEntries='+JSON.stringify(list,null,2)+';\n' : original;
-const catalog=changed ? 'export const catalog='+JSON.stringify(list.map(({text,...e})=>e),null,2)+';\n' : readBase('search252-catalog.js');
+const catalog=changed ? 'export const catalog='+JSON.stringify(combinedCatalog,null,2)+';\n' : publishedCatalog;
 for(const [name,text] of [['search252-data.js',data],['search252-catalog.js',catalog]]){
  const file=path.join(root,name);
  if(process.argv.includes('--check')){if(fs.readFileSync(file,'utf8')!==text)throw Error('Stale search index '+name);}

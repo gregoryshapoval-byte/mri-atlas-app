@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e1721">
+<title>Надколенник и пателлофеморальный сустав · MRIAtlas</title>
+<link rel="stylesheet" href="clinical239.css">
+<link rel="stylesheet" href="patella-atlas.css">
+</head>
+<body>
+<header><b>MRI <span>Atlas</span></b><a href="region.html?area=knee">← Коленный сустав</a></header>
+<main>
+<h1>Надколенник и пателлофеморальный сустав</h1>
+<nav class="patella-nav" aria-label="Подразделы">
+  <a href="#insall-salvati">Insall–Salvati</a>
+  <a href="#wiberg">Wiberg I–III</a>
+  <a href="#saupe">Saupe I–III</a>
+  <a href="#differential">Дифференциация</a>
+  <a href="patellofemoral.html">Нестабильность и хрящ ↗</a>
+</nav>
+
+<section id="insall-salvati">
+  <h2>Индекс Insall–Salvati</h2>
+  <p>На сагиттальной МРТ измерьте <strong>Lₜ</strong> по заднему краю связки надколенника от нижнего полюса до прикрепления к бугристости большеберцовой кости. <strong>Lₚ</strong> — максимальная костная длина надколенника от полюса до полюса. Если обе длины лучше видны на разных сагиттальных срезах, измерьте каждую на подходящем срезе.</p>
+  <form id="insall-form" novalidate>
+    <p class="patella-formula">Индекс = Lₜ ÷ Lₚ</p>
+    <div class="patella-inputs">
+      <label for="tendon-length">Связка Lₜ, мм<input id="tendon-length" name="tendon" inputmode="decimal" placeholder="Например, 48" autocomplete="off" required></label>
+      <label for="patellar-length">Надколенник Lₚ, мм<input id="patellar-length" name="patella" inputmode="decimal" placeholder="Например, 44" autocomplete="off" required></label>
+    </div>
+    <label for="interpretation">Референс для интерпретации</label>
+    <select id="interpretation">
+      <option value="classic">Классический ориентир 0,80–1,20</option>
+      <option value="mri">МР-выборка Shabshin et al. 0,74–1,50</option>
+      <option value="none">Только индекс</option>
+    </select>
+    <p class="patella-small">Референсы зависят от метода и популяции. При сравнении в динамике используйте тот же способ измерения и сопоставимую укладку.</p>
+    <div class="patella-actions"><button type="submit">Рассчитать</button><button type="reset">Сбросить</button></div>
+    <output id="insall-result" for="tendon-length patellar-length interpretation" aria-live="polite"></output>
+  </form>
+
+  <div class="patella-grid patella-measure">
+    <figure>
+      <img src="patella-atlas/insall-schema.svg" width="270" height="245" alt="Сагиттальная схема. Lp соединяет полюса надколенника. Lt проходит от нижнего полюса к бугристости большеберцовой кости.">
+      <figcaption>Сагиттальная схема измерения</figcaption>
+    </figure>
+    <figure>
+      <a href="patella-atlas/insall-salvati.jpg"><img src="patella-atlas/insall-salvati.jpg" width="238" height="287" alt="Сагиттальная МРТ с линиями ap от полюса до полюса надколенника и at от нижнего полюса до большеберцовой кости."></a>
+      <figcaption>Реальная МРТ. ap = Lₚ, at = Lₜ. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11953148/#Fig1">Heiß et al., рис. 1A</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · выделена панель A.</figcaption>
+    </figure>
+  </div>
+  <a href="knee-mri.html?series=653-contraste_dp&amp;frame=61">Открыть сагиттальный контрольный срез атласа ↗</a>
+</section>
+
+<section id="wiberg">
+  <h2>Форма надколенника по Wiberg</h2>
+  <p>На аксиальном срезе через максимальную ширину суставной части надколенника сравните медиальную и латеральную фасетки с обеих сторон от гребня. Тип описывает форму фасеток. Блок бедренной кости, наклон надколенника и состояние хряща оценивают отдельно.</p>
+  <div class="patella-grid">
+    <article><h3>Тип I</h3><p>Фасетки близки по ширине, обе слегка вогнуты.</p>
+      <img src="patella-atlas/wiberg-i.svg" width="245" height="118" alt="Схема Wiberg I. Две почти равные вогнутые фасетки.">
+      <figure><a href="patella-atlas/wiberg-i.jpg"><img src="patella-atlas/wiberg-i.jpg" loading="lazy" alt="Аксиальная МРТ Wiberg I"></a><figcaption>Аксиальная PD · панель A</figcaption></figure>
+    </article>
+    <article><h3>Тип II</h3><p>Медиальная фасетка меньше латеральной. Она плоская или слегка вогнута.</p>
+      <img src="patella-atlas/wiberg-ii.svg" width="245" height="118" alt="Схема Wiberg II. Медиальная фасетка короче латеральной.">
+      <figure><a href="patella-atlas/wiberg-ii.jpg"><img src="patella-atlas/wiberg-ii.jpg" loading="lazy" alt="Аксиальная МРТ Wiberg II"></a><figcaption>Аксиальная PD · панель B</figcaption></figure>
+    </article>
+    <article><h3>Тип III</h3><p>Медиальная фасетка резко уменьшена, крутая и часто выпуклая.</p>
+      <img src="patella-atlas/wiberg-iii.svg" width="245" height="118" alt="Схема Wiberg III. Короткая выпуклая медиальная фасетка.">
+      <figure><a href="patella-atlas/wiberg-iii.jpg"><img src="patella-atlas/wiberg-iii.jpg" loading="lazy" alt="Аксиальная МРТ Wiberg III"></a><figcaption>Аксиальная PD · панель C</figcaption></figure>
+    </article>
+  </div>
+  <p class="patella-small">МРТ <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9946904/">Atay et al., рис. 3</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · отдельные панели.</p>
+</section>
+
+<section id="saupe">
+  <h2>Patella bipartita по Saupe</h2>
+  <p>Тип определяют по положению добавочного фрагмента. Проследите синхондроз на соседних срезах, оцените кортикальные края, костномозговой сигнал по обе стороны и передний разгибательный аппарат.</p>
+  <div class="patella-grid">
+    <article><h3>Тип I · нижний полюс</h3><p>У детей и подростков сопоставьте с болезнью Синдинга–Ларсена–Йоханссона. После острой травмы проверьте хрящевой отрыв нижнего полюса (sleeve fracture) и целость разгибательного аппарата.</p>
+      <img src="patella-atlas/saupe-i.svg" width="245" height="145" alt="Схема Saupe I. Фрагмент у нижнего полюса.">
+      <figure><a href="patella-atlas/saupe-i.jpg"><img src="patella-atlas/saupe-i.jpg" loading="lazy" alt="Сагиттальная МРТ с фрагментом у нижнего полюса"></a><figcaption>Сагиттальная T2. Положение соответствует типу I. В публикации возможны две трактовки: patella bipartita и болезнь Синдинга–Ларсена–Йоханссона. <a href="https://doi.org/10.1590/0100-3984.2017.0147">Vaz и Trippia, рис. 10</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a> · уменьшено. Другой опубликованный случай типа I: <a href="https://www.sciencedirect.com/science/article/pii/S0720048X09006275">O’Brien et al., рис. 3A–B</a>.</figcaption></figure>
+    </article>
+    <article><h3>Тип II · латеральный край</h3><p>Фрагмент лежит вдоль латерального края. При травме сопоставьте с вертикальным переломом латеральной фасетки.</p>
+      <img src="patella-atlas/saupe-ii.svg" width="245" height="145" alt="Схема Saupe II. Фрагмент у латерального края.">
+      <figure><a href="patella-atlas/saupe-ii.jpg"><img src="patella-atlas/saupe-ii.jpg" loading="lazy" alt="Корональная T1 МРТ с фрагментом у латерального края"></a><figcaption>Корональная T1 · панель A.</figcaption></figure>
+    </article>
+    <article><h3>Тип III · верхнелатеральный полюс</h3><p>Типичная локализация. При подозрении на симптомную форму ищите отёк у синхондроза и сопоставляйте с локальной болезненностью.</p>
+      <img src="patella-atlas/saupe-iii.svg" width="245" height="145" alt="Схема Saupe III. Фрагмент у верхнелатерального полюса.">
+      <figure><a href="patella-atlas/saupe-iii.jpg"><img src="patella-atlas/saupe-iii.jpg" loading="lazy" alt="Корональная T1 МРТ с фрагментом у верхнелатерального полюса"></a><figcaption>Корональная T1 · панель B.</figcaption></figure>
+    </article>
+  </div>
+  <p class="patella-small">Типы II и III на МРТ <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9946904/">Atay et al., рис. 2</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · отдельные панели.</p>
+</section>
+
+<section id="differential">
+  <h2>Случайная находка, симптомная форма и перелом</h2>
+  <dl class="patella-differential">
+    <dt>Случайная patella bipartita</dt><dd>Типичная локализация, ровные кортикальные края, без реактивного костномозгового отёка. Сигнал жидкости в щели может встречаться без симптомов.</dd>
+    <dt>Потенциально симптомная patella bipartita</dt><dd>Отёк фрагмента и/или прилежащего надколенника у синхондроза. Сопоставьте с точкой болезненности, недавней нагрузкой или травмой и альтернативными источниками боли.</dd>
+    <dt>Травматическое расхождение синхондроза</dt><dd>После травмы фрагмент с кортикальными краями может сместиться. Оцените расхождение, целость сухожилия четырёхглавой мышцы и связки надколенника, удерживатели. При наличии сравните с прежними снимками.</dd>
+    <dt>Острый перелом надколенника</dt><dd>Ищите нерегулярную линию с нарушением кортикального контура, отёк, суставную ступеньку или диастаз, выпот и повреждение разгибательного аппарата. При сомнении сопоставьте с рентгенограммами или КТ.</dd>
+  </dl>
+  <div class="patella-grid patella-cases">
+    <figure><a href="patella-atlas/incidental.jpg"><img src="patella-atlas/incidental.jpg" loading="lazy" alt="Аксиальная и корональная МРТ случайной patella bipartita"></a><figcaption>Случайная находка. Фрагмент у верхнелатерального полюса без реактивного отёка. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5265199/#Fig11">Jarraya et al., рис. 11C–D</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · выделены МР-панели.</figcaption></figure>
+    <figure><a href="patella-atlas/symptomatic.jpg"><img src="patella-atlas/symptomatic.jpg" loading="lazy" alt="МРТ в трёх плоскостях с отёком добавочного фрагмента"></a><figcaption>Симптомный случай. Стрелки показывают отёк добавочного фрагмента. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9946904/">Atay et al., рис. 1</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</figcaption></figure>
+    <figure><a href="patella-atlas/diastasis.jpg"><img src="patella-atlas/diastasis.jpg" loading="lazy" alt="Рентгенограммы и сагиттальная МРТ травматического расхождения patella bipartita"></a><figcaption>Травматическое расхождение. Сравнение с исходной рентгенограммой. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5265199/#Fig12">Jarraya et al., рис. 12</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption></figure>
+    <figure><a href="patella-atlas/fracture.jpg"><img src="patella-atlas/fracture.jpg" loading="lazy" alt="Схема, рентгенограмма и сагиттальная и корональная МРТ звёздчатого перелома"></a><figcaption>Острый звёздчатый перелом. Линии в теле надколенника видны на сагиттальной и корональной PD FS (C, D). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5265199/#Fig6">Jarraya et al., рис. 6</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption></figure>
+  </div>
+</section>
+<details class="patella-references">
+  <summary>Методика и источники</summary>
+  <ul>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11953148/">Heiß et al. MRI analysis of the physiological patellofemoral joint morphology of adult knees.</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/15221214/">Shabshin et al. MRI criteria for patella alta and baja.</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13139256/">Guide to lower extremity radiologic measurements: part 2 knee.</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9946904/">Atay et al. The Effect of Patellofemoral Maltracking and Patella Type on Symptomatic Bipartite Patella.</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5265199/">Jarraya et al. Imaging of patellar fractures.</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/19954912/">O’Brien et al. Magnetic resonance imaging features of asymptomatic bipartite patella.</a></li>
+  </ul>
+</details>
+</main>
+<script src="patella-atlas.js" defer></script>
+</body>
+</html>
