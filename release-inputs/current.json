@@ -162,7 +162,11 @@
     "female-case-schemes.css",
     "pelvic-nodes.js",
     "pelvic-nodes.css",
-    "pelvic-nodes.json"
+    "pelvic-nodes.json",
+    "female-pelvis-clinical.html",
+    "female-pelvis-clinical.js",
+    "female-pelvis-clinical-data.js",
+    "female-pelvis-clinical-links.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

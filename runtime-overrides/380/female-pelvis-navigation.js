@@ -3,7 +3,7 @@ export const femalePelvisGroups = [
   {
     title: 'Матка и придатки',
     description: 'O-RADS MRI, эндометриоз, аденомиоз, миомы и аномалии развития',
-    urls: ['orads-mri.html', 'endometriosis.html', 'adenomyosis.html', 'fibroids.html', 'mullerian-anomalies.html'],
+    urls: ['orads-mri.html', 'endometriosis.html', 'adenomyosis.html', 'fibroids.html', 'mullerian-anomalies.html', 'female-pelvis-clinical.html#cysts'],
   },
   {
     title: 'Онкогинекология',

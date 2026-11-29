@@ -1397,6 +1397,14 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
+        "title": "Кисты влагалища и парауретральной области",
+        "description": "Гартнер, Бартолини, Скин и дивертикул уретры",
+        "url": "female-pelvis-clinical.html#cysts",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/female-pelvis-mri.webp",
+        "contentKind": "clinical"
+      },
+      {
         "title": "Пролапс тазовых органов у женщин",
         "description": "Три компартмента · PCL / H / M · ректоцеле · МР-дефекография",
         "url": "pelvic-prolapse.html",
