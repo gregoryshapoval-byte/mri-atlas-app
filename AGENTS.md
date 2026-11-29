@@ -1,6 +1,6 @@
-# Актуально: MRIAtlas 3.80 / 280
+# Актуально: MRIAtlas 3.81 / 281
 
-Сначала START-HERE.md. Основа — закреплённый APK 3.78 из release-inputs/current.json. tools/prepare_runtime.py извлекает проверенные ресурсы в build/runtime-assets/. Новые исходные правки регистрировать в runtime-overrides/378/ и release-inputs/current.json. Исторические app/src/main/assets и старые генераторы для текущей сборки не использовать. Сохранять базовый релиз и резервную копию ключа. После задачи обновлять короткую точку продолжения. Для загрузки использовать GITHUB-UPLOAD.md.
+Сначала START-HERE.md. Основа — закреплённый APK 3.80 из release-inputs/current.json. tools/prepare_runtime.py извлекает проверенные ресурсы в build/runtime-assets/. Новые исходные правки регистрировать в runtime-overrides/380/ и release-inputs/current.json. Исторические app/src/main/assets и старые генераторы для текущей сборки не использовать. Сохранять базовый релиз и резервную копию ключа. После задачи обновлять короткую точку продолжения. Для загрузки использовать GITHUB-UPLOAD.md.
 
 Ниже сохранены исторические инструкции. При расхождении версии действуют этот блок и START-HERE.md.
 

@@ -1,6 +1,6 @@
-# Актуальные входы сборки 3.79
+# Актуальные входы сборки 3.81
 
-В main сохраняются зарегистрированные правки в runtime-overrides/378/, release-inputs/current.json, release-inputs/search-routes.json и инструменты проверки. Опись рассчитывается из закреплённого APK 3.78. build/runtime-assets — производный результат; старое app/src/main/assets не обновлять историческими генераторами. Не загружать повторно неизменённые снимки. APK — только в Releases. Архивы базы и ключа сохранять. Версия — app/build.gradle, проверяемая против current.json. Оба current workflows запускаются вручную. Подробности — START-HERE.md.
+В main сохраняются зарегистрированные правки в runtime-overrides/380/, release-inputs/current.json, release-inputs/search-routes.json и инструменты проверки. Опись рассчитывается из закреплённого APK 3.80. build/runtime-assets — производный результат; старое app/src/main/assets не обновлять историческими генераторами. Не загружать повторно неизменённые снимки. APK — только в Releases. Архивы базы и ключа сохранять. Версия — app/build.gradle, проверяемая против current.json. Оба current workflows запускаются вручную. Подробности — START-HERE.md.
 
 ## Порядок сохранения
 
