@@ -1306,6 +1306,14 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
+        "title": "Мужская уретра и периуретральные ткани",
+        "description": "Стриктуры · после травмы и операции · абсцесс · реальные МРТ",
+        "url": "male-urethra.html",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "pelvis-clinical/urethral-anastomosis.jpg",
+        "contentKind": "clinical"
+      },
+      {
         "title": "Пресакральные образования",
         "description": "Ретроректальные кисты · менингоцеле · источник · DWI · усиление",
         "url": "presacral-masses.html",

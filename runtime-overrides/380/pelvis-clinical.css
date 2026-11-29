@@ -1,0 +1,33 @@
+:root {
+  color-scheme: dark;
+  background: #0d1720;
+  color: #e3edf3;
+  font: 16px/1.55 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header, main { width: min(100%, 1050px); margin: auto; padding: 16px; }
+header { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+a { color: #8bdfd3; }
+h1 { font-size: clamp(1.65rem, 5vw, 2.45rem); line-height: 1.15; margin: 0 0 0.65em; }
+h2, h3 { line-height: 1.25; }
+nav { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0; }
+nav a { background: #17303a; border: 1px solid #33535b; border-radius: 8px; padding: 6px 10px; }
+.clinicalTopic { margin: 24px 0; scroll-margin: 12px; }
+.clinicalGallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.clinicalExample, .practice { margin: 0; background: #172731; border: 1px solid #32505b; border-radius: 12px; padding: 14px; min-width: 0; }
+.clinicalExample h3 { margin: 0 0 10px; }
+.series, .field, .source { color: #c6d7df; font-size: 0.92rem; }
+figure { margin: 10px 0; }
+figure button { border: 0; border-radius: 8px; background: #0a1118; padding: 5px; width: 100%; cursor: zoom-in; }
+img { display: block; width: 100%; height: auto; }
+.practice { margin: 16px 0; }
+.practice h2 { margin-top: 0; }
+dialog { width: min(95vw,900px); max-height: 95dvh; background: #0d1720; color: #e3edf3; border: 1px solid #53717c; border-radius: 10px; }
+dialog::backdrop { background: #000b; }
+dialog img.enlarged { width: 180%; max-width: none; }
+dialog button { font: inherit; padding: 7px 12px; cursor: pointer; }
+@media (max-width: 650px) {
+  .clinicalGallery { grid-template-columns: 1fr; }
+  header, main { padding: 12px; }
+}

@@ -29,8 +29,8 @@ const clean=s=>s.replace(/<script\b[\s\S]*?<\/script>/gi,' ').replace(/<style\b[
 const additions=[];
 for(const row of routes.additions){
  if (Object.hasOwn(row, 'text')) {
-  const {url, title, kind, area, text} = row;
-  additions.push({id:url,url,title,kind,area,text});
+  const {url, title, kind, area, text, aliases} = row;
+  additions.push({id:url,url,title,kind,area,text,...(aliases?.length?{aliases}:{})});
   continue;
  }
  const html=fs.readFileSync(path.join(root,row.source),'utf8');const marker='id="'+row.sourceAnchor+'"';const start=html.indexOf(marker),end=html.indexOf('</details>',start);

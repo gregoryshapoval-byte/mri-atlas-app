@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Диагностические сравнения простаты · MRI Atlas</title>
+  <link rel="stylesheet" href="pelvis-clinical.css">
+</head>
+<body data-pelvis-page="comparisons">
+<header><a href="prostate-cancer.html">‹ PI-RADS</a></header>
+<main>
+  <h1>Диагностические сравнения простаты</h1>
+  <p>Изображения сгруппированы по вопросу, который нужно решить на МРТ. В каждой группе указаны серии, морфология или наблюдение из публикации.</p>
+  <p><a href="prostate-recurrence.html">Калькулятор PI-RR</a> · <a href="prostate-adt.html">Простата на фоне гормонотерапии</a></p>
+  <nav id="clinicalSections" aria-label="Темы"></nav>
+  <div id="clinicalCases"></div>
+
+</main>
+<dialog id="caseZoom" aria-label="Увеличенное изображение">
+  <form method="dialog"><button>Закрыть</button> <button type="button" id="zoomToggle" aria-pressed="false">Увеличить</button></form>
+  <p></p>
+  <img alt="">
+</dialog>
+<script type="module" src="pelvis-clinical.js"></script>
+</body>
+</html>
