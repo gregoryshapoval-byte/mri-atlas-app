@@ -21,3 +21,14 @@ if (new URLSearchParams(location.search).get('pelvisOrigin') === 'male') {
     }
   });
 }
+
+if (new URLSearchParams(location.search).get('pelvisOrigin') === 'female' ||
+    /\/(female-pelvis-mri|orads-mri|endometriosis|adenomyosis|fibroids(?:-model)?|mullerian-anomalies|cervical-cancer|endometrial-cancer|pelvic-prolapse)\.html$/.test(location.pathname)) {
+  import('./female-pelvis-navigation.js').then(({setFemalePelvisBreadcrumbs}) => {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setFemalePelvisBreadcrumbs, {once:true});
+    } else {
+      setFemalePelvisBreadcrumbs();
+    }
+  });
+}

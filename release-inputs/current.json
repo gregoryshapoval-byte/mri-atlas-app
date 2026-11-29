@@ -55,7 +55,15 @@
     "male-pelvis-mri.html",
     "male-pelvis-mri.js",
     "personal252.js",
-    "regions.js"
+    "regions.js",
+    "perianal-clinical-links.js",
+    "rectal-post-scenarios.js",
+    "female-pelvis-mri.html",
+    "ovary280-score.js",
+    "endometriosis-cases.js",
+    "ovary280.js",
+    "uterine281.js",
+    "brain-labels.js"
   ],
   "generated": [
     "app-version-data.js",
@@ -147,7 +155,14 @@
     "shoulder381/latarjet-3-6.jpg",
     "shoulder381/retear-muscles.jpg",
     "shoulder381/retear-two-planes.jpg",
-    "male-pelvis-navigation.js"
+    "male-pelvis-navigation.js",
+    "female-pelvis-navigation.js",
+    "female-pelvis-landmarks.js",
+    "female-case-schemes.js",
+    "female-case-schemes.css",
+    "pelvic-nodes.js",
+    "pelvic-nodes.css",
+    "pelvic-nodes.json"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

@@ -39,10 +39,10 @@ export const clinicalFistulaLinks = {
   },
 };
 
-const clinicalOrigin = new URLSearchParams(location.search).get('pelvisOrigin') === 'male';
+const clinicalOrigin = new URLSearchParams(location.search).get('pelvisOrigin');
 function queryUrl(page,parameters,hash='') {
   const query = new URLSearchParams(parameters);
-  if(clinicalOrigin)query.set('pelvisOrigin','male');
+  if(['male','female'].includes(clinicalOrigin))query.set('pelvisOrigin',clinicalOrigin);
   return page+'?'+query+hash;
 }
 

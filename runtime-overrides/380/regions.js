@@ -1,3 +1,4 @@
+import {femalePelvisGroups,withFemalePelvisOrigin} from './female-pelvis-navigation.js';
 import {malePelvisGroups,withMalePelvisOrigin} from './male-pelvis-navigation.js';
 import {photoEntry268} from './labrum-entry268.js';
 import {regions} from './anatomy-regions.js';
@@ -93,14 +94,17 @@ const menuExtras = [
   ['Имитаторы опухолей', 'Абсцесс, демиелинизация, ишемия, кровь и сосуды', 'brain-mimics331.html', 'menu-art/brain.webp'],
   ['Галерея опухолей', 'Опубликованные изображения по типам опухолей', 'brain-tumor-cases.html', 'neuro302/gallery-icon.svg']
 ].map(([title, description, url, thumb]) => ({ title, description, url, thumb, type: 'Клинический модуль' }));
-const groupedMenu = area === 'brain' ? brainGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : null;
+const groupedMenu = area === 'brain' ? brainGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : null;
 const groupedItems = r ? [...new Map([...r.items, ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()] : [];
 const openGroups = new Set();
 
 function brainRow(tag, {title, description, thumb, url}) {
   const row = document.createElement(tag);
   row.className = 'brainRow';
-  if (url) row.href = area === 'male-pelvis' ? withMalePelvisOrigin(url) : url;
+  if (url) {
+    row.href = area === 'male-pelvis' ? withMalePelvisOrigin(url) :
+      area === 'female-pelvis' ? withFemalePelvisOrigin(url) : url;
+  }
   const icon = document.createElement('img');
   icon.src = thumb;
   icon.alt = '';
@@ -109,7 +113,7 @@ function brainRow(tag, {title, description, thumb, url}) {
   text.className = 'brainRowText';
   const label = document.createElement('span');
   label.className = 'brainRowTitle';
-  label.textContent = title;
+  label.textContent = area === 'female-pelvis' && url === 'perianal-mri.html' ? 'Перианальная анатомия · мужская серия для сравнения' : title;
   const subtitle = document.createElement('span');
   subtitle.className = 'brainRowDescription';
   subtitle.textContent = description;

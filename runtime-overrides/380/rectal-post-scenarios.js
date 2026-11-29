@@ -1,3 +1,4 @@
+import {withFemalePelvisOrigin} from './female-pelvis-navigation.js';
 import {withMalePelvisOrigin} from './male-pelvis-navigation.js';
 import {newCases} from './rectal-post-data.js';
 import {cases as stagingCases} from './rectal-cases-data.js';
@@ -44,7 +45,9 @@ if (scenario) {
   const anatomy = document.createElement('a');
   const [anatomyTitle, anatomyUrl] = scenario.anatomy;
   anatomy.textContent = anatomyTitle;
-  anatomy.href = params.get('pelvisOrigin') === 'male' ? withMalePelvisOrigin(anatomyUrl) : anatomyUrl;
+  const origin = params.get('pelvisOrigin');
+  anatomy.href = origin === 'male' ? withMalePelvisOrigin(anatomyUrl) :
+    origin === 'female' ? withFemalePelvisOrigin(anatomyUrl) : anatomyUrl;
   note.append(' ',anatomy);
   for (const id of scenario.ids) select.add(new Option(titleById.get(id), id));
   const directCase = params.get('postCase');
