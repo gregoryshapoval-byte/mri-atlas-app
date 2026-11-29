@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
+import {renderShoulderOnDemand} from './shoulder-render.js';
 const $=s=>document.querySelector(s), host=$('#canvas');
 const scene=new T.Scene();scene.background=new T.Color('#111a22');scene.fog=new T.Fog('#e8efeb',18,40);
 let renderer;try{renderer=new T.WebGLRenderer({antialias:true,alpha:false});}catch(e){$('#failure').hidden=false;throw e;}
@@ -75,22 +76,42 @@ bi:{name:'Синовиальное влагалище длинной голов�
 supra:{name:'Надакромиальная',type:'Дополнительная / вариабельная сумка',where:'Поверх акромиона, в поверхностных мягких тканях; не под акромионом.',mri:'Оцени поверхностную жидкость на коронарных и сагиттальных срезах.',note:'Редко фигурирует в рутинных описаниях. Не принимай ганглион над акромиально-ключичным суставом за надакромиальную сумку только по близости.'},
 cc:{name:'Клювовидно-ключичная область',type:'Вариабельные сумки · обобщённая метка',where:'В области клювовидно-ключичного связочного комплекса между клювовидным отростком и ключицей.',mri:'Сопоставляй коронарные и сагиттальные срезы с ходом трапециевидной и конической связок.',note:'В литературе описывают несколько мелких сумок этой области. Один цветной объект здесь обозначает область их возможного расположения, а не универсальную единственную полость.'}}
 const referenceFrames={"sasd": "shoulder-mri.html?series=658-contraste_dp&frame=99&structure=143101", "sc": "shoulder-mri.html?series=656-contraste_dp&frame=15&structure=143102", "ss": "shoulder-mri.html?series=656-contraste_dp&frame=16&structure=143103", "ax": "shoulder-mri.html?series=658-contraste_dp&frame=97&structure=143201", "bi": "shoulder-mri.html?series=656-contraste_dp&frame=17&structure=144103"};
-function select(id){selected=id;document.querySelectorAll('.structure').forEach(b=>b.classList.toggle('active',b.dataset.id===id));let d=data[id];$('#detail').innerHTML=`<span class="kicker">${d.type}</span><h2>${d.name}</h2><p><b>Где находится</b><br>${d.where}</p><p><b>МР-ориентир</b><br>${d.mri}</p><p>${d.note}</p>`;if(referenceFrames[id]){const link=document.createElement('a');link.href=referenceFrames[id];link.textContent='Открыть контрольный МР-срез →';$('#detail').append(link);}surfaces.forEach(m=>{m.material.emissive.set(m.userData.id===id?colors[id]:'#000000');m.material.emissiveIntensity=m.userData.id===id?.2:0;m.material.opacity=m.userData.id===id?.97:.64});if(isolated){Object.keys(data).forEach(k=>groups[k].visible=k===id)}groups[id].visible=true;}
+function select(id){selected=id;document.querySelectorAll('.structure').forEach(b=>b.classList.toggle('active',b.dataset.id===id));let d=data[id];$('#detail').innerHTML=`<span class="kicker">${d.type}</span><h2>${d.name}</h2><p><b>Где находится</b><br>${d.where}</p><p><b>МР-ориентир</b><br>${d.mri}</p><p>${d.note}</p>`;if(referenceFrames[id]){const link=document.createElement('a');link.href=referenceFrames[id];link.textContent='Открыть контрольный МР-срез →';$('#detail').append(link);}surfaces.forEach(m=>{m.material.emissive.set(m.userData.id===id?colors[id]:'#000000');m.material.emissiveIntensity=m.userData.id===id?.2:0;m.material.opacity=m.userData.id===id?.97:.64});if(isolated){Object.keys(data).forEach(k=>groups[k].visible=k===id)}groups[id].visible=true;invalidate();}
 for(const [id,d]of Object.entries(data)){let b=document.createElement('button');b.className='structure';b.dataset.id=id;b.innerHTML=`<span class="dot" style="background:${colors[id]}"></span><span><strong>${d.name}</strong><small>${d.type}</small></span>`;b.onclick=()=>select(id);$(id==='supra'||id==='cc'?'#rare-list':'#list').appendChild(b)}
 const layerNames={bones:'Кости и суставные поверхности',cuff:'Вращательная манжета',deltoid:'Дельтовидная мышца',ligaments:'Связки и сухожилие бицепса',capsule:'Суставная капсула'};
-for(const[id,name]of Object.entries(layerNames)){let l=document.createElement('label');l.className='switch';let inp=document.createElement('input');inp.type='checkbox';inp.checked=groups[id].visible;inp.onchange=()=>groups[id].visible=inp.checked;l.append(inp,document.createTextNode(name));$('#layer-list').appendChild(l)}
-$('#opacity').oninput=e=>{let v=+e.target.value/100;$('#opacity-val').value=e.target.value+'%';groups.cuff.traverse(o=>{if(o.isMesh){o.material.opacity=v;o.material.transparent=true;o.material.depthWrite=false}});groups.deltoid.traverse(o=>{if(o.isMesh)o.material.opacity=v*.5})};
-$('#rare').onchange=e=>{$('#rare-list').hidden=!e.target.checked;groups.supra.visible=groups.cc.visible=e.target.checked;if(!e.target.checked&&['supra','cc'].includes(selected))select('sasd')};
-$('#isolate').onclick=()=>{isolated=true;select(selected)};$('#showall').onclick=()=>{isolated=false;Object.keys(data).forEach(k=>groups[k].visible=['cc','supra'].includes(k)?$('#rare').checked:true)};
+for(const[id,name]of Object.entries(layerNames)){let l=document.createElement('label');l.className='switch';let inp=document.createElement('input');inp.type='checkbox';inp.checked=groups[id].visible;inp.onchange=()=>{groups[id].visible=inp.checked;invalidate()};l.append(inp,document.createTextNode(name));$('#layer-list').appendChild(l)}
+$('#opacity').oninput=e=>{let v=+e.target.value/100;$('#opacity-val').value=e.target.value+'%';groups.cuff.traverse(o=>{if(o.isMesh){o.material.opacity=v;o.material.transparent=true;o.material.depthWrite=false}});groups.deltoid.traverse(o=>{if(o.isMesh)o.material.opacity=v*.5});invalidate()};
+$('#rare').onchange=e=>{$('#rare-list').hidden=!e.target.checked;groups.supra.visible=groups.cc.visible=e.target.checked;if(!e.target.checked&&['supra','cc'].includes(selected))select('sasd');invalidate()};
+$('#isolate').onclick=()=>{isolated=true;select(selected)};$('#showall').onclick=()=>{isolated=false;Object.keys(data).forEach(k=>groups[k].visible=['cc','supra'].includes(k)?$('#rare').checked:true);invalidate()};
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.hidden=t.id!==b.dataset.tab);document.querySelectorAll('[data-tab]').forEach(t=>t.classList.toggle('active',t===b))};
 const presets={front:[0,0,10],back:[0,0,-10],side:[10,0,0],top:[.01,10,.001]};const viewNames={front:'Спереди · коронарные отношения',back:'Сзади',side:'Сбоку · сагиттальные отношения',top:'Сверху · аксиальные отношения'};
-for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{control.target.set(-.3,-.6,0);camera.position.copy(control.target).add(V(presets[b.dataset.view]));camera.up.set(0,1,0);control.update();$('#orientation').textContent='Правое плечо · '+viewNames[b.dataset.view]};
-$('#spin').onchange=e=>control.autoRotate=e.target.checked;
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{control.target.set(-.3,-.6,0);camera.position.copy(control.target).add(V(presets[b.dataset.view]));camera.up.set(0,1,0);control.update();invalidate();$('#orientation').textContent='Правое плечо · '+viewNames[b.dataset.view]};
+$('#spin').onchange=e=>{control.autoRotate=e.target.checked;invalidate()};
+$('#names').onchange=()=>invalidate();
 $('#reset').onclick=()=>{camera.position.set(6,3,10);control.target.set(-.3,-.6,0);control.autoRotate=false;$('#spin').checked=false;$('#cut').value='none';applyCut();$('#orientation').textContent='Правое плечо · передний косой вид';control.update()};
-const plane=new T.Plane(new T.Vector3(0,0,-1),0);function applyCut(){let mode=$('#cut').value;plane.normal.set(...({cor:[0,0,-1],ax:[0,-1,0],sag:[-1,0,0]}[mode]||[0,0,-1]));plane.constant=+$('#cutpos').value;renderer.clippingPlanes=mode==='none'?[]:[plane]}$('#cut').onchange=applyCut;$('#cutpos').oninput=applyCut;
+const plane=new T.Plane(new T.Vector3(0,0,-1),0);function applyCut(){let mode=$('#cut').value;plane.normal.set(...({cor:[0,0,-1],ax:[0,-1,0],sag:[-1,0,0]}[mode]||[0,0,-1]));plane.constant=+$('#cutpos').value;renderer.clippingPlanes=mode==='none'?[]:[plane];invalidate()}$('#cut').onchange=applyCut;$('#cutpos').oninput=applyCut;
 $('#help').onclick=()=>$('#guide').showModal();
 function label(text,p,g){const e=document.createElement('span');e.className='label';e.textContent=text;$('#labels').appendChild(e);labels.push({e,p:V(p),g})}
 label('Акромион',[1.1,1.88,-.18],'bones');label('Клювовидный отросток',[.04,1.17,1.4],'bones');label('Ключица',[-1.8,1.94,1.05],'bones');label('Лопатка',[-2.65,-1.4,-1],'bones');label('Плечевая кость',[1.5,-2.8,.1],'bones');
 const ray=new T.Raycaster(),pointer=new T.Vector2();let start;renderer.domElement.addEventListener('pointerdown',e=>start=[e.clientX,e.clientY]);renderer.domElement.addEventListener('pointerup',e=>{if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>5)return;const rect=host.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);let hit=ray.intersectObjects(surfaces.filter(o=>o.parent.visible)).find(h=>!renderer.clippingPlanes.length||plane.distanceToPoint(h.point)>=0);if(hit)select(hit.object.userData.id)});
-function resize(){let w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}new ResizeObserver(resize).observe(host);resize();select(Object.hasOwn(data,new URLSearchParams(location.search).get('structure'))?new URLSearchParams(location.search).get('structure'):'sasd');
-function tick(){requestAnimationFrame(tick);control.update();renderer.render(scene,camera);for(const l of labels){const p=l.p.clone().project(camera);l.e.style.display=$('#names').checked&&groups[l.g].visible&&p.z<1&&p.z>-1?'':'none';l.e.style.left=(p.x*.5+.5)*host.clientWidth+'px';l.e.style.top=(-p.y*.5+.5)*host.clientHeight+'px'}}tick();
+const showNames=$('#names'), projected=new T.Vector3();
+const invalidate=renderShoulderOnDemand(host,control,()=>{
+  renderer.render(scene,camera);
+  const width=host.clientWidth,height=host.clientHeight;
+  for(const label of labels){
+    const point=projected.copy(label.p).project(camera);
+    const visible=showNames.checked&&groups[label.g].visible&&point.z<1&&point.z>-1;
+    label.e.style.display=visible?'':'none';
+    if(!visible)continue;
+    label.e.style.left=(point.x*.5+.5)*width+'px';
+    label.e.style.top=(-point.y*.5+.5)*height+'px';
+  }
+});
+function resize(){
+  const width=host.clientWidth,height=host.clientHeight;
+  if(!width||!height)return;
+  camera.aspect=width/height;camera.updateProjectionMatrix();renderer.setSize(width,height);invalidate();
+}
+new ResizeObserver(resize).observe(host);resize();
+const requestedStructure=new URLSearchParams(location.search).get('structure');
+select(Object.hasOwn(data,requestedStructure)?requestedStructure:'sasd');

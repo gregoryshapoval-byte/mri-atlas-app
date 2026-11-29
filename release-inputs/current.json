@@ -45,6 +45,7 @@
     "shoulder-cuff.js",
     "shoulder-evidence.css",
     "shoulder-evidence.js",
+    "shoulder-render.js",
     "shoulder-visibility-data.js",
     "shoulder-visibility.html",
     "shoulder-visibility.js",

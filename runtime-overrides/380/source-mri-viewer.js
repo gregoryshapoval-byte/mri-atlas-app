@@ -6,7 +6,13 @@ setupViewerPage();
 const $=s=>document.querySelector(s), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const moduleName=document.body.dataset.module;
 let data,annotationData,group=['contrast','vascular'].includes(new URLSearchParams(location.search).get('set'))?new URLSearchParams(location.search).get('set'):'multiplanar',panels=[];
-function save(){try{localStorage.setItem(moduleName+'-view-'+(document.body.dataset.viewRevision||'v1'),JSON.stringify({group,ids:panels.map(p=>p.series.id),indices:panels.map(p=>p.index)}))}catch{}}
+let viewSaveTimer;
+function save(){clearTimeout(viewSaveTimer);viewSaveTimer=undefined;try{localStorage.setItem(moduleName+'-view-'+(document.body.dataset.viewRevision||'v1'),JSON.stringify({group,ids:panels.map(p=>p.series.id),indices:panels.map(p=>p.index)}))}catch{}}
+function saveAfterPaging(){
+ clearTimeout(viewSaveTimer);
+ viewSaveTimer=setTimeout(save,200);
+}
+window.addEventListener('pagehide',()=>{if(viewSaveTimer!==undefined)save()});
 class Viewer{
  constructor(series,index=0){
   this.series=series;this.index=clamp(index,0,series.frames.length-1);this.zoom=1;this.x=0;this.y=0;this.rotation=0;this.flipX=1;this.flipY=1;this.points=new Map();this.applyDefaultView();
@@ -42,10 +48,20 @@ class Viewer{
  }
  neighborFrame(delta){const t=resolveSeriesFrame(data,moduleName,this.series,this.index+delta);return t.series.frames[t.index]}
  move(i,sync=true){
-  this.applyFrame(resolveSeriesFrame(data,moduleName,this.series,i));this.render();
-  if(sync&&$('#link').checked)for(const p of panels)if(p!==this){if(zoneSeries(data,moduleName,this.series).includes(p.series)){p.applyFrame({series:this.series,index:this.index});p.render()}else if(p.series.sourceSeries===this.series.sourceSeries)p.move(this.index,false)}save()
+  this.applyFrame(resolveSeriesFrame(data,moduleName,this.series,i));
+  this.renderFrame();
+  if(sync&&$('#link').checked)for(const p of panels)if(p!==this){
+   if(zoneSeries(data,moduleName,this.series).includes(p.series)){
+    p.applyFrame({series:this.series,index:this.index});p.renderFrame();
+   }else if(p.series.sourceSeries===this.series.sourceSeries)p.move(this.index,false);
+  }
+  saveAfterPaging();
  }
- render(){const n=this.series.frames.length;if(!this.ann)this.img.src=this.series.frames[this.index].src;this.img.alt=`${this.series.title}, кадр ${this.index+1} из ${n}`;this.range.max=n-1;this.range.value=this.index;this.el.querySelector('.status').textContent=this.series.plane;this.el.querySelector('.pageCount').textContent=`${group==='vascular'?'Ракурс':'Кадр'} ${this.index+1} / ${n}`;const position=flowPosition(data,moduleName,this.series,this.index);this.el.querySelector('.prev').disabled=position?position.index===0:this.index===0;this.el.querySelector('.next').disabled=position?position.index===position.total-1:this.index===n-1;this.el.querySelector('.pageCount').title=position?'Сквозной кадр '+(position.index+1)+' из '+position.total:'';this.el.dataset.flowIndex=position?position.index:'';this.ann?.render();this.transform();if(moduleName==='perianal-mri')window.dispatchEvent(new CustomEvent('perianal-view-change'));}
+ renderFrame(){
+  if(this.series===this.renderedSeries&&this.index===this.renderedIndex)return;
+  this.render(this.series===this.renderedSeries);
+ }
+ render(sliceOnly=false){this.renderedSeries=this.series;this.renderedIndex=this.index;const n=this.series.frames.length;if(!this.ann)this.img.src=this.series.frames[this.index].src;this.img.alt=`${this.series.title}, кадр ${this.index+1} из ${n}`;this.range.max=n-1;this.range.value=this.index;this.el.querySelector('.status').textContent=this.series.plane;this.el.querySelector('.pageCount').textContent=`${group==='vascular'?'Ракурс':'Кадр'} ${this.index+1} / ${n}`;const position=flowPosition(data,moduleName,this.series,this.index);this.el.querySelector('.prev').disabled=position?position.index===0:this.index===0;this.el.querySelector('.next').disabled=position?position.index===position.total-1:this.index===n-1;this.el.querySelector('.pageCount').title=position?'Сквозной кадр '+(position.index+1)+' из '+position.total:'';this.el.dataset.flowIndex=position?position.index:'';this.ann?.render(sliceOnly);if(!sliceOnly)this.transform();if(moduleName==='perianal-mri')window.dispatchEvent(new CustomEvent('perianal-view-change'));}
 }
 function build(restore){
  const ss=data.series.filter(s=>s.group===group),count=$('#compare').checked?2:1;for(const p of panels){p.sizeObserver?.disconnect();p.setFullscreen(false)}panels=[];$('#viewers').replaceChildren();$('#viewers').classList.toggle('compare',count===2);
@@ -56,7 +72,17 @@ function build(restore){
 $('#vascular').onclick=()=>{group='vascular';build()};$('#multi').onclick=()=>{group='multiplanar';build()};$('#contrast').onclick=()=>{group='contrast';build()};
 $('#compare').onchange=()=>build({ids:panels.map(p=>p.series.id),indices:panels.map(p=>p.index)});
 $('#link').onchange=()=>{if($('#link').checked&&panels[0])panels[0].move(panels[0].index)};$('#reset').onclick=()=>panels.forEach(p=>p.reset());
-try{const res=await fetch(moduleName+'-data.json');if(!res.ok)throw Error('manifest');data=await res.json();await applySeriesFit(data,moduleName);const labels=await fetch(moduleName+'-labels.json');if(!labels.ok)throw Error('labels');annotationData=await labels.json();if(moduleName==='abdomen-ct')(await import('./abdomen-anatomy.js')).addAbdomenAnatomy(annotationData);if(moduleName==='female-pelvis-mri')await (await import('./female-pelvis-anatomy.js')).addFemalePelvisAnatomy(annotationData);if(moduleName==='hand-mri')await (await import('./hand-anatomy.js')).addHandAnatomy(annotationData);if(['shoulder-mri','knee-mri','foot-mri','wrist-mri','elbow-mri','hip-mri'].includes(moduleName))await (await import('./joint-anatomy.js')).addJointAnatomy(moduleName,annotationData);if(moduleName==='knee-mri')await (await import('./knee-tendons263.js')).addKneeTendons(annotationData);if(moduleName==='knee-mri')(await import('./knee-tendons264.js')).addKneeTendonReview(annotationData);if(moduleName==='knee-mri')(await import('./knee-anatomy-review.js')).addKneeAnatomyReview(annotationData);annotationData.seriesIndex=data.series;if(['hand-mri','wrist-mri','elbow-mri','knee-mri','hip-mri'].includes(moduleName))await (await import('./joint-lines.js')).addJointLines(moduleName,annotationData);if(moduleName==='wrist-mri'){await (await import('./wrist-capitate.js')).addWristCapitate(annotationData);await (await import('./wrist-ligaments.js')).addWristLigaments(annotationData);await (await import('./wrist-review.js')).addWristReview(annotationData);}annotationData.useSourceDefaults=true;annotationData.storageKey||=moduleName+'-anatomy-v1';if(moduleName==='female-pelvis-mri')for(const f of Object.values(annotationData.filters).flat())f.icon='female-pelvis-mri-icons/group-'+f.id+'.png';if(!data.series.some(s=>s.group===group))group=data.series[0].group;let saved;try{saved=JSON.parse(localStorage.getItem(moduleName+'-view-'+(document.body.dataset.viewRevision||'v1')));if(saved?.group!==group)saved=null}catch{}const params=new URLSearchParams(location.search);const seriesParam=params.get('series');const temporalCT=moduleName==='temporal-bone-ct';const legacyFacial=temporalCT&&seriesParam==='cn-vii-reference';const requested=legacyFacial?'cor':seriesParam;const matchingSeries=data.series.find(s=>s.id===requested&&s.group===group);if(matchingSeries){const frame=legacyFacial?74:Number(params.get('frame'));const frameLinks=temporalCT||document.body.hasAttribute('data-frame-links');const index=frameLinks?matchingSeries.frames.findIndex(f=>f.sourceFrame===frame):0;saved={ids:[requested],indices:[Math.max(index,0)]}}build(saved);
+async function readViewerJSON(suffix){
+ const response=await fetch(moduleName+suffix);
+ if(!response.ok)throw Error(suffix);
+ return response.json();
+}
+try{
+ [data,annotationData]=await Promise.all([
+  readViewerJSON('-data.json').then(async manifest=>{await applySeriesFit(manifest,moduleName);return manifest}),
+  readViewerJSON('-labels.json')
+ ]);
+ if(moduleName==='abdomen-ct')(await import('./abdomen-anatomy.js')).addAbdomenAnatomy(annotationData);if(moduleName==='female-pelvis-mri')await (await import('./female-pelvis-anatomy.js')).addFemalePelvisAnatomy(annotationData);if(moduleName==='hand-mri')await (await import('./hand-anatomy.js')).addHandAnatomy(annotationData);if(['shoulder-mri','knee-mri','foot-mri','wrist-mri','elbow-mri','hip-mri'].includes(moduleName))await (await import('./joint-anatomy.js')).addJointAnatomy(moduleName,annotationData);if(moduleName==='knee-mri')await (await import('./knee-tendons263.js')).addKneeTendons(annotationData);if(moduleName==='knee-mri')(await import('./knee-tendons264.js')).addKneeTendonReview(annotationData);if(moduleName==='knee-mri')(await import('./knee-anatomy-review.js')).addKneeAnatomyReview(annotationData);annotationData.seriesIndex=data.series;if(['hand-mri','wrist-mri','elbow-mri','knee-mri','hip-mri'].includes(moduleName))await (await import('./joint-lines.js')).addJointLines(moduleName,annotationData);if(moduleName==='wrist-mri'){await (await import('./wrist-capitate.js')).addWristCapitate(annotationData);await (await import('./wrist-ligaments.js')).addWristLigaments(annotationData);await (await import('./wrist-review.js')).addWristReview(annotationData);}annotationData.useSourceDefaults=true;annotationData.storageKey||=moduleName+'-anatomy-v1';if(moduleName==='female-pelvis-mri')for(const f of Object.values(annotationData.filters).flat())f.icon='female-pelvis-mri-icons/group-'+f.id+'.png';if(!data.series.some(s=>s.group===group))group=data.series[0].group;let saved;try{saved=JSON.parse(localStorage.getItem(moduleName+'-view-'+(document.body.dataset.viewRevision||'v1')));if(saved?.group!==group)saved=null}catch{}const params=new URLSearchParams(location.search);const seriesParam=params.get('series');const temporalCT=moduleName==='temporal-bone-ct';const legacyFacial=temporalCT&&seriesParam==='cn-vii-reference';const requested=legacyFacial?'cor':seriesParam;const matchingSeries=data.series.find(s=>s.id===requested&&s.group===group);if(matchingSeries){const frame=legacyFacial?74:Number(params.get('frame'));const frameLinks=temporalCT||document.body.hasAttribute('data-frame-links');const index=frameLinks?matchingSeries.frames.findIndex(f=>f.sourceFrame===frame):0;saved={ids:[requested],indices:[Math.max(index,0)]}}build(saved);
 if(moduleName==='shoulder-mri'&&matchingSeries&&params.has('structure')){
  const {showShoulderLandmark}=await import('./shoulder-anatomy.js');
  showShoulderLandmark(panels[0].ann, matchingSeries, panels[0].index, Number(params.get('structure')));

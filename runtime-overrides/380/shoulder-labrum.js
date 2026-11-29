@@ -5,12 +5,13 @@ import {cases,labralPoint,labrumParts,labrumMesh,recessClock,recessMRI,recessSou
 import {clockGuide,clockContext,clockReferences,clockSummary} from './labrum-clock170.js';
 import {mriContext,mriAssessment,mriSources} from './labrum-mri169.js';
 import * as T from 'three';import {OrbitControls} from './vendor/OrbitControls.js';
+import {renderShoulderOnDemand} from './shoulder-render.js';
 import {sources,rim,inArc,surfaceMesh,surfacePoint,arcWeight} from './labrum-data.js';
-const $=s=>document.querySelector(s),host=$('#canvas');const requested=new URLSearchParams(location.search).get('lesion');let selected=cases.some(c=>c.id===requested)?requested:'bankart',compare=false,renderDirty=true,headPreference=false,headOverride=null,activeComparison=null;
+const $=s=>document.querySelector(s),host=$('#canvas');const requested=new URLSearchParams(location.search).get('lesion');let selected=cases.some(c=>c.id===requested)?requested:'bankart',compare=false,headPreference=false,headOverride=null,activeComparison=null;
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,.05,120);let renderer;
 try{renderer=new T.WebGLRenderer({antialias:true,alpha:true});}catch(e){$('#failure').hidden=false;throw e;}
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0x000000,0);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;host.append(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.minDistance=3;controls.maxDistance=45;controls.target.set(.2,.2,0);controls.addEventListener('change',()=>renderDirty=true);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.minDistance=3;controls.maxDistance=45;controls.target.set(.2,.2,0);
 scene.add(new T.HemisphereLight(0xd6edff,0x343b41,2.4));for(const[p,intensity]of [[[10,8,-6],3],[[-6,4,8],2]]){const l=new T.DirectionalLight(0xffffff,intensity);l.position.set(...p);scene.add(l)}
 const model=new T.Group(),clockGroup=new T.Group(),headGroup=new T.Group();scene.add(model,clockGroup,headGroup);
 const mat=(color,opacity=1)=>new T.MeshStandardMaterial({color,roughness:.5,metalness:.025,side:T.DoubleSide,transparent:opacity<1,opacity,depthWrite:opacity>=1});
@@ -25,7 +26,7 @@ const clockLabels=[];for(let h=1;h<=12;h++){const line=new T.Line(new T.BufferGe
 const leaderSVG=document.createElementNS('http://www.w3.org/2000/svg','svg');leaderSVG.classList.add('labelLeaders');$('#anatomyLabels').append(leaderSVG);
 const anatomyLabels=[];function label(name,point,priority=false){const el=document.createElement('span');el.className='anatomyLabel';el.textContent=name;$('#anatomyLabels').append(el);anatomyLabels.push({el,name,priority,width:el.offsetWidth,point:new T.Vector3(...point)})}
 let current=cases.find(c=>c.id===selected);
-function rebuild(){renderDirty=true;applyHead();current=cases.find(c=>c.id===(compare?'normal':selected));dispose(model);$('#anatomyLabels').replaceChildren(leaderSVG);anatomyLabels.length=0;
+function rebuild(){invalidate();applyHead();current=cases.find(c=>c.id===(compare?'normal':selected));dispose(model);$('#anatomyLabels').replaceChildren(leaderSVG);anatomyLabels.length=0;
  mesh(surfaceMesh(current),colors.bone);mesh(surfaceMesh(current,true),colors.cartilage);
  // Bony neck supports the articular face without covering it in lateral view.
  mesh(patch(0,12,0,1,(h,t)=>rim(h,.78+.22*t-(current.kind==='bone'?.18*arcWeight(h,current.hours)*t:0),-1.15+1.35*t)),colors.bone);
@@ -85,7 +86,7 @@ function drawSection(){
 }
 
 const groups=new Map();for(const c of cases){const key=c.id==='normal'||isNormalVariant(c)?'Норма и варианты':(['hagl','gagl'].includes(c.id)?'Капсула и связки':(['reverse','kim','polpsa','cyst'].includes(c.id)?'Задние повреждения и киста':(c.id.startsWith('slap')||c.id==='combined'?'Верхние и сочетанные разрывы':'Передние повреждения')));if(!groups.has(key)){const group=document.createElement('optgroup');group.label=key;groups.set(key,group);$('#lesion').append(group)}const o=document.createElement('option');o.value=c.id;o.textContent=c.name;groups.get(key).append(o)}$('#lesion').value=selected;$('#lesion').onchange=e=>chooseCase(e.target.value);$('#compare').onclick=()=>{compare=!compare;rebuild()};
-$('#denervation').onchange=rebuild;$('#clock').onchange=e=>{renderDirty=true;clockGroup.visible=e.target.checked;updateLabels()};$('#names').onchange=updateLabels;$('#head').onchange=e=>{headOverride=e.target.checked;if(!['hagl','gagl'].includes(selected))headPreference=e.target.checked;applyHead();renderDirty=true};$('#periosteum').onchange=e=>{renderDirty=true;model.getObjectByName('periosteum').visible=e.target.checked};function applyClockSide(){
+$('#denervation').onchange=rebuild;$('#clock').onchange=e=>{clockGroup.visible=e.target.checked;invalidate()};$('#names').onchange=()=>invalidate();$('#head').onchange=e=>{headOverride=e.target.checked;if(!['hagl','gagl'].includes(selected))headPreference=e.target.checked;applyHead();invalidate()};$('#periosteum').onchange=e=>{invalidate();model.getObjectByName('periosteum').visible=e.target.checked};function applyClockSide(){
  const side=$('#shoulder-side').value;
  const right=side==='right';
  const anterior=right?'9':'3';
@@ -106,7 +107,7 @@ $('#shoulder-side').onchange=()=>{
 applyClockSide();
 for(const row of clockSummary){const tr=document.createElement('tr');for(const value of row){const td=document.createElement('td');td.textContent=value;tr.append(td)}$('#clockTable tbody').append(tr)}for(const s of clockReferences){const a=document.createElement('a');a.href=s.url;a.textContent=s.name;$('#clockSources').append(a)}for(const s of mriSources){const a=document.createElement('a');a.href=s.url;a.textContent=s.name;$('#mriSources').append(a)}for(const s of [...sources,...recessSources,...bufordSources,...expandedSources]){const a=document.createElement('a');a.href=s.url;a.textContent=s.name;$('#sources').append(a)}
 const views={posterior:[-.35,.15,1],lateral:[1,0,0],oblique:[1,.24,.38],anterior:[.24,.12,-1],superior:[.2,1,.1]};
-function frame(view='oblique'){const direction=new T.Vector3(...views[view]).multiply(new T.Vector3(1,1,sideSign())).normalize(),center=new T.Vector3(.55,.15,0),halfH=4.0,halfW=3.5;const tangent=Math.tan(T.MathUtils.degToRad(camera.fov/2)),distance=Math.max(halfH/(tangent*Math.max(.35,(host.clientHeight-145)/host.clientHeight)),halfW/(tangent*camera.aspect*.86));camera.position.copy(center).addScaledVector(direction,distance);camera.up.set(0,1,0);controls.target.copy(center);controls.update();for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===view));}
+function frame(view='oblique'){const direction=new T.Vector3(...views[view]).multiply(new T.Vector3(1,1,sideSign())).normalize(),center=new T.Vector3(.55,.15,0),halfH=4.0,halfW=3.5;const tangent=Math.tan(T.MathUtils.degToRad(camera.fov/2)),distance=Math.max(halfH/(tangent*Math.max(.35,(host.clientHeight-145)/host.clientHeight)),halfW/(tangent*camera.aspect*.86));camera.position.copy(center).addScaledVector(direction,distance);camera.up.set(0,1,0);controls.target.copy(center);controls.update();invalidate();for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===view));}
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>frame(b.dataset.view);$('#reset').onclick=()=>frame();
 function updateLabels(){
  const w=host.clientWidth,h=host.clientHeight,occupied=[];leaderSVG.replaceChildren();leaderSVG.setAttribute('viewBox',`0 0 ${w} ${h}`);
@@ -128,5 +129,6 @@ $('#showSection').onclick=()=>{$('#sectionDetails').open=true;$('#sectionDetails
 
 for(const item of gapAnalysis){const row=document.createElement('article');const title=document.createElement('strong');title.textContent=item.priority+' · '+item.name;const p=document.createElement('p');p.textContent=item.why;const a=document.createElement('a');a.href=item.url;a.textContent='Источник ↗';row.append(title,p,a);$('#gapList').append(row)}
 for(const b of document.querySelectorAll('[data-case]'))b.onclick=()=>{chooseCase(b.dataset.case);if(selected==='recess')$('#sectionDetails').open=true};
-let first=true;new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);renderDirty=true;if(first){first=false;frame(current.view||'oblique')}updateLabels()}).observe(host);
-rebuild();renderer.setAnimationLoop(()=>{if(document.hidden)return;controls.update();if(!renderDirty)return;renderer.render(scene,camera);updateLabels();renderDirty=false});document.body.dataset.ready='true';window.labrum3D={scene,camera,renderer,controls,model,clockGroup,get lesion(){return current},get selected(){return selected},frame};
+const invalidate=renderShoulderOnDemand(host,controls,()=>{renderer.render(scene,camera);updateLabels()});
+let first=true;new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);invalidate();if(first){first=false;frame(current.view||'oblique')}}).observe(host);
+rebuild();document.body.dataset.ready='true';window.labrum3D={scene,camera,renderer,controls,model,clockGroup,get lesion(){return current},get selected(){return selected},frame};

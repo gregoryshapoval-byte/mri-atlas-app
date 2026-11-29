@@ -14,7 +14,7 @@ body>main.shoulder-model {height:auto;min-height:0}
 @media(max-width:760px){.shoulder-model #panel {max-height:205px}.shoulder-model #viewport {height:clamp(275px,49dvh,420px);min-height:275px}}
 .shoulder-choices {display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}
 .shoulder-choices a,.shoulder-choices button {padding:8px 12px;border-radius:8px;border:1px solid #44616d;background:#182d39;color:#d4edf0;text-decoration:none}
-.shoulder-choices button[aria-pressed=true] {background:#315f59;border-color:#84c9b4;color:#effcf8}
+.shoulder-choices button[aria-pressed=true],.shoulder-choices a[aria-current=true] {background:#315f59;border-color:#84c9b4;color:#effcf8}
 .shoulder-case {padding:13px 0 16px;margin:0;scroll-margin-top:75px}
 .shoulder-frames {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;align-items:start}
 .shoulder-frames figure {margin:0}
@@ -34,4 +34,5 @@ body>main.shoulder-model {height:auto;min-height:0}
 .visibility-level[data-level=conditional] {border-color:#e5bd77;color:#ffe0a6}
 .visibility-level[data-level=limited] {border-color:#e39a8e;color:#ffc9bf}
 .visibility-level[data-level=variant] {border-color:#8ebcc8;color:#c4eafa}
-#visibility-content section {scroll-margin-top:65px}
+.visibility-content {scroll-margin-top:65px}
+.visibility-context {font-size:.88rem}

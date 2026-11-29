@@ -7,6 +7,7 @@ export const levels = {
 };
 
 export const references = {
+  acr: ['ACR: МРТ и МР-артрография при подозрении на разрыв губы', 'https://acsearch.acr.org/docs/69433/narrative/'],
   ssr: ['Консенсус SSR по прямой МР-артрографии', 'https://pubmed.ncbi.nlm.nih.gov/37566148/'],
   posterior: ['Задняя нестабильность и скрытые разрывы губы', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11068713/'],
   cuff: ['Метаанализ МРТ частичных и полнослойных разрывов', 'https://pubmed.ncbi.nlm.nih.gov/22260933/'],
@@ -56,11 +57,11 @@ export const hillVisibility = {
 };
 
 export const sections = {
-  labrum: {title:'Губа и капсула', url:'shoulder-labrum.html', refs:['ssr','posterior','cartilage'],
+  labrum: {title:'Губа и капсула', url:'shoulder-labrum.html', refs:['acr','ssr','posterior','cartilage'],
     rows: ['bankart','bony','reverse','alpsa','perthes','slap2','slap3','slap4','slap1','glad','hagl','gagl','kim','polpsa','cyst','combined'].map(id => labrumVisibility[id])},
   bone: {title:'Hill–Sachs и костная потеря', url:'shoulder-hill-sachs.html', refs:['track','posterior'],
-    rows: [hillVisibility.hill, hillVisibility.reverse,
-      finding('limited','Точная категория on-track / off-track при пограничном DTD','На хорошей МРТ заметны оба костных дефекта.','Для воспроизводимых предоперационных размеров и пограничных значений надёжнее 3D-КТ.')]},
+    rows: [hillVisibility.hill, hillVisibility.reverse],
+    note: 'Даже при хорошо видимых дефектах уверенность в категории on-track / off-track снижается при пограничном DTD. Для предоперационной оценки геометрии костной потери может понадобиться 3D-КТ.'},
   cuff: {title:'Вращательная манжета', url:'cuff.html', refs:['cuff','subscap'],
     rows: [finding('visible','Полнослойный разрыв, ретракция и состояние мышц','Обычно видны жидкостный дефект через всю толщину, положение культи, атрофия и жировая инфильтрация на T1.','Очень малая сквозная перфорация может теряться из-за частичного объёма.'),
       finding('conditional','Частичные разрывы и деламинация','Глубокие суставные или бурсальные дефекты, жидкостная горизонтальная щель и разная ретракция слоёв могут быть видны.','Поверхностные и сухие внутрисухожильные расщепления могут остаться скрытыми.'),
