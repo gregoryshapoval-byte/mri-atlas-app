@@ -1,4 +1,6 @@
 import {cysts, tracks, landmarks, landmarkUrl} from './female-pelvis-clinical-data.js';
+import {media} from './female-pelvis-clinical-media.js';
+import {drawScheme} from './female-pelvis-clinical-schemes.js';
 
 const byId = id => document.getElementById(id);
 const create = (tag, text) => {
@@ -12,12 +14,26 @@ function link(text, href) {
   return a;
 }
 
-const cystSource='https://tau.amegroups.org/article/view/138726/html';
-const svg=byId('cyst-map');
-const locations={
-  gartner:[175,104],bartholin:[231,231],skene:[103,208],diverticulum:[118,150],
-  inclusion:[194,248],mullerian:[204,152],nabothian:[169,70],obstruction:[180,171],
-};
+function showMedia(container, id) {
+  const example = media[id];
+  const photo = create('figure');
+  photo.className = 'clinical-image';
+  const image = create('img');
+  image.src = example.image;
+  image.alt = example.caption;
+  image.loading = id === 'gartner' ? 'eager' : 'lazy';
+  image.decoding = 'async';
+  image.width = example.width;
+  image.height = example.height;
+  const caption = create('figcaption', example.caption + ' ');
+  caption.append(link(example.credit, example.url), ' · ', link(example.license, example.licenseUrl));
+  if (example.change) caption.append(' · ' + example.change);
+  photo.append(image, caption);
+  container.append(photo);
+  container.append(drawScheme(id));
+  if (example.related) container.append(link(example.related.title, example.related.url));
+}
+
 let selected;
 function showCyst(id) {
   const row=cysts.find(entry=>entry.id===id);
@@ -28,13 +44,8 @@ function showCyst(id) {
   byId('cyst-check').textContent=row.check;
   const source=byId('cyst-image');
   source.replaceChildren();
-  if(row.figure)source.append(link('Опубликованные снимки · рис. '+row.figure,cystSource+'#:~:text='+encodeURIComponent('Figure '+row.figure+' ')));
+  showMedia(source, id);
   for(const button of byId('cyst-buttons').children)button.setAttribute('aria-pressed',String(button.dataset.cyst===id));
-  const [x,y]=locations[id];
-  const mark=svg.querySelector('#cyst-marker');
-  mark.setAttribute('cx',x);
-  mark.setAttribute('cy',y);
-  mark.dataset.cyst=id;
 }
 for(const row of cysts){
   const button=create('button',row.title);
@@ -57,8 +68,9 @@ for(const [id,section] of Object.entries(tracks)){
   for(const [caseId,title,tip,href] of section.cases){
     const block=create('article');
     block.id=id+'-'+caseId;
-    block.append(create('h3',title),create('p',tip),link(href.startsWith('https:')
-      ?'Открыть снимки в публикации':'Открыть случай в галерее атласа',href));
+    block.append(create('h3', title), create('p', tip));
+    showMedia(block, block.id);
+    if (href) block.append(link('Открыть случай в галерее атласа', href));
     container.append(block);
   }
   byId('studies').append(container);

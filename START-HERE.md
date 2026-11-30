@@ -1,4 +1,4 @@
-# MRIAtlas 3.82 / 282
+# MRIAtlas 3.83 / 283
 
 Для разработки закреплён [опубликованный APK 3.80](https://github.com/gregoryshapoval-byte/mri-atlas-app/releases/tag/atlas-3.80). Размер 630 118 595 байт. SHA-256 `b09519608c5be19155ae5b98330134f136be78a8b3c44308c612f15ce3f08600`. Пакет `ru.grigory.shoulderatlas.restored`.
 

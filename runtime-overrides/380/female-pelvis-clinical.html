@@ -15,9 +15,14 @@
     button{cursor:pointer;text-align:left}button[aria-pressed=true]{border-color:#90ddff;background:#23516c}
     section{scroll-margin-top:16px;margin:24px 0}.card,article{background:#162838;border:1px solid #3d5a70;border-radius:12px;margin:9px 0;padding:12px 14px}
     svg{display:block;width:100%;max-width:380px;margin:auto;height:auto}
-    .selector{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+    figure{margin:14px auto;max-width:720px}
+    figure img{width:100%;height:auto;display:block;background:#0c151f;border-radius:8px}
+    figcaption{font-size:.9rem;line-height:1.5;color:#c6d8e6;padding:7px 0}
+    .case-scheme{max-width:480px;padding:10px;background:#101c29;border:1px solid #3d5a70;border-radius:10px}
+    .case-scheme figcaption{padding:8px 0 0}
+    .study article{scroll-margin-top:16px}
     .table{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:32rem}td,th{padding:.5em;text-align:left;vertical-align:top;border-bottom:1px solid #3d5a70}
-    @media(max-width:600px){.selector{grid-template-columns:1fr}main,header{padding:12px}}
+    @media(max-width:600px){main,header{padding:12px}}
   </style>
 </head>
 <body>
@@ -32,33 +37,11 @@
   <section id="cysts">
     <h2>Кисты влагалища, преддверия и парауретральной области</h2>
     <p>На сагиттальной и аксиальной T2 определите орган происхождения, уровень относительно промежностной мембраны и расстояние до меатуса. Затем проследите, есть ли шейка к просвету уретры. Сигнал содержимого помогает после локализации.</p>
-    <div class="selector">
-      <div class="card">
-        <svg id="cyst-map" viewBox="0 0 295 270" role="img" aria-label="Сагиттальная учебная схема мест типичной локализации">
-          <rect x="0" y="0" width="295" height="270" rx="10" fill="#101c29"/>
-          <g fill="#304e61" stroke="#acd7ed" stroke-width="2">
-            <path d="M53 47 Q79 20 119 37 Q146 44 134 83 Q110 109 77 95 Q51 85 53 47Z"/>
-            <path d="M111 90 Q107 131 106 169 L105 215 L96 214 L97 166 Q98 117 103 90Z"/>
-            <path d="M159 59 Q173 52 184 63 L188 87 L174 92 L162 83Z"/>
-            <path d="M174 87 L191 90 L231 205 L214 215 L170 119Z"/>
-          </g>
-          <path d="M71 192 L244 192" stroke="#86b1c7" stroke-width="2" stroke-dasharray="5 4"/>
-          <g fill="#e7f2ff" font-size="11" font-family="sans-serif">
-            <text x="60" y="58">Пузырь</text><text x="60" y="139">Уретра</text>
-            <text x="190" y="72">Шейка</text><text x="196" y="139">Влагалище</text>
-            <text x="119" y="185">Промежностная мембрана</text>
-            <text x="21" y="255">Спереди</text><text x="238" y="255">Сзади</text>
-          </g>
-          <circle id="cyst-marker" cx="175" cy="104" r="8" fill="#f0a86f" fill-opacity=".92" stroke="#ffe2c8" stroke-width="2"/>
-        </svg>
-        <p>Условная проекция, без масштаба. Сторону уточняют по аксиальной серии.</p>
-      </div>
-      <div class="card">
-        <div id="cyst-buttons" class="chips" role="group" aria-label="Выбор типа кисты"></div>
-        <div aria-live="polite">
-          <h3 id="cyst-name"></h3><p id="cyst-where"></p><p id="cyst-check"></p><p id="cyst-image"></p>
-        </div>
-      </div>
+    <div class="card">
+      <div id="cyst-buttons" class="chips" role="group" aria-label="Выбор образования"></div>
+      <h3 id="cyst-name" aria-live="polite"></h3>
+      <p id="cyst-where"></p><p id="cyst-check"></p>
+      <div id="cyst-image"></div>
     </div>
     <div class="table" tabindex="0" aria-label="Сравнение диагностических ориентиров">
       <table><thead><tr><th scope="col">Образование</th><th scope="col">Типичное место</th><th scope="col">Что проверить</th></tr></thead><tbody id="cyst-table"></tbody></table>

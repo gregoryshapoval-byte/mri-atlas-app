@@ -14,6 +14,15 @@ const {prepare,search}=await import(asset('search252-core.js'));
 const {ovarianCases}=await import(asset('ovary280-data.js'));
 const {uterineCases}=await import(asset('uterine281-data.js'));
 const {cases:endometriosisCases}=await import(asset('endometriosis-cases-data.js'));
+const {cysts,tracks}=await import(asset('female-pelvis-clinical-data.js'));
+const {media}=await import(asset('female-pelvis-clinical-media.js'));
+const clinicalIds=Object.entries(tracks).flatMap(([id, section])=>section.cases.map(([caseId])=>id+'-'+caseId));
+assert.deepEqual(Object.keys(media).sort(), [...cysts.map(c=>c.id), ...clinicalIds].sort());
+for(const [id, example] of Object.entries(media)){
+  assert(fs.statSync(asset(example.image)).size > 0, id);
+  assert.equal(new URL(example.licenseUrl).hostname, 'creativecommons.org', id);
+  assert.equal(example.kind, id==='mullerian' ? 'US' : 'MRI', id);
+}
 
 const ovary={context:'routine',adequate:'yes',origin:'adnexal',implants:'yes'};
 assert.equal(assessOvary({...ovary,pattern:'phys'}).score,null);
@@ -78,7 +87,8 @@ try {
     await open('region.html?area=female-pelvis');
     const menuLink=page.locator('a.brainRow');
     await menuLink.first().waitFor({state:'visible'});
-    assert.equal(await menuLink.count(),22);
+    assert.equal(await menuLink.count(),23);
+    assert.equal(await page.locator('a.brainRow[href="female-pelvis-clinical.html#cysts"]').count(),1);
     await page.locator('summary').getByText('Тазовое дно и промежность',{exact:true}).click();
     assert(await page.getByText('Перианальная анатомия · мужская серия для сравнения',{exact:true}).isVisible());
     await page.locator('a[href="perianal-cases.html?pelvisOrigin=female"]').click();
@@ -140,6 +150,25 @@ try {
       assert(result,id);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width,id);
     }
+    await open('female-pelvis-clinical.html#skene');
+    await page.locator('#cyst-image [data-case-scheme="skene"]').waitFor();
+    async function verifyClinicalCard(card,id){
+      await verifyCard(card,id);
+      const photo=card.locator('.clinical-image');
+      assert.equal(await photo.locator('img').getAttribute('src'),media[id].image,id);
+      assert.equal(await photo.locator('figcaption a').first().getAttribute('href'),media[id].url,id);
+      assert.equal(await card.locator('.clinical-image + [data-case-scheme]').getAttribute('data-case-scheme'),id);
+      assert.deepEqual(await photo.locator('img').evaluate(img=>[img.naturalWidth,img.naturalHeight]),
+        [media[id].width,media[id].height],id);
+    }
+    for(const {id} of cysts){
+      const button=page.locator('[data-cyst="'+id+'"]');
+      await button.click();
+      assert.equal(await button.getAttribute('aria-pressed'),'true',id);
+      await verifyClinicalCard(page.locator('#cyst-image'),id);
+    }
+    for(const id of clinicalIds)await verifyClinicalCard(page.locator('#'+id),id);
+
     for(const c of ovarianCases){
       await open('orads-mri.html?ovcase='+c.id);
       const card=page.locator('#ov-'+c.id+' details[open]');
@@ -164,7 +193,7 @@ try {
     await page.locator('#realCase .caseFeature').click();
     await page.locator('#featureFigure').waitFor();
     assert.deepEqual(errors,[]);
-    console.log('PASS',width,'px · 46 galleries, navigation, overlays and O-RADS form');
+    console.log('PASS',width,'px · 72 offline galleries, navigation, overlays and O-RADS form');
     await context.close();
   }
 } finally {await browser.close();}
