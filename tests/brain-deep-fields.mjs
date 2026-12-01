@@ -98,6 +98,33 @@ try {
   assert.deepEqual((await readFields(csf)).samples,csf.map(()=>null),series+' frontal detail');
  }
 
+ const parietal = [4203,4657,4659,4661,4663,4665,4667,4669];
+ const occipital = [4205,4643,4645,4647,4649,4651,4653,4755];
+ for(const [ids,series,index,csf,kept] of [
+  [parietal,'ax',38,[[283,431],[247,487],[231,523]],804667],
+  [parietal,'cor',93,[[375,131],[399,141],[407,167]],804657],
+  [parietal,'sag',31,[[319,105],[361,135],[323,145]],804659],
+  [occipital,'ax',81,[[267,456],[234,470],[238,545]],804647],
+  [occipital,'cor',118,[[228,309],[252,311]],804643],
+  [occipital,'sag',9,[[375,232],[356,248],[448,315]],804645],
+ ]){
+  const overview=await fields(series,index,[ids[0]],false);
+  assert(overview.left[800000+ids[0]]>1000);
+  assert.deepEqual((await readFields(csf)).samples,csf.map(()=>null),series+' posterior overview');
+  const split=await fields(series,index,ids,true);
+  assert(split.left[kept]>100);
+  if(series!=='sag'){
+   assert(split.right[800000+ids[0]]>1000);
+   assert(!split.right[kept]);
+  }
+  assert.deepEqual((await readFields(csf)).samples,csf.map(()=>null),series+' posterior detail');
+ }
+ const anteriorFusiform=[[294,285],[270,298],[262,303],[165,320]];
+ await fields('sag',27,[4205,4755],false);
+ assert.deepEqual((await readFields(anteriorFusiform)).samples,[null,null,null,null]);
+ await fields('sag',27,[4204,4655],false);
+ assert.deepEqual((await readFields(anteriorFusiform)).samples,[804655,804655,804655,804655]);
+
  for (const [index, sample] of [[64,[165,354]],[68,[162,346]]]) {
   await fields('ax',index,[4205],false);
   const result = await readFields([sample]);

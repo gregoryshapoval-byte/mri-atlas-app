@@ -148,8 +148,8 @@ const ventricularGroup = 4490;
 const ventricularRaster = 4499;
 
 async function withRegionalMasks(original) {
- const [added, cerebellarSlices, ventricular, arterial, colorLegend, brainMaskCoverage, whiteMatterSlices, refinements, frontalBoundaries, temporalBoundaries] = await Promise.all([
-  'brain-regional-masks.json', 'cerebellar-lobes.json', 'ventricular-fields.json', 'arterial-fields.json', 'brain-color-legend.json', 'brain-mask-coverage.json', 'deep-white-matter.json', 'brain-anatomy-refinements.json', 'frontal-boundaries.json', 'temporal-boundaries.json'
+ const [added, cerebellarSlices, ventricular, arterial, colorLegend, brainMaskCoverage, whiteMatterSlices, refinements, frontalBoundaries, temporalBoundaries, parietalBoundaries, occipitalBoundaries] = await Promise.all([
+  'brain-regional-masks.json', 'cerebellar-lobes.json', 'ventricular-fields.json', 'arterial-fields.json', 'brain-color-legend.json', 'brain-mask-coverage.json', 'deep-white-matter.json', 'brain-anatomy-refinements.json', 'frontal-boundaries.json', 'temporal-boundaries.json', 'parietal-boundaries.json', 'occipital-boundaries.json'
  ].map(async path => {
   const response = await fetch(path);
   if(!response.ok) throw Error(path);
@@ -216,7 +216,7 @@ async function withRegionalMasks(original) {
  const fieldNames={...added.fieldNames};
  for(const parts of Object.values(colorLegend.palettes))for(const part of parts)fieldNames[part.filter]=part.name;
  return {
-  ...original,slices,colorLegend,brainMaskCoverage,lobeBoundaries:{4202:frontalBoundaries,4204:temporalBoundaries},primaryAnatomyFilters,retiredBrainFilters:[4201,retiredHindbrainField,...duplicateBasalPointFilters],searchSeries:data.series.filter(series=>series.module==='brain3dmri'),arterialFields:arterial,ventricularFields:ventricular.fields,interactiveFields:true,defaultFieldComparison:true,atlasDefaultFilters:[4450,4451,4452,4453,4460,4461,4462,4463,4464],namedCompositeColors:{...added.namedCompositeColors,...colorLegend.palettes},fieldNames,brodmannNote:added.brodmannNote,cisternCatalog:added.cisternCatalog,structureLinks:added.structureLinks,masksInPoints:true,maskParts,
+  ...original,slices,colorLegend,brainMaskCoverage,lobeBoundaries:{4202:frontalBoundaries,4203:parietalBoundaries,4204:temporalBoundaries,4205:occipitalBoundaries},primaryAnatomyFilters,retiredBrainFilters:[4201,retiredHindbrainField,...duplicateBasalPointFilters],searchSeries:data.series.filter(series=>series.module==='brain3dmri'),arterialFields:arterial,ventricularFields:ventricular.fields,interactiveFields:true,defaultFieldComparison:true,atlasDefaultFilters:[4450,4451,4452,4453,4460,4461,4462,4463,4464],namedCompositeColors:{...added.namedCompositeColors,...colorLegend.palettes},fieldNames,brodmannNote:added.brodmannNote,cisternCatalog:added.cisternCatalog,structureLinks:added.structureLinks,masksInPoints:true,maskParts,
   filters:{...original.filters,brain3dmri:[...original.filters.brain3dmri.map(filter=>filter.id===1001?{...filter,name:'Цистерны и ликворные ориентиры'}:
     filter.id===1000?{...filter,name:'Ядра черепных нервов'}:filter),
    {id:deepWhiteMatter,name:deepWhiteName,maskOnly:true},
