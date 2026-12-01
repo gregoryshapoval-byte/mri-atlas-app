@@ -1,4 +1,6 @@
-import {addFieldComparison,canCompareFields,compareFieldSelection,composeFields,fieldCoordinates,fieldPointVisible} from './field-interaction.js';
+import {arterialPointName,addFieldComparison,canCompareFields,compareFieldSelection,composeFields,fieldCoordinates,fieldPointVisible,rasterFieldSelection} from './field-interaction.js';
+import {mountBrainLayerControls,refreshBrainLayerControls,restoreMaskChoices,scopedRasterMasks} from './brain-layer-controls.js';
+import {searchBrain} from './brain-search.js';
 import {addGyrusMenu} from './gyrus-menu.js';
 import {drawMaskSubset,setMaskFamily,visibleRasterMasks} from './brain-mask-palette.js';
 import {numberPlacements} from './segment-numbers.js';
@@ -14,17 +16,17 @@ import {visiblePoints,screenLayout,distinctReviewPoints} from './brain-screen-la
 import {anatomyGroupIcon} from './anatomy-icons.js';
 const NS='http://www.w3.org/2000/svg';
 const brainAnatomyGroups = [
- {id:'hemispheres', name:'Полушария', filters:[976,4202,4203,4204,4205,4206,4207,977]},
- {id:'deep', name:'Глубокие структуры и проводящие пути', filters:[4460,4400,4470,988,985]},
- {id:'hindbrain', name:'Ствол и мозжечок', filters:[994,989,4222]},
- {id:'fluid', name:'Желудочки, цистерны и оболочки', filters:[1001,1002]},
- {id:'other', name:'Сосуды, нервы и основание черепа', filters:[1003,1004,1005,998,4100]},
+ {id:'hemispheres', name:'Доли и кора', filters:[976,4202,4203,4204,4205,4206,4207,977]},
+ {id:'deep', name:'Глубокие структуры', filters:[4460,4400,4470,988,985]},
+ {id:'hindbrain', name:'Ствол и мозжечок', filters:[994,989,4222,1000]},
+ {id:'fluid', name:'Желудочки и цистерны', filters:[4490,1001,1002]},
+ {id:'other', name:'Сосуды, нервы, основание черепа', filters:[1003,1004,1005,998,4100]},
  {id:'additional', name:'Дополнительно', filters:[1012,1011]},
 ];
 const brainAnatomyDetails = {
  988:[4210,4211,4212,4213,4214,4209],
  994:[4215,4216,4217],
- 989:[4219,4220,4221,4218],
+ 989:[4219,4220,4221],
 };
 const normalizeSearch=s=>s.toLocaleLowerCase('ru').replace(/[асмр]/g,c=>({'а':'a','с':'c','м':'m','р':'p'}[c]));
 const svgEl=(name,attrs={})=>{const e=document.createElementNS(NS,name);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,v);return e};
@@ -37,12 +39,12 @@ export function layoutLabels(points){
  return {sides,height};
 }
 export class AnnotationLayer{
- constructor(viewer,data){
-  this.v=viewer;this.data=data;this.storageKey=data.storageKey||'brain-anatomy-v2';this.on=true;this.names=true;this.masks=true;this.selected=null;this.enabled=new Map();
-  this.hiddenStructures=new Set();this.markers=true;this.regionOnly=false;
+ constructor(viewer,data,storageKey=data.storageKey||'brain-anatomy-v2'){
+  this.v=viewer;this.data=data;this.storageKey=storageKey;this.on=true;this.names=true;this.masks=true;this.selected=null;this.enabled=new Map();
+  this.hiddenStructures=new Set();this.maskChoices=new Map();this.markers=true;this.regionOnly=false;
   this.fieldComparison=data.defaultFieldComparison??false;
   this.atlasDefaultsApplied=false;
-  try{const saved=JSON.parse(localStorage.getItem(this.storageKey));if(saved){this.atlasDefaultsApplied=saved.atlasDefaultsApplied===true;for(const [k,v]of Object.entries(saved.groups||{}))this.enabled.set(k,new Set(v));this.hiddenStructures=new Set(saved.hidden||[]);this.on=saved.on??true;this.names=saved.names??true;this.masks=saved.masks??true;this.markers=saved.markers??true;this.regionOnly=saved.regionOnly??false;if(typeof saved.fieldComparisonOverride==='boolean'){this.fieldComparisonOverride=saved.fieldComparisonOverride;this.fieldComparison=saved.fieldComparisonOverride;}if(SLICE_STEPS.includes(saved.scrollStep))viewer.gestures.step=saved.scrollStep}}catch{}
+  try{const saved=JSON.parse(localStorage.getItem(this.storageKey)??localStorage.getItem(data.storageKey||'brain-anatomy-v2'));if(saved){this.atlasDefaultsApplied=saved.atlasDefaultsApplied===true;for(const [k,v]of Object.entries(saved.groups||{}))this.enabled.set(k,new Set(v));this.hiddenStructures=new Set(saved.hidden||[]);if(data.searchSeries)this.maskChoices=restoreMaskChoices(saved.maskChoices);this.on=saved.on??true;this.names=saved.names??true;this.masks=saved.masks??true;this.markers=saved.markers??true;this.regionOnly=saved.regionOnly??false;if(typeof saved.fieldComparisonOverride==='boolean'){this.fieldComparisonOverride=saved.fieldComparisonOverride;this.fieldComparison=saved.fieldComparisonOverride;}if(SLICE_STEPS.includes(saved.scrollStep))viewer.gestures.step=saved.scrollStep}}catch{}
   if(data.atlasDefaultFilters && !this.atlasDefaultsApplied){
    const previous=this.enabled.get('brain3dmri');
    if(previous?.has(976))for(const id of data.atlasDefaultFilters)previous.add(id);
@@ -53,11 +55,18 @@ export class AnnotationLayer{
   this.controls=document.createElement('dialog');this.controls.className='anatomyDrawer';this.controls.innerHTML='<div class="drawerHead"><h2>Анатомия и вид</h2><button class="closeMenu" aria-label="Закрыть меню">✕</button></div><div class="drawerBody"><input class="search" type="search" placeholder="Найти структуру в этой серии…" aria-label="Поиск анатомической структуры"><div class="searchResults"></div><h3>Анатомические структуры</h3><div class="filterButtons"><button class="all">Выбрать все</button><button class="none">Снять выбор</button></div><div class="filterList"></div><h3>Режим просмотра</h3><div class="annotationSwitches"><label><span>Разметка</span><input type="checkbox" class="show" checked></label><label><span>Маркеры</span><input type="checkbox" class="markers" checked></label><label><span>Подписи</span><input type="checkbox" class="names" checked></label><label><span>Подписи в увеличенной области</span><input type="checkbox" class="regionOnly"></label><label><span>Цветные слои</span><input type="checkbox" class="masks" checked></label></div><h3>Преобразования</h3><div class="transformButtons"><button data-transform="left" aria-label="Повернуть влево">↶ 90°</button><button data-transform="right" aria-label="Повернуть вправо">↷ 90°</button><button data-transform="flipX">Отразить ↔</button><button data-transform="flipY">Отразить ↕</button><button data-transform="reset">Сброс вида</button></div><p class="annotationHint">Поворачивается изображение. Подписи остаются читаемыми у краёв экрана.</p><h3>Управление</h3><label class="modeLabel">Один палец<select class="gestureMode"><option value="slices">Листание срезов</option><option value="pan">Перемещение области</option></select></label><label class="modeLabel">Чувствительность листания<select class="sensitivity"><option value="30">Медленно</option><option value="18">Обычно</option><option value="10" selected>Быстро</option><option value="6">Очень быстро</option></select></label><p class="annotationHint">Вниз — следующий срез, вверх — предыдущий. Два пальца — масштаб и перемещение. Двойное касание — сброс вида.</p><h3>Дополнительно</h3><div class="drawerDisplay"></div><p>Язык подписей: русский</p><button class="settingsReset">Сброс настроек меню</button></div>';
   this.menuButton=document.createElement('button');this.menuButton.className='anatomyMenuButton';this.menuButton.textContent='☰ Анатомия';this.menuButton.setAttribute('aria-haspopup','dialog');this.menuButton.onclick=()=>{this.filterPath=[];this.switchTab('anatomy');this.filtersUI();this.controls.showModal()};viewer.el.querySelector('.panelHead').append(this.menuButton);viewer.el.append(this.controls);viewer.stage.before(viewer.el.querySelector('.controls'));
   const body=this.controls.querySelector('.drawerBody'),anatomy=document.createElement('div'),settings=document.createElement('div');anatomy.className='drawerAnatomy';settings.className='drawerSettings';let isSettings=false;for(const el of [...body.children]){if(el.tagName==='H3'&&el.textContent==='Режим просмотра')isSettings=true;(isSettings?settings:anatomy).append(el)}body.append(anatomy,settings);const tabs=document.createElement('div');tabs.className='drawerTabs';tabs.innerHTML='<button data-tab="anatomy">Анатомия</button><button data-tab="settings">Вид и жесты</button>';body.before(tabs);this.switchTab=tab=>{anatomy.hidden=tab!=='anatomy';settings.hidden=tab!=='settings';for(const b of tabs.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.tab===tab)};for(const b of tabs.querySelectorAll('button'))b.onclick=()=>this.switchTab(b.dataset.tab);this.switchTab('anatomy');this.controls.querySelector('.regionOnly').closest('label').hidden=true;
+  if(data.searchSeries && this.v.series.module==='brain3dmri'){
+   mountBrainLayerControls(this,anatomy);
+   this.menuButton.addEventListener('click',()=>{
+    refreshBrainLayerControls(this);
+    this.search();
+   });
+  }
   this.controls.querySelector('.closeMenu').onclick=()=>this.controls.close();this.controls.addEventListener('click',e=>{if(e.target===this.controls)this.controls.close()});
   this.controls.querySelector('.drawerDisplay').append(viewer.el.querySelector('.displayControls'));
   this.controls.querySelector('.sensitivity').value=String(viewer.gestures.step);this.controls.querySelector('.gestureMode').onchange=e=>{viewer.gestures.mode=e.target.value};this.controls.querySelector('.sensitivity').onchange=e=>{viewer.gestures.step=+e.target.value;this.persist()};
   for(const button of this.controls.querySelectorAll('[data-transform]'))button.onclick=()=>{const t=button.dataset.transform;if(t==='reset')viewer.reset();else{if(t==='left')viewer.rotation-=90;if(t==='right')viewer.rotation+=90;if(t==='flipX')viewer.flipX*=-1;if(t==='flipY')viewer.flipY*=-1;viewer.transform()}};
-  this.controls.querySelector('.settingsReset').onclick=()=>{this.enabled.clear();this.hiddenStructures.clear();this.on=this.names=this.masks=this.markers=true;this.regionOnly=false;this.fieldComparisonOverride=undefined;this.fieldComparison=this.data.defaultFieldComparison??false;this.fieldSelection=null;viewer.gestures.mode='slices';viewer.gestures.step=DEFAULT_SLICE_STEP;this.controls.querySelector('.gestureMode').value='slices';this.controls.querySelector('.sensitivity').value=String(DEFAULT_SLICE_STEP);this.filtersUI();this.syncSwitches();viewer.reset();this.render()};
+  this.controls.querySelector('.settingsReset').onclick=()=>{this.enabled.clear();this.hiddenStructures.clear();this.maskChoices.clear();this.on=this.names=this.masks=this.markers=true;this.regionOnly=false;this.fieldComparisonOverride=undefined;this.fieldComparison=this.data.defaultFieldComparison??false;this.fieldSelection=null;viewer.gestures.mode='slices';viewer.gestures.step=DEFAULT_SLICE_STEP;this.controls.querySelector('.gestureMode').value='slices';this.controls.querySelector('.sensitivity').value=String(DEFAULT_SLICE_STEP);this.filtersUI();this.syncSwitches();viewer.reset();this.render()};
   this.scene=document.createElement('canvas');this.scene.className='anatomyScene';this.scene.width=1400;this.scene.height=1520;this.scene.setAttribute('aria-label',(document.body.dataset.modality==='CT'?'КТ':'МРТ')+' и анатомические слои');this.frameLoader=new LatestFrame();viewer.stage.append(this.scene);
   this.overlay=svgEl('svg',{class:'screenLabels','aria-label':'Подписи видимых структур'});viewer.stage.append(this.overlay);this.labelPage=0;this.labelPager=document.createElement('button');this.labelPager.className='labelPager';this.labelPager.hidden=true;this.labelPager.onclick=()=>{this.selected=null;this.labelPage=(this.labelPage+1)%this.totalPages;this.drawOverlay()};viewer.stage.after(this.labelPager);
   this.info=document.createElement('div');this.info.className='selectedStructure';viewer.stage.after(this.info);
@@ -71,17 +80,21 @@ export class AnnotationLayer{
   all.onclick=()=>{
    if(this.data.interactiveFields && this.v.series.module==='brain3dmri'){
     this.enabled.delete(this.v.series.module);
+    this.maskChoices.clear();
     this.hiddenStructures.clear();
     this.on=this.masks=true;
     this.filterPath=[];
     this.syncSwitches();
     this.filtersUI();
     this.render();
+    this.search();
     return;
    }
    this.hiddenStructures.clear();for(const f of this.filters())if(!f.gyrus)this.active().add(f.id);this.filtersUI();this.render()};
-  this.controls.querySelector('.none').onclick=()=>{this.active().clear();this.filtersUI();this.render()};
-  this.controls.querySelector('.search').oninput=()=>this.search();
+  this.controls.querySelector('.none').onclick=()=>{this.active().clear();this.maskChoices.clear();this.filtersUI();this.render();if(this.activeLayerList)this.search()};
+  const searchInput=this.controls.querySelector('.search');
+  if(this.data.searchSeries)searchInput.placeholder='Найти структуру или маску в 3D T1…';
+  searchInput.oninput=()=>this.search();
   viewer.stage.addEventListener('pointerdown',e=>{this.down={x:e.clientX,y:e.clientY}});
   viewer.stage.addEventListener('click',e=>{if(Date.now()<(this.v.gestures?.suppressClickUntil||0))return;if(this.down&&Math.hypot(e.clientX-this.down.x,e.clientY-this.down.y)>12)return;const el=e.target.closest('[data-structure]');if(e.target.closest('.pointPopup,button,input,select,a'))return;
    this.fieldSelection=null;
@@ -109,21 +122,61 @@ export class AnnotationLayer{
  updateModeButtons(){if(this.segmentToggle)this.segmentToggle.setAttribute('aria-pressed',String(this.on&&this.masks&&this.active().has(4)));const mode=!this.on?'off':this.names?'labels':'points';for(const b of this.modeBar?.children||[])b.setAttribute('aria-pressed',String(b.dataset.mode===mode));this.v.el.dataset.labelMode=mode}
  slice(frame,series=this.v.series){return annotationSlice(this.data,series,frame)}
  filters(){return this.data.filters[this.v.series.module]||[]}
- active(){const mod=this.v.series.module;if(!this.enabled.has(mod)){const fs=this.filters();this.enabled.set(mod,new Set(fs.filter(f=>(this.data.useSourceDefaults||mod==='cerveau'||mod.startsWith('vascular'))?f.default:(!f.parent&&(/Желудочки|Доли/.test(f.name)) )).map(f=>f.id)));if(mod==='brain3dmri')for(const id of this.data.atlasDefaultFilters??[])this.enabled.get(mod).add(id)}return this.enabled.get(mod)}
+ active(){const mod=this.v.series.module;if(!this.enabled.has(mod)){const fs=this.filters();this.enabled.set(mod,new Set(fs.filter(f=>(this.data.useSourceDefaults||mod==='cerveau'||mod.startsWith('vascular'))?f.default:(!f.parent && (f.id===1001 || f.id!==4490 && /Желудочки|Доли/.test(f.name)))).map(f=>f.id)));if(mod==='brain3dmri')for(const id of this.data.atlasDefaultFilters??[])this.enabled.get(mod).add(id)}return this.enabled.get(mod)}
  syncSwitches(){this.updateModeButtons();if(this.segmentToggle)this.segmentToggle.setAttribute('aria-pressed',String(this.on&&this.masks&&this.active().has(4)));for(const key of ['show','names','masks','markers','regionOnly'])this.controls.querySelector('.'+key).checked=this[key==='show'?'on':key]}
- persist(){try{localStorage.setItem(this.storageKey,JSON.stringify({groups:Object.fromEntries([...this.enabled].map(([k,v])=>[k,[...v]])),hidden:[...this.hiddenStructures],on:this.on,names:this.names,masks:this.masks,markers:this.markers,regionOnly:this.regionOnly,fieldComparisonOverride:this.fieldComparisonOverride,atlasDefaultsApplied:this.atlasDefaultsApplied,scrollStep:this.v.gestures.step}))}catch{}}
+ persist(){try{localStorage.setItem(this.storageKey,JSON.stringify({groups:Object.fromEntries([...this.enabled].map(([k,v])=>[k,[...v]])),hidden:[...this.hiddenStructures],maskChoices:this.data.searchSeries?[...this.maskChoices.values()]:undefined,on:this.on,names:this.names,masks:this.masks,markers:this.markers,regionOnly:this.regionOnly,fieldComparisonOverride:this.fieldComparisonOverride,atlasDefaultsApplied:this.atlasDefaultsApplied,scrollStep:this.v.gestures.step}))}catch{}}
+ filterChildren(id,overview){
+  return this.filters().filter(f=>!f.gyrus && (f.parent===id || (overview && brainAnatomyDetails[id]?.includes(f.id))));
+ }
+ filterDescendants(id,overview){
+  return this.filterChildren(id,overview).flatMap(f=>[f,...this.filterDescendants(f.id,overview)]);
+ }
+ setFilterEnabled(filter,checked,overview){
+  const ids=[filter.id,...this.filterDescendants(filter.id,overview).map(f=>f.id)];
+  const active=this.active();
+  const arterialFields=this.data.arterialFields;
+  const arterialField=arterialFields?.fields.find(field=>field.id===filter.id);
+  const composite=overview?this.data.maskParts?.[976]?.filter(part=>!part.suppressed).map(part=>part.filter):null;
+  if(!ids.includes(976) && composite?.some(id=>ids.includes(id)) && active.delete(976)){
+   for(const id of composite)active.add(id);
+  }
+  if(filter.parent===4450 && !checked)active.delete(4450);
+  if(arterialField && !checked && active.delete(1004)){
+   for(const field of arterialFields.fields)active.add(field.id);
+  }
+  if(arterialField && checked)this.hiddenStructures.delete(filter.id);
+  if(overview && filter.id===976 && !checked)for(const id of composite??[])active.delete(id);
+  for(const id of ids){
+   if(checked){
+    active.add(id);
+    for(const [structure] of this.structureCache?.get(id)??[])this.hiddenStructures.delete(structure);
+   }else active.delete(id);
+  }
+  for(const [id,choice] of this.maskChoices){
+   if(ids.includes(choice.filter))this.maskChoices.delete(id);
+  }
+  if(checked && (overview || filter.id===4200 || [4200,4400,4208,4212,4450,4460,4490].includes(filter.parent)
+   || [4450,4460,4490,1004].includes(filter.id) || arterialField)){
+   this.on=this.masks=true;
+   this.syncSwitches();
+  }
+  if(checked && this.data.maskParts)setMaskFamily(active,ids,this.data.maskParts);
+  this.filtersUI();
+  this.render();
+  if(overview)this.search();
+ }
  filtersUI(){
   const box=this.controls.querySelector('.filterList');box.replaceChildren();this.filterPath??=[];const fs=this.filters();
   if(this.cacheSeries!==this.v.series.id){this.cacheSeries=this.v.series.id;this.structureCache=new Map();for(const frame of this.v.series.frames)for(const p of [...(this.slice(frame)?.points||[]),...(this.slice(frame)?.regions||[])]){if(!this.structureCache.has(p.filter))this.structureCache.set(p.filter,new Map());this.structureCache.get(p.filter).set(p.structure,p.name)}this.filterPath=[]}
   const structures=this.structureCache,parent=this.filterPath.at(-1);
   const overview=this.v.series.module==='brain3dmri' && this.data.interactiveFields;
-  const children=id=>fs.filter(x=>!x.gyrus&&(x.parent===id||(overview&&brainAnatomyDetails[id]?.includes(x.id))));
-  const descendants=id=>children(id).flatMap(x=>[x,...descendants(x.id)]);
+  const children=id=>this.filterChildren(id,overview);
+  if(overview)refreshBrainLayerControls(this);
   const category=overview?brainAnatomyGroups.find(group=>group.id===parent):null;
   if(parent){const back=document.createElement('button');back.className='groupBack';back.textContent='‹ '+(category?.name||fs.find(f=>f.id===parent)?.name||'Анатомия');back.onclick=()=>{this.filterPath.pop();this.filtersUI()};box.append(back)}
   if(overview && !parent){
    for(const group of brainAnatomyGroups){
-    const open=document.createElement('button');open.className='groupOpen';
+    const open=document.createElement('button');open.className='groupOpen brainSectionOpen';
     const title=document.createElement('span');title.textContent=group.name;
     const arrow=document.createElement('span');arrow.className='chevron';arrow.textContent='›';
     open.append(title,arrow);
@@ -131,6 +184,28 @@ export class AnnotationLayer{
     box.append(open);
    }
    return;
+  }
+  if(category?.id==='hemispheres' && canCompareFields(this.v.series) && this.data.maskParts?.[4500]){
+   const button=document.createElement('button');
+   button.className='groupOpen';
+   button.textContent='Все доли подробно';
+   button.onclick=()=>{
+    const lobes=new Set(category.filters.filter(id=>id>=4202 && id<=4207));
+    const active=this.active();
+    for(const filter of fs){
+     const detail=filter.gyrus || filter.id===4441 || filter.id===4442;
+     if(!lobes.has(filter.id) && !(detail && lobes.has(filter.parent)))continue;
+     active.add(filter.id);
+     this.hiddenStructures.delete(800000+filter.id);
+    }
+    this.fieldComparison=this.fieldComparisonOverride=true;
+    this.selected=this.fieldSelection=null;
+    this.on=this.masks=true;
+    this.syncSwitches();
+    this.render();
+    this.controls.close();
+   };
+   box.append(button);
   }
   if((parent===986 || parent===4400) && this.data.maskParts){
    const button=document.createElement('button');button.className='groupOpen';button.textContent='Показать базальные ядра с обеих сторон';
@@ -144,7 +219,7 @@ export class AnnotationLayer{
    note.textContent='Скорлупа — насыщенный бирюзовый, наружный сегмент бледного шара — светлее, внутренний — самый светлый. Границы сегментов на T1 ориентировочные.';
    box.append(note);
   }
-  if(!parent || category?.id==='deep' || parent===4200 || parent===4400) addFieldComparison(this,box);
+  if(!parent || category?.id==='deep' || category?.id==='hemispheres' || parent===4200 || parent===4400 || [4204,4441,4442].includes(parent)) addFieldComparison(this,box);
   addGyrusMenu(this,box,parent,fs);
   if(parent===4100){
    const hint=document.createElement('p');hint.textContent='Цветное поле показывает область. Для мелких костных каналов выбирайте исходную точку МРТ и сопоставляйте с костным окном КТ.';box.append(hint);
@@ -152,8 +227,65 @@ export class AnnotationLayer{
   if(parent && this.data.structureLinks?.[parent] && this.filters().some(f=>f.id===parent && f.parent===4100)){
    for(const item of this.data.structureLinks[parent]){const link=document.createElement('a');link.href=item.url;link.textContent=item.title;link.className='groupOpen';box.append(link)}
   }
+  const palette=this.data.colorLegend?.palettes[parent];
+  if(palette){
+   const note=document.createElement('p');
+   note.textContent=parent===1000
+    ? 'Цвет обозначает группу ядер. Название отдельного ядра доступно по точечной метке.'
+    : 'Часть затылочных пучков имеет общий цвет. Названия отдельных пучков доступны по точечным меткам.';
+   const legend=document.createElement('ul');
+   legend.className='colorLegend';
+   legend.style.cssText='list-style:none;padding-inline-start:0';
+   for(const {name,colors} of palette){
+    const row=document.createElement('li');
+    const swatch=document.createElement('span');
+    swatch.setAttribute('aria-hidden','true');
+    swatch.style.cssText='display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-inline-end:.5em';
+    swatch.style.backgroundColor='rgb('+colors[0].join(',')+')';
+    row.append(swatch,document.createTextNode(name));
+    legend.append(row);
+   }
+   box.append(note,legend);
+  }
   if(parent===1011 && this.data.brodmannNote){
    const note=document.createElement('p');note.textContent=this.data.brodmannNote;box.append(note);
+  }
+  const arterialFields=this.data.arterialFields;
+  const arterialCoverage=arterialFields?.coverage[this.v.series.frames[this.v.index].annotation];
+  if(parent===1004 && arterialFields){
+   const note=document.createElement('p');
+   note.append('Цветовые поля ориентировочные. В подписи указана сторона пациента. Дополнение слева совмещено с 3D T1 по атласу ');
+   const source=document.createElement('a');
+   source.href='https://doi.org/10.1038/s41597-022-01923-0';
+   source.textContent='Liu et al. (2023)';
+   const license=document.createElement('a');
+   license.href='arterial-fields/LICENSE.txt';
+   license.textContent='CC BY-SA 4.0';
+   note.append(source,' · ',license);
+   box.append(note);
+  }
+  if(parent===4490 && this.data.ventricularFields){
+   const note=document.createElement('p');
+   note.textContent='Цветом показан различимый просвет на 3D T1. Переходы между отделами боковых желудочков ориентировочные.';
+   box.append(note);
+  }
+  const ventricle=this.data.ventricularFields?.find(field=>field.id===parent);
+  if(ventricle){
+   const button=document.createElement('button');
+   button.className='groupOpen';
+   button.textContent='Перейти к срезу';
+   button.onclick=()=>{
+    const [plane,index]=ventricle.reference;
+    if(this.v.series.id!==plane){this.v.select.value=plane;this.v.select.onchange()}
+    this.active().add(ventricle.id);
+    this.selected=this.fieldSelection=null;
+    this.on=this.masks=true;
+    this.syncSwitches();
+    this.v.move(index);
+    this.render();
+    this.controls.close();
+   };
+   box.append(button);
   }
   if(parent===1001 && this.data.cisternCatalog){
    const list=document.createElement('details');list.open=true;
@@ -190,29 +322,53 @@ export class AnnotationLayer{
     :parent?children(parent):fs.filter(f=>!f.parent);
   if(!parent && callosum && callosumParts)rows.unshift(callosum);
   for(const f of rows){
-   const row=document.createElement('div');row.className='compactGroup';const open=document.createElement('button');open.className='groupOpen';const im=document.createElement('img');im.src=anatomyGroupIcon(f,this.v.series.module);im.alt='';im.width=40;im.height=40;im.decoding='async';
-   const color=parent===callosum?.id?callosumParts?.find(part=>part.filter===f.id)?.colors[0]:null;
+   const row=document.createElement('div');row.className='compactGroup';const open=document.createElement('button');open.className='groupOpen';
+   const arterialField=arterialFields?.fields.find(field=>field.id===f.id);
+   const color=parent===callosum?.id?callosumParts?.find(part=>part.filter===f.id)?.colors[0]
+    : this.data.ventricularFields?.find(field=>field.id===f.id)?.color ?? arterialField?.color;
    if(color){
     const swatch=document.createElement('span');swatch.setAttribute('aria-hidden','true');
     swatch.style.cssText='width:1rem;height:1rem;border-radius:50%;flex:0 0 1rem;margin-inline-end:.5rem';
     swatch.style.backgroundColor='rgb('+color.join(',')+')';
     open.append(swatch);
-   }else open.append(im);
-   const title=document.createElement('span');title.textContent=overview&&f.id===976?'Общий цветной слой':f.name;const chevron=document.createElement('span');chevron.className='chevron';chevron.textContent='›';open.append(title,chevron);open.onclick=()=>{this.filterPath.push(f.id);this.filtersUI()};
-   const input=document.createElement('input');input.type='checkbox';input.setAttribute('role','switch');input.setAttribute('aria-label',f.name);const ids=[f.id,...descendants(f.id).map(x=>x.id)];
+   }else if(!overview){
+    const im=document.createElement('img');im.src=anatomyGroupIcon(f,this.v.series.module);
+    im.alt='';im.width=40;im.height=40;im.decoding='async';open.append(im);
+   }
+   const title=document.createElement('span');title.textContent=overview&&f.id===976?'Общий цветной слой':f.name;if(arterialField){
+    const sides=arterialCoverage?.[f.id];
+    if(sides===1 || sides===2)title.append(sides===1?' · справа':' · слева');
+   }
+   open.append(title);
+   const detail=children(f.id).length>0 || structures.has(f.id) ||
+    [4202,4203,4204,4205,4206,4207,4441,4442,1001,1003,1011,1012,1000].includes(f.id) ||
+    this.data.ventricularFields?.some(field=>field.id===f.id) || this.data.structureLinks?.[f.id]?.length;
+   if(!overview || detail){
+    const chevron=document.createElement('span');chevron.className='chevron';chevron.textContent='›';
+    open.append(chevron);
+    open.onclick=()=>{this.filterPath.push(f.id);this.filtersUI()};
+   }
+   const input=document.createElement('input');input.type='checkbox';input.setAttribute('role','switch');input.setAttribute('aria-label',f.name);const ids=[f.id,...this.filterDescendants(f.id,overview).map(x=>x.id)];
    const compositeParts=overview?this.data.maskParts?.[976]?.filter(part=>!part.suppressed).map(part=>part.filter):null;
    const active=this.active();
-   const selected=ids.filter(id=>active.has(id)||(active.has(976)&&compositeParts?.includes(id))).length;input.checked=selected===ids.length;input.indeterminate=selected>0&&selected<ids.length;
-   input.onchange=()=>{
-    if(!ids.includes(976)&&compositeParts?.some(id=>ids.includes(id))&&active.delete(976)){
-     for(const id of compositeParts)active.add(id);
-    }
-    if(overview && f.id===976 && !input.checked)for(const id of compositeParts??[])active.delete(id);
-    for(const id of ids){if(input.checked){this.active().add(id);for(const [sid]of structures.get(id)||[])this.hiddenStructures.delete(sid)}else this.active().delete(id)}if(input.checked && (overview || f.id===4200 || f.parent===4200 || f.parent===4400 || f.parent===4208 || f.parent===4212 || f.id===4450 || f.parent===4450 || f.id===4460 || f.parent===4460)){this.on=true;this.masks=true;this.syncSwitches()}if(input.checked&&this.data.maskParts)setMaskFamily(this.active(),ids,this.data.maskParts);this.filtersUI();this.render()};row.append(open,input);box.append(row)
+   const arterialGroup=f.id===1004 && arterialFields;
+   const relevantIds=arterialGroup?ids.slice(1):ids;
+   const groupEnabled=(arterialGroup || arterialField) && active.has(1004);
+   const selected=relevantIds.filter(id=>groupEnabled || active.has(id)
+    || (active.has(976)&&compositeParts?.includes(id))).length;
+   input.checked=selected===relevantIds.length;input.indeterminate=selected>0&&selected<relevantIds.length;
+   input.onchange=()=>this.setFilterEnabled(f,input.checked,overview);
+   if(overview && !detail)open.onclick=()=>this.setFilterEnabled(f,!input.checked,overview);
+   row.append(open,input);
+   box.append(row);
   }
-  if(parent){const entries=[...(structures.get(parent)||new Map())].sort((a,b)=>{const order=id=>this.data.icaSegments?.findIndex(s=>s.structure===id)??-1;const x=order(a[0]),y=order(b[0]);return x>=0||y>=0?(x<0?99:x)-(y<0?99:y):a[1].localeCompare(b[1],'ru')});for(const [id,name]of entries){const label=document.createElement('label');label.className='individualRow';const check=document.createElement('input');check.type='checkbox';check.checked=this.active().has(parent)&&!this.hiddenStructures.has(id);check.onchange=()=>{if(check.checked){if(!this.active().has(parent))for(const [sid]of entries)this.hiddenStructures.add(sid);this.active().add(parent);this.hiddenStructures.delete(id)}else this.hiddenStructures.add(id);this.render()};label.append(check,document.createTextNode(name));box.append(label)}if(!entries.length&&!fs.some(f=>f.parent===parent)){const note=document.createElement('p');note.textContent=fs.find(f=>f.id===parent)?.maskOnly?'На срезах этой области отображается цветная маска.':'В этой серии структур группы нет.';box.append(note)}}
+  if(parent && !(parent===1004 && arterialFields)){const entries=[...(structures.get(parent)||new Map())].sort((a,b)=>{const order=id=>this.data.icaSegments?.findIndex(s=>s.structure===id)??-1;const x=order(a[0]),y=order(b[0]);return x>=0||y>=0?(x<0?99:x)-(y<0?99:y):a[1].localeCompare(b[1],'ru')});for(const [id,name]of entries){const label=document.createElement('label');label.className='individualRow';const check=document.createElement('input');check.type='checkbox';check.checked=this.active().has(parent)&&!this.hiddenStructures.has(id);check.onchange=()=>{if(check.checked){if(!this.active().has(parent))for(const [sid]of entries)this.hiddenStructures.add(sid);this.active().add(parent);this.hiddenStructures.delete(id)}else this.hiddenStructures.add(id);this.render()};label.append(check,document.createTextNode(name));box.append(label)}if(!entries.length&&!fs.some(f=>f.parent===parent)){const note=document.createElement('p');note.textContent=fs.find(f=>f.id===parent)?.maskOnly?'На срезах этой области отображается цветная маска.':'В этой серии структур группы нет.';box.append(note)}}
  }
- search(){if(this.data.catalog)return catalogSearch(this);const q=normalizeSearch(this.controls.querySelector('.search').value.trim()),box=this.controls.querySelector('.searchResults');box.replaceChildren();if(q.length<2)return;
+ search(){if(this.data.catalog)return catalogSearch(this);const q=normalizeSearch(this.controls.querySelector('.search').value.trim()),box=this.controls.querySelector('.searchResults');box.replaceChildren();
+  if(this.v.series.module==='brain3dmri' && this.data.searchSeries){
+   return searchBrain(this,this.controls.querySelector('.search').value,box,brainAnatomyGroups);
+  }
+  if(q.length<2)return;
   const callosum=this.filters().find(f=>f.id===4460);
   if(callosum && this.data.maskParts?.[4469] && this.filters().some(f=>(f.id===callosum.id||f.parent===callosum.id)&&normalizeSearch(f.name).includes(q))){
    const button=document.createElement('button');button.textContent='Мозолистое тело · цветные поля';
@@ -226,7 +382,8 @@ export class AnnotationLayer{
   this.overlay.replaceChildren();this.overlay.setAttribute('viewBox',`0 0 ${w} ${h}`);this.overlay.hidden=!this.on;this.overlay.style.display=this.on?'block':'none';this.labelPager.hidden=true;drawTraining(this,this.displayedSeries||v.series,f,w,h);if(!this.on){this.popup.hidden=true;this.info.textContent='';return;}
   drawPerianalOrientation(this.overlay,this.data,this.displayedSeries||v.series,f,v,w,h);
   const compare=this.fieldComparison && this.data.interactiveFields && canCompareFields(this.displayedSeries||v.series);const fieldFilters=this.filters();const active=compare?compareFieldSelection(this.active()):this.active(),seen=new Set();const atlasLabels=new Set(this.masks?(a?.points||[]).filter(p=>p.atlasLabel).map(p=>p.structure):[]);
-  const pts=(a?.points||[]).filter(p=>{if(!active.has(p.filter)||this.hiddenStructures.has(p.structure))return false;if(compare&&p.filter>=4600&&p.filter<4800&&!this.active().has(p.filter))return false;if(compare&&!fieldPointVisible(p,f,fieldFilters,active))return false;if(p.filter===1011 && (p.atlasLabel?!this.masks:atlasLabels.has(p.structure)))return false;const key=p.structure+'|'+p.x+'|'+p.y;if(seen.has(key))return false;seen.add(key);return true}).map(p=>paintPoint(p,this.filters())),visible=distinctReviewPoints(visiblePoints(pts,f,v,w,h),this.selected);
+  const pts=(a?.points||[]).filter(p=>{if((!active.has(p.filter) && !(p.filter===1004 && this.data.arterialFields && active.has(p.structure))) || this.hiddenStructures.has(p.structure))return false;if(compare&&p.filter>=4600&&p.filter<4800&&!this.active().has(p.filter))return false;if(compare&&p.structure!==this.selected&&!fieldPointVisible(p,f,fieldFilters,active))return false;if(p.filter===1011 && (p.atlasLabel?!this.masks:atlasLabels.has(p.structure)))return false;const key=p.structure+'|'+p.x+'|'+p.y;if(seen.has(key))return false;seen.add(key);return true}).map(p=>paintPoint(p.filter===1004 && this.data.arterialFields
+   ? {...p,name:arterialPointName(p,f)} : p,this.filters())),visible=distinctReviewPoints(visiblePoints(pts,f,v,w,h),this.selected);
   visible.push(...drawRegions(this.overlay,(a?.regions||[]).filter(r=>(r.lineMarker?this.markers:this.names&&this.masks)&&this.active().has(r.filter)&&!this.hiddenStructures.has(r.structure)),f,v,w,h,this.selected));
   if(this.lastFrame!==f.annotation){this.lastFrame=f.annotation;this.labelPage=0;this.fieldSelection=null}
   this.textMeasure??=document.createElement('canvas').getContext('2d');this.textMeasure.font='12px sans-serif';
@@ -258,10 +415,15 @@ export class AnnotationLayer{
   }
   const interactive=this.data.interactiveFields && !f.crop;
   const compare=interactive && this.fieldComparison && canCompareFields(series);
-  const active=compare?compareFieldSelection(this.active()):this.active();
-  const masks=this.on&&(this.names||this.data.masksInPoints)&&this.masks?visibleRasterMasks((a?.masks||[]).filter(m=>(!m.structure||!this.hiddenStructures.has(m.structure))&&(!m.alternateFilter||!this.active().has(m.alternateFilter))),active,this.data.maskParts,this.hiddenStructures):[];
-  const key=(compare?'compare|':'')+f.src+(f.crop?'|crop:'+f.crop.join(','):'')+'|'+masks.map(m=>m.cacheKey||m.src).join('|');
-  if(key===this.rasterKey){this.frameLoader.version++;this.displayedFrame=f;this.displayedSeries=series;v.nodalFrameChanged?.();this.transform();return}
+  const active=this.active();
+  const rasterActive=interactive?rasterFieldSelection(active,compare):active;
+  const scoped=interactive?scopedRasterMasks(a?.masks??[],active,this.maskChoices):a?.masks??[];
+  const maskSources=scoped.some(mask=>mask.onlyStructures)?new Set(rasterActive):rasterActive;
+  if(maskSources!==rasterActive)for(const mask of scoped)if(mask.onlyStructures)maskSources.add(mask.filter);
+  const masks=this.on&&(this.names||this.data.masksInPoints)&&this.masks?visibleRasterMasks(scoped.filter(m=>(!m.structure||!this.hiddenStructures.has(m.structure))&&(!m.alternateFilter||!this.active().has(m.alternateFilter))),maskSources,this.data.maskParts,this.hiddenStructures):[];
+  const fieldKey=interactive&&masks.length?[...active].sort((a,b)=>a-b).join(',')+'|':'';
+  const key=fieldKey+(compare?'compare|':'')+f.src+(f.crop?'|crop:'+f.crop.join(','):'')+'|'+masks.map(m=>(m.cacheKey||m.src)+(m.onlyStructures?':'+[...m.onlyStructures].join(','):'')).join('|');
+  if(key===this.rasterKey){this.frameLoader.version++;this.displayedFrame=f;this.displayedSeries=series;v.nodalFrameChanged?.();this.transform();refreshBrainLayerControls(this);return}
   this.frameLoader.run(async()=>Promise.all([decodedImage(f.src),...masks.map(m=>decodedImage(m.src))]),images=>{
    if(sliceOnly && (v.series!==series || v.series.frames[v.index]!==f))return;
    if(!this.frameBuffer){
@@ -280,7 +442,7 @@ export class AnnotationLayer{
    const layers=images.slice(1).map((image,i)=>{
     const mask=masks[i];
     const opacity=mask.filter===976 && this.data.maskParts ? .85
-      : ((mask.filter>=4111 && mask.filter<=4117 || mask.filter>=4301 && mask.filter<=4318 || mask.structure && [1001,1356].includes(mask.filter)) ? .70 : (this.data.maskOpacity??.4));
+      : ((mask.filter>=4111 && mask.filter<=4117 || mask.filter>=4301 && mask.filter<=4318 || mask.filter===4499 || mask.structure && [1001,1356].includes(mask.filter)) ? .70 : (this.data.maskOpacity??.4));
     const layer=mask.parts ? drawMaskSubset(image,{...mask,identify:interactive}) : (this.data.maskTransform?.(image,a)||image);
     return {mask,image:layer,opacity};
    });
@@ -293,7 +455,7 @@ export class AnnotationLayer{
     ctx.globalAlpha=opacity;ctx.drawImage(image,ix,iy,iw,ih);
    }
    const target=this.scene.getContext('2d');target.clearRect(0,0,1400,1520);target.drawImage(buffer,0,0);
-   this.rasterKey=key;this.displayedFrame=f;this.displayedSeries=series;v.nodalFrameChanged?.();v.el.querySelector('.failed').hidden=true;this.transform();
+   this.rasterKey=key;this.displayedFrame=f;this.displayedSeries=series;v.nodalFrameChanged?.();v.el.querySelector('.failed').hidden=true;this.transform();refreshBrainLayerControls(this);
    for(const i of [v.index-1,v.index+1]){const next=v.neighborFrame?v.neighborFrame(i-v.index):v.series.frames[i];if(next)decodedImage(next.src).catch(()=>{})}
   },()=>{v.el.querySelector('.failed').hidden=false});
  }
