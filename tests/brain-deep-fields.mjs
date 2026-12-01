@@ -79,6 +79,28 @@ try {
   }, samples);
  }
 
+ for (const [index, sample] of [[64,[165,354]],[68,[162,346]]]) {
+  await fields('ax',index,[4205],false);
+  const result = await readFields([sample]);
+  assert.deepEqual(result.samples,[null], 'no anterior occipital island');
+  assert(result.left[804205]>1000 && result.right[804205]>1000, 'posterior field retained');
+ }
+ const externalCapsules = await fields('ax',64,[4474],false);
+ assert(externalCapsules.right[804474]>750 && externalCapsules.left[804474]>750);
+ for(const index of [64,68,73]) {
+  const deepWhite = await fields('ax',index,[4455],false);
+  assert(deepWhite.right[4455]>750 && deepWhite.left[4455]>750);
+  assert.deepEqual((await readFields([[240,325]])).samples,[null], 'midline CSF excluded from white matter');
+ }
+ await fields('ax',83,[976,4201,4218],true);
+ const updated = await page.evaluate(()=>{
+  const ann=window.observedBrainLayer;
+  return {filters:[...ann.active()], legacy:[...ann.fieldHits.labels].some(label=>
+   ann.fieldHits.metadata[label]?.structure===804207)};
+ });
+ assert(!updated.legacy, 'old mesial color removed on axial 84');
+ assert(!updated.filters.includes(4201) && !updated.filters.includes(4218));
+
  for (const [series, indices] of [['ax',[67,68,69]], ['cor',[67,68,69]]]) {
   for (const index of indices) {
    const {left, right} = await fields(series, index, [4209,4208], true);

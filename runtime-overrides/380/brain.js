@@ -132,6 +132,10 @@ const mesialFieldNote = 'Проекция Harvard–Oxford уточнена по
 const peduncleFieldNote = 'Проекция JHU ICBM-DTI-81, уточнённая на исходной 3D T1. Цветное поле показывает видимую область ножки. Центральная поперечная часть моста и прилежащий видимый ликвор исключены.';
 
 const retiredHindbrainField = 4218;
+const deepWhiteMatter = 4455;
+const deepWhiteColor = [184,174,230];
+const deepWhiteName = 'Глубокое белое вещество полушарий';
+const primaryAnatomyFilters = [976, 4471, 4472, 4473, 4474, 4475, 4476, 4450, 4451, 4452, 4453, 4460, 4461, 4462, 4463, 4464];
 // Original landmarks for these three filters are already exposed by the detailed fields.
 const duplicateBasalPointFilters = new Set([4404,4405,4406]);
 const cerebellarLobes = new Set([4219,4220,4221]);
@@ -144,8 +148,8 @@ const ventricularGroup = 4490;
 const ventricularRaster = 4499;
 
 async function withRegionalMasks(original) {
- const [added, cerebellarSlices, ventricular, arterial, colorLegend, brainMaskCoverage] = await Promise.all([
-  'brain-regional-masks.json', 'cerebellar-lobes.json', 'ventricular-fields.json', 'arterial-fields.json', 'brain-color-legend.json', 'brain-mask-coverage.json'
+ const [added, cerebellarSlices, ventricular, arterial, colorLegend, brainMaskCoverage, whiteMatterSlices] = await Promise.all([
+  'brain-regional-masks.json', 'cerebellar-lobes.json', 'ventricular-fields.json', 'arterial-fields.json', 'brain-color-legend.json', 'brain-mask-coverage.json', 'deep-white-matter.json'
  ].map(async path => {
   const response = await fetch(path);
   if(!response.ok) throw Error(path);
@@ -154,8 +158,10 @@ async function withRegionalMasks(original) {
  // Keep the retired color in the palette so the general layer masks it out
  // even when displaying the rest of the original composite.
  const ventricularParts = ventricular.fields.map(({id, color}) => ({filter:id, colors:[color]}));
- const maskParts = {...added.maskParts, [ventricularRaster]:ventricularParts, 976:added.maskParts[976].map(part =>
-  part.filter===retiredHindbrainField ? {...part,suppressed:true} : part)};
+ const maskParts = {...added.maskParts, [ventricularRaster]:ventricularParts, 976:[
+  ...added.maskParts[976].map(part=>part.filter===retiredHindbrainField ? {...part,suppressed:true} : part),
+  {filter:deepWhiteMatter, colors:[deepWhiteColor], displayColor:deepWhiteColor}
+ ]};
  const lobeNames = new Map(added.filters.filter(f => cerebellarLobes.has(f.id)).map(f => [f.id,f.name]));
  const slices={...original.slices};
  for(const [id,patch] of Object.entries(added.slices)){
@@ -175,6 +181,9 @@ async function withRegionalMasks(original) {
      filter,x,y,name:lobeNames.get(filter),approximate:true});
    });
   }
+ }
+ for(const id of whiteMatterSlices){
+  slices[id].masks.push({filter:deepWhiteMatter,src:`deep-white-matter/${id}.png`,lobeFallback:true});
  }
  for(const id of ventricular.slices){
   const old=slices[id]??{points:[],masks:[]};
@@ -197,11 +206,12 @@ async function withRegionalMasks(original) {
  const fieldNames={...added.fieldNames};
  for(const parts of Object.values(colorLegend.palettes))for(const part of parts)fieldNames[part.filter]=part.name;
  return {
-  ...original,slices,colorLegend,brainMaskCoverage,searchSeries:data.series.filter(series=>series.module==='brain3dmri'),arterialFields:arterial,ventricularFields:ventricular.fields,interactiveFields:true,defaultFieldComparison:true,atlasDefaultFilters:[4450,4451,4452,4453,4460,4461,4462,4463,4464],namedCompositeColors:{...added.namedCompositeColors,...colorLegend.palettes},fieldNames,brodmannNote:added.brodmannNote,cisternCatalog:added.cisternCatalog,structureLinks:added.structureLinks,masksInPoints:true,maskParts,
+  ...original,slices,colorLegend,brainMaskCoverage,primaryAnatomyFilters,retiredBrainFilters:[4201,retiredHindbrainField,...duplicateBasalPointFilters],searchSeries:data.series.filter(series=>series.module==='brain3dmri'),arterialFields:arterial,ventricularFields:ventricular.fields,interactiveFields:true,defaultFieldComparison:true,atlasDefaultFilters:[4450,4451,4452,4453,4460,4461,4462,4463,4464],namedCompositeColors:{...added.namedCompositeColors,...colorLegend.palettes},fieldNames,brodmannNote:added.brodmannNote,cisternCatalog:added.cisternCatalog,structureLinks:added.structureLinks,masksInPoints:true,maskParts,
   filters:{...original.filters,brain3dmri:[...original.filters.brain3dmri.map(filter=>filter.id===1001?{...filter,name:'Цистерны и ликворные ориентиры'}:
     filter.id===1000?{...filter,name:'Ядра черепных нервов'}:filter),
+   {id:deepWhiteMatter,name:deepWhiteName,maskOnly:true},
    {id:ventricularGroup,name:'Желудочки · цветные поля'},...ventricularFilters,...arterialFilters,...added.filters.filter(filter=>filter.id!==retiredHindbrainField && !duplicateBasalPointFilters.has(filter.id))]},
-  structureNotes:{...original.structureNotes,...added.structureNotes,804441:mesialFieldNote,804442:mesialFieldNote,804451:peduncleFieldNote,804452:peduncleFieldNote,804453:peduncleFieldNote,804219:cerebellarLobeNote,804220:cerebellarLobeNote,804221:cerebellarLobeNote},
+  structureNotes:{...original.structureNotes,...added.structureNotes,4455:'Учебное поле глубокого белого вещества на исходной T1. Различимые ядра, капсулы и размеченный ликвор исключены. Граница покрытия ориентировочная.',804441:mesialFieldNote,804442:mesialFieldNote,804451:peduncleFieldNote,804452:peduncleFieldNote,804453:peduncleFieldNote,804219:cerebellarLobeNote,804220:cerebellarLobeNote,804221:cerebellarLobeNote},
   searchAliases:{...original.searchAliases,...added.searchAliases}
  };
 }

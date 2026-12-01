@@ -61,6 +61,7 @@ export function compareFieldSelection(active) {
 export function rasterFieldSelection(active, compare) {
  let selected=compare ? compareFieldSelection(active) : active;
  if(!compare && active.has(4209))selected=new Set([...active,...geniculateParts]);
+ if(selected.has(976) && !selected.has(4455))selected=new Set([...selected,4455]);
  if(!selected.has(1004) && [...selected].some(isArterialTerritory))selected=new Set([...selected,1004]);
  return selected;
 }

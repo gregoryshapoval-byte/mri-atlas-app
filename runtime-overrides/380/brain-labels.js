@@ -17,7 +17,7 @@ import {anatomyGroupIcon} from './anatomy-icons.js';
 const NS='http://www.w3.org/2000/svg';
 const brainAnatomyGroups = [
  {id:'hemispheres', name:'Доли и кора', filters:[976,4202,4203,4204,4205,4206,4207,977]},
- {id:'deep', name:'Глубокие структуры', filters:[4460,4400,4470,988,985]},
+ {id:'deep', name:'Глубокие структуры', filters:[4460,4400,4470,988,4455,985]},
  {id:'hindbrain', name:'Ствол и мозжечок', filters:[994,989,4222,1000]},
  {id:'fluid', name:'Желудочки и цистерны', filters:[4490,1001,1002]},
  {id:'other', name:'Сосуды, нервы, основание черепа', filters:[1003,1004,1005,998,4100]},
@@ -45,6 +45,12 @@ export class AnnotationLayer{
   this.fieldComparison=data.defaultFieldComparison??false;
   this.atlasDefaultsApplied=false;
   try{const saved=JSON.parse(localStorage.getItem(this.storageKey)??localStorage.getItem(data.storageKey||'brain-anatomy-v2'));if(saved){this.atlasDefaultsApplied=saved.atlasDefaultsApplied===true;for(const [k,v]of Object.entries(saved.groups||{}))this.enabled.set(k,new Set(v));this.hiddenStructures=new Set(saved.hidden||[]);if(data.searchSeries)this.maskChoices=restoreMaskChoices(saved.maskChoices);this.on=saved.on??true;this.names=saved.names??true;this.masks=saved.masks??true;this.markers=saved.markers??true;this.regionOnly=saved.regionOnly??false;if(typeof saved.fieldComparisonOverride==='boolean'){this.fieldComparisonOverride=saved.fieldComparisonOverride;this.fieldComparison=saved.fieldComparisonOverride;}if(SLICE_STEPS.includes(saved.scrollStep))viewer.gestures.step=saved.scrollStep}}catch{}
+  if(data.retiredBrainFilters){
+   for(const id of data.retiredBrainFilters)this.enabled.get('brain3dmri')?.delete(id);
+   for(const [id,choice] of this.maskChoices){
+    if(data.retiredBrainFilters.includes(choice.filter))this.maskChoices.delete(id);
+   }
+  }
   if(data.atlasDefaultFilters && !this.atlasDefaultsApplied){
    const previous=this.enabled.get('brain3dmri');
    if(previous?.has(976))for(const id of data.atlasDefaultFilters)previous.add(id);
@@ -175,6 +181,22 @@ export class AnnotationLayer{
   const category=overview?brainAnatomyGroups.find(group=>group.id===parent):null;
   if(parent){const back=document.createElement('button');back.className='groupBack';back.textContent='‹ '+(category?.name||fs.find(f=>f.id===parent)?.name||'Анатомия');back.onclick=()=>{this.filterPath.pop();this.filtersUI()};box.append(back)}
   if(overview && !parent){
+   const anatomy=document.createElement('button');
+   anatomy.className='groupOpen';
+   anatomy.textContent='Основные цветовые поля';
+   anatomy.onclick=()=>{
+    const active=this.active();
+    active.clear();
+    for(const id of this.data.primaryAnatomyFilters)active.add(id);
+    this.maskChoices.clear();
+    this.hiddenStructures.clear();
+    this.on=this.masks=true;
+    this.selected=this.fieldSelection=null;
+    this.syncSwitches();
+    this.render();
+    this.controls.close();
+   };
+   box.append(anatomy);
    for(const group of brainAnatomyGroups){
     const open=document.createElement('button');open.className='groupOpen brainSectionOpen';
     const title=document.createElement('span');title.textContent=group.name;
@@ -417,16 +439,8 @@ export class AnnotationLayer{
   const compare=interactive && this.fieldComparison && canCompareFields(series);
   const active=this.active();
   const rasterActive=interactive?rasterFieldSelection(active,compare):active;
-  // Retire the coarse limbic overlay on native 3D T1 slices with dedicated mesial fields.
-  // Keep the original point landmarks and the hippocampus/amygdala raster colors.
-  const retiredMesialOverview=4207;
-  const hasMesialFields=interactive && series.module==='brain3dmri' &&
-    (a?.masks??[]).some(mask=>mask.src.startsWith('mesial-fields/'));
-  const frameMaskParts=hasMesialFields && this.data.maskParts?.[976]
-    ? {...this.data.maskParts,976:this.data.maskParts[976].map(part=>
-      part.filter===retiredMesialOverview?{...part,suppressed:true}:part)}
-    : this.data.maskParts;
-  const frameMasks=(a?.masks??[]).filter(mask=>!hasMesialFields || mask.filter!==retiredMesialOverview);
+  const frameMaskParts=this.data.maskParts;
+  const frameMasks=a?.masks??[];
   const scoped=interactive?scopedRasterMasks(frameMasks,active,this.maskChoices):frameMasks;
   const maskSources=scoped.some(mask=>mask.onlyStructures)?new Set(rasterActive):rasterActive;
   if(maskSources!==rasterActive)for(const mask of scoped)if(mask.onlyStructures)maskSources.add(mask.filter);
@@ -453,7 +467,7 @@ export class AnnotationLayer{
     const mask=masks[i];
     const opacity=mask.filter===976 && this.data.maskParts ? .85
       : ((mask.filter>=4111 && mask.filter<=4117 || mask.filter>=4301 && mask.filter<=4318 || mask.filter===4499 || mask.structure && [1001,1356].includes(mask.filter)) ? .70 : (this.data.maskOpacity??.4));
-    const layer=mask.parts ? drawMaskSubset(image,{...mask,identify:interactive}) : (this.data.maskTransform?.(image,a)||image);
+    const layer=mask.parts ? drawMaskSubset(image,{...mask,identify:interactive,strictPalette:interactive && mask.filter===976}) : (this.data.maskTransform?.(image,a)||image);
     return {mask,image:layer,opacity};
    });
    this.fieldHits=null;
