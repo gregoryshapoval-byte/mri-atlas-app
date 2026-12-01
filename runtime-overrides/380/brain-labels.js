@@ -417,10 +417,20 @@ export class AnnotationLayer{
   const compare=interactive && this.fieldComparison && canCompareFields(series);
   const active=this.active();
   const rasterActive=interactive?rasterFieldSelection(active,compare):active;
-  const scoped=interactive?scopedRasterMasks(a?.masks??[],active,this.maskChoices):a?.masks??[];
+  // Retire the coarse limbic overlay on native 3D T1 slices with dedicated mesial fields.
+  // Keep the original point landmarks and the hippocampus/amygdala raster colors.
+  const retiredMesialOverview=4207;
+  const hasMesialFields=interactive && series.module==='brain3dmri' &&
+    (a?.masks??[]).some(mask=>mask.src.startsWith('mesial-fields/'));
+  const frameMaskParts=hasMesialFields && this.data.maskParts?.[976]
+    ? {...this.data.maskParts,976:this.data.maskParts[976].map(part=>
+      part.filter===retiredMesialOverview?{...part,suppressed:true}:part)}
+    : this.data.maskParts;
+  const frameMasks=(a?.masks??[]).filter(mask=>!hasMesialFields || mask.filter!==retiredMesialOverview);
+  const scoped=interactive?scopedRasterMasks(frameMasks,active,this.maskChoices):frameMasks;
   const maskSources=scoped.some(mask=>mask.onlyStructures)?new Set(rasterActive):rasterActive;
   if(maskSources!==rasterActive)for(const mask of scoped)if(mask.onlyStructures)maskSources.add(mask.filter);
-  const masks=this.on&&(this.names||this.data.masksInPoints)&&this.masks?visibleRasterMasks(scoped.filter(m=>(!m.structure||!this.hiddenStructures.has(m.structure))&&(!m.alternateFilter||!this.active().has(m.alternateFilter))),maskSources,this.data.maskParts,this.hiddenStructures):[];
+  const masks=this.on&&(this.names||this.data.masksInPoints)&&this.masks?visibleRasterMasks(scoped.filter(m=>(!m.structure||!this.hiddenStructures.has(m.structure))&&(!m.alternateFilter||!this.active().has(m.alternateFilter))),maskSources,frameMaskParts,this.hiddenStructures):[];
   const fieldKey=interactive&&masks.length?[...active].sort((a,b)=>a-b).join(',')+'|':'';
   const key=fieldKey+(compare?'compare|':'')+f.src+(f.crop?'|crop:'+f.crop.join(','):'')+'|'+masks.map(m=>(m.cacheKey||m.src)+(m.onlyStructures?':'+[...m.onlyStructures].join(','):'')).join('|');
   if(key===this.rasterKey){this.frameLoader.version++;this.displayedFrame=f;this.displayedSeries=series;v.nodalFrameChanged?.();this.transform();refreshBrainLayerControls(this);return}
