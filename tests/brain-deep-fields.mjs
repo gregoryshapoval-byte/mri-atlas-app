@@ -87,6 +87,11 @@ try {
  }
  const externalCapsules = await fields('ax',64,[4474],false);
  assert(externalCapsules.right[804474]>750 && externalCapsules.left[804474]>750);
+ assert.deepEqual((await readFields([[148,247]])).samples,[804474]);
+ await fields('ax',64,[4202,4206],false);
+ assert.deepEqual((await readFields([[148,247],[153,246]])).samples,[null,null],
+  'the new right capsule is free of frontal and insular color with the capsule off');
+
  for(const index of [64,68,73]) {
   const deepWhite = await fields('ax',index,[4455],false);
   assert(deepWhite.right[4455]>750 && deepWhite.left[4455]>750);
