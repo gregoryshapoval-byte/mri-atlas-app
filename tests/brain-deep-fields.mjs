@@ -186,16 +186,39 @@ try {
 
  const gyri = [4679,4681,4683,4685,4687,4689,4655];
  const hasGyrus = side => gyri.some(id => side[800000 + id] > 0);
- await fields('cor', 85, [4204], true);
+ await fields('cor', 85, [4208], false);
  await page.getByRole('button', {name:'☰ Анатомия'}).click();
  const drawer = page.locator('dialog.anatomyDrawer');
  await drawer.getByRole('button', {name:'Доли и кора'}).click();
  await drawer.locator('.filterList').getByRole('button', {name:'Височная доля'}).click();
- await drawer.getByRole('button', {name:'Показать все цветные области доли'}).click();
  await page.waitForFunction(() => window.observedBrainLayer.fieldHits?.metadata.some(info => info?.structure === 804681));
  const comparedTemporal = await readFields();
  assert(hasGyrus(comparedTemporal.left) && !hasGyrus(comparedTemporal.right));
  assert(comparedTemporal.left[804204] > 0 && comparedTemporal.right[804204] > 0);
+ assert.equal(await drawer.getByText('Извилины и области коры', {exact:true}).count(), 0);
+ assert.equal(await drawer.locator('.filterList').getByRole('switch', {name:'Височная доля'}).isChecked(), true);
+
+ const corticalLobes = [
+  [4202,'Лобная доля'], [4203,'Теменная доля'], [4204,'Височная доля'],
+  [4205,'Затылочная доля'], [4206,'Островковая доля'], [4207,'Лимбическая доля'],
+ ];
+ for (const [id,name] of corticalLobes) {
+  const toggle=drawer.locator('.filterList').getByRole('switch', {name,exact:true});
+  if (!await toggle.isChecked())await toggle.click();
+  const enabled = await page.evaluate(id => {
+   const layer=window.observedBrainLayer;
+   const details=layer.filters().filter(f=>f.parent===id && (f.gyrus || [4441,4442].includes(f.id)));
+   return {all:[id,...details.map(f=>f.id)].every(id=>layer.active().has(id)),compare:layer.fieldComparison};
+  }, id);
+  assert.deepEqual(enabled,{all:true,compare:true},name);
+  await toggle.click();
+  const disabled = await page.evaluate(id => {
+   const layer=window.observedBrainLayer;
+   const details=layer.filters().filter(f=>f.parent===id && (f.gyrus || [4441,4442].includes(f.id)));
+   return ![id,...details.map(f=>f.id)].some(id=>layer.active().has(id)) && layer.active().has(4208);
+  }, id);
+  assert(disabled,name);
+ }
 
  const individually = await fields('cor', 85, [4681], true);
  assert(individually.left[804681] > 0 && individually.right[804681] > 0);

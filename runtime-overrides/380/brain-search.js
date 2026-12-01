@@ -1,4 +1,5 @@
 import {enableSearchMask,maskGroupParts,searchMaskSelected} from './brain-layer-controls.js';
+import {corticalLobes} from './gyrus-menu.js';
 
 const indexes = new WeakMap();
 const normalize = value => String(value ?? '').toLocaleLowerCase('ru')
@@ -49,7 +50,9 @@ function buildIndex(layer,groups){
  const seriesById=new Map(data.searchSeries.map(series=>[series.id,series]));
  for(const filter of filters.values()){
   const path=sectionPath(filter.id,filters,groups);
-  if(path && (path.length===2 || filter.maskOnly))add('раздел',filter.id,filter.name,filter.id,{path});
+  if(path && !filter.gyrus && (path.length===2 || filter.maskOnly)){
+   add('раздел',filter.id,filter.name,filter.id,{path:corticalLobes.includes(filter.id)?path.slice(0,1):path});
+  }
  }
  for(const field of data.ventricularFields??[]){
   const [plane,index]=field.reference;
@@ -124,6 +127,7 @@ export function searchBrain(layer,rawQuery,box,groups){
   index=buildIndex(layer,groups);
   indexes.set(layer.data,index);
  }
+ const filters=new Map(layer.filters().map(filter=>[filter.id,filter]));
  const kinds=['маска','точка','область','раздел'];
  const rank=entry=>entry.id===1011 && entry.kind==='раздел'?-1:kinds.indexOf(entry.kind);
  const results=index.flatMap(entry=>{
@@ -142,6 +146,10 @@ export function searchBrain(layer,rawQuery,box,groups){
   detail.textContent=entry.kind+(location.series?' · '+planes[location.series.id]+' '+(location.index+1):'');
   button.append(title,detail);
   const filter=location.filter??entry.filter;
+  const definition=filters.get(filter);
+  const gyrus=definition?.gyrus;
+  const lobe=filters.get(gyrus?definition.parent:filter);
+  const corticalLobe=lobe && corticalLobes.includes(lobe.id);
   button.onclick=()=>{
    if(location.path){
     layer.filterPath=location.path.slice();
@@ -155,7 +163,8 @@ export function searchBrain(layer,rawQuery,box,groups){
     viewer.select.value=location.series.id;
     viewer.select.onchange();
    }
-   if(entry.kind==='маска')enableSearchMask(layer,filter,location.structure,entry.name);
+   if(corticalLobe)layer.setFilterEnabled(lobe,true,true);
+   else if(entry.kind==='маска')enableSearchMask(layer,filter,location.structure,entry.name);
    else layer.active().add(filter);
    if(location.structure!=null)layer.hiddenStructures.delete(location.structure);
    layer.on=true;
@@ -174,15 +183,19 @@ export function searchBrain(layer,rawQuery,box,groups){
   const row=document.createElement('div');
   row.className='brainSearchRow';
   row.append(button);
-  if(entry.kind==='маска'){
+  if(entry.kind==='маска' && !gyrus){
    const add=document.createElement('button');
    add.type='button';
    add.className='brainSearchAdd';
-   const enabled=layer.on && layer.masks && searchMaskSelected(layer,filter,location.structure);
+   const selected=corticalLobe
+    ? layer.fieldComparison && [lobe,...layer.filterDescendants(lobe.id,true)].every(f=>layer.active().has(f.id))
+    : searchMaskSelected(layer,filter,location.structure);
+   const enabled=layer.on && layer.masks && selected;
    add.textContent=enabled?'✓':'+';
    add.setAttribute('aria-label',(enabled?'Включено «':'Добавить «')+entry.name+'» на текущем срезе');
    add.disabled=enabled;
    add.onclick=()=>{
+    if(corticalLobe){layer.setFilterEnabled(lobe,true,true);return}
     enableSearchMask(layer,filter,location.structure,entry.name);
     layer.syncSwitches();
     layer.filtersUI();

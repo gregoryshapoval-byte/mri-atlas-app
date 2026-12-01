@@ -1,7 +1,7 @@
 import {arterialPointName,addFieldComparison,canCompareFields,compareFieldSelection,composeFields,fieldCoordinates,fieldPointVisible,rasterFieldSelection} from './field-interaction.js';
 import {mountBrainLayerControls,refreshBrainLayerControls,restoreMaskChoices,scopedRasterMasks} from './brain-layer-controls.js';
 import {searchBrain} from './brain-search.js';
-import {addGyrusMenu} from './gyrus-menu.js';
+import {corticalLobes,corticalLobeDetails} from './gyrus-menu.js';
 import {drawMaskSubset,setMaskFamily,visibleRasterMasks} from './brain-mask-palette.js';
 import {numberPlacements} from './segment-numbers.js';
 import {DEFAULT_SLICE_STEP,SLICE_STEPS} from './brain-gestures.js';
@@ -16,7 +16,7 @@ import {visiblePoints,screenLayout,distinctReviewPoints} from './brain-screen-la
 import {anatomyGroupIcon} from './anatomy-icons.js';
 const NS='http://www.w3.org/2000/svg';
 const brainAnatomyGroups = [
- {id:'hemispheres', name:'Доли и кора', filters:[976,4202,4203,4204,4205,4206,4207,977]},
+ {id:'hemispheres', name:'Доли и кора', filters:[976,...corticalLobes,977]},
  {id:'deep', name:'Глубокие структуры', filters:[4460,4400,4470,988,4455,985]},
  {id:'hindbrain', name:'Ствол и мозжечок', filters:[994,989,4222,1000]},
  {id:'fluid', name:'Желудочки и цистерны', filters:[4490,1001,1002]},
@@ -132,6 +132,7 @@ export class AnnotationLayer{
  syncSwitches(){this.updateModeButtons();if(this.segmentToggle)this.segmentToggle.setAttribute('aria-pressed',String(this.on&&this.masks&&this.active().has(4)));for(const key of ['show','names','masks','markers','regionOnly'])this.controls.querySelector('.'+key).checked=this[key==='show'?'on':key]}
  persist(){try{localStorage.setItem(this.storageKey,JSON.stringify({groups:Object.fromEntries([...this.enabled].map(([k,v])=>[k,[...v]])),hidden:[...this.hiddenStructures],maskChoices:this.data.searchSeries?[...this.maskChoices.values()]:undefined,on:this.on,names:this.names,masks:this.masks,markers:this.markers,regionOnly:this.regionOnly,fieldComparisonOverride:this.fieldComparisonOverride,atlasDefaultsApplied:this.atlasDefaultsApplied,scrollStep:this.v.gestures.step}))}catch{}}
  filterChildren(id,overview){
+  if(overview && corticalLobes.includes(id))return corticalLobeDetails(this.filters(),id);
   return this.filters().filter(f=>!f.gyrus && (f.parent===id || (overview && brainAnatomyDetails[id]?.includes(f.id))));
  }
  filterDescendants(id,overview){
@@ -139,6 +140,7 @@ export class AnnotationLayer{
  }
  setFilterEnabled(filter,checked,overview){
   const ids=[filter.id,...this.filterDescendants(filter.id,overview).map(f=>f.id)];
+  const corticalLobe=overview && corticalLobes.includes(filter.id);
   const active=this.active();
   const arterialFields=this.data.arterialFields;
   const arterialField=arterialFields?.fields.find(field=>field.id===filter.id);
@@ -155,11 +157,16 @@ export class AnnotationLayer{
   for(const id of ids){
    if(checked){
     active.add(id);
+    if(corticalLobe)this.hiddenStructures.delete(800000+id);
     for(const [structure] of this.structureCache?.get(id)??[])this.hiddenStructures.delete(structure);
    }else active.delete(id);
   }
   for(const [id,choice] of this.maskChoices){
    if(ids.includes(choice.filter))this.maskChoices.delete(id);
+  }
+  if(corticalLobe){
+   this.selected=this.fieldSelection=null;
+   if(checked && canCompareFields(this.v.series))this.fieldComparison=this.fieldComparisonOverride=true;
   }
   if(checked && (overview || filter.id===4200 || [4200,4400,4208,4212,4450,4460,4470,4490].includes(filter.parent)
    || [4450,4460,4490,1004].includes(filter.id) || arterialField)){
@@ -212,13 +219,14 @@ export class AnnotationLayer{
    button.className='groupOpen';
    button.textContent='Все доли подробно';
    button.onclick=()=>{
-    const lobes=new Set(category.filters.filter(id=>id>=4202 && id<=4207));
     const active=this.active();
-    for(const filter of fs){
-     const detail=filter.gyrus || filter.id===4441 || filter.id===4442;
-     if(!lobes.has(filter.id) && !(detail && lobes.has(filter.parent)))continue;
-     active.add(filter.id);
-     this.hiddenStructures.delete(800000+filter.id);
+    const ids=new Set(corticalLobes.flatMap(id=>[id,...corticalLobeDetails(fs,id).map(f=>f.id)]));
+    for(const id of ids){
+     active.add(id);
+     this.hiddenStructures.delete(800000+id);
+    }
+    for(const [id,choice] of this.maskChoices){
+     if(ids.has(choice.filter))this.maskChoices.delete(id);
     }
     this.fieldComparison=this.fieldComparisonOverride=true;
     this.selected=this.fieldSelection=null;
@@ -242,7 +250,6 @@ export class AnnotationLayer{
    box.append(note);
   }
   if(!parent || category?.id==='deep' || category?.id==='hemispheres' || parent===4200 || parent===4400 || [4204,4441,4442].includes(parent)) addFieldComparison(this,box);
-  addGyrusMenu(this,box,parent,fs);
   if(parent===4100){
    const hint=document.createElement('p');hint.textContent='Цветное поле показывает область. Для мелких костных каналов выбирайте исходную точку МРТ и сопоставляйте с костным окном КТ.';box.append(hint);
   }
@@ -362,9 +369,10 @@ export class AnnotationLayer{
     if(sides===1 || sides===2)title.append(sides===1?' · справа':' · слева');
    }
    open.append(title);
-   const detail=children(f.id).length>0 || structures.has(f.id) ||
-    [4202,4203,4204,4205,4206,4207,4441,4442,1001,1003,1011,1012,1000].includes(f.id) ||
-    this.data.ventricularFields?.some(field=>field.id===f.id) || this.data.structureLinks?.[f.id]?.length;
+   const corticalLobe=overview && corticalLobes.includes(f.id);
+   const detail=!corticalLobe && (children(f.id).length>0 || structures.has(f.id) ||
+    [4441,4442,1001,1003,1011,1012,1000].includes(f.id) ||
+    this.data.ventricularFields?.some(field=>field.id===f.id) || this.data.structureLinks?.[f.id]?.length);
    if(!overview || detail){
     const chevron=document.createElement('span');chevron.className='chevron';chevron.textContent='›';
     open.append(chevron);
@@ -384,7 +392,7 @@ export class AnnotationLayer{
    row.append(open,input);
    box.append(row);
   }
-  if(parent && !(parent===1004 && arterialFields)){const entries=[...(structures.get(parent)||new Map())].sort((a,b)=>{const order=id=>this.data.icaSegments?.findIndex(s=>s.structure===id)??-1;const x=order(a[0]),y=order(b[0]);return x>=0||y>=0?(x<0?99:x)-(y<0?99:y):a[1].localeCompare(b[1],'ru')});for(const [id,name]of entries){const label=document.createElement('label');label.className='individualRow';const check=document.createElement('input');check.type='checkbox';check.checked=this.active().has(parent)&&!this.hiddenStructures.has(id);check.onchange=()=>{if(check.checked){if(!this.active().has(parent))for(const [sid]of entries)this.hiddenStructures.add(sid);this.active().add(parent);this.hiddenStructures.delete(id)}else this.hiddenStructures.add(id);this.render()};label.append(check,document.createTextNode(name));box.append(label)}if(!entries.length&&!fs.some(f=>f.parent===parent)){const note=document.createElement('p');note.textContent=fs.find(f=>f.id===parent)?.maskOnly?'На срезах этой области отображается цветная маска.':'В этой серии структур группы нет.';box.append(note)}}
+  if(parent && !category && !(parent===1004 && arterialFields)){const entries=[...(structures.get(parent)||new Map())].sort((a,b)=>{const order=id=>this.data.icaSegments?.findIndex(s=>s.structure===id)??-1;const x=order(a[0]),y=order(b[0]);return x>=0||y>=0?(x<0?99:x)-(y<0?99:y):a[1].localeCompare(b[1],'ru')});for(const [id,name]of entries){const label=document.createElement('label');label.className='individualRow';const check=document.createElement('input');check.type='checkbox';check.checked=this.active().has(parent)&&!this.hiddenStructures.has(id);check.onchange=()=>{if(check.checked){if(!this.active().has(parent))for(const [sid]of entries)this.hiddenStructures.add(sid);this.active().add(parent);this.hiddenStructures.delete(id)}else this.hiddenStructures.add(id);this.render()};label.append(check,document.createTextNode(name));box.append(label)}if(!entries.length&&!fs.some(f=>f.parent===parent)){const note=document.createElement('p');note.textContent=fs.find(f=>f.id===parent)?.maskOnly?'На срезах этой области отображается цветная маска.':'В этой серии структур группы нет.';box.append(note)}}
  }
  search(){if(this.data.catalog)return catalogSearch(this);const q=normalizeSearch(this.controls.querySelector('.search').value.trim()),box=this.controls.querySelector('.searchResults');box.replaceChildren();
   if(this.v.series.module==='brain3dmri' && this.data.searchSeries){
