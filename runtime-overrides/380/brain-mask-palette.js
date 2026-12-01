@@ -39,7 +39,7 @@ export function drawMaskSubset(image, {parts, selected, full=false, strictPalett
     const shared = part.sharedColors?.find(item =>
       item.rgb[0] === r && item.rgb[1] === g && item.rgb[2] === b && chosen.has(item.filter));
     const owner = chosen.has(part.filter) ? part : parts.find(item => item.filter === shared?.filter);
-    return {r,g,b,visible:!part.suppressed && !!owner && (full || !owner.nativeCompositeOnly),color:owner?.displayColor,filter:owner?.filter};
+    return {r,g,b,visible:!!owner && !owner.suppressed && (full || !owner.nativeCompositeOnly),color:owner?.displayColor,filter:owner?.filter};
   }));
   const ids = asPixels ? new Uint16Array(canvas.width * canvas.height) : null;
   const lookup = new Map();
@@ -75,8 +75,8 @@ export function setMaskFamily(active, enabledIds, maskParts) {
   for (const [source, parts] of Object.entries(maskParts || {})) {
     const sourceId = Number(source);
     if (enabledIds.includes(sourceId)) {
-      for (const part of parts) active.delete(part.filter);
-    } else if (parts.some(part => enabledIds.includes(part.filter))) {
+      for (const part of parts) if (!part.suppressed) active.delete(part.filter);
+    } else if (parts.some(part => !part.suppressed && enabledIds.includes(part.filter))) {
       active.delete(sourceId);
     }
   }

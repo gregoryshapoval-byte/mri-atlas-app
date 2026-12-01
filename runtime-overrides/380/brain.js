@@ -2,6 +2,7 @@ import {setFieldOrientation} from './field-interaction.js';
 import {setupViewerPage,fitZoom,iconMarkup,applySeriesFit,fitViewer,watchViewerSize} from './viewer-ui.js';
 import {SliceGestures} from './brain-gestures.js';
 import {AnnotationLayer} from './brain-labels.js';
+import {limbicCortex} from './gyrus-menu.js';
 setupViewerPage();
 const $=s=>document.querySelector(s), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let data,annotationData,regionalAnnotations,group=['contrast','vascular'].includes(new URLSearchParams(location.search).get('set'))?new URLSearchParams(location.search).get('set'):'multiplanar',panels=[];
@@ -169,21 +170,28 @@ async function withRegionalMasks(original) {
  // even when displaying the rest of the original composite.
  const ventricularParts = ventricular.fields.map(({id, color}) => ({filter:id, colors:[color]}));
  const maskParts = {...added.maskParts, [ventricularRaster]:ventricularParts, 976:[
-  ...added.maskParts[976].map(part=>part.filter===retiredHindbrainField ? {...part,suppressed:true} : part),
+  ...added.maskParts[976].map(part=>[retiredHindbrainField,limbicCortex].includes(part.filter)
+   ? {...part,suppressed:true} : part),
   {filter:deepWhiteMatter, colors:[deepWhiteColor], displayColor:deepWhiteColor}
  ]};
+ const limbicGroup=added.filters.find(filter=>filter.id===limbicCortex);
+ limbicGroup.name='Лимбическая кора';
+ for(const coverage of Object.values(brainMaskCoverage)){
+  const old=coverage.indexOf(limbicCortex);
+  if(old!==-1)coverage.splice(old,1);
+ }
  const lobeNames = new Map(added.filters.filter(f => cerebellarLobes.has(f.id)).map(f => [f.id,f.name]));
  const slices={...original.slices};
  for(const [id,patch] of Object.entries(added.slices)){
   const old=slices[id]??{points:[],masks:[]};
   const regionalPoints=patch.points.flatMap(point=>{
-   if(point.filter===retiredHindbrainField || duplicateBasalPointFilters.has(point.filter)) return [];
+   if(point.filter===retiredHindbrainField || point.filter===limbicCortex || duplicateBasalPointFilters.has(point.filter)) return [];
    if(cerebellarLobes.has(point.filter) && point.structure===800000+point.filter) return [];
    const edit=reviewedPointEdits[point.id];
    if(edit===null)return [];
    return edit?[{...point,x:edit[0],y:edit[1]}]:[point];
   });
-  slices[id]={...old,points:[...old.points.map(q=>q.filter===1011 && added.brodmannColors?.[q.structure]?{...q,color:added.brodmannColors[q.structure],preserveColor:true}:q),...regionalPoints],masks:[...old.masks,...patch.masks.filter(mask=>!retiredRegionalLayers.has(mask.src.split('/')[0]))]};
+  slices[id]={...old,points:[...old.points.filter(q=>q.structure!==6628).map(q=>q.filter===1011 && added.brodmannColors?.[q.structure]?{...q,color:added.brodmannColors[q.structure],preserveColor:true}:q),...regionalPoints],masks:[...old.masks,...patch.masks.filter(mask=>!retiredRegionalLayers.has(mask.src.split('/')[0]))]};
   if(Object.hasOwn(cerebellarSlices,id)){
    slices[id].masks.push({filter:976,src:`cerebellar-lobes/${id}.png`});
    cerebellarSlices[id].forEach(([filter,x,y],index)=>{

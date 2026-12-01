@@ -1,7 +1,7 @@
 import {arterialPointName,addFieldComparison,canCompareFields,compareFieldSelection,composeFields,fieldCoordinates,fieldPointVisible,rasterFieldSelection} from './field-interaction.js';
 import {mountBrainLayerControls,refreshBrainLayerControls,restoreMaskChoices,scopedRasterMasks} from './brain-layer-controls.js';
 import {searchBrain} from './brain-search.js';
-import {corticalLobes,corticalLobeDetails} from './gyrus-menu.js';
+import {corticalLobes,corticalLobeDetails,limbicCortex} from './gyrus-menu.js';
 import {drawMaskSubset,setMaskFamily,visibleRasterMasks} from './brain-mask-palette.js';
 import {numberPlacements} from './segment-numbers.js';
 import {DEFAULT_SLICE_STEP,SLICE_STEPS} from './brain-gestures.js';
@@ -45,6 +45,15 @@ export class AnnotationLayer{
   this.fieldComparison=data.defaultFieldComparison??false;
   this.atlasDefaultsApplied=false;
   try{const saved=JSON.parse(localStorage.getItem(this.storageKey)??localStorage.getItem(data.storageKey||'brain-anatomy-v2'));if(saved){this.atlasDefaultsApplied=saved.atlasDefaultsApplied===true;for(const [k,v]of Object.entries(saved.groups||{}))this.enabled.set(k,new Set(v));this.hiddenStructures=new Set(saved.hidden||[]);if(data.searchSeries)this.maskChoices=restoreMaskChoices(saved.maskChoices);this.on=saved.on??true;this.names=saved.names??true;this.masks=saved.masks??true;this.markers=saved.markers??true;this.regionOnly=saved.regionOnly??false;if(typeof saved.fieldComparisonOverride==='boolean'){this.fieldComparisonOverride=saved.fieldComparisonOverride;this.fieldComparison=saved.fieldComparisonOverride;}if(SLICE_STEPS.includes(saved.scrollStep))viewer.gestures.step=saved.scrollStep}}catch{}
+  if(data.searchSeries){
+   const brainFilters=this.enabled.get('brain3dmri');
+   if(brainFilters?.has(limbicCortex)){
+    for(const filter of corticalLobeDetails(data.filters.brain3dmri,limbicCortex))brainFilters.add(filter.id);
+   }
+   for(const [id,choice] of this.maskChoices){
+    if(choice.filter===limbicCortex)this.maskChoices.delete(id);
+   }
+  }
   if(data.retiredBrainFilters){
    for(const id of data.retiredBrainFilters)this.enabled.get('brain3dmri')?.delete(id);
    for(const [id,choice] of this.maskChoices){
@@ -166,7 +175,7 @@ export class AnnotationLayer{
   }
   if(corticalLobe){
    this.selected=this.fieldSelection=null;
-   if(checked && canCompareFields(this.v.series))this.fieldComparison=this.fieldComparisonOverride=true;
+   if(checked && filter.id!==limbicCortex && canCompareFields(this.v.series))this.fieldComparison=this.fieldComparisonOverride=true;
   }
   if(checked && (overview || filter.id===4200 || [4200,4400,4208,4212,4450,4460,4470,4490].includes(filter.parent)
    || [4450,4460,4490,1004].includes(filter.id) || arterialField)){

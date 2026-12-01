@@ -152,6 +152,37 @@ try {
  assert(!updated.legacy, 'old mesial color removed on axial 84');
  assert(!updated.filters.includes(4201) && !updated.filters.includes(4218));
 
+ const limbicGyri = [804631,804633,804635,804639];
+ for(const [series,index,expected] of [
+  ['ax',42,[804631,804633]], ['ax',55,[804631,804635]],
+  ['cor',68,[804633,804639]], ['sag',2,[804631,804633]]
+ ]){
+  const limbic=await fields(series,index,[4207],true);
+  assert(expected.every(id=>limbic.left[id]>100 && limbic.right[id]>100),series+' bilateral limbic cortex');
+  assert(!limbic.left[804207] && !limbic.right[804207]);
+ }
+ const mesialWithLimbic=await fields('cor',68,[4204,4207,4441,4442],true);
+ assert(mesialWithLimbic.left[804441]>100 && mesialWithLimbic.left[804442]>100);
+ assert(mesialWithLimbic.left[804639]>100 && mesialWithLimbic.right[804639]>100);
+
+ await fields('cor',68,[976],false);
+ await page.getByRole('button',{name:'☰ Анатомия'}).click();
+ const limbicMenu=page.locator('dialog.anatomyDrawer');
+ await limbicMenu.getByRole('button',{name:'Доли и кора'}).click();
+ const limbicToggle=limbicMenu.getByRole('switch',{name:'Лимбическая кора'});
+ await limbicToggle.click();
+ await page.waitForFunction(()=>window.observedBrainLayer.fieldHits?.metadata.some(info=>info?.structure===804639));
+ const combinedLimbic=await readFields();
+ assert(combinedLimbic.left[804639]>100 && combinedLimbic.right[804639]>100);
+ assert(!combinedLimbic.left[804207] && !combinedLimbic.right[804207]);
+ assert(await page.evaluate(()=>{
+  const layer=window.observedBrainLayer;
+  return layer.active().has(976) && !layer.fieldComparison;
+ }));
+ await limbicToggle.click();
+ await page.waitForFunction(()=>!window.observedBrainLayer.fieldHits?.metadata.some(info=>info?.structure===804639));
+ assert(await page.evaluate(()=>window.observedBrainLayer.active().has(976)));
+
  const capsuleExtensions=[4477,4478];
  for (const [series,index] of [['ax',71],['cor',82],['sag',25]]) {
   for (const id of capsuleExtensions) {
@@ -268,7 +299,7 @@ try {
 
  const corticalLobes = [
   [4202,'Лобная доля'], [4203,'Теменная доля'], [4204,'Височная доля'],
-  [4205,'Затылочная доля'], [4206,'Островковая доля'], [4207,'Лимбическая доля'],
+  [4205,'Затылочная доля'], [4206,'Островковая доля'], [4207,'Лимбическая кора'],
  ];
  for (const [id,name] of corticalLobes) {
   const toggle=drawer.locator('.filterList').getByRole('switch', {name,exact:true});
@@ -370,7 +401,8 @@ try {
  assert.deepEqual(await page.evaluate(() => [...window.observedBrainLayer.active()]), selection.active);
 
  const splitLobes = await readFields();
- const hasDetailedCortex = side => Object.keys(side).some(id => +id >= 804600 && +id < 804800);
+ const hasDetailedCortex = side => Object.keys(side).some(id => +id >= 804600 && +id < 804800 && !limbicGyri.includes(+id));
+ assert(splitLobes.left[804639]>100 && splitLobes.right[804639]>100);
  assert(hasDetailedCortex(splitLobes.left) && !hasDetailedCortex(splitLobes.right));
  assert(splitLobes.left[804204] > 0 && splitLobes.right[804204] > 0);
  const menu = await hemispheres();

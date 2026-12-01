@@ -1,11 +1,12 @@
 import {enableSearchMask,maskGroupParts,searchMaskSelected} from './brain-layer-controls.js';
-import {corticalLobes} from './gyrus-menu.js';
+import {corticalLobes,limbicCortex} from './gyrus-menu.js';
 
 const indexes = new WeakMap();
 const normalize = value => String(value ?? '').toLocaleLowerCase('ru')
  .replace(/ё/g,'е').replace(/[Ⅲⅲ]/g,'iii').replace(/[Ⅳⅳ]/g,'iv')
  .replace(/[іⅠ]/g,'i').replace(/[‐‑–—-]/g,' ').replace(/(^|\s)(ba|ба)\s*(?=\d)/g,'$1ba ').replace(/\s+/g,' ').trim();
 const aliases = new Map([
+ [limbicCortex,'лимбическая доля|лимбические извилины'],
  [4491,'3 желудочек|третий желудочек|3ж|iii ж|iiiж'],
  [4492,'4 желудочек|четвертый желудочек|4ж|iv ж|ivж'],
  [1011,'Бродман|Brodmann|BA|БА'],

@@ -1,3 +1,5 @@
+import {limbicCortex} from './gyrus-menu.js';
+
 export const canCompareFields = series => ['ax', 'cor', 'sag'].includes(series.id);
 
 // Map displayed coordinates to the axial template used for mask registration.
@@ -67,6 +69,7 @@ export function rasterFieldSelection(active, compare) {
 }
 
 function useGyrusOverview(parent, active) {
+ if (parent === limbicCortex) return false;
  if (parent === 4204) return showTemporalOverview(active);
  if (parent === 4205) return active.has(976) || active.has(4205);
  return true;
