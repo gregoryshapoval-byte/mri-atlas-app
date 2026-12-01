@@ -26,7 +26,7 @@ const isArterialTerritory = id => id>=4336 && id<=4349;
 const wholeByPart = new Map([
  [4421,4208], [4422,4208], [4423,4208], [4431,4212], [4432,4212],
  [4210,4209], [4211,4209], [4212,4209], [4213,4209], [4214,4209],
- [4219,989], [4220,989], [4221,989], [4451,4450], [4452,4450], [4453,4450]
+ [4219,989], [4220,989], [4221,989], [4224,989], [4451,4450], [4452,4450], [4453,4450]
 ]);
 const geniculateParts = [4431, 4432];
 const diencephalicParts = new Set([4210, 4211, 4212, 4213, 4214, 4431, 4432]);
@@ -144,12 +144,12 @@ export function composeFields(layers, data, frame, compare, active, filters, poi
  const ordered = [...layers.filter(l=>l.mask.filter!==4500), ...layers.filter(l=>l.mask.filter===4500)];
  const overviewDiencephalon = compare && showDiencephalonOverview(active);
  for (const {mask, image, opacity} of ordered) {
-  if (!image.getContext) {
+  let rgba = image.data;
+  if (!rgba) {
    readbackContext.clearRect(0, 0, canvas.width, canvas.height);
    readbackContext.drawImage(image, 0, 0, canvas.width, canvas.height);
+   rgba = readbackContext.getImageData(0, 0, canvas.width, canvas.height).data;
   }
-  const sourceContext=image.getContext ? image.getContext('2d') : readbackContext;
-  const rgba = sourceContext.getImageData(0, 0, canvas.width, canvas.height).data;
   const arterial=mask.filter===1004 && data.arterialFields;
   const gyrus = mask.filter === 4500;
   const composite = mask.filter === 976 || gyrus;
@@ -182,9 +182,11 @@ export function composeFields(layers, data, frame, compare, active, filters, poi
    }
    if(mask.onlyStructures && !mask.onlyStructures.has(mask.structure??part))continue;
    if(arterial && !active.has(1004) && !active.has(part))continue;
-   const x=pixel%canvas.width,y=Math.floor(pixel/canvas.width);
-   const side=arterial && isArterialTerritory(part) ? arterialSide(frame,x,y) : 0;
-   const right = compare && isRight(frame,x,y);
+   const sided = arterial && isArterialTerritory(part);
+   const lateral = compare || sided
+    ? lateralOffset(frame, pixel % frame.width, Math.floor(pixel / frame.width)) : 0;
+   const side = sided ? (lateral < -2 ? 1 : lateral >= 2 ? 2 : 0) : 0;
+   const right = compare && lateral < 0;
    // The right-side overview uses the reviewed contour. Detailed masks remain on the left.
    const geniculate = geniculateParts.includes(part);
    if (right && overviewDiencephalon && diencephalicParts.has(part) && !geniculate) continue;

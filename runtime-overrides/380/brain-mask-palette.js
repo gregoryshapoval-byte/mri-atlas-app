@@ -24,11 +24,13 @@ export function visibleRasterMasks(masks, active, maskParts, hidden = new Set())
   return visible;
 }
 
-export function drawMaskSubset(image, {parts, selected, full=false, identify=false, strictPalette=false}) {
-  const canvas = document.createElement('canvas');
-  canvas.width = image.naturalWidth;
-  canvas.height = image.naturalHeight;
+let subsetReadback;
+export function drawMaskSubset(image, {parts, selected, full=false, strictPalette=false, asPixels=false}) {
+  const canvas = asPixels ? subsetReadback ??= document.createElement('canvas') : document.createElement('canvas');
+  if (canvas.width !== image.naturalWidth) canvas.width = image.naturalWidth;
+  if (canvas.height !== image.naturalHeight) canvas.height = image.naturalHeight;
   const context = canvas.getContext('2d', {willReadFrequently: true});
+  if (asPixels) context.clearRect(0, 0, canvas.width, canvas.height);
   context.drawImage(image, 0, 0);
   const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
   const rgba = pixels.data;
@@ -39,7 +41,7 @@ export function drawMaskSubset(image, {parts, selected, full=false, identify=fal
     const owner = chosen.has(part.filter) ? part : parts.find(item => item.filter === shared?.filter);
     return {r,g,b,visible:!part.suppressed && !!owner && (full || !owner.nativeCompositeOnly),color:owner?.displayColor,filter:owner?.filter};
   }));
-  const ids = identify ? new Uint16Array(canvas.width * canvas.height) : null;
+  const ids = asPixels ? new Uint16Array(canvas.width * canvas.height) : null;
   const lookup = new Map();
   for (let i = 0; i < rgba.length; i += 4) {
     if (!rgba[i + 3]) continue;
@@ -64,8 +66,8 @@ export function drawMaskSubset(image, {parts, selected, full=false, identify=fal
       rgba[i+3]=Math.min(255,Math.round(rgba[i+3]*1.65));
     }
   }
+  if (asPixels) return {data:rgba, fieldIds:ids};
   context.putImageData(pixels, 0, 0);
-  if (ids) canvas.fieldIds = ids;
   return canvas;
 }
 

@@ -161,7 +161,7 @@ export class AnnotationLayer{
   for(const [id,choice] of this.maskChoices){
    if(ids.includes(choice.filter))this.maskChoices.delete(id);
   }
-  if(checked && (overview || filter.id===4200 || [4200,4400,4208,4212,4450,4460,4490].includes(filter.parent)
+  if(checked && (overview || filter.id===4200 || [4200,4400,4208,4212,4450,4460,4470,4490].includes(filter.parent)
    || [4450,4460,4490,1004].includes(filter.id) || arterialField)){
    this.on=this.masks=true;
    this.syncSwitches();
@@ -437,50 +437,60 @@ export class AnnotationLayer{
   }
   const interactive=this.data.interactiveFields && !f.crop;
   const compare=interactive && this.fieldComparison && canCompareFields(series);
-  const active=this.active();
+  const active=new Set(this.active());
   const rasterActive=interactive?rasterFieldSelection(active,compare):active;
   const frameMaskParts=this.data.maskParts;
-  const frameMasks=a?.masks??[];
-  const scoped=interactive?scopedRasterMasks(frameMasks,active,this.maskChoices):frameMasks;
-  const maskSources=scoped.some(mask=>mask.onlyStructures)?new Set(rasterActive):rasterActive;
-  if(maskSources!==rasterActive)for(const mask of scoped)if(mask.onlyStructures)maskSources.add(mask.filter);
-  const masks=this.on&&(this.names||this.data.masksInPoints)&&this.masks?visibleRasterMasks(scoped.filter(m=>(!m.structure||!this.hiddenStructures.has(m.structure))&&(!m.alternateFilter||!this.active().has(m.alternateFilter))),maskSources,frameMaskParts,this.hiddenStructures):[];
+  const maskChoices=this.maskChoices;
+  const hidden=this.hiddenStructures;
+  const showMasks=this.on&&(this.names||this.data.masksInPoints)&&this.masks;
+  const masksFor=(slice)=>{
+   if(!showMasks)return [];
+   const frameMasks=slice?.masks??[];
+   const scoped=interactive?scopedRasterMasks(frameMasks,active,maskChoices):frameMasks;
+   const maskSources=scoped.some(mask=>mask.onlyStructures)?new Set(rasterActive):rasterActive;
+   if(maskSources!==rasterActive)for(const mask of scoped)if(mask.onlyStructures)maskSources.add(mask.filter);
+   const visible=scoped.filter(m=>(!m.structure||!hidden.has(m.structure))&&(!m.alternateFilter||!active.has(m.alternateFilter)));
+   return visibleRasterMasks(visible,maskSources,frameMaskParts,hidden);
+  };
+  const masks=masksFor(a);
   const fieldKey=interactive&&masks.length?[...active].sort((a,b)=>a-b).join(',')+'|':'';
   const key=fieldKey+(compare?'compare|':'')+f.src+(f.crop?'|crop:'+f.crop.join(','):'')+'|'+masks.map(m=>(m.cacheKey||m.src)+(m.onlyStructures?':'+[...m.onlyStructures].join(','):'')).join('|');
   if(key===this.rasterKey){this.frameLoader.version++;this.displayedFrame=f;this.displayedSeries=series;v.nodalFrameChanged?.();this.transform();refreshBrainLayerControls(this);return}
-  this.frameLoader.run(async()=>Promise.all([decodedImage(f.src),...masks.map(m=>decodedImage(m.src))]),images=>{
-   if(sliceOnly && (v.series!==series || v.series.frames[v.index]!==f))return;
-   if(!this.frameBuffer){
-    this.frameBuffer=document.createElement('canvas');
-    this.frameBuffer.width=this.scene.width;
-    this.frameBuffer.height=this.scene.height;
-   }
-   const buffer=this.frameBuffer,ctx=buffer.getContext('2d');
-   ctx.setTransform(1,0,0,1,0,0);
-   ctx.clearRect(0,0,buffer.width,buffer.height);
-   ctx.globalAlpha=1;
-   ctx.scale(2,2);
-   const iw=400,ih=iw*f.height/f.width,ix=(700-iw)/2,iy=(760-ih)/2;
-   if(f.crop){const [x0,y0,x1,y1]=f.crop;ctx.drawImage(images[0],x0,y0,x1-x0,y1-y0,ix,iy,iw,ih)}
-   else ctx.drawImage(images[0],ix,iy,iw,ih);
+  const index=v.index,previous=series===this.displayedSeries?this.displayedIndex:index;
+  const direction=index<previous?-1:1;
+  this.frameLoader.run(()=>Promise.all([decodedImage(f.src),...masks.map(m=>decodedImage(m.src))]),images=>{
+   if(v.series!==series || v.series.frames[v.index]!==f)return;
    const layers=images.slice(1).map((image,i)=>{
     const mask=masks[i];
     const opacity=mask.filter===976 && this.data.maskParts ? .85
       : ((mask.filter>=4111 && mask.filter<=4117 || mask.filter>=4301 && mask.filter<=4318 || mask.filter===4499 || mask.structure && [1001,1356].includes(mask.filter)) ? .70 : (this.data.maskOpacity??.4));
-    const layer=mask.parts ? drawMaskSubset(image,{...mask,identify:interactive,strictPalette:interactive && mask.filter===976}) : (this.data.maskTransform?.(image,a)||image);
+    const layer=mask.parts ? drawMaskSubset(image,{...mask,asPixels:interactive,strictPalette:interactive && mask.filter===976}) : (this.data.maskTransform?.(image,a)||image);
     return {mask,image:layer,opacity};
    });
-   this.fieldHits=null;
-   this.fieldSelection=null;
-   if(interactive && layers.length){
-    this.fieldHits=composeFields(layers,this.data,f,compare,active,this.filters(),a?.points||[]);
-    ctx.drawImage(this.fieldHits.canvas,ix,iy,iw,ih);
-   }else for(const {image,opacity} of layers){
+   const fields=interactive && layers.length?composeFields(layers,this.data,f,compare,active,this.filters(),a?.points||[]):null;
+   const ctx=this.scene.getContext('2d');
+   ctx.setTransform(2,0,0,2,0,0);
+   ctx.clearRect(0,0,this.scene.width/2,this.scene.height/2);
+   ctx.globalAlpha=1;
+   const iw=400,ih=iw*f.height/f.width,ix=(700-iw)/2,iy=(760-ih)/2;
+   if(f.crop){const [x0,y0,x1,y1]=f.crop;ctx.drawImage(images[0],x0,y0,x1-x0,y1-y0,ix,iy,iw,ih)}
+   else ctx.drawImage(images[0],ix,iy,iw,ih);
+   if(fields)ctx.drawImage(fields.canvas,ix,iy,iw,ih);
+   else for(const {image,opacity} of layers){
     ctx.globalAlpha=opacity;ctx.drawImage(image,ix,iy,iw,ih);
    }
-   const target=this.scene.getContext('2d');target.clearRect(0,0,1400,1520);target.drawImage(buffer,0,0);
-   this.rasterKey=key;this.displayedFrame=f;this.displayedSeries=series;v.nodalFrameChanged?.();v.el.querySelector('.failed').hidden=true;this.transform();refreshBrainLayerControls(this);
-   for(const i of [v.index-1,v.index+1]){const next=v.neighborFrame?v.neighborFrame(i-v.index):v.series.frames[i];if(next)decodedImage(next.src).catch(()=>{})}
+   this.fieldHits=fields;
+   this.fieldSelection=null;
+   this.rasterKey=key;this.displayedFrame=f;this.displayedIndex=index;this.displayedSeries=series;v.nodalFrameChanged?.();v.el.querySelector('.failed').hidden=true;this.transform();refreshBrainLayerControls(this);
+   for(const offset of [direction,-direction]){
+    const next=v.neighborFrame?v.neighborFrame(offset):series.frames[index+offset];
+    if(!next)continue;
+    decodedImage(next.src).catch(()=>{});
+    if(interactive && offset===direction){
+     const upcoming=masksFor(this.slice(next,series));
+     for(const mask of upcoming.slice(0,8))decodedImage(mask.src).catch(()=>{});
+    }
+   }
   },()=>{v.el.querySelector('.failed').hidden=false});
  }
 }

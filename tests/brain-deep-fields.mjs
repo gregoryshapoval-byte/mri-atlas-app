@@ -106,6 +106,26 @@ try {
  assert(!updated.legacy, 'old mesial color removed on axial 84');
  assert(!updated.filters.includes(4201) && !updated.filters.includes(4218));
 
+ const capsuleExtensions=[4477,4478];
+ for (const [series,index] of [['ax',71],['cor',82],['sag',25]]) {
+  for (const id of capsuleExtensions) {
+   const isolated=await fields(series,index,[id],true);
+   assert(isolated.left[800000+id]>15);
+   if(series!=='sag')assert(isolated.right[800000+id]>15);
+   const other=capsuleExtensions.find(candidate=>candidate!==id);
+   assert(!isolated.left[800000+other] && !isolated.right[800000+other]);
+  }
+  const combined=await fields(series,index,[...capsuleExtensions,4473,4455],true);
+  assert(capsuleExtensions.every(id=>combined.left[800000+id]>15));
+ }
+ for (const [series,index] of [['ax',111],['cor',99],['sag',7]]) {
+  const ix=await fields(series,index,[4224],true);
+  assert(ix.left[804224]>100);
+  if(series!=='sag')assert(ix.right[804224]>100);
+  const together=await fields(series,index,[989,4220,4224],true);
+  assert(together.left[804224]>100 && !together.right[804224]);
+ }
+
  for (const [series, indices] of [['ax',[67,68,69]], ['cor',[67,68,69]]]) {
   for (const index of indices) {
    const {left, right} = await fields(series, index, [4209,4208], true);

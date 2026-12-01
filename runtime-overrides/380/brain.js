@@ -135,7 +135,7 @@ const retiredHindbrainField = 4218;
 const deepWhiteMatter = 4455;
 const deepWhiteColor = [184,174,230];
 const deepWhiteName = 'Глубокое белое вещество полушарий';
-const primaryAnatomyFilters = [976, 4471, 4472, 4473, 4474, 4475, 4476, 4450, 4451, 4452, 4453, 4460, 4461, 4462, 4463, 4464];
+const primaryAnatomyFilters = [976, 4471, 4472, 4473, 4474, 4475, 4476, 4477, 4478, 4450, 4451, 4452, 4453, 4460, 4461, 4462, 4463, 4464];
 // Original landmarks for these three filters are already exposed by the detailed fields.
 const duplicateBasalPointFilters = new Set([4404,4405,4406]);
 const cerebellarLobes = new Set([4219,4220,4221]);
@@ -148,13 +148,23 @@ const ventricularGroup = 4490;
 const ventricularRaster = 4499;
 
 async function withRegionalMasks(original) {
- const [added, cerebellarSlices, ventricular, arterial, colorLegend, brainMaskCoverage, whiteMatterSlices] = await Promise.all([
-  'brain-regional-masks.json', 'cerebellar-lobes.json', 'ventricular-fields.json', 'arterial-fields.json', 'brain-color-legend.json', 'brain-mask-coverage.json', 'deep-white-matter.json'
+ const [added, cerebellarSlices, ventricular, arterial, colorLegend, brainMaskCoverage, whiteMatterSlices, refinements] = await Promise.all([
+  'brain-regional-masks.json', 'cerebellar-lobes.json', 'ventricular-fields.json', 'arterial-fields.json', 'brain-color-legend.json', 'brain-mask-coverage.json', 'deep-white-matter.json', 'brain-anatomy-refinements.json'
  ].map(async path => {
   const response = await fetch(path);
   if(!response.ok) throw Error(path);
   return response.json();
  }));
+ added.filters.push(...refinements.filters);
+ added.maskParts[4479].push(...refinements.capsuleParts);
+ Object.assign(added.structureNotes,refinements.structureNotes);
+ Object.assign(added.searchAliases,refinements.searchAliases);
+ for(const [id,{masks=[],points=[],pointEdits={}}] of Object.entries(refinements.slices)){
+  const slice=added.slices[id];
+  slice.masks.push(...masks);
+  slice.points=slice.points.flatMap(point=>Object.hasOwn(pointEdits,point.id)?pointEdits[point.id]??[]:point);
+  slice.points.push(...points);
+ }
  // Keep the retired color in the palette so the general layer masks it out
  // even when displaying the rest of the original composite.
  const ventricularParts = ventricular.fields.map(({id, color}) => ({filter:id, colors:[color]}));
