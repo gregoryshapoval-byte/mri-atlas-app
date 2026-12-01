@@ -1,0 +1,30 @@
+name: Promote verified MRIAtlas 3.84 sources
+on:
+  push:
+    branches: [release-staging/atlas-3.84]
+    paths: [.github/workflows/promote-atlas-384.yml]
+permissions:
+  contents: write
+jobs:
+  promote:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate and fast-forward main
+        shell: bash
+        run: |
+          expected_base=46a34d8276ad46ebd32240257743a99231fb066e
+          expected_commit=094159b4a49208b78682e663a7c1f6cbb6ffbfff
+          expected_tree=4d1f7b785c0a1b230a8cc039f9438e7a529052bb
+          git fetch origin main
+          test "$(git rev-parse FETCH_HEAD)" = "$expected_base"
+          echo "c05ef13d68290e3e6373ce4fda5ec2f69b08e363075ad5c6666e95270ea0140f  MRIAtlas-3.84-source.bundle" | sha256sum --check
+          git bundle verify MRIAtlas-3.84-source.bundle
+          git fetch ./MRIAtlas-3.84-source.bundle refs/heads/main
+          test "$(git rev-parse FETCH_HEAD)" = "$expected_commit"
+          test "$(git rev-parse FETCH_HEAD^{tree})" = "$expected_tree"
+          test "$(git rev-parse FETCH_HEAD^)" = "$expected_base"
+          git push origin "$expected_commit:refs/heads/main"
