@@ -2289,7 +2289,8 @@
     "deep-white-matter/13405.png",
     "deep-white-matter/13406.png",
     "deep-white-matter/13407.png",
-    "brain-anatomy-refinements.json"
+    "brain-anatomy-refinements.json",
+    "frontal-boundaries.json"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

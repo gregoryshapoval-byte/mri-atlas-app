@@ -79,6 +79,25 @@ try {
   }, samples);
  }
 
+ // Clear CSF in the interhemispheric fissure and sulci in both frontal layers.
+ const frontal = [4202,4601,4603,4605,4607,4609,4611,4613,4615,4619,4621,4623,4625,4627];
+ for (const [series,index,csf,detail] of [
+  ['ax',59,[[239,100],[241,118],[111,239]],804627],
+  ['cor',84,[[247,100],[245,139],[358,121]],804601],
+  ['sag',31,[[252,96],[245,120]],804601],
+ ]) {
+  const overview=await fields(series,index,[4202],false);
+  assert(overview.left[804202]>1000);
+  assert.deepEqual((await readFields(csf)).samples,csf.map(()=>null),series+' frontal overview');
+  const gyri=await fields(series,index,frontal,true);
+  assert(gyri.left[detail]>100);
+  if(series!=='sag'){
+   assert(gyri.right[804202]>1000);
+   assert(!gyri.right[detail]);
+  }
+  assert.deepEqual((await readFields(csf)).samples,csf.map(()=>null),series+' frontal detail');
+ }
+
  for (const [index, sample] of [[64,[165,354]],[68,[162,346]]]) {
   await fields('ax',index,[4205],false);
   const result = await readFields([sample]);

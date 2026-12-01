@@ -98,6 +98,28 @@ function layerPriority(filter) {
  return 3;
 }
 
+function frontalExclusions(encoded, pixelCount) {
+ if(!encoded)return null;
+ const runs=atob(encoded), excluded=new Uint8Array(pixelCount);
+ let byte=0,end=0;
+ const read=()=>{
+  let value=0,shift=0,part;
+  do{
+   part=runs.charCodeAt(byte++);
+   value|=(part&127)<<shift;
+   shift+=7;
+  }while(part&128);
+  return value;
+ };
+ while(byte<runs.length){
+  const start=end+read();
+  const lengthAndFlags=read();
+  end=start+(lengthAndFlags>>>2);
+  excluded.fill(lengthAndFlags&3,start,end);
+ }
+ return excluded;
+}
+
 export function composeFields(layers, data, frame, compare, active, filters, points) {
  const canvas = document.createElement('canvas');
  canvas.width = frame.width;
@@ -105,6 +127,10 @@ export function composeFields(layers, data, frame, compare, active, filters, poi
  const context = canvas.getContext('2d');
  const pixels = context.createImageData(canvas.width, canvas.height);
  const labels = new Uint16Array(canvas.width * canvas.height);
+ const correction = data.frontalBoundaries?.[frame.annotation];
+ const frontalSelected = correction && (active.has(976) || active.has(4202) ||
+  filters.some(f => f.gyrus && f.parent===4202 && active.has(f.id)));
+ const frontal = frontalSelected ? frontalExclusions(correction, labels.length) : null;
  const underlying = new Uint16Array(labels.length);
  const priority = new Uint8Array(labels.length);
  const metadata = [null], indices = new Map();
@@ -193,8 +219,10 @@ export function composeFields(layers, data, frame, compare, active, filters, poi
    if (gyrus) {
     const choices = gyri.get(part);
     part = choices ? choices.byLobe.get(underlying[pixel]) ?? choices.first : active.has(part) ? part : undefined;
-    if (!part || (right && useGyrusOverview(names.get(part)?.parent, active))) continue;
-   }
+    if (!part) continue;
+    const parent=names.get(part)?.parent;
+    if ((right && useGyrusOverview(parent, active)) || (parent===4202 && (frontal?.[pixel]&2))) continue;
+   } else if (part===4202 && (frontal?.[pixel]&1)) continue;
    const partAndSide = (part * 2 + Number(right))*3 + side;
    const caseKey = mask.parts ? partAndSide : partAndSide * 0x1000000 + key;
    let style = catalog.get(caseKey);
