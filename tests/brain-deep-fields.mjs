@@ -204,6 +204,28 @@ try {
  assert.equal(alone.right[804204], together.right[804204]);
 
  const gyri = [4679,4681,4683,4685,4687,4689,4655];
+ for(const [series,index,csf] of [
+  ['ax',67,[[106,256],[117,318],[406,281]]],
+  ['cor',71,[[102,278],[425,284],[430,330]]],
+  ['sag',36,[[159,268],[259,318]]],
+ ]){
+  const overview=await fields(series,index,[4204],false);
+  assert(overview.left[804204]>1000);
+  assert.deepEqual((await readFields(csf)).samples,csf.map(()=>null),series+' temporal overview');
+  const split=await fields(series,index,[4204,...gyri],true);
+  assert(split.left[804681]>100);
+  if(series!=='sag'){
+   assert(split.right[804204]>1000);
+   assert(!split.right[804681]);
+  }
+  assert.deepEqual((await readFields(csf)).samples,csf.map(()=>null),series+' temporal detail');
+ }
+ const posteriorFusiform=[[326,291],[355,306],[330,311]];
+ await fields('sag',36,[4204,4655],false);
+ assert.deepEqual((await readFields(posteriorFusiform)).samples,[null,null,null]);
+ await fields('sag',36,[4205,4755],false);
+ assert.deepEqual((await readFields(posteriorFusiform)).samples,[804755,804755,804755]);
+
  const hasGyrus = side => gyri.some(id => side[800000 + id] > 0);
  await fields('cor', 85, [4208], false);
  await page.getByRole('button', {name:'☰ Анатомия'}).click();
