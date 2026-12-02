@@ -1,0 +1,35 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Локтевой сустав · МРТ Атлас</title><link rel="stylesheet" href="brain.css"><link rel="stylesheet" href="ui-theme.css"><link rel="stylesheet" href="search252.css"><link rel="stylesheet" href="elbow-lateral.css"></head><body data-module="elbow-mri" data-frame-links>
+<header><a href="region.html?area=elbow">‹ Локтевой сустав</a><span>МРТ АТЛАС <b>1.29</b></span></header><main>
+<div class="intro"><span class="eyebrow">МРТ · ОФЛАЙН</span><h1>Локтевой сустав</h1><p id="summary">Открываем серии…</p></div>
+<nav><button id="multi">МРТ</button><button id="vascular">3D · ракурсы</button><button id="contrast" hidden>Контраст</button><a class="elbow-lateral-link" href="elbow-clinical.html?pattern240=normal#elbow-lateral" aria-label="Латеральный отдел · МРТ и схемы ↗">Латеральный отдел</a></nav>
+<div class="quickLinks"><a href="#distal-biceps-anatomy" id="distal-biceps-link">Бицепс · два пучка ↓</a><a href="elbow-clinical.html">Сухожилия и связки · клинический модуль ↗</a><a href="region.html?area=elbow">Локтевой сустав · меню ↗</a></div>
+<div class="toolbar"><label><input id="compare" type="checkbox"> Два окна</label><label id="linkLabel" hidden><input id="link" type="checkbox"> Связать T1/PD одной плоскости</label><button id="reset">Сброс вида</button></div>
+<div id="viewers"></div><p class="hint">Один палец: листание срезов, включая увеличенный вид. Два пальца: масштаб и перемещение. ⛶ — весь экран. «☰ Анатомия» — группы с изображениями, выбор отдельных структур и поиск.</p>
+<details id="distal-biceps-anatomy">
+<summary>Дистальное сухожилие бицепса · два пучка</summary>
+<p>Ориентир — прикрепление к бугристости лучевой кости. Схема показывает уровни прикрепления вдоль её длинной оси.</p>
+<svg viewBox="0 0 330 155" role="img" aria-labelledby="distal-biceps-title" style="display:block;width:100%;max-width:460px;height:auto">
+<title id="distal-biceps-title">Пучок длинной головки прикрепляется проксимальнее, пучок короткой — дистальнее</title>
+<rect x="1" y="1" width="328" height="153" rx="10" fill="#142333" stroke="#456077"/>
+<rect x="268" y="26" width="38" height="103" rx="16" fill="#435a70"/>
+<g fill="#eef5fc" font-family="system-ui,sans-serif" font-size="13">
+<text x="14" y="29">Длинная головка · проксимальнее</text>
+<text x="14" y="101">Короткая головка · дистальнее</text>
+<text x="14" y="140">Справа — бугристость лучевой кости</text>
+</g>
+<path d="M16 48H283" stroke="#72dacc" stroke-width="4"/>
+<circle cx="285" cy="48" r="6" fill="#72dacc"/>
+<path d="M16 117H283" stroke="#ffbf73" stroke-width="4"/>
+<circle cx="285" cy="117" r="6" fill="#ffbf73"/>
+</svg>
+<p>Метки показывают ориентировочные зоны прикрепления у кортикального контура. Ищите их на аксиальных кадрах 47 и 49, фронтальном 16 и сагиттальном 18 в сериях T1 и PD-SPIR. Общая метка показывает ход сухожилия.</p>
+<p><a href="biceps-tendon.html?from=elbow">МР-примеры раздельного повреждения пучков →</a></p>
+</details>
+<script type="module">
+const link = document.getElementById('distal-biceps-link');
+const guide = document.getElementById('distal-biceps-anatomy');
+link.addEventListener('click', () => { guide.open = true; });
+if (location.hash === '#' + guide.id) guide.open = true;
+</script>
+<details><summary>Источник и особенности</summary><p>Из пользовательского архива IMAIOS e-Anatomy перенесены оригинальные координаты каждой точки, русские названия, группы и доступные цветные слои. Все исходные метки доступны через меню; это не независимая проверка каждой анатомической структуры.</p><p>Это JPEG, не DICOM. 3D-разделы содержат готовые ракурсы, а не объём для свободного вращения. Два окна связываются только для T1/PD одной исходной серии; разные плоскости не синхронизируются. Поиск работает в выбранной серии. При большом числе подписей используй кнопку «ещё» или выключи ненужные группы.</p></details>
+<p id="error" role="alert" hidden></p></main><script type="module" src="source-mri-viewer.js"></script><script type="module" src="personal252.js"></script><script type="module" src="deeplink252.js"></script></body></html>

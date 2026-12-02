@@ -75,6 +75,39 @@ try{
   await page.locator('#condition306').selectOption('cavernoma');
   assert.equal(await zabramski.inputValue(),'IV');
 
+  await page.goto(origin+'/assets/region.html?area=elbow');
+  await page.locator('a[href="elbow-clinical.html"]').click();
+  await page.getByRole('link',{name:'Латеральный отдел · МРТ и схемы ↓'}).click();
+  const elbowGallery = page.locator('.elbow-lateral-gallery');
+  const elbowFigure = page.locator('#patternFigure');
+  for (const [pattern, photos, diagrams] of [['normal',2,1],['lateral',1,1],['lateral-partial',2,1],['lcl',3,2]]) {
+   const choice = page.locator(`[data-pattern-id="${pattern}"]`);
+   await choice.click();
+   assert.equal(await choice.getAttribute('aria-pressed'),'true');
+   assert.equal(await elbowGallery.locator('img').count(),photos);
+   await elbowGallery.locator('img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+   assert.equal(await elbowFigure.locator('svg').count(),diagrams);
+   assert(await elbowGallery.evaluate(gallery=>Boolean(gallery.compareDocumentPosition(document.querySelector('#patternFigure')) & Node.DOCUMENT_POSITION_FOLLOWING)));
+   assert(await page.getByRole('heading',{name:'На рутинной 1,5 Т'}).isVisible());
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+  }
+  await elbowGallery.locator('.elbow-lateral-photo').first().click();
+  const elbowZoom = page.locator('#elbow-lateral-viewer[open]');
+  await elbowZoom.locator('img').evaluate(img=>img.decode());
+  await elbowZoom.getByRole('button',{name:'Закрыть'}).click();
+  await elbowFigure.getByRole('button',{name:'Увеличить схему'}).last().click();
+  await page.locator('#zoom[open] #closeZoom').click();
+  await page.locator('[data-pattern-id="medial"]').click();
+  assert.equal(await elbowGallery.isVisible(),false);
+  assert(await elbowFigure.locator('svg').isVisible());
+  await page.locator('#tab3').click();
+  assert(await page.locator('#panel3 .copy').first().isVisible());
+  await page.goto(origin+'/assets/elbow-clinical.html?pattern240=normal#elbow-lateral');
+  await page.getByRole('link',{name:/Открыть серию нормы/}).click();
+  await page.getByText('Кадр 19 / 32',{exact:true}).waitFor();
+  await page.getByRole('link',{name:'Латеральный отдел · МРТ и схемы ↗'}).click();
+  await elbowGallery.waitFor();
+
   await page.goto(origin+'/assets/nvc310.html');
   await page.getByText('Сравнить контакт и конфликт на снимках',{exact:true}).click();
   const comparison=page.locator('#nvc-compare');
