@@ -10,7 +10,7 @@ await import(pathToFileURL(path.join(root,'perianal-report.js')));
 assert.equal(document.getElementById('report').hidden,false);assert.equal(document.getElementById('cases').hidden,true);assert.equal(document.getElementById('smart2024').open,true);
 assert.equal(document.getElementById(anchor).dataset.scrolled345,'true');assert.equal(document.querySelector('[data-section="report"]').getAttribute('aria-pressed'),'true');
 const select=document.getElementById('reportExample');
-assert.equal(select.querySelectorAll('option').length,19);
+assert.equal(select.querySelectorAll('option').length,21);
 assert.equal(document.querySelectorAll('#report input, #report textarea, #report form').length,0);
 assert(document.getElementById('reportDescription').textContent.trim());
 select.value='horseshoe';

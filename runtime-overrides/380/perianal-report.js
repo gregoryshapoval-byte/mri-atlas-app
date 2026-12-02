@@ -16,7 +16,7 @@ const select = el('reportExample');
 const examples = new Map(reportExamples);
 for (const [id, example] of reportExamples) {
   const option = document.createElement('option');
-  option.value = id;
+  option.setAttribute('value', id);
   option.textContent = example.title;
   select.append(option);
 }
