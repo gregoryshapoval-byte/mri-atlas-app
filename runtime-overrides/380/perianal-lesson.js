@@ -1,3 +1,4 @@
+import {makeScanHint} from './perianal-report-examples.js';
 import {initPanelZoom, createPanelGallery} from './case-panels.js';
 import {cases, perianalGallery, perianalCredit} from './perianal-case-gallery.js';
 import {trainingCases} from './perianal-training-models.js';
@@ -184,7 +185,7 @@ function element(tag, text) {
 function renderExample(host, id) {
   const item = casesById.get(id);
   if (item) {
-    host.replaceChildren(element('h3', item.title), element('p', item.series),
+    host.replaceChildren(element('h3', item.title), makeScanHint(id), element('p', item.series),
       perianalGallery(item), element('p', item.finding), element('p', item.check),
       element('p', item.trap), perianalCredit(item));
     return;
@@ -205,7 +206,7 @@ function renderExample(host, id) {
   const license = element('a', figure.license);
   license.href = figure.licenseUrl;
   credit.append(' · ', license);
-  host.replaceChildren(element('h3', figure.title), gallery, element('p', figure.caption), credit);
+  host.replaceChildren(element('h3', figure.title), makeScanHint(id), gallery, element('p', figure.caption), credit);
 }
 
 export function createFistulaLesson() {

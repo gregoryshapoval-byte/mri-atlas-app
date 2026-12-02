@@ -1,3 +1,4 @@
+import {reportExampleId} from './perianal-report-examples.js';
 export const clinicalFistulaLinks = {
   'vo-low': {
     label:'Низкий транссфинктерный ход',
@@ -50,7 +51,7 @@ function queryUrl(page,parameters,hash='') {
 }
 
 export function clinicalCaseUrl(id, section = 'cases') {
-  return queryUrl('perianal-cases.html',section === 'cases' ? {case252:id} : {},'#'+section);
+  return queryUrl('perianal-cases.html',section === 'report' ? {example:reportExampleId(id)} : {case252:id},'#'+section);
 }
 export function anatomyCaseUrl(id) {
   return queryUrl('perianal-mri.html',{clinicalCase:id});

@@ -20,15 +20,15 @@
 #fistulaDiagram svg { display: block; width: min(100%, 300px); height: auto; margin: auto; }
 #fistulaDiagram figcaption { margin-top: 12px; }
 .fistulaLinks { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 20px 0; }
-#caseZoom {
+.atlasViewer #caseZoom {
   color: #e8eef2;
   background: #101a20;
   border: 1px solid #33444c;
   border-radius: 12px;
   width: min(760px, 96vw);
 }
-#caseZoom::backdrop { background: #000b; }
-#caseZoom .caseZoomScroll { overflow: auto; }
+.atlasViewer #caseZoom::backdrop { background: #000b; }
+.atlasViewer #caseZoom .caseZoomScroll { overflow: auto; }
 .trainingLegend { margin: 0 0 12px; }
 .trainingLegend[hidden], #fistulaLesson[hidden] { display: none; }
 body.atlasViewer.fistulaLessonOpen {
@@ -85,3 +85,33 @@ body.atlasViewer.fistulaLessonOpen {
 
 .trainingVariantControls[hidden], .fistulaJumps[hidden] { display: none; }
 #fistulaExamples, #fistulaDiagram { scroll-margin-top: .75rem; }
+
+.perianalScanHint {
+  margin: .25rem 0 1rem;
+  padding: .5rem .75rem;
+  border-inline-start: 2px solid #76dbc8;
+  line-height: 1.4;
+}
+
+.perianalScanHint strong { color: #76dbc8; }
+
+#reportExample {
+  display: block;
+  width: min(100%, 36rem);
+  min-height: 44px;
+  margin: .35rem 0 1rem;
+  font: inherit;
+  color: inherit;
+  background: #182637;
+  border: 1px solid #38516a;
+  border-radius: 8px;
+  color-scheme: dark;
+}
+
+#reportExampleText {
+  max-width: 760px;
+  margin: 0 0 1rem;
+  padding: 14px;
+  border: 1px solid #33444c;
+  border-radius: 12px;
+}
