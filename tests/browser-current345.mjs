@@ -44,6 +44,37 @@ try{
    await page.locator('.trainingClear').click();
    assert.equal(await page.locator('#fistulaLesson').isVisible(),false);
   }
+  await page.goto(origin+'/assets/vascular-malformations.html?condition306=cavernoma&zabramski=IV#zabramski-photos');
+  await page.locator('#condition306').waitFor();
+  const zabramski = page.locator('#zabramski-type');
+  assert.equal(await zabramski.inputValue(),'IV');
+  for (const [type, panels] of [['I',3],['II',3],['III',2],['IV',4]]) {
+   await zabramski.selectOption(type);
+   const comparison = page.locator('#zabramski-photos article:visible');
+   assert.equal(await comparison.count(),1);
+   assert.equal(await comparison.getAttribute('data-zabramski-type'),type);
+   assert.equal(await comparison.locator('.z284-card:visible img').count(),panels);
+   await comparison.locator('.z284-card:visible img').evaluateAll(images=>Promise.all(images.map(async image=>{
+    image.loading='eager';
+    try { await image.decode(); } catch { throw new Error('Cannot decode '+image.src); }
+   })));
+   assert.deepEqual(await comparison.locator('h4').allTextContents(),['Реальные МРТ','2D-схема']);
+   assert.equal(await comparison.locator('.z284-diagrams svg').count(),3);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+  }
+  await page.locator('[data-zabramski-type="IV"] .z284-card button').first().click();
+  const enlarged = page.locator('#z284-viewer[open]');
+  await enlarged.locator('img').evaluate(image=>image.decode());
+  await enlarged.locator('#z284-brightness').fill('140');
+  assert.equal(await enlarged.locator('img').evaluate(image=>image.style.filter),'brightness(140%)');
+  await enlarged.getByRole('button',{name:'Сброс'}).click();
+  assert.equal(await enlarged.locator('#z284-brightness').inputValue(),'100');
+  await enlarged.getByRole('button',{name:'Закрыть'}).click();
+  await page.locator('#condition306').selectOption('dva');
+  assert.equal(await zabramski.isVisible(),false);
+  await page.locator('#condition306').selectOption('cavernoma');
+  assert.equal(await zabramski.inputValue(),'IV');
+
   await page.goto(origin+'/assets/nvc310.html');
   await page.getByText('Сравнить контакт и конфликт на снимках',{exact:true}).click();
   const comparison=page.locator('#nvc-compare');

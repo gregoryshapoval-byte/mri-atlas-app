@@ -2,6 +2,7 @@ import {appendPelvicDiagram} from './pelvic-case-diagrams.js';
 import { schemes } from './case-schemes341-data.js';
 
 export function appendCaseScheme(parent, family, caseKey, page) {
+  if (family === 'neuro' && page === 'vascular-malformations' && caseKey === 'cavernoma') return false;
   const items = family === 'neuro' ? schemes.neuro[page] : schemes[family];
   if (!items || !Object.hasOwn(items, caseKey)) return appendPelvicDiagram(parent, family, caseKey);
   const [file, caption] = items[caseKey];

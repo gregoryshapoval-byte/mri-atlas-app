@@ -11,6 +11,7 @@
   },
   "certificate_sha256": "cb7d43e1eb8ff4c1eee663e918b5413b70fb9d6f8221790075f83c7e153624fe",
   "overrides": [
+    "vascular-malformations.html",
     "anatomy-regions.js",
     "app.js",
     "biceps-tendon.html",
@@ -1259,6 +1260,14 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "cavernoma-zabramski.css",
+    "cavernoma-zabramski.js",
+    "cavernoma-zabramski/i-swi.webp",
+    "cavernoma-zabramski/i-t1.webp",
+    "cavernoma-zabramski/i-t2.webp",
+    "cavernoma-zabramski/ii-swi.webp",
+    "cavernoma-zabramski/ii-t1.webp",
+    "cavernoma-zabramski/ii-t2.webp",
     "perianal-cases/pham-1.png",
     "perianal-cases/zhao-2.jpg",
     "perianal-cases/aggarwal-4.jpg",
