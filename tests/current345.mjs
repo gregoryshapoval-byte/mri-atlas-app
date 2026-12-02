@@ -18,6 +18,17 @@ for (const old of base) {
 }
 
 const indexed=prepare(searchEntries);
+for (const [query,target] of [
+ ['ТФХК','wrist-clinical.html'],
+ ['TFCC','wrist-clinical.html'],
+ ['Palmer 1B','wrist-clinical.html#ulnar-attachment'],
+ ['фовеальное прикрепление','wrist-clinical.html#fovea'],
+ ['SLIL','wrist-clinical.html#sl-tear'],
+ ['Geissler','wrist-clinical.html#geissler'],
+ ['EWAS','wrist-clinical.html#ewas'],
+ ['де Кервен','wrist-clinical.html?pattern252=12'],
+ ['канал Гийона','wrist-nerves.html#topic271-guyon'],
+]) assert.equal(search(indexed,query)[0]?.url,target,query);
 for(const [query,target]of [['PI-RR','prostate-recurrence.html'],['pirr','prostate-recurrence.html'],['пи рр','prostate-recurrence.html'],['SMART','perianal-cases.html#smart2024'],['смарт','perianal-cases.html#smart2024'],['SMART 2024','perianal-cases.html#smart2024'],['RIFIL','perianal-cases.html#smart-rifil'],['рифил','perianal-cases.html#smart-rifil'],['HOPE','perianal-cases.html#smart-hope'],['хоуп','perianal-cases.html#smart-hope'],['высота пересечения наружного сфинктера','perianal-cases.html#smart-hope']]){
  assert.equal(search(indexed,query)[0]?.url,target,query);assert.equal(search(indexed,query,'module')[0]?.url,target,'Module filter '+query);
 }

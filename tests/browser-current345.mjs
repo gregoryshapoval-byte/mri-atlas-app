@@ -149,6 +149,49 @@ try{
   await page.getByRole('link',{name:'Латеральный отдел · МРТ и схемы ↗'}).click();
   await elbowGallery.waitFor();
 
+  const wristViewport = viewport.width===360 ? {width:320,height:viewport.height} : viewport;
+  await page.setViewportSize(wristViewport);
+  await page.goto(origin+'/assets/region.html?area=wrist');
+  assert.equal(await page.locator('a[href="wrist-ligament-injuries.html"]').count(),0);
+  await page.locator('a[href="wrist-clinical.html"]').click();
+  const wristGroup = page.getByLabel('Раздел',{exact:true});
+  assert.equal(await wristGroup.inputValue(),'tfcc');
+  assert.equal(await page.locator('[data-wrist-case="ecu"]').count(),0);
+  await wristGroup.selectOption('tendons');
+  await page.locator('[data-wrist-case="ecu"]').click();
+  assert.equal(await page.locator('#patternTitle').textContent(),'Локтевой разгибатель запястья');
+  await page.getByRole('button',{name:'К выбору примера ↑'}).click();
+  assert(await wristGroup.evaluate(select=>select===document.activeElement));
+
+  await page.goto(origin+'/assets/wrist-clinical.html?pattern252=2');
+  const wristPhotos = page.locator('#wrist-case-photos img');
+  assert.equal(await wristPhotos.count(),2);
+  await wristPhotos.evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+  assert(await page.locator('#patternFigure svg').isVisible());
+  assert(await page.locator('#wrist-case-photos').evaluate(photos=>Boolean(
+   photos.compareDocumentPosition(document.getElementById('patternFigure')) & Node.DOCUMENT_POSITION_FOLLOWING
+  )));
+  await page.goto(origin+'/assets/wrist-ligament-injuries.html#fovea');
+  await page.waitForURL('**/wrist-clinical.html#fovea');
+  assert.equal(await wristPhotos.count(),1);
+  assert.equal(await wristPhotos.getAttribute('src'),'wrist316/fovea.webp');
+  await page.getByRole('link',{name:'Сравнить с корональным МР-срезом нормы →'}).click();
+  await page.getByText('Кадр 12 / 20',{exact:true}).waitFor();
+  await page.getByRole('link',{name:'Вернуться к клиническому примеру'}).click();
+  await page.waitForURL('**/wrist-clinical.html#fovea');
+  await page.getByRole('heading',{name:'Глубокий фовеальный отрыв',exact:true}).waitFor();
+  await page.goto(origin+'/assets/wrist-clinical.html#ewas');
+  assert(await page.locator('#ewas[open]').isVisible());
+  await page.locator('#geissler summary').click();
+  assert(await page.locator('#geissler[open]').isVisible());
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Wrist classification overflow');
+  if (viewport.width===360) {
+   await page.setViewportSize(viewport);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Wrist classification overflow at 360');
+  }
+  await page.goto(origin+'/assets/wrist-nerves.html#topic271-guyon');
+  assert.match(await page.locator('#topic271-guyon h3').textContent(),/Гийона/);
+
   await page.goto(origin+'/assets/nvc310.html');
   await page.getByText('Сравнить контакт и конфликт на снимках',{exact:true}).click();
   const comparison=page.locator('#nvc-compare');

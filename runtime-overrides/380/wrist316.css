@@ -1,0 +1,95 @@
+[data-clinical="wrist"] main {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wrist-picker {
+  display: grid;
+  gap: .55rem;
+  margin: .75rem 0;
+}
+.wrist-picker select {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  color: inherit;
+  background: #162633;
+  border: 1px solid #536a7c;
+  border-radius: .55rem;
+  padding: .5rem;
+  font: inherit;
+}
+.wrist-picker .patterns {
+  margin: 0;
+}
+.wrist-picker [data-wrist-case], .wrist-case-back {
+  min-height: 44px;
+}
+.wrist-case-back {
+  margin-bottom: .65rem;
+}
+[data-clinical="wrist"] [hidden] {
+  display: none !important;
+}
+[data-clinical="wrist"] .patternView {
+  display: block;
+  scroll-margin-top: .75rem;
+}
+[data-clinical="wrist"] #patternFigure {
+  max-width: 680px;
+}
+#wrist-case-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: .85rem;
+}
+#wrist-case-photos > h3 {
+  grid-column: 1 / -1;
+}
+#wrist-case-photos figure {
+  margin: .6rem 0 1rem;
+}
+#wrist-case-photos img {
+  display: block;
+  width: 100%;
+  max-width: 660px;
+  height: auto;
+  border-radius: .5rem;
+  background: #080c10;
+}
+#wrist-case-photos figcaption {
+  margin-top: .5rem;
+}
+[data-clinical="wrist"] main table {
+  width: 100%;
+  table-layout: auto;
+  border-collapse: collapse;
+}
+[data-clinical="wrist"] main th,
+[data-clinical="wrist"] main td {
+  padding: .45rem;
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-clinical="wrist"] main tr {
+  border-bottom: 1px solid #435a70;
+}
+[data-clinical="wrist"] main details {
+  padding: .55rem;
+  margin: .7rem 0;
+  border: 1px solid #435a70;
+  border-radius: .55rem;
+}
+[data-clinical="wrist"] main summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+[data-clinical="wrist"] [role="tabpanel"] [id] {
+  scroll-margin-top: .85rem;
+}
+[data-clinical="wrist"] main blockquote {
+  border-inline-start: 3px solid #65addc;
+  margin: .8rem 0;
+  padding-inline-start: .8rem;
+}

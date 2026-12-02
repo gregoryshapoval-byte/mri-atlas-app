@@ -1,0 +1,172 @@
+const groups = [
+  ['tfcc', 'Треугольный фиброзно-хрящевой комплекс (ТФХК)', [
+    {id:'normal', pattern:0, label:'Норма и локтевые прикрепления', photos:['normal']},
+    {id:'recess', pattern:0, label:'Предшиловидный карман', photos:['recess']},
+    {id:'central', pattern:1, label:'Palmer 1A · центральная перфорация', photos:['central']},
+    {id:'ulnar-attachment', pattern:2, label:'Palmer 1B · сравнить два прикрепления', photos:['styloid','fovea']},
+    {id:'styloid', pattern:2, label:'Поверхностный шиловидный отрыв', photos:['styloid']},
+    {id:'fovea', pattern:2, label:'Глубокий фовеальный отрыв', photos:['fovea']},
+    {id:'palmer-1c', pattern:3, label:'Palmer 1C · дистальное повреждение'},
+    {id:'split', label:'Продольный разрыв локтево-трёхгранной связки', photos:['split']},
+    {id:'palmer-1d', pattern:4, label:'Palmer 1D · лучевое прикрепление'},
+    {id:'palmer-2a', pattern:5, label:'Palmer 2A · износ диска'},
+    {id:'palmer-2b', pattern:6, label:'Palmer 2B · износ и хондропатия'},
+    {id:'palmer-2c', pattern:7, label:'Palmer 2C · перфорация и хондропатия'},
+    {id:'palmer-2d', pattern:8, label:'Palmer 2D · повреждение полулунно-трёхгранной связки'},
+    {id:'palmer-2e', pattern:9, label:'Palmer 2E · локтезапястный артроз'}
+  ]],
+  ['ligaments', 'Межкостные связки', [
+    {id:'sl-tear', pattern:10, label:'Ладьевидно-полулунная связка · норма и дефект', photos:['sl-normal','sl-tear']},
+    {id:'sl-normal', pattern:10, label:'Мембранозная часть в норме', photos:['sl-normal']},
+    {id:'sl-disi', pattern:10, label:'Разрыв с тыльным наклоном полулунной кости', photos:['sl-disi']},
+    {id:'lt-ligament', pattern:11, label:'Полулунно-трёхгранная связка'},
+    {id:'lt-visi', pattern:11, label:'Разрыв с ладонным наклоном полулунной кости', photos:['lt-visi']}
+  ]],
+  ['tendons', 'Сухожилия', [
+    {id:'de-quervain', pattern:12, label:'Теносиновит де Кервена'},
+    {id:'ecu', pattern:13, label:'Локтевой разгибатель запястья'},
+    {id:'tendon-tear', pattern:14, label:'Разрыв сухожилия'}
+  ]]
+];
+
+const legacyCases = [
+  'normal','central','ulnar-attachment','palmer-1c','palmer-1d',
+  'palmer-2a','palmer-2b','palmer-2c','palmer-2d','palmer-2e',
+  'sl-tear','lt-ligament','de-quervain','ecu','tendon-tear'
+];
+const cases = new Map(groups.flatMap(([group, , items]) => items.map(item => [item.id, {...item, group}])));
+
+const app = document.getElementById('app');
+const panel = document.getElementById('panel0');
+const legacyPicker = panel.querySelector('.patterns');
+const legacyButtons = [...legacyPicker.querySelectorAll('button[data-pattern]')];
+const caseView = panel.querySelector('.patternView');
+const title = document.getElementById('patternTitle');
+const figure = document.getElementById('patternFigure');
+const description = title.parentElement;
+const material = document.getElementById('wrist-material').content;
+const photoCases = new Map([...material.querySelectorAll('#cases article')].map(item => [item.id,item]));
+const photos = document.createElement('div');
+photos.id = 'wrist-case-photos';
+const photoHeading = document.createElement('h3');
+const anatomy = document.createElement('a');
+anatomy.className = 'modelLink';
+const returnButton = document.createElement('button');
+returnButton.type = 'button';
+returnButton.className = 'wrist-case-back';
+returnButton.textContent = 'К выбору примера ↑';
+legacyPicker.hidden = true;
+title.tabIndex = -1;
+caseView.prepend(returnButton,title,photos);
+caseView.append(anatomy);
+
+app.querySelector('h1').textContent = 'Патология запястья';
+const lead = app.querySelector('.lead');
+lead.textContent = 'Треугольный фиброзно-хрящевой комплекс (ТФХК, TFCC), межкостные связки и сухожилия.';
+const diagnostic = document.createElement('details');
+const diagnosticHeading = document.createElement('summary');
+diagnosticHeading.textContent = 'Диагностические ориентиры';
+const slot = document.createElement('div');
+slot.dataset.essenceSummary = '';
+diagnostic.append(diagnosticHeading, slot, material.querySelector('#check'));
+panel.append(diagnostic);
+
+const tabFor = new Map([
+  ['palmer',1],['atzei',1],['intrinsic',1],['geissler',1],['ewas',1],
+  ['check',0],['report',3],['sources',5]
+]);
+const classifications = document.getElementById('panel1');
+classifications.querySelector(':scope > .card:first-child')?.remove();
+classifications.prepend(...['palmer','atzei','intrinsic'].map(id => material.querySelector('#'+id)));
+document.getElementById('panel3').append(material.querySelector('#report'));
+document.getElementById('panel5').append(material.querySelector('#sources'));
+const anatomyLink = document.querySelector('#panel4 a[href="wrist-mri.html"]');
+anatomyLink.textContent = 'Нормальная МР-анатомия запястья →';
+const nerveLink = document.querySelector('#panel4 a[href^="tunnel-neuropathies.html"]');
+nerveLink.href = 'wrist-nerves.html';
+
+const chooser = document.createElement('div');
+chooser.className = 'wrist-picker';
+const select = document.createElement('select');
+select.id = 'wrist-group';
+const groupLabel = document.createElement('label');
+groupLabel.htmlFor = select.id;
+groupLabel.textContent = 'Раздел';
+document.getElementById('tab0').textContent = 'Примеры';
+const choices = document.createElement('div');
+choices.className = 'patterns';
+choices.setAttribute('role','group');
+choices.setAttribute('aria-label','Примеры раздела');
+chooser.append(groupLabel, select, choices);
+legacyPicker.after(chooser);
+for (const [id,label] of groups) select.add(new Option(label,id));
+
+function showCase(item, move = false) {
+  select.value = item.group;
+  if (item.pattern !== undefined) legacyButtons[item.pattern].click();
+  title.textContent = item.label;
+  figure.hidden = description.hidden = item.pattern === undefined;
+  photos.replaceChildren();
+  const examples = (item.photos ?? []).map(id => photoCases.get(id).cloneNode(true));
+  photos.hidden = examples.length === 0;
+  if (examples.length) {
+    photoHeading.textContent = examples.some(example => example.querySelector('img')) ? 'Реальные МР-снимки' : 'Опубликованная МР-серия';
+    photos.append(photoHeading,...examples);
+  }
+  anatomy.hidden = item.group !== 'tfcc' && !['sl-normal','sl-tear','sl-disi','lt-ligament','lt-visi'].includes(item.id);
+  if (!anatomy.hidden) {
+    const frame = item.group === 'tfcc' ? 36 : 37;
+    anatomy.textContent = 'Сравнить с корональным МР-срезом нормы →';
+    anatomy.href = 'wrist-mri.html?series=668-contraste_dpfs&frame='+frame+'&wristCase='+item.id;
+  }
+  choices.replaceChildren();
+  for (const candidate of cases.values()) {
+    if (candidate.group !== item.group) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.wristCase = candidate.id;
+    button.textContent = candidate.label;
+    const selected = candidate.id === item.id;
+    button.classList.toggle('active',selected);
+    button.setAttribute('aria-pressed',String(selected));
+    button.onclick = () => selectCase(candidate, true);
+    choices.append(button);
+  }
+  if (move) {
+    title.focus({preventScroll:true});
+    caseView.scrollIntoView({block:'start'});
+  }
+}
+
+function selectCase(item, move) {
+  history.replaceState(null,'','#'+item.id);
+  showCase(item,move);
+}
+
+select.onchange = () => selectCase([...cases.values()].find(item => item.group === select.value),false);
+returnButton.onclick = () => {
+  select.focus({preventScroll:true});
+  chooser.scrollIntoView({block:'start'});
+};
+
+function openRoute() {
+  const params = new URLSearchParams(location.search);
+  const oldPattern = params.get('pattern252');
+  const hash = location.hash.slice(1);
+  const item = cases.get(hash) ?? cases.get(params.get('wristCase'));
+  const legacy = /^(0|[1-9]\d*)$/.test(oldPattern ?? '') ? cases.get(legacyCases[Number(oldPattern)]) : undefined;
+  const tab = tabFor.get(hash);
+  showCase(item ?? legacy ?? cases.get('normal'));
+  if (tab !== undefined) {
+    document.getElementById('tab'+tab).click();
+    const section = document.getElementById(hash);
+    if (section instanceof HTMLDetailsElement) section.open = true;
+    if (hash === 'check') diagnostic.open = true;
+    requestAnimationFrame(() => section.scrollIntoView({block:'start'}));
+  } else if (item || legacy || hash === 'cases') {
+    document.getElementById('tab0').click();
+    requestAnimationFrame(() => caseView.scrollIntoView({block:'start'}));
+  }
+}
+openRoute();
+window.addEventListener('hashchange',openRoute);

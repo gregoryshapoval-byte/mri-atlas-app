@@ -921,34 +921,26 @@ export const regions=[
     "items": [
       {
         "title": "МРТ кисти",
-        "description": "280 изображений · T1 / PD-SPIR · три плоскости",
+        "description": "280 изображений · три плоскости",
         "url": "hand-mri.html",
         "type": "МРТ",
         "thumb": "menu-thumbs/hand-mri.webp",
         "contentKind": "mri"
       },
       {
-        "title": "МРТ ЛЗС · исходный атлас",
-        "description": "T1 / PD-SPIR · три плоскости и 3D-ракурсы",
+        "title": "Нормальная МР-анатомия запястья",
+        "description": "T1 и протонная плотность с подавлением жира · три плоскости и готовые 3D-ракурсы",
         "url": "wrist-mri.html",
         "type": "МРТ",
         "thumb": "menu-thumbs/wrist-mri.webp",
         "contentKind": "mri"
       },
       {
-        "title": "Повреждения связок запястья",
-        "description": "МР-снимки · TFCC · Palmer и Atzei · межкостные связки · Geissler и EWAS",
-        "url": "wrist-ligament-injuries.html",
-        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
-        "thumb": "menu-thumbs/wrist-mode-ligaments.webp",
-        "contentKind": "clinical"
-      },
-      {
-        "title": "Запястье · TFCC, связки и сухожилия",
-        "description": "Palmer · фовеальное прикрепление · SL/LT · сухожилия · протокол и заключения",
+        "title": "Патология запястья",
+        "description": "Снимки и схемы · треугольный фиброзно-хрящевой комплекс, межкостные связки, сухожилия",
         "url": "wrist-clinical.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
-        "thumb": "menu-thumbs/clinical-wrist239.svg",
+        "thumb": "menu-thumbs/wrist-mode-ligaments.webp",
         "contentKind": "clinical"
       },
       {

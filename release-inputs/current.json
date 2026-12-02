@@ -11,6 +11,10 @@
   },
   "certificate_sha256": "cb7d43e1eb8ff4c1eee663e918b5413b70fb9d6f8221790075f83c7e153624fe",
   "overrides": [
+    "wrist-clinical.html",
+    "wrist-ligament-injuries.html",
+    "wrist-mri.html",
+    "wrist316.css",
     "elbow-clinical.html",
     "essence260.js",
     "elbow-mri.html",
@@ -1267,6 +1271,8 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "wrist-clinical-menu.js",
+    "wrist-atlas-return.js",
     "elbow-lateral.css",
     "elbow-lateral.js",
     "elbow-medial.js",
