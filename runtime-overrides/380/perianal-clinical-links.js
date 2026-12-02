@@ -1,11 +1,13 @@
 export const clinicalFistulaLinks = {
   'vo-low': {
     label:'Низкий транссфинктерный ход',
+    model:'parks-2',
     target:{series:'perianal-314', annotation:'8186'},
     landmark:'На корональном срезе найдите нижнюю часть наружного сфинктера. Сопоставьте с уровнем пересечения на снимках пациента.',
   },
   'vo-high': {
     label:'Высокий транссфинктерный ход',
+    model:'parks-2',
     target:{series:'perianal-314', annotation:'8186'},
     landmark:'На корональном срезе проследите верхнюю часть наружного сфинктера и отношение к puborectalis. Высокое пересечение сфинктера само по себе не означает распространение выше леватора.',
   },
@@ -23,6 +25,7 @@ export const clinicalFistulaLinks = {
   },
   'aly-4': {
     label:'Транссфинктерный ход с межсфинктерной ветвью',
+    model:'parks-2',
     target:{series:'perianal-312', annotation:'8029'},
     landmark:'На аксиальном срезе найдите наружный сфинктер и межсфинктерное пространство. При описании отдельно оценивают высоту пересечения и пространство ветви.',
   },
@@ -46,8 +49,8 @@ function queryUrl(page,parameters,hash='') {
   return page+'?'+query+hash;
 }
 
-export function clinicalCaseUrl(id) {
-  return queryUrl('perianal-cases.html',{case252:id},'#cases');
+export function clinicalCaseUrl(id, section = 'cases') {
+  return queryUrl('perianal-cases.html',section === 'cases' ? {case252:id} : {},'#'+section);
 }
 export function anatomyCaseUrl(id) {
   return queryUrl('perianal-mri.html',{clinicalCase:id});

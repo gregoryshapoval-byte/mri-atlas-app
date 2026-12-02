@@ -6,7 +6,18 @@ const el=id=>document.getElementById(id);
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
 let selected=cases[0],filter='Все',query='';
 const groups=['Все',...new Set(cases.map(c=>c.group))];
-function visible(){return cases.filter(c=>(filter==='Все'||c.group===filter)&&(!query||[c.title,c.question,c.finding,c.check,c.trap,c.group].join(' ').toLowerCase().includes(query)));}
+const caseAliases = {
+ 'maps-26':'подковообразный свищ подковообразный ход подкова horseshoe fistula',
+ 'aly-5':'транслеваторный свищ ход через леватор транслеваторное распространение st james 5',
+ 'vo-low':'низкий транссфинктерный свищ parks ii',
+ 'vo-high':'высокий транссфинктерный свищ parks ii',
+};
+function visible() {
+ return cases.filter(c => {
+  const searchable = [c.title,c.question,c.finding,c.check,c.trap,c.group,caseAliases[c.id]].join(' ').toLowerCase();
+  return (filter === 'Все' || c.group === filter) && searchable.includes(query);
+ });
+}
 function renderFilters(){const label=make('label','Тема'),select=make('select');select.id='caseGroup';label.htmlFor=select.id;for(const g of groups){const o=make('option',g);o.value=g;select.append(o);}select.value=filter;select.onchange=()=>{filter=select.value;refresh();};el('caseFilters').replaceChildren(label,select);}
 function refresh(){const items=visible();if(!items.includes(selected))selected=items[0];renderFilters();renderChoices();renderCase();}
 function renderChoices(){

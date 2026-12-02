@@ -50,3 +50,38 @@ body.atlasViewer.fistulaLessonOpen {
 @media (max-width: 650px) and (orientation: portrait) {
   .fistulaLessonOpen.atlasViewer #viewers.compare { height: max(640px, 85dvh); }
 }
+
+.trainingVariantControls, .fistulaJumps {
+  margin: 0 0 .65rem;
+}
+
+.trainingVariantControls label, .trainingVariantControls select {
+  display: block;
+}
+
+.trainingVariantControls select {
+  width: min(100%, 34rem);
+  min-height: 44px;
+  margin-top: .25rem;
+  font: inherit;
+  color: inherit;
+  background: #182637;
+  border: 1px solid #38516a;
+  border-radius: 8px;
+  color-scheme: dark;
+}
+
+.fistulaJumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .7rem;
+}
+
+.fistulaJumps a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.trainingVariantControls[hidden], .fistulaJumps[hidden] { display: none; }
+#fistulaExamples, #fistulaDiagram { scroll-margin-top: .75rem; }

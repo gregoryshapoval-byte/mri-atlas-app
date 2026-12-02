@@ -1,18 +1,103 @@
 import {initPanelZoom, createPanelGallery} from './case-panels.js';
 import {cases, perianalGallery, perianalCredit} from './perianal-case-gallery.js';
+import {trainingCases} from './perianal-training-models.js';
 import {parksTypes, jamesGrades, classificationSvg} from './perianal-classifications.js';
 
-const caseIds = {
+const exampleIds = {
   'parks-1': ['aggarwal-1', 'aly-1', 'maps-22', 'maps-23', 'maps-24', 'aly-2', 'aly-3'],
-  'parks-2': ['aggarwal-3', 'maps-25', 'vo-low', 'vo-high', 'aly-4'],
+  'parks-2': ['aggarwal-3', 'vo-low', 'vo-high', 'maps-25', 'aly-4'],
   'parks-3': ['pham-1'],
   'parks-4': ['zhao-2f'],
   'james-1': ['aggarwal-1'],
   'james-2': ['aly-2', 'aly-3'],
   'james-3': ['aggarwal-3'],
   'james-4': ['aggarwal-4'],
-  'james-5': ['aly-5', 'pham-1'],
+  'james-5': ['pham-1', 'aly-5'],
 };
+
+const lowerCrossing = {
+  title: 'Низкое пересечение наружного сфинктера',
+  tract: [[311,539], [299,539], [292,543], [276,548], [263,561], [245,576]],
+  schematic: 'M110 190 L136 190 L185 202 L196 232',
+  note: 'Проследите, где ход пересекает нижнюю часть наружного сфинктера.',
+};
+const upperCrossing = {
+  title: 'Высокое пересечение наружного сфинктера',
+  tract: [[311,486], [299,486], [286,493], [274,503], [262,526], [245,555]],
+  schematic: 'M110 126 L136 126 L175 143 L196 232',
+  note: 'Проследите верхнее пересечение наружного сфинктера. Отдельно оцените отношение к леватору.',
+};
+
+function matchedVariant(model, id, drawing) {
+  const [first, second] = model.targets;
+  if (id === 'vo-low' || id === 'vo-high') {
+    const variant = id === 'vo-low' ? lowerCrossing : upperCrossing;
+    const note = variant.note+' Положение на МРТ нормы условное. В статье низкий и высокий ход разделены по половинам анального канала.';
+    return {
+      targets: [{...first, title:variant.title, tract:variant.tract, note}],
+      drawing: {...drawing, name:variant.title, tract:variant.schematic, note},
+    };
+  }
+  if (model.key === 'james-5') {
+    if (id === 'aly-5') {
+      const note = 'Учебный пример прохождения через леватор с полостью ниже него. По клиническим кадрам тип Parks остаётся неопределённым.';
+      return {
+        targets: [{...second, title:'Ход через леватор', note,
+          abscess:{cx:228,cy:493,rx:11,ry:9,compartment:'ischioanal'}}],
+        drawing: {...drawing, name:'Транслеваторное распространение', tract:parksTypes[3].tract,
+          abscess:{cx:197,cy:168,rx:13,ry:10,compartment:'ischioanal'}, note},
+      };
+    }
+    const note = 'Ход поднимается между сфинктерами, огибает лобково-прямокишечную мышцу сверху и спускается снаружи.';
+    return {
+      targets: [{...first, title:'Ход над леватором', abscess:null, note}],
+      drawing: {...drawing, name:'Супрасфинктерный ход', abscess:null, note},
+    };
+  }
+  if (model.key === 'james-2' || id === 'aly-2' || id === 'aly-3') {
+    const template = trainingCases.find(item => item.key === 'james-2');
+    const abscess = id === 'aly-2';
+    const note = abscess ? 'Полость лежит между внутренним и наружным сфинктерами.'
+      : 'Восходящая слепая ветвь остаётся в межсфинктерном пространстве.';
+    const targets = template.targets.map(target => abscess
+      ? {...target, branch:null, note}
+      : {...target, abscess:null, branch:target === template.targets[0] ? [[299,515],[296,503],[296,490]] : null,
+        note:target === template.targets[0] ? note : 'Аксиальный ориентир межсфинктерного пространства. Восходящая ветвь показана на корональном контрольном срезе.'});
+    return {
+      targets,
+      drawing:{...drawing, name:abscess ? 'Межсфинктерная полость' : 'Восходящая межсфинктерная ветвь',
+        abscess:abscess ? jamesGrades[1].abscess : null,
+        branch:abscess ? null : 'M136 140 L136 104 L133 87', note},
+    };
+  }
+  if (id === 'aly-4' || id === 'maps-24') {
+    const transsphincteric = id === 'aly-4';
+    const note = transsphincteric ? 'Основной ход пересекает наружный сфинктер. Слепая ветвь идёт между сфинктерами.'
+      : 'Учебный пример раздвоения дистального отдела межсфинктерного хода. Кожные выходы показаны условно на 2D-схеме.';
+    const branch = transsphincteric ? [[299,515],[296,502],[296,489]] : [[296,529],[291,548],[280,573]];
+    return {
+      targets:[{...first, branch, note}],
+      drawing:{...drawing, name:transsphincteric ? 'Транссфинктерный ход с межсфинктерной ветвью' : 'Межсфинктерный ход с двумя выходами',
+        branch:transsphincteric ? 'M136 140 L136 104 L133 87' : 'M136 207 L132 222 L120 232', note},
+    };
+  }
+  if (id === 'aggarwal-4') {
+    return {targets:model.targets.map(target => ({...target, abscess:null,
+      note:'При транссфинктерном ходе проверьте вторичную ветвь в седалищно-анальной клетчатке.'})),
+      drawing:{...drawing, abscess:null, note:'В этом варианте показана седалищно-анальная вторичная ветвь.'}};
+  }
+  return {targets:model.targets, drawing};
+}
+
+export function fistulaVariants(model) {
+  const [classification, number] = model.key.split('-');
+  const system = classification === 'parks' ? 'Parks' : 'St James';
+  const drawing = (classification === 'parks' ? parksTypes : jamesGrades).find(item => item.number === Number(number));
+  return exampleIds[model.key].map(id => ({
+    ...model, ...matchedVariant(model,id,drawing), system, variant:id,
+    variantLabel:(casesById.get(id) || publishedFigures[id]).title,
+  }));
+}
 
 const publishedFigures = {
   'pham-1': {
@@ -133,29 +218,14 @@ export function createFistulaLesson() {
     lesson.hidden = !model;
     examples.replaceChildren();
     diagram.replaceChildren();
+    lesson.dataset.variant = model?.variant ?? '';
     if (!model) return;
 
-    const ids = caseIds[model.key];
     const example = document.createElement('article');
-    if (ids.length > 1) {
-      const label = element('label', 'Клинический пример');
-      const select = document.createElement('select');
-      for (const id of ids) {
-        const option = element('option', (casesById.get(id) || publishedFigures[id]).title);
-        option.value = id;
-        select.append(option);
-      }
-      select.addEventListener('change', () => renderExample(example, select.value));
-      label.append(select);
-      examples.append(label);
-    }
-    renderExample(example, ids[0]);
+    renderExample(example, model.variant);
     examples.append(example);
 
-    const [system, number] = model.key.split('-');
-    const isParks = system === 'parks';
-    const drawing = (isParks ? parksTypes : jamesGrades).find(item => item.number === Number(number));
-    diagram.innerHTML = classificationSvg(drawing, isParks ? 'Parks' : 'St James');
-    diagram.append(element('figcaption', drawing.note));
+    diagram.innerHTML = classificationSvg(model.drawing, model.system);
+    diagram.append(element('figcaption', model.drawing.note));
   };
 }

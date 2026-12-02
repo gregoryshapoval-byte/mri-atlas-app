@@ -10,6 +10,18 @@ try{
    await page.goto(origin+'/assets/index.html');await page.locator('#areaSearch').fill(query);const first=page.locator('.searchCard252 a').first();assert.equal(await first.getAttribute('href'),href);await first.click();await page.waitForSelector('#smart2024[open]');assert(await page.locator('#report').isVisible());assert(await page.locator('#'+anchor).isVisible());assert.equal(await page.locator('[data-section="report"]').getAttribute('aria-pressed'),'true');
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'overflow '+viewport.width+' '+query);
   }
+  await page.goto(origin+'/assets/index.html');
+  await page.locator('#areaSearch').fill('подковообразный свищ');
+  await page.locator('.searchCard252 a').first().click();
+  await page.waitForURL('**/perianal-cases.html?case252=maps-26#cases');
+  assert.equal(await page.locator('#caseSelect').inputValue(),'maps-26');
+  await page.locator('#caseSearch').fill('подковообразный свищ');
+  assert.equal(await page.locator('#caseSelect').inputValue(),'maps-26');
+  await page.goto(origin+'/assets/index.html');
+  await page.locator('#areaSearch').fill('супралеваторный свищ');
+  await page.locator('.searchCard252 a').first().click();
+  await page.locator('#fistulaLesson[data-variant="pham-1"]').waitFor();
+  assert.match(await page.locator('#fistulaExamples h3').textContent(),/Супрасфинктерный свищ/);
   await page.goto(origin+'/assets/index.html');for(const q of ['PI-RR','pirr','пи рр']){await page.locator('#areaSearch').fill(q);assert.equal(await page.locator('.searchCard252 a').first().getAttribute('href'),'prostate-recurrence.html');}
   for (const pelvis of ['male','female']) {
    await page.goto(origin+'/assets/region.html?area='+pelvis+'-pelvis');
@@ -38,6 +50,41 @@ try{
     assert(await page.evaluate(()=>document.querySelector('#viewers').compareDocumentPosition(document.querySelector('#fistulaExamples')) & Node.DOCUMENT_POSITION_FOLLOWING));
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Fistula overflow');
    }
+   const variant = page.getByLabel('Вариант хода');
+   const model = page.locator('.trainingOverlay');
+   const example = page.locator('#fistulaExamples h3');
+   const diagram = page.locator('#fistulaDiagram');
+   await selector.selectOption('parks-2');
+   await page.locator('.trainingNext').click();
+   await page.locator('.trainingOverlay[data-annotation="8029"][data-variant="aggarwal-3"]').waitFor();
+   assert.match(await example.textContent(), /без осложнений/);
+   await variant.selectOption('vo-low');
+   const low = await model.locator('.trainingPrimary').getAttribute('d');
+   const lowScheme = await diagram.locator('.primaryTract').getAttribute('d');
+   assert.match(await example.textContent(), /Низкий/);
+   await variant.selectOption('vo-high');
+   assert.notEqual(await model.locator('.trainingPrimary').getAttribute('d'),low);
+   assert.notEqual(await diagram.locator('.primaryTract').getAttribute('d'),lowScheme);
+   assert.match(await example.textContent(), /Высокий/);
+   await selector.selectOption('james-5');
+   assert.equal(await variant.inputValue(),'pham-1');
+   const supraScheme = await diagram.locator('.primaryTract').getAttribute('d');
+   await variant.selectOption('aly-5');
+   assert.equal(await model.getAttribute('data-variant'),'aly-5');
+   assert.notEqual(await diagram.locator('.primaryTract').getAttribute('d'),supraScheme);
+   assert.equal(await model.locator('.trainingAbscess').getAttribute('data-compartment'),'ischioanal');
+   assert.match(await example.textContent(), /через тазовое дно/);
+   assert(await page.locator('.trainingNext').isDisabled());
+   await page.getByRole('link',{name:'К снимкам',exact:true}).click();
+   await page.waitForURL(/#fistulaExamples$/);
+   await page.getByRole('link',{name:'К схеме',exact:true}).click();
+   await page.waitForURL(/#fistulaDiagram$/);
+   assert.equal(await variant.inputValue(),'aly-5');
+   await page.getByRole('link',{name:'К описанию',exact:true}).click();
+   await page.waitForURL('**/perianal-cases.html?pelvisOrigin='+pelvis+'#report');
+   await page.locator('#report:visible').waitFor();
+   await page.goBack();
+   await page.locator('#fistulaLesson[data-variant="aly-5"]').waitFor();
    await page.locator('#fistulaExamples .panelButton').first().click();
    await page.locator('#caseZoom[open] img').evaluate(img=>img.decode());
    await page.locator('#caseZoom .close').click();
