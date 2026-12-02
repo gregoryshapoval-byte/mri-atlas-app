@@ -44,3 +44,9 @@
   white-space: nowrap;
   font-size: .75rem;
 }
+
+.elbow-region-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.elbow-terms { margin-top: 12px; }
+.elbow-pattern-group h2 { font-size: 1.05rem; margin-bottom: 6px; }
+.elbow-pattern-group .patterns { margin-top: 6px; }
+.elbow-pattern-group { scroll-margin-top: 12px; }

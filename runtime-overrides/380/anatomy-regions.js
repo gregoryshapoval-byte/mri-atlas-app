@@ -854,7 +854,7 @@ export const regions=[
     "items": [
       {
         "title": "МРТ локтевого сустава · исходный атлас",
-        "description": "321 кадр · T1 / PD-SPIR и 3D-ракурсы",
+        "description": "321 кадр · Т1-взвешенные серии, протонная плотность с подавлением жира и объёмные ракурсы",
         "url": "elbow-mri.html",
         "type": "МРТ",
         "thumb": "menu-thumbs/elbow-mri.webp",
@@ -862,7 +862,7 @@ export const regions=[
       },
       {
         "title": "Локоть · сухожилия и связки",
-        "description": "Эпикондилиты · бицепс / трицепс · UCL / LUCL · бурситы",
+        "description": "Медиальный и латеральный отделы · тендинопатии, разрывы сухожилий и коллатеральных связок",
         "url": "elbow-clinical.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "menu-thumbs/elbow-clinical240.svg",

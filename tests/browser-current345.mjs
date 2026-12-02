@@ -97,7 +97,24 @@ try{
   await elbowZoom.getByRole('button',{name:'Закрыть'}).click();
   await elbowFigure.getByRole('button',{name:'Увеличить схему'}).last().click();
   await page.locator('#zoom[open] #closeZoom').click();
-  await page.locator('[data-pattern-id="medial"]').click();
+  await page.getByRole('link',{name:'Медиальный отдел · МРТ и схемы ↓'}).click();
+  for (const [pattern, diagrams] of [['medial-normal',1],['medial',1],['medial-partial',1],['ucl-partial',2]]) {
+   const choice = page.locator(`[data-pattern-id="${pattern}"]`);
+   await choice.click();
+   assert.equal(await choice.getAttribute('aria-pressed'),'true');
+   assert.equal(await elbowGallery.locator('img').count(),2);
+   await elbowGallery.locator('img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+   assert.equal(await elbowFigure.locator('svg').count(),diagrams);
+   assert.doesNotMatch(await elbowFigure.innerText(),/\b(?:UCL|LUCL|RCL|PLRI)\b/);
+   assert(await page.getByRole('heading',{name:'На рутинной 1,5 Т'}).isVisible());
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+  }
+  await page.locator('[data-pattern-id="medial-normal"]').click();
+  await page.getByRole('link',{name:/Открыть серию нормы на уровне медиального/}).click();
+  await page.getByText('Кадр 18 / 32',{exact:true}).waitFor();
+  await page.getByRole('link',{name:'Медиальный отдел · МРТ и схемы ↗'}).click();
+  await page.locator('[data-pattern-id="medial-normal"][aria-pressed="true"]').waitFor();
+  await page.locator('[data-pattern-id="triceps-partial"]').click();
   assert.equal(await elbowGallery.isVisible(),false);
   assert(await elbowFigure.locator('svg').isVisible());
   await page.locator('#tab3').click();
