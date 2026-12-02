@@ -24,6 +24,8 @@ for (const [query,target] of [
  ['Palmer 1B','wrist-clinical.html#ulnar-attachment'],
  ['фовеальное прикрепление','wrist-clinical.html#fovea'],
  ['SLIL','wrist-clinical.html#sl-tear'],
+ ['тыльный пучок ладьевидно-полулунной связки','wrist-clinical.html#sl-dorsal'],
+ ['Палмер 2С','wrist-clinical.html?pattern252=7'],
  ['Geissler','wrist-clinical.html#geissler'],
  ['EWAS','wrist-clinical.html#ewas'],
  ['де Кервен','wrist-clinical.html?pattern252=12'],

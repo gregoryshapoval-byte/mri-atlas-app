@@ -93,3 +93,20 @@
   margin: .8rem 0;
   padding-inline-start: .8rem;
 }
+.wrist-comparison-diagrams {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: .55rem;
+}
+.wrist-comparison-diagrams svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.wrist-comparison-notes {
+  margin-block: 1rem;
+}
+.wrist-comparison-notes a {
+  display: block;
+  margin-block: .4rem;
+}

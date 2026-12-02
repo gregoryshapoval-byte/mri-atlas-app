@@ -77,6 +77,55 @@
         "локтевой разгибатель запястья",
         "сухожилие локтевого разгибателя"
       ]
+    },
+    {
+      "url": "wrist-clinical.html?pattern252=3",
+      "aliases": [
+        "Palmer 1C",
+        "Палмер 1С"
+      ]
+    },
+    {
+      "url": "wrist-clinical.html?pattern252=4",
+      "aliases": [
+        "Palmer 1D",
+        "Палмер 1Д"
+      ]
+    },
+    {
+      "url": "wrist-clinical.html?pattern252=5",
+      "aliases": [
+        "Palmer 2A",
+        "Палмер 2А"
+      ]
+    },
+    {
+      "url": "wrist-clinical.html?pattern252=6",
+      "aliases": [
+        "Palmer 2B",
+        "Палмер 2Б"
+      ]
+    },
+    {
+      "url": "wrist-clinical.html?pattern252=7",
+      "aliases": [
+        "Palmer 2C",
+        "Палмер 2С"
+      ]
+    },
+    {
+      "url": "wrist-clinical.html?pattern252=8",
+      "aliases": [
+        "Palmer 2D",
+        "Палмер 2Д"
+      ]
+    },
+    {
+      "url": "wrist-clinical.html?pattern252=9",
+      "aliases": [
+        "Palmer 2E",
+        "Палмер 2Е"
+      ]
     }
   ],
   "additions": [
@@ -1542,6 +1591,19 @@
         "запястный канал",
         "синдром карпального канала",
         "carpal tunnel"
+      ]
+    },
+    {
+      "url": "wrist-clinical.html#sl-dorsal",
+      "title": "Тыльный пучок ладьевидно-полулунной связки",
+      "kind": "Клинический пример",
+      "area": "Кисть и запястье",
+      "text": "Аксиальные реконструкции нативной МРТ 3 Т. Нормальный тыльный пучок, тонкий и выраженный дефекты.",
+      "aliases": [
+        "тыльный пучок",
+        "тыльный пучок ладьевидно-полулунной связки",
+        "разрыв тыльного пучка",
+        "дорсальный пучок"
       ]
     }
   ]

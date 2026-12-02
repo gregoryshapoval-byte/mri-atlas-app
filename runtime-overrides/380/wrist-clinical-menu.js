@@ -1,4 +1,5 @@
 import {wristAnatomyLink} from './wrist-landmarks.js';
+import {buildPhoto,comparisons,extraPhotos,renderComparison} from './wrist-comparisons.js';
 
 const groups = [
   ['tfcc', 'Треугольный фиброзно-хрящевой комплекс (ТФХК)', [
@@ -20,6 +21,7 @@ const groups = [
   ['ligaments', 'Межкостные связки', [
     {id:'sl-tear', pattern:10, label:'Ладьевидно-полулунная связка · норма и дефект', photos:['sl-normal','sl-tear']},
     {id:'sl-normal', pattern:10, label:'Мембранозная часть в норме', photos:['sl-normal']},
+    {id:'sl-dorsal', pattern:10, label:'Тыльный пучок · норма и разрывы'},
     {id:'sl-disi', pattern:10, label:'Разрыв с тыльным наклоном полулунной кости', photos:['sl-disi']},
     {id:'lt-ligament', pattern:11, label:'Полулунно-трёхгранная связка'},
     {id:'lt-visi', pattern:11, label:'Разрыв с ладонным наклоном полулунной кости', photos:['lt-visi']}
@@ -51,6 +53,8 @@ const photoCases = new Map([...material.querySelectorAll('#cases article')].map(
 const photos = document.createElement('div');
 photos.id = 'wrist-case-photos';
 const photoHeading = document.createElement('h3');
+const clinicalNotes = document.createElement('div');
+clinicalNotes.className = 'wrist-comparison-notes';
 const anatomy = document.createElement('a');
 anatomy.className = 'modelLink';
 const returnButton = document.createElement('button');
@@ -60,7 +64,7 @@ returnButton.textContent = 'К выбору примера ↑';
 legacyPicker.hidden = true;
 title.tabIndex = -1;
 caseView.prepend(returnButton,title,photos);
-caseView.append(anatomy);
+caseView.append(clinicalNotes,anatomy);
 
 app.querySelector('h1').textContent = 'Патология запястья';
 const lead = app.querySelector('.lead');
@@ -107,9 +111,15 @@ function showCase(item, move = false) {
   select.value = item.group;
   if (item.pattern !== undefined) legacyButtons[item.pattern].click();
   title.textContent = item.label;
-  figure.hidden = description.hidden = item.pattern === undefined;
+  const comparison = comparisons[item.id];
+  figure.hidden = item.pattern === undefined && !comparison;
+  description.hidden = item.pattern === undefined;
+  clinicalNotes.replaceChildren();
+  clinicalNotes.hidden = !comparison;
+  if (comparison) renderComparison(comparison,figure,clinicalNotes);
   photos.replaceChildren();
-  const examples = (item.photos ?? []).map(id => photoCases.get(id).cloneNode(true));
+  const examples = (comparison?.photos ?? item.photos ?? []).map(id=>
+    extraPhotos[id] ? buildPhoto(extraPhotos[id]) : photoCases.get(id).cloneNode(true));
   photos.hidden = examples.length === 0;
   if (examples.length) {
     photoHeading.textContent = examples.some(example => example.querySelector('img')) ? 'Реальные МР-снимки' : 'Опубликованная МР-серия';

@@ -57,7 +57,7 @@ export const wristShortNames = {
 
 const caseLandmarks = {
   'palmer-1c':'ulnotriquetral', split:'ulnotriquetral',
-  'sl-normal':'intercarpal-coronal', 'sl-tear':'intercarpal-coronal',
+  'sl-dorsal':'intercarpal-axial', 'sl-normal':'intercarpal-coronal', 'sl-tear':'intercarpal-coronal',
   'lt-ligament':'intercarpal-coronal', 'sl-disi':'alignment', 'lt-visi':'alignment',
   'de-quervain':'tendons', ecu:'radioulnar', 'tendon-tear':'tendons'
 };

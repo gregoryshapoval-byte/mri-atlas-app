@@ -165,16 +165,17 @@ try{
 
   await page.goto(origin+'/assets/wrist-clinical.html?pattern252=2');
   const wristPhotos = page.locator('#wrist-case-photos img');
-  assert.equal(await wristPhotos.count(),2);
+  assert.equal(await wristPhotos.count(),3);
   await wristPhotos.evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
-  assert(await page.locator('#patternFigure svg').isVisible());
+  assert(await page.locator('#patternFigure svg').first().isVisible());
   assert(await page.locator('#wrist-case-photos').evaluate(photos=>Boolean(
    photos.compareDocumentPosition(document.getElementById('patternFigure')) & Node.DOCUMENT_POSITION_FOLLOWING
   )));
   await page.goto(origin+'/assets/wrist-ligament-injuries.html#fovea');
   await page.waitForURL('**/wrist-clinical.html#fovea');
-  assert.equal(await wristPhotos.count(),1);
-  assert.equal(await wristPhotos.getAttribute('src'),'wrist316/fovea.webp');
+  assert.equal(await wristPhotos.count(),3);
+  assert.equal(await wristPhotos.first().getAttribute('src'),'wrist316/fovea.webp');
+  assert.equal(await wristPhotos.nth(1).getAttribute('src'),'wrist-comparisons/druj-axial.webp');
   await page.getByRole('link',{name:'Сравнить с корональным МР-срезом нормы →'}).click();
   await page.getByText('Кадр 12 / 20',{exact:true}).waitFor();
   const wristFirst = page.locator('#viewers').first();
@@ -244,6 +245,25 @@ try{
   await page.getByRole('link',{name:'Вернуться к клиническому примеру'}).click();
   await page.waitForURL('**/wrist-clinical.html#fovea');
   await page.getByRole('heading',{name:'Глубокий фовеальный отрыв',exact:true}).waitFor();
+  if (viewport.width===393) {
+   for (const [name,photos,schemes] of [
+    ['normal',3,3], ['recess',2,2], ['central',2,2], ['ulnar-attachment',3,3],
+    ['palmer-1c',2,2], ['palmer-1d',2,2], ['split',2,2],
+    ['palmer-2a',2,2], ['palmer-2b',1,2], ['palmer-2c',2,2], ['palmer-2d',1,2], ['palmer-2e',1,2],
+    ['sl-dorsal',3,3], ['sl-disi',2,2], ['lt-visi',1,2]
+   ]) {
+    await page.goto(origin+'/assets/wrist-clinical.html#'+name);
+    await page.locator('[data-wrist-case="'+name+'"][aria-pressed=true]').waitFor();
+    assert.equal(await wristPhotos.count(),photos,name);
+    await wristPhotos.evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+    assert.equal(await page.locator('#patternFigure svg').count(),schemes,name);
+    assert(await page.getByRole('heading',{name:'На рутинной 1,5 Т'}).isVisible());
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,name);
+   }
+   await page.getByRole('button',{name:'Увеличить схему сравнения'}).last().click();
+   await page.locator('#zoom[open] svg').waitFor();
+   await page.locator('#closeZoom').click();
+  }
   await page.goto(origin+'/assets/wrist-clinical.html#ewas');
   assert(await page.locator('#ewas[open]').isVisible());
   await page.locator('#geissler summary').click();
