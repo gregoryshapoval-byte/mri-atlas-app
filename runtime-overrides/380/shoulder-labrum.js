@@ -72,7 +72,7 @@ function displayHour(h){return ((sideSign()*h)%12+12)%12||12;}
 function formatHours(range){const order=$('#shoulder-side').value==='right'?[...range].reverse():range;return order.map(displayHour).join('–')}
 const svgEl=(name,attrs={})=>{const e=document.createElementNS('http://www.w3.org/2000/svg',name);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);return e};
 function drawSection(){
- const capsView=['hagl','gagl'].includes(selected),h=capsView?4.2:current.hours?(current.hours[0]+current.hours[1])/2:4,sx=capsView?50:70,ox=capsView?45:115;$('#sectionTitle').textContent=capsView?'Через передний IGHL · сечение учебной модели, не МР-изображение':'На '+displayHour(h)+' ч · пересечение поверхности 3D-модели, не МР-изображение';
+ const capsView=['hagl','gagl'].includes(selected),h=capsView?4.2:current.hours?(current.hours[0]+current.hours[1])/2:4,sx=capsView?50:70,ox=capsView?45:115;$('#sectionTitle').textContent=capsView?'Через передний пучок нижней суставно-плечевой связки (IGHL) · сечение учебной модели, не МР-изображение':'На '+displayHour(h)+' ч · пересечение поверхности 3D-модели, не МР-изображение';
  const svg=$('#section');svg.replaceChildren();const radial=new T.Vector3(...rim(h,1,0)).normalize();radial.z*=sideSign();const normal=new T.Vector3(0,-radial.z,radial.y),segments=[];
  model.updateMatrixWorld(true);
  model.traverse(m=>{if(!m.isMesh||m.userData.biceps||!m.visible||!m.parent.visible)return;const attr=m.geometry.attributes.position,idx=m.geometry.index;for(let i=0;i<idx.count;i+=3){const points=[0,1,2].map(n=>new T.Vector3().fromBufferAttribute(attr,idx.getX(i+n)).applyMatrix4(m.matrixWorld)),ds=points.map(p=>p.dot(normal)),hits=[];if(ds.every(d=>Math.abs(d)<1e-7))continue;
