@@ -26,3 +26,15 @@
   font-size: .83rem;
   text-align: center;
 }
+
+[data-module="wrist-mri"] nav.wrist-guide {
+  grid-template-columns: repeat(auto-fit,minmax(7.5rem,1fr));
+  gap: .35rem;
+}
+[data-module="wrist-mri"] nav.wrist-guide a {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: .2rem .4rem;
+  color: #b6dafe;
+}

@@ -1,3 +1,5 @@
+import {softPhotos,softComparisons} from './wrist-soft-tissues.js';
+import {softTissueLegends} from './wrist-soft-tissue-diagrams.js';
 import {comparisonDiagram} from './wrist-comparison-diagrams.js';
 
 const bour = 'https://doi.org/10.1007/s00256-026-05219-x';
@@ -5,6 +7,21 @@ const cerezal = 'https://doi.org/10.1186/s13244-026-02356-8';
 const gote = 'https://doi.org/10.1007/s00330-025-11656-4';
 const ng = 'https://doi.org/10.21037/qims.2017.07.01';
 const photoSizes = {
+  'de-quervain-septum.jpg':[800,600],
+  'proximal-intersection.webp':[544,358],
+  'ulnar-denervation.webp':[517,673],
+  'thenar-denervation.webp':[1034,363],
+  'epl-rupture.webp':[986,688],
+  'guyon-compression.webp':[1200,677],
+  'de-quervain.jpg':[946,821],
+  'ecu-split.webp':[609,305],
+  'ecu-pose.jpg':[946,1364],
+  'ecu-subsheath.webp':[309,304],
+  'distal-intersection.jpg':[946,710],
+  'median-compression.jpg':[2683,2095],
+  'dorsal-ganglion.webp':[1200,448],
+  'volar-ganglion.jpeg':[651,323],
+  'lunate-ganglia.webp':[1250,802],
   'complete-ulnar.webp':[271,293],
   'degenerative-impaction.webp':[822,271],
   'lt-disruption.jpeg':[1996,1144],
@@ -31,6 +48,7 @@ const highRes = 'Нативная МРТ 3 Т · трёхмерная серия
 const image = (name,title,method,sign,author,source,panel)=>({name,title,method,sign,author,source,panel});
 
 export const extraPhotos = {
+  ...softPhotos,
   'lt-disruption':image('lt-disruption.jpeg','Разрыв полулунно-трёхгранной связки',
     arthrogram+' · корональная T1',
     'Два пациента. Слева тонкий дефект без тракции, справа дефект растянут контрастом при тракции. Стрелки указывают на место разрыва.',
@@ -112,6 +130,7 @@ const intrinsic = 'Тонкий или частичный дефект легк�
 const degeneration = 'На рутинной 1,5 Т выраженные субхондральные изменения заметнее мелкого хрящевого дефекта. Диск, хрящ и полулунно-трёхгранную связку оценивайте по отдельности.';
 
 export const comparisons = {
+  ...softComparisons,
   normal:{photos:['normal','recess','styloid'],diagram:['disc','normal','recess','styloid'],
     visibility:'Проследите сохранные волокна у кармана и промежуточный сигнал между двумя локтевыми прикреплениями. Уточняйте видимость тонких деталей на соседних срезах.',
     report:'Диск и оба локтевых прикрепления прослеживаются. Жидкость в предшиловидном кармане лежит вне волокон связки.'},
@@ -197,13 +216,14 @@ export function buildPhoto(entry) {
   const card = document.createElement('article');
   const figure = document.createElement('figure');
   const photo = document.createElement('img');
-  photo.src = 'wrist-comparisons/'+entry.name;
+  photo.src = entry.asset ?? 'wrist-comparisons/'+entry.name;
   photo.alt = entry.title;
-  [photo.width,photo.height] = photoSizes[entry.name];
+  [photo.width,photo.height] = entry.width ? [entry.width,entry.height] : photoSizes[entry.name];
   const caption = document.createElement('figcaption');
   caption.append(textNode('strong',entry.method),textNode('p',entry.sign));
   const cite = entry.source.replace('https://doi.org/','DOI ');
-  caption.append(textNode('small',entry.author+' · '+cite+' · '+(entry.licenseLabel ?? 'CC BY 4.0')+' · '+entry.panel));
+  const license = entry.asset ? null : entry.licenseLabel ?? 'CC BY 4.0';
+  caption.append(textNode('small',[entry.author,cite,license,entry.panel].filter(Boolean).join(' · ')));
   figure.append(wristPhotoButton(photo),caption);
   card.append(textNode('h3',entry.title),figure);
   return card;
@@ -236,6 +256,7 @@ export function renderComparison(item,diagram,notes) {
     : 'Тр — трёхгранная кость.'));
   if (type==='ligaments') diagram.append(textNode('p','Пл — полулунная кость. Соседняя кость — ладьевидная или трёхгранная, в зависимости от выбранной связки.'));
   if (type==='alignment') diagram.append(textNode('p','На срединном сагиттальном срезе сопоставьте оси головчатой и полулунной костей. Пунктир показывает ориентир оси головчатой кости, оранжевая линия — ось полулунной. Ладьевидно-полулунный угол требует отдельного среза через продольную ось ладьевидной кости. Углы для оценки нестабильности измеряют на строго боковой рентгенограмме.'));
+  if (softTissueLegends[type]) diagram.append(textNode('p',softTissueLegends[type]));
   if (item.scope) notes.append(textNode('p',item.scope));
   notes.append(textNode('h3','На рутинной 1,5 Т'),textNode('p',item.visibility),
     textNode('h3','Вариант описания'),textNode('p',item.report));

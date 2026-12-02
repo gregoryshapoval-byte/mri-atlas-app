@@ -38,12 +38,30 @@ export const wristLandmarks = {
   nerves: {
     title:'Срединный нерв и локтевой пучок · аксиально',
     series:axial, frame:12, structures:[7334,7343,4571,2247,1150]
+  },
+  'median-inlet': {
+    title:'Карпальный канал · вход',
+    series:axial, frame:11, structures:[7334,2247,1146,1150]
+  },
+  'median-outlet': {
+    title:'Карпальный канал · выход',
+    series:axial, frame:16, structures:[7334,2247,1152,1156]
+  },
+  'guyon-outlet': {
+    title:'Канал Гийона · выход и ветви',
+    series:axial, frame:16, structures:[9296,9299,4571,1156]
+  },
+  'radial-volar': {
+    title:'Ладонная лучевая область · артерия',
+    series:axial, frame:11, structures:[4557,1146,2247]
   }
 };
 
 export const wristShortNames = {
   1106:'Лучевая', 1126:'Локтевая', 1146:'Ладьевидная', 1148:'Полулунная',
   1149:'Трёхгранная', 1150:'Гороховидная', 1154:'Головчатая', 1163:'III пястная',
+  1152:'Бугорок трапеции',1156:'Крючок',4557:'Лучевая артерия',
+  9296:'Поверхностная ветвь',9299:'Глубокая ветвь',
   2247:'Удерживатель сгибателей', 4571:'Локтевая артерия',
   7334:'Срединный нерв', 7343:'Локтевой нерв',
   2400:'Канал I', 2401:'Канал II', 2402:'Канал III', 2403:'Канал IV', 2404:'Канал V', 2405:'Канал VI',
@@ -59,11 +77,13 @@ const caseLandmarks = {
   'palmer-1c':'ulnotriquetral', split:'ulnotriquetral',
   'sl-dorsal':'intercarpal-axial', 'sl-normal':'intercarpal-coronal', 'sl-tear':'intercarpal-coronal',
   'lt-ligament':'intercarpal-coronal', 'sl-disi':'alignment', 'lt-visi':'alignment',
-  'de-quervain':'tendons', ecu:'radioulnar', 'tendon-tear':'tendons'
+  'extensor-compartments':'tendons','de-quervain':'tendons','intersection-proximal':'tendons',
+  'intersection-distal':'tendons',ecu:'radioulnar','tendon-tear':'tendons',
+  'carpal-tunnel':'median-inlet','guyon-canal':'nerves','dorsal-ganglion':'intercarpal-axial',
+  'volar-ganglion':'radial-volar','intraosseous-ganglion':'alignment'
 };
 
-export function wristAnatomyLink(id) {
-  const landmark = caseLandmarks[id] ?? 'tfcc';
+export function wristAnatomyLink(id, landmark = caseLandmarks[id] ?? 'tfcc') {
   const {series,frame} = wristLandmarks[landmark];
   return 'wrist-mri.html?'+new URLSearchParams({series,frame,landmark,wristCase:id});
 }

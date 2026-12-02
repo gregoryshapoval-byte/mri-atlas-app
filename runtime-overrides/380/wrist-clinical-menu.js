@@ -27,9 +27,21 @@ const groups = [
     {id:'lt-visi', pattern:11, label:'Разрыв с ладонным наклоном полулунной кости'}
   ]],
   ['tendons', 'Сухожилия', [
-    {id:'de-quervain', pattern:12, label:'Теносиновит де Кервена'},
-    {id:'ecu', pattern:13, label:'Локтевой разгибатель запястья'},
-    {id:'tendon-tear', pattern:14, label:'Разрыв сухожилия'}
+    {id:'extensor-compartments', label:'Шесть каналов разгибателей · норма'},
+    {id:'de-quervain', label:'Теносиновит де Кервена'},
+    {id:'intersection-proximal', label:'Проксимальный перекрёст сухожилий · I и II каналы'},
+    {id:'intersection-distal', label:'Дистальный перекрёст сухожилий · II и III каналы'},
+    {id:'tendon-tear', label:'Длинный разгибатель большого пальца · разрыв'},
+    {id:'ecu', label:'Локтевой разгибатель запястья · разрыв и нестабильность'}
+  ]],
+  ['nerves', 'Нервы и костно-фиброзные каналы', [
+    {id:'carpal-tunnel', label:'Карпальный канал · срединный нерв'},
+    {id:'guyon-canal', label:'Канал Гийона · локтевой нерв и его ветви'}
+  ]],
+  ['ganglia', 'Ганглии', [
+    {id:'dorsal-ganglion', label:'Тыльный ганглий'},
+    {id:'volar-ganglion', label:'Ладонный ганглий'},
+    {id:'intraosseous-ganglion', label:'Внутрикостный ганглий'}
   ]]
 ];
 
@@ -55,6 +67,8 @@ photos.id = 'wrist-case-photos';
 const photoHeading = document.createElement('h3');
 const clinicalNotes = document.createElement('div');
 clinicalNotes.className = 'wrist-comparison-notes';
+const otherAnatomy = document.createElement('a');
+otherAnatomy.className = 'modelLink';
 const anatomy = document.createElement('a');
 anatomy.className = 'modelLink';
 const returnButton = document.createElement('button');
@@ -64,11 +78,11 @@ returnButton.textContent = 'К выбору примера ↑';
 legacyPicker.hidden = true;
 title.tabIndex = -1;
 caseView.prepend(returnButton,title,photos);
-caseView.append(clinicalNotes,anatomy);
+caseView.append(clinicalNotes,anatomy,otherAnatomy);
 
 app.querySelector('h1').textContent = 'Патология запястья';
 const lead = app.querySelector('.lead');
-lead.textContent = 'Треугольный фиброзно-хрящевой комплекс (ТФХК, TFCC), межкостные связки и сухожилия.';
+lead.textContent = 'Треугольный фиброзно-хрящевой комплекс (ТФХК, TFCC), межкостные связки, сухожилия, нервы и ганглии.';
 const diagnostic = document.createElement('details');
 const diagnosticHeading = document.createElement('summary');
 diagnosticHeading.textContent = 'Диагностические ориентиры';
@@ -95,7 +109,8 @@ for (const link of app.querySelectorAll('a[href^="http:"] , a[href^="https:"]'))
 const anatomyLink = document.querySelector('#panel4 a[href="wrist-mri.html"]');
 anatomyLink.textContent = 'Нормальная МР-анатомия запястья →';
 const nerveLink = document.querySelector('#panel4 a[href^="tunnel-neuropathies.html"]');
-nerveLink.href = 'wrist-nerves.html';
+nerveLink.href = 'wrist-clinical.html#carpal-tunnel';
+nerveLink.textContent = 'МР-снимки и схемы карпального канала и канала Гийона →';
 
 const chooser = document.createElement('div');
 chooser.className = 'wrist-picker';
@@ -135,13 +150,21 @@ function showCase(item, move = false) {
   });
   photos.hidden = examples.length === 0;
   if (examples.length) {
-    photoHeading.textContent = item.id === 'lt-visi' ? 'МР-артрограммы и рентгенограммы' : 'Реальные МР-снимки';
+    photoHeading.textContent = comparison?.photoHeading ?? (item.id === 'lt-visi' ? 'МР-артрограммы и рентгенограммы' : 'Реальные МР-снимки');
     photos.append(photoHeading,...examples);
   }
   anatomy.textContent = item.group === 'tfcc' && !['split','palmer-1c'].includes(item.id)
     ? 'Сравнить с корональным МР-срезом нормы →'
     : 'Открыть контрольный МР-срез нормы →';
+  const distalNerve = { 'carpal-tunnel':'median-outlet','guyon-canal':'guyon-outlet' }[item.id];
+  if (item.id === 'intersection-proximal') anatomy.textContent = 'Открыть анатомию каналов разгибателей →';
   anatomy.href = wristAnatomyLink(item.id);
+  otherAnatomy.hidden = !distalNerve;
+  if (distalNerve) {
+    anatomy.textContent = 'Открыть вход канала с метками →';
+    otherAnatomy.textContent = 'Открыть выход канала с метками →';
+    otherAnatomy.href = wristAnatomyLink(item.id,distalNerve);
+  }
   choices.replaceChildren();
   for (const candidate of cases.values()) {
     if (candidate.group !== item.group) continue;

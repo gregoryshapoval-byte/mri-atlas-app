@@ -78,5 +78,20 @@ export function mountWristLandmarks(layer) {
     layer.controls.close();
   };
   label.append(checkbox,document.createTextNode('Все подписи'));
-  input.before(guide,label);
+  const examples = document.createElement('nav');
+  examples.className = 'wrist-guide';
+  examples.setAttribute('aria-label','Сравнение с патологией');
+  const topics = [
+    ['Разгибатели','extensor-compartments'],
+    ['Карпальный канал','carpal-tunnel'],
+    ['Канал Гийона','guyon-canal'],
+    ['Ганглии','dorsal-ganglion']
+  ];
+  for (const [title,id] of topics) {
+    const link = document.createElement('a');
+    link.href = 'wrist-clinical.html#'+id;
+    link.textContent = title;
+    examples.append(link);
+  }
+  input.before(guide,examples,label);
 }

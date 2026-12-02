@@ -159,7 +159,7 @@ try{
   assert.equal(await page.locator('[data-wrist-case="ecu"]').count(),0);
   await wristGroup.selectOption('tendons');
   await page.locator('[data-wrist-case="ecu"]').click();
-  assert.equal(await page.locator('#patternTitle').textContent(),'Локтевой разгибатель запястья');
+  assert.equal(await page.locator('#patternTitle').textContent(),'Локтевой разгибатель запястья · разрыв и нестабильность');
   await page.getByRole('button',{name:'К выбору примера ↑'}).click();
   assert(await wristGroup.evaluate(select=>select===document.activeElement));
 
@@ -271,6 +271,36 @@ try{
    await page.getByRole('button',{name:'Увеличить схему сравнения'}).last().click();
    await page.locator('#zoom[open] svg').waitFor();
    await page.locator('#closeZoom').click();
+   for (const [id,group,photos,schemes] of [
+    ['extensor-compartments','tendons',2,2], ['de-quervain','tendons',3,2],
+    ['intersection-proximal','tendons',1,2], ['intersection-distal','tendons',1,2], ['tendon-tear','tendons',2,2],
+    ['ecu','tendons',4,3], ['carpal-tunnel','nerves',4,3], ['guyon-canal','nerves',4,3],
+    ['dorsal-ganglion','ganglia',1,2], ['volar-ganglion','ganglia',1,2], ['intraosseous-ganglion','ganglia',2,2]
+   ]) {
+    await page.goto(origin+'/assets/wrist-clinical.html#'+id);
+    assert.equal(await wristGroup.inputValue(),group,id);
+    assert.equal(await wristPhotos.count(),photos,id);
+    await wristPhotos.evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+    assert.equal(await page.locator('#patternFigure svg').count(),schemes,id);
+    assert.equal(await page.locator('#app a[href^="http:"] , #app a[href^="https:"]').count(),0,id);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,id);
+   }
+   for (const [pattern,id] of [[12,'de-quervain'],[13,'ecu'],[14,'tendon-tear']]) {
+    await page.goto(origin+'/assets/wrist-clinical.html?pattern252='+pattern);
+    await page.locator('[data-wrist-case="'+id+'"][aria-pressed=true]').waitFor();
+   }
+   for (const [id,frame,structure] of [['carpal-tunnel','16 / 24',7334],['guyon-canal','16 / 24',9299]]) {
+    await page.goto(origin+'/assets/wrist-clinical.html#'+id);
+    await page.getByRole('link',{name:'Открыть выход канала с метками →'}).click();
+    await page.getByText('Кадр '+frame,{exact:true}).waitFor();
+    await wristOverlay.locator('g[data-structure="'+structure+'"] circle').first().waitFor();
+    await page.getByRole('link',{name:'Вернуться к клиническому примеру'}).click();
+    await page.waitForURL('**/wrist-clinical.html#'+id);
+   }
+   await page.goto(origin+'/assets/wrist-mri.html');
+   await page.getByRole('button',{name:'☰ Анатомия'}).first().click();
+   await page.getByRole('navigation',{name:'Сравнение с патологией'}).getByRole('link',{name:'Ганглии'}).click();
+   await page.waitForURL('**/wrist-clinical.html#dorsal-ganglion');
    await page.goto(origin+'/assets/wrist-clinical.html#sources');
    assert(await page.locator('#sources').isVisible());
    assert.equal(await page.locator('#app a[href^="https:"]').count(),0);
@@ -286,6 +316,9 @@ try{
   }
   await page.goto(origin+'/assets/wrist-nerves.html#topic271-guyon');
   assert.match(await page.locator('#topic271-guyon h3').textContent(),/Гийона/);
+  assert.equal(await page.locator('#local271 a[href^="https:"]').count(),0);
+  await page.locator('#topic271-guyon a[href="wrist-clinical.html#guyon-canal"]').click();
+  await page.waitForURL('**/wrist-clinical.html#guyon-canal');
 
   await page.goto(origin+'/assets/nvc310.html');
   await page.getByText('Сравнить контакт и конфликт на снимках',{exact:true}).click();
