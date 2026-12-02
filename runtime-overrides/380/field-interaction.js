@@ -30,6 +30,7 @@ const wholeByPart = new Map([
  [4210,4209], [4211,4209], [4212,4209], [4213,4209], [4214,4209],
  [4219,989], [4220,989], [4221,989], [4224,989], [4451,4450], [4452,4450], [4453,4450]
 ]);
+const posteriorFossaFields = new Set([4215,4216,4217,4219,4220,4221,4224,4451,4452,4453]);
 const geniculateParts = [4431, 4432];
 const diencephalicParts = new Set([4210, 4211, 4212, 4213, 4214, 4431, 4432]);
 function showDiencephalonOverview(active) {
@@ -101,7 +102,7 @@ function layerPriority(filter) {
  return 3;
 }
 
-function lobeExclusions(encoded, pixelCount) {
+function decodeBoundaryRuns(encoded, pixelCount) {
  if(!encoded)return null;
  const runs=atob(encoded), excluded=new Uint8Array(pixelCount);
  let byte=0,end=0;
@@ -136,9 +137,13 @@ export function composeFields(layers, data, frame, compare, active, filters, poi
   const correction = frames[frame.annotation];
   if (correction && (active.has(976) || active.has(lobe) ||
    filters.some(f => f.gyrus && f.parent===lobe && active.has(f.id)))) {
-   lobeClips[lobe] = lobeExclusions(correction, labels.length);
+   lobeClips[lobe] = decodeBoundaryRuns(correction, labels.length);
   }
  }
+ const hindbrainCorrection = data.hindbrainBoundaries?.[frame.annotation];
+ const hindbrainSelected = hindbrainCorrection && (active.has(976) || active.has(989) ||
+  active.has(4450) || [...active].some(id=>posteriorFossaFields.has(id)));
+ const hindbrain = hindbrainSelected ? decodeBoundaryRuns(hindbrainCorrection, labels.length) : null;
  const underlying = new Uint16Array(labels.length);
  const priority = new Uint8Array(labels.length);
  const metadata = [null], indices = new Map();
@@ -214,6 +219,7 @@ export function composeFields(layers, data, frame, compare, active, filters, poi
     }
     part=resolved;
    }
+   if ((hindbrain?.[pixel]&1) && posteriorFossaFields.has(part)) continue;
    if(mask.onlyStructures && !mask.onlyStructures.has(mask.structure??part))continue;
    if(arterial && !active.has(1004) && !active.has(part))continue;
    const sided = arterial && isArterialTerritory(part);
@@ -262,6 +268,17 @@ export function composeFields(layers, data, frame, compare, active, filters, poi
    pixels.data[i+2]=style.color[2];
    const broad = style.geniculateOverview || broadMask && rgba[i+3]>=70 && part !== 976;
    pixels.data[i + 3] = gyrus ? Math.round(Math.min(rgba[i+3],210) * (compare ? .6 : opacity)) : Math.round((broad ? 148 : Math.min(rgba[i + 3], mask.filter === 976 ? 169 : 255)) * opacity);
+  }
+ }
+ if (hindbrain && (active.has(976) || active.has(4216)) && frame.src.startsWith('brain-images/cor-')) {
+  const color = broadColors.get(4216);
+  const pons = metadataIndex(4216, {filter:976}, color, 0);
+  for (let pixel=0; pixel<labels.length; pixel++) {
+   if (!(hindbrain[pixel]&2) || labels[pixel]) continue;
+   labels[pixel]=pons;
+   pixels.data.set(color,4*pixel);
+   pixels.data[4*pixel+3]=126;
+   availableLayers.add(4216);
   }
  }
  context.putImageData(pixels, 0, 0);

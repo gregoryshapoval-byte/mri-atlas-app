@@ -516,6 +516,23 @@ try {
   assert((stem.right[800000+id] ?? 0) + (stem.left[800000+id] ?? 0) > 100,
    `standalone brainstem field ${id}`);
  }
+ const posteriorFossa = [4215,4216,4217,4219,4220,4221,4224,4451,4452,4453];
+ for(const [series,index,csf] of [
+  ['cor',95,[[254,316],[224,340],[229,349]]],
+  ['sag',0,[[308,262],[227,285]]],
+  ['ax',96,[[252,301],[311,349],[230,497]]],
+ ]){
+  await fields(series,index,posteriorFossa,false);
+  assert.deepEqual((await readFields(csf)).samples,csf.map(()=>null),series+' posterior fossa CSF');
+ }
+ const pontineSeam=[[239,369],[239,378],[240,384],[238,389]];
+ for(const filters of [[4216],posteriorFossa,[976]]){
+  await fields('cor',85,filters,true);
+  assert.deepEqual((await readFields(pontineSeam)).samples,pontineSeam.map(()=>804216));
+ }
+ const withoutPons=await fields('cor',85,[4215,4217,4452],false);
+ assert(!withoutPons.left[804216] && !withoutPons.right[804216]);
+
  const cerebellarLobes = [4219,4220,4221];
  for (const [series,index] of [['ax',108],['cor',98]]) {
   const posterior = await fields(series,index,[4220],true);
