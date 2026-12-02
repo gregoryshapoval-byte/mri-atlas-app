@@ -6,8 +6,8 @@ android {
   applicationId 'ru.grigory.shoulderatlas.restored'
   minSdk 26
   targetSdk 35
-  versionCode 288
-  versionName '3.88'
+  versionCode 289
+  versionName '3.89'
  }
  sourceSets { main { assets.srcDirs = [rootProject.file('build/runtime-assets')] } }
  compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
