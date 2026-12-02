@@ -144,6 +144,8 @@ export function composeFields(layers, data, frame, compare, active, filters, poi
  const hindbrainSelected = hindbrainCorrection && (active.has(976) || active.has(989) ||
   active.has(4450) || [...active].some(id=>posteriorFossaFields.has(id)));
  const hindbrain = hindbrainSelected ? decodeBoundaryRuns(hindbrainCorrection, labels.length) : null;
+ const whiteMatter = active.has(976) || active.has(4455)
+  ? decodeBoundaryRuns(data.deepWhiteBoundaries?.[frame.annotation], labels.length) : null;
  const underlying = new Uint16Array(labels.length);
  const priority = new Uint8Array(labels.length);
  const metadata = [null], indices = new Map();
@@ -220,6 +222,7 @@ export function composeFields(layers, data, frame, compare, active, filters, poi
     part=resolved;
    }
    if ((hindbrain?.[pixel]&1) && posteriorFossaFields.has(part)) continue;
+   if (part===4455 && (whiteMatter?.[pixel]&2)) continue;
    if(mask.onlyStructures && !mask.onlyStructures.has(mask.structure??part))continue;
    if(arterial && !active.has(1004) && !active.has(part))continue;
    const sided = arterial && isArterialTerritory(part);
@@ -279,6 +282,17 @@ export function composeFields(layers, data, frame, compare, active, filters, poi
    pixels.data.set(color,4*pixel);
    pixels.data[4*pixel+3]=126;
    availableLayers.add(4216);
+  }
+ }
+ if (whiteMatter) {
+  const color = broadColors.get(4455);
+  const whiteIndex = metadataIndex(4455, {filter:4455}, color, 0);
+  for (let pixel=0; pixel<labels.length; pixel++) {
+   if (!(whiteMatter[pixel]&1) || labels[pixel]) continue;
+   labels[pixel]=whiteIndex;
+   pixels.data.set(color,4*pixel);
+   pixels.data[4*pixel+3]=104;
+   availableLayers.add(4455);
   }
  }
  context.putImageData(pixels, 0, 0);

@@ -2294,7 +2294,8 @@
     "temporal-boundaries.json",
     "parietal-boundaries.json",
     "occipital-boundaries.json",
-    "hindbrain-boundaries.json"
+    "hindbrain-boundaries.json",
+    "deep-white-matter-boundaries.json"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

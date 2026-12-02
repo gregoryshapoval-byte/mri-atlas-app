@@ -143,6 +143,27 @@ try {
   assert(deepWhite.right[4455]>750 && deepWhite.left[4455]>750);
   assert.deepEqual((await readFields([[240,325]])).samples,[null], 'midline CSF excluded from white matter');
  }
+ // White matter fills supported tissue on both sides without swallowing the
+ // adjacent capsule fields. The posterior and inferior extensions have separate IDs.
+ for (const [series,index,targets,capsules] of [
+  ['ax',64,[[150,417],[324,423]],[4471,4472,4473,4474,4475,4476,4477]],
+  ['ax',71,[[125,415],[354,415]],[4473,4474,4477,4478]],
+  ['cor',82,[[128,308],[335,315]],[4473,4474,4477,4478]],
+ ]) {
+  const white = await fields(series,index,[4455],true);
+  assert(white.right[4455]>750 && white.left[4455]>750);
+  assert.deepEqual((await readFields(targets)).samples,[4455,4455]);
+  const isolated = await fields(series,index,capsules,true);
+  const together = await fields(series,index,[4455,...capsules],true);
+  for (const id of capsules.map(id=>800000+id)) {
+   assert(isolated.right[id]>0 && isolated.left[id]>0, series+' bilateral capsule '+id);
+   assert.equal(together.right[id],isolated.right[id]);
+   assert.equal(together.left[id],isolated.left[id]);
+  }
+ }
+ await fields('sag',24,[4455,4474,4477],true);
+ assert.deepEqual((await readFields([[230,255],[285,246]])).samples,[4455,4455]);
+
  await fields('ax',83,[976,4201,4218],true);
  const updated = await page.evaluate(()=>{
   const ann=window.observedBrainLayer;
