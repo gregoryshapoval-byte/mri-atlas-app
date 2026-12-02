@@ -1,6 +1,51 @@
 import {wristAnatomyLink} from './wrist-landmarks.js';
 import {buildPhoto,comparisons,extraPhotos,renderComparison,wristPhotoButton} from './wrist-comparisons.js';
 
+const scanHints = {
+  "normal": "На корональных срезах проследите диск и оба его локтевых прикрепления.",
+  "recess": "У шиловидного отростка ищите гладкий карман и непрерывные поверхностные волокна.",
+  "central": "Ищите жидкостную щель через всю толщину диска на соседних корональных срезах.",
+  "ulnar-attachment": "Проверьте отдельно поверхностное прикрепление к шиловидному отростку и глубокое к фовеа.",
+  "styloid": "Ищите разрыв поверхностных волокон у шиловидного отростка и отдельно проверьте фовеа.",
+  "fovea": "На соседних корональных срезах ищите перерыв глубоких волокон у основания шиловидного отростка.",
+  "palmer-1c": "Проследите дистальные прикрепления локтево-полулунной и локтево-трёхгранной связок.",
+  "split": "На сагиттальных срезах ищите щель вдоль волокон локтево-трёхгранной связки.",
+  "palmer-1d": "Ищите щель у прикрепления диска к сигмовидной вырезке лучевой кости.",
+  "palmer-2a": "На корональных срезах ищите истончение диска и проверьте, остался ли он непрерывным.",
+  "palmer-2b": "При истончённом диске проверьте хрящ на локтевой стороне полулунной кости.",
+  "palmer-2c": "Ищите сквозной дефект диска и хондропатию на соседних контактных поверхностях.",
+  "palmer-2d": "При перфорации и хондропатии проверьте полулунно-трёхгранную связку.",
+  "palmer-2e": "Помимо изменений диска и связки ищите признаки артроза локтезапястного отдела.",
+  "sl-tear": "На корональных срезах ищите дефект мембранозной части, на аксиальных проверьте оба краевых пучка.",
+  "sl-normal": "Начните с корональных срезов через ладьевидно-полулунный интервал.",
+  "sl-dorsal": "На аксиальных срезах ищите перерыв тыльного пучка ладьевидно-полулунной связки.",
+  "sl-disi": "На срединном сагиттальном срезе оцените оси лучевой, полулунной и головчатой костей.",
+  "lt-ligament": "На аксиальных срезах отдельно проследите ладонный и тыльный пучки полулунно-трёхгранной связки.",
+  "lt-visi": "При ладонном наклоне полулунной кости проверьте ладонный пучок полулунно-трёхгранной связки.",
+  "extensor-compartments": "На аксиальных срезах проследите шесть тыльных каналов от лучевой стороны к локтевой.",
+  "de-quervain": "Ищите утолщение сухожилий и жидкость во влагалище первого канала у лучевого шиловидного отростка.",
+  "intersection-proximal": "Ищите отёк в месте перекрёста первого и второго каналов проксимальнее запястья.",
+  "intersection-distal": "Ищите жидкость у перекрёста длинного разгибателя большого пальца с сухожилиями второго канала.",
+  "tendon-tear": "Проследите длинный разгибатель большого пальца у бугорка Листера и найдите концы сухожилия.",
+  "ecu": "На аксиальных срезах ищите продольную щель в сухожилии и оцените его положение в локтевой борозде.",
+  "carpal-tunnel": "Сравните калибр и сигнал срединного нерва на входе и выходе канала, проверьте мышцы тенара.",
+  "guyon-canal": "Проследите локтевой нерв от гороховидной кости до крючка и ищите причину компрессии.",
+  "dorsal-ganglion": "Ищите кистозное образование и его шейку в тыльном ладьевидно-полулунном интервале.",
+  "volar-ganglion": "На аксиальных срезах оцените связь кисты с суставом и её отношение к лучевой артерии.",
+  "intraosseous-ganglion": "Сопоставьте контур костного очага на Т1 и его содержимое на серии с подавлением жира.",
+  "scaphoid-occult": "Ищите линию перелома на Т1 и сопоставьте её с отёком на серии с подавлением жира.",
+  "scaphoid-nonunion": "Найдите щель несращения и сравните сигнал проксимального фрагмента с остальной костью на Т1.",
+  "triquetral-fracture": "На сагиттальных срезах ищите тыльный кортикальный фрагмент и отёк прилежащих связок.",
+  "hamate-hook-fracture": "На тонких аксиальных срезах проверьте основание крючка, сгибатели IV–V пальцев и локтевой нерв.",
+  "kienbock": "На Т1 оцените, затронута ли вся полулунная кость или только её проксимально-локтевая поверхность.",
+  "ulnocarpal-impaction": "Ищите контактный отёк на локтевой стороне полулунной кости и оцените диск ТФХК.",
+  "wrist-cartilage": "Подтвердите истончение хряща на соседних срезах и проверьте субхондральную кость.",
+  "wrist-slac": "Ищите расширение ладьевидно-полулунного интервала и оцените хрящ лучеладьевидного сочленения.",
+  "wrist-snac": "Найдите щель несращения и оцените хрящ у дистального фрагмента и в среднезапястном суставе.",
+  "wrist-synovitis": "Проверьте три суставных отдела и различите выпот и утолщённую синовию по доступным сериям.",
+  "wrist-erosions": "Ищите краевой дефект кортикального слоя и проверьте его во второй плоскости.",
+};
+
 const groups = [
   ['tfcc', 'Треугольный фиброзно-хрящевой комплекс (ТФХК)', [
     {id:'normal', pattern:0, label:'Норма и локтевые прикрепления', photos:['normal']},
@@ -79,6 +124,12 @@ const material = document.getElementById('wrist-material').content;
 const photoCases = new Map([...material.querySelectorAll('#cases article')].map(item => [item.id,item]));
 const photos = document.createElement('div');
 photos.id = 'wrist-case-photos';
+const scanHint = document.createElement('p');
+scanHint.className = 'scan-hint';
+const scanHintLabel = document.createElement('strong');
+scanHintLabel.textContent = 'Что искать на 1,5 Т';
+const scanHintText = document.createTextNode('');
+scanHint.append(scanHintLabel, scanHintText);
 const photoHeading = document.createElement('h3');
 const clinicalNotes = document.createElement('div');
 clinicalNotes.className = 'wrist-comparison-notes';
@@ -92,7 +143,7 @@ returnButton.className = 'wrist-case-back';
 returnButton.textContent = 'К выбору примера ↑';
 legacyPicker.hidden = true;
 title.tabIndex = -1;
-caseView.prepend(returnButton,title,photos);
+caseView.prepend(returnButton,title,scanHint,photos);
 caseView.append(clinicalNotes,anatomy,otherAnatomy);
 
 app.querySelector('h1').textContent = 'Патология запястья';
@@ -147,6 +198,7 @@ function showCase(item, move = false) {
   select.value = item.group;
   if (item.pattern !== undefined) legacyButtons[item.pattern].click();
   title.textContent = item.label;
+  scanHintText.textContent = ' · '+scanHints[item.id];
   const comparison = comparisons[item.id];
   figure.hidden = item.pattern === undefined && !comparison;
   description.hidden = item.pattern === undefined;

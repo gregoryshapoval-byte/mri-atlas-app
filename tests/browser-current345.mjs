@@ -138,6 +138,15 @@ try{
   assert.equal(await elbowGroup.inputValue(),'elbow-medial');
   await elbowGroup.selectOption('elbow-posterior');
   await page.locator('[data-pattern-id="triceps-partial"]').click();
+  const elbowHint = page.locator('#patternTitle + .scan-hint');
+  await elbowHint.getByText('Что искать на 1,5 Т',{exact:true}).waitFor();
+  assert.match(await elbowHint.innerText(),/поверхностный и глубокий слои/);
+  assert(await elbowHint.evaluate(hint=>hint.nextElementSibling.classList.contains('elbow-lateral-gallery')));
+  await elbowGroup.selectOption('elbow-other');
+  await page.locator('[data-pattern-id="valgus"]').click();
+  assert.match(await elbowHint.innerText(),/заднемедиальный хрящ/);
+  await elbowGroup.selectOption('elbow-posterior');
+  await page.locator('[data-pattern-id="triceps-partial"]').click();
   assert.equal(await elbowGallery.locator('img').count(),1);
   await decodeElbowPhotos();
   assert(await elbowFigure.locator('svg').isVisible());
@@ -306,6 +315,10 @@ try{
    assert.equal(await page.locator('#app a[href^="https:"]').count(),0);
   }
   await page.goto(origin+'/assets/wrist-clinical.html#scaphoid-occult');
+  const wristHint = page.locator('#patternTitle + .scan-hint');
+  await wristHint.getByText('Что искать на 1,5 Т',{exact:true}).waitFor();
+  assert.match(await wristHint.innerText(),/линию перелома на Т1/);
+  assert(await wristHint.evaluate(hint=>hint.nextElementSibling.id==='wrist-case-photos'));
   const wristBoneCases = [
    ['scaphoid-occult',2],['scaphoid-nonunion',2],['triquetral-fracture',2],['hamate-hook-fracture',2],
    ['kienbock',2],['ulnocarpal-impaction',3],['wrist-cartilage',1],['wrist-slac',2],['wrist-snac',2]
@@ -317,6 +330,7 @@ try{
    for (const [id,count] of entries) {
     await page.locator('[data-wrist-case="'+id+'"]').click();
     await page.waitForURL('**/wrist-clinical.html#'+id);
+    assert.doesNotMatch(await wristHint.innerText(),/undefined/);
     assert.equal(await wristPhotos.count(),count,id);
     await wristPhotos.evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
     assert.equal(await page.locator('#patternFigure svg').count(),2,id);

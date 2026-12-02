@@ -81,3 +81,12 @@
   padding: 6px 10px;
 }
 .elbow-summary { margin-top: 16px; }
+
+.patternView .scan-hint {
+  margin: .25rem 0 1rem;
+  padding: .5rem .75rem;
+  border-inline-start: 2px solid #76dbc8;
+  line-height: 1.4;
+}
+
+.scan-hint strong { color: #76dbc8; }

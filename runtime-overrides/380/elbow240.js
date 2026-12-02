@@ -8,6 +8,42 @@ import {traumaFigures} from './elbow-trauma-diagrams.js';
 import {neuropathyCases, synovialCases, nervesSynoviumSources} from './elbow-nerves-synovium.js';
 import {nervesSynoviumFigures} from './elbow-nerves-synovium-diagrams.js';
 
+const scanHints = {
+  "normal": "Коронально найдите общее сухожилие разгибателей и проследите лежащие глубже латеральные связки.",
+  "lateral": "У латерального надмыщелка ищите утолщение и неоднородный сигнал общего сухожилия разгибателей.",
+  "lateral-partial": "На двух плоскостях подтвердите жидкостную щель и найдите мостик сохранных волокон.",
+  "lcl": "Проследите латеральную локтевую коллатеральную связку до гребня супинатора и проверьте общее сухожилие разгибателей.",
+  "medial-normal": "На корональных срезах разделите сухожилие сгибателей и лежащий глубже передний пучок коллатеральной связки.",
+  "medial": "Оцените толщину и сигнал общего сухожилия сгибателей-пронаторов у медиального надмыщелка.",
+  "medial-partial": "Ищите жидкостный дефект в общем сухожилии сгибателей и оцените оставшиеся волокна.",
+  "ucl-partial": "На корональных срезах проверьте оба прикрепления переднего пучка и его глубокую суставную поверхность.",
+  "ucl-full": "Проследите передний пучок от медиального надмыщелка до венечного отростка и ищите полный перерыв волокон.",
+  "valgus": "Проверьте заднемедиальный хрящ и край локтевого отростка на остеофиты, отёк и стрессовую линию.",
+  "triceps-partial": "На сагиттальных и аксиальных срезах проверьте поверхностный и глубокий слои сухожилия по отдельности.",
+  "triceps-full": "Найдите культю трицепса, измерьте ретракцию и проверьте место прикрепления на костный отрыв.",
+  "olecranon": "Ищите жидкость в подкожной сумке над локтевым отростком и проверьте прилежащие ткани.",
+  "biceps-tend": "Проследите оба компонента дистального бицепса и проверьте сигнал на серии с более длинным временем эхо.",
+  "biceps-partial": "У бугристости лучевой кости найдите дефект и проследите сохранные волокна каждого компонента.",
+  "biceps-full": "Найдите проксимальную культю и измерьте расстояние до её прикрепления на лучевой кости.",
+  "biceps-bursa": "Ищите жидкость вокруг дистального бицепса у бугристости лучевой кости и проверьте целостность сухожилия.",
+  "occult-fracture": "В зоне отёка на серии с подавлением жира ищите линию низкого сигнала на Т1.",
+  "capitellar-ocd": "У очага в головочке плечевой кости ищите жидкостную щель, повреждение хряща и смещение фрагмента.",
+  "panner-disease": "На Т1 оцените весь центр окостенения головочки плечевой кости и проверьте, есть ли отдельный фрагмент.",
+  "traumatic-cartilage": "Проверьте заднелатеральный край головочки плечевой кости на дефект хряща и подлежащей кости.",
+  "loose-body": "Просмотрите суставные завороты и подтвердите отдельное внутрисуставное тело в двух плоскостях.",
+  "dislocation": "После вывиха проверьте головку лучевой кости, венечный отросток и коллатеральные связки.",
+  "anteromedial-coronoid": "Проследите линию перелома переднемедиальной фасетки и оцените, доходит ли она до медиального бугорка.",
+  "posttraumatic-instability": "Ищите перерыв латерального связочного комплекса, костный отрыв и нарушение конгруэнтности сустава.",
+  "cubital-tunnel": "Аксиально проследите локтевой нерв через канал и сравните его калибр выше, на уровне и ниже сужения.",
+  "posterior-interosseous": "Проследите глубокую ветвь лучевого нерва у супинатора и проверьте мышцы-разгибатели на отёк.",
+  "pronator-syndrome": "Аксиально проследите срединный нерв через локтевую ямку и проксимальное предплечье.",
+  "anconeus-epitrochlearis": "На аксиальной Т1 ищите мышечное брюшко над локтевым нервом в кубитальном канале.",
+  "elbow-denervation": "Сопоставьте мышечный отёк на серии с подавлением жира с объёмом мышц и жировым замещением на Т1.",
+  "synovitis-arthritis": "Сравните выпот и утолщённую синовию в суставных заворотах, затем проверьте хрящ и кость.",
+  "synovial-chondromatosis": "На фоне выпота ищите множественные округлые узлы и свободные тела в суставных заворотах.",
+  "tenosynovial-giant-cell-tumor": "При узловом утолщении синовии ищите участки низкого сигнала и оцените их на серии градиентного эха.",
+};
+
 const newPatterns = {...traumaCases, ...neuropathyCases, ...synovialCases};
 const comparisons = {...lateralCases, ...medialCases, ...anteriorCases, ...posteriorCases, ...newPatterns};
 const figures = {...existingFigures, ...traumaFigures, ...nervesSynoviumFigures};
@@ -33,6 +69,9 @@ const description = h('div');
 description.innerHTML = '<h2 id="patternTitle"></h2><p id="patternSigns"></p><p class="note" id="patternKey"></p><p class="note warn" id="patternTrap"></p>';
 const title = description.querySelector('h2');
 title.tabIndex = -1;
+const scanHint = h('p', undefined, 'scan-hint');
+const scanHintText = document.createTextNode('');
+scanHint.append(h('strong', 'Что искать на 1,5 Т'), scanHintText);
 const backToChooser = h('button', 'К выбору примера ↑', 'elbow-back');
 backToChooser.type = 'button';
 const notes = h('div', undefined, 'elbow-lateral-notes');
@@ -74,8 +113,9 @@ function choose(pattern) {
   for (const [id, key] of [['patternSigns','signs'], ['patternKey','key'], ['patternTrap','trap']]) {
     document.getElementById(id).textContent = newPatterns[pattern.figure]?.[key] ?? pattern[key];
   }
-  if (comparison) backToChooser.after(title);
-  else description.prepend(title);
+  if (comparison) backToChooser.after(title, scanHint);
+  else description.prepend(title, scanHint);
+  scanHintText.textContent = ' · '+scanHints[pattern.figure];
   title.textContent = comparison?.title ?? pattern.label;
   for (const button of patternButtons) {
     const active = patterns[Number(button.dataset.pattern)] === pattern;

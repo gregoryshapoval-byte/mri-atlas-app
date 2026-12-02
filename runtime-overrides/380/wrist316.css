@@ -130,3 +130,12 @@
   height: auto;
   margin: 0 auto .75rem;
 }
+
+.patternView .scan-hint {
+  margin: .25rem 0 1rem;
+  padding: .5rem .75rem;
+  border-inline-start: 2px solid #76dbc8;
+  line-height: 1.4;
+}
+
+.scan-hint strong { color: #76dbc8; }
