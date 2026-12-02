@@ -1,6 +1,10 @@
 {
   "existing": [
     {
+      "url": "elbow-clinical.html",
+      "title": "Локоть · клинические МР-примеры"
+    },
+    {
       "url": "fibroids.html",
       "aliases": [
         "миома",

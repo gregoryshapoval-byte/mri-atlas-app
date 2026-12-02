@@ -849,7 +849,7 @@ export const regions=[
   {
     "id": "elbow",
     "name": "Локтевой сустав",
-    "description": "МРТ и исходные ракурсы",
+    "description": "МР-анатомия и клинические примеры",
     "image": "menu-art/elbow.webp",
     "items": [
       {
@@ -861,8 +861,8 @@ export const regions=[
         "contentKind": "mri"
       },
       {
-        "title": "Локоть · сухожилия и связки",
-        "description": "Медиальный и латеральный отделы · тендинопатии, разрывы сухожилий и коллатеральных связок",
+        "title": "Локоть · клинические МР-примеры",
+        "description": "Сухожилия, связки, сумки, травмы, хрящ, нервы и синовия",
         "url": "elbow-clinical.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "menu-thumbs/elbow-clinical240.svg",

@@ -12,6 +12,7 @@
   "certificate_sha256": "cb7d43e1eb8ff4c1eee663e918b5413b70fb9d6f8221790075f83c7e153624fe",
   "overrides": [
     "elbow-clinical.html",
+    "essence260.js",
     "elbow-mri.html",
     "elbow-nerves.html",
     "elbow240.js",

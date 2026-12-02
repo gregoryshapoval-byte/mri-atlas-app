@@ -19,12 +19,12 @@ const patterns = [...m.patterns, ...Object.entries(newPatterns)
   .filter(([id]) => !existingPatternIds.has(id))
   .map(([figure, entry]) => ({figure, label: entry.title}))];
 const h=(tag,content,cls)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el};
-const lead=h('div');lead.append(h('span','ПРАКТИЧЕСКИЙ МР-СПРАВОЧНИК','eyebrow'),h('h1',m.title),h('p',m.lead,'lead'));app.append(lead);
+const lead=h('div');lead.append(h('h1',m.title),h('p',m.lead,'lead'));app.append(lead);
 const labels=['Признаки и схемы','Классификации / измерения','Протокол / ловушки','Описание','Анатомия и связи','Источники'];const nav=h('nav',undefined,'tabs');nav.setAttribute('role','tablist');const panels=[];
 for(let i=0;i<labels.length;i++){const b=h('button',labels[i]);b.id='tab'+i;b.dataset.tab=i;b.setAttribute('role','tab');b.setAttribute('aria-controls','panel'+i);b.setAttribute('aria-selected',i===0);b.tabIndex=i===0?0:-1;b.classList.toggle('active',i===0);nav.append(b);const panel=h('section',undefined,'panel');panel.id='panel'+i;panel.hidden=i!==0;panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',b.id);panels.push(panel)}app.append(nav,...panels);
 function selectTab(n,focus=false){[...nav.children].forEach((b,i)=>{b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1;b.classList.toggle('active',i===n);panels[i].hidden=i!==n});if(focus)nav.children[n].focus()}
 [...nav.children].forEach((b,i)=>{b.onclick=()=>selectTab(i);b.onkeydown=e=>{let n;if(e.key==='ArrowRight')n=(i+1)%6;if(e.key==='ArrowLeft')n=(i+5)%6;if(e.key==='Home')n=0;if(e.key==='End')n=5;if(n!==undefined){e.preventDefault();selectTab(n,true)}}});
-panels[0].append(h('p',m.notice,'note'));
+
 const article = h('article', undefined, 'card patternView');
 const gallery = h('div', undefined, 'elbow-lateral-gallery');
 const figure = h('div');
@@ -32,9 +32,17 @@ figure.id = 'patternFigure';
 const description = h('div');
 description.innerHTML = '<h2 id="patternTitle"></h2><p id="patternSigns"></p><p class="note" id="patternKey"></p><p class="note warn" id="patternTrap"></p>';
 const title = description.querySelector('h2');
+title.tabIndex = -1;
+const backToChooser = h('button', 'К выбору примера ↑', 'elbow-back');
+backToChooser.type = 'button';
 const notes = h('div', undefined, 'elbow-lateral-notes');
-article.append(gallery, figure, description, notes);
-panels[0].append(article,h('p','Условные схемы показывают локализацию и морфологию. Нажмите для увеличения.','foot'));
+article.append(backToChooser, gallery, figure, description, notes);
+const clinicalSummary = h('details', undefined, 'elbow-summary');
+clinicalSummary.append(h('summary', 'Диагностические ориентиры'), h('p', m.notice, 'note'));
+const summarySlot = h('div');
+summarySlot.dataset.essenceSummary = '';
+clinicalSummary.append(summarySlot);
+panels[0].append(article, clinicalSummary);
 
 const renderElbowCase = mountElbowGallery(gallery);
 function diagramButton(id) {
@@ -66,7 +74,8 @@ function choose(pattern) {
   for (const [id, key] of [['patternSigns','signs'], ['patternKey','key'], ['patternTrap','trap']]) {
     document.getElementById(id).textContent = newPatterns[pattern.figure]?.[key] ?? pattern[key];
   }
-  (comparison ? article : description).prepend(title);
+  if (comparison) backToChooser.after(title);
+  else description.prepend(title);
   title.textContent = comparison?.title ?? pattern.label;
   for (const button of patternButtons) {
     const active = patterns[Number(button.dataset.pattern)] === pattern;
@@ -79,7 +88,12 @@ const patternButtons = patterns.map((pattern, index) => {
   const button = h('button', comparisons[pattern.figure]?.button ?? pattern.label);
   button.dataset.pattern = index;
   button.dataset.patternId = pattern.figure;
-  button.onclick = () => choose(pattern);
+  button.type = 'button';
+  button.onclick = () => {
+    choose(pattern);
+    title.focus({preventScroll: true});
+    article.scrollIntoView({block: 'start'});
+  };
   return button;
 });
 const groups = [
@@ -92,37 +106,59 @@ const groups = [
   ['elbow-synovium', 'Синовия и артриты', Object.keys(synovialCases)],
   ['elbow-other', 'Другие области и повреждения', patterns.filter(p => !Object.hasOwn(comparisons, p.figure)).map(p => p.figure)],
 ];
-const regionLinks = h('div', undefined, 'elbow-region-links');
+const chooser = h('div', undefined, 'elbow-chooser');
+const groupLabel = h('label', 'Раздел');
+groupLabel.htmlFor = 'elbow-group';
+const groupSelect = h('select');
+groupSelect.id = groupLabel.htmlFor;
+chooser.append(groupLabel, groupSelect);
+panels[0].insertBefore(chooser, article);
+
+const groupSections = new Map();
+const patternGroups = new Map();
 for (const [id, label, keys] of groups) {
+  const option = h('option', label);
+  option.value = id;
+  groupSelect.append(option);
   const section = h('section', undefined, 'elbow-pattern-group');
   section.id = id;
+  section.setAttribute('aria-label', label);
   const groupButtons = h('div', undefined, 'patterns');
-  for (const key of keys) groupButtons.append(patternButtons.find(b => b.dataset.patternId === key));
-  section.append(h('h2', label), groupButtons);
-  if (id === 'elbow-other') {
-    panels[0].append(section);
-    for (const button of groupButtons.children) {
-      button.addEventListener('click', () => article.scrollIntoView({block:'start'}));
-    }
-    continue;
+  for (const key of keys) {
+    groupButtons.append(patternButtons.find(button => button.dataset.patternId === key));
+    patternGroups.set(key, id);
   }
-  panels[0].insertBefore(section,article);
-  const link = h('a',label+' · МРТ и схемы ↓');
-  link.href = '#'+id;
-  link.onclick = event => {
-    event.preventDefault();
-    selectTab(0);
-    groupButtons.firstElementChild.click();
-    const details = section.closest('details');
-    if (details) details.open = true;
-    section.scrollIntoView({block:'start'});
-    groupButtons.firstElementChild.focus({preventScroll:true});
-  };
-  regionLinks.append(link);
+  section.append(groupButtons);
+  chooser.append(section);
+  groupSections.set(id, section);
 }
-const requested = new URLSearchParams(location.search).get('pattern240');
-choose(patterns.find(pattern => pattern.figure === requested) ?? patterns[0]);
-lead.append(regionLinks);
+
+function showGroup(id, pattern = patterns.find(item => item.figure === groups.find(group => group[0] === id)[2][0])) {
+  groupSelect.value = id;
+  for (const [key, section] of groupSections) section.hidden = key !== id;
+  choose(pattern);
+}
+
+groupSelect.onchange = () => showGroup(groupSelect.value);
+backToChooser.onclick = () => {
+  groupSelect.focus({preventScroll: true});
+  chooser.scrollIntoView({block: 'start'});
+};
+
+const params = new URLSearchParams(location.search);
+const legacyIndex = params.get('pattern252');
+const requested = patterns.find(pattern => pattern.figure === params.get('pattern240'))
+  ?? (/^(0|[1-9][0-9]*)$/.test(legacyIndex) ? patterns[Number(legacyIndex)] : undefined);
+const groupLink = location.hash.slice(1);
+const initialGroup = requested ? patternGroups.get(requested.figure)
+  : groupSections.has(groupLink) ? groupLink : groups[0][0];
+showGroup(initialGroup, requested);
+
+if (requested) {
+  window.addEventListener('load', () => {
+    requestAnimationFrame(() => article.scrollIntoView({block: 'start'}));
+  }, {once: true});
+}
 const terms = h('details', undefined, 'elbow-terms');
 terms.append(h('summary','Сокращения и обозначения'), h('p',
   'UCL — локтевая коллатеральная связка. LUCL — латеральная локтевая коллатеральная связка. RCL — лучевая коллатеральная связка. PLRI — заднелатеральная ротационная нестабильность. ECRB — короткий лучевой разгибатель кисти. PD — протонная плотность. SPIR — спектральное подавление жира с инверсионным импульсом. FSE — быстрое спиновое эхо. TE — время эхо. STIR — подавление жира коротким временем инверсии. FABS — сгибание локтя, отведение плеча и супинация предплечья.'));
