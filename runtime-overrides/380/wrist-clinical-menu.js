@@ -1,3 +1,5 @@
+import {wristAnatomyLink} from './wrist-landmarks.js';
+
 const groups = [
   ['tfcc', 'Треугольный фиброзно-хрящевой комплекс (ТФХК)', [
     {id:'normal', pattern:0, label:'Норма и локтевые прикрепления', photos:['normal']},
@@ -113,12 +115,10 @@ function showCase(item, move = false) {
     photoHeading.textContent = examples.some(example => example.querySelector('img')) ? 'Реальные МР-снимки' : 'Опубликованная МР-серия';
     photos.append(photoHeading,...examples);
   }
-  anatomy.hidden = item.group !== 'tfcc' && !['sl-normal','sl-tear','sl-disi','lt-ligament','lt-visi'].includes(item.id);
-  if (!anatomy.hidden) {
-    const frame = item.group === 'tfcc' ? 36 : 37;
-    anatomy.textContent = 'Сравнить с корональным МР-срезом нормы →';
-    anatomy.href = 'wrist-mri.html?series=668-contraste_dpfs&frame='+frame+'&wristCase='+item.id;
-  }
+  anatomy.textContent = item.group === 'tfcc' && !['split','palmer-1c'].includes(item.id)
+    ? 'Сравнить с корональным МР-срезом нормы →'
+    : 'Открыть контрольный МР-срез нормы →';
+  anatomy.href = wristAnatomyLink(item.id);
   choices.replaceChildren();
   for (const candidate of cases.values()) {
     if (candidate.group !== item.group) continue;

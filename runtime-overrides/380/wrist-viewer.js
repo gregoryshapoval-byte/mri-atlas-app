@@ -1,0 +1,82 @@
+import {wristLandmarks,wristShortNames} from './wrist-landmarks.js';
+
+export function configureWristViewer(data) {
+  data.wristLandmarks = wristLandmarks;
+  data.infoCategories = ['bones','cartilage','ligaments','nerves','arteries','veins','muscles','organs'];
+  data.infoCategoryNames = {veins:'Вены',organs:'Мягкие ткани'};
+  data.displayNames = {...data.displayNames, 2404:'Влагалище сухожилия разгибателя мизинца'};
+}
+
+export function wristLabels(layer, points) {
+  if (layer.wristAllLabels || !layer.data.wristLandmarks || layer.v.series.group !== 'multiplanar') return points;
+  const series = layer.displayedSeries || layer.v.series;
+  const frame = layer.displayedFrame.sourceFrame;
+  const selectedPreset = Object.hasOwn(wristLandmarks,layer.wristLandmark) ? wristLandmarks[layer.wristLandmark] : undefined;
+  const nearest = Object.values(wristLandmarks)
+    .filter(preset=>preset.series===series.id || series.id.endsWith('_') && preset.series===series.id+'dpfs')
+    .sort((a,b)=>Math.abs(a.frame-frame)-Math.abs(b.frame-frame))[0];
+  const selectedSeries = selectedPreset?.series;
+  const landmark = selectedSeries===series.id || selectedSeries===series.id+'dpfs' ? selectedPreset : nearest;
+  const ids = landmark?.structures ?? [];
+  const labeled = points.filter(point=>ids.includes(point.structure) || point.structure===layer.selected);
+  return labeled.map(point=>{
+    const short = wristShortNames[point.structure];
+    return short ? {...point,name:(point.approximate?'≈ ':'')+short} : point;
+  });
+}
+
+export function selectWristLandmark(layer, key) {
+  const viewer = layer.v;
+  if (!Object.hasOwn(wristLandmarks,key) || !layer.data.wristLandmarks || viewer.series.group!=='multiplanar') return;
+  const landmark = wristLandmarks[key];
+  const series = layer.data.seriesIndex.find(row=>row.id===landmark.series);
+  const index = series.frames.findIndex(frame=>frame.sourceFrame===landmark.frame);
+  if (index<0) return;
+  layer.wristLandmark = key;
+  layer.selected = null;
+  layer.on = layer.names = layer.markers = true;
+  if (viewer.series!==series) {
+    viewer.select.value = series.id;
+    viewer.select.onchange();
+  }
+  for (const point of layer.slice(series.frames[index],series).points) {
+    if (!landmark.structures.includes(point.structure)) continue;
+    layer.active().add(point.filter);
+    layer.hiddenStructures.delete(point.structure);
+  }
+  viewer.move(index);
+  layer.syncSwitches();
+  layer.render();
+}
+
+
+export function mountWristLandmarks(layer) {
+  const input = layer.controls.querySelector('.search');
+  input.placeholder = 'Найти структуру в текущем наборе…';
+  if (layer.v.series.group!=='multiplanar') return;
+  const guide = document.createElement('label');
+  guide.className = 'wrist-guide';
+  guide.append(document.createTextNode('Контрольный срез'));
+  const select = document.createElement('select');
+  select.append(new Option('Выберите ориентир',''));
+  for (const [key,{title}] of Object.entries(wristLandmarks)) select.append(new Option(title,key));
+  select.onchange = ()=>{
+    if (!select.value) return;
+    selectWristLandmark(layer,select.value);
+    select.value = '';
+    layer.controls.close();
+  };
+  guide.append(select);
+  const label = document.createElement('label');
+  label.className = 'wrist-all-labels';
+  const checkbox = document.createElement('input');
+  checkbox.type = 'checkbox';
+  checkbox.onchange = ()=>{
+    layer.wristAllLabels = checkbox.checked;
+    layer.labelPage = 0;
+    layer.drawOverlay();
+    layer.controls.close();
+  };
+  label.append(checkbox,document.createTextNode('Все подписи'));
+  input.before(guide,label);
+}

@@ -1,0 +1,28 @@
+[data-module="wrist-mri"] .wrist-guide {
+  display: grid;
+  gap: .35rem;
+  margin-bottom: .6rem;
+}
+[data-module="wrist-mri"] .wrist-guide select {
+  max-width: 100%;
+  min-width: 0;
+}
+[data-module="wrist-mri"] .wrist-all-labels {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  margin-bottom: .65rem;
+  min-height: 34px;
+}
+[data-module="wrist-mri"] .wrist-result-detail {
+  display: block;
+  margin: .2rem 0 0 1rem;
+  color: #b6cadd;
+}
+[data-module="wrist-mri"] #pairStatus {
+  padding: .3rem .6rem;
+  margin: 0;
+  color: #b6cadd;
+  font-size: .83rem;
+  text-align: center;
+}

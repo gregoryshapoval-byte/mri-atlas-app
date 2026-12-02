@@ -177,6 +177,70 @@ try{
   assert.equal(await wristPhotos.getAttribute('src'),'wrist316/fovea.webp');
   await page.getByRole('link',{name:'Сравнить с корональным МР-срезом нормы →'}).click();
   await page.getByText('Кадр 12 / 20',{exact:true}).waitFor();
+  const wristFirst = page.locator('#viewers').first();
+  const wristOverlay = page.locator('.screenLabels').first();
+  await wristOverlay.locator('g[data-structure="912706"] text').waitFor();
+  assert((await wristOverlay.locator('polyline').count())<=4,'The control view displays only the key TFCC labels');
+  await page.getByRole('button',{name:'Информация',exact:true}).click();
+  assert(await page.getByText('Связки и сухожилия',{exact:true}).isVisible());
+  assert.equal(await page.getByText('Внутренний сфинктер',{exact:true}).count(),0);
+  await page.locator('.viewerInfo').getByRole('button',{name:'Закрыть'}).click();
+  await page.getByRole('button',{name:'☰ Анатомия'}).first().click();
+  const wristDrawer = page.locator('.anatomyDrawer[open]');
+  await wristDrawer.getByRole('checkbox',{name:'Все подписи'}).check();
+  assert((await wristOverlay.locator('polyline').count())>4,'All labels can be restored');
+  await page.getByRole('button',{name:'☰ Анатомия'}).first().click();
+  await wristDrawer.getByRole('checkbox',{name:'Все подписи'}).uncheck();
+  await page.getByRole('button',{name:'☰ Анатомия'}).first().click();
+  const landmark = wristDrawer.getByLabel('Контрольный срез');
+  await landmark.selectOption('intercarpal-axial');
+  assert.equal(await wristFirst.locator('.panelHead select').first().inputValue(),'667-contraste_dpfs');
+  await wristOverlay.locator('g[data-structure="913004"] text').waitFor();
+  await page.getByRole('button',{name:'☰ Анатомия'}).first().click();
+  await landmark.selectOption('alignment');
+  assert.equal(await wristFirst.locator('.panelHead select').first().inputValue(),'669-contraste_dpfs');
+  await wristOverlay.locator('g[data-structure="1154"] text').waitFor();
+  await page.locator('#compare').check();
+  assert.equal(await page.locator('#viewers .panelHead select').last().inputValue(),'669-contraste_');
+  await page.locator('#link').check();
+  await page.locator('#viewers .next').first().click();
+  assert.deepEqual(await page.locator('.pageCount').allTextContents(),['Кадр 13 / 30','Кадр 13 / 30']);
+  await page.locator('#viewers .panelHead select').last().selectOption('667-contraste_');
+  assert(await page.locator('#link').isDisabled());
+  assert.equal(await page.locator('#link').isChecked(),false);
+  assert.match(await page.locator('#pairStatus').textContent(),/листаются отдельно/);
+  await page.locator('#compare').uncheck();
+  await page.getByRole('button',{name:'☰ Анатомия'}).first().click();
+  await wristDrawer.getByRole('searchbox').fill('фовеальное');
+  const fovealResult = wristDrawer.locator('.searchResults .catalogRow').first();
+  assert.match(await fovealResult.locator('summary').textContent(),/учебный ориентир.+PD-SPIR.+кадр/);
+  await fovealResult.locator('summary').click();
+  await fovealResult.getByRole('button',{name:/Показать/}).click();
+  await page.locator('.pointPopup:visible').getByText(/Учебный ориентир ожидаемого хода или прикрепления/).waitFor();
+  if (viewport.width===393) {
+   for (const [key,label,count,structure] of [
+    ['tfcc','Фронтальный','12 / 20',912706],
+    ['radioulnar','Аксиальный','6 / 24',913007],
+    ['ulnar-sagittal','Сагиттальный','3 / 30',912706],
+    ['ulnotriquetral','Сагиттальный','6 / 30',913008],
+    ['intercarpal-coronal','Фронтальный','13 / 20',912701],
+    ['intercarpal-axial','Аксиальный','9 / 24',913004],
+    ['alignment','Сагиттальный','12 / 30',1154],
+    ['tendons','Аксиальный','9 / 24',2404],
+    ['nerves','Аксиальный','12 / 24',7334]
+   ]) {
+    await page.getByRole('button',{name:'☰ Анатомия'}).first().click();
+    await landmark.selectOption(key);
+    assert.match(await wristFirst.locator('.panelHead select option:checked').textContent(),new RegExp(label));
+    await page.getByText('Кадр '+count,{exact:true}).waitFor();
+    await wristOverlay.locator('g[data-structure="'+structure+'"] circle').first().waitFor();
+   }
+   await page.locator('#viewers .next').first().click();
+   await page.getByText('Кадр 13 / 24',{exact:true}).waitFor();
+   await page.getByRole('button',{name:'☰ Анатомия'}).first().click();
+   await landmark.selectOption('nerves');
+   await page.getByText('Кадр 12 / 24',{exact:true}).waitFor();
+  }
   await page.getByRole('link',{name:'Вернуться к клиническому примеру'}).click();
   await page.waitForURL('**/wrist-clinical.html#fovea');
   await page.getByRole('heading',{name:'Глубокий фовеальный отрыв',exact:true}).waitFor();

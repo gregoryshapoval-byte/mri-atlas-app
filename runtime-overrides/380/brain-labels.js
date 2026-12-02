@@ -11,6 +11,7 @@ import {annotationSlice,drawRegions} from './anatomy-regions-layer.js';
 import {shoulderGuide} from './shoulder-anatomy.js';
 import {paintPoint,categories} from './anatomy-colors.js';
 import {setupBlocks,syncBlocks,catalogMenu,catalogSearch} from './wrist-catalog.js';
+import {wristLabels} from './wrist-viewer.js';
 import {decodedImage,LatestFrame} from './brain-frame-cache.js';
 import {visiblePoints,screenLayout,distinctReviewPoints} from './brain-screen-labels.js';
 import {anatomyGroupIcon} from './anatomy-icons.js';
@@ -131,7 +132,17 @@ export class AnnotationLayer{
   this.popup=document.createElement('div');this.popup.className='pointPopup';this.popup.hidden=true;this.popup.setAttribute('role','status');
   let popupTouch=null;this.popup.addEventListener('pointerdown',e=>{e.stopPropagation();if(e.pointerType==='touch')popupTouch={id:e.pointerId,y:e.clientY,top:this.popup.scrollTop}});this.popup.addEventListener('pointermove',e=>{e.stopPropagation();if(popupTouch?.id===e.pointerId)this.popup.scrollTop=popupTouch.top+popupTouch.y-e.clientY});for(const event of ['pointerup','pointercancel'])this.popup.addEventListener(event,e=>{e.stopPropagation();popupTouch=null});this.popup.addEventListener('wheel',e=>e.stopPropagation());
   const close=document.createElement('button');close.textContent='✕';close.setAttribute('aria-label','Закрыть описание');close.onclick=()=>{this.selected=null;this.fieldSelection=null;this.drawOverlay()};this.popupText=document.createElement('div');this.popup.append(close,this.popupText);this.v.stage.append(this.popup);
-  const legend=document.querySelector('.colorLegend');if(legend&&!legend.children.length)for(const c of Object.values(categories)){const row=document.createElement('p'),dot=document.createElement('span');dot.style.background=c.color;row.append(dot,document.createTextNode(c.name));legend.append(row)}
+  const legend=document.querySelector('.colorLegend');
+  if(legend&&!legend.children.length){
+   const keys=this.data.infoCategories ?? Object.keys(categories);
+   for(const key of keys){
+    const category=categories[key];
+    const row=document.createElement('p'),dot=document.createElement('span');
+    dot.style.background=category.color;
+    row.append(dot,document.createTextNode(this.data.infoCategoryNames?.[key] ?? category.name));
+    legend.append(row);
+   }
+  }
  }
  setMode(mode){this.fieldSelection=null;this.on=mode!=='off';this.names=mode==='labels';this.markers=mode!=='off';this.selected=null;this.syncSwitches();this.render()}
  updateModeButtons(){if(this.segmentToggle)this.segmentToggle.setAttribute('aria-pressed',String(this.on&&this.masks&&this.active().has(4)));const mode=!this.on?'off':this.names?'labels':'points';for(const b of this.modeBar?.children||[])b.setAttribute('aria-pressed',String(b.dataset.mode===mode));this.v.el.dataset.labelMode=mode}
@@ -426,7 +437,7 @@ export class AnnotationLayer{
   visible.push(...drawRegions(this.overlay,(a?.regions||[]).filter(r=>(r.lineMarker?this.markers:this.names&&this.masks)&&this.active().has(r.filter)&&!this.hiddenStructures.has(r.structure)),f,v,w,h,this.selected));
   if(this.lastFrame!==f.annotation){this.lastFrame=f.annotation;this.labelPage=0;this.fieldSelection=null}
   this.textMeasure??=document.createElement('canvas').getContext('2d');this.textMeasure.font='12px sans-serif';
-  const layout=screenLayout(visible,w,h,this.labelPage,this.selected,t=>this.textMeasure.measureText(t).width);this.labelPage=layout.page;this.totalPages=layout.pages;
+  const layout=screenLayout(wristLabels(this,visible),w,h,this.labelPage,this.selected,t=>this.textMeasure.measureText(t).width);this.labelPage=layout.page;this.totalPages=layout.pages;
   const labelWidth=layout.labelWidth,font=12;
   if(this.names)for(const p of layout.labels.filter(p=>!p.requiresFilter)){const g=svgEl('g',{'data-structure':p.structure,tabindex:0,role:'button','aria-label':p.name});const tx=p.side?w-8:8,edge=p.side?w-labelWidth-8:labelWidth+8;
    g.append(svgEl('polyline',{points:`${p.sx},${p.sy} ${edge},${p.ly}`,fill:'none',stroke:p.color,'stroke-width':p.structure===this.selected?2:1,opacity:.85,'stroke-dasharray':p.approximate?'4 3':'none'}));
@@ -440,7 +451,20 @@ export class AnnotationLayer{
   this.labelPager.hidden=!this.names||(layout.pages<=1&&!layout.labels.some(p=>p.requiresFilter));this.labelPager.textContent=layout.labels.some(p=>p.requiresFilter)?'Плотная разметка · выберите группы в «Анатомии»':`Подписи ${layout.page+1}/${layout.pages} · ещё ›`;
   const selected=this.fieldSelection || visible.find(p=>p.structure===this.selected);
   this.popup.hidden=!selected;
-  if(selected){this.popupText.replaceChildren();const title=document.createElement('strong');title.textContent=selected.fullName||selected.name;const note=document.createElement('p');note.textContent=this.data.structureNotes?.[selected.structure]||(categories[selected.category]?.name||'Цветная область')+' · '+(selected.approximate?'Ориентировочная учебная метка.':'Исходная метка атласа.');this.popupText.append(title,note);
+  if(selected){
+   const title=document.createElement('strong');
+   title.textContent=selected.fullName||selected.name;
+   this.popupText.replaceChildren(title);
+   const detail=this.data.structureNotes?.[selected.structure];
+   const origin=selected.approximate?'≈ Учебный ориентир ожидаемого хода или прикрепления.':'Исходная метка атласа.';
+   const paragraphs=this.data.wristLandmarks
+    ? [origin,detail].filter(Boolean)
+    : [detail||(categories[selected.category]?.name||'Цветная область')+' · '+(selected.approximate?'Ориентировочная учебная метка.':'Исходная метка атласа.')];
+   for(const text of paragraphs){
+    const note=document.createElement('p');
+    note.textContent=text;
+    this.popupText.append(note);
+   }
    for(const link of this.data.structureLinks?.[selected.structure]||[]){
     const a=document.createElement('a');a.href=link.url;a.textContent=link.title;a.style.display='block';this.popupText.append(a);
    }
