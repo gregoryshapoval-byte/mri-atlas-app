@@ -1,12 +1,20 @@
-import {modules,figures} from './elbow240-data.js';
+import {modules, figures as existingFigures} from './elbow240-data.js';
 import {lateralCases, mountElbowGallery} from './elbow-lateral.js';
 import {medialCases} from './elbow-medial.js';
-
 import {anteriorCases, posteriorCases} from './elbow-tendons.js';
 
-const comparisons = {...lateralCases, ...medialCases, ...anteriorCases, ...posteriorCases};
+import {traumaCases, traumaSources} from './elbow-trauma.js';
+import {traumaFigures} from './elbow-trauma-diagrams.js';
+
+const comparisons = {...lateralCases, ...medialCases, ...anteriorCases, ...posteriorCases, ...traumaCases};
+const figures = {...existingFigures, ...traumaFigures};
 
 const m=modules[document.body.dataset.clinical],app=document.querySelector('#app');
+// The published search index also uses numeric pattern positions.
+const existingPatternIds = new Set(m.patterns.map(pattern => pattern.figure));
+const patterns = [...m.patterns, ...Object.entries(traumaCases)
+  .filter(([id]) => !existingPatternIds.has(id))
+  .map(([figure, entry]) => ({figure, label: entry.title}))];
 const h=(tag,content,cls)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el};
 const lead=h('div');lead.append(h('span','ПРАКТИЧЕСКИЙ МР-СПРАВОЧНИК','eyebrow'),h('h1',m.title),h('p',m.lead,'lead'));app.append(lead);
 const labels=['Признаки и схемы','Классификации / измерения','Протокол / ловушки','Описание','Анатомия и связи','Источники'];const nav=h('nav',undefined,'tabs');nav.setAttribute('role','tablist');const panels=[];
@@ -53,18 +61,18 @@ function choose(pattern) {
     }
   }
   for (const [id, key] of [['patternSigns','signs'], ['patternKey','key'], ['patternTrap','trap']]) {
-    document.getElementById(id).textContent = pattern[key];
+    document.getElementById(id).textContent = traumaCases[pattern.figure]?.[key] ?? pattern[key];
   }
   (comparison ? article : description).prepend(title);
   title.textContent = comparison?.title ?? pattern.label;
   for (const button of patternButtons) {
-    const active = m.patterns[Number(button.dataset.pattern)] === pattern;
+    const active = patterns[Number(button.dataset.pattern)] === pattern;
     button.classList.toggle('active', active);
     button.setAttribute('aria-pressed', active);
   }
 }
 
-const patternButtons = m.patterns.map((pattern, index) => {
+const patternButtons = patterns.map((pattern, index) => {
   const button = h('button', comparisons[pattern.figure]?.button ?? pattern.label);
   button.dataset.pattern = index;
   button.dataset.patternId = pattern.figure;
@@ -76,7 +84,8 @@ const groups = [
   ['elbow-medial', 'Медиальный отдел', Object.keys(medialCases)],
   ['elbow-posterior', 'Задний отдел', Object.keys(posteriorCases)],
   ['elbow-anterior', 'Передний отдел', Object.keys(anteriorCases)],
-  ['elbow-other', 'Другие области и повреждения', m.patterns.filter(p => !Object.hasOwn(comparisons, p.figure)).map(p => p.figure)],
+  ['elbow-trauma', 'Травмы, кости и хрящ', Object.keys(traumaCases)],
+  ['elbow-other', 'Другие области и повреждения', patterns.filter(p => !Object.hasOwn(comparisons, p.figure)).map(p => p.figure)],
 ];
 const regionLinks = h('div', undefined, 'elbow-region-links');
 for (const [id, label, keys] of groups) {
@@ -107,7 +116,7 @@ for (const [id, label, keys] of groups) {
   regionLinks.append(link);
 }
 const requested = new URLSearchParams(location.search).get('pattern240');
-choose(m.patterns.find(pattern => pattern.figure === requested) ?? m.patterns[0]);
+choose(patterns.find(pattern => pattern.figure === requested) ?? patterns[0]);
 lead.append(regionLinks);
 const terms = h('details', undefined, 'elbow-terms');
 terms.append(h('summary','Сокращения и обозначения'), h('p',
@@ -118,5 +127,12 @@ panels[3].append(h('p','Заготовки требуют заполнения, 
 m.templates.forEach(([title,text])=>{const c=h('article',undefined,'card');c.append(h('h2',title),h('div',text,'example'));const b=h('button','Копировать','copy');b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch{}if(!ok){const a=h('textarea',undefined,'fallback');a.value=text;c.append(a);a.focus();a.select();try{ok=document.execCommand('copy')}catch{}if(ok)a.remove();else a.setAttribute('aria-label','Текст для ручного копирования')}document.querySelector('#copyStatus').textContent=ok?'Скопировано. Заполните и проверьте текст.':'Выделите текст и скопируйте вручную.'};c.append(b);panels[3].append(c)});
 const status=h('p','','status');status.id='copyStatus';status.setAttribute('role','status');panels[3].append(status);const checks=h('article',undefined,'card');checks.append(h('h2','Перед завершением'));m.checklist.forEach(t=>{const l=h('label',undefined,'check'),input=h('input');input.type='checkbox';l.append(input,document.createTextNode(t));checks.append(l)});panels[3].append(checks);
 panels[4].append(h('h2','Анатомия и связанные разделы'),h('p','Реальный МР-атлас и дополнительные справочники доступны по ссылкам.'));m.models.forEach(([title,url])=>{const a=h('a',title+' →','modelLink');a.href=url;panels[4].append(a)});
-panels[5].append(h('h2','Источники и границы'),h('p','Содержание четырёх отделов обновлено 02.12.2026. Независимая врачебная валидация не выполнена. Основной профиль — нативные структуры; послеоперационные изменения требуют соответствующего отдельного алгоритма. Исторические классификации и технические рекомендации датированы ниже.'));m.sources.forEach(s=>{const a=h('a',s.name+' ↗','sourceLink');a.href=s.url;a.target='_blank';a.rel='noopener';panels[5].append(a)});panels[5].append(h('p','Методические ограничения и различия между МРТ, рентгенографией, КТ и артроскопией указаны в соответствующих разделах. Число или схема не выбирают лечение автоматически.','foot'));
+panels[5].append(h('h2','Источники и границы'),h('p','Содержание четырёх отделов и раздела травмы обновлено 02.12.2026. Независимая врачебная валидация не выполнена. Основной профиль — нативные структуры; послеоперационные изменения требуют соответствующего отдельного алгоритма. Исторические классификации и технические рекомендации датированы ниже.'));m.sources.forEach(s=>{const a=h('a',s.name+' ↗','sourceLink');a.href=s.url;a.target='_blank';a.rel='noopener';panels[5].append(a)});for (const [label, url] of traumaSources) {
+  const link = h('a', label + ' ↗', 'sourceLink');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  panels[5].append(link);
+}
+panels[5].append(h('p','Методические ограничения и различия между МРТ, рентгенографией, КТ и артроскопией указаны в соответствующих разделах. Число или схема не выбирают лечение автоматически.','foot'));
 const zoom=document.querySelector('#zoom');let opener;document.addEventListener('click',e=>{const b=e.target.closest('[data-figure]');if(b){opener=b;document.querySelector('#zoomFigure').innerHTML=figures[b.dataset.figure];zoom.showModal()}});document.querySelector('#closeZoom').onclick=()=>zoom.close();zoom.addEventListener('close',()=>opener?.focus());

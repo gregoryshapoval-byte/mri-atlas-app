@@ -62,6 +62,14 @@ export const lateralCases = {
   },
 };
 
+function galleryCredit(source) {
+  if (!source.url) return source.label;
+  const licenseLabel = source.licenseLabel ?? 'Лицензия с указанием авторства';
+  const license = source.license ? `<a href="${source.license}">${licenseLabel}</a>` : licenseLabel;
+  return [`<a href="${source.url}">${source.label}</a>`, license, source.detail ?? source.adaptation]
+    .filter(Boolean).join(' · ');
+}
+
 export function mountElbowGallery(container) {
   const viewer = document.getElementById('elbow-lateral-viewer');
   const enlarged = viewer.querySelector('img');
@@ -77,7 +85,7 @@ export function mountElbowGallery(container) {
     const image = button.querySelector('img');
     enlarged.src = image.src;
     enlarged.alt = image.alt;
-    caption.textContent = button.closest('figure').querySelector('figcaption').textContent;
+    caption.textContent = button.closest('figure').querySelector('.elbow-frame-caption').textContent;
     viewer.showModal();
   });
 
@@ -88,24 +96,19 @@ export function mountElbowGallery(container) {
       return;
     }
 
-    const {source} = item;
-    const licenseLabel = source.licenseLabel ?? 'Лицензия с указанием авторства';
-    const license = source.license ? `<a href="${source.license}">${licenseLabel}</a>` : licenseLabel;
-    const credit = source.url
-      ? [`<a href="${source.url}">${source.label}</a>`, license, source.detail ?? source.adaptation].filter(Boolean).join(' · ')
-      : source.label;
+    const credit = item.source ? `<p class="foot">${galleryCredit(item.source)}</p>` : '';
     container.innerHTML = `
       <h3>Реальные МРТ</h3>
       <div class="elbow-lateral-grid">
-        ${item.frames.map(([src, series, note]) => `
+        ${item.frames.map(([src, series, note, source]) => `
           <figure>
             <button type="button" class="elbow-lateral-photo" aria-label="Увеличить снимок. ${series}. ${note}">
               <img src="${src}" alt="${series}. ${note}" loading="lazy" decoding="async">
             </button>
-            <figcaption><strong>${series}.</strong> ${note}</figcaption>
+            <figcaption><span class="elbow-frame-caption"><strong>${series}.</strong> ${note}</span>${source ? `<div class="foot">${galleryCredit(source)}</div>` : ''}</figcaption>
           </figure>`).join('')}
       </div>
-      <p class="foot">${credit}</p>
+      ${credit}
       ${item.anatomy ? `<p><a href="${item.anatomy}">${item.anatomyLabel}</a></p>` : ''}`;
   };
 }
