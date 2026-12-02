@@ -1,5 +1,6 @@
 export const femalePelvisGroups = [
   {direct: true, urls: ['female-pelvis-mri.html']},
+  {direct: true, urls: ['perianal-mri.html?fistula=parks-1']},
   {
     title: 'Матка и придатки',
     description: 'O-RADS MRI, эндометриоз, аденомиоз, миомы и аномалии развития',
@@ -12,8 +13,8 @@ export const femalePelvisGroups = [
   },
   {
     title: 'Тазовое дно и промежность',
-    description: 'Пролапс, перианальные свищи и ЭКХ',
-    urls: ['pelvic-prolapse.html', 'perianal-cases.html', 'pilonidal-sinus.html?from=pelvis', 'perianal-mri.html'],
+    description: 'Пролапс, перианальная анатомия и ЭКХ',
+    urls: ['pelvic-prolapse.html', 'pilonidal-sinus.html?from=pelvis', 'perianal-mri.html'],
   },
   {
     title: 'Мочевой пузырь и уретра',
@@ -38,6 +39,7 @@ const femalePages = new Set([
   'cervical-cancer.html', 'endometrial-cancer.html', 'pelvic-prolapse.html',
 ]);
 const sharedPages = new Set(femalePelvisGroups.flatMap(group => group.urls).map(url => url.split('?')[0]));
+sharedPages.add('perianal-cases.html');
 const returnUrl = 'region.html?area=female-pelvis';
 
 export function withFemalePelvisOrigin(href) {

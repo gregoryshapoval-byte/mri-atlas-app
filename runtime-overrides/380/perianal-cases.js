@@ -1,12 +1,9 @@
-import {clinicalFistulaLinks,anatomyCaseUrl,heightSource,heightCases,heightLayouts} from './perianal-clinical-links.js';
+import {clinicalFistulaLinks,anatomyCaseUrl} from './perianal-clinical-links.js';
 import { appendCaseScheme, appendCaseReview } from './case-schemes341.js';
-import {createPanelGallery,initPanelZoom} from './case-panels.js';
-import {cases as publishedCases,sources as publishedSources} from './perianal-cases-data.js';
-const cases=[...publishedCases,...heightCases],sources={...publishedSources,vo:heightSource};
-import {layouts} from './perianal-panel-layouts.js';
+import {initPanelZoom} from './case-panels.js';
+import {cases, sources, perianalGallery, perianalCredit} from './perianal-case-gallery.js';
 const el=id=>document.getElementById(id);
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
-const path=c=>'perianal-cases/'+c.file;
 let selected=cases[0],filter='Все',query='';
 const groups=['Все',...new Set(cases.map(c=>c.group))];
 function visible(){return cases.filter(c=>(filter==='Все'||c.group===filter)&&(!query||[c.title,c.question,c.finding,c.check,c.trap,c.group].join(' ').toLowerCase().includes(query)));}
@@ -29,7 +26,7 @@ function renderCase(){
   a.href = anatomyCaseUrl(c.id);
   root.append(a,make('p',anatomy.landmark,'caseMeta'));
  }
- root.append(createPanelGallery(path(c),c.title,layouts[path(c)]||heightLayouts[path(c)]));
+ root.append(perianalGallery(c));
  appendCaseScheme(root, 'perianal', c.id);
  root.append(make('p',c.question,'casePanelNote'));
  const review=make('details',null,'caseAnswer');
@@ -37,9 +34,7 @@ function renderCase(){
   ['На снимках',c.finding], ['Что проверить',c.check], ['Ловушка',c.trap]
  ], {fold:true,target:review});
  const jump=make('button','Открыть памятку по диагностике →','caseFeature');jump.type='button';jump.onclick=()=>document.querySelector('[data-section=guide]').click();root.append(jump);
- const source=sources[c.source],credit=make('p',null,'caseCredit'),a=make('a',source.short+` · Fig. ${c.figure}`);a.href=source.url;a.target='_blank';a.rel='noopener';
- const license=make('a','CC BY 4.0');license.href='https://creativecommons.org/licenses/by/4.0/';license.target='_blank';license.rel='noopener';
- credit.append(a,document.createTextNode(' · '),license,document.createTextNode(` · © Авторы, ${source.copyrightYear||source.year}. Исходный файл без изменений; панели показаны отдельно. Русский разбор — MRIAtlas.`));review.append(credit);
+ review.append(perianalCredit(c));
 }
 initPanelZoom();
 el('caseSearch').oninput=e=>{query=e.target.value.trim().toLowerCase();refresh();};

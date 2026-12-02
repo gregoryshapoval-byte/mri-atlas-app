@@ -11,6 +11,39 @@ try{
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'overflow '+viewport.width+' '+query);
   }
   await page.goto(origin+'/assets/index.html');for(const q of ['PI-RR','pirr','пи рр']){await page.locator('#areaSearch').fill(q);assert.equal(await page.locator('.searchCard252 a').first().getAttribute('href'),'prostate-recurrence.html');}
+  for (const pelvis of ['male','female']) {
+   await page.goto(origin+'/assets/region.html?area='+pelvis+'-pelvis');
+   const direct = page.locator('a.brainRow[href="perianal-mri.html?fistula=parks-1&pelvisOrigin='+pelvis+'"]');
+   assert(await direct.isVisible(), 'Fistula lesson must be on the first menu level');
+   await direct.click();
+   await page.locator('a.viewerBack[href="region.html?area='+pelvis+'-pelvis"]').waitFor();
+   const selector = page.locator('.trainingSelect');
+   await page.locator('.trainingOverlay[data-case="parks-1"]').waitFor();
+   const groups = await selector.locator('optgroup option').evaluateAll(options=>options.map(option=>option.value));
+   assert.equal(groups.length,9);
+   for (const key of groups) {
+    await selector.selectOption(key);
+    const overlay = page.locator('.trainingOverlay[data-case="'+key+'"]');
+    await overlay.waitFor();
+    assert.equal(await overlay.locator('[data-anatomy=internalSphincter], [data-anatomy=externalSphincter], [data-anatomy=levator]').count(),4);
+    const [system, number] = key.split('-');
+    const badge = page.locator('#fistulaDiagram .classificationBadge');
+    assert.match(await badge.textContent(), system==='parks' ? /Parks/ : /St James/);
+    assert((await badge.textContent()).endsWith(number));
+    const example = page.locator('#fistulaExamples .casePanelGallery');
+    assert(await example.isVisible());
+    assert(await page.locator('#viewers .stage').first().evaluate(stage=>stage.clientHeight > 160));
+    assert(await page.locator('#fistulaDiagram').evaluate(diagram=>diagram.getBoundingClientRect().bottom + scrollY <= document.scrollingElement.scrollHeight));
+    await example.locator('.panelCrop img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+    assert(await page.evaluate(()=>document.querySelector('#viewers').compareDocumentPosition(document.querySelector('#fistulaExamples')) & Node.DOCUMENT_POSITION_FOLLOWING));
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Fistula overflow');
+   }
+   await page.locator('#fistulaExamples .panelButton').first().click();
+   await page.locator('#caseZoom[open] img').evaluate(img=>img.decode());
+   await page.locator('#caseZoom .close').click();
+   await page.locator('.trainingClear').click();
+   assert.equal(await page.locator('#fistulaLesson').isVisible(),false);
+  }
   await page.goto(origin+'/assets/nvc310.html');
   await page.getByText('Сравнить контакт и конфликт на снимках',{exact:true}).click();
   const comparison=page.locator('#nvc-compare');

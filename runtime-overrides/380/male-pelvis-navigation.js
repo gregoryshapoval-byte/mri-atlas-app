@@ -1,5 +1,6 @@
 export const malePelvisGroups = [
   {direct: true, urls: ['male-pelvis-mri.html']},
+  {direct: true, urls: ['perianal-mri.html?fistula=parks-1']},
   {
     title: 'Простата',
     description: 'PI-RADS, клинические сравнения и контроль после лечения',
@@ -12,9 +13,9 @@ export const malePelvisGroups = [
   },
   {
     title: 'Прямая кишка и промежность',
-    description: 'Стадирование, после лечения и перианальные свищи',
+    description: 'Стадирование, контроль после лечения и перианальная анатомия',
     urls: ['rectal-cancer.html', 'rectal-post-treatment.html', 'perianal-mri.html',
-      'perianal-cases.html', 'pilonidal-sinus.html?from=pelvis'],
+      'pilonidal-sinus.html?from=pelvis'],
   },
   {
     title: 'Мошонка, тазовые пространства и кости',
@@ -27,7 +28,7 @@ export const malePelvisGroups = [
 
 const malePelvisPages = new Set([
   ...malePelvisGroups.flatMap(group => group.urls).map(url => url.split('?')[0]),
-  'prostate-comparisons.html', 'prostate-adt.html',
+  'prostate-comparisons.html', 'prostate-adt.html', 'perianal-cases.html',
 ]);
 
 export function withMalePelvisOrigin(href) {

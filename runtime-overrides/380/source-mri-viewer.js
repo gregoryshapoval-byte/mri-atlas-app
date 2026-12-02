@@ -178,7 +178,7 @@ if(moduleName==='shoulder-mri'&&matchingSeries&&params.has('structure')){
 if((moduleName==='head-ct'||pelvicAtlas)&&matchingSeries&&params.has('structure')){
  highlightStructure(panels[0],Number(params.get('structure')));
 }
-if(moduleName==='knee-mri')(await import('./knee-tendon-guide264.js')).openKneeTendonGuide(panels[0]);if(moduleName==='perianal-mri'){const{setupTrainingUI}=await import('./perianal-training.js');setupTrainingUI({getPanels:()=>panels,navigate:target=>{const p=panels[0];if(!p)return;if(p.series.id!==target.series){p.select.value=target.series;p.select.onchange()}const i=p.series.frames.findIndex(f=>f.annotation===target.annotation);if(i>=0){p.move(i);p.reset()}}})}}catch(e){$('#summary').textContent='Не удалось открыть набор изображений.';$('#error').hidden=false;$('#error').textContent='Вернись в меню и открой раздел повторно.';console.error(e)}
+if(moduleName==='knee-mri')(await import('./knee-tendon-guide264.js')).openKneeTendonGuide(panels[0]);if(moduleName==='perianal-mri'){const{setupTrainingUI}=await import('./perianal-training.js');await setupTrainingUI({getPanels:()=>panels,navigate:target=>{const p=panels[0];if(!p)return;if(p.series.id!==target.series){p.select.value=target.series;p.select.onchange()}const i=p.series.frames.findIndex(f=>f.annotation===target.annotation);if(i>=0){p.move(i);p.reset()}}})}}catch(e){$('#summary').textContent='Не удалось открыть набор изображений.';$('#error').hidden=false;$('#error').textContent='Вернись в меню и открой раздел повторно.';console.error(e)}
 
 window.addEventListener('resize',()=>panels.forEach(p=>{p.ann?.render();nodalLayer?.transform(p)}));
 

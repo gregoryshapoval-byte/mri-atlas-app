@@ -1,0 +1,52 @@
+#fistulaLesson {
+  max-width: 720px;
+  margin: 24px auto;
+}
+#fistulaLesson h2 { margin: 24px 0 12px; }
+#fistulaExamples select {
+  display: block;
+  width: 100%;
+  margin: 6px 0 12px;
+}
+#fistulaExamples article, #fistulaDiagram {
+  margin: 0;
+  padding: 14px;
+  border: 1px solid #33444c;
+  border-radius: 12px;
+  background: #101a20;
+}
+#fistulaExamples article > p { line-height: 1.5; }
+#fistulaExamples .caseCredit { font-size: .85rem; }
+#fistulaDiagram svg { display: block; width: min(100%, 300px); height: auto; margin: auto; }
+#fistulaDiagram figcaption { margin-top: 12px; }
+.fistulaLinks { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 20px 0; }
+#caseZoom {
+  color: #e8eef2;
+  background: #101a20;
+  border: 1px solid #33444c;
+  border-radius: 12px;
+  width: min(760px, 96vw);
+}
+#caseZoom::backdrop { background: #000b; }
+#caseZoom .caseZoomScroll { overflow: auto; }
+.trainingLegend { margin: 0 0 12px; }
+.trainingLegend[hidden], #fistulaLesson[hidden] { display: none; }
+body.atlasViewer.fistulaLessonOpen {
+  height: auto;
+  overflow: visible;
+}
+.fistulaLessonOpen.atlasViewer > main {
+  display: block;
+  height: auto;
+}
+.fistulaLessonOpen.atlasViewer #viewers {
+  height: clamp(380px, 72dvh, 740px);
+}
+.fistulaLessonOpen #fistulaLesson,
+.fistulaLessonOpen .fistulaLinks {
+  width: min(calc(100% - 24px), 720px);
+  margin-inline: auto;
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  .fistulaLessonOpen.atlasViewer #viewers.compare { height: max(640px, 85dvh); }
+}

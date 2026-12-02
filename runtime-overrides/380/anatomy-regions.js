@@ -1355,8 +1355,8 @@ export const regions=[
       },
       {
         "title": "Перианальные свищи",
-        "description": "Реальные МРТ · Parks / St James · диагностика и описание",
-        "url": "perianal-cases.html",
+        "description": "Учебный ход на МРТ нормы · реальные МРТ · схемы Parks и St James",
+        "url": "perianal-mri.html?fistula=parks-1",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "menu-thumbs/perianal-mri.webp",
         "contentKind": "clinical"
@@ -1550,8 +1550,8 @@ export const regions=[
       },
       {
         "title": "Перианальные свищи",
-        "description": "Реальные МРТ · Parks / St James · диагностика и описание",
-        "url": "perianal-cases.html",
+        "description": "Учебный ход на МРТ нормы · реальные МРТ · схемы Parks и St James",
+        "url": "perianal-mri.html?fistula=parks-1",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "menu-thumbs/perianal-mri.webp",
         "contentKind": "clinical"
