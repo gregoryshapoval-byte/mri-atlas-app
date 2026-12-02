@@ -2,7 +2,9 @@ import {modules,figures} from './elbow240-data.js';
 import {lateralCases, mountElbowGallery} from './elbow-lateral.js';
 import {medialCases} from './elbow-medial.js';
 
-const comparisons = {...lateralCases, ...medialCases};
+import {anteriorCases, posteriorCases} from './elbow-tendons.js';
+
+const comparisons = {...lateralCases, ...medialCases, ...anteriorCases, ...posteriorCases};
 
 const m=modules[document.body.dataset.clinical],app=document.querySelector('#app');
 const h=(tag,content,cls)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el};
@@ -40,6 +42,15 @@ function choose(pattern) {
   if (comparison) {
     notes.append(h('h3', 'Вариант заключения'), h('p', comparison.report),
       h('h3', 'На рутинной 1,5 Т'), h('p', comparison.visibility));
+    if (comparison.links) {
+      const links = h('div', undefined, 'elbow-region-links');
+      for (const [url, label] of comparison.links) {
+        const link = h('a', label);
+        link.href = url;
+        links.append(link);
+      }
+      notes.append(links);
+    }
   }
   for (const [id, key] of [['patternSigns','signs'], ['patternKey','key'], ['patternTrap','trap']]) {
     document.getElementById(id).textContent = pattern[key];
@@ -63,6 +74,8 @@ const patternButtons = m.patterns.map((pattern, index) => {
 const groups = [
   ['elbow-lateral', 'Латеральный отдел', Object.keys(lateralCases)],
   ['elbow-medial', 'Медиальный отдел', Object.keys(medialCases)],
+  ['elbow-posterior', 'Задний отдел', Object.keys(posteriorCases)],
+  ['elbow-anterior', 'Передний отдел', Object.keys(anteriorCases)],
   ['elbow-other', 'Другие области и повреждения', m.patterns.filter(p => !Object.hasOwn(comparisons, p.figure)).map(p => p.figure)],
 ];
 const regionLinks = h('div', undefined, 'elbow-region-links');
@@ -98,12 +111,12 @@ choose(m.patterns.find(pattern => pattern.figure === requested) ?? m.patterns[0]
 lead.append(regionLinks);
 const terms = h('details', undefined, 'elbow-terms');
 terms.append(h('summary','Сокращения и обозначения'), h('p',
-  'UCL — локтевая коллатеральная связка. LUCL — латеральная локтевая коллатеральная связка. RCL — лучевая коллатеральная связка. PLRI — заднелатеральная ротационная нестабильность. ECRB — короткий лучевой разгибатель кисти. PD — протонная плотность. SPIR — спектральное подавление жира с инверсионным импульсом. FSE — быстрое спиновое эхо. TE — время эхо.'));
+  'UCL — локтевая коллатеральная связка. LUCL — латеральная локтевая коллатеральная связка. RCL — лучевая коллатеральная связка. PLRI — заднелатеральная ротационная нестабильность. ECRB — короткий лучевой разгибатель кисти. PD — протонная плотность. SPIR — спектральное подавление жира с инверсионным импульсом. FSE — быстрое спиновое эхо. TE — время эхо. STIR — подавление жира коротким временем инверсии. FABS — сгибание локтя, отведение плеча и супинация предплечья.'));
 lead.append(terms);
 panels[1].innerHTML=m.classifications;panels[2].innerHTML=m.protocol;
 panels[3].append(h('p','Заготовки требуют заполнения, проверки и удаления неприменимых фраз. Пропуски не должны попадать в итоговый протокол.','note'));
 m.templates.forEach(([title,text])=>{const c=h('article',undefined,'card');c.append(h('h2',title),h('div',text,'example'));const b=h('button','Копировать','copy');b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch{}if(!ok){const a=h('textarea',undefined,'fallback');a.value=text;c.append(a);a.focus();a.select();try{ok=document.execCommand('copy')}catch{}if(ok)a.remove();else a.setAttribute('aria-label','Текст для ручного копирования')}document.querySelector('#copyStatus').textContent=ok?'Скопировано. Заполните и проверьте текст.':'Выделите текст и скопируйте вручную.'};c.append(b);panels[3].append(c)});
 const status=h('p','','status');status.id='copyStatus';status.setAttribute('role','status');panels[3].append(status);const checks=h('article',undefined,'card');checks.append(h('h2','Перед завершением'));m.checklist.forEach(t=>{const l=h('label',undefined,'check'),input=h('input');input.type='checkbox';l.append(input,document.createTextNode(t));checks.append(l)});panels[3].append(checks);
 panels[4].append(h('h2','Анатомия и связанные разделы'),h('p','Реальный МР-атлас и дополнительные справочники доступны по ссылкам.'));m.models.forEach(([title,url])=>{const a=h('a',title+' →','modelLink');a.href=url;panels[4].append(a)});
-panels[5].append(h('h2','Источники и границы'),h('p','Содержание медиального и латерального блоков обновлено 02.12.2026. Независимая врачебная валидация не выполнена. Основной профиль — нативные структуры; послеоперационные изменения требуют соответствующего отдельного алгоритма. Исторические классификации и технические рекомендации датированы ниже.'));m.sources.forEach(s=>{const a=h('a',s.name+' ↗','sourceLink');a.href=s.url;a.target='_blank';a.rel='noopener';panels[5].append(a)});panels[5].append(h('p','Методические ограничения и различия между МРТ, рентгенографией, КТ и артроскопией указаны в соответствующих разделах. Число или схема не выбирают лечение автоматически.','foot'));
+panels[5].append(h('h2','Источники и границы'),h('p','Содержание четырёх отделов обновлено 02.12.2026. Независимая врачебная валидация не выполнена. Основной профиль — нативные структуры; послеоперационные изменения требуют соответствующего отдельного алгоритма. Исторические классификации и технические рекомендации датированы ниже.'));m.sources.forEach(s=>{const a=h('a',s.name+' ↗','sourceLink');a.href=s.url;a.target='_blank';a.rel='noopener';panels[5].append(a)});panels[5].append(h('p','Методические ограничения и различия между МРТ, рентгенографией, КТ и артроскопией указаны в соответствующих разделах. Число или схема не выбирают лечение автоматически.','foot'));
 const zoom=document.querySelector('#zoom');let opener;document.addEventListener('click',e=>{const b=e.target.closest('[data-figure]');if(b){opener=b;document.querySelector('#zoomFigure').innerHTML=figures[b.dataset.figure];zoom.showModal()}});document.querySelector('#closeZoom').onclick=()=>zoom.close();zoom.addEventListener('close',()=>opener?.focus());
