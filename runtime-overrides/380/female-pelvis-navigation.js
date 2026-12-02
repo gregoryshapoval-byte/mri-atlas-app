@@ -1,6 +1,7 @@
 export const femalePelvisGroups = [
   {direct: true, urls: ['female-pelvis-mri.html']},
   {direct: true, urls: ['perianal-mri.html?fistula=parks-1']},
+  {direct: true, urls: ['perianal-cases.html#vaginal']},
   {
     title: 'Матка и придатки',
     description: 'O-RADS MRI, эндометриоз, аденомиоз, миомы и аномалии развития',

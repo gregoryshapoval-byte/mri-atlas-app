@@ -26,6 +26,41 @@ try{
   await page.locator('.searchCard252 a').first().click();
   await page.locator('#fistulaLesson[data-variant="pham-1"]').waitFor();
   assert.match(await page.locator('#fistulaExamples h3').textContent(),/Супрасфинктерный свищ/);
+  await page.goto(origin+'/assets/region.html?area=female-pelvis');
+  await page.getByRole('link',{name:/Свищи во влагалище/}).click();
+  const vaginal = page.locator('#vaginal:visible');
+  await vaginal.waitFor();
+  assert.equal(await vaginal.locator('.vaginalLandmark image').getAttribute('href'),
+   'female-pelvis-mri-images/630-contraste_-0034.jpg');
+  const normalHref = await vaginal.locator('#vaginalLandmark').getAttribute('href');
+  assert.match(normalHref,/frame=34&structure=162110/);
+  const femaleChoice = vaginal.getByLabel('Вариант свища');
+  for(const [id,count,title] of [['anovaginal',2,'Ановагинальный'],['rectovaginal',3,'Ректовагинальный']]) {
+   await femaleChoice.selectOption(id);
+   assert.match(await vaginal.locator('article h3').textContent(),new RegExp(title));
+   const photos = vaginal.locator('.casePanelGallery img');
+   assert.equal(await photos.count(),count);
+   await photos.evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+   assert(await vaginal.locator('.vaginalFistulaDiagram').isVisible());
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+  }
+  await vaginal.getByRole('link',{name:'Пример описания и заключения →'}).click();
+  assert.equal(await page.locator('#reportExample:visible').inputValue(),'rectovaginal');
+
+  await page.goto(origin+'/assets/perianal-cases.html?followup=seton#followup');
+  const followup = page.locator('#followup:visible');
+  const followupChoice = followup.getByLabel('Что сравнить');
+  assert.equal(await followupChoice.inputValue(),'seton');
+  for(const [id,count,pattern] of [['drainage',3,/КТ/],['seton',2,/сетона/],['closure',3,/операции/]]) {
+   await followupChoice.selectOption(id);
+   const stages = followup.locator('.fistulaComparisonStages');
+   assert.equal(await stages.locator('section').count(),2);
+   assert.match(await followup.innerText(),pattern);
+   const photos = stages.locator('.casePanelGallery img');
+   assert.equal(await photos.count(),count);
+   await photos.evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+  }
   await page.goto(origin+'/assets/index.html');for(const q of ['PI-RR','pirr','пи рр']){await page.locator('#areaSearch').fill(q);assert.equal(await page.locator('.searchCard252 a').first().getAttribute('href'),'prostate-recurrence.html');}
   for (const pelvis of ['male','female']) {
    await page.goto(origin+'/assets/region.html?area='+pelvis+'-pelvis');

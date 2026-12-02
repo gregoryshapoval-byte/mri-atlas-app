@@ -115,3 +115,44 @@ body.atlasViewer.fistulaLessonOpen {
   border: 1px solid #33444c;
   border-radius: 12px;
 }
+
+#vaginalFistulaChoice, #perianalFollowupChoice {
+  display: block;
+  width: min(100%, 36rem);
+  min-height: 44px;
+  margin: .35rem 0 1rem;
+  font: inherit;
+  color: inherit;
+  background: #182637;
+  border: 1px solid #38516a;
+  border-radius: 8px;
+  color-scheme: dark;
+}
+
+.vaginalLandmark, .vaginalFistulaDiagram {
+  margin: 1rem 0;
+  max-width: 440px;
+}
+
+.vaginalLandmark svg, .vaginalFistulaDiagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #141d27;
+}
+
+.vaginalFistulaDiagram text { fill: #e8eef2; font-size: 11px; }
+.vaginalLandmark figcaption, .vaginalFistulaDiagram figcaption { margin-top: .55rem; }
+.fistulaComparisonStages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 1rem;
+}
+
+.fistulaComparisonStages > section {
+  min-width: 0;
+  padding: .8rem;
+  border: 1px solid #33444c;
+  border-radius: 12px;
+}

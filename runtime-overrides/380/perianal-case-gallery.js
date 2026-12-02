@@ -6,9 +6,13 @@ import {layouts} from './perianal-panel-layouts.js';
 export const cases = [...publishedCases, ...heightCases];
 export const sources = {...publishedSources, vo:heightSource};
 
-export function perianalGallery(c) {
+export function perianalGallery(c, indices) {
   const path = 'perianal-cases/' + c.file;
-  return createPanelGallery(path, c.title, layouts[path] || heightLayouts[path]);
+  const layout = layouts[path] || heightLayouts[path];
+  if (!indices) return createPanelGallery(path, c.title, layout);
+  const gallery = createPanelGallery(path, c.title, {...layout, panels:indices.map(index => layout.panels[index])});
+  gallery.querySelector('.caseOriginal')?.remove();
+  return gallery;
 }
 
 export function perianalCredit(c) {

@@ -1547,6 +1547,14 @@ export const regions=[
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "menu-thumbs/perianal-mri.webp",
         "contentKind": "clinical"
+      },
+      {
+        "title": "Свищи во влагалище",
+        "description": "Ановагинальный и ректовагинальный ход · МРТ, анатомия и схемы",
+        "url": "perianal-cases.html#vaginal",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/perianal-mri.webp",
+        "contentKind": "clinical"
       }
     ],
     "homeFit": "cover",

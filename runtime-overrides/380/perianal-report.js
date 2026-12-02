@@ -28,11 +28,13 @@ function renderExample() {
 select.addEventListener('change', renderExample);
 renderExample();
 
+const comparisonTabs = new Set(['vaginal', 'followup']);
 const smartTargets = new Set(['smart2024', 'smart-rifil', 'smart-hope']);
 function revealReport() {
   const id = location.hash.slice(1);
-  if (id !== 'report' && !smartTargets.has(id)) return;
-  document.querySelector('[data-section="report"]').click();
+  if (id !== 'report' && !smartTargets.has(id) && !comparisonTabs.has(id)) return;
+  const section = comparisonTabs.has(id) ? id : 'report';
+  tabs.find(tab => tab.dataset.section === section).click();
   if (smartTargets.has(id)) el('smart2024').open = true;
   requestAnimationFrame(() => el(id).scrollIntoView({block:'start'}));
 }

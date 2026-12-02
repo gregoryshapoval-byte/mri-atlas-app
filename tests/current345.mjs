@@ -48,6 +48,9 @@ for (const [query,target] of [
  ['супралеваторный свищ','perianal-mri.html?fistula=james-5&variant=pham-1#fistulaExamples'],
  ['транслеваторный свищ','perianal-mri.html?fistula=james-5&variant=aly-5#fistulaExamples'],
  ['Parks IV','perianal-mri.html?fistula=parks-4&variant=zhao-2f#fistulaExamples'],
+ ['ановагинальный свищ','perianal-cases.html?variant=anovaginal&pelvisOrigin=female#vaginal'],
+ ['ректовагинальный свищ','perianal-cases.html?variant=rectovaginal&pelvisOrigin=female#vaginal'],
+ ['до и после лечения свища','perianal-cases.html#followup'],
 ]) assert.equal(search(indexed,query)[0]?.url,target,query);
 for(const [query,target]of [['PI-RR','prostate-recurrence.html'],['pirr','prostate-recurrence.html'],['пи рр','prostate-recurrence.html'],['SMART','perianal-cases.html#smart2024'],['смарт','perianal-cases.html#smart2024'],['SMART 2024','perianal-cases.html#smart2024'],['RIFIL','perianal-cases.html#smart-rifil'],['рифил','perianal-cases.html#smart-rifil'],['HOPE','perianal-cases.html#smart-hope'],['хоуп','perianal-cases.html#smart-hope'],['высота пересечения наружного сфинктера','perianal-cases.html#smart-hope']]){
  assert.equal(search(indexed,query)[0]?.url,target,query);assert.equal(search(indexed,query,'module')[0]?.url,target,'Module filter '+query);
