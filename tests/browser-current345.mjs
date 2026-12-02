@@ -77,15 +77,32 @@ try{
 
   await page.goto(origin+'/assets/region.html?area=elbow');
   await page.locator('a[href="elbow-clinical.html"]').click();
-  await page.getByRole('link',{name:'Латеральный отдел · МРТ и схемы ↓'}).click();
+  const elbowGroup = page.getByLabel('Раздел',{exact:true});
+  const visibleElbowGroup = page.locator('.elbow-pattern-group:visible');
+  assert.equal(await elbowGroup.inputValue(),'elbow-lateral');
+  assert.equal(await visibleElbowGroup.getAttribute('id'),'elbow-lateral');
   const elbowGallery = page.locator('.elbow-lateral-gallery');
   const elbowFigure = page.locator('#patternFigure');
+  const decodeElbowPhotos = () => elbowGallery.locator('img').evaluateAll(images=>Promise.all(images.map(async image=>{
+   image.loading='eager';
+   if (!image.complete) await new Promise((resolve,reject)=>{
+    image.addEventListener('load',resolve,{once:true});
+    image.addEventListener('error',()=>reject(new Error('Cannot load '+image.src)),{once:true});
+   });
+   try { await image.decode(); } catch { throw new Error('Cannot decode '+image.src); }
+  })));
   for (const [pattern, photos, diagrams] of [['normal',2,1],['lateral',1,1],['lateral-partial',2,1],['lcl',3,2]]) {
    const choice = page.locator(`[data-pattern-id="${pattern}"]`);
    await choice.click();
    assert.equal(await choice.getAttribute('aria-pressed'),'true');
+   await page.waitForFunction(()=>{
+    const title = document.getElementById('patternTitle');
+    const gallery = document.querySelector('.elbow-lateral-gallery');
+    const bounds = gallery.getBoundingClientRect();
+    return document.activeElement===title && bounds.top>=0 && bounds.top<innerHeight;
+   });
    assert.equal(await elbowGallery.locator('img').count(),photos);
-   await elbowGallery.locator('img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+   await decodeElbowPhotos();
    assert.equal(await elbowFigure.locator('svg').count(),diagrams);
    assert(await elbowGallery.evaluate(gallery=>Boolean(gallery.compareDocumentPosition(document.querySelector('#patternFigure')) & Node.DOCUMENT_POSITION_FOLLOWING)));
    assert(await page.getByRole('heading',{name:'На рутинной 1,5 Т'}).isVisible());
@@ -97,13 +114,17 @@ try{
   await elbowZoom.getByRole('button',{name:'Закрыть'}).click();
   await elbowFigure.getByRole('button',{name:'Увеличить схему'}).last().click();
   await page.locator('#zoom[open] #closeZoom').click();
-  await page.getByRole('link',{name:'Медиальный отдел · МРТ и схемы ↓'}).click();
+  await page.getByRole('button',{name:'К выбору примера ↑'}).click();
+  assert(await elbowGroup.evaluate(select=>document.activeElement===select));
+  await elbowGroup.selectOption('elbow-medial');
+  assert.equal(await visibleElbowGroup.count(),1);
+  assert.equal(await visibleElbowGroup.getAttribute('id'),'elbow-medial');
   for (const [pattern, diagrams] of [['medial-normal',1],['medial',1],['medial-partial',1],['ucl-partial',2]]) {
    const choice = page.locator(`[data-pattern-id="${pattern}"]`);
    await choice.click();
    assert.equal(await choice.getAttribute('aria-pressed'),'true');
    assert.equal(await elbowGallery.locator('img').count(),2);
-   await elbowGallery.locator('img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+   await decodeElbowPhotos();
    assert.equal(await elbowFigure.locator('svg').count(),diagrams);
    assert.doesNotMatch(await elbowFigure.innerText(),/\b(?:UCL|LUCL|RCL|PLRI)\b/);
    assert(await page.getByRole('heading',{name:'На рутинной 1,5 Т'}).isVisible());
@@ -114,8 +135,11 @@ try{
   await page.getByText('Кадр 18 / 32',{exact:true}).waitFor();
   await page.getByRole('link',{name:'Медиальный отдел · МРТ и схемы ↗'}).click();
   await page.locator('[data-pattern-id="medial-normal"][aria-pressed="true"]').waitFor();
+  assert.equal(await elbowGroup.inputValue(),'elbow-medial');
+  await elbowGroup.selectOption('elbow-posterior');
   await page.locator('[data-pattern-id="triceps-partial"]').click();
-  assert.equal(await elbowGallery.isVisible(),false);
+  assert.equal(await elbowGallery.locator('img').count(),1);
+  await decodeElbowPhotos();
   assert(await elbowFigure.locator('svg').isVisible());
   await page.locator('#tab3').click();
   assert(await page.locator('#panel3 .copy').first().isVisible());
