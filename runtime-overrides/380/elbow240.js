@@ -5,14 +5,17 @@ import {anteriorCases, posteriorCases} from './elbow-tendons.js';
 
 import {traumaCases, traumaSources} from './elbow-trauma.js';
 import {traumaFigures} from './elbow-trauma-diagrams.js';
+import {neuropathyCases, synovialCases, nervesSynoviumSources} from './elbow-nerves-synovium.js';
+import {nervesSynoviumFigures} from './elbow-nerves-synovium-diagrams.js';
 
-const comparisons = {...lateralCases, ...medialCases, ...anteriorCases, ...posteriorCases, ...traumaCases};
-const figures = {...existingFigures, ...traumaFigures};
+const newPatterns = {...traumaCases, ...neuropathyCases, ...synovialCases};
+const comparisons = {...lateralCases, ...medialCases, ...anteriorCases, ...posteriorCases, ...newPatterns};
+const figures = {...existingFigures, ...traumaFigures, ...nervesSynoviumFigures};
 
 const m=modules[document.body.dataset.clinical],app=document.querySelector('#app');
 // The published search index also uses numeric pattern positions.
 const existingPatternIds = new Set(m.patterns.map(pattern => pattern.figure));
-const patterns = [...m.patterns, ...Object.entries(traumaCases)
+const patterns = [...m.patterns, ...Object.entries(newPatterns)
   .filter(([id]) => !existingPatternIds.has(id))
   .map(([figure, entry]) => ({figure, label: entry.title}))];
 const h=(tag,content,cls)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el};
@@ -61,7 +64,7 @@ function choose(pattern) {
     }
   }
   for (const [id, key] of [['patternSigns','signs'], ['patternKey','key'], ['patternTrap','trap']]) {
-    document.getElementById(id).textContent = traumaCases[pattern.figure]?.[key] ?? pattern[key];
+    document.getElementById(id).textContent = newPatterns[pattern.figure]?.[key] ?? pattern[key];
   }
   (comparison ? article : description).prepend(title);
   title.textContent = comparison?.title ?? pattern.label;
@@ -85,6 +88,8 @@ const groups = [
   ['elbow-posterior', 'Задний отдел', Object.keys(posteriorCases)],
   ['elbow-anterior', 'Передний отдел', Object.keys(anteriorCases)],
   ['elbow-trauma', 'Травмы, кости и хрящ', Object.keys(traumaCases)],
+  ['elbow-neuropathy', 'Нервы и денервация', Object.keys(neuropathyCases)],
+  ['elbow-synovium', 'Синовия и артриты', Object.keys(synovialCases)],
   ['elbow-other', 'Другие области и повреждения', patterns.filter(p => !Object.hasOwn(comparisons, p.figure)).map(p => p.figure)],
 ];
 const regionLinks = h('div', undefined, 'elbow-region-links');
@@ -127,7 +132,7 @@ panels[3].append(h('p','Заготовки требуют заполнения, 
 m.templates.forEach(([title,text])=>{const c=h('article',undefined,'card');c.append(h('h2',title),h('div',text,'example'));const b=h('button','Копировать','copy');b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch{}if(!ok){const a=h('textarea',undefined,'fallback');a.value=text;c.append(a);a.focus();a.select();try{ok=document.execCommand('copy')}catch{}if(ok)a.remove();else a.setAttribute('aria-label','Текст для ручного копирования')}document.querySelector('#copyStatus').textContent=ok?'Скопировано. Заполните и проверьте текст.':'Выделите текст и скопируйте вручную.'};c.append(b);panels[3].append(c)});
 const status=h('p','','status');status.id='copyStatus';status.setAttribute('role','status');panels[3].append(status);const checks=h('article',undefined,'card');checks.append(h('h2','Перед завершением'));m.checklist.forEach(t=>{const l=h('label',undefined,'check'),input=h('input');input.type='checkbox';l.append(input,document.createTextNode(t));checks.append(l)});panels[3].append(checks);
 panels[4].append(h('h2','Анатомия и связанные разделы'),h('p','Реальный МР-атлас и дополнительные справочники доступны по ссылкам.'));m.models.forEach(([title,url])=>{const a=h('a',title+' →','modelLink');a.href=url;panels[4].append(a)});
-panels[5].append(h('h2','Источники и границы'),h('p','Содержание четырёх отделов и раздела травмы обновлено 02.12.2026. Независимая врачебная валидация не выполнена. Основной профиль — нативные структуры; послеоперационные изменения требуют соответствующего отдельного алгоритма. Исторические классификации и технические рекомендации датированы ниже.'));m.sources.forEach(s=>{const a=h('a',s.name+' ↗','sourceLink');a.href=s.url;a.target='_blank';a.rel='noopener';panels[5].append(a)});for (const [label, url] of traumaSources) {
+panels[5].append(h('h2','Источники и границы'),h('p','Содержание клинического раздела локтя обновлено 02.12.2026. Независимая врачебная валидация не выполнена. Основной профиль — нативные структуры; послеоперационные изменения требуют соответствующего отдельного алгоритма. Исторические классификации и технические рекомендации датированы ниже.'));m.sources.forEach(s=>{const a=h('a',s.name+' ↗','sourceLink');a.href=s.url;a.target='_blank';a.rel='noopener';panels[5].append(a)});for (const [label, url] of [...traumaSources, ...nervesSynoviumSources]) {
   const link = h('a', label + ' ↗', 'sourceLink');
   link.href = url;
   link.target = '_blank';
