@@ -1,7 +1,6 @@
 name: Publish current signed MRIAtlas
 on:
-  push:
-    branches: ['release/atlas-3.89-run']
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency:
@@ -14,11 +13,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      ATLAS_RELEASE_COMMIT: 5a217876a23795e445ca1b7e9a6e5f89b644785a
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.ATLAS_RELEASE_COMMIT }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -54,7 +50,7 @@ jobs:
             echo 'Release already exists; refusing to overwrite a published APK.' >&2
             exit 1
           fi
-          gh release create "$tag" "build/MRIAtlas-${ATLAS_VERSION}.apk" --target "$ATLAS_RELEASE_COMMIT" --title "MRIAtlas ${ATLAS_VERSION}" --notes-file review/release-current.md --latest
+          gh release create "$tag" "build/MRIAtlas-${ATLAS_VERSION}.apk" --target "$GITHUB_SHA" --title "MRIAtlas ${ATLAS_VERSION}" --notes-file review/release-current.md --latest
           mkdir -p build/download-verification
           gh release download "$tag" --pattern "MRIAtlas-${ATLAS_VERSION}.apk" --dir build/download-verification
           cmp "build/MRIAtlas-${ATLAS_VERSION}.apk" "build/download-verification/MRIAtlas-${ATLAS_VERSION}.apk"
