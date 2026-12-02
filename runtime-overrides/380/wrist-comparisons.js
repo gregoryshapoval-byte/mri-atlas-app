@@ -1,3 +1,4 @@
+import {boneJointPhotos,boneJointComparisons} from './wrist-bone-joint.js';
 import {softPhotos,softComparisons} from './wrist-soft-tissues.js';
 import {softTissueLegends} from './wrist-soft-tissue-diagrams.js';
 import {comparisonDiagram} from './wrist-comparison-diagrams.js';
@@ -7,6 +8,18 @@ const cerezal = 'https://doi.org/10.1186/s13244-026-02356-8';
 const gote = 'https://doi.org/10.1007/s00330-025-11656-4';
 const ng = 'https://doi.org/10.21037/qims.2017.07.01';
 const photoSizes = {
+  'kienbock.jpg':[1544,1420],
+  'triquetral.jpg':[1545,898],
+  'carpal-cartilage.jpg':[1541,851],
+  'scaphoid-occult.webp':[430,452],
+  'scaphoid-viability.webp':[1200,446],
+  'hamate.webp':[1400,380],
+  'wrist-slac.webp':[1200,539],
+  'wrist-snac.webp':[1200,393],
+  'effusion-synovitis.webp':[1002,1114],
+  'radiocarpal-synovitis.webp':[950,680],
+  'carpal-erosions.webp':[880,386],
+  'ulnocarpal-cyst.webp':[902,966],
   'de-quervain-septum.jpg':[800,600],
   'proximal-intersection.webp':[544,358],
   'ulnar-denervation.webp':[517,673],
@@ -49,6 +62,7 @@ const image = (name,title,method,sign,author,source,panel)=>({name,title,method,
 
 export const extraPhotos = {
   ...softPhotos,
+  ...boneJointPhotos,
   'lt-disruption':image('lt-disruption.jpeg','Разрыв полулунно-трёхгранной связки',
     arthrogram+' · корональная T1',
     'Два пациента. Слева тонкий дефект без тракции, справа дефект растянут контрастом при тракции. Стрелки указывают на место разрыва.',
@@ -131,6 +145,7 @@ const degeneration = 'На рутинной 1,5 Т выраженные субх
 
 export const comparisons = {
   ...softComparisons,
+  ...boneJointComparisons,
   normal:{photos:['normal','recess','styloid'],diagram:['disc','normal','recess','styloid'],
     visibility:'Проследите сохранные волокна у кармана и промежуточный сигнал между двумя локтевыми прикреплениями. Уточняйте видимость тонких деталей на соседних срезах.',
     report:'Диск и оба локтевых прикрепления прослеживаются. Жидкость в предшиловидном кармане лежит вне волокон связки.'},

@@ -1,3 +1,4 @@
+import {boneJointPanel} from './wrist-bone-joint-diagrams.js';
 import {tendonPanel,nervePanel,ganglionPanel} from './wrist-soft-tissue-diagrams.js';
 
 const bone = '#526a7c';
@@ -69,7 +70,7 @@ function alignmentPanel(variant) {
     ${label(49,104,'Ладонь')}${label(161,104,'Тыл')}`;
 }
 
-const makers = {disc:discPanel,attachment:attachmentPanel,ligaments:ligamentsPanel,alignment:alignmentPanel,tendon:tendonPanel,nerve:nervePanel,ganglion:ganglionPanel};
+const makers = {disc:discPanel,attachment:attachmentPanel,ligaments:ligamentsPanel,alignment:alignmentPanel,tendon:tendonPanel,nerve:nervePanel,ganglion:ganglionPanel,'bone-joint':boneJointPanel};
 
 export function comparisonDiagram(type, variants) {
   const width = 216*variants.length;

@@ -33,6 +33,15 @@ for (const [query,target] of [
  ['компрессия срединного нерва','wrist-clinical.html#carpal-tunnel'],
  ['дистальный синдром перекреста','wrist-clinical.html#intersection-distal'],
  ['внутрикостный ганглион','wrist-clinical.html#intraosseous-ganglion'],
+ ['скрытый перелом ладьевидной','wrist-clinical.html#scaphoid-occult'],
+ ['перелом трехгранной кости','wrist-clinical.html#triquetral-fracture'],
+ ['перелом крючка','wrist-clinical.html#hamate-hook-fracture'],
+ ['Kienböck','wrist-clinical.html#kienbock'],
+ ['локтезапястная импакция','wrist-clinical.html#ulnocarpal-impaction'],
+ ['SLAC','wrist-clinical.html#wrist-slac'],
+ ['SNAC','wrist-clinical.html#wrist-snac'],
+ ['синовит запястья','wrist-clinical.html#wrist-synovitis'],
+ ['субхондральная киста запястья','wrist-clinical.html#wrist-erosions'],
 ]) assert.equal(search(indexed,query)[0]?.url,target,query);
 for(const [query,target]of [['PI-RR','prostate-recurrence.html'],['pirr','prostate-recurrence.html'],['пи рр','prostate-recurrence.html'],['SMART','perianal-cases.html#smart2024'],['смарт','perianal-cases.html#smart2024'],['SMART 2024','perianal-cases.html#smart2024'],['RIFIL','perianal-cases.html#smart-rifil'],['рифил','perianal-cases.html#smart-rifil'],['HOPE','perianal-cases.html#smart-hope'],['хоуп','perianal-cases.html#smart-hope'],['высота пересечения наружного сфинктера','perianal-cases.html#smart-hope']]){
  assert.equal(search(indexed,query)[0]?.url,target,query);assert.equal(search(indexed,query,'module')[0]?.url,target,'Module filter '+query);

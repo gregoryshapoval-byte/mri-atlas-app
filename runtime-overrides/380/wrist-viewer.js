@@ -85,7 +85,9 @@ export function mountWristLandmarks(layer) {
     ['Разгибатели','extensor-compartments'],
     ['Карпальный канал','carpal-tunnel'],
     ['Канал Гийона','guyon-canal'],
-    ['Ганглии','dorsal-ganglion']
+    ['Ганглии','dorsal-ganglion'],
+    ['Переломы и хрящ','scaphoid-occult'],
+    ['Синовия и артриты','wrist-synovitis']
   ];
   for (const [title,id] of topics) {
     const link = document.createElement('a');

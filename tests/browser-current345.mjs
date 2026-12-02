@@ -305,6 +305,35 @@ try{
    assert(await page.locator('#sources').isVisible());
    assert.equal(await page.locator('#app a[href^="https:"]').count(),0);
   }
+  await page.goto(origin+'/assets/wrist-clinical.html#scaphoid-occult');
+  const wristBoneCases = [
+   ['scaphoid-occult',2],['scaphoid-nonunion',2],['triquetral-fracture',2],['hamate-hook-fracture',2],
+   ['kienbock',2],['ulnocarpal-impaction',3],['wrist-cartilage',1],['wrist-slac',2],['wrist-snac',2]
+  ];
+  for (const [group,entries] of [
+   ['bones-cartilage',wristBoneCases],['inflammation',[['wrist-synovitis',2],['wrist-erosions',2]]]
+  ]) {
+   await wristGroup.selectOption(group);
+   for (const [id,count] of entries) {
+    await page.locator('[data-wrist-case="'+id+'"]').click();
+    await page.waitForURL('**/wrist-clinical.html#'+id);
+    assert.equal(await wristPhotos.count(),count,id);
+    await wristPhotos.evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+    assert.equal(await page.locator('#patternFigure svg').count(),2,id);
+    assert(await page.locator('#wrist-case-photos').evaluate(photos=>
+     Boolean(photos.compareDocumentPosition(document.getElementById('patternFigure')) & Node.DOCUMENT_POSITION_FOLLOWING)));
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,id);
+    assert.equal(await page.locator('#app a[href^="http:"] , #app a[href^="https:"]').count(),0,id);
+    await page.getByRole('button',{name:'К выбору примера ↑'}).click();
+   }
+  }
+  await page.locator('.wrist-comparison-notes a[href="#wrist-synovitis"]').click();
+  await page.waitForURL('**/wrist-clinical.html#wrist-synovitis');
+  await page.getByRole('link',{name:'Открыть контрольный МР-срез нормы →'}).click();
+  await page.getByText('Кадр 6 / 24',{exact:true}).waitFor();
+  await wristOverlay.locator('g[data-structure="1126"] circle').first().waitFor();
+  await page.getByRole('link',{name:'Вернуться к клиническому примеру'}).click();
+  await page.waitForURL('**/wrist-clinical.html#wrist-synovitis');
   await page.goto(origin+'/assets/wrist-clinical.html#ewas');
   assert(await page.locator('#ewas[open]').isVisible());
   await page.locator('#geissler summary').click();

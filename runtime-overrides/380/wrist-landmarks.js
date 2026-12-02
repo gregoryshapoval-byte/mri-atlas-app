@@ -11,6 +11,10 @@ export const wristLandmarks = {
     title:'Лучелоктевые связки и удерживающее влагалище · аксиально',
     series:axial, frame:6, structures:[913001,913002,913007,1106,1126]
   },
+  'distal-radioulnar': {
+    title:'Дистальный лучелоктевой сустав · аксиально',
+    series:axial, frame:6, structures:[1106,1126]
+  },
   'ulnar-sagittal': {
     title:'Локтевые прикрепления комплекса · сагиттально',
     series:sagittal, frame:47, structures:[912706,912707,913007,1126]
@@ -80,7 +84,12 @@ const caseLandmarks = {
   'extensor-compartments':'tendons','de-quervain':'tendons','intersection-proximal':'tendons',
   'intersection-distal':'tendons',ecu:'radioulnar','tendon-tear':'tendons',
   'carpal-tunnel':'median-inlet','guyon-canal':'nerves','dorsal-ganglion':'intercarpal-axial',
-  'volar-ganglion':'radial-volar','intraosseous-ganglion':'alignment'
+  'volar-ganglion':'radial-volar','intraosseous-ganglion':'alignment',
+  'scaphoid-occult':'intercarpal-coronal','scaphoid-nonunion':'intercarpal-coronal',
+  'triquetral-fracture':'ulnotriquetral','hamate-hook-fracture':'guyon-outlet',
+  kienbock:'intercarpal-coronal','ulnocarpal-impaction':'tfcc',
+  'wrist-cartilage':'alignment','wrist-slac':'intercarpal-coronal','wrist-snac':'intercarpal-coronal',
+  'wrist-synovitis':'distal-radioulnar','wrist-erosions':'intercarpal-coronal'
 };
 
 export function wristAnatomyLink(id, landmark = caseLandmarks[id] ?? 'tfcc') {

@@ -42,6 +42,21 @@ const groups = [
     {id:'dorsal-ganglion', label:'Тыльный ганглий'},
     {id:'volar-ganglion', label:'Ладонный ганглий'},
     {id:'intraosseous-ganglion', label:'Внутрикостный ганглий'}
+  ]],
+  ['bones-cartilage', 'Кости и хрящ', [
+    {id:'scaphoid-occult', label:'Скрытый перелом ладьевидной кости'},
+    {id:'scaphoid-nonunion', label:'Несращение ладьевидной кости и проксимальный фрагмент'},
+    {id:'triquetral-fracture', label:'Тыльный перелом трёхгранной кости'},
+    {id:'hamate-hook-fracture', label:'Перелом крючка крючковидной кости'},
+    {id:'kienbock', label:'Болезнь Кинбека или локтезапястная импакция'},
+    {id:'ulnocarpal-impaction', label:'Локтезапястная импакция'},
+    {id:'wrist-cartilage', label:'Хрящ лучезапястного сустава'},
+    {id:'wrist-slac', label:'Артроз после ладьевидно-полулунной диссоциации (SLAC)'},
+    {id:'wrist-snac', label:'Артроз после несращения ладьевидной кости (SNAC)'}
+  ]],
+  ['inflammation', 'Синовия и артриты', [
+    {id:'wrist-synovitis', label:'Выпот и синовит запястья'},
+    {id:'wrist-erosions', label:'Эрозии и субхондральные кисты'}
   ]]
 ];
 
@@ -82,7 +97,7 @@ caseView.append(clinicalNotes,anatomy,otherAnatomy);
 
 app.querySelector('h1').textContent = 'Патология запястья';
 const lead = app.querySelector('.lead');
-lead.textContent = 'Треугольный фиброзно-хрящевой комплекс (ТФХК, TFCC), межкостные связки, сухожилия, нервы и ганглии.';
+lead.textContent = 'Треугольный фиброзно-хрящевой комплекс (ТФХК, TFCC), межкостные связки, сухожилия, нервы, ганглии, кости, хрящ и синовия.';
 const diagnostic = document.createElement('details');
 const diagnosticHeading = document.createElement('summary');
 diagnosticHeading.textContent = 'Диагностические ориентиры';
@@ -164,6 +179,13 @@ function showCase(item, move = false) {
     anatomy.textContent = 'Открыть вход канала с метками →';
     otherAnatomy.textContent = 'Открыть выход канала с метками →';
     otherAnatomy.href = wristAnatomyLink(item.id,distalNerve);
+  }
+  for (const id of comparison?.related ?? []) {
+    const link = document.createElement('a');
+    link.className = 'modelLink';
+    link.href = '#'+id;
+    link.textContent = cases.get(id).label+' →';
+    clinicalNotes.append(link);
   }
   choices.replaceChildren();
   for (const candidate of cases.values()) {
