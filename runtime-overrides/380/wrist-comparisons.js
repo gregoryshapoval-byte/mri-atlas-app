@@ -3,10 +3,12 @@ import {comparisonDiagram} from './wrist-comparison-diagrams.js';
 const bour = 'https://doi.org/10.1007/s00256-026-05219-x';
 const cerezal = 'https://doi.org/10.1186/s13244-026-02356-8';
 const gote = 'https://doi.org/10.1007/s00330-025-11656-4';
-const ng = 'https://qims.amegroups.org/article/view/16213/html#figure11';
-const license = 'https://creativecommons.org/licenses/by/4.0/';
+const ng = 'https://doi.org/10.21037/qims.2017.07.01';
 const photoSizes = {
   'complete-ulnar.webp':[271,293],
+  'degenerative-impaction.webp':[822,271],
+  'lt-disruption.jpeg':[1996,1144],
+  'volar-tilt-radiographs.jpeg':[852,385],
   'deep-bursa.webp':[405,489],
   'distal-avulsion.png':[1000,840],
   'dorsal-capsule.webp':[371,363],
@@ -29,6 +31,24 @@ const highRes = 'Нативная МРТ 3 Т · трёхмерная серия
 const image = (name,title,method,sign,author,source,panel)=>({name,title,method,sign,author,source,panel});
 
 export const extraPhotos = {
+  'lt-disruption':image('lt-disruption.jpeg','Разрыв полулунно-трёхгранной связки',
+    arthrogram+' · корональная T1',
+    'Два пациента. Слева тонкий дефект без тракции, справа дефект растянут контрастом при тракции. Стрелки указывают на место разрыва.',
+    'Dallaudière и соавт., 2016, рис. 3','https://doi.org/10.5334/jbr-btr.918','Фигура из публикации'),
+  'volar-tilt-radiographs':{
+    ...image('volar-tilt-radiographs.jpeg','Статический ладонный наклон полулунной кости',
+      'Рентгенография · прямая и боковая проекции',
+      'На прямом снимке видна ступенька на уровне полулунно-трёхгранного сочленения. На боковом показан ладонный наклон. Жёлтым измерен ладьевидно-полулунный угол, красным лучеполулунный, синим головчато-полулунный.',
+      'Panagopoulos, Allom и Compson, 2013, рис. 1','https://doi.org/10.4172/2168-9784.1000129','Фигура из публикации'),
+    licenseLabel:'CC BY, версия в публикации не указана'
+  },
+  'degenerative-impaction':{
+    ...image('degenerative-impaction.webp','Дегенеративный разрыв при локтезапястной импакции',
+      'Нативная МРТ · три корональные серии',
+      'Стрелки показывают отёк и склероз полулунной кости. Наконечник отмечает дегенеративный разрыв диска. Состояние полулунно-трёхгранной связки и критерии полного 2D или 2E по этой фигуре оценить нельзя.',
+      'Watanabe и соавт., 2010, рис. 10','https://doi.org/10.1007/s00256-009-0842-3','Фигура переведена в формат WebP'),
+    license:'https://creativecommons.org/licenses/by-nc/2.0/',licenseLabel:'CC BY-NC 2.0'
+  },
   'distal-avulsion':{
     ...image('distal-avulsion.png','Дистальные локтезапястные повреждения',native+' · корональные срезы B–D',
       'B — внутрисвязочный частичный дефект локтево-трёхгранной связки, C — локтево-полулунной, D — отрывной костный фрагмент у прикрепления к трёхгранной кости. L — полулунная кость, T — трёхгранная.',
@@ -90,11 +110,6 @@ const discBaseline = ['normal'];
 const deep = 'Фовеальный и поверхностный компоненты тонкие. Оценивайте их отдельно в корональной и аксиальной плоскостях. Если результат нативной МРТ сомнителен, а находка изменит тактику, обсуждают прямую МР-артрографию.';
 const intrinsic = 'Тонкий или частичный дефект легко пропустить. Прослеживайте пучок на соседних срезах, по возможности в двух плоскостях. При сохраняющемся клиническом подозрении учитывайте возможности прямой МР-артрографии.';
 const degeneration = 'На рутинной 1,5 Т выраженные субхондральные изменения заметнее мелкого хрящевого дефекта. Диск, хрящ и полулунно-трёхгранную связку оценивайте по отдельности.';
-const sources = {
-  ssr:'https://pubmed.ncbi.nlm.nih.gov/37566148/',
-  druj:'https://pubmed.ncbi.nlm.nih.gov/37191922/',
-  sl:'https://pubmed.ncbi.nlm.nih.gov/34100996/'
-};
 
 export const comparisons = {
   normal:{photos:['normal','recess','styloid'],diagram:['disc','normal','recess','styloid'],
@@ -106,16 +121,15 @@ export const comparisons = {
     visibility:'Крупная жидкостная щель через диск обычно видна лучше тонкого периферического отрыва. Оцените истончение диска и сопряжённые изменения хряща и субхондральной кости.',
     report:'Перфорация центральной части диска. Отдельно укажите толщину диска, состояние хряща и локализацию субхондральных изменений.'},
   'ulnar-attachment':{photos:['styloid','fovea','complete-ulnar'],diagram:['disc','styloid','fovea','both'],
-    visibility:deep,report:'Укажите повреждение поверхностного, глубокого или обоих локтевых прикреплений, полноту дефекта и сопутствующий отрывной перелом, если он имеется.',links:[['Рекомендации по прямой МР-артрографии',sources.ssr]]},
+    visibility:deep,report:'Укажите повреждение поверхностного, глубокого или обоих локтевых прикреплений, полноту дефекта и сопутствующий отрывной перелом, если он имеется.'},
   styloid:{photos:['styloid','recess'],diagram:['disc','styloid','recess'],
     visibility:deep,report:'Частичный дефект у шиловидного прикрепления. Глубокие фовеальные волокна [сохранены / повреждены / оценка ограничена].'},
   fovea:{photos:['fovea','dr-axial','dorsal-capsule'],diagram:['disc','normal','fovea'],
     visibility:deep+' Тыльная позиция головки зависит от ротации. При подозрении на нестабильность дистального лучелоктевого сустава вопрос решают по клиническим данным и при необходимости КТ в нейтральной ротации, пронации и супинации.',
-    report:'Отрыв глубокого фовеального прикрепления. Укажите состояние поверхностного компонента и конгруэнтность дистального лучелоктевого сустава в положении исследования.',links:[['Консенсус по дистальному лучелоктевому суставу',sources.druj]]},
+    report:'Отрыв глубокого фовеального прикрепления. Укажите состояние поверхностного компонента и конгруэнтность дистального лучелоктевого сустава в положении исследования.'},
   'palmer-1c':{photos:['bursa','distal-avulsion'],diagram:['attachment','bursa','avulsion'],
     visibility:'Сопоставьте корональные и сагиттальные срезы. Костный отрыв и отёк выраженнее тонкого дефекта волокон. Оценивайте локтево-полулунную и локтево-трёхгранную связки у их дистальных прикреплений.',
-    report:'Дистальное повреждение ладонной [указать связку] у прикрепления к [указать кость], с [указать степень дефекта и наличие костного фрагмента].',
-    links:[['Корональные примеры дистального повреждения · Ng и соавт., рис. 11',ng]]},
+    report:'Дистальное повреждение ладонной [указать связку] у прикрепления к [указать кость], с [указать степень дефекта и наличие костного фрагмента].'},
   split:{photos:['bursa','split'],diagram:['attachment','bursa','split'],
     visibility:'Продольная щель может теряться на стандартных срезах. Проследите её вдоль волокон. Нормальная сумка имеет локальное расположение глубже непрерывного прикрепления.',
     report:'Продольный дефект волокон ладонной локтево-трёхгранной связки. Отдельно оцените дистальное прикрепление.'},
@@ -130,31 +144,27 @@ export const comparisons = {
     scope:'На МР-кадре иллюстрированы истончение без перфорации и субхондральные изменения при импакции.'},
   'palmer-2c':{photos:['impaction-wear','mixed-disc'],diagram:['disc','cartilage','impaction'],visibility:degeneration,
     report:'Дегенеративная перфорация диска с хондропатией. Оцените локтевой край полулунной, трёхгранную кость и головку локтевой.'},
-  'palmer-2d':{photos:['mixed-disc'],diagram:['disc','impaction','intercarpal'],visibility:degeneration,
+  'palmer-2d':{photos:['degenerative-impaction','lt-disruption'],diagram:['disc','impaction','intercarpal'],visibility:degeneration,
     report:'Перфорация диска и локтезапястная хондропатия сочетаются с перфорацией полулунно-трёхгранной связки.',
-    scope:'МР-кадр показывает дегенеративную перфорацию в другом сочетанном случае. Добавочный критерий 2D показан на схеме.',
-    links:[['Опубликованный случай 2D · Cerezal и соавт., рис. 5', 'https://doi.org/10.1148/radiographics.22.1.g02ja01105']]},
-  'palmer-2e':{photos:['mixed-disc'],diagram:['disc','intercarpal','arthrosis'],visibility:degeneration,
+    scope:'Два разных клинических примера: дегенеративный разрыв при импакции и разрыв полулунно-трёхгранной связки. Сочетание находок для 2D показано на схеме.'},
+  'palmer-2e':{photos:['degenerative-impaction','mixed-disc'],diagram:['disc','intercarpal','arthrosis'],visibility:degeneration,
     report:'Дегенеративная перфорация диска, перфорация полулунно-трёхгранной связки и признаки локтезапястного артроза. Укажите вовлечённые поверхности.',
-    scope:'МР-кадр иллюстрирует компонент перфорации. Полный паттерн 2E показан на схеме.',
-    links:[['Критерии дегенеративных типов · Mespreuve и Waked','https://link.springer.com/chapter/10.1007/978-3-031-63973-9_9']]},
+    scope:'Два разных клинических примера показывают компоненты дегенеративного поражения. Совокупность критериев 2E, включая локтезапястный артроз, показана на схеме.'},
   'sl-normal':{photos:['sl-normal','sl-dorsal-intact'],diagram:['ligaments','intact'],visibility:intrinsic,
     report:'Тыльный и ладонный пучки, мембранозная часть и ширина интервала описываются отдельно.'},
   'sl-tear':{photos:['sl-normal','sl-tear'],diagram:['ligaments','intact','membrane'],visibility:intrinsic,
     report:'Дефект мембранозной части ладьевидно-полулунной связки. Состояние тыльного и ладонного пучков оценивается по аксиальным срезам.'},
   'sl-dorsal':{photos:['sl-dorsal-intact','sl-dorsal-subtle','sl-dorsal-disrupted'],diagram:['ligaments','intact','partial','dorsal'],
     visibility:intrinsic,report:'Дефект тыльного пучка [частичный / на всю толщину]. Укажите состояние ладонного пучка, мембранозной части, вторичных стабилизаторов и карпальное выравнивание.',
-    scope:'Три разных пациента. Протяжённость дефекта оценивается по серии, а в примере тонкого повреждения особенно важны реконструкции.',
-    links:[['Консенсус по ладьевидно-полулунной нестабильности',sources.sl]]},
-  'lt-ligament':{photos:['lt-volar-normal','lt-visi'],diagram:['ligaments','intact','volar'],
-    scope:'Встроен кадр нормы. Многоплоскостный пример повреждения доступен по ссылке на оригинальную серию.',
+    scope:'Три разных пациента. Протяжённость дефекта оценивается по серии, а в примере тонкого повреждения особенно важны реконструкции.'},
+  'lt-ligament':{photos:['lt-volar-normal','lt-disruption'],diagram:['ligaments','intact','volar'],
+    scope:'Нормальный ладонный пучок на аксиальном кадре и два корональных случая разрыва. Для локализации по пучкам сопоставляют аксиальные и корональные срезы.',
     visibility:intrinsic,report:'Повреждение [ладонного / тыльного / мембранозного] компонента. Укажите карпальное выравнивание и состояние вторичных стабилизаторов.'},
-  'sl-disi':{photos:['sl-tilt','secondary-stabilizer','sl-disi'],diagram:['alignment','neutral','dorsal'],
+  'sl-disi':{photos:['sl-tilt','secondary-stabilizer'],diagram:['alignment','neutral','dorsal'],
     visibility:'Выраженный статический наклон виден на подходящем срединном сагиттальном срезе. Оцените оси лучевой, полулунной и головчатой костей. Для оценки динамической нестабильности используют нагрузочные рентгенограммы или динамическую рентгеноскопию.',
-    report:'Тыльный наклон полулунной кости и [описать межкостные связки, расширение интервала и вторичные стабилизаторы].',
-    links:[['Консенсус по ладьевидно-полулунной нестабильности',sources.sl]]},
-  'lt-visi':{photos:['lt-volar-normal','lt-visi'],diagram:['alignment','neutral','volar'],
-    scope:'Встроен кадр ладонного пучка в норме. Патологическая серия с ладонным наклоном открывается по ссылке.',
+    report:'Тыльный наклон полулунной кости и [описать межкостные связки, расширение интервала и вторичные стабилизаторы].'},
+  'lt-visi':{photos:['volar-tilt-radiographs','lt-disruption'],diagram:['alignment','neutral','volar'],
+    scope:'Ладонный наклон показан на боковой рентгенограмме. Разрыв связки показан на МР-артрограммах других пациентов.',
     visibility:'На подходящем срединном сагиттальном срезе оцените оси лучевой, полулунной и головчатой костей. Ладонный наклон требует оценки ладонного пучка и вторичных стабилизаторов. При необходимости количественного измерения используйте строго боковую рентгенограмму.',
     report:'Ладонный наклон полулунной кости и [указать состояние полулунно-трёхгранной связки и вторичных стабилизаторов].'}
 };
@@ -165,28 +175,36 @@ function textNode(tag,text) {
   return node;
 }
 
+export function wristPhotoButton(photo) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'wrist-photo-button';
+  button.setAttribute('aria-label','Увеличить изображение · '+photo.alt);
+  button.append(photo);
+  button.onclick = ()=>{
+    const dialog = document.getElementById('wrist-image-zoom');
+    dialog.querySelector('h2').textContent = photo.alt;
+    const image = dialog.querySelector('img');
+    image.src = photo.src;
+    image.alt = photo.alt;
+    dialog.showModal();
+    dialog.addEventListener('close',()=>button.focus(),{once:true});
+  };
+  return button;
+}
+
 export function buildPhoto(entry) {
   const card = document.createElement('article');
   const figure = document.createElement('figure');
-  const open = document.createElement('a');
   const photo = document.createElement('img');
-  photo.src = open.href = 'wrist-comparisons/'+entry.name;
+  photo.src = 'wrist-comparisons/'+entry.name;
   photo.alt = entry.title;
   [photo.width,photo.height] = photoSizes[entry.name];
-  open.setAttribute('aria-label','Открыть снимок крупнее · '+entry.title);
-  open.append(photo);
   const caption = document.createElement('figcaption');
   caption.append(textNode('strong',entry.method),textNode('p',entry.sign));
-  const cite = textNode('a',entry.author);
-  cite.href = entry.source;
-  cite.target = '_blank';
-  cite.rel = 'noopener';
-  const reuse = textNode('a',entry.licenseLabel ?? 'CC BY 4.0');
-  reuse.href = entry.license ?? license;
-  reuse.target = '_blank';
-  reuse.rel = 'noopener';
-  caption.append(cite,' · ',reuse,' · '+entry.panel);
-  figure.append(open,caption);
+  const cite = entry.source.replace('https://doi.org/','DOI ');
+  caption.append(textNode('small',entry.author+' · '+cite+' · '+(entry.licenseLabel ?? 'CC BY 4.0')+' · '+entry.panel));
+  figure.append(wristPhotoButton(photo),caption);
   card.append(textNode('h3',entry.title),figure);
   return card;
 }
@@ -221,11 +239,4 @@ export function renderComparison(item,diagram,notes) {
   if (item.scope) notes.append(textNode('p',item.scope));
   notes.append(textNode('h3','На рутинной 1,5 Т'),textNode('p',item.visibility),
     textNode('h3','Вариант описания'),textNode('p',item.report));
-  for (const [title,url] of item.links ?? []) {
-    const link = textNode('a',title+' ↗');
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener';
-    notes.append(link);
-  }
 }

@@ -249,20 +249,31 @@ try{
    for (const [name,photos,schemes] of [
     ['normal',3,3], ['recess',2,2], ['central',2,2], ['ulnar-attachment',3,3],
     ['palmer-1c',2,2], ['palmer-1d',2,2], ['split',2,2],
-    ['palmer-2a',2,2], ['palmer-2b',1,2], ['palmer-2c',2,2], ['palmer-2d',1,2], ['palmer-2e',1,2],
-    ['sl-dorsal',3,3], ['sl-disi',2,2], ['lt-visi',1,2]
+    ['palmer-2a',2,2], ['palmer-2b',1,2], ['palmer-2c',2,2], ['palmer-2d',2,2], ['palmer-2e',2,2],
+    ['sl-dorsal',3,3], ['sl-disi',2,2], ['lt-visi',2,2]
    ]) {
     await page.goto(origin+'/assets/wrist-clinical.html#'+name);
     await page.locator('[data-wrist-case="'+name+'"][aria-pressed=true]').waitFor();
     assert.equal(await wristPhotos.count(),photos,name);
+    assert.equal(await page.locator('#app a[href^="https:"]').count(),0,name);
     await wristPhotos.evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
     assert.equal(await page.locator('#patternFigure svg').count(),schemes,name);
     assert(await page.getByRole('heading',{name:'На рутинной 1,5 Т'}).isVisible());
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,name);
    }
+   assert.equal(await wristPhotos.first().getAttribute('src'),'wrist-comparisons/volar-tilt-radiographs.jpeg');
+   const imageButton = page.getByRole('button',{name:/Увеличить изображение/}).first();
+   await imageButton.click();
+   const imageDialog = page.locator('#wrist-image-zoom[open]');
+   await imageDialog.locator('img').evaluate(image=>image.decode());
+   await imageDialog.getByRole('button',{name:'Закрыть'}).click();
+   assert(await imageButton.evaluate(button=>button===document.activeElement));
    await page.getByRole('button',{name:'Увеличить схему сравнения'}).last().click();
    await page.locator('#zoom[open] svg').waitFor();
    await page.locator('#closeZoom').click();
+   await page.goto(origin+'/assets/wrist-clinical.html#sources');
+   assert(await page.locator('#sources').isVisible());
+   assert.equal(await page.locator('#app a[href^="https:"]').count(),0);
   }
   await page.goto(origin+'/assets/wrist-clinical.html#ewas');
   assert(await page.locator('#ewas[open]').isVisible());

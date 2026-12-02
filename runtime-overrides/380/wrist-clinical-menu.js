@@ -1,5 +1,5 @@
 import {wristAnatomyLink} from './wrist-landmarks.js';
-import {buildPhoto,comparisons,extraPhotos,renderComparison} from './wrist-comparisons.js';
+import {buildPhoto,comparisons,extraPhotos,renderComparison,wristPhotoButton} from './wrist-comparisons.js';
 
 const groups = [
   ['tfcc', 'Треугольный фиброзно-хрящевой комплекс (ТФХК)', [
@@ -22,9 +22,9 @@ const groups = [
     {id:'sl-tear', pattern:10, label:'Ладьевидно-полулунная связка · норма и дефект', photos:['sl-normal','sl-tear']},
     {id:'sl-normal', pattern:10, label:'Мембранозная часть в норме', photos:['sl-normal']},
     {id:'sl-dorsal', pattern:10, label:'Тыльный пучок · норма и разрывы'},
-    {id:'sl-disi', pattern:10, label:'Разрыв с тыльным наклоном полулунной кости', photos:['sl-disi']},
+    {id:'sl-disi', pattern:10, label:'Разрыв с тыльным наклоном полулунной кости'},
     {id:'lt-ligament', pattern:11, label:'Полулунно-трёхгранная связка'},
-    {id:'lt-visi', pattern:11, label:'Разрыв с ладонным наклоном полулунной кости', photos:['lt-visi']}
+    {id:'lt-visi', pattern:11, label:'Разрыв с ладонным наклоном полулунной кости'}
   ]],
   ['tendons', 'Сухожилия', [
     {id:'de-quervain', pattern:12, label:'Теносиновит де Кервена'},
@@ -86,6 +86,12 @@ classifications.querySelector(':scope > .card:first-child')?.remove();
 classifications.prepend(...['palmer','atzei','intrinsic'].map(id => material.querySelector('#'+id)));
 document.getElementById('panel3').append(material.querySelector('#report'));
 document.getElementById('panel5').append(material.querySelector('#sources'));
+for (const link of app.querySelectorAll('a[href^="http:"] , a[href^="https:"]')) {
+  const credit = document.createElement('span');
+  credit.className = link.className;
+  credit.textContent = link.textContent.replace(/\s*↗$/,'');
+  link.replaceWith(credit);
+}
 const anatomyLink = document.querySelector('#panel4 a[href="wrist-mri.html"]');
 anatomyLink.textContent = 'Нормальная МР-анатомия запястья →';
 const nerveLink = document.querySelector('#panel4 a[href^="tunnel-neuropathies.html"]');
@@ -118,11 +124,18 @@ function showCase(item, move = false) {
   clinicalNotes.hidden = !comparison;
   if (comparison) renderComparison(comparison,figure,clinicalNotes);
   photos.replaceChildren();
-  const examples = (comparison?.photos ?? item.photos ?? []).map(id=>
-    extraPhotos[id] ? buildPhoto(extraPhotos[id]) : photoCases.get(id).cloneNode(true));
+  const examples = (comparison?.photos ?? item.photos ?? []).map(id=>{
+    if (extraPhotos[id]) return buildPhoto(extraPhotos[id]);
+    const card = photoCases.get(id).cloneNode(true);
+    const photo = card.querySelector('img');
+    const anchor = photo.parentElement;
+    const button = wristPhotoButton(photo);
+    anchor.replaceWith(button);
+    return card;
+  });
   photos.hidden = examples.length === 0;
   if (examples.length) {
-    photoHeading.textContent = examples.some(example => example.querySelector('img')) ? 'Реальные МР-снимки' : 'Опубликованная МР-серия';
+    photoHeading.textContent = item.id === 'lt-visi' ? 'МР-артрограммы и рентгенограммы' : 'Реальные МР-снимки';
     photos.append(photoHeading,...examples);
   }
   anatomy.textContent = item.group === 'tfcc' && !['split','palmer-1c'].includes(item.id)
