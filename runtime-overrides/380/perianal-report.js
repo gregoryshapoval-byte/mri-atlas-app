@@ -14,7 +14,12 @@ for (const tab of tabs) {
 
 const select = el('reportExample');
 const examples = new Map(reportExamples);
-for (const [id, example] of reportExamples) select.add(new Option(example.title, id));
+for (const [id, example] of reportExamples) {
+  const option = document.createElement('option');
+  option.value = id;
+  option.textContent = example.title;
+  select.append(option);
+}
 const requested = new URLSearchParams(location.search).get('example');
 if (examples.has(requested)) select.value = requested;
 
