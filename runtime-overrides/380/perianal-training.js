@@ -1,8 +1,9 @@
-import {clinicalFistulaLinks,clinicalCaseUrl} from './perianal-clinical-links.js';
+import {clinicalFistulaLinks,clinicalCaseUrl,fistulaSectionUrl} from './perianal-clinical-links.js';
 import {projectPoint} from './brain-screen-labels.js';
 import {trainingCases} from './perianal-training-models.js';
 
 let selectedVariant;
+let showTrainingOverlay = true;
 const targetForFrame = (series, frame) => selectedVariant?.targets
  .find(target => target.series === series.id && target.annotation === frame.annotation);
 
@@ -32,8 +33,9 @@ export function drawTraining(layer,series,frame,w,h){
  v.trainingBanner.hidden=!model||!layer.on;
  v.el.dataset.trainingCase=model?.key||'';v.el.dataset.trainingTarget=target?.annotation||'';
  if(!model||!layer.on)return;
- v.trainingBanner.textContent=target?'УЧЕБНАЯ СХЕМА НА МРТ НОРМЫ · ≈ '+model.label:'УЧЕБНЫЙ РЕЖИМ · на этом срезе ход не размечен';
- if(!target)return;
+ v.trainingBanner.textContent=!showTrainingOverlay?'МРТ НОРМЫ · учебный ход скрыт':
+  target?'УЧЕБНАЯ СХЕМА НА МРТ НОРМЫ · ≈ '+model.label:'УЧЕБНЫЙ РЕЖИМ · на этом срезе ход не размечен';
+ if(!target||!showTrainingOverlay)return;
  const g=el('g',{class:'trainingOverlay','pointer-events':'none','data-case':model.key,'data-variant':model.variant,'data-annotation':target.annotation,'aria-label':'Приблизительный учебный ход, не выявленная патология'}),project=p=>trainingPoint(p,frame,v,w,h),path=points=>points.map((p,i)=>{const q=project(p);return(i?'L':'M')+q.sx+' '+q.sy}).join(' ');
  const toSource = vertices => vertices.map(([x, y]) => [x + (frame.crop?.[0] || 0), y + (frame.crop?.[1] || 0)]);
  const anatomy = layer.data.seriesSlices?.[series.id]?.[frame.annotation]?.regions || [];
@@ -62,55 +64,81 @@ export async function setupTrainingUI({getPanels,navigate}){
  const groupsByVariant = new Map(fistulaMenu.flatMap(group => group.choices.map(([,id]) => [id,group])));
  const params = new URLSearchParams(location.search);
  const initialType = params.get('fistula');
- const bar=document.createElement('div');bar.className='trainingBar';bar.innerHTML='<label>Анатомический тип<select class="trainingSelect"><option value="">МРТ нормы</option></select></label><button class="trainingPrevious" aria-label="Предыдущий учебный срез">‹</button><button class="trainingNext" aria-label="Следующий учебный срез">›</button><button class="trainingReturn" title="Перейти к размеченному срезу">К модели</button><button class="trainingClear" aria-label="Выключить учебный ход">✕</button>';
- const select = bar.querySelector('select');
+ const viewers = document.getElementById('viewers');
+ const workspace = document.createElement('section');
+ workspace.id = 'fistula-model';
+ workspace.setAttribute('aria-label','Выбор учебного хода');
+ workspace.innerHTML = '<div class="trainingBar"><label>Тип свища<select class="trainingSelect" aria-label="Анатомический тип"><option value="">МРТ нормы</option></select></label><div class="trainingVariantControls"><label for="trainingVariant">Вариант хода</label><select id="trainingVariant"></select></div></div>';
+ const bar = workspace.querySelector('.trainingBar');
+ const select = bar.querySelector('.trainingSelect');
  select.append(...fistulaMenu.map(group => new Option(group.label,group.id)));
- const controls = document.createElement('div');
- controls.className = 'trainingVariantControls';
- const variantLabel = document.createElement('label');
- variantLabel.htmlFor = 'trainingVariant';
- variantLabel.textContent = 'Вариант хода';
- const variantSelect = document.createElement('select');
- variantSelect.id = variantLabel.htmlFor;
- controls.append(variantLabel, variantSelect);
+ const controls = bar.querySelector('.trainingVariantControls');
+ const variantSelect = bar.querySelector('#trainingVariant');
  const jump = document.createElement('nav');
  jump.className = 'fistulaJumps';
- jump.setAttribute('aria-label','Перейти к разделу о свище');
- const links = [['#fistulaExamples','К снимкам'],['#fistulaDiagram','К схеме'],['#fistulaWorkedReport','К описанию']];
- for (const [href, label] of links) {
-  const anchor = document.createElement('a');
-  anchor.href = href;
-  anchor.textContent = label;
-  jump.append(anchor);
- }
- const note = document.createElement('p');
- note.className = 'trainingNote trainingFrameNote';
- note.tabIndex = 0;
- note.setAttribute('aria-live','polite');
- document.querySelector('#viewers').before(bar, controls, jump, note);
- const legend = document.createElement('div');
- legend.className = 'guideLegend trainingLegend';
- legend.innerHTML = '<span style="--swatch:#49E0CF">Внутренний сфинктер</span><span style="--swatch:#F28BCB">Наружный сфинктер</span><span style="--swatch:#CF9BFF">Леваторы</span><span style="--swatch:#FF6B6B">Учебный ход</span>';
- note.after(legend);
- const previous = bar.querySelector('.trainingPrevious');
- const next = bar.querySelector('.trainingNext');
- const returnToModel = bar.querySelector('.trainingReturn');
- const clear = bar.querySelector('.trainingClear');
+ jump.setAttribute('aria-label','Связанные материалы по свищу');
+ jump.innerHTML = '<a href="#fistula-model">К ходу</a><a href="#fistulaExamples">К снимкам</a><a href="#fistulaDiagram">К схеме</a><a href="#fistulaWorkedReport">К описанию</a><a data-fistula-followup href="perianal-cases.html#followup">После лечения</a>';
+ viewers.before(workspace,jump);
+
+ const tools = document.createElement('div');
+ tools.className = 'fistulaFrameTools';
+ tools.innerHTML = '<div class="trainingActions"><button type="button" class="trainingPrevious" aria-label="Предыдущий учебный срез">‹</button><button type="button" class="trainingNext" aria-label="Следующий учебный срез">›</button><button type="button" class="trainingReturn" title="Перейти к размеченному срезу">К модели</button><button type="button" class="trainingVisibility" aria-pressed="true">Учебный ход</button><button type="button" class="trainingClear" aria-label="Выключить учебный ход">✕</button></div><p class="trainingNote trainingFrameNote" tabindex="0" aria-live="polite"></p><div class="guideLegend trainingLegend"><span style="--swatch:#49E0CF">Внутренний сфинктер</span><span style="--swatch:#F28BCB">Наружный сфинктер</span><span style="--swatch:#CF9BFF">Леваторы</span><span style="--swatch:#FF6B6B">Учебный ход</span></div>';
+ viewers.after(tools);
+ const note = tools.querySelector('.trainingFrameNote');
+ const previous = tools.querySelector('.trainingPrevious');
+ const next = tools.querySelector('.trainingNext');
+ const returnToModel = tools.querySelector('.trainingReturn');
+ const clear = tools.querySelector('.trainingClear');
+ const visibility = tools.querySelector('.trainingVisibility');
+
+ const context = () => {
+  const panel = getPanels()[0];
+  return selectedVariant && {
+   type: selectedVariant.key,
+   variant: selectedVariant.variant,
+   series: panel?.series.id,
+   frame: panel?.index,
+   visible: showTrainingOverlay,
+  };
+ };
+ const followupLink = jump.querySelector('[data-fistula-followup]');
+ const galleryLink = document.querySelector('.fistulaLinks a[href^="perianal-cases.html"]');
+ const knownClinicalCases = new Set((await import('./perianal-case-gallery.js')).cases.map(item => item.id));
+ const updateRoutes = () => {
+  const model = context();
+  followupLink.href = fistulaSectionUrl('followup', undefined, model);
+  if (galleryLink) {
+   const caseId = knownClinicalCases.has(model?.variant) ? model.variant : undefined;
+   galleryLink.href = fistulaSectionUrl('cases',caseId,model);
+  }
+ };
+ const saveFrame = () => {
+  const frame = context();
+  if (frame) history.replaceState({...history.state, fistulaFrame:frame}, '');
+ };
+ jump.addEventListener('click', event => {
+  if (event.target.closest('a')) saveFrame();
+ });
+ galleryLink?.addEventListener('click',saveFrame);
+ window.addEventListener('pagehide',saveFrame);
  const update = () => {
   const model = selectedVariant;
   const panel = getPanels()[0];
   const target = panel && targetForFrame(panel.series, panel.series.frames[panel.index]);
   previous.disabled = next.disabled = !model || model.targets.length < 2;
-  returnToModel.disabled = clear.disabled = !model;
-  note.hidden = legend.hidden = jump.hidden = !model;
-  const frameNote = model ? (target?.note || 'На этом срезе модель не размечена. Нажмите «К модели».') : '';
+  tools.hidden = jump.hidden = !model;
+  visibility.setAttribute('aria-pressed',String(showTrainingOverlay));
+  const frameNote = !showTrainingOverlay ? 'Учебный ход скрыт. Нажмите «Учебный ход», чтобы показать его.' :
+   (target?.note || 'На этом срезе модель не размечена. Нажмите «К модели».');
   if (note.textContent !== frameNote) {
    note.textContent = frameNote;
    note.scrollTop = 0;
   }
+  updateRoutes();
   for (const panel of getPanels()) panel.ann?.drawOverlay();
  };
  const selectCase = (key, variant, writeUrl = false) => {
+  showTrainingOverlay = true;
   const variants = variantsByType.get(key) ?? [];
   const match = variants.find(model => model.variant === variant) ?? variants[0];
   const group = groupsByVariant.get(match?.variant);
@@ -132,12 +160,15 @@ export async function setupTrainingUI({getPanels,navigate}){
     annotation.render();
    }
   }
-  if (writeUrl && initialType !== null) {
+  if (writeUrl && (initialType !== null || model)) {
    const url = new URL(location.href);
    url.searchParams.set('fistula', model?.key || 'off');
    if (model) url.searchParams.set('variant', model.variant);
    else url.searchParams.delete('variant');
-   history.replaceState(null, '', url.href);
+   url.searchParams.delete('lessonSeries');
+   url.searchParams.delete('lessonFrame');
+   url.searchParams.delete('lessonOverlay');
+   history.replaceState({...history.state, fistulaFrame:null}, '', url.href);
   }
   document.body.classList.toggle('fistulaLessonOpen', Boolean(model) || initialType !== null);
   renderLesson(model);
@@ -162,7 +193,12 @@ export async function setupTrainingUI({getPanels,navigate}){
  previous.onclick = () => step(-1);
  next.onclick = () => step(1);
  returnToModel.onclick = () => {
+  showTrainingOverlay = true;
   if (selectedVariant) navigate(selectedVariant.targets[0]);
+  update();
+ };
+ visibility.onclick = () => {
+  showTrainingOverlay = !showTrainingOverlay;
   update();
  };
  clear.onclick = () => selectCase('', undefined, true);
@@ -181,8 +217,18 @@ export async function setupTrainingUI({getPanels,navigate}){
   document.querySelector('.intro h1').textContent = 'Перианальные свищи';
   const valid = initialType === 'off' || trainingCases.some(model => model.key === initialType);
   selectCase(valid ? initialType : 'parks-1', params.get('variant'));
+  const saved = history.state?.fistulaFrame;
+  if (saved?.variant && saved.variant === selectedVariant?.variant) {
+   navigate(saved);
+   showTrainingOverlay = saved.visible !== false;
+   update();
+  } else if (selectedVariant && params.has('lessonFrame') && params.has('lessonSeries')) {
+   navigate({series:params.get('lessonSeries'), frame:Number(params.get('lessonFrame'))});
+   showTrainingOverlay = params.get('lessonOverlay') !== 'off';
+   update();
+  }
   const anchor = location.hash.slice(1);
-  if (selectedVariant && ['fistulaExamples','fistulaDiagram','fistulaWorkedReport'].includes(anchor)) {
+  if (selectedVariant && ['fistula-model','fistulaExamples','fistulaDiagram','fistulaWorkedReport'].includes(anchor)) {
    requestAnimationFrame(() => document.getElementById(anchor).scrollIntoView());
   }
  } else if(paired){
@@ -225,6 +271,6 @@ export async function setupTrainingUI({getPanels,navigate}){
   const p = document.createElement('p');
   p.className = 'trainingNote';
   p.textContent = paired.landmark+' Атлас показывает нормальную анатомию.';
-  document.querySelector('#viewers').before(p);
+  tools.after(p);
  }
 }

@@ -204,3 +204,148 @@ body.atlasViewer.fistulaLessonOpen {
   border: 1px solid #33444c;
   border-radius: 12px;
 }
+
+#fistula-model {
+  scroll-margin-top: 6px;
+}
+#fistula-model .trainingBar {
+  align-items: end;
+  gap: .55rem;
+  padding: .3rem .6rem .45rem;
+}
+#fistula-model .trainingBar > label,
+#fistula-model .trainingVariantControls {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+#fistula-model .trainingBar label {
+  font-size: .75rem;
+}
+#fistula-model .trainingBar select {
+  min-height: 44px;
+  margin: .15rem 0 0;
+  font-size: .9rem;
+}
+
+.fistulaLessonOpen .fistulaJumps:not([hidden]) {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  justify-items: stretch;
+  gap: 2px;
+  margin: 0;
+  padding: 2px 6px;
+  background: #122123;
+  border-bottom: 1px solid #324450;
+}
+.fistulaJumps a {
+  justify-content: center;
+  text-align: center;
+  font-size: .77rem;
+  line-height: 1.25;
+}
+.fistulaLessonOpen #fistulaExamples,
+.fistulaLessonOpen #fistulaDiagram,
+.fistulaLessonOpen #fistulaWorkedReport {
+  scroll-margin-top: 56px;
+}
+.fistulaFrameTools {
+  margin: 0 0 .55rem;
+  background: #122123;
+}
+.trainingActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  padding: .35rem .6rem;
+}
+.trainingActions button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: .35rem .5rem;
+  font-size: .83rem;
+}
+.trainingActions [aria-pressed="true"] {
+  border-color: #82d7cc;
+  background: #19564f;
+}
+.fistulaFrameTools .trainingLegend {
+  padding: 0 .6rem .3rem;
+  margin: .3rem 0 0;
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .fistulaLessonOpen.atlasViewer #viewers { height: max(288px, 72dvh); }
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  .fistulaLessonOpen.atlasViewer #viewers.compare { height: max(640px, 85dvh); }
+}
+
+.perianalCasesPage .sectionTabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 93px), 1fr));
+  gap: .35rem;
+  margin: .7rem 0;
+}
+.perianalCasesPage .sectionTabs button,
+.perianalCasesPage .sectionTabs a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: .2rem .35rem;
+  text-align: center;
+  font-size: .82rem;
+  line-height: 1.25;
+  white-space: normal;
+}
+#lessonModelLink {
+  border: 1px solid #395461;
+  border-radius: 9px;
+  background: #142631;
+}
+.perianalCasePick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .4rem .65rem;
+}
+.perianalCasePick label {
+  margin: 0 0 .15rem;
+  font-size: .83rem;
+}
+.perianalCasePick input, .perianalCasePick select { width: 100%; }
+.perianalCasePick .caseChoices {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px 44px;
+  align-items: end;
+  gap: .35rem;
+  margin: 0;
+}
+.perianalCasePick .caseChoices label { grid-column: 1 / -1; }
+
+.perianalCasesPage .sectionTabs {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  padding: .3rem 0;
+  background: #0c141d;
+}
+.perianalCasesPage main > section,
+.perianalCasesPage .diagnosticPair {
+  scroll-margin-top: 105px;
+}
+@media (min-width: 700px) {
+  .perianalCasesPage main > section,
+  .perianalCasesPage .diagnosticPair { scroll-margin-top: 56px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  #fistula-model .trainingBar > label,
+  #fistula-model .trainingVariantControls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+  }
+  #fistula-model .trainingBar select { margin: 0; }
+}

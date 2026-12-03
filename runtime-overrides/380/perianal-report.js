@@ -2,15 +2,18 @@ import {reportExamples} from './perianal-report-examples.js';
 
 const el = id => document.getElementById(id);
 const tabs = [...document.querySelectorAll('[data-section]')];
-for (const tab of tabs) {
-  tab.onclick = () => {
-    for (const item of tabs) {
-      const active = item === tab;
-      item.setAttribute('aria-pressed', String(active));
-      el(item.dataset.section).hidden = !active;
-    }
-  };
+function showSection(section) {
+  for (const tab of tabs) {
+    const active = tab.dataset.section === section;
+    tab.setAttribute('aria-pressed', String(active));
+    el(tab.dataset.section).hidden = !active;
+  }
 }
+for (const tab of tabs) tab.onclick = () => {
+  const section = tab.dataset.section;
+  showSection(section);
+  history.replaceState(history.state,'','#'+section);
+};
 
 const select = el('reportExample');
 const examples = new Map(reportExamples);
@@ -33,14 +36,14 @@ function renderExample() {
 select.addEventListener('change', renderExample);
 renderExample();
 
-const comparisonTabs = new Set(['vaginal', 'followup']);
 const smartTargets = new Set(['smart2024', 'smart-rifil', 'smart-hope', 'smart-garg']);
 const diagnosticTargets = new Set(['fistula-diagnostic-pairs', 'fistula-pair-opening', 'fistula-pair-high', 'fistula-pair-levator']);
 function revealReport() {
   const id = location.hash.slice(1);
-  if (id !== 'report' && !smartTargets.has(id) && !comparisonTabs.has(id) && !diagnosticTargets.has(id)) return;
-  const section = diagnosticTargets.has(id) ? 'guide' : comparisonTabs.has(id) ? id : 'report';
-  tabs.find(tab => tab.dataset.section === section).click();
+  const direct = tabs.some(tab => tab.dataset.section === id);
+  if (!direct && !smartTargets.has(id) && !diagnosticTargets.has(id)) return;
+  const section = direct ? id : diagnosticTargets.has(id) ? 'guide' : 'report';
+  showSection(section);
   if (smartTargets.has(id)) el('smart2024').open = true;
   requestAnimationFrame(() => el(id)?.scrollIntoView({block:'start'}));
 }

@@ -1346,9 +1346,25 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
-        "title": "Перианальные свищи",
-        "description": "Учебный ход на МРТ нормы · реальные МРТ · схемы Parks и St James",
+        "title": "Свищи · учебный ход",
+        "description": "МРТ нормы с моделью хода и выбором варианта",
         "url": "perianal-mri.html?fistula=parks-1",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/perianal-mri.webp",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Свищи · клинические примеры",
+        "description": "Реальные МР-кадры, диагностические сравнения и описания",
+        "url": "perianal-cases.html#cases",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/perianal-mri.webp",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Свищи · после лечения",
+        "description": "Дренирование, сетон, закрытие свища и остаточный ход",
+        "url": "perianal-cases.html#followup",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "menu-thumbs/perianal-mri.webp",
         "contentKind": "clinical"
@@ -1541,9 +1557,25 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
-        "title": "Перианальные свищи",
-        "description": "Учебный ход на МРТ нормы · реальные МРТ · схемы Parks и St James",
+        "title": "Свищи · учебный ход",
+        "description": "МРТ нормы с моделью хода и выбором варианта",
         "url": "perianal-mri.html?fistula=parks-1",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/perianal-mri.webp",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Свищи · клинические примеры",
+        "description": "Реальные МР-кадры, диагностические сравнения и описания",
+        "url": "perianal-cases.html#cases",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/perianal-mri.webp",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Свищи · после лечения",
+        "description": "Дренирование, сетон, закрытие свища и остаточный ход",
+        "url": "perianal-cases.html#followup",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "menu-thumbs/perianal-mri.webp",
         "contentKind": "clinical"

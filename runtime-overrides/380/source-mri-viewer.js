@@ -190,7 +190,26 @@ if(moduleName==='shoulder-mri'&&matchingSeries&&params.has('structure')){
 if((moduleName==='head-ct'||moduleName==='hip-mri'||pelvicAtlas)&&matchingSeries&&params.has('structure')){
  highlightStructure(panels[0],Number(params.get('structure')));
 }
-if(moduleName==='knee-mri')(await import('./knee-tendon-guide264.js')).openKneeTendonGuide(panels[0]);if(moduleName==='perianal-mri'){const{setupTrainingUI}=await import('./perianal-training.js');await setupTrainingUI({getPanels:()=>panels,navigate:target=>{const p=panels[0];if(!p)return;if(p.series.id!==target.series){p.select.value=target.series;p.select.onchange()}const i=p.series.frames.findIndex(f=>f.annotation===target.annotation);if(i>=0){p.move(i);p.reset()}}})}}catch(e){$('#summary').textContent='Не удалось открыть набор изображений.';$('#error').hidden=false;$('#error').textContent='Вернись в меню и открой раздел повторно.';console.error(e)}
+if(moduleName==='knee-mri')(await import('./knee-tendon-guide264.js')).openKneeTendonGuide(panels[0]);if(moduleName==='perianal-mri'){
+ const {setupTrainingUI}=await import('./perianal-training.js');
+ await setupTrainingUI({
+  getPanels:()=>panels,
+  navigate:target=>{
+   const panel=panels[0];
+   const series=data.series.find(item=>item.id===target.series);
+   if(!panel||!series||![...panel.select.options].some(option=>option.value===series.id))return;
+   const index=Number.isSafeInteger(target.frame)
+    ? target.frame : series.frames.findIndex(frame=>frame.annotation===target.annotation);
+   if(index<0||index>=series.frames.length)return;
+   if(panel.series.id!==series.id){
+    panel.select.value=series.id;
+    panel.select.onchange();
+   }
+   panel.move(index);
+   panel.reset();
+  }
+ });
+}}catch(e){$('#summary').textContent='Не удалось открыть набор изображений.';$('#error').hidden=false;$('#error').textContent='Вернись в меню и открой раздел повторно.';console.error(e)}
 
 window.addEventListener('resize',()=>panels.forEach(p=>{p.ann?.render();nodalLayer?.transform(p)}));
 

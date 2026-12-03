@@ -58,6 +58,32 @@ export function anatomyCaseUrl(id) {
   return queryUrl('perianal-mri.html',{clinicalCase:id});
 }
 
+export function fistulaSectionUrl(section, caseId, context) {
+  const params = caseId ? {case252:caseId} : {};
+  if (context) {
+    params.lessonType = context.type;
+    params.lessonVariant = context.variant;
+    if (context.series) params.lessonSeries = context.series;
+    if (Number.isSafeInteger(context.frame)) params.lessonFrame = context.frame;
+    if (context.visible === false) params.lessonOverlay = 'off';
+  }
+  return queryUrl('perianal-cases.html',params,'#'+section);
+}
+
+export function fistulaModelUrl(caseId, params = new URLSearchParams(location.search)) {
+  const savedVariant = params.get('lessonVariant');
+  const savedType = params.get('lessonType');
+  if (savedType && savedVariant && (!caseId || caseId === savedVariant)) {
+    const target = {fistula:savedType, variant:savedVariant};
+    for (const key of ['lessonSeries','lessonFrame','lessonOverlay']) {
+      if (params.has(key)) target[key] = params.get(key);
+    }
+    return queryUrl('perianal-mri.html',target);
+  }
+  const model = Object.hasOwn(clinicalFistulaLinks,caseId) && clinicalFistulaLinks[caseId].model;
+  return queryUrl('perianal-mri.html',model ? {fistula:model, variant:caseId} : {fistula:'parks-1'});
+}
+
 export const heightSource = {
   short:'Vo et al., 2023', title:'Preoperative MRI of anal fistulas with scrotal extension',
   url:'https://doi.org/10.3389/fsurg.2023.1224931', year:2023,

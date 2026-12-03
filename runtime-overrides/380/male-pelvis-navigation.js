@@ -1,6 +1,8 @@
 export const malePelvisGroups = [
   {direct: true, urls: ['male-pelvis-mri.html']},
   {direct: true, urls: ['perianal-mri.html?fistula=parks-1']},
+  {direct: true, urls: ['perianal-cases.html#cases']},
+  {direct: true, urls: ['perianal-cases.html#followup']},
   {
     title: 'Простата',
     description: 'PI-RADS, клинические сравнения и контроль после лечения',

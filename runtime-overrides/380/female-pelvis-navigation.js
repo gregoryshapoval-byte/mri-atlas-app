@@ -1,6 +1,8 @@
 export const femalePelvisGroups = [
   {direct: true, urls: ['female-pelvis-mri.html']},
   {direct: true, urls: ['perianal-mri.html?fistula=parks-1']},
+  {direct: true, urls: ['perianal-cases.html#cases']},
+  {direct: true, urls: ['perianal-cases.html#followup']},
   {direct: true, urls: ['perianal-cases.html#vaginal']},
   {
     title: 'Матка и придатки',
