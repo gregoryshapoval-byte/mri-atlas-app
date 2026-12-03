@@ -18,9 +18,21 @@ try{
   await page.locator('#caseSearch').fill('подковообразный свищ');
   assert.equal(await page.locator('#caseSelect').inputValue(),'maps-26');
   assert.match(await page.locator('#realCase h3 + .perianalScanHint').innerText(),/соединение обеих сторон/);
-  await page.getByRole('link',{name:'Пример описания и заключения →'}).click();
+  await page.getByRole('link',{name:'Условный пример описания и заключения →'}).click();
   await page.waitForURL('**/perianal-cases.html?example=horseshoe#report');
   assert.match(await page.locator('#reportImpression').innerText(),/подковообразным распространением/);
+  await page.goto(origin+'/assets/perianal-cases.html#fistula-pair-levator');
+  const diagnosticPairs = page.locator('.diagnosticPair');
+  assert.equal(await diagnosticPairs.count(),3);
+  for (const pair of await diagnosticPairs.all()) {
+   assert(await pair.isVisible());
+   assert.equal(await pair.locator('article').count(),2);
+   await pair.locator('.panelCrop img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+  }
+  await page.getByRole('link',{name:'Схемы RIFIL в SMART'}).click();
+  await page.locator('#smart-rifil').waitFor();
+  await page.getByRole('link',{name:/Сравнить на МРТ с распространением/}).click();
+  await page.locator('#fistula-pair-levator').waitFor();
   await page.goto(origin+'/assets/index.html');
   await page.locator('#areaSearch').fill('супралеваторный свищ');
   await page.locator('.searchCard252 a').first().click();
@@ -109,6 +121,7 @@ try{
     assert(await report.evaluate(node=>node.previousElementSibling.id==='fistulaDiagram'));
     const example = page.locator('#fistulaExamples .casePanelGallery');
     assert(await example.isVisible());
+    assert.match(await page.locator('#fistulaExamples .clinicalFrameSummary').innerText(),/Что видно на кадрах/);
     assert.match(await page.locator('#fistulaExamples h3 + .perianalScanHint').innerText(),/Что искать на 1,5 Т/);
     assert(await page.locator('#viewers .stage').first().evaluate(stage=>stage.clientHeight > 160));
     assert(await page.locator('#fistulaDiagram').evaluate(diagram=>diagram.getBoundingClientRect().bottom + scrollY <= document.scrollingElement.scrollHeight));
@@ -130,6 +143,10 @@ try{
    const gargGrade = diagram.locator('[data-classification="garg"] dd');
    assert.equal(await gargGrade.textContent(),'I');
    assert.match(await page.locator('#fistulaWorkedDescription').textContent(),/25%/);
+   assert.match(await page.locator('#fistulaWorkedReportTitle').textContent(),/Условный учебный пример/);
+   assert.match(await page.locator('#fistulaExamples .clinicalFrameSummary').textContent(),/к левой половине мошонки/);
+   assert.match(await page.locator('#fistulaExamples .clinicalFrameSummary').textContent(),/12 часах/);
+   assert.doesNotMatch(await page.locator('#fistulaExamples .clinicalFrameSummary').textContent(),/25%/);
    assert.match(await example.textContent(), /Низкий/);
    assert.match(await page.locator('#fistulaExamples .perianalScanHint').innerText(),/высоту пересечения/);
    await variant.selectOption('vo-high');

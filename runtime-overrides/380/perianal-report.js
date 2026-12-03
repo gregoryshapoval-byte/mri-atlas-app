@@ -35,13 +35,14 @@ renderExample();
 
 const comparisonTabs = new Set(['vaginal', 'followup']);
 const smartTargets = new Set(['smart2024', 'smart-rifil', 'smart-hope']);
+const diagnosticTargets = new Set(['fistula-diagnostic-pairs', 'fistula-pair-opening', 'fistula-pair-high', 'fistula-pair-levator']);
 function revealReport() {
   const id = location.hash.slice(1);
-  if (id !== 'report' && !smartTargets.has(id) && !comparisonTabs.has(id)) return;
-  const section = comparisonTabs.has(id) ? id : 'report';
+  if (id !== 'report' && !smartTargets.has(id) && !comparisonTabs.has(id) && !diagnosticTargets.has(id)) return;
+  const section = diagnosticTargets.has(id) ? 'guide' : comparisonTabs.has(id) ? id : 'report';
   tabs.find(tab => tab.dataset.section === section).click();
   if (smartTargets.has(id)) el('smart2024').open = true;
-  requestAnimationFrame(() => el(id).scrollIntoView({block:'start'}));
+  requestAnimationFrame(() => el(id)?.scrollIntoView({block:'start'}));
 }
 window.addEventListener('hashchange', revealReport);
 revealReport();

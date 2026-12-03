@@ -38,6 +38,24 @@
 #fistulaWorkedReport dt { font-weight: 700; }
 #fistulaWorkedReport dd { margin: .25rem 0 0; line-height: 1.5; }
 #fistulaWorkedReport dd + dt { margin-top: .75rem; }
+.clinicalFrameSummary { line-height: 1.5; margin: .85rem 0; }
+.diagnosticPairNav { display: flex; flex-wrap: wrap; gap: .55rem 1rem; }
+.diagnosticPair { margin: 1.25rem 0 1.75rem; scroll-margin-top: 1rem; }
+.diagnosticPairCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: .75rem;
+  margin-bottom: .75rem;
+}
+.diagnosticPairCards article {
+  min-width: 0;
+  border: 1px solid #33444c;
+  border-radius: 12px;
+  padding: .8rem;
+  background: #101a20;
+}
+.diagnosticPairCards h5 { margin: 0 0 .65rem; font-size: 1rem; }
+.diagnosticPairCards p { line-height: 1.45; }
 .fistulaLinks { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 20px 0; }
 .atlasViewer #caseZoom {
   color: #e8eef2;

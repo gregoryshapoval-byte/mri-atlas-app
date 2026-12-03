@@ -3,6 +3,7 @@ import {clinicalFistulaLinks,anatomyCaseUrl,clinicalCaseUrl} from './perianal-cl
 import { appendCaseScheme, appendCaseReview } from './case-schemes341.js';
 import {initPanelZoom} from './case-panels.js';
 import {cases, sources, perianalGallery, perianalCredit} from './perianal-case-gallery.js';
+import {clinicalFrameSummary} from './perianal-frame-summary.js';
 const el=id=>document.getElementById(id);
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
 let selected=cases[0],filter='Все',query='';
@@ -38,15 +39,15 @@ function renderCase(){
   a.href = anatomyCaseUrl(c.id);
   root.append(a,make('p',anatomy.landmark,'caseMeta'));
  }
- root.append(perianalGallery(c));
+ root.append(perianalGallery(c),clinicalFrameSummary(c.id,c.finding));
  appendCaseScheme(root, 'perianal', c.id);
  root.append(make('p',c.question,'casePanelNote'));
  const review=make('details',null,'caseAnswer');
  appendCaseReview(root, [
-  ['На снимках',c.finding], ['Что проверить',c.check], ['Ловушка',c.trap]
+  ['Что проверить',c.check], ['Ловушка',c.trap]
  ], {fold:true,target:review});
  const jump=make('button','Открыть памятку по диагностике →','caseFeature');jump.type='button';jump.onclick=()=>document.querySelector('[data-section=guide]').click();root.append(jump);
- const reportLink = make('a','Пример описания и заключения →','caseFeature');
+ const reportLink = make('a','Условный пример описания и заключения →','caseFeature');
  reportLink.href = clinicalCaseUrl(c.id,'report');
  root.append(reportLink);
  review.append(perianalCredit(c));

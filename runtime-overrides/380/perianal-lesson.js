@@ -3,6 +3,7 @@ import {initPanelZoom, createPanelGallery} from './case-panels.js';
 import {cases, perianalGallery, perianalCredit} from './perianal-case-gallery.js';
 import {trainingCases} from './perianal-training-models.js';
 import {parksTypes, jamesGrades, classificationSvg} from './perianal-classifications.js';
+import {clinicalFrameSummary} from './perianal-frame-summary.js';
 
 const exampleIds = {
   'parks-1': ['aggarwal-1', 'aly-1', 'maps-22', 'maps-23', 'maps-24', 'aly-2', 'aly-3'],
@@ -182,14 +183,16 @@ function element(tag, text) {
   return node;
 }
 
-function renderExample(host, id) {
-  const item = casesById.get(id);
-  if (item) {
-    host.replaceChildren(element('h3', item.title), makeScanHint(id), element('p', item.series),
-      perianalGallery(item), element('p', item.finding), element('p', item.check),
-      element('p', item.trap), perianalCredit(item));
-    return;
-  }
+export function publishedFistulaGallery(id, indices) {
+  const figure = publishedFigures[id];
+  const [width, height] = figure.size;
+  const panels = figure.panels || [{box:[0,0,width,height], label:'МРТ · оригинал из публикации'}];
+  return createPanelGallery('perianal-cases/' + figure.file, figure.title, {
+    width, height, panels: indices ? indices.map(index => panels[index]) : panels,
+  });
+}
+
+export function publishedFistulaCredit(id) {
   const figure = publishedFigures[id];
   const credit = element('p', '');
   credit.className = 'caseCredit';
@@ -198,15 +201,23 @@ function renderExample(host, id) {
   article.target = '_blank';
   article.rel = 'noopener';
   credit.append(article);
-  const [width, height] = figure.size;
-  const gallery = createPanelGallery('perianal-cases/' + figure.file, figure.title, {
-    width, height,
-    panels: figure.panels || [{box:[0,0,width,height], label:'МРТ · оригинал из публикации'}],
-  });
   const license = element('a', figure.license);
   license.href = figure.licenseUrl;
   credit.append(' · ', license);
-  host.replaceChildren(element('h3', figure.title), makeScanHint(id), gallery, element('p', figure.caption), credit);
+  return credit;
+}
+
+function renderExample(host, id) {
+  const item = casesById.get(id);
+  if (item) {
+    host.replaceChildren(element('h3', item.title), makeScanHint(id), element('p', item.series),
+      perianalGallery(item), clinicalFrameSummary(id, item.finding), element('p', item.check),
+      element('p', item.trap), perianalCredit(item));
+    return;
+  }
+  const figure = publishedFigures[id];
+  host.replaceChildren(element('h3', figure.title), makeScanHint(id), publishedFistulaGallery(id),
+    clinicalFrameSummary(id, figure.caption), publishedFistulaCredit(id));
 }
 
 export function createFistulaLesson() {
