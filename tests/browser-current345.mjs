@@ -70,6 +70,29 @@ try{
    await page.locator('a.viewerBack[href="region.html?area='+pelvis+'-pelvis"]').waitFor();
    const selector = page.locator('.trainingSelect');
    await page.locator('.trainingOverlay[data-case="parks-1"]').waitFor();
+   const range = page.locator('#viewers .slice').first();
+   const annotatedFrame = Number(await range.inputValue());
+   const setFrame = frame => range.evaluate((input, value) => {
+    input.value = String(value);
+    input.dispatchEvent(new Event('input', {bubbles:true}));
+   }, frame);
+   const note = page.locator('.trainingFrameNote');
+   const annotatedNote = await note.textContent();
+   const layout = () => page.evaluate(() => {
+    const bounds = selector => {
+     const {top, height} = document.querySelector(selector).getBoundingClientRect();
+     return [top, height];
+    };
+    return [scrollY, bounds('.trainingFrameNote'), bounds('#viewers .stage'), bounds('#viewers .slice')];
+   });
+   await page.locator('#viewers .stage').first().evaluate(stage => stage.scrollIntoView({block:'center'}));
+   const annotatedLayout = await layout();
+   await setFrame(annotatedFrame + 1);
+   assert.match(await note.textContent(), /на этом срезе модель не размечена/i);
+   assert.deepEqual(await layout(), annotatedLayout, 'The viewer must stay in place on an unmarked slice');
+   await setFrame(annotatedFrame);
+   assert.equal(await note.textContent(), annotatedNote);
+   assert.deepEqual(await layout(), annotatedLayout, 'The viewer must stay in place when the longer note returns');
    const groups = await selector.locator('optgroup option').evaluateAll(options=>options.map(option=>option.value));
    assert.equal(groups.length,9);
    for (const key of groups) {

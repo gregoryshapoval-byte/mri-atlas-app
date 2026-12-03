@@ -80,7 +80,8 @@ export async function setupTrainingUI({getPanels,navigate}){
   jump.append(anchor);
  }
  const note = document.createElement('p');
- note.className = 'trainingNote';
+ note.className = 'trainingNote trainingFrameNote';
+ note.tabIndex = 0;
  note.setAttribute('aria-live','polite');
  document.querySelector('#viewers').before(bar, controls, jump, note);
  const legend = document.createElement('div');
@@ -99,7 +100,11 @@ export async function setupTrainingUI({getPanels,navigate}){
   previous.disabled = next.disabled = !model || model.targets.length < 2;
   returnToModel.disabled = clear.disabled = !model;
   note.hidden = legend.hidden = jump.hidden = !model;
-  note.textContent = model ? (target?.note || 'На этом срезе модель не размечена. Нажмите «К модели».') : '';
+  const frameNote = model ? (target?.note || 'На этом срезе модель не размечена. Нажмите «К модели».') : '';
+  if (note.textContent !== frameNote) {
+   note.textContent = frameNote;
+   note.scrollTop = 0;
+  }
   for (const panel of getPanels()) panel.ann?.drawOverlay();
  };
  const selectCase = (key, variant, writeUrl = false) => {

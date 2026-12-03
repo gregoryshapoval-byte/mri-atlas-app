@@ -29,6 +29,16 @@
 }
 .atlasViewer #caseZoom::backdrop { background: #000b; }
 .atlasViewer #caseZoom .caseZoomScroll { overflow: auto; }
+.trainingNote.trainingFrameNote {
+  box-sizing: border-box;
+  block-size: calc(3lh + 6px);
+  max-height: none;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .trainingNote.trainingFrameNote { block-size: calc(2lh + 6px); }
+}
 .trainingLegend { margin: 0 0 12px; }
 .trainingLegend[hidden], #fistulaLesson[hidden] { display: none; }
 body.atlasViewer.fistulaLessonOpen {
