@@ -8,7 +8,7 @@
   width: 100%;
   margin: 6px 0 12px;
 }
-#fistulaExamples article, #fistulaDiagram {
+#fistulaExamples article, #fistulaDiagram, #fistulaWorkedReport {
   margin: 0;
   padding: 14px;
   border: 1px solid #33444c;
@@ -19,6 +19,25 @@
 #fistulaExamples .caseCredit { font-size: .85rem; }
 #fistulaDiagram svg { display: block; width: min(100%, 300px); height: auto; margin: auto; }
 #fistulaDiagram figcaption { margin-top: 12px; }
+.fistulaClassification {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: 0 0 .75rem;
+}
+.fistulaClassification > div {
+  padding: .45rem .65rem;
+  border-radius: .5rem;
+  background: #233c46;
+}
+.fistulaClassification dt { font-weight: 700; }
+.fistulaClassification dd { margin: .15rem 0 0; }
+#fistulaWorkedReport { margin-top: .75rem; scroll-margin-top: .75rem; }
+#fistulaWorkedReport h3 { margin: 0 0 .65rem; }
+#fistulaWorkedReport dl { margin: 0; }
+#fistulaWorkedReport dt { font-weight: 700; }
+#fistulaWorkedReport dd { margin: .25rem 0 0; line-height: 1.5; }
+#fistulaWorkedReport dd + dt { margin-top: .75rem; }
 .fistulaLinks { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 20px 0; }
 .atlasViewer #caseZoom {
   color: #e8eef2;

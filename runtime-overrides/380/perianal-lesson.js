@@ -1,4 +1,4 @@
-import {makeScanHint} from './perianal-report-examples.js';
+import {makeScanHint, reportExample} from './perianal-report-examples.js';
 import {initPanelZoom, createPanelGallery} from './case-panels.js';
 import {cases, perianalGallery, perianalCredit} from './perianal-case-gallery.js';
 import {trainingCases} from './perianal-training-models.js';
@@ -213,6 +213,8 @@ export function createFistulaLesson() {
   const lesson = document.getElementById('fistulaLesson');
   const examples = document.getElementById('fistulaExamples');
   const diagram = document.getElementById('fistulaDiagram');
+  const description = document.getElementById('fistulaWorkedDescription');
+  const impression = document.getElementById('fistulaWorkedImpression');
   initPanelZoom();
 
   return model => {
@@ -226,7 +228,19 @@ export function createFistulaLesson() {
     renderExample(example, model.variant);
     examples.append(example);
 
-    diagram.innerHTML = classificationSvg(model.drawing, model.system);
+    const report = reportExample(model.variant);
+    const grades = document.createElement('dl');
+    grades.className = 'fistulaClassification';
+    for (const [key, name] of [['parks', 'Parks'], ['james', 'St James'], ['garg', 'Garg']]) {
+      const row = document.createElement('div');
+      row.dataset.classification = key;
+      row.append(element('dt', name), element('dd', report.classifications[key]));
+      grades.append(row);
+    }
+    diagram.innerHTML = classificationSvg(model.drawing, model.system, {showBadge: false});
+    diagram.prepend(grades);
     diagram.append(element('figcaption', model.drawing.note));
+    description.textContent = report.description;
+    impression.textContent = report.impression;
   };
 }

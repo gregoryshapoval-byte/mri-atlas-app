@@ -72,7 +72,7 @@ export async function setupTrainingUI({getPanels,navigate}){
  const jump = document.createElement('nav');
  jump.className = 'fistulaJumps';
  jump.setAttribute('aria-label','Перейти к разделу о свище');
- const links = [['#fistulaExamples','К снимкам'],['#fistulaDiagram','К схеме'],['perianal-cases.html#report','К описанию']];
+ const links = [['#fistulaExamples','К снимкам'],['#fistulaDiagram','К схеме'],['#fistulaWorkedReport','К описанию']];
  for (const [href, label] of links) {
   const anchor = document.createElement('a');
   anchor.href = href;
@@ -124,7 +124,6 @@ export async function setupTrainingUI({getPanels,navigate}){
     annotation.syncSwitches();
     annotation.render();
    }
-   jump.lastElementChild.href = clinicalCaseUrl(model.variant, 'report');
   }
   if (writeUrl && initialType !== null) {
    const url = new URL(location.href);
@@ -171,7 +170,7 @@ export async function setupTrainingUI({getPanels,navigate}){
   const valid = initialType === 'off' || trainingCases.some(model => model.key === initialType);
   selectCase(valid ? initialType : 'parks-1', params.get('variant'));
   const anchor = location.hash.slice(1);
-  if (selectedVariant && ['fistulaExamples','fistulaDiagram'].includes(anchor)) {
+  if (selectedVariant && ['fistulaExamples','fistulaDiagram','fistulaWorkedReport'].includes(anchor)) {
    requestAnimationFrame(() => document.getElementById(anchor).scrollIntoView());
   }
  } else if(paired){
