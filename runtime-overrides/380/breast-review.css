@@ -1,0 +1,44 @@
+.breast-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-block: .9rem;
+}
+
+.breast-jumps a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: .3rem .6rem;
+  border: 1px solid #47616b;
+  border-radius: .45rem;
+  line-height: 1.3;
+}
+
+.breast-report {
+  margin-block: .9rem;
+  padding: .7rem .85rem;
+  border-inline-start: 3px solid #4d9d91;
+  border-radius: .25rem;
+  background: #71c9bb12;
+}
+
+.breast-report > :first-child { margin-block-start: 0; }
+.breast-report > :last-child { margin-block-end: 0; }
+
+.breast-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .75rem;
+}
+
+.breast-pair figure { margin: 0; min-width: 0; }
+.breast-pair img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: .4rem;
+  background: #0a1118;
+}
+.breast-pair figcaption { margin-top: .35rem; }

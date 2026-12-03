@@ -1650,51 +1650,19 @@ export const regions=[
     "image": "home-icons/breast.svg",
     "items": [
       {
-        "title": "Доброкачественные имитаторы рака молочной железы",
-        "description": "Папиллома, склерозирующий аденоз и абсцессы · сравнение с раком",
-        "url": "breast-mimics.html",
+        "title": "Узлы и усиление без объёмного образования",
+        "description": "Реальные МРТ, схемы и описания · три дифференциальных сравнения",
+        "url": "breast-real.html",
         "type": "МР-СНИМКИ",
-        "thumb": "breast-menu/breast-mimics.webp",
+        "thumb": "breast-menu/breast-real.webp",
         "contentKind": "clinical"
       },
       {
-        "title": "МРТ до и после неоадъювантной терапии",
-        "description": "Остаточное усиление и гистология · 4 случая, 11 МР-кадров",
-        "url": "breast-response.html",
-        "type": "МР-СНИМКИ",
-        "thumb": "breast-menu/breast-response.webp",
-        "contentKind": "clinical"
-      },
-      {
-        "title": "Местное стадирование рака молочной железы на МРТ",
-        "description": "Размер и размах, сосок, кожа, грудная стенка и лимфоузлы · 14 МР-кадров",
-        "url": "breast-staging.html",
-        "type": "МР-СНИМКИ",
-        "thumb": "breast-menu/breast-staging.webp",
-        "contentKind": "clinical"
-      },
-      {
-        "title": "BI-RADS 2–5 на реальных МР-снимках",
-        "description": "Выберите категорию · МР-снимки, схемы, биопсия и контроль",
+        "title": "BI-RADS 2–5 на реальных МРТ",
+        "description": "Разбор категории, морфологический исход и контроль",
         "url": "breast-birads.html",
         "type": "МР-СНИМКИ",
         "thumb": "breast-menu/breast-birads.webp",
-        "contentKind": "clinical"
-      },
-      {
-        "title": "МРТ молочной железы после операции",
-        "description": "Серома, рубец, жировой некроз, изменения после облучения и рецидив · 17 МР-кадров",
-        "url": "breast-postop.html",
-        "type": "МР-СНИМКИ",
-        "thumb": "breast-menu/breast-postop.webp",
-        "contentKind": "clinical"
-      },
-      {
-        "title": "МРТ имплантов молочных желёз",
-        "description": "Силикон-селективные серии · складки и разрывы · кривая контрастирования",
-        "url": "breast-implants.html",
-        "type": "МР-СНИМКИ",
-        "thumb": "breast-menu/breast-implants.webp",
         "contentKind": "clinical"
       },
       {
@@ -1706,16 +1674,48 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
-        "title": "МРТ молочных желёз · реальные случаи",
-        "description": "Фиброаденома, инвазивный рак и усиление без объёмного образования · 18 МР-кадров",
-        "url": "breast-real.html",
+        "title": "МРТ имплантов",
+        "description": "Складки, разрывы и периимплантная жидкость · протокол 1,5 Т",
+        "url": "breast-implants.html",
         "type": "МР-СНИМКИ",
-        "thumb": "breast-menu/breast-real.webp",
+        "thumb": "breast-menu/breast-implants.webp",
         "contentKind": "clinical"
       },
       {
-        "title": "МРТ молочных желёз · BI-RADS v2025",
-        "description": "Узлы и усиление без объёмного образования · кинетика · категории0–6 · импланты · протокол и заключение",
+        "title": "После операции и лучевой терапии",
+        "description": "Серома, рубец, жировой некроз, фоновое усиление и рецидив",
+        "url": "breast-postop.html",
+        "type": "МР-СНИМКИ",
+        "thumb": "breast-menu/breast-postop.webp",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Доброкачественные имитаторы рака молочной железы",
+        "description": "Папиллома, склерозирующий аденоз и абсцессы · сравнение с раком",
+        "url": "breast-mimics.html",
+        "type": "МР-СНИМКИ",
+        "thumb": "breast-menu/breast-mimics.webp",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Местное стадирование рака молочной железы на МРТ",
+        "description": "Размер и размах, сосок, кожа, грудная стенка и лимфоузлы · 14 МР-кадров",
+        "url": "breast-staging.html",
+        "type": "МР-СНИМКИ",
+        "thumb": "breast-menu/breast-staging.webp",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "МРТ до и после неоадъювантной терапии",
+        "description": "Остаточное усиление и гистология · 4 случая, 11 МР-кадров",
+        "url": "breast-response.html",
+        "type": "МР-СНИМКИ",
+        "thumb": "breast-menu/breast-response.webp",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Справочник BI-RADS v2025",
+        "description": "МР-лексикон, категории 0–6, кинетика, протокол и заключение",
         "url": "breast-mri.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "breast-menu/breast-mri.webp",

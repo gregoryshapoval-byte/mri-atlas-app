@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>МРТ имплантов молочных желёз · MRIAtlas</title>
+<link rel="stylesheet" href="recovery299.css">
+<style>
+.implant-nav,.curve-fields{display:flex;flex-wrap:wrap;gap:.6rem 1rem}
+.implant-table{overflow-x:auto}
+.implant-table th,.implant-table td{vertical-align:top}
+.implant-table th:first-child{min-width:8rem}
+.implant-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem}
+.implant-gallery figure{margin:0;min-width:0}
+.implant-gallery img{display:block;width:100%;height:auto;margin:.4rem 0}
+.curve-fields label{display:grid;gap:.2rem}
+.curve-fields input{box-sizing:border-box;width:9rem;max-width:100%;font:inherit}
+#implant-plot{display:block;width:100%;max-width:37rem;height:auto;margin:.7rem 0;background:#10171f}
+#implant-plot text{fill:#edf4fb;font:13px system-ui}
+</style>
+
+<link rel="stylesheet" href="case-schemes341.css" data-case-schemes>
+<link rel="stylesheet" href="breast-review.css">
+</head>
+<body>
+<header><a href="region.html?area=breast">‹ Молочные железы</a></header>
+<main>
+<h1>Импланты молочных желёз</h1>
+<p>Для оценки целостности силиконового импланта нужны нативные серии, которые разделяют сигнал силикона и воды. Динамическое контрастирование используют для оценки ткани молочной железы и подозрительных участков рядом с имплантом.</p>
+<section class="breast-report"><h2>Выбор исследования</h2>
+<p><strong>Подозрение на нарушение целостности силиконового импланта.</strong> МРТ без контраста с селективными сериями. При подозрении на разрыв импланта с физраствором обычно начинают с УЗИ.</p>
+<p><strong>Новая односторонняя жидкость спустя год и более, капсулярный узел или подозрительная аденопатия.</strong> Прицельное УЗИ или МРТ без и с контрастом в зависимости от задачи. При подозрении на имплант-ассоциированную опухоль жидкость исследуют после аспирации под УЗ-контролем, солидное образование верифицируют отдельно. При подозрении на имплант-ассоциированную анапластическую крупноклеточную лимфому (BIA-ALCL) заранее согласуйте с лабораторией цитологию, клеточный блок и исследование CD30.</p>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/41711626/">ACR · оценка имплантов, обновление 2025</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7894347/">Рекомендации по диагностике BIA-ALCL</a></p></section>
+<nav class="implant-nav" aria-label="Разделы"><a href="#sequences">Как поставить серии</a><a href="#real-implant-cases">Реальные МР-снимки</a><a href="#curve">Как построить кривую</a><a href="#implant-report">Что описать</a></nav>
+<section class="card299" id="sequences">
+<h2>Как поставить серии на GE Signa Voyager 1,5 Т</h2>
+<p>Положение на животе, двусторонняя катушка для молочных желёз. Спланируйте аксиальные срезы через оба импланта целиком, включая задний контур и грудную стенку. Если линию оболочки трудно проследить, добавьте сагиттальные срезы через нужный имплант. Для двухмерных серий ориентир — 3–4 мм с минимальным зазором.</p>
+<div class="implant-table"><table>
+<thead><tr><th scope="col">Серия</th><th scope="col">Что должно быть видно</th></tr></thead>
+<tbody>
+<tr><th scope="row">Аксиальная T2 FSE и T2 с подавлением жира или STIR</th><td>Оболочка, складки, фиброзная капсула и жидкость. Проследите тёмные линии до периферии импланта. На жидкостно-чувствительной серии проверьте пространство между оболочкой и капсулой.</td></tr>
+<tr><th scope="row">Силикон яркий (silicone-only)</th><td>Подавлены жир и вода. При доступной реализации STIR подавляет жир, отдельный частотно-селективный импульс подавляет воду. На контрольном кадре силикон внутри импланта яркий, подкожный жир и водная жидкость тёмные. Ищите силикон за пределами фиброзной капсулы.</td></tr>
+<tr><th scope="row">Силикон подавлен (silicone-suppressed)</th><td>Дополнительная серия для сомнительного участка. Силикон внутри импланта тёмный, водная жидкость сохраняет сигнал на жидкостно-чувствительной реализации. Сопоставьте с той же зоной на серии с ярким силиконом.</td></tr>
+</tbody></table></div>
+<p><strong>Проверка на Voyager vx28.</strong> Название и наличие селективного подавления воды и силикона зависят от установленного пакета. Используйте штатный протокол имплантов, если он доступен. Если предусмотрен ручной прескан, настройте шим на область имплантов и проверьте пики воды, жира и силикона. Технический ориентир для STIR при 1,5 Т — время инверсии около 150 мс с проверкой подавления жира на контрольном кадре. Обычный STIR сам по себе сохраняет водный сигнал. Двухкомпонентный Dixon «вода/жир» не гарантирует выделения силикона.</p>
+<p>Если селективная серия недоступна или подавление неоднородное, укажите ограничение при оценке свободного силикона. Параметры и пункты меню конкретной установки Voyager не проверены.</p>
+<p><a href="https://doi.org/10.1002/0471142719.mia2102s00">Протокол GE Signa 1,5 Т</a> · <a href="https://geiselmed.dartmouth.edu/radiology/wp-content/uploads/sites/47/2026/01/MRI-BREAST-PROTOCOL-BOOK-01-15-26.pdf">Dartmouth · контроль селективного подавления и ориентир по времени инверсии</a></p>
+</section>
+<section class="card299" id="real-implant-cases">
+<h2>Реальные МР-снимки</h2>
+<nav class="breast-jumps" aria-label="МР-примеры имплантов"><a href="#implant-folds">Целая оболочка и радиальные складки</a><a href="#implant-intracapsular">Внутрикапсульный разрыв</a><a href="#implant-extracapsular">Внекапсульный разрыв</a><a href="#implant-seroma">Периимплантная жидкость</a></nav>
+
+<div class="implant-gallery">
+<article class="card299" id="implant-folds"><h3>Целая оболочка и радиальные складки</h3><figure><a href="breast-implants/normal.jpg"><img src="breast-implants/normal.jpg" width="539" height="210" loading="lazy" alt="Целый имплант на трёх МР-панелях. На панели C радиальная складка связана с периферией импланта."></a><figcaption><strong>Целый имплант.</strong> A — минимальная жидкость на аксиальной T2 с инверсионным подавлением жира. B — тёмная капсула на сагиттальной T2. C — радиальная складка на сагиттальной T2 с инверсионным подавлением жира. На своей серии проследите непрерывность складки с периферией на соседних срезах.</figcaption></figure><figure class="case-scheme"><img src="case-schemes341/breast-implant-folds.svg" alt="Радиальные складки целой оболочки" loading="lazy"><figcaption>Радиальные складки целой оболочки · учебная схема.</figcaption></figure>
+<section class="breast-report"><h4>Пример формулировки</h4><p><strong>Описание.</strong> Тонкая гипоинтенсивная линия с обеих сторон связана с периферией оболочки на соседних срезах. Вокруг импланта минимальная прослойка жидкости.</p><p><strong>Заключение.</strong> Радиальная складка целой оболочки. Следовое количество периимплантной жидкости допустимо.</p></section>
+<details class="case-source"><summary>Источник и лицензия</summary><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4931781/">Shah и Jankharia, рис. 10</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.</p></details></article>
+<article class="card299" id="implant-intracapsular"><h3>Внутрикапсульный разрыв</h3><figure><a href="breast-implants/intracapsular.jpg"><img src="breast-implants/intracapsular.jpg" width="550" height="435" loading="lazy" alt="МРТ с несколькими волнистыми линиями спавшейся оболочки внутри силиконового импланта."></a><figcaption><strong>Внутрикапсульный разрыв.</strong> Стрелка указывает на волнистые тёмные линии спавшейся оболочки внутри геля — признак «лингвини». Силикон остаётся внутри фиброзной капсулы.</figcaption></figure><figure class="case-scheme"><img src="case-schemes341/breast-implant-intra.svg" alt="Внутрикапсульный разрыв" loading="lazy"><figcaption>Внутрикапсульный разрыв · учебная схема.</figcaption></figure>
+<section class="breast-report"><h4>Пример формулировки</h4><p><strong>Описание.</strong> Внутри геля визуализируются множественные извилистые тёмные линии спавшейся оболочки. Видимые линии располагаются в пределах фиброзной капсулы.</p><p><strong>Заключение.</strong> Признак «лингвини», МР-картина внутрикапсульного разрыва. Свободный силикон вне капсулы оценивают по селективным сериям.</p></section>
+<details class="case-source"><summary>Источник и лицензия</summary><p><a href="https://doi.org/10.3390/diagnostics13101807">Giovannini и соавт., рис. 1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></details></article>
+<article class="card299" id="implant-extracapsular"><h3>Внекапсульный разрыв</h3><figure><a href="breast-implants/extracapsular.jpg"><img src="breast-implants/extracapsular.jpg" width="539" height="586" loading="lazy" alt="Сагиттальная МРТ с конгломератами свободного силикона в ткани молочной железы."></a><figcaption><strong>Внекапсульный разрыв.</strong> Стрелки показывают силикон в ткани молочной железы за пределами фиброзной капсулы. На собственном исследовании подтвердите состав очагов на серии с ярким силиконом.</figcaption></figure><figure class="case-scheme"><img src="case-schemes341/breast-implant-extra.svg" alt="Силикон за пределами фиброзной капсулы" loading="lazy"><figcaption>Силикон за пределами фиброзной капсулы · учебная схема.</figcaption></figure>
+<section class="breast-report"><h4>Пример формулировки</h4><p><strong>Описание.</strong> В прилежащих тканях за пределами фиброзной капсулы видны участки сигнала силикона.</p><p><strong>Заключение.</strong> Свободный силикон в ткани молочной железы, МР-признаки внекапсульного разрыва при согласованной картине текущего импланта. При предшествующей замене сравнить с прежними исследованиями и картой силикона.</p></section>
+<details class="case-source"><summary>Источник и лицензия</summary><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4931781/">Shah и Jankharia, рис. 26</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.</p></details></article>
+<article class="card299" id="implant-seroma"><h3>Периимплантная жидкость</h3><figure><a href="breast-implants/seroma.jpg"><img src="breast-implants/seroma.jpg" width="550" height="334" loading="lazy" alt="Аксиальная T2. Стрелка показывает значительное скопление жидкости рядом с правым имплантом."></a><figcaption><strong>Периимплантная серома.</strong> Сравните объём жидкости с тонкой прослойкой на панели A первого примера. Аксиальная T2.</figcaption></figure><figure class="breast-case-scheme" style="max-width:290px;margin:1rem auto"><img src="case-schemes341/breast-case-implant-seroma.svg" loading="lazy" alt="Жидкость прилежит к импланту снаружи его оболочки. На схеме жидкость голубая, имплант серый." style="display:block;width:100%;height:auto"><figcaption><strong>Учебная схема.</strong> Жидкость прилежит к импланту снаружи его оболочки. На схеме жидкость голубая, имплант серый.</figcaption></figure>
+<section class="breast-report"><h4>Пример формулировки</h4><p><strong>Описание.</strong> На аксиальной T2 выраженное скопление жидкости вне оболочки, у правого импланта по подписи авторов. По нативной панели нельзя судить об усилении капсулы и её мягкотканных компонентов.</p><p><strong>Заключение.</strong> Выраженное периимплантное скопление жидкости. Уточнить срок после операции. При поздней необъяснимой жидкости показаны прицельное УЗИ и оценка показаний к аспирации.</p></section>
+<details class="case-source"><summary>Источник и лицензия</summary><p><a href="https://doi.org/10.3390/diagnostics13101807">Giovannini и соавт., рис. 2</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></details></article>
+</div>
+</section>
+<section class="card299" id="curve">
+<h2>Как построить кривую контрастирования</h2>
+<p>Измеряйте динамику в усиливающемся мягкотканном компоненте, например в узле капсулы или прилежащей ткани молочной железы. Для оценки разрыва используйте нативные серии выше.</p>
+<ol>
+<li><strong>Получите сопоставимые фазы.</strong> На GE используйте доступную 3D T1 GRE с жироподавлением для нативной и всех постконтрастных фаз, например LAVA, если она настроена для МРТ молочных желёз. Сохраните геометрию и параметры между фазами. Проверьте раннюю фазу примерно через 60–120 с и поздние фазы.</li>
+<li><strong>Найдите ткань, которая усиливается.</strong> На ранней субтракции выберите наиболее выраженно усиливающийся солидный участок. Сверьте его с нативной и постконтрастной T1 и соседними срезами. При смещении проверьте совмещение фаз и исключите ложный сигнал по краю импланта.</li>
+<li><strong>Поставьте область измерения (ROI).</strong> Поместите небольшую ROI целиком в ткань узла или утолщённой капсулы. Исключите силикон, жидкость, сосуды и смешанные краевые воксели. Скопируйте ROI на все фазы и убедитесь, что она попадает в ту же ткань. Если капсула тоньше разрешения и ROI захватывает соседние ткани, опишите усиление качественно.</li>
+<li><strong>Постройте график.</strong> Измерьте средний сигнал ROI на исходных T1 каждой фазы. По горизонтали — время после введения контраста, по вертикали — изменение сигнала в процентах относительно нативного. Субтракция помогает локализовать ткань. Для расчёта используйте исходные значения сигнала.</li>
+</ol>
+<p>Ранний прирост = 100 × (ранний сигнал − нативный) / нативный. Позднее изменение для классификации = 100 × (поздний сигнал − ранний) / ранний. По BI-RADS v2025 ранний прирост менее 50% — медленный, 50–100% — средний, более 100% — быстрый. Поздний рост более 10% — продолжающийся рост, изменение в пределах ±10% — плато, падение более 10% — вымывание.</p>
+<div id="implant-curve-example">
+<h3>Учебный пример с условными значениями</h3>
+<div class="curve-fields">
+<label>Нативный сигнал<input id="implant-s0" type="number" min="0" step="any" value="100"></label>
+<label>Ранний сигнал<input id="implant-se" type="number" min="0" step="any" value="220"></label>
+<label>Поздний сигнал<input id="implant-sl" type="number" min="0" step="any" value="185"></label>
+</div>
+<svg id="implant-plot" viewBox="0 0 390 180" role="img" aria-label="Учебная кривая сигнала относительно нативной фазы">
+<path d="M42 14V144H365" fill="none" stroke="#8395a5"/>
+<path id="implant-zero" stroke="#506172" stroke-dasharray="4 3"/>
+<polyline id="implant-line" fill="none" stroke="#73dfca" stroke-width="3"/>
+<text x="44" y="14">Δ сигнала, %</text>
+<text x="42" y="164">До контраста</text><text x="139" y="164">90 с</text><text x="337" y="164">300 с</text>
+</svg>
+<p><output id="implant-curve-result" aria-live="polite">Ранний прирост +120%. Позднее изменение относительно ранней фазы −15,9%. Быстрое усиление с вымыванием.</output></p>
+</div>
+<p>Кинетика дополняет морфологию. При поздней односторонней жидкости, капсулярном узле или подозрительных лимфоузлах тактику определяют по всей картине. УЗИ помогает выбрать цель для аспирации жидкости или биопсии узла. При подозрении на имплант-ассоциированную анапластическую крупноклеточную лимфому укажите это в направлении на морфологическое исследование.</p>
+<p><a href="https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/BI-RADS">ACR BI-RADS v2025 · лексикон МРТ</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7894347/">Рекомендации по диагностике имплант-ассоциированной лимфомы</a></p>
+</section>
+<section class="card299" id="implant-report">
+<h2>Что описать в протоколе</h2>
+<p>Сторона, тип и положение импланта, признаки нарушения оболочки, состояние фиброзной капсулы, локализация свободного силикона, количество и характер жидкости, усиливающиеся мягкотканные компоненты и регионарные лимфоузлы.</p>
+
+<section class="breast-report"><h3>Складка, разрыв или жидкость</h3>
+<ul><li><strong>Складка.</strong> Проследите её связь с оболочкой на соседних кадрах. Отдельные капли водного сигнала внутри геля описывают отдельно.</li>
+<li><strong>Подозрение на внутрикапсульный разрыв без полного коллапса.</strong> Ищите силикон между оболочкой и капсулой (признак подкапсульной линии) или между стенками складки оболочки (признак «замочной скважины»). Подтвердите сигнал силикона и геометрию в двух плоскостях.</li>
+<li><strong>Подозрение на внекапсульный разрыв.</strong> На серии с ярким силиконом проверьте его наличие в ткани вне фиброзной капсулы. Силикон в лимфоузлах возможен после прежнего разрыва и при проникновении через целую оболочку.</li></ul></section>
+<p><a href="breast-postop.html#fat-necrosis">Жировой некроз после реконструкции с имплантами</a></p><p><a href="breast-mri.html">Справочник BI-RADS</a> · <a href="breast-real.html">Другие реальные случаи МРТ молочных желёз</a></p>
+</section>
+</main>
+<script type="module" src="breast-implant-curve.js"></script>
+</body></html>

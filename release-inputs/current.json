@@ -1,6 +1,6 @@
 {
-  "version": "3.90",
-  "versionCode": 290,
+  "version": "3.91",
+  "versionCode": 291,
   "package": "ru.grigory.shoulderatlas.restored",
   "base": {
     "version": "3.80",
@@ -1268,7 +1268,19 @@
     "peduncle-fields/13411.png",
     "peduncle-fields/13481.png",
     "peduncle-fields/13482.png",
-    "peduncle-fields/13483.png"
+    "peduncle-fields/13483.png",
+    "breast-birads-examples.js",
+    "breast-birads.html",
+    "breast-bpe.html",
+    "breast-implants.html",
+    "breast-mimics.html",
+    "breast-mri-data.js",
+    "breast-mri.html",
+    "breast-postop.html",
+    "breast-real.html",
+    "breast-response.html",
+    "breast-staging.html",
+    "breast232.js"
   ],
   "generated": [
     "app-version-data.js",
@@ -2461,7 +2473,8 @@
     "parietal-boundaries.json",
     "occipital-boundaries.json",
     "hindbrain-boundaries.json",
-    "deep-white-matter-boundaries.json"
+    "deep-white-matter-boundaries.json",
+    "breast-review.css"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
