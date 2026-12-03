@@ -54,6 +54,19 @@ try {
    if (!cases[name]) continue;
    const articles = page.locator('article > .breast-report, article .case-answer > .breast-report');
    assert.equal(await articles.count(), cases[name], path);
+   const caseMenus = page.locator('article > .breast-card-jumps');
+   assert.equal(await caseMenus.count(), cases[name], path);
+   for (const menu of await caseMenus.all()) {
+    assert(await menu.evaluate(nav => {
+     const card = nav.closest('article');
+     const expected = ['images', 'scheme', 'report'].map(part => card.id + '-' + part);
+     const links = Array.from(nav.querySelectorAll('a'));
+     return links.length === expected.length && links.every((link, index) => {
+      const id = expected[index];
+      return link.hash === '#' + id && card.contains(document.getElementById(id));
+     });
+    }), path + ' three links within each card');
+   }
    for (const card of await articles.all()) {
     assert(await card.evaluate(report => {
      const card = report.closest('article');
@@ -75,6 +88,30 @@ try {
   const result = page.locator('.searchCard252 a[href="breast-real.html#linear-comparison"]').first();
   await result.click();
   assert.equal(await page.evaluate(() => location.hash), '#linear-comparison');
+  const implantQueries = [
+   ['разрыв импланта', ['implant-extracapsular', 'implant-intracapsular']],
+   ['внутрикапсульный разрыв', ['implant-intracapsular']],
+   ['внекапсульный разрыв', ['implant-extracapsular']],
+  ];
+  for (const [query, anchors] of implantQueries) {
+   await open('index.html');
+   await page.locator('#areaSearch').fill(query);
+   const searchLinks = page.locator('.searchCard252:visible a');
+   await searchLinks.first().waitFor();
+   const urls = (await searchLinks.evaluateAll(links => links.map(link => link.getAttribute('href')))).slice(0, anchors.length);
+   assert.deepEqual(urls.sort(), anchors.map(anchor => 'breast-implants.html#' + anchor).sort(), query);
+   await searchLinks.first().click();
+   assert(anchors.includes(new URL(page.url()).hash.slice(1)), query);
+  }
+
+  await open('breast-real.html');
+  assert.deepEqual(await page.locator('main > nav a').evaluateAll(links => links.map(link => link.hash)),
+   ['#masses', '#nme', '#compare']);
+  assert(await page.locator('#fibroadenoma img').first().evaluate(img => img.getBoundingClientRect().top < innerHeight));
+  await page.locator('#fibroadenoma > nav a[href="#fibroadenoma-report"]').click();
+  assert.equal(new URL(page.url()).hash, '#fibroadenoma-report');
+  assert(await page.locator('#fibroadenoma-report').evaluate(report => Math.abs(report.getBoundingClientRect().top) < 70));
+
   await open('breast-real.html#linear-comparison');
   assert.equal(await page.locator('#linear-comparison img').count(),2);
   await page.locator('#linear-comparison figcaption a').nth(1).click();
@@ -83,6 +120,11 @@ try {
   assert(!await page.locator('#follow-up .breast-report').isVisible());
   await page.locator('#follow-up [data-choice="3"]').click();
   assert(await page.locator('#follow-up .breast-report').isVisible());
+  await open('breast-birads.html#biopsy');
+  assert(!await page.locator('#biopsy-report').isVisible());
+  await page.locator('#biopsy > nav a[href="#biopsy-report"]').click();
+  assert.equal(new URL(page.url()).hash, '#biopsy-report');
+  assert(await page.locator('#biopsy-report').isVisible());
   await open('breast-mri.html#birads');
   assert(await page.locator('#birads').isVisible());
   assert.equal(await page.locator('[data-category]').count(),10);

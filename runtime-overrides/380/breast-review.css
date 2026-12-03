@@ -42,3 +42,18 @@
   background: #0a1118;
 }
 .breast-pair figcaption { margin-top: .35rem; }
+
+.breast-card-jumps {
+  margin-block: .4rem .8rem;
+}
+
+.breast-card-jumps a {
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding-inline: .5rem;
+}
+
+.breast-card-jumps ~ [tabindex="-1"],
+.birads-case .breast-report[tabindex="-1"] {
+  scroll-margin-block-start: .75rem;
+}
