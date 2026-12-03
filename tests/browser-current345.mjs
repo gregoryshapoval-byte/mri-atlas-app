@@ -36,13 +36,25 @@ try{
   assert.equal(await page.locator('#ec-report-select').inputValue(),'parametrium');
   assert.equal(await page.locator('#ec-report-select option').count(),14);
 
+  const checkEndometrialComparisonImage = async (name) => {
+   const figure = page.locator('#ec-comparison img[src="endometrial-lessons/esr-'+name+'.png"]');
+   await figure.waitFor({state:'visible'});
+   await figure.evaluate(async image => {
+    image.loading = 'eager';
+    if (!image.complete) await new Promise((resolve,reject) => {
+     image.addEventListener('load',resolve,{once:true});
+     image.addEventListener('error',()=>reject(new Error('Cannot load '+image.src)),{once:true});
+    });
+    try { await image.decode(); } catch { throw new Error('Cannot decode '+image.src); }
+   });
+  };
   await page.goto(origin+'/assets/endometrial-cancer.html#ec-compare-pitfalls');
   await page.locator('#ec-comparisons:visible').waitFor();
   assert.equal(await page.locator('#ec-comparison-select').inputValue(),'pitfalls');
-  await page.locator('#ec-comparison img').evaluate(img=>img.decode());
+  await checkEndometrialComparisonImage('pitfalls');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'endometrial module overflow '+viewport.width);
   await page.locator('#ec-comparison-select').selectOption('hyperplasia');
-  await page.locator('#ec-comparison img').evaluate(img=>img.decode());
+  await checkEndometrialComparisonImage('hyperplasia');
   for(const [query,href,anchor]of [['SMART','perianal-cases.html#smart2024','smart2024'],['RIFIL','perianal-cases.html#smart-rifil','smart-rifil'],['HOPE','perianal-cases.html#smart-hope','smart-hope']]){
    await page.goto(origin+'/assets/index.html');await page.locator('#areaSearch').fill(query);const first=page.locator('.searchCard252 a').first();assert.equal(await first.getAttribute('href'),href);await first.click();await page.waitForSelector('#smart2024[open]');assert(await page.locator('#report').isVisible());assert(await page.locator('#'+anchor).isVisible());assert.equal(await page.locator('[data-section="report"]').getAttribute('aria-pressed'),'true');
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'overflow '+viewport.width+' '+query);
