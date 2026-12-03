@@ -24,6 +24,24 @@ const tonolini = {
   },
 };
 
+const croonenburg = {
+  file:'perianal-cases/croonenburg-followup.png', width:685, height:710, figure:4,
+  credit:{
+    author:'T. J. van Croonenburg и соавт., 2026',
+    doi:'10.1007/s44501-026-00004-6',
+    license:'CC BY-NC-ND 4.0',
+    licenseUrl:'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+    format:'Оригинальный рисунок доступен целиком. Выбранные кадры показаны отдельно в интерфейсе.',
+  },
+  panels:[
+    {box:[458,239,225,235],label:'F · Косоаксиальная Т1 с подавлением жира после контраста, 6 месяцев'},
+    {box:[458,475,225,233],label:'I · Косоаксиальная Т1 с подавлением жира после контраста, 10 месяцев'},
+    {box:[2,239,228,235],label:'D · Косоаксиальная Т2, 6 месяцев'},
+    {box:[2,475,228,233],label:'G · Косоаксиальная Т2, 10 месяцев'},
+    {box:[0,0,685,710],label:'Рис. 4 · Исходная композиция целиком'},
+  ],
+};
+
 const vaginal = {
   anovaginal: {
     title:'Ановагинальный свищ', image:tonolini.ano, panels:[0,1],
@@ -44,28 +62,37 @@ const seton = cases.find(item => item.id === 'arkenbosch-2');
 const closure = cases.find(item => item.id === 'arkenbosch-4');
 const followup = {
   drainage: {
-    title:'До и после дренирования абсцесса', caseId:drainage.id,
+    title:'До и после дренирования абсцесса', sourceCase:drainage, caseId:drainage.id,
     stages:[
       ['До дренирования', [0], 'На КТ видна перианальная полость.'],
       ['Через сутки после дренирования', [1,2], 'На МРТ полость дренирована. Мелкие ходы и воспалительные изменения остаются видимыми.'],
     ],
-    note:'Исходное исследование выполнено на КТ, контроль — на МРТ. Сопоставьте локализацию полости и остаточных ходов.',
+    note:'Исходное исследование выполнено на КТ, контроль — на МРТ через сутки. Сопоставьте локализацию полости и остаточных ходов. Учитывайте ранние воспалительные изменения после вмешательства.',
   },
   seton: {
-    title:'До и после установки сетона', caseId:seton.id,
+    title:'До и после установки сетона', image:tonolini.ano, caseId:seton.id,
     stages:[
       ['До сетона', [2], 'Видно усиливающееся сообщение анального канала с влагалищем.'],
       ['Сетон в ходе', [3], 'На контрольной МРТ широкая стрелка отмечает сетон внутри ановагинального хода.'],
     ],
-    note:'Один случай, разные плоскости. Контрольный кадр показывает положение сетона. Оценка динамики требует сопоставимых серий.',
+    note:'Срок от установки сетона до контрольной МРТ в публикации не указан. Кадры аксиальный и сагиттальный. Сравнение показывает положение сетона. Для оценки активности сопоставьте одинаковые плоскости и серии.',
   },
   closure: {
-    title:'До и после хирургического закрытия свища', caseId:closure.id,
+    title:'До и после хирургического закрытия свища', sourceCase:closure, caseId:closure.id,
     stages:[
       ['До операции', [0,1], 'На Т2 видны транссфинктерный ход и абсцесс. Второй кадр показывает диффузионно-взвешенную серию того же исследования.'],
       ['После закрытия свища', [2], 'На контрольной Т2 прежние активный ход и полость не определяются.'],
     ],
-    note:'Для сопоставления используйте прежде всего одинаковую последовательность, здесь Т2 до и после лечения.',
+    note:'Срок контрольной МРТ после операции в публикации не указан. Сопоставляйте Т2 до и после лечения. Диффузионно-взвешенный кадр дополняет только исходное исследование.',
+  },
+  fibrosis: {
+    title:'Активный остаточный ход и фиброзный тяж', image:croonenburg, caseId:closure.id,
+    stages:[
+      ['6 месяцев от исходной МРТ', [0], 'После удаления сетона сохраняется слабое усиление по прежнему ходу (стрелка). В публикации расценивается как неполное МР-заживление.'],
+      ['10 месяцев от исходной МРТ', [1], 'В том же участке усиление хода больше не определяется. На Т2 сохраняется низкосигнальный рубцовый остаток без яркого компонента.'],
+    ],
+    note:'Одна пациентка с болезнью Крона. Сопоставлены косоаксиальные Т1 после контраста с подавлением жира. Минимальное остаточное усиление лучше различимо на этой серии, чем на Т2.',
+    supplement:[2,3,4],
   },
 };
 
@@ -76,11 +103,18 @@ function element(tag, value) {
 }
 
 function sourceCredit(image) {
-  const credit = element('p', `M. Tonolini, 2019 · рис. ${image.figure} · DOI 10.1186/s13244-019-0812-9 · `);
+  const source = image.credit ?? {
+    author:'M. Tonolini, 2019', doi:'10.1186/s13244-019-0812-9',
+    license:'CC BY 4.0', licenseUrl:'https://creativecommons.org/licenses/by/4.0/',
+    format:'WebP, показаны выбранные панели.',
+  };
+  const credit = element('p','');
   credit.className = 'caseCredit';
-  const license = element('a','CC BY 4.0');
-  license.href = 'https://creativecommons.org/licenses/by/4.0/';
-  credit.append(license,' · WebP, показаны выбранные панели.');
+  const citation = element('a',`${source.author} · рис. ${image.figure}`);
+  citation.href = 'https://doi.org/'+source.doi;
+  const license = element('a',source.license);
+  license.href = source.licenseUrl;
+  credit.append(citation,' · ',license,' · ',source.format);
   return credit;
 }
 
@@ -126,25 +160,30 @@ mountSelector('vaginalFistulaChoice',vaginal,params.get('variant'),(item,key) =>
 
 const comparison = document.getElementById('perianalFollowupExample');
 mountSelector('perianalFollowupChoice',followup,params.get('followup'),(item,key) => {
-  const sourceCase = key === 'closure' ? closure : drainage;
   const report = element('a','Пример описания и заключения →');
   report.href = clinicalCaseUrl(item.caseId,'report');
   const stages = document.createElement('div');
   stages.className = 'fistulaComparisonStages';
   for (const [title,indices,note] of item.stages) {
     const section = document.createElement('section');
-    const gallery = key === 'seton'
-      ? publishedGallery(tonolini.ano,indices,item.title) : perianalGallery(sourceCase,indices);
+    const gallery = item.image
+      ? publishedGallery(item.image,indices,item.title) : perianalGallery(item.sourceCase,indices);
     section.append(element('h4',title),gallery,element('p',note));
     stages.append(section);
   }
   comparison.replaceChildren(element('h3',item.title),makeScanHint(item.caseId),stages,
-    element('p',item.note),report,key === 'seton' ? sourceCredit(tonolini.ano) : perianalCredit(sourceCase));
+    element('p',item.note),report,item.image ? sourceCredit(item.image) : perianalCredit(item.sourceCase));
+  if (item.supplement) {
+    const extra = document.createElement('details');
+    extra.append(element('summary','Т2 в той же плоскости и исходный рисунок'),
+      publishedGallery(item.image,item.supplement,item.title));
+    comparison.append(extra);
+  }
   if (key === 'seton') {
     const extra = document.createElement('details');
     extra.append(element('summary','Сетон и фиброз на одном послеоперационном исследовании'),
       perianalGallery(seton,[1,2]),
-      element('p','Эндоанальная катушка. На B виден сетон, на C — фиброзные остатки отдельных ходов.'),
+      element('p','Отдельный клинический случай. На аксиальных Т2 с эндоанальной катушкой в B виден сетон, в C — фиброзные остатки ходов. Срок после вмешательства авторы не указали.'),
       perianalCredit(seton));
     comparison.append(extra);
   }

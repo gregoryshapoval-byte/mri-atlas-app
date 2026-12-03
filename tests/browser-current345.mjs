@@ -100,7 +100,10 @@ try{
   const followup = page.locator('#followup:visible');
   const followupChoice = followup.getByLabel('Что сравнить');
   assert.equal(await followupChoice.inputValue(),'seton');
-  for(const [id,count,pattern] of [['drainage',3,/КТ/],['seton',2,/сетона/],['closure',3,/операции/]]) {
+  for(const [id,count,pattern] of [
+   ['drainage',3,/через сутки/i],['seton',2,/Срок от установки сетона.*не указан/],
+   ['closure',3,/Срок контрольной МРТ после операции.*не указан/],['fibrosis',2,/6 месяцев.*10 месяцев/s],
+  ]) {
    await followupChoice.selectOption(id);
    const stages = followup.locator('.fistulaComparisonStages');
    assert.equal(await stages.locator('section').count(),2);
@@ -110,6 +113,17 @@ try{
    await photos.evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   }
+  await page.goto(origin+'/assets/perianal-cases.html?followup=fibrosis#followup');
+  await page.locator('#followup:visible').waitFor();
+  assert.equal(await followupChoice.inputValue(),'fibrosis');
+  const pairedCaptions = await followup.locator('.fistulaComparisonStages figcaption').allTextContents();
+  assert.equal(pairedCaptions.length,2);
+  assert(pairedCaptions.every(caption=>caption.includes('Косоаксиальная Т1 с подавлением жира после контраста')));
+  await followup.getByText('Т2 в той же плоскости и исходный рисунок',{exact:true}).click();
+  const relatedCaptions = await followup.locator('details[open] figcaption').allTextContents();
+  assert.equal(relatedCaptions.length,3);
+  assert.match(relatedCaptions[0],/Т2, 6 месяцев/);
+  assert.match(relatedCaptions[1],/Т2, 10 месяцев/);
   await page.goto(origin+'/assets/index.html');for(const q of ['PI-RR','pirr','пи рр']){await page.locator('#areaSearch').fill(q);assert.equal(await page.locator('.searchCard252 a').first().getAttribute('href'),'prostate-recurrence.html');}
   for (const pelvis of ['male','female']) {
    await page.goto(origin+'/assets/region.html?area='+pelvis+'-pelvis');
