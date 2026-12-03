@@ -1280,7 +1280,11 @@
     "breast-real.html",
     "breast-response.html",
     "breast-staging.html",
-    "breast232.js"
+    "breast232.js",
+    "search252-core.js",
+    "search252.js",
+    "search252.css",
+    "liver.html"
   ],
   "generated": [
     "app-version-data.js",

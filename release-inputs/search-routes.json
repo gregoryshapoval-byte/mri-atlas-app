@@ -126,6 +126,68 @@
         "Palmer 2E",
         "Палмер 2Е"
       ]
+    },
+    {
+      "url": "prostate-cancer.html?case338=PZ-3#real338",
+      "aliases": [
+        "PI-RADS 3",
+        "PI-RADS 3 периферическая зона"
+      ]
+    },
+    {
+      "url": "prostate-cancer.html?case338=TZ-3#real338",
+      "aliases": [
+        "PI-RADS 3",
+        "PI-RADS 3 переходная зона"
+      ]
+    },
+    {
+      "url": "rectal-cancer.html?case252=emvi&tab252=cases",
+      "aliases": [
+        "EMVI",
+        "эмви",
+        "экстрамуральная венозная инвазия"
+      ]
+    },
+    {
+      "url": "shoulder-instability.html?pattern252=0",
+      "aliases": [
+        "Bankart",
+        "Банкарт",
+        "повреждение Банкарта"
+      ]
+    },
+    {
+      "url": "breast-bpe.html",
+      "aliases": [
+        "BPE",
+        "бпе",
+        "фоновое усиление"
+      ]
+    },
+    {
+      "url": "breast-bpe.html#nme-check",
+      "aliases": [
+        "NME",
+        "нме",
+        "усиление без объёмного образования"
+      ]
+    },
+    {
+      "url": "knee-sif.html",
+      "aliases": [
+        "SIFK",
+        "сифк",
+        "субхондральный недостаточностный перелом колена"
+      ]
+    },
+    {
+      "url": "pancreas.html#kyoto",
+      "aliases": [
+        "Киото 2024",
+        "настенный узел",
+        "пристеночный узел IPMN"
+      ]
     }
   ],
   "additions": [
@@ -613,7 +675,11 @@
       "title": "PI-QUAL v2 и качество МРТ простаты",
       "kind": "Тема",
       "area": "Мужской таз",
-      "text": "GE Signa Voyager 1,5 Т, качество изображения, PI QUAL, артефакты DWI, ADC, T2, DCE."
+      "text": "GE Signa Voyager 1,5 Т, качество изображения, PI QUAL, артефакты DWI, ADC, T2, DCE.",
+      "aliases": [
+        "пи квал",
+        "PIQUAL"
+      ]
     },
     {
       "url": "prostate-adt.html",
@@ -704,7 +770,11 @@
       "title": "Прямая кишка после операции",
       "kind": "Тема",
       "area": "Малый таз",
-      "text": "Анатомия после резекции, послеоперационный фиброз, анастомоз, рецидив и осложнения."
+      "text": "Анатомия после резекции, послеоперационный фиброз, анастомоз, рецидив и осложнения.",
+      "aliases": [
+        "низкая передняя резекция",
+        "после низкой передней резекции"
+      ]
     },
     {
       "url": "rectal-post-treatment.html?scenario=neoadjuvant&postCase=complete#cases",
@@ -1597,7 +1667,11 @@
       "kind": "Клинический пример",
       "area": "Женский таз",
       "text": "Двусторонняя узловая опухолевая ткань в параметрии. Одна утрата стромального кольца ещё не доказывает IIB: искать узловой/спикулированный выход ткани в параметрий.",
-      "aliases": []
+      "aliases": [
+        "FIGO IIB",
+        "FIGO IIB шейка матки",
+        "рак шейки матки FIGO IIB"
+      ]
     },
     {
       "url": "cervical-cancer.html?ucase281=cc-7",
@@ -2156,6 +2230,214 @@
         "внекапсульный разрыв",
         "внекапсульный разрыв импланта",
         "силикон вне капсулы"
+      ]
+    },
+    {
+      "url": "orads-mri.html?cat252=4#score",
+      "title": "O-RADS MRI 4 · категория",
+      "kind": "Тема",
+      "area": "Женский таз",
+      "text": "Образования придатков. Переход к категории 4 и её схемам.",
+      "aliases": [
+        "O-RADS 4",
+        "о радс 4",
+        "O-RADS MRI 4"
+      ]
+    },
+    {
+      "url": "liver.html#lr-5",
+      "title": "LI-RADS · LR-5",
+      "kind": "Тема",
+      "area": "Брюшная полость",
+      "text": "Печень. Строка LR-5 в критериях LI-RADS.",
+      "aliases": [
+        "LR-5",
+        "лр 5",
+        "LI-RADS 5",
+        "ли радс 5"
+      ]
+    },
+    {
+      "url": "renal-bosniak.html?focus252=rn-i&tab252=local",
+      "title": "Bosniak I · МР-признаки",
+      "kind": "Тема",
+      "area": "Брюшная полость",
+      "text": "Образования почек. Схема и признаки категории Bosniak I.",
+      "aliases": [
+        "Bosniak I",
+        "Босняк 1"
+      ]
+    },
+    {
+      "url": "renal-bosniak.html?focus252=rn-ii&tab252=local",
+      "title": "Bosniak II · МР-признаки",
+      "kind": "Тема",
+      "area": "Брюшная полость",
+      "text": "Образования почек. Схема и признаки категории Bosniak II.",
+      "aliases": [
+        "Bosniak II",
+        "Босняк 2"
+      ]
+    },
+    {
+      "url": "renal-bosniak.html?focus252=rn-iif-many&tab252=local",
+      "title": "Bosniak IIF · МР-признаки",
+      "kind": "Тема",
+      "area": "Брюшная полость",
+      "text": "Образования почек. Схема и признаки категории Bosniak IIF.",
+      "aliases": [
+        "Bosniak IIF",
+        "Босняк 2F"
+      ]
+    },
+    {
+      "url": "renal-bosniak.html?focus252=rn-iii&tab252=local",
+      "title": "Bosniak III · МР-признаки",
+      "kind": "Тема",
+      "area": "Брюшная полость",
+      "text": "Образования почек. Схема и признаки категории Bosniak III.",
+      "aliases": [
+        "Bosniak III",
+        "Босняк 3"
+      ]
+    },
+    {
+      "url": "renal-bosniak.html?focus252=rn-iv&tab252=local",
+      "title": "Bosniak IV · МР-признаки",
+      "kind": "Тема",
+      "area": "Брюшная полость",
+      "text": "Образования почек. Схема и признаки категории Bosniak IV.",
+      "aliases": [
+        "Bosniak IV",
+        "Босняк 4"
+      ]
+    },
+    {
+      "url": "vascular-malformations.html?condition306=cavernoma&zabramski=I#zabramski-photos",
+      "title": "Кавернома · Zabramski I",
+      "kind": "Клинический пример",
+      "area": "Головной мозг",
+      "text": "Клинические МР-кадры и схема каверномы типа I по Zabramski.",
+      "aliases": [
+        "Zabramski I",
+        "Кавернома 1 типа",
+        "Кавернома I типа"
+      ]
+    },
+    {
+      "url": "vascular-malformations.html?condition306=cavernoma&zabramski=II#zabramski-photos",
+      "title": "Кавернома · Zabramski II",
+      "kind": "Клинический пример",
+      "area": "Головной мозг",
+      "text": "Клинические МР-кадры и схема каверномы типа II по Zabramski.",
+      "aliases": [
+        "Zabramski II",
+        "Кавернома 2 типа",
+        "Кавернома II типа"
+      ]
+    },
+    {
+      "url": "vascular-malformations.html?condition306=cavernoma&zabramski=III#zabramski-photos",
+      "title": "Кавернома · Zabramski III",
+      "kind": "Клинический пример",
+      "area": "Головной мозг",
+      "text": "Клинические МР-кадры и схема каверномы типа III по Zabramski.",
+      "aliases": [
+        "Zabramski III",
+        "Кавернома 3 типа",
+        "Кавернома III типа"
+      ]
+    },
+    {
+      "url": "vascular-malformations.html?condition306=cavernoma&zabramski=IV#zabramski-photos",
+      "title": "Кавернома · Zabramski IV",
+      "kind": "Клинический пример",
+      "area": "Головной мозг",
+      "text": "Клинические МР-кадры и схема каверномы типа IV по Zabramski.",
+      "aliases": [
+        "Zabramski IV",
+        "Кавернома 4 типа",
+        "Кавернома IV типа"
+      ]
+    },
+    {
+      "url": "hip-mri.html?series=632-contraste_dpfs&frame=22&structure=2423",
+      "title": "Подвздошно-гребешковая сумка · аксиальная PD-SPIR",
+      "kind": "Анатомический атлас",
+      "area": "Тазобедренный сустав",
+      "text": "ТБС. Аксиальная контрольная МР-серия с учебной меткой потенциального пространства.",
+      "aliases": [
+        "подвздошно-гребешковая сумка аксиально",
+        "подвздошно-гребешковая сумка",
+        "подвздошно-поясничная сумка",
+        "илиопсоас бурса"
+      ]
+    },
+    {
+      "url": "hip-mri.html?series=633-contraste_dpfs&frame=60&structure=2423",
+      "title": "Подвздошно-гребешковая сумка · корональная PD-SPIR",
+      "kind": "Анатомический атлас",
+      "area": "Тазобедренный сустав",
+      "text": "ТБС. Корональная контрольная МР-серия с учебной меткой потенциального пространства.",
+      "aliases": [
+        "подвздошно-гребешковая сумка коронально"
+      ]
+    },
+    {
+      "url": "hip-mri.html?series=634-contraste_dpfs&frame=109&structure=2423",
+      "title": "Подвздошно-гребешковая сумка · сагиттальная PD-SPIR",
+      "kind": "Анатомический атлас",
+      "area": "Тазобедренный сустав",
+      "text": "ТБС. Сагиттальная контрольная МР-серия с учебной меткой потенциального пространства.",
+      "aliases": [
+        "подвздошно-гребешковая сумка сагиттально"
+      ]
+    },
+    {
+      "url": "perianal-mri.html?fistula=parks-2&variant=vo-high",
+      "title": "Высокий транссфинктерный свищ · учебный ход",
+      "kind": "Учебная схема",
+      "area": "Малый таз",
+      "text": "Высокий ход на реальных МР-срезах нормы. Снимки пациента, 2D-схема и пример описания доступны из просмотра.",
+      "aliases": [
+        "высокий транссфинктерный свищ",
+        "учебный высокий транссфинктерный свищ"
+      ]
+    },
+    {
+      "url": "perianal-cases.html#smart-garg",
+      "title": "Garg · оценка криптогландулярных свищей",
+      "kind": "Тема",
+      "area": "Малый таз",
+      "text": "Место классификации Garg в структурированном описании перианального свища.",
+      "aliases": [
+        "Garg",
+        "Гарг",
+        "классификация Garg"
+      ]
+    },
+    {
+      "url": "breast-implants.html#implant-folds",
+      "title": "Радиальные складки импланта",
+      "kind": "Клинический пример",
+      "area": "Молочные железы",
+      "text": "МР-снимки и схема радиальных складок целого импланта.",
+      "aliases": [
+        "радиальные складки",
+        "радиальные складки импланта"
+      ]
+    },
+    {
+      "url": "endometrial-cancer.html#ec-stage-IIB",
+      "title": "Рак эндометрия · FIGO 2023 IIB",
+      "kind": "Стадирование",
+      "area": "Женский таз",
+      "text": "Схема и пояснение для стадии IIB рака эндометрия.",
+      "aliases": [
+        "FIGO IIB",
+        "FIGO IIB эндометрий",
+        "рак эндометрия FIGO IIB",
+        "эндометрий IIB"
       ]
     }
   ]

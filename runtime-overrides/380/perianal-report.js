@@ -34,7 +34,7 @@ select.addEventListener('change', renderExample);
 renderExample();
 
 const comparisonTabs = new Set(['vaginal', 'followup']);
-const smartTargets = new Set(['smart2024', 'smart-rifil', 'smart-hope']);
+const smartTargets = new Set(['smart2024', 'smart-rifil', 'smart-hope', 'smart-garg']);
 const diagnosticTargets = new Set(['fistula-diagnostic-pairs', 'fistula-pair-opening', 'fistula-pair-high', 'fistula-pair-levator']);
 function revealReport() {
   const id = location.hash.slice(1);

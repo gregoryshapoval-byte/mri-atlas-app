@@ -55,7 +55,7 @@ for (const [query,target] of [
 for(const [query,target]of [['PI-RR','prostate-recurrence.html'],['pirr','prostate-recurrence.html'],['пи рр','prostate-recurrence.html'],['SMART','perianal-cases.html#smart2024'],['смарт','perianal-cases.html#smart2024'],['SMART 2024','perianal-cases.html#smart2024'],['RIFIL','perianal-cases.html#smart-rifil'],['рифил','perianal-cases.html#smart-rifil'],['HOPE','perianal-cases.html#smart-hope'],['хоуп','perianal-cases.html#smart-hope'],['высота пересечения наружного сфинктера','perianal-cases.html#smart-hope']]){
  assert.equal(search(indexed,query)[0]?.url,target,query);assert.equal(search(indexed,query,'module')[0]?.url,target,'Module filter '+query);
 }
-assert(search(indexed,'PI-RR').some(e=>e.url.includes('case338=')),'Published PI-RR examples remain searchable');assert(search(indexed,'PI-RR','case').every(e=>['Клинический пример','Учебная схема'].includes(e.kind)));
+assert(search(indexed,'PI-RR').some(e=>e.url.includes('case338=')),'Published PI-RR examples remain searchable');assert(search(indexed,'PI-RR','case').every(e=>['Клинический пример','Учебная схема','Реальные МРТ','МР-сравнение'].includes(e.kind)));
 for(const [q,target]of [['Patte','cuff.html'],['Bosniak','renal-bosniak.html'],['Fazekas','small-vessel.html'],['warthin','salivary-glands.html'],['MRF','rectal-cancer.html']])assert(search(indexed,q).slice(0,3).some(e=>e.url.startsWith(target)),q);
 for (const [query,target] of [
  ['Insall Salvati','patella-atlas.html#insall-salvati'],
@@ -64,6 +64,30 @@ for (const [query,target] of [
 ]) {
  assert(search(indexed,query).slice(0,5).some(e=>e.url===target),query);
 }
+for (const [q, target] of [
+ ['ПИ РАДС 3','prostate-cancer.html?case338=PZ-3#real338'],
+ ['пи квал','prostate-comparisons.html#quality'],
+ ['эмви','rectal-cancer.html?case252=emvi&tab252=cases'],
+ ['Банкарт','shoulder-instability.html?pattern252=0'],
+ ['о радс 4','orads-mri.html?cat252=4#score'],
+ ['лр 5','liver.html#lr-5'],
+ ['Босняк 3','renal-bosniak.html?focus252=rn-iii&tab252=local'],
+ ['Zabramski II','vascular-malformations.html?condition306=cavernoma&zabramski=II#zabramski-photos'],
+ ['Забрамски 2','vascular-malformations.html?condition306=cavernoma&zabramski=II#zabramski-photos'],
+ ['подвздошно-гребешковая сумка','hip-mri.html?series=632-contraste_dpfs&frame=22&structure=2423'],
+ ['подвздошно-гребешковая сумка коронально','hip-mri.html?series=633-contraste_dpfs&frame=60&structure=2423'],
+ ['высокий транссфинктерный свищ','perianal-mri.html?fistula=parks-2&variant=vo-high'],
+ ['Гарг','perianal-cases.html#smart-garg'],
+ ['СИФК','knee-sif.html'],
+ ['бпе','breast-bpe.html'],
+ ['радиальные складки','breast-implants.html#implant-folds'],
+ ['после низкой передней резекции','rectal-post-treatment.html?scenario=postoperative#cases'],
+]) assert.equal(search(indexed,q)[0]?.url,target,q);
+assert(search(indexed,'рецидив после лучевой','all','Малый таз').length > 0);
+assert(search(indexed,'рецидив после лучевой','all','Малый таз').every(entry => entry.scopes.includes('Малый таз')));
+assert(search(indexed,'высокий транссфинктерный свищ').some(entry => entry.url === 'perianal-cases.html?case252=vo-high#cases'));
+assert.deepEqual(search(indexed,'ПИ РАДС 3').slice(0,2).map(entry => entry.url),
+ ['prostate-cancer.html?case338=PZ-3#real338', 'prostate-cancer.html?case338=TZ-3#real338']);
 assert.equal(search(indexed,'___несуществующийтермин9876').length,0);assert.equal(search(indexed,'').length,0);
 for(const e of catalog){assert.equal(typeof e.id,'string');assert(e.id);assert(!/^(?:https?:|\/)/.test(e.url));assert(fs.existsSync(path.join(root,e.url.split(/[?#]/)[0])),e.url);}
 for(const id of ['smart2024','smart-rifil','smart-hope'])assert(fs.readFileSync(path.join(root,'perianal-cases.html'),'utf8').includes('id="'+id+'"'));

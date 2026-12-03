@@ -1,0 +1,146 @@
+import {searchEntries} from './search252-data.js';
+import {prepare, search, normalize} from './search252-core.js';
+import {getItems, favoriteButton, clearRecent, storageAvailable} from './personal252.js';
+
+const entries = prepare(searchEntries);
+const byId = new Map(entries.map(entry => [entry.id, entry]));
+const byElementId = id => document.getElementById(id);
+const input = byElementId('areaSearch');
+const root = byElementId('searchResults252');
+const list = byElementId('searchList252');
+const status = byElementId('searchStatus252');
+const kind = byElementId('searchKind252');
+const filters = byElementId('searchFilters252');
+const areaGrid = byElementId('areas');
+const areaLine = byElementId('areaLine252');
+const clear = byElementId('clearSearch252');
+const more = byElementId('searchMore252');
+const clearHistory = byElementId('clearRecent252');
+const viewButtons = [...document.querySelectorAll('[data-search-view]')];
+const views = new Set(viewButtons.map(button => button.dataset.searchView));
+const areas = [...new Set(entries.flatMap(entry => entry.scopes))].sort((a, b) => a.localeCompare(b, 'ru'));
+const area = document.createElement('select');
+area.id = 'searchArea252';
+area.append(new Option('Весь атлас', ''), ...areas.map(name => new Option(name, name)));
+const areaLabel = document.createElement('label');
+areaLabel.htmlFor = area.id;
+areaLabel.textContent = 'Область';
+filters.append(areaLabel, area);
+
+const initialArea = new URLSearchParams(location.search).get('searchArea');
+let view = 'all';
+let limit = 40;
+
+function searchCard(entry, query) {
+  const card = document.createElement('article');
+  card.className = 'searchCard252';
+  const link = document.createElement('a');
+  link.href = entry.url;
+  link.dataset.searchEntry = entry.id;
+  const title = document.createElement('h3');
+  title.textContent = entry.title;
+  const type = document.createElement('p');
+  type.className = 'searchMeta252';
+  type.textContent = entry.kind + (entry.area ? ' · ' + entry.area : '');
+  link.append(title, type);
+  if (query) {
+    const snippet = document.createElement('p');
+    snippet.className = 'searchSnippet252';
+    const text = entry.text || '';
+    const normalized = normalize(text);
+    const term = normalize(query).split(' ').find(part => part.length > 2 && normalized.includes(part));
+    const offset = term ? Math.max(0, normalized.indexOf(term) - 80) : 0;
+    snippet.textContent = (offset ? '… ' : '') + text.slice(offset, offset + 190)
+      + (text.length > offset + 190 ? ' …' : '');
+    link.append(snippet);
+  }
+  card.append(link, favoriteButton(entry));
+  return card;
+}
+
+function render() {
+  const query = input.value.trim();
+  const personal = view === 'all' ? null : getItems(view).map(entry => byId.get(entry.id)).filter(Boolean);
+  const found = query ? search(personal || entries, query, kind.value, area.value) : personal || [];
+  const showResults = Boolean(query) || view !== 'all';
+  root.hidden = !showResults;
+  const technical = byElementId('technical253');
+  if (technical) technical.hidden = showResults;
+  areaGrid.hidden = areaLine.hidden = showResults;
+  if (!showResults) {
+    for (const card of areaGrid.children) card.hidden = false;
+    byElementId('areaCount').textContent = areaGrid.children.length + ' / ' + areaGrid.children.length;
+  }
+  byElementId('noAreas').hidden = true;
+  clear.hidden = !query;
+  clearHistory.hidden = view !== 'recent';
+  filters.hidden = !query;
+  status.textContent = (query ? 'Найдено: ' : view === 'favorites' ? 'Избранное: ' : 'Недавно открытые: ') + found.length;
+  list.replaceChildren(...found.slice(0, limit).map(entry => searchCard(entry, query)));
+  if (showResults && !found.length) {
+    const empty = document.createElement('p');
+    empty.className = 'searchEmpty252';
+    empty.textContent = query ? 'Совпадений нет. Попробуйте другое название, сокращение или снимите фильтр.'
+      : view === 'favorites' ? 'Сохраняйте материалы кнопкой ☆ рядом с результатом или внутри модуля.'
+        : 'Здесь появятся недавно открытые материалы.';
+    list.append(empty);
+  }
+  more.hidden = found.length <= limit;
+  more.textContent = 'Показать ещё (' + Math.min(40, Math.max(0, found.length - limit)) + ')';
+  byElementId('searchStorage252').hidden = storageAvailable();
+  for (const button of viewButtons) button.setAttribute('aria-pressed', String(button.dataset.searchView === view));
+}
+
+// The query belongs to the current history entry. It stays out of URLs and the recent-items list.
+function saveSearch() {
+  history.replaceState({
+    ...history.state,
+    atlasSearch: {query: input.value, category: kind.value, area: area.value, view, limit, scroll: window.scrollY},
+  }, '');
+}
+
+function restoreSearch() {
+  const saved = history.state?.atlasSearch;
+  input.value = typeof saved?.query === 'string' ? saved.query : '';
+  kind.value = [...kind.options].some(option => option.value === saved?.category) ? saved.category : 'all';
+  area.value = saved ? areas.includes(saved.area) ? saved.area : '' : areas.includes(initialArea) ? initialArea : '';
+  view = views.has(saved?.view) ? saved.view : 'all';
+  limit = Number.isSafeInteger(saved?.limit) && saved.limit >= 40 ? saved.limit : 40;
+  render();
+  if (Number.isFinite(saved?.scroll)) requestAnimationFrame(() => window.scrollTo(0, saved.scroll));
+}
+
+function resetLimit() {
+  limit = 40;
+  render();
+}
+
+input.addEventListener('input', resetLimit);
+kind.addEventListener('change', resetLimit);
+area.addEventListener('change', resetLimit);
+clear.onclick = () => {
+  input.value = '';
+  kind.value = 'all';
+  area.value = '';
+  resetLimit();
+  input.focus();
+};
+clearHistory.onclick = clearRecent;
+more.onclick = () => {
+  limit += 40;
+  render();
+};
+for (const button of viewButtons) button.onclick = () => {
+  view = button.dataset.searchView;
+  resetLimit();
+};
+list.addEventListener('click', event => {
+  if (event.target.closest('a[data-search-entry]')) saveSearch();
+});
+window.addEventListener('pagehide', saveSearch);
+window.addEventListener('pageshow', event => {
+  if (event.persisted) restoreSearch();
+});
+window.addEventListener('popstate', restoreSearch);
+window.addEventListener('atlas-personal-change', render);
+restoreSearch();
