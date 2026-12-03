@@ -38,6 +38,7 @@
 #fistulaWorkedReport dt { font-weight: 700; }
 #fistulaWorkedReport dd { margin: .25rem 0 0; line-height: 1.5; }
 #fistulaWorkedReport dd + dt { margin-top: .75rem; }
+#reportDescription { white-space: pre-line; }
 .clinicalFrameSummary { line-height: 1.5; margin: .85rem 0; }
 .diagnosticPairNav { display: flex; flex-wrap: wrap; gap: .55rem 1rem; }
 .diagnosticPair { margin: 1.25rem 0 1.75rem; scroll-margin-top: 1rem; }

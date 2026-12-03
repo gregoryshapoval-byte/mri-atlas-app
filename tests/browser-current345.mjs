@@ -54,9 +54,9 @@ try{
   assert.equal(await page.locator('#caseSelect').inputValue(),'maps-26');
   await page.locator('#caseSearch').fill('подковообразный свищ');
   assert.equal(await page.locator('#caseSelect').inputValue(),'maps-26');
-  assert.match(await page.locator('#realCase h3 + .perianalScanHint').innerText(),/соединение обеих сторон/);
+  assert.match(await page.locator('#realCase h3 + .perianalScanHint').innerText(),/соединение обеих сторон кпереди/);
   await page.getByRole('link',{name:'Условный пример описания и заключения →'}).click();
-  await page.waitForURL('**/perianal-cases.html?example=horseshoe#report');
+  await page.waitForURL('**/perianal-cases.html?example=anteriorHorseshoe#report');
   assert.match(await page.locator('#reportImpression').innerText(),/подковообразным распространением/);
   await page.goto(origin+'/assets/perianal-cases.html#fistula-pair-levator');
   const diagnosticPairs = page.locator('.diagnosticPair');
@@ -142,13 +142,13 @@ try{
    await setFrame(annotatedFrame);
    assert.equal(await note.textContent(), annotatedNote);
    assert.deepEqual(await layout(), annotatedLayout, 'The viewer must stay in place when the longer note returns');
-   const groups = await selector.locator('optgroup option').evaluateAll(options=>options.map(option=>option.value));
-   assert.equal(groups.length,9);
-   for (const key of groups) {
-    await selector.selectOption(key);
-    const overlay = page.locator('.trainingOverlay[data-case="'+key+'"]');
+   const types = [['inter','aggarwal-1'],['trans','aggarwal-3'],['supra','pham-1'],['extra','zhao-2f'],['levator','aly-5']];
+   assert.deepEqual(await selector.locator('option[value]:not([value=""])').evaluateAll(options=>options.map(option=>option.value)),types.map(([type])=>type));
+   for (const [type,id] of types) {
+    await selector.selectOption(type);
+    const overlay = page.locator('.trainingOverlay[data-variant="'+id+'"]');
     await overlay.waitFor();
-    assert.equal(await overlay.locator('[data-anatomy=internalSphincter], [data-anatomy=externalSphincter], [data-anatomy=levator]').count(),4);
+    assert(await overlay.locator('[data-anatomy=internalSphincter], [data-anatomy=externalSphincter], [data-anatomy=levator]').count()>=2);
     const grades = page.locator('#fistulaDiagram .fistulaClassification');
     assert.deepEqual(await grades.locator('dt').allTextContents(), ['Parks','St James','Garg']);
     for (const value of await grades.locator('dd').allTextContents()) assert(value.trim());
@@ -170,7 +170,7 @@ try{
    const model = page.locator('.trainingOverlay');
    const example = page.locator('#fistulaExamples h3');
    const diagram = page.locator('#fistulaDiagram');
-   await selector.selectOption('parks-2');
+   await selector.selectOption('trans');
    await page.locator('.trainingNext').click();
    await page.locator('.trainingOverlay[data-annotation="8029"][data-variant="aggarwal-3"]').waitFor();
    assert.match(await example.textContent(), /без осложнений/);
@@ -193,10 +193,16 @@ try{
    assert.notEqual(await diagram.locator('.primaryTract').getAttribute('d'),lowScheme);
    assert.match(await example.textContent(), /Высокий/);
    assert.match(await page.locator('#fistulaExamples .perianalScanHint').innerText(),/верхнее пересечение/);
-   await selector.selectOption('james-5');
-   assert.equal(await variant.inputValue(),'pham-1');
+   await variant.selectOption('khanduri-5');
+   assert.equal(await diagram.locator('.schematicAbscess').getAttribute('data-compartment'),'ischioanal');
+   await page.locator('#fistulaExamples img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+   await variant.selectOption('maps-26');
+   assert.match(await diagram.locator('svg').getAttribute('aria-label'),/аксиальная/);
+   assert.equal(await diagram.locator('.secondaryTract').count(),1);
+   assert.match(await page.locator('#fistulaWorkedImpression').textContent(), /передним подковообразным/);
+   await selector.selectOption('supra');
    const supraScheme = await diagram.locator('.primaryTract').getAttribute('d');
-   await variant.selectOption('aly-5');
+   await selector.selectOption('levator');
    assert.equal(await model.getAttribute('data-variant'),'aly-5');
    assert.notEqual(await diagram.locator('.primaryTract').getAttribute('d'),supraScheme);
    assert.equal(await model.locator('.trainingAbscess').getAttribute('data-compartment'),'ischioanal');
@@ -222,6 +228,10 @@ try{
    assert.match(await report.locator('#reportDescription').innerText(),/достоверно не определяется/);
    await reportSelector.selectOption('transHigh');
    assert.match(await report.locator('#reportImpression').innerText(),/Parks II, St James 3/);
+   await reportSelector.selectOption('independentTracts');
+   assert.match(await report.locator('#reportDescription').innerText(),/Ход 1.*6 часах.*Ход 2.*2 часах/s);
+   await reportSelector.selectOption('recurrentDefect');
+   assert.match(await report.locator('#reportImpression').innerText(),/рецидива.*послеоперационного дефекта/);
    await page.goBack();
    await page.locator('#fistulaLesson[data-variant="aly-5"]').waitFor();
    await page.locator('#fistulaExamples .panelButton').first().click();

@@ -55,12 +55,16 @@ export function drawTraining(layer,series,frame,w,h){
  g.append(el('circle',{cx:start.sx,cy:start.sy,r:4,fill:'#152124',stroke:'#FF6B6B','stroke-width':2}),el('polygon',{class:'trainingDirection',points:arrow.map(p=>p.sx+','+p.sy).join(' '),fill:'#FF6B6B'}));layer.overlay.append(g);
 }
 export async function setupTrainingUI({getPanels,navigate}){
- const {createFistulaLesson, fistulaVariants} = await import('./perianal-lesson.js');
+ const {createFistulaLesson, fistulaMenu, fistulaVariants} = await import('./perianal-lesson.js');
  const renderLesson = createFistulaLesson();
+ const variantsByType = new Map(trainingCases.map(model => [model.key,fistulaVariants(model)]));
+ const groupsById = new Map(fistulaMenu.map(group => [group.id,group]));
+ const groupsByVariant = new Map(fistulaMenu.flatMap(group => group.choices.map(([,id]) => [id,group])));
  const params = new URLSearchParams(location.search);
  const initialType = params.get('fistula');
- const bar=document.createElement('div');bar.className='trainingBar';bar.innerHTML='<label>Учебный ход<select class="trainingSelect" aria-label="Выбор учебного свища"><option value="">Выкл · МРТ нормы</option></select></label><button class="trainingPrevious" aria-label="Предыдущий учебный срез">‹</button><button class="trainingNext" aria-label="Следующий учебный срез">›</button><button class="trainingReturn" title="Перейти к размеченному срезу">К модели</button><button class="trainingClear" aria-label="Выключить учебный ход">✕</button>';
- const select=bar.querySelector('select');for(const system of['Parks','St James']){const group=document.createElement('optgroup');group.label=system;for(const c of trainingCases.filter(c=>c.label.startsWith(system))){const o=document.createElement('option');o.value=c.key;o.textContent=c.label;group.append(o)}select.append(group)}
+ const bar=document.createElement('div');bar.className='trainingBar';bar.innerHTML='<label>Анатомический тип<select class="trainingSelect"><option value="">МРТ нормы</option></select></label><button class="trainingPrevious" aria-label="Предыдущий учебный срез">‹</button><button class="trainingNext" aria-label="Следующий учебный срез">›</button><button class="trainingReturn" title="Перейти к размеченному срезу">К модели</button><button class="trainingClear" aria-label="Выключить учебный ход">✕</button>';
+ const select = bar.querySelector('select');
+ select.append(...fistulaMenu.map(group => new Option(group.label,group.id)));
  const controls = document.createElement('div');
  controls.className = 'trainingVariantControls';
  const variantLabel = document.createElement('label');
@@ -96,7 +100,6 @@ export async function setupTrainingUI({getPanels,navigate}){
   const model = selectedVariant;
   const panel = getPanels()[0];
   const target = panel && targetForFrame(panel.series, panel.series.frames[panel.index]);
-  select.value = model?.key || '';
   previous.disabled = next.disabled = !model || model.targets.length < 2;
   returnToModel.disabled = clear.disabled = !model;
   note.hidden = legend.hidden = jump.hidden = !model;
@@ -108,12 +111,16 @@ export async function setupTrainingUI({getPanels,navigate}){
   for (const panel of getPanels()) panel.ann?.drawOverlay();
  };
  const selectCase = (key, variant, writeUrl = false) => {
-  const type = trainingCases.find(model => model.key === key);
-  const variants = type ? fistulaVariants(type) : [];
-  selectedVariant = variants.find(model => model.variant === variant) ?? variants[0];
+  const variants = variantsByType.get(key) ?? [];
+  const match = variants.find(model => model.variant === variant) ?? variants[0];
+  const group = groupsByVariant.get(match?.variant);
+  const choices = group?.choices ?? [];
+  const label = choices.find(([,id]) => id === match?.variant)?.[2];
+  selectedVariant = match && {...match, label:choices.length > 1 ? group.label+' · '+label : group.label};
   const model = selectedVariant;
-  controls.hidden = variants.length < 2;
-  variantSelect.replaceChildren(...variants.map(item => new Option(item.variantLabel,item.variant)));
+  select.value = group?.id ?? '';
+  controls.hidden = choices.length < 2;
+  variantSelect.replaceChildren(...choices.map(([,id,title]) => new Option(title,id)));
   variantSelect.value = model?.variant ?? '';
   if (model) {
    navigate(model.targets[0]);
@@ -136,8 +143,13 @@ export async function setupTrainingUI({getPanels,navigate}){
   renderLesson(model);
   update();
  };
- select.onchange = () => selectCase(select.value, undefined, true);
- variantSelect.onchange = () => selectCase(select.value, variantSelect.value, true);
+ const selectAnatomy = variant => {
+  const choices = groupsById.get(select.value)?.choices ?? [];
+  const choice = choices.find(([,id]) => id === variant) ?? choices[0];
+  selectCase(choice?.[0],choice?.[1],true);
+ };
+ select.onchange = () => selectAnatomy();
+ variantSelect.onchange = () => selectAnatomy(variantSelect.value);
  const step = delta => {
   const model = selectedVariant;
   const panel = getPanels()[0];

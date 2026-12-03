@@ -13,9 +13,35 @@ const exampleIds = {
   'james-1': ['aggarwal-1'],
   'james-2': ['aly-2', 'aly-3'],
   'james-3': ['aggarwal-3'],
-  'james-4': ['aggarwal-4'],
+  'james-4': ['aggarwal-4', 'khanduri-5', 'maps-26'],
   'james-5': ['pham-1', 'aly-5'],
 };
+
+// Keep the classification keys for old links. The menu presents each clinical variant once.
+export const fistulaMenu = [
+  {id:'inter', label:'Межсфинктерный', choices:[
+    ['parks-1','aggarwal-1','Простой'],
+    ['parks-1','aly-1','Простой · слева сзади'],
+    ['parks-1','maps-22','Простой · левый задний, с разметкой'],
+    ['parks-1','maps-23','Простой · задний срединный'],
+    ['parks-1','maps-24','С двумя кожными выходами'],
+    ['james-2','aly-3','С восходящей ветвью'],
+    ['james-2','aly-2','С межсфинктерным абсцессом'],
+  ]},
+  {id:'trans', label:'Транссфинктерный', choices:[
+    ['parks-2','aggarwal-3','Без осложнений'],
+    ['parks-2','vo-low','Низкий'],
+    ['parks-2','vo-high','Высокий'],
+    ['parks-2','maps-25','Передний'],
+    ['parks-2','aly-4','С межсфинктерной ветвью'],
+    ['james-4','aggarwal-4','С ветвью в седалищно-анальной ямке'],
+    ['james-4','khanduri-5','С абсцессом в седалищно-анальной ямке'],
+    ['james-4','maps-26','С передней подковой'],
+  ]},
+  {id:'supra', label:'Супрасфинктерный', choices:[['parks-3','pham-1','Супрасфинктерный']]},
+  {id:'extra', label:'Экстрасфинктерный', choices:[['parks-4','zhao-2f','Экстрасфинктерный']]},
+  {id:'levator', label:'Через леватор', choices:[['james-5','aly-5','Транслеваторный ход']]},
+];
 
 const lowerCrossing = {
   title: 'Низкое пересечение наружного сфинктера',
@@ -88,6 +114,20 @@ function matchedVariant(model, id, drawing) {
       note:'При транссфинктерном ходе проверьте вторичную ветвь в седалищно-анальной клетчатке.'})),
       drawing:{...drawing, abscess:null, note:'В этом варианте показана седалищно-анальная вторичная ветвь.'}};
   }
+  if (id === 'khanduri-5') {
+    const note = 'Найдите переход основного хода через наружный сфинктер, затем полость и ветвь в седалищно-анальной ямке. Оранжевым показана полость.';
+    return {targets:model.targets.map(target => ({...target,note})), drawing:{...drawing,note}};
+  }
+  if (id === 'maps-26') {
+    const note = 'Передняя подкова соединяет правую и левую седалищно-анальные ямки ниже леватора. Ход и подкова показаны на аксиальной 2D-схеме.';
+    const trans = trainingCases.find(item => item.key === 'parks-2');
+    return {
+      targets:[{...trans.targets[1],note:'На МРТ нормы отмечен поперечный сегмент основного хода. Обе стороны подковы показаны на 2D-схеме ниже.'}],
+      drawing:{...drawing,plane:'axial',name:'Транссфинктерный ход с передней подковой',
+        tract:'M110 73 L110 45',branch:'M48 98 Q49 51 84 47 Q110 43 136 47 Q171 51 172 98',
+        abscess:null,note},
+    };
+  }
   return {targets:model.targets, drawing};
 }
 
@@ -102,6 +142,22 @@ export function fistulaVariants(model) {
 }
 
 const publishedFigures = {
+  'khanduri-5': {
+    title: 'Транссфинктерный свищ с седалищно-анальным абсцессом',
+    caption: 'На корональной STIR (A) оранжевая стрелка отмечает ход, синяя — полость в седалищно-анальной ямке. На B и C авторы показывают ответвления.',
+    source: 'Khanduri и соавт., 2025 · рис. 5',
+    url: 'https://doi.org/10.7759/cureus.93825',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    file: 'khanduri-5.jpg',
+    size: [750,662],
+    panels: [
+      {box:[0,0,394,314],label:'A · Корональная STIR: ход и полость'},
+      {box:[394,0,356,314],label:'B · Корональная STIR: ответвления'},
+      {box:[0,314,394,348],label:'C · Сагиттальная STIR: ответвление'},
+      {box:[394,314,356,348],label:'D · Т2: область пересечения сфинктеров'},
+    ],
+  },
   'pham-1': {
     title: 'Супрасфинктерный свищ',
     caption: 'По классификации авторов — Parks III / St James 5 / Garg V. Корональные T2, STIR и T1 FS после контрастирования.',
