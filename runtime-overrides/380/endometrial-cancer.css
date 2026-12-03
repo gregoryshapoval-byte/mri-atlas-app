@@ -1,0 +1,45 @@
+.ec-nav { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 1.25rem; }
+.ec-nav a { padding: .5rem .7rem; border: 1px solid #405463; border-radius: .55rem; }
+.ec-nav a[aria-current] { background: #193d4a; border-color: #66b2c5; }
+.ec-section { scroll-margin-top: .75rem; }
+.ec-section[hidden] { display: none; }
+.ec-section label, .ec-section select { display: block; }
+.ec-section select, .ec-section input[type=search] {
+  width: 100%; max-width: 46rem; margin: .25rem 0 .65rem; padding: .55rem;
+  color: #ecf4f8; background: #131e29; border: 1px solid #415667; border-radius: .5rem;
+  font: inherit; box-sizing: border-box;
+}
+.ec-section option { background: #131e29; }
+.ec-card {
+  min-width: 0; margin: .7rem 0; padding: clamp(.65rem, 3vw, 1rem);
+  border: 1px solid #354957; border-radius: .8rem; background: #141d26;
+}
+.ec-card > :first-child { margin-top: 0; }
+.ec-card p, .ec-note, .ec-steps { line-height: 1.5; }
+.ec-note { color: #b6c7d4; font-size: .92em; }
+.ec-frames, .ec-comparison-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 290px),1fr)); gap: .8rem; }
+.ec-frame { min-width: 0; margin: 0; }
+.ec-frame figcaption { margin-top: .35rem; line-height: 1.45; }
+.ec-frame-button { width: 100%; padding: 0; border: 0; display: block; background: #080c11; border-radius: .45rem; overflow: hidden; }
+.ec-frame img { display: block; width: 100%; max-height: 35rem; object-fit: contain; }
+.ec-scheme { margin: .75rem 0 0; line-height: 1.45; }
+.ec-scheme svg { display: block; width: min(100%, 265px); height: auto; margin: auto; background: #0e1720; border-radius: .6rem; }
+.ec-muscle { fill: #55687a; stroke: #b9d1e2; stroke-width: 2; }
+.ec-cavity { fill: #58c4c6; stroke: #b8eef0; stroke-width: 1; }
+.ec-organ { fill: #344756; stroke: #9fb6c7; stroke-width: 2; }
+.ec-tumor { fill: #ff9a6d; stroke: #ffdbbf; stroke-width: 1.4; }
+.ec-guide { fill: none; stroke: #c8d6dd; stroke-width: 1; stroke-dasharray: 4 3; }
+.ec-dashed { fill: none; stroke-dasharray: 4 4; }
+.ec-vessel { fill: none; stroke: #79b9ff; stroke-width: 3; }
+.ec-scheme figcaption { margin-top: .45rem; }
+.ec-evidence, .ec-worked { margin: .75rem 0; }
+.ec-worked h3 { margin-top: .6rem; }
+.ec-steps dt { font-weight: 700; margin-top: .7rem; }
+.ec-steps dd { margin: .25rem 0 .8rem; }
+.ec-card a + a { display: block; margin-top: .45rem; }
+#ec-zoom { width: min(94vw, 60rem); max-height: 90vh; box-sizing: border-box; }
+#ec-zoom-scroll { overflow: auto; max-height: 65vh; }
+#ec-zoom-image { display: block; max-width: 100%; max-height: 65vh; margin: 0 auto; object-fit: contain; }
+#ec-zoom-image.ec-magnified { max-width: none; max-height: none; }
+#u281reference { margin: 1.5rem 0; }
+body[data-module=endometrial] .reviewJump256 { display: none; }

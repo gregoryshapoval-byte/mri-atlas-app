@@ -78,6 +78,7 @@
     "endometriosis-cases.js",
     "ovary280.js",
     "uterine281.js",
+    "endometrial-cancer.html",
     "brain-labels.js",
     "field-interaction.js",
     "gyrus-menu.js",
@@ -1274,6 +1275,12 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "endometrial-cancer.css",
+    "endometrial-cancer.js",
+    "endometrial-lessons.js",
+    "endometrial-schemes.js",
+    "endometrial-lessons/esr-hyperplasia.png",
+    "endometrial-lessons/esr-pitfalls.png",
     "wrist-bone-joint.js",
     "wrist-bone-joint-diagrams.js",
     "wrist-comparisons/kienbock.jpg",

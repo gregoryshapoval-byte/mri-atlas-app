@@ -6,6 +6,43 @@ try{
  for(const viewport of [{width:360,height:800},{width:393,height:852},{width:852,height:393},{width:1280,height:800}]){
   const context=await browser.newContext({viewport}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await context.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin!==origin)return route.abort();const f=path.resolve(root,'.'+decodeURIComponent(u.pathname).replace(/^\/assets/,''));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)){errors.push('Missing '+u.pathname);return route.fulfill({status:404,body:''});}await route.fulfill({status:200,contentType:mime[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)});});
+  await page.goto(origin+'/assets/endometrial-cancer.html?ucase281=ec-4');
+  const endometrialCase = page.locator('#u281-ec-4');
+  await endometrialCase.waitFor();
+  assert.equal(await page.locator('#ec-case-select').inputValue(),'ec-4');
+  const endometrialCaseCount = await page.locator('#ec-case-select option').count();
+  assert(endometrialCaseCount >= 16);
+  assert(await endometrialCase.locator('.ec-frames img').count()>0);
+  await endometrialCase.locator('.ec-frame-button').first().click();
+  await page.locator('#ec-zoom[open]').waitFor();
+  await page.locator('#ec-zoom-image').evaluate(img=>img.decode());
+  await page.locator('#ec-close').click();
+  await endometrialCase.locator('.ec-worked summary').click();
+  assert.match(await endometrialCase.locator('.ec-worked').innerText(),/9 мм.*13 мм/s);
+  assert(await endometrialCase.locator('.ec-scheme svg').isVisible());
+  await page.locator('#ec-case-query').fill('zzzz');
+  await page.locator('#ec-case-select:disabled').waitFor();
+  await page.locator('#ec-case-reset').click();
+  assert.equal(await page.locator('#ec-case-select option').count(),endometrialCaseCount);
+
+  await page.goto(origin+'/assets/endometrial-cancer.html#ec-stage-IIB');
+  await page.locator('#ec-stages:visible').waitFor();
+  assert.equal(await page.locator('#ec-stage-select option').count(),17);
+  assert.equal(await page.locator('#ec-stage-select').inputValue(),'IIB');
+  assert.match(await page.locator('#ec-stage .ec-scheme').innerText(),/Микроскопическая схема/);
+  await page.locator('#ec-stage-select').selectOption('IIIB1');
+  await page.locator('#ec-stage a[href="#ec-report-parametrium"]').click();
+  await page.locator('#ec-reports:visible').waitFor();
+  assert.equal(await page.locator('#ec-report-select').inputValue(),'parametrium');
+  assert.equal(await page.locator('#ec-report-select option').count(),14);
+
+  await page.goto(origin+'/assets/endometrial-cancer.html#ec-compare-pitfalls');
+  await page.locator('#ec-comparisons:visible').waitFor();
+  assert.equal(await page.locator('#ec-comparison-select').inputValue(),'pitfalls');
+  await page.locator('#ec-comparison img').evaluate(img=>img.decode());
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'endometrial module overflow '+viewport.width);
+  await page.locator('#ec-comparison-select').selectOption('hyperplasia');
+  await page.locator('#ec-comparison img').evaluate(img=>img.decode());
   for(const [query,href,anchor]of [['SMART','perianal-cases.html#smart2024','smart2024'],['RIFIL','perianal-cases.html#smart-rifil','smart-rifil'],['HOPE','perianal-cases.html#smart-hope','smart-hope']]){
    await page.goto(origin+'/assets/index.html');await page.locator('#areaSearch').fill(query);const first=page.locator('.searchCard252 a').first();assert.equal(await first.getAttribute('href'),href);await first.click();await page.waitForSelector('#smart2024[open]');assert(await page.locator('#report').isVisible());assert(await page.locator('#'+anchor).isVisible());assert.equal(await page.locator('[data-section="report"]').getAttribute('aria-pressed'),'true');
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'overflow '+viewport.width+' '+query);
