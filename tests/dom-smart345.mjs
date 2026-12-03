@@ -24,6 +24,6 @@ select.dispatchEvent(new window.Event('change'));
 assert.match(document.getElementById('reportDescription').textContent,/Ход 1.*6 часах.*Ход 2.*2 часах/s);
 select.value='recurrentDefect';
 select.dispatchEvent(new window.Event('change'));
-assert.match(document.getElementById('reportDescription').textContent,/дефект наружного сфинктера.*6–8 часах/s);
+assert.match(document.getElementById('reportDescription').textContent,/на 6–8 часах определяется послеоперационный секторный дефект наружного сфинктера/);
 location.hash='#not-a-registered-target';window.dispatchEvent(new window.Event('hashchange'));assert.equal(document.getElementById('report').hidden,false);
 console.log('PASS DOM smart direct link, active tab, open details, target, and worked reports:',anchor);
