@@ -29,11 +29,19 @@ jobs:
           image='system-images;android-37.0;google_apis;x86_64'
           sdk_tools="$ANDROID_HOME/cmdline-tools/latest/bin"
           "$sdk_tools/sdkmanager" --install emulator platform-tools "$image"
-          echo no | "$sdk_tools/avdmanager" create avd --name atlas-test --package "$image" --force
+          export ANDROID_USER_HOME="$RUNNER_TEMP/atlas-android"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | "$sdk_tools/avdmanager" create avd --name atlas-test --package "$image" --path "$ANDROID_AVD_HOME/atlas-test.avd" --force
+          test -f "$ANDROID_AVD_HOME/atlas-test.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           nohup "$ANDROID_HOME/emulator/emulator" -avd atlas-test -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -cores 2 -memory 2048 -partition-size 6144 -camera-front none -camera-back none > /tmp/atlas-emulator.log 2>&1 &
-          timeout 200 adb wait-for-device
+          if ! timeout 180 adb wait-for-device; then
+            cat /tmp/atlas-emulator.log
+            exit 1
+          fi
           for i in {1..100}; do
             if [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" == 1 ]]; then
               adb shell getprop ro.build.version.sdk
@@ -58,4 +66,4 @@ jobs:
         if: failure()
         run: |
           tail -n 100 /tmp/atlas-emulator.log || true
-          adb logcat -d -t 4000 PackageManager:V PackageInstaller:V PackageInstallerSession:V '*:S' | tail -n 120 || true
+          timeout 10 adb logcat -d -t 4000 PackageManager:V PackageInstaller:V PackageInstallerSession:V '*:S' | tail -n 120 || true
