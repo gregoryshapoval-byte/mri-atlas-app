@@ -37,11 +37,13 @@ function activeSeries(layer) {
   return [current,...others];
 }
 
-function match(layer, structures) {
+function match(layer, structures, preferredSeries) {
   const index = seriesIndex(layer.data);
   const [current,...others] = activeSeries(layer);
   const pd = others.filter(series=>/_dp(?:fs)?$/.test(series.id));
   const order = [current,...pd,...others.filter(series=>!pd.includes(series))];
+  const preferred = order.findIndex(series=>series.id===preferredSeries);
+  if (preferred>0) order.unshift(...order.splice(preferred,1));
   for (const series of order) {
     const hits = structures.flatMap(id=>index.get(series)?.get(id) ?? []).sort((a,b)=>a.index-b.index);
     if (hits.length) return hits[Math.floor(hits.length/2)];
@@ -74,7 +76,7 @@ function destination({series,index}) {
 }
 
 function row(layer,item) {
-  const hit = match(layer,item.structures);
+  const hit = match(layer,item.structures,item.preferredSeries);
   const details = document.createElement('details');
   details.className = 'catalogRow';
   const summary = document.createElement('summary');

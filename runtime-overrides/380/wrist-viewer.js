@@ -1,6 +1,8 @@
+import {addWristLigamentReview} from './wrist-ligament-review.js';
 import {wristLandmarks,wristShortNames} from './wrist-landmarks.js';
 
 export function configureWristViewer(data) {
+  addWristLigamentReview(data);
   data.wristLandmarks = wristLandmarks;
   data.infoCategories = ['bones','cartilage','ligaments','nerves','arteries','veins','muscles','organs'];
   data.infoCategoryNames = {veins:'Вены',organs:'Мягкие ткани'};
@@ -13,7 +15,7 @@ export function wristLabels(layer, points) {
   const frame = layer.displayedFrame.sourceFrame;
   const selectedPreset = Object.hasOwn(wristLandmarks,layer.wristLandmark) ? wristLandmarks[layer.wristLandmark] : undefined;
   const nearest = Object.values(wristLandmarks)
-    .filter(preset=>preset.series===series.id || series.id.endsWith('_') && preset.series===series.id+'dpfs')
+    .filter(preset=>!preset.group && (preset.series===series.id || series.id.endsWith('_') && preset.series===series.id+'dpfs'))
     .sort((a,b)=>Math.abs(a.frame-frame)-Math.abs(b.frame-frame))[0];
   const selectedSeries = selectedPreset?.series;
   const landmark = selectedSeries===series.id || selectedSeries===series.id+'dpfs' ? selectedPreset : nearest;
@@ -34,6 +36,7 @@ export function selectWristLandmark(layer, key) {
   if (index<0) return;
   layer.wristLandmark = key;
   layer.selected = null;
+  layer.labelPage = 0;
   layer.on = layer.names = layer.markers = true;
   if (viewer.series!==series) {
     viewer.select.value = series.id;
@@ -46,6 +49,7 @@ export function selectWristLandmark(layer, key) {
   }
   viewer.move(index);
   layer.syncSwitches();
+  layer.filtersUI();
   layer.render();
 }
 
@@ -59,7 +63,16 @@ export function mountWristLandmarks(layer) {
   guide.append(document.createTextNode('Контрольный срез'));
   const select = document.createElement('select');
   select.append(new Option('Выберите ориентир',''));
-  for (const [key,{title}] of Object.entries(wristLandmarks)) select.append(new Option(title,key));
+  const groups = new Map();
+  for (const [key,{title,group='Основные ориентиры'}] of Object.entries(wristLandmarks)) {
+    if (!groups.has(group)) {
+      const options = document.createElement('optgroup');
+      options.label = group;
+      groups.set(group,options);
+      select.append(options);
+    }
+    groups.get(group).append(new Option(title,key));
+  }
   select.onchange = ()=>{
     if (!select.value) return;
     selectWristLandmark(layer,select.value);

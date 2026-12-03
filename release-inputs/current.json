@@ -1334,6 +1334,7 @@
     "wrist-viewer.css",
     "wrist-viewer.js",
     "wrist-landmarks.js",
+    "wrist-ligament-review.js",
     "wrist-clinical-menu.js",
     "wrist-atlas-return.js",
     "elbow-lateral.css",
