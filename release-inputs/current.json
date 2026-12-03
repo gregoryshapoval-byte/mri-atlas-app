@@ -1285,6 +1285,11 @@
     "search252.js",
     "search252.css",
     "liver.html",
+    "liver-lesions.html",
+    "liver-menu.js",
+    "abdomen283.js",
+    "navigator252.js",
+    "review256.js",
     "app-tools251.js"
   ],
   "generated": [
@@ -1293,6 +1298,7 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "liver-console.css",
     "hip-bursae.js",
     "endometrial-cancer.css",
     "endometrial-cancer.js",

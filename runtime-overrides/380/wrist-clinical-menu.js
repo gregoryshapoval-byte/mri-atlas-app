@@ -143,10 +143,18 @@ returnButton.className = 'wrist-case-back';
 returnButton.textContent = 'К выбору примера ↑';
 legacyPicker.hidden = true;
 title.tabIndex = -1;
-caseView.prepend(returnButton,title,scanHint,photos);
-caseView.append(clinicalNotes,anatomy,otherAnatomy);
+const jumps = document.createElement('nav');
+jumps.className = 'wrist-case-jumps';
+jumps.setAttribute('aria-label','Разделы примера');
+const photoJump = jump('Снимки', photos);
+const figureJump = jump('Схема', figure);
+const reportJump = jump('Описание');
+jumps.append(photoJump,figureJump,reportJump,anatomy,otherAnatomy);
+caseView.prepend(title,photos,scanHint);
+caseView.append(clinicalNotes,returnButton);
 
 app.querySelector('h1').textContent = 'Патология запястья';
+app.querySelector('.eyebrow')?.remove();
 const lead = app.querySelector('.lead');
 lead.textContent = 'Треугольный фиброзно-хрящевой комплекс (ТФХК, TFCC), межкостные связки, сухожилия, нервы, ганглии, кости, хрящ и синовия.';
 const diagnostic = document.createElement('details');
@@ -154,7 +162,8 @@ const diagnosticHeading = document.createElement('summary');
 diagnosticHeading.textContent = 'Диагностические ориентиры';
 const slot = document.createElement('div');
 slot.dataset.essenceSummary = '';
-diagnostic.append(diagnosticHeading, slot, material.querySelector('#check'));
+const guidance = panel.querySelector(':scope > .note');
+diagnostic.append(diagnosticHeading, lead, guidance, slot, material.querySelector('#check'));
 panel.append(diagnostic);
 
 const tabFor = new Map([
@@ -186,16 +195,39 @@ const groupLabel = document.createElement('label');
 groupLabel.htmlFor = select.id;
 groupLabel.textContent = 'Раздел';
 document.getElementById('tab0').textContent = 'Примеры';
-const choices = document.createElement('div');
-choices.className = 'patterns';
-choices.setAttribute('role','group');
-choices.setAttribute('aria-label','Примеры раздела');
-chooser.append(groupLabel, select, choices);
-legacyPicker.after(chooser);
+const choices = document.createElement('select');
+choices.id = 'wrist-case';
+const caseLabel = document.createElement('label');
+caseLabel.htmlFor = choices.id;
+caseLabel.textContent = 'Пример';
+chooser.append(groupLabel, select, caseLabel, choices);
+legacyPicker.after(chooser,jumps);
+const groupItems = new Map(groups.map(([id,,items]) => [id,items]));
 for (const [id,label] of groups) select.add(new Option(label,id));
 
-function showCase(item, move = false) {
+function goTo(target) {
+  target.tabIndex = -1;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start'});
+}
+
+function jump(label, target) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = label;
+  if (target) button.onclick = () => goTo(target);
+  return button;
+}
+
+function showCase(item) {
   select.value = item.group;
+  if (choices.dataset.group !== item.group) {
+    choices.replaceChildren(...groupItems.get(item.group).map(candidate =>
+      new Option(candidate.label,candidate.id)
+    ));
+    choices.dataset.group = item.group;
+  }
+  choices.value = item.id;
   if (item.pattern !== undefined) legacyButtons[item.pattern].click();
   title.textContent = item.label;
   scanHintText.textContent = ' · '+scanHints[item.id];
@@ -204,7 +236,15 @@ function showCase(item, move = false) {
   description.hidden = item.pattern === undefined;
   clinicalNotes.replaceChildren();
   clinicalNotes.hidden = !comparison;
-  if (comparison) renderComparison(comparison,figure,clinicalNotes);
+  const caseReport = comparison && renderComparison(comparison,figure,clinicalNotes);
+  figureJump.hidden = figure.hidden;
+  reportJump.onclick = () => {
+    if (caseReport) goTo(caseReport);
+    else {
+      document.getElementById('tab3').click();
+      goTo(document.getElementById('report'));
+    }
+  };
   photos.replaceChildren();
   const examples = (comparison?.photos ?? item.photos ?? []).map(id=>{
     if (extraPhotos[id]) return buildPhoto(extraPhotos[id]);
@@ -216,22 +256,33 @@ function showCase(item, move = false) {
     return card;
   });
   photos.hidden = examples.length === 0;
+  photoJump.hidden = photos.hidden;
   if (examples.length) {
-    photoHeading.textContent = comparison?.photoHeading ?? (item.id === 'lt-visi' ? 'МР-артрограммы и рентгенограммы' : 'Реальные МР-снимки');
-    photos.append(photoHeading,...examples);
-  }
-  anatomy.textContent = item.group === 'tfcc' && !['split','palmer-1c'].includes(item.id)
+    const heading = comparison?.photoHeading ?? (item.id === 'lt-visi' ? 'МР-артрограммы и рентгенограммы' : '');
+    if (heading) {
+      photoHeading.textContent = heading;
+      photos.append(photoHeading);
+    }
+    photos.append(...examples);
+    examples[0].append(scanHint);
+  } else photos.after(scanHint);
+  let anatomyLabel = item.group === 'tfcc' && !['split','palmer-1c'].includes(item.id)
     ? 'Сравнить с корональным МР-срезом нормы →'
     : 'Открыть контрольный МР-срез нормы →';
   const distalNerve = { 'carpal-tunnel':'median-outlet','guyon-canal':'guyon-outlet' }[item.id];
-  if (item.id === 'intersection-proximal') anatomy.textContent = 'Открыть анатомию каналов разгибателей →';
-  anatomy.href = wristAnatomyLink(item.id);
+  anatomy.textContent = 'Срез нормы';
+  if (item.id === 'intersection-proximal') anatomyLabel = 'Открыть анатомию каналов разгибателей →';
   otherAnatomy.hidden = !distalNerve;
   if (distalNerve) {
-    anatomy.textContent = 'Открыть вход канала с метками →';
-    otherAnatomy.textContent = 'Открыть выход канала с метками →';
+    anatomyLabel = 'Открыть вход канала с метками →';
+    anatomy.textContent = 'Вход канала';
+    otherAnatomy.textContent = 'Выход канала';
+    otherAnatomy.setAttribute('aria-label','Открыть выход канала с метками →');
     otherAnatomy.href = wristAnatomyLink(item.id,distalNerve);
   }
+  anatomy.href = wristAnatomyLink(item.id);
+  anatomy.setAttribute('aria-label',anatomyLabel);
+  anatomy.title = anatomyLabel;
   for (const id of comparison?.related ?? []) {
     const link = document.createElement('a');
     link.className = 'modelLink';
@@ -239,31 +290,15 @@ function showCase(item, move = false) {
     link.textContent = cases.get(id).label+' →';
     clinicalNotes.append(link);
   }
-  choices.replaceChildren();
-  for (const candidate of cases.values()) {
-    if (candidate.group !== item.group) continue;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.dataset.wristCase = candidate.id;
-    button.textContent = candidate.label;
-    const selected = candidate.id === item.id;
-    button.classList.toggle('active',selected);
-    button.setAttribute('aria-pressed',String(selected));
-    button.onclick = () => selectCase(candidate, true);
-    choices.append(button);
-  }
-  if (move) {
-    title.focus({preventScroll:true});
-    caseView.scrollIntoView({block:'start'});
-  }
 }
 
-function selectCase(item, move) {
+function selectCase(item) {
   history.replaceState(null,'','#'+item.id);
-  showCase(item,move);
+  showCase(item);
 }
 
-select.onchange = () => selectCase([...cases.values()].find(item => item.group === select.value),false);
+select.onchange = () => selectCase(cases.get(groupItems.get(select.value)[0].id));
+choices.onchange = () => selectCase(cases.get(choices.value));
 returnButton.onclick = () => {
   select.focus({preventScroll:true});
   chooser.scrollIntoView({block:'start'});
@@ -285,7 +320,7 @@ function openRoute() {
     requestAnimationFrame(() => section.scrollIntoView({block:'start'}));
   } else if (item || legacy || hash === 'cases') {
     document.getElementById('tab0').click();
-    requestAnimationFrame(() => caseView.scrollIntoView({block:'start'}));
+    requestAnimationFrame(() => chooser.scrollIntoView({block:'start'}));
   }
 }
 openRoute();

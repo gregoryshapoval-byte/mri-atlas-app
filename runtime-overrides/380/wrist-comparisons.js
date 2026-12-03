@@ -273,6 +273,8 @@ export function renderComparison(item,diagram,notes) {
   if (type==='alignment') diagram.append(textNode('p','На срединном сагиттальном срезе сопоставьте оси головчатой и полулунной костей. Пунктир показывает ориентир оси головчатой кости, оранжевая линия — ось полулунной. Ладьевидно-полулунный угол требует отдельного среза через продольную ось ладьевидной кости. Углы для оценки нестабильности измеряют на строго боковой рентгенограмме.'));
   if (softTissueLegends[type]) diagram.append(textNode('p',softTissueLegends[type]));
   if (item.scope) notes.append(textNode('p',item.scope));
-  notes.append(textNode('h3','На рутинной 1,5 Т'),textNode('p',item.visibility),
-    textNode('h3','Вариант описания'),textNode('p',item.report));
+  const report = textNode('h3','Вариант описания');
+  report.id = 'wrist-case-report';
+  notes.append(textNode('h3','На рутинной 1,5 Т'),textNode('p',item.visibility),report,textNode('p',item.report));
+  return report;
 }

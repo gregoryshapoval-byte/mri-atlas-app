@@ -387,9 +387,9 @@ try{
   await page.locator('a[href="wrist-clinical.html"]').click();
   const wristGroup = page.getByLabel('Раздел',{exact:true});
   assert.equal(await wristGroup.inputValue(),'tfcc');
-  assert.equal(await page.locator('[data-wrist-case="ecu"]').count(),0);
+  assert.equal(await page.locator('#wrist-case option[value="ecu"]').count(),0);
   await wristGroup.selectOption('tendons');
-  await page.locator('[data-wrist-case="ecu"]').click();
+  await page.locator('#wrist-case').selectOption('ecu');
   assert.equal(await page.locator('#patternTitle').textContent(),'Локтевой разгибатель запястья · разрыв и нестабильность');
   await page.getByRole('button',{name:'К выбору примера ↑'}).click();
   assert(await wristGroup.evaluate(select=>select===document.activeElement));
@@ -484,7 +484,7 @@ try{
     ['sl-dorsal',3,3], ['sl-disi',2,2], ['lt-visi',2,2]
    ]) {
     await page.goto(origin+'/assets/wrist-clinical.html#'+name);
-    await page.locator('[data-wrist-case="'+name+'"][aria-pressed=true]').waitFor();
+    assert.equal(await page.locator('#wrist-case').inputValue(),name);
     assert.equal(await wristPhotos.count(),photos,name);
     assert.equal(await page.locator('#app a[href^="https:"]').count(),0,name);
     await wristPhotos.evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
@@ -518,7 +518,7 @@ try{
    }
    for (const [pattern,id] of [[12,'de-quervain'],[13,'ecu'],[14,'tendon-tear']]) {
     await page.goto(origin+'/assets/wrist-clinical.html?pattern252='+pattern);
-    await page.locator('[data-wrist-case="'+id+'"][aria-pressed=true]').waitFor();
+    assert.equal(await page.locator('#wrist-case').inputValue(),id);
    }
    for (const [id,frame,structure] of [['carpal-tunnel','16 / 24',7334],['guyon-canal','16 / 24',9299]]) {
     await page.goto(origin+'/assets/wrist-clinical.html#'+id);
@@ -537,10 +537,10 @@ try{
    assert.equal(await page.locator('#app a[href^="https:"]').count(),0);
   }
   await page.goto(origin+'/assets/wrist-clinical.html#scaphoid-occult');
-  const wristHint = page.locator('#patternTitle + .scan-hint');
+  const wristHint = page.locator('#wrist-case-photos article:first-of-type .scan-hint');
   await wristHint.getByText('Что искать на 1,5 Т',{exact:true}).waitFor();
   assert.match(await wristHint.innerText(),/линию перелома на Т1/);
-  assert(await wristHint.evaluate(hint=>hint.nextElementSibling.id==='wrist-case-photos'));
+  assert(await wristHint.evaluate(hint=>hint.previousElementSibling.tagName==='FIGURE'));
   const wristBoneCases = [
    ['scaphoid-occult',2],['scaphoid-nonunion',2],['triquetral-fracture',2],['hamate-hook-fracture',2],
    ['kienbock',2],['ulnocarpal-impaction',3],['wrist-cartilage',1],['wrist-slac',2],['wrist-snac',2]
@@ -550,7 +550,7 @@ try{
   ]) {
    await wristGroup.selectOption(group);
    for (const [id,count] of entries) {
-    await page.locator('[data-wrist-case="'+id+'"]').click();
+    await page.locator('#wrist-case').selectOption(id);
     await page.waitForURL('**/wrist-clinical.html#'+id);
     assert.doesNotMatch(await wristHint.innerText(),/undefined/);
     assert.equal(await wristPhotos.count(),count,id);

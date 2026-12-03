@@ -1,0 +1,72 @@
+[data-module="liver-lesions"] main { min-width: 0; }
+[data-module="liver-lesions"] :is(select, input) { min-width: 0; }
+[data-module="liver-lesions"] .tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: .2rem .2rem .45rem;
+}
+[data-module="liver-lesions"] .tabs button { flex: 0 0 auto; min-height: 44px; }
+.liver-console-links, .liver-navigator-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .55rem;
+  align-items: center;
+}
+.liver-console-links a, .liver-navigator-actions a, .liver-back {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: .35rem .65rem;
+  border: 1px solid #536a7c;
+  border-radius: .55rem;
+  overflow-wrap: anywhere;
+}
+#liver-console .diagnosticNavigator { margin-block: .65rem; }
+#liver-console .diagnosticNavigator h2 { font-size: 1.15rem; }
+#liver-console .diagnosticNavigator label { margin-top: .5rem; }
+#liver-console .diagnosticNavigator select { min-height: 44px; }
+#liver-console .diagnosticNavigator :is(button, details) { margin-block: .35rem; }
+#liver-console .navigator-support { margin-block: .55rem 0; }
+#liver-console .navigator-support h3 { font-size: 1rem; }
+#liver-console :is(a, button, select, summary):focus-visible {
+  outline: 3px solid #89e3df;
+  outline-offset: 3px;
+}
+#liver-console :is(#navigator252Result, #diagnosticNavigator252),
+[data-module="liver-lesions"] :is(#cases, #realCase, #report, .g283compare) { scroll-margin-top: .65rem; }
+[data-module="liver-lesions"] .caseChoices {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .45rem;
+  margin: .55rem 0;
+}
+[data-module="liver-lesions"] #caseSelect { width: 100%; max-width: 100%; min-height: 44px; }
+[data-module="liver-lesions"] .liver-case-filters { margin-block: .5rem; }
+[data-module="liver-lesions"] .liver-case-filters summary { min-height: 44px; cursor: pointer; }
+.liver-console-links { font-size: .88rem; }
+.liver-console-links a { padding-inline: .5rem; }
+#liver-console .diagnosticNavigator h2 { margin: 0 0 .35rem; }
+#liver-console .diagnosticNavigator h2 + label { margin-top: 0; }
+#liver-console .diagnosticNavigator [hidden] { display: none; }
+[data-module="liver-lesions"] #cases .caseChoices {
+  display: grid;
+  padding: .35rem .5rem;
+}
+[data-module="liver-lesions"] #realCase h2 { font-size: 1.15rem; margin: 0 0 .5rem; }
+[data-module="liver-lesions"] #realCase .g283band {
+  padding: .35rem .6rem;
+  gap: .15rem;
+  font-size: .9rem;
+  line-height: 1.3;
+}
+[data-module="liver-lesions"] #cases .liver-case-filters {
+  padding: 0 .5rem;
+}
+[data-module="liver-lesions"] .liver-case-filters summary {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+[data-module="liver-lesions"] .liver-case-filters summary::before { content: '▸'; }
+[data-module="liver-lesions"] .liver-case-filters[open] summary::before { content: '▾'; }
