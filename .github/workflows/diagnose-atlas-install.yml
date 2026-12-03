@@ -7,7 +7,11 @@ permissions:
 jobs:
   verify-install:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [android-36, android-37.0]
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -22,11 +26,11 @@ jobs:
           0e0656f55b1a0e1f6bd9263b39ca5bd437b5217c7dd6f5b380e625c53e126400  MRIAtlas-3.88.apk
           9844ee0d34529bf484326db73ad214ef125b613af53f8ddaf0e1fcb9050d8037  MRIAtlas-3.89.apk
           CHECKSUMS
-      - name: Install and boot Android 17 emulator
+      - name: Install and boot Android emulator
         run: |
           test -c /dev/kvm
           sudo chmod a+rw /dev/kvm
-          image='system-images;android-37.0;google_apis;x86_64'
+          image='system-images;${{ matrix.image }};google_apis;x86_64'
           sdk_tools="$ANDROID_HOME/cmdline-tools/latest/bin"
           "$sdk_tools/sdkmanager" --install emulator platform-tools "$image"
           export ANDROID_USER_HOME="$RUNNER_TEMP/atlas-android"
@@ -37,7 +41,7 @@ jobs:
           "$ANDROID_HOME/emulator/emulator" -list-avds
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
-          nohup "$ANDROID_HOME/emulator/emulator" -avd atlas-test -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -cores 2 -memory 4096 -partition-size 6144 -camera-front none -camera-back none > /tmp/atlas-emulator.log 2>&1 &
+          nohup "$ANDROID_HOME/emulator/emulator" -avd atlas-test -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader -cores 2 -memory 4096 -partition-size 6144 -camera-front none -camera-back none > /tmp/atlas-emulator.log 2>&1 &
           if ! timeout 180 adb wait-for-device; then
             cat /tmp/atlas-emulator.log
             exit 1
@@ -54,6 +58,9 @@ jobs:
       - name: Test installation and both upgrade paths
         run: |
           package=ru.grigory.shoulderatlas.restored
+          system_server_before=$(adb shell pidof system_server)
+          sleep 20
+          echo "Android framework PIDs: $system_server_before -> $(adb shell pidof system_server)"
           adb shell pm path android
           adb shell df -h /data
           adb logcat -c
@@ -63,7 +70,18 @@ jobs:
             local remote="/data/local/tmp/$filename"
             echo "Installing $filename"
             adb push "$filename" "$remote"
-            adb shell pm install -r "$remote"
+            local result
+            if ! result=$(adb shell pm install -r "$remote" 2>&1); then
+              echo "$result"
+              if [[ "$result" != *"Broken pipe"* && "$result" != *"Can't find service"* ]]; then
+                return 1
+              fi
+              echo "Waiting for Android framework recovery"
+              sleep 20
+              adb shell pm path android
+              result=$(adb shell pm install -r "$remote" 2>&1) || { echo "$result"; return 1; }
+            fi
+            echo "$result"
             adb shell rm "$remote"
             local installed
             installed="$(adb shell dumpsys package "$package" | grep -m1 'versionName=')"
