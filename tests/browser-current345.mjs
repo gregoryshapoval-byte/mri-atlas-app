@@ -412,7 +412,12 @@ try{
   const wristFirst = page.locator('#viewers').first();
   const wristOverlay = page.locator('.screenLabels').first();
   await wristOverlay.locator('g[data-structure="912706"] text').waitFor();
-  assert((await wristOverlay.locator('polyline').count())<=4,'The control view displays only the key TFCC labels');
+  const tfccLabels = new Set(['912703','912704','912706','912707','912701','912702']);
+  const namedWristStructures = () => wristOverlay.locator('g[data-structure]:has(> text)').evaluateAll(
+   labels => labels.map(label => label.dataset.structure)
+  );
+  assert((await namedWristStructures()).every(id => tfccLabels.has(id)),
+   'The control view displays only the structures from the coronal wrist preset');
   await page.getByRole('button',{name:'Информация',exact:true}).click();
   assert(await page.getByText('Связки и сухожилия',{exact:true}).isVisible());
   assert.equal(await page.getByText('Внутренний сфинктер',{exact:true}).count(),0);
@@ -420,7 +425,8 @@ try{
   await page.getByRole('button',{name:'☰ Анатомия'}).first().click();
   const wristDrawer = page.locator('.anatomyDrawer[open]');
   await wristDrawer.getByRole('checkbox',{name:'Все подписи'}).check();
-  assert((await wristOverlay.locator('polyline').count())>4,'All labels can be restored');
+  assert((await namedWristStructures()).some(id => !tfccLabels.has(id)),
+   'All labels restores structures outside the coronal wrist preset');
   await page.getByRole('button',{name:'☰ Анатомия'}).first().click();
   await wristDrawer.getByRole('checkbox',{name:'Все подписи'}).uncheck();
   await page.getByRole('button',{name:'☰ Анатомия'}).first().click();
