@@ -89,7 +89,7 @@ export function mountElbowGallery(container) {
     viewer.showModal();
   });
 
-  return function renderElbowCase(item) {
+  return function renderElbowCase(item, firstFrameHint) {
     container.hidden = !item;
     if (!item) {
       container.replaceChildren();
@@ -98,17 +98,16 @@ export function mountElbowGallery(container) {
 
     const credit = item.source ? `<p class="foot">${galleryCredit(item.source)}</p>` : '';
     container.innerHTML = `
-      <h3>Реальные МРТ</h3>
       <div class="elbow-lateral-grid">
-        ${item.frames.map(([src, series, note, source]) => `
+        ${item.frames.map(([src, series, note, source], index) => `
           <figure>
             <button type="button" class="elbow-lateral-photo" aria-label="Увеличить снимок. ${series}. ${note}">
-              <img src="${src}" alt="${series}. ${note}" loading="lazy" decoding="async">
+              <img src="${src}" alt="${series}. ${note}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async">
             </button>
             <figcaption><span class="elbow-frame-caption"><strong>${series}.</strong> ${note}</span>${source ? `<div class="foot">${galleryCredit(source)}</div>` : ''}</figcaption>
           </figure>`).join('')}
       </div>
-      ${credit}
-      ${item.anatomy ? `<p><a href="${item.anatomy}">${item.anatomyLabel}</a></p>` : ''}`;
+      ${credit}`;
+    container.querySelector('figcaption').prepend(firstFrameHint);
   };
 }

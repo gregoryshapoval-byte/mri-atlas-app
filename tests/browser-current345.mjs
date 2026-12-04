@@ -300,11 +300,15 @@ try{
   await page.goto(origin+'/assets/region.html?area=elbow');
   await page.locator('a[href="elbow-clinical.html"]').click();
   const elbowGroup = page.getByLabel('Раздел',{exact:true});
-  const visibleElbowGroup = page.locator('.elbow-pattern-group:visible');
+  const elbowCase = page.getByLabel('Пример',{exact:true});
   assert.equal(await elbowGroup.inputValue(),'elbow-lateral');
-  assert.equal(await visibleElbowGroup.getAttribute('id'),'elbow-lateral');
+  assert.equal(await elbowCase.inputValue(),'normal');
+  assert.equal(await elbowCase.locator('option[value="medial"]').count(),0);
   const elbowGallery = page.locator('.elbow-lateral-gallery');
   const elbowFigure = page.locator('#patternFigure');
+  const elbowJumps = page.getByRole('navigation',{name:'Разделы примера'});
+  const firstElbowPhoto = elbowGallery.locator('.elbow-lateral-photo').first();
+  assert(await firstElbowPhoto.evaluate(photo=>photo.getBoundingClientRect().top < innerHeight));
   const decodeElbowPhotos = () => elbowGallery.locator('img').evaluateAll(images=>Promise.all(images.map(async image=>{
    image.loading='eager';
    if (!image.complete) await new Promise((resolve,reject)=>{
@@ -314,15 +318,8 @@ try{
    try { await image.decode(); } catch { throw new Error('Cannot decode '+image.src); }
   })));
   for (const [pattern, photos, diagrams] of [['normal',2,1],['lateral',1,1],['lateral-partial',2,1],['lcl',3,2]]) {
-   const choice = page.locator(`[data-pattern-id="${pattern}"]`);
-   await choice.click();
-   assert.equal(await choice.getAttribute('aria-pressed'),'true');
-   await page.waitForFunction(()=>{
-    const title = document.getElementById('patternTitle');
-    const gallery = document.querySelector('.elbow-lateral-gallery');
-    const bounds = gallery.getBoundingClientRect();
-    return document.activeElement===title && bounds.top>=0 && bounds.top<innerHeight;
-   });
+   await elbowCase.selectOption(pattern);
+   assert.equal(await elbowCase.inputValue(),pattern);
    assert.equal(await elbowGallery.locator('img').count(),photos);
    await decodeElbowPhotos();
    assert.equal(await elbowFigure.locator('svg').count(),diagrams);
@@ -339,12 +336,11 @@ try{
   await page.getByRole('button',{name:'К выбору примера ↑'}).click();
   assert(await elbowGroup.evaluate(select=>document.activeElement===select));
   await elbowGroup.selectOption('elbow-medial');
-  assert.equal(await visibleElbowGroup.count(),1);
-  assert.equal(await visibleElbowGroup.getAttribute('id'),'elbow-medial');
+  assert.equal(await elbowCase.inputValue(),'medial-normal');
+  assert.equal(await elbowCase.locator('option[value="lateral"]').count(),0);
   for (const [pattern, diagrams] of [['medial-normal',1],['medial',1],['medial-partial',1],['ucl-partial',2]]) {
-   const choice = page.locator(`[data-pattern-id="${pattern}"]`);
-   await choice.click();
-   assert.equal(await choice.getAttribute('aria-pressed'),'true');
+   await elbowCase.selectOption(pattern);
+   assert.equal(await elbowCase.inputValue(),pattern);
    assert.equal(await elbowGallery.locator('img').count(),2);
    await decodeElbowPhotos();
    assert.equal(await elbowFigure.locator('svg').count(),diagrams);
@@ -352,26 +348,38 @@ try{
    assert(await page.getByRole('heading',{name:'На рутинной 1,5 Т'}).isVisible());
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   }
-  await page.locator('[data-pattern-id="medial-normal"]').click();
+  await elbowCase.selectOption('medial-normal');
   await page.getByRole('link',{name:/Открыть серию нормы на уровне медиального/}).click();
   await page.getByText('Кадр 18 / 32',{exact:true}).waitFor();
-  await page.getByRole('link',{name:'Медиальный отдел · МРТ и схемы ↗'}).click();
-  await page.locator('[data-pattern-id="medial-normal"][aria-pressed="true"]').waitFor();
+  await page.getByRole('link',{name:'Вернуться к клиническому примеру'}).click();
+  assert.equal(await elbowCase.inputValue(),'medial-normal');
   assert.equal(await elbowGroup.inputValue(),'elbow-medial');
   await elbowGroup.selectOption('elbow-posterior');
-  await page.locator('[data-pattern-id="triceps-partial"]').click();
-  const elbowHint = page.locator('#patternTitle + .scan-hint');
+  await elbowCase.selectOption('triceps-partial');
+  const elbowHint = page.locator('.patternView .scan-hint');
   await elbowHint.getByText('Что искать на 1,5 Т',{exact:true}).waitFor();
   assert.match(await elbowHint.innerText(),/поверхностный и глубокий слои/);
-  assert(await elbowHint.evaluate(hint=>hint.nextElementSibling.classList.contains('elbow-lateral-gallery')));
+  assert(await elbowHint.evaluate(hint=>hint.parentElement.previousElementSibling.classList.contains('elbow-lateral-photo')));
   await elbowGroup.selectOption('elbow-other');
-  await page.locator('[data-pattern-id="valgus"]').click();
+  await elbowCase.selectOption('valgus');
+  assert.equal(await elbowJumps.getByRole('button',{name:'Снимки'}).count(),0);
   assert.match(await elbowHint.innerText(),/заднемедиальный хрящ/);
   await elbowGroup.selectOption('elbow-posterior');
-  await page.locator('[data-pattern-id="triceps-partial"]').click();
+  await elbowCase.selectOption('triceps-partial');
   assert.equal(await elbowGallery.locator('img').count(),1);
   await decodeElbowPhotos();
   assert(await elbowFigure.locator('svg').isVisible());
+  await elbowJumps.getByRole('button',{name:'Схема'}).click();
+  assert(await elbowFigure.evaluate(figure=>document.activeElement===figure));
+  await elbowJumps.getByRole('button',{name:'Описание'}).click();
+  assert(await page.getByRole('heading',{name:'Вариант заключения'}).isVisible());
+  await elbowJumps.getByRole('button',{name:'Сравнить'}).click();
+  await page.getByRole('link',{name:'Сравнить с полным разрывом →'}).click();
+  assert.equal(await elbowCase.inputValue(),'triceps-full');
+  await page.getByRole('link',{name:/Открыть серию нормы на уровне прикрепления трицепса/}).click();
+  await page.getByText('Кадр 19 / 33',{exact:true}).waitFor();
+  await page.getByRole('link',{name:'Вернуться к клиническому примеру'}).click();
+  assert.equal(await elbowCase.inputValue(),'triceps-full');
   await page.locator('#tab3').click();
   assert(await page.locator('#panel3 .copy').first().isVisible());
   await page.goto(origin+'/assets/elbow-clinical.html?pattern240=normal#elbow-lateral');
@@ -379,6 +387,15 @@ try{
   await page.getByText('Кадр 19 / 32',{exact:true}).waitFor();
   await page.getByRole('link',{name:'Латеральный отдел · МРТ и схемы ↗'}).click();
   await elbowGallery.waitFor();
+  assert.equal(await elbowCase.inputValue(),'normal');
+
+  await page.goto(origin+'/assets/index.html');
+  await page.locator('#areaSearch').fill('частичный разрыв трицепса');
+  assert.equal(await page.locator('.searchCard252 a').first().getAttribute('href'),'elbow-clinical.html?pattern252=7');
+  await page.locator('.searchCard252 a').first().click();
+  assert.equal(await elbowCase.inputValue(),'triceps-partial');
+  await page.goBack();
+  await page.waitForFunction(()=>document.getElementById('areaSearch')?.value==='частичный разрыв трицепса');
 
   const wristViewport = viewport.width===360 ? {width:320,height:viewport.height} : viewport;
   await page.setViewportSize(wristViewport);
