@@ -96,7 +96,8 @@ try {
     await open('perianal-cases.html?pelvisOrigin=female&case252=vo-low#cases');
     await page.locator('#realCase a[href*="clinicalCase=vo-low"][href*="pelvisOrigin=female"]').waitFor();
     await open('rectal-post-treatment.html?pelvisOrigin=female&scenario=postoperative');
-    await page.locator('#postScenarioExamples a[href="presacral-masses.html?pelvisOrigin=female#presacralCases"]').waitFor();
+    await page.getByText('С чего начать оценку',{exact:true}).click();
+    await page.locator('.rectal-scenario-note a[href="presacral-masses.html?pelvisOrigin=female#presacralCases"]').waitFor();
     await open('female-pelvis-mri.html');
     const seriesSelect=page.getByLabel('Выбор серии',{exact:true});
     const slider=page.getByLabel('Номер кадра',{exact:true});

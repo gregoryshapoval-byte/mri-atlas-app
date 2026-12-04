@@ -397,6 +397,45 @@ try{
   await page.goBack();
   await page.waitForFunction(()=>document.getElementById('areaSearch')?.value==='частичный разрыв трицепса');
 
+  await page.goto(origin+'/assets/rectal-cancer.html?case252=t4b&tab252=cases');
+  const rectalCase = page.locator('#realCase');
+  assert.equal(await page.locator('#caseSelect').inputValue(),'t4b');
+  const rectalJumps = page.getByRole('navigation',{name:'Разделы примера'});
+  await rectalJumps.getByRole('button',{name:'Описание'}).click();
+  assert.match(await rectalCase.locator('.rectal-worked').innerText(),/Вариант заключения.*cT4b/s);
+  await rectalCase.getByRole('button',{name:/Открыть раздел.*Стадирование/}).click();
+  assert.equal(await page.locator('#stage').inputValue(),'t4b');
+  await page.locator('[data-tab=nodes]').click();
+  assert.equal(await page.locator('.pelvicNodalLinks a:visible').count(),2);
+
+  await page.goto(origin+'/assets/index.html');
+  const rectalQuery = 'фиброз или остаточная опухоль';
+  await page.locator('#areaSearch').fill(rectalQuery);
+  await page.locator('.searchCard252 a').first().click();
+  const rectalComparison = page.locator('.rectal-comparison[open]');
+  await rectalComparison.waitFor();
+  assert.equal(await page.locator('#postScenarioSelect').inputValue(),'complete');
+  assert.match(await rectalComparison.locator('summary').innerText(),/Полный ответ и остаточная опухоль/);
+  await rectalComparison.locator('.rectal-comparison-grid img').last().evaluate(image=>{
+   image.loading='eager';
+   return image.decode();
+  });
+  await rectalComparison.getByRole('link',{name:'Открыть случай →'}).click();
+  await page.locator('#postScenarioSelect:visible').waitFor();
+  assert.equal(await page.locator('#postScenarioSelect').inputValue(),'residual-dwi');
+  await page.goBack();
+  await rectalComparison.waitFor();
+  await page.goBack();
+  await page.waitForFunction(query=>document.getElementById('areaSearch')?.value===query,rectalQuery);
+
+  await page.goto(origin+'/assets/rectal-post-treatment.html?scenario=postoperative&postCase=comp-04');
+  assert.equal(await page.locator('#postScenarioSelect').inputValue(),'comp-04');
+  assert.match(await page.locator('#case .rectal-worked').innerText(),/Вариант заключения.*несостоятельности/s);
+  await page.getByRole('navigation',{name:'Разделы примера'}).getByRole('button',{name:'Сравнить'}).click();
+  await rectalComparison.locator('.rectal-comparison-grid figure').first().waitFor();
+  assert.equal(await rectalComparison.locator('.rectal-comparison-grid figure').count(),4);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+
   const wristViewport = viewport.width===360 ? {width:320,height:viewport.height} : viewport;
   await page.setViewportSize(wristViewport);
   await page.goto(origin+'/assets/region.html?area=wrist');

@@ -82,6 +82,9 @@ for (const [q, target] of [
  ['бпе','breast-bpe.html'],
  ['радиальные складки','breast-implants.html#implant-folds'],
  ['после низкой передней резекции','rectal-post-treatment.html?scenario=postoperative#cases'],
+ ['фиброз или остаточная опухоль','rectal-post-treatment.html?scenario=neoadjuvant&postCase=complete&postCompare=1#cases'],
+ ['фиброз или рецидив прямой кишки','rectal-post-treatment.html?scenario=postoperative&postCase=rec-02&postCompare=1#cases'],
+ ['несостоятельность анастомоза или свищ','rectal-post-treatment.html?scenario=postoperative&postCase=comp-04&postCompare=1#cases'],
 ]) assert.equal(search(indexed,q)[0]?.url,target,q);
 assert(search(indexed,'рецидив после лучевой','all','Малый таз').length > 0);
 assert(search(indexed,'рецидив после лучевой','all','Малый таз').every(entry => entry.scopes.includes('Малый таз')));
