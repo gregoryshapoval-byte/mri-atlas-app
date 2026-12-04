@@ -68,6 +68,8 @@
     "shoulder-mri.html",
     "shoulder-postop.html",
     "prostate-cancer.html",
+    "prostate-cancer.js",
+    "prostate-real338.js",
     "prostate-recurrence.html",
     "source-mri-viewer.js",
     "male-pelvis-mri.html",
@@ -78,6 +80,7 @@
     "rectal-post-scenarios.js",
     "female-pelvis-mri.html",
     "ovary280-score.js",
+    "orads-mri.html",
     "endometriosis-cases.js",
     "ovary280.js",
     "uterine281.js",
@@ -1300,6 +1303,7 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "orads-console.css",
     "liver-console.css",
     "hip-bursae.js",
     "endometrial-cancer.css",

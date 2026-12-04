@@ -115,6 +115,7 @@ function renderClinical() {
   const article = el('article',null,'ec-card');
   article.id = 'u281-'+item.id;
   article.append(el('h3',caseTitle(item)),el('p','Стадия случая по публикации: '+item.stage,'ec-note'));
+  if (stage) article.append(sectionLink('Критерии FIGO '+stage.code,'#ec-stage-'+stage.code));
   const frames = el('div',null,'ec-frames');
   frames.append(...item.panels.map(panel => renderFrame(item,panel)));
   article.append(frames,el('h4','Что видно на кадрах'),el('p',observation ?? item.why));
@@ -216,6 +217,8 @@ function renderStage() {
   card.append(el('h3',stage.code+' · '+stage.title),el('p',stage.criterion));
   if (stage.scheme) card.append(stageScheme(stage.scheme));
   if (stage.example && casesById.has(stage.example)) card.append(sectionLink('МР-снимки и разбор случая','?ucase281='+stage.example+'#real281'));
+  const comparison = comparisons.find(([, ,ids])=>ids.includes(stage.example));
+  if (comparison) card.append(sectionLink('Сравнить: '+comparison[1],'#ec-compare-'+comparison[0]));
   if (stage.report) card.append(sectionLink('Условный пример описания','#ec-report-'+stage.report));
   byId('ec-stage').replaceChildren(card);
 }

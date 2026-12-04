@@ -1,0 +1,35 @@
+.ovNav { gap: 5px; }
+.ovNav a { padding: 6px 9px; font-size: .86rem; }
+#score, #ov-guide, #real { margin-block: 14px; padding: 14px; }
+#score > h2, #ov-guide > h2, #real > h2 { margin: 0 0 8px; }
+#ovScore, .ovGuidePicker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  align-items: end;
+  gap: 6px 12px;
+}
+#ovScore .ovField { margin: 0; min-width: 0; }
+#ovScore label, .ovGuidePicker label { margin: 3px 0; font-size: .88rem; }
+#ovScore select, .ovGuidePicker select, #ovCaseSelect { padding: 7px 10px; }
+#ovScore > button { justify-self: start; padding: 4px 12px; }
+#ovResult { margin-top: 12px; padding: 10px 12px; }
+#ovResult h3, #ovResult p { margin: 2px 0; }
+.ovActions { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-block: 8px; }
+.ovActions button, .ovActions a { padding: 5px 9px; font-size: .86rem; min-height: 36px; }
+.ovActions a { display: inline-flex; align-items: center; }
+.ovTools { margin-top: 8px; padding-top: 0; }
+.ovTools summary { min-height: 36px; }
+#ovCases .ovCase { margin: 8px 0 0; padding: 10px; }
+#ovCases .ovCase h3 { margin: 0 0 5px; font-size: 1.05rem; }
+#ovCases .ovCase details { margin-top: 0; padding-top: 0; }
+#ovCases .ovCase figure { margin: 8px 0; }
+.ovWorked { border-inline-start: 2px solid #78d6c6; padding-inline-start: 12px; margin: 12px 0; }
+.ovWorked h4 { margin: 8px 0 2px; }
+.ovWorked p { margin: 2px 0 6px; }
+.ovCriterionText p { margin: 6px 0; }
+#ovCurves { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 8px; }
+#ovCurves article { padding: 12px; }
+#ovCurves h3 { margin: 0; }
+.ovGuideFigure { max-width: 390px; margin: 10px 0; }
+.ovGuideFigure svg { margin: 0; }
+#ov-guide:focus, #real:focus, .ovWorked:focus, [data-case]:focus { outline: none; }

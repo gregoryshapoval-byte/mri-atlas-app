@@ -436,6 +436,54 @@ try{
   assert.equal(await rectalComparison.locator('.rectal-comparison-grid figure').count(),4);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
 
+  await page.goto(origin+'/assets/orads-mri.html?cat252=4#score');
+  const ovScore = page.locator('#ovScore');
+  const ovResult = page.locator('#ovResult');
+  assert.equal(await page.locator('#ovCategory').inputValue(),'4');
+  assert.equal(await ovResult.getAttribute('data-score'),'');
+  await ovScore.locator('[name=context]').selectOption('acute');
+  assert.equal(await ovResult.getAttribute('data-score'),'');
+  assert.equal(await ovScore.locator('[name=adequate]').isVisible(),false);
+  for (const [field,value] of Object.entries({context:'routine',adequate:'yes',origin:'adnexal',implants:'no',pattern:'solid',kinetics:'intermediate'})) {
+   await ovScore.locator('[name='+field+']').selectOption(value);
+  }
+  assert.equal(await ovResult.getAttribute('data-score'),'4');
+  await page.getByRole('button',{name:'Критерии категории 4'}).click();
+  assert.equal(await page.locator('#ovCriterion').inputValue(),'solidIntermediate');
+  const ovGuide = page.locator('#ov-guide');
+  await ovGuide.getByText('Учебный пример описания и заключения',{exact:true}).click();
+  assert.match(await ovGuide.locator('.ovWorked').innerText(),/O-RADS MRI 4/);
+  await ovGuide.getByRole('button',{name:'Связанный МР-пример'}).click();
+  await page.locator('#ov-metastasis details[open] img').first().evaluate(image=>image.decode());
+  await page.locator('#ov-metastasis').getByRole('button',{name:'Связанный критерий'}).click();
+  assert.equal(await page.locator('#ovCriterion').inputValue(),'solidIntermediate');
+  assert.equal(await ovResult.getAttribute('data-score'),'4');
+  await ovScore.locator('[name=kinetics]').selectOption('noUterus');
+  assert.equal(await ovResult.getAttribute('data-score'),'');
+  await page.getByRole('button',{name:'Сравнить кривые 3–5'}).click();
+  assert.equal(await page.locator('#ov-borderline[open] svg').count(),3);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+
+  await page.goto(origin+'/assets/prostate-cancer.html');
+  await page.getByRole('link',{name:'К оценке PI-RADS ↓'}).click();
+  await page.locator('#calcZone').selectOption('TZ');
+  await page.locator('#calcT2').selectOption('3');
+  await page.locator('#calcDwi').selectOption('5');
+  await page.getByRole('button',{name:'МР-пример TZ · PI-RADS 4'}).click();
+  assert.equal(await page.getByLabel('Реальный пример простаты').inputValue(),'TZ-4');
+  await page.getByRole('button',{name:'К оценке PI-RADS ↑'}).click();
+  assert.equal(await page.locator('#calcDwi').inputValue(),'5');
+  await page.locator('#adequate').uncheck();
+  assert.equal(await page.locator('#calcExample').isVisible(),false);
+
+  await page.goto(origin+'/assets/endometrial-cancer.html?ucase281=ec-4');
+  await page.getByRole('link',{name:'Критерии FIGO IB'}).click();
+  await page.locator('#ec-stages:visible').waitFor();
+  assert.equal(await page.locator('#ec-stage-select').inputValue(),'IB');
+  await page.getByRole('link',{name:/Сравнить: Без инвазии/}).click();
+  await page.locator('#ec-comparisons:visible').waitFor();
+  assert.equal(await page.locator('#ec-comparison-select').inputValue(),'depth');
+
   const wristViewport = viewport.width===360 ? {width:320,height:viewport.height} : viewport;
   await page.setViewportSize(wristViewport);
   await page.goto(origin+'/assets/region.html?area=wrist');
