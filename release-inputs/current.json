@@ -1,6 +1,6 @@
 {
-  "version": "3.94",
-  "versionCode": 294,
+  "version": "3.95",
+  "versionCode": 295,
   "package": "ru.grigory.shoulderatlas.restored",
   "base": {
     "version": "3.80",
@@ -1317,6 +1317,12 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "knee-zip-normal.js",
+    "knee-zip/normal-yoo14.webp",
+    "knee-zip/wrisberg-yoo12.webp",
+    "knee-zip/humphry-yoo13.webp",
+    "knee-zip/tear-bordalo-sag.webp",
+    "knee-zip/tear-bordalo-ax.webp",
     "knee-meniscal-anatomy.js",
     "knee-zip/normal-pd.webp",
     "knee-zip/zip-sag-a.webp",

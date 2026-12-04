@@ -16,3 +16,19 @@
 .knee-ramp[open] > summary { margin-bottom: .85rem; }
 .knee-case-choice { display: grid; gap: .35rem; max-width: 35rem; margin: .75rem 0; }
 .knee-case-choice select { width: 100%; color: #e7f1f4; background: #152b36; border: 1px solid #536e7d; border-radius: 9px; font: inherit; padding: .6rem; }
+
+.zip-close-pair .image266 img { object-fit: cover; }
+.zip-normal { margin: 1rem 0; }
+.zip-normal-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
+.zip-normal-tools label { display: flex; align-items: center; flex: 1 1 9rem; gap: .4rem; min-width: 0; }
+.zip-normal-tools input { min-width: 0; width: 100%; }
+.zip-normal-tools button { min-width: 2.55rem; min-height: 2.55rem; border-radius: .5rem; color: inherit; background: #152b36; border: 1px solid #536e7d; }
+.zip-normal-tools button:disabled { opacity: .45; }
+.zip-marker-toggle { display: block; margin: .6rem 0; }
+.zip-normal-frame { position: relative; aspect-ratio: 1; width: min(100%, 24rem); overflow: hidden; background: #070b10; border-radius: .5rem; }
+.zip-normal-frame img { display: block; position: absolute; max-width: none; max-height: none; }
+.zip-normal-points { position: absolute; inset: 0; pointer-events: none; }
+.zip-dot { position: absolute; transform: translate(-50%, -50%); box-sizing: border-box; display: grid; place-items: center; width: 1.2rem; height: 1.2rem; font: bold .72rem system-ui; border: 2px solid #9aebef; background: #103940; color: #fff; border-radius: 50%; box-shadow: 0 0 2px #000; }
+.zip-dot-approximate { border-style: dashed; border-color: #ffd899; background: #15171780; }
+.zip-normal-key { padding-left: 1.4rem; margin: .55rem 0; }
+.zip-normal-key:empty { display: none; }

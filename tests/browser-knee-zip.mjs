@@ -49,12 +49,31 @@ for (const width of [320, 393, 852]) {
     await img.scrollIntoViewIfNeeded();
     await img.evaluate(image => image.decode());
   }
+  assert.equal(await zip.locator('.zip-close-pair img').nth(0).getAttribute('src'), 'knee-zip/normal-yoo14.webp');
+  assert.equal(await zip.locator('.zip-close-pair img').nth(1).getAttribute('src'), 'knee-zip/tear-bordalo-sag.webp');
+  const slider = zip.getByRole('slider', {name:'Кадр сагиттальной PD нормы'});
+  await zip.locator('#zipNormalFrame').getByText('64 · 54–67').waitFor();
+  await zip.locator('.zip-normal-frame img').evaluate(image => image.decode());
+  assert.equal(await zip.getByRole('checkbox', {name:'Подписи и точки'}).isChecked(), true);
+  await zip.locator('.zip-normal-key').getByText(/связка Врисберга/).waitFor();
+  const previous = zip.getByRole('button', {name:'Предыдущий срез нормы'});
+  await previous.click();
+  assert.equal(await slider.inputValue(), '63');
+  await previous.click();
+  await zip.locator('.zip-normal-key').getByText(/связка Хамфри/).waitFor();
+  await slider.fill('56');
+  assert.ok(await zip.locator('.zip-dot-approximate').first().isVisible());
+  const toggle = zip.getByRole('checkbox', {name:'Подписи и точки'});
+  await toggle.uncheck();
+  assert.equal(await zip.locator('.zip-normal-points').isVisible(), false);
+  await toggle.check();
+  await slider.fill('64');
   await zip.getByRole('button', {name:'Увеличить ZIP-повреждение'}).click();
   await page.locator('#zoom266[open] img').evaluate(image => image.decode());
   await page.locator('#close266').click();
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),true);
 }
-await zip.getByRole('link',{name:'Открыть серию нормы с меткой'}).click();
+await zip.getByRole('link',{name:'Открыть этот срез в атласе с меткой'}).click();
 await page.locator('.screenLabels g[data-structure="1707"] circle').first().waitFor();
 await page.getByRole('link',{name:'Вернуться к сравнению ZIP'}).click();
 await page.locator('#zipKnee[open]').waitFor();
