@@ -11,6 +11,7 @@
   },
   "certificate_sha256": "cb7d43e1eb8ff4c1eee663e918b5413b70fb9d6f8221790075f83c7e153624fe",
   "overrides": [
+    "knee-mri.html",
     "knee.html",
     "meniscus266.js",
     "foot-mri.html",
@@ -1316,6 +1317,11 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "knee-meniscal-anatomy.js",
+    "knee-zip/normal-pd.webp",
+    "knee-zip/zip-sag-a.webp",
+    "knee-zip/zip-sag-b.webp",
+    "knee-zip/zip-ax-c.webp",
     "knee-ramp.css",
     "knee-ramp/normal-taneja-1c.webp",
     "knee-ramp/tear-taneja-13a.webp",

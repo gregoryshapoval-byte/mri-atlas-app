@@ -103,7 +103,7 @@ const footGroups = [
   ]},
 ];
 const kneeGroups = [
-  ...['knee-mri.html', 'knee.html', 'knee.html#rampClassification335'].map(url => ({direct: true, urls: [url]})),
+  ...['knee-mri.html', 'knee.html', 'knee.html#rampClassification335', 'knee.html#zipKnee'].map(url => ({direct: true, urls: [url]})),
   {title: 'Связки колена', description: 'Крестообразные и коллатеральные связки, норма и после пластики', urls: [
     'cruciate-ligaments.html', 'collateral-ligaments.html', 'ligaments.html', 'acl-postop.html',
   ]},

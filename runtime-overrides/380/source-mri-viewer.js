@@ -176,6 +176,11 @@ try{
   prepareFemalePelvis(jumpToPelvisLandmark);
  }
  if(moduleName==='hand-mri')await (await import('./hand-anatomy.js')).addHandAnatomy(annotationData);if(['shoulder-mri','knee-mri','foot-mri','wrist-mri','elbow-mri','hip-mri'].includes(moduleName))await (await import('./joint-anatomy.js')).addJointAnatomy(moduleName,annotationData);if(moduleName==='knee-mri')await (await import('./knee-tendons263.js')).addKneeTendons(annotationData);if(moduleName==='knee-mri')(await import('./knee-tendons264.js')).addKneeTendonReview(annotationData);if(moduleName==='knee-mri')(await import('./knee-anatomy-review.js')).addKneeAnatomyReview(annotationData);annotationData.seriesIndex=data.series;if(['hand-mri','wrist-mri','elbow-mri','knee-mri','hip-mri'].includes(moduleName))await (await import('./joint-lines.js')).addJointLines(moduleName,annotationData);
+ if(moduleName==='knee-mri'){
+  const {addKneeMeniscalAnatomy,renderMeniscalGuide}=await import('./knee-meniscal-anatomy.js');
+  addKneeMeniscalAnatomy(annotationData,data.series);
+  renderMeniscalGuide();
+ }
  if(moduleName==='hip-mri')(await import('./hip-bursae.js')).addHipBursae(annotationData);
  if(moduleName==='wrist-mri'){await (await import('./wrist-capitate.js')).addWristCapitate(annotationData);await (await import('./wrist-ligaments.js')).addWristLigaments(annotationData);await (await import('./wrist-review.js')).addWristReview(annotationData);(await import('./wrist-viewer.js')).configureWristViewer(annotationData);}annotationData.useSourceDefaults=true;annotationData.storageKey||=moduleName+'-anatomy-v1';if(moduleName==='female-pelvis-mri')for(const f of Object.values(annotationData.filters).flat())f.icon='female-pelvis-mri-icons/group-'+f.id+'.png';if(!data.series.some(s=>s.group===group))group=data.series[0].group;let saved;try{saved=JSON.parse(localStorage.getItem(viewKey));if(saved?.group!==group)saved=null;if(pelvicAtlas&&saved?.positions)pelvisPositions=saved.positions}catch{}const params=new URLSearchParams(location.search);const seriesParam=params.get('series');const temporalCT=moduleName==='temporal-bone-ct';const legacyFacial=temporalCT&&seriesParam==='cn-vii-reference';const requested=legacyFacial?'cor':seriesParam;const matchingSeries=data.series.find(s=>s.id===requested&&s.group===group);if(matchingSeries){const frame=legacyFacial?74:Number(params.get('frame'));const frameLinks=temporalCT||nodalOverview||document.body.hasAttribute('data-frame-links');const index=frameLinks?matchingSeries.frames.findIndex(f=>f.sourceFrame===frame):0;if(pelvicAtlas&&index>=0)pelvisPositions[requested]=index;saved={ids:[requested],indices:[index<0&&pelvicAtlas?initialIndex(matchingSeries):Math.max(index,0)]}}build(saved);
  if(wrist&&params.has('landmark')){
@@ -187,7 +192,7 @@ if(moduleName==='shoulder-mri'&&matchingSeries&&params.has('structure')){
  const {showShoulderLandmark}=await import('./shoulder-anatomy.js');
  showShoulderLandmark(panels[0].ann, matchingSeries, panels[0].index, Number(params.get('structure')));
 }
-if((moduleName==='head-ct'||moduleName==='hip-mri'||moduleName==='foot-mri'||pelvicAtlas)&&matchingSeries&&params.has('structure')){
+if((moduleName==='head-ct'||moduleName==='hip-mri'||moduleName==='foot-mri'||moduleName==='knee-mri'||pelvicAtlas)&&matchingSeries&&params.has('structure')){
  highlightStructure(panels[0],Number(params.get('structure')));
 }
 if(moduleName==='knee-mri')(await import('./knee-tendon-guide264.js')).openKneeTendonGuide(panels[0]);if(moduleName==='perianal-mri'){

@@ -9,6 +9,7 @@ let visible=cases,frames=[],index=0,lastFocus;
 const params = new URLSearchParams(location.search);
 const target = params.get('meniscus266') ?? location.hash.replace(/^#case266-/, '');
 const rampReference = $('#rampClassification335');
+const zipReference = $('#zipKnee');
 const archivedRampCase = cases.find(c => c.id === target && c.ramp335);
 const galleryCases = cases.filter(c => !c.ramp335 || c === archivedRampCase);
 const state={group:'all',sequence:'all',query:''};
@@ -51,6 +52,7 @@ for(const c of galleryCases){
    target?.scrollIntoView({block:'start'});if(target){target.tabIndex=-1;target.focus({preventScroll:true});}
   };actions.append(b);
  }
+ if(c.id==='zip-lateral') {const link=make('a','Норма и варианты ZIP →');link.href='#zipKnee';actions.append(link);}
  if(c.ramp335||c.id==='ramp'){const link=make('a','Ramp на 3D-модели →');link.href='knee-model.html?tear=ramp';actions.append(link);}
  section.append(grid,signs,actions,source);gallery.append(section);
 }
@@ -95,7 +97,7 @@ $('#close266').onclick=()=>$('#zoom266').close();$('#zoom266').addEventListener(
 $('#prev266').onclick=()=>{if(index>0){index--;paint();}};$('#next266').onclick=()=>{if(index<frames.length-1){index++;paint();}};
 $('#scale266').oninput=e=>$('#zoomImage266').style.width=e.target.value+'%';
 $('#zoom266').addEventListener('keydown',e=>{if(e.target.type==='range')return;if(e.key==='ArrowLeft'){$('#prev266').click();e.preventDefault();}if(e.key==='ArrowRight'){$('#next266').click();e.preventDefault();}});
-for (const button of rampReference.querySelectorAll('[data-ramp-zoom]')) {
+for (const button of document.querySelectorAll('[data-ramp-zoom], [data-meniscus-zoom]')) {
  button.onclick = () => {
   const img = button.querySelector('img');
   lastFocus = button;
@@ -117,9 +119,11 @@ const originals=$('#originals266');for(const c of galleryCases){const p=make('p'
 if (archivedRampCase || target === 'ramp') state.group = 'ramp';
 filter();
 if (location.hash === '#rampClassification335' || target === 'ramp' || target === 'ramp-15t') openRamp();
+else if (location.hash === '#zipKnee') { zipReference.open = true; zipReference.scrollIntoView({block:'start'}); }
 else if (target) document.getElementById('case266-'+target)?.scrollIntoView({block:'start'});
 window.addEventListener('hashchange', () => {
  if (location.hash === '#rampClassification335') openRamp();
+ else if (location.hash === '#zipKnee') { zipReference.open = true; zipReference.scrollIntoView({block:'start'}); }
  else {
   const linkedCase = location.hash.replace(/^#case266-/, '');
   if (galleryCases.some(c => c.id === linkedCase)) {

@@ -1011,6 +1011,14 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
+        "title": "ZIP-повреждение латерального мениска",
+        "description": "Норма, псевдоразрыв и реальные МР-примеры в двух плоскостях",
+        "url": "knee.html#zipKnee",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "meniscus335/fig18-a.jpg",
+        "contentKind": "clinical"
+      },
+      {
         "title": "ПКС и ЗКС",
         "description": "Норма, разрывы, костные отрывы и мукоидная дегенерация · 18 МР-кадров",
         "url": "cruciate-ligaments.html",
