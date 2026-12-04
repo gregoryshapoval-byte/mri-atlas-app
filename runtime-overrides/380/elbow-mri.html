@@ -33,7 +33,16 @@ if (location.hash === '#' + guide.id) guide.open = true;
 const selectedCase = new URLSearchParams(location.search).get('elbowCase');
 if (/^[a-z][a-z0-9-]*$/.test(selectedCase ?? '')) {
   const back = document.getElementById('elbow-viewer-back');
-  back.href = 'elbow-clinical.html?pattern240=' + selectedCase;
+  const href = 'elbow-clinical.html?pattern240=' + selectedCase;
+  back.href = href;
+  const clinical = document.querySelector('.quickLinks a[href="elbow-clinical.html"]');
+  if (clinical) {
+    clinical.href = href;
+    clinical.textContent = 'Открыть выбранный пример ↗';
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelector('.viewerInfo .infoContent')?.prepend(clinical);
+    }, {once: true});
+  }
   back.textContent = '‹ К примеру';
   back.setAttribute('aria-label', 'Вернуться к клиническому примеру');
 }

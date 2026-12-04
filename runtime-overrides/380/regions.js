@@ -102,7 +102,21 @@ const footGroups = [
     'bone-marrow.html?from=foot', 'bone-lesions.html?from=foot',
   ]},
 ];
-const groupedMenu = area === 'brain' ? brainGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : null;
+const kneeGroups = [
+  ...['knee-mri.html', 'knee.html', 'knee.html#rampClassification335'].map(url => ({direct: true, urls: [url]})),
+  {title: 'Связки колена', description: 'Крестообразные и коллатеральные связки, норма и после пластики', urls: [
+    'cruciate-ligaments.html', 'collateral-ligaments.html', 'ligaments.html', 'acl-postop.html',
+  ]},
+  {direct: true, urls: ['patella-atlas.html']},
+  {title: 'Хрящ и субхондральная кость', description: 'Хрящевые дефекты и субхондральные переломы', urls: [
+    'cartilage.html', 'knee-sif.html',
+  ]},
+  {title: 'Другие задачи', description: 'Сумки, нервы, кости и воспаление', urls: [
+    'knee-bursae.html', 'knee-3d.html?set=vascular', 'bone-marrow.html?from=knee',
+    'bone-lesions.html?from=knee', 'knee-nerves.html', 'knee-arthritis.html',
+  ]},
+];
+const groupedMenu = area === 'brain' ? brainGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : area === 'knee' ? kneeGroups : null;
 const groupedItems = r ? [...new Map([...r.items, ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()] : [];
 const openGroups = new Set();
 

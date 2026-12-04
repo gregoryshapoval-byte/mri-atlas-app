@@ -1003,6 +1003,14 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
+        "title": "Рамп-повреждение на МРТ 1,5 Т",
+        "description": "Сравнение с нормой · видимый дефект · когда оставить подозрение",
+        "url": "knee.html#rampClassification335",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "meniscus335/fig13-a.jpg",
+        "contentKind": "clinical"
+      },
+      {
         "title": "ПКС и ЗКС",
         "description": "Норма, разрывы, костные отрывы и мукоидная дегенерация · 18 МР-кадров",
         "url": "cruciate-ligaments.html",

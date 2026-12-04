@@ -1,6 +1,6 @@
 {
-  "version": "3.93",
-  "versionCode": 293,
+  "version": "3.94",
+  "versionCode": 294,
   "package": "ru.grigory.shoulderatlas.restored",
   "base": {
     "version": "3.80",
@@ -11,6 +11,9 @@
   },
   "certificate_sha256": "cb7d43e1eb8ff4c1eee663e918b5413b70fb9d6f8221790075f83c7e153624fe",
   "overrides": [
+    "knee.html",
+    "meniscus266.js",
+    "foot-mri.html",
     "hip-mri.html",
     "wrist-catalog.js",
     "wrist-clinical.html",
@@ -1313,6 +1316,9 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "knee-ramp.css",
+    "knee-ramp/normal-taneja-1c.webp",
+    "knee-ramp/tear-taneja-13a.webp",
     "orads-console.css",
     "liver-console.css",
     "hip-bursae.js",

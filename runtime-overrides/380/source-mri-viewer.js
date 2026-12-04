@@ -187,7 +187,7 @@ if(moduleName==='shoulder-mri'&&matchingSeries&&params.has('structure')){
  const {showShoulderLandmark}=await import('./shoulder-anatomy.js');
  showShoulderLandmark(panels[0].ann, matchingSeries, panels[0].index, Number(params.get('structure')));
 }
-if((moduleName==='head-ct'||moduleName==='hip-mri'||pelvicAtlas)&&matchingSeries&&params.has('structure')){
+if((moduleName==='head-ct'||moduleName==='hip-mri'||moduleName==='foot-mri'||pelvicAtlas)&&matchingSeries&&params.has('structure')){
  highlightStructure(panels[0],Number(params.get('structure')));
 }
 if(moduleName==='knee-mri')(await import('./knee-tendon-guide264.js')).openKneeTendonGuide(panels[0]);if(moduleName==='perianal-mri'){

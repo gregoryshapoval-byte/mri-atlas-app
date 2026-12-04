@@ -16,6 +16,41 @@ const photoNotes = {
   'heel-pain': 'Ахиллово сухожилие утолщено у пяточного прикрепления, часть волокон прервана. Ретрокальканеальная сумка растянута жидкостью. Видны реактивные изменения пяточного бугра.',
 };
 
+const footSlices = {
+  'ankle-ligaments': {
+    'Латеральные связки': ['541-contraste_dp', 20, 9830, 'передняя и задняя таранно-малоберцовые связки'],
+    'Дистальный межберцовый синдесмоз': ['541-contraste_dp', 8, 1689, 'передняя и задняя нижние межберцовые связки'],
+    'Дельтовидная связка': ['543-contraste_dp', 124, 9827, 'задний таранно-большеберцовый пучок'],
+    'Подошвенная пяточно-ладьевидная связка': ['543-contraste_dp', 119, 1746, 'подошвенная пяточно-ладьевидная связка'],
+  },
+  'ankle-tendons': {
+    'Малоберцовые сухожилия': ['541-contraste_dp', 23, 2357, 'малоберцовые сухожилия и верхний удерживатель'],
+  },
+  'talar-olt': {
+    'Стадии Hepple': ['543-contraste_dp', 124, 1344, 'купол таранной кости'],
+  },
+  'ankle-impingement': {
+    'Задний': ['542-contraste_dp', 70, 1349, 'задний отросток таранной кости'],
+  },
+};
+const specificFootSlices = {
+  'deltoid-superficial-partial': ['541-contraste_dp', 20, 9825, 'поверхностный слой дельтовидной связки'],
+  'deltoid-normal': ['541-contraste_dp', 20, 9825, 'ориентиры слоёв дельтовидной связки'],
+};
+
+function normalLink(topicName, id) {
+  const target = specificFootSlices[id] ?? footSlices[page]?.[topicName];
+  const query = new URLSearchParams({ ankleModule: page, ankleCase: id });
+  if (!target) return link('МР-анатомия', 'foot-mri.html?' + query);
+  const [series, frame, structure, landmark] = target;
+  query.set('series', series);
+  query.set('frame', String(frame));
+  query.set('structure', String(structure));
+  const anchor = link('Срез нормы', 'foot-mri.html?' + query);
+  anchor.setAttribute('aria-label', 'Срез нормы · ' + landmark);
+  return anchor;
+}
+
 function el(tag, text, cls) {
   const node = document.createElement(tag);
   if (text) node.textContent = text;
@@ -188,7 +223,7 @@ function init() {
     if (diagrams.length) nav.append(link('Схема', '#scheme274'));
     nav.append(link('Описание', '#notes274'));
     if (neighbors.length > 1) nav.append(link('Сравнить', '#compare274'));
-    nav.append(link('МР-анатомия', 'foot-mri.html'));
+    nav.append(normalLink(topics[group].label, id));
 
     if (photo) {
       const note = id === 'g10' && page === 'heel-pain' ? photoNotes[page] :
