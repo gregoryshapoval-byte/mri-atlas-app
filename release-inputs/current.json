@@ -1,6 +1,6 @@
 {
-  "version": "3.92",
-  "versionCode": 292,
+  "version": "3.93",
+  "versionCode": 293,
   "package": "ru.grigory.shoulderatlas.restored",
   "base": {
     "version": "3.80",
@@ -1295,7 +1295,17 @@
     "abdomen283.js",
     "navigator252.js",
     "review256.js",
-    "app-tools251.js"
+    "app-tools251.js",
+    "ankle-impingement-data.js",
+    "ankle-impingement.html",
+    "ankle-ligaments/synd-map.svg",
+    "ankle-ligaments-data.js",
+    "ankle-ligaments.html",
+    "ankle-tendons-data.js",
+    "ankle274-data.js",
+    "ankle274.css",
+    "ankle274.js",
+    "foot-mri-anatomy151.json"
   ],
   "generated": [
     "app-version-data.js",
@@ -2493,7 +2503,13 @@
     "occipital-boundaries.json",
     "hindbrain-boundaries.json",
     "deep-white-matter-boundaries.json",
-    "breast-review.css"
+    "breast-review.css",
+    "ankle-console/ligaments-12.jpg",
+    "ankle-console/ligaments-15.jpg",
+    "ankle-console/ligaments-7.jpg",
+    "ankle-console/ligaments-9.jpg",
+    "ankle-console/posterior.jpg",
+    "ankle-console-data.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

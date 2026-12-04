@@ -1761,7 +1761,7 @@ export const regions=[
   {
     "id": "foot",
     "name": "Голеностоп и стопа",
-    "description": "МР-анатомия · голеностопный сустав и стопа",
+    "description": "МР-анатомия и клинические примеры по области повреждения",
     "image": "menu-art/foot.webp",
     "items": [
       {
@@ -1774,15 +1774,15 @@ export const regions=[
       },
       {
         "title": "Связки голеностопа",
-        "description": "ATFL / CFL / PTFL · синдесмоз · дельтовидная · повреждения",
+        "description": "Латеральные связки · синдесмоз · дельтовидная · подошвенная пяточно-ладьевидная",
         "url": "ankle-ligaments.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
-        "thumb": "ankle274/gorbachova-7.jpg",
+        "thumb": "ankle-console/ligaments-7.jpg",
         "contentKind": "clinical"
       },
       {
         "title": "Сухожилия голеностопа",
-        "description": "Ахилл · PB / PL · PTT · разрывы · влагалища · после шва",
+        "description": "Ахиллово, малоберцовые и медиальные сухожилия · разрывы и теносиновит",
         "url": "ankle-tendons.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "ankle274/gorbachova-15.jpg",
@@ -1798,10 +1798,10 @@ export const regions=[
       },
       {
         "title": "Импинджмент голеностопа",
-        "description": "Передние / задние · os trigonum · латеральный конфликт",
+        "description": "Передний и задний импинджмент · латеральный конфликт",
         "url": "ankle-impingement.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
-        "thumb": "ankle274/gorbachova-14.jpg",
+        "thumb": "ankle-console/posterior.jpg",
         "contentKind": "clinical"
       },
       {

@@ -94,7 +94,15 @@ const menuExtras = [
   ['Имитаторы опухолей', 'Абсцесс, демиелинизация, ишемия, кровь и сосуды', 'brain-mimics331.html', 'menu-art/brain.webp'],
   ['Галерея опухолей', 'Опубликованные изображения по типам опухолей', 'brain-tumor-cases.html', 'neuro302/gallery-icon.svg']
 ].map(([title, description, url, thumb]) => ({ title, description, url, thumb, type: 'Клинический модуль' }));
-const groupedMenu = area === 'brain' ? brainGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : null;
+const footGroups = [
+  ...['foot-mri.html', 'ankle-ligaments.html', 'ankle-tendons.html', 'talar-olt.html',
+    'ankle-impingement.html', 'heel-pain.html'].map(url => ({direct: true, urls: [url]})),
+  {title: 'Стопа и смежные задачи', description: 'Нервы, костные изменения и воспаление', urls: [
+    'morton-neuroma.html', 'foot-nerves.html', 'foot-stress.html', 'foot-arthritis.html',
+    'bone-marrow.html?from=foot', 'bone-lesions.html?from=foot',
+  ]},
+];
+const groupedMenu = area === 'brain' ? brainGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : null;
 const groupedItems = r ? [...new Map([...r.items, ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()] : [];
 const openGroups = new Set();
 
