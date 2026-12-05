@@ -1,3 +1,4 @@
+import {skullSpaceIds} from './skull-base-spaces.js';
 import {enableSearchMask,maskGroupParts,searchMaskSelected} from './brain-layer-controls.js';
 import {corticalLobes,limbicCortex} from './gyrus-menu.js';
 
@@ -10,7 +11,6 @@ const aliases = new Map([
  [4491,'3 желудочек|третий желудочек|3ж|iii ж|iiiж'],
  [4492,'4 желудочек|четвертый желудочек|4ж|iv ж|ivж'],
  [1011,'Бродман|Brodmann|BA|БА'],
- [4100,'основание черепа|основание|кавернозный синус|cavernous sinus'],
  [4114,'кавернозный синус|кавернозная пазуха|cavernous sinus|КС'],
  [4336,'ПМА|ACA|передняя мозговая артерия'],
  [4344,'СМА|MCA|CMA|средняя мозговая артерия'],
@@ -164,7 +164,8 @@ export function searchBrain(layer,rawQuery,box,groups){
     viewer.select.value=location.series.id;
     viewer.select.onchange();
    }
-   if(corticalLobe)layer.setFilterEnabled(lobe,true,true);
+   if(skullSpaceIds.has(filter))layer.setFilterEnabled(definition,true,true);
+   else if(corticalLobe)layer.setFilterEnabled(lobe,true,true);
    else if(entry.kind==='маска')enableSearchMask(layer,filter,location.structure,entry.name);
    else layer.active().add(filter);
    if(location.structure!=null)layer.hiddenStructures.delete(location.structure);
@@ -196,6 +197,7 @@ export function searchBrain(layer,rawQuery,box,groups){
    add.setAttribute('aria-label',(enabled?'Включено «':'Добавить «')+entry.name+'» на текущем срезе');
    add.disabled=enabled;
    add.onclick=()=>{
+    if(skullSpaceIds.has(filter)){layer.setFilterEnabled(definition,true,true);return}
     if(corticalLobe){layer.setFilterEnabled(lobe,true,true);return}
     enableSearchMask(layer,filter,location.structure,entry.name);
     layer.syncSwitches();

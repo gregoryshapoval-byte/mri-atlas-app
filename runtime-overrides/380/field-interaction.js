@@ -1,3 +1,4 @@
+import {skullSpaceGroupFor,skullDetailVisible} from './skull-base-spaces.js';
 import {limbicCortex} from './gyrus-menu.js';
 
 export const canCompareFields = series => ['ax', 'cor', 'sag'].includes(series.id);
@@ -77,6 +78,7 @@ function useGyrusOverview(parent, active) {
 }
 
 export function fieldPointVisible(point, frame, filters, active) {
+ if(skullSpaceGroupFor(point.filter)&&!skullDetailVisible(point.filter,active,frame,point.x,point.y))return false;
  const field = filters.find(candidate => candidate.id === point.filter);
  const right = isRight(frame,point.x,point.y);
  const mesialFilter = point.structure === 6760 ? 4441 : point.structure === 6784 ? 4442 : point.filter;
@@ -230,6 +232,7 @@ export function composeFields(layers, data, frame, compare, active, filters, poi
     ? lateralOffset(frame, pixel % frame.width, Math.floor(pixel / frame.width)) : 0;
    const side = sided ? (lateral < -2 ? 1 : lateral >= 2 ? 2 : 0) : 0;
    const right = compare && lateral < 0;
+   if(skullSpaceGroupFor(part)&&!skullDetailVisible(part,active,frame,pixel%frame.width,Math.floor(pixel/frame.width)))continue;
    // The right-side overview uses the reviewed contour. Detailed masks remain on the left.
    const geniculate = geniculateParts.includes(part);
    if (right && overviewDiencephalon && diencephalicParts.has(part) && !geniculate) continue;

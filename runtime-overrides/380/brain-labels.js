@@ -1,3 +1,4 @@
+import {skullSpaceGroups,skullSpaceIds,isSkullSpaceGroup,skullSpaceGroupFor,skullDetailVisible,drawSkullBaseSpaces} from './skull-base-spaces.js';
 import {muscleGroups,headMuscleFilterIds,isHeadMuscleFilter,drawHeadMuscleFields} from './head-muscles.js';
 import {nerveFilterIds,isNerveFilter,drawCranialNerveFields} from './cranial-nerves.js';
 import {arterialPointName,addFieldComparison,canCompareFields,compareFieldSelection,composeFields,fieldCoordinates,fieldPointVisible,rasterFieldSelection} from './field-interaction.js';
@@ -25,7 +26,8 @@ const brainAnatomyGroups = [
  {id:'fluid', name:'Желудочки и цистерны', filters:[4490,1001,1002]},
  {id:'nerves', name:'Черепные нервы', filters:nerveFilterIds},
  {id:'muscles', name:'Мышцы', filters:muscleGroups.map(g=>g.id)},
- {id:'other', name:'Сосуды и основание черепа', filters:[1003,1004,1005,4100]},
+ {id:'skull-base', name:'Пространства основания черепа', filters:skullSpaceGroups.map(g=>g.id)},
+ {id:'other', name:'Сосуды', filters:[1003,1004,1005]},
  {id:'additional', name:'Дополнительно', filters:[1012,1011]},
 ];
 const brainAnatomyDetails = {
@@ -170,6 +172,22 @@ export class AnnotationLayer{
   const ids=[filter.id,...this.filterDescendants(filter.id,overview).map(f=>f.id)];
   const corticalLobe=overview && corticalLobes.includes(filter.id);
   const active=this.active();
+  if(overview && this.data.skullSpaceIds && skullSpaceIds.has(filter.id)){
+   // A single detail is deliberately independent from the comparative parent.
+   if(checked){
+    active.clear();this.maskChoices.clear();this.hiddenStructures.clear();
+    for(const id of ids)active.add(id);
+    this.on=this.masks=this.markers=this.names=true;
+    this.selected=this.fieldSelection=null;
+    this.syncSwitches();
+    const series=this.v.series,has=f=>this.slice(f,series)?.points.some(p=>ids.includes(p.filter));
+    if(!has(series.frames[this.v.index])){
+     const candidates=series.frames.map((f,i)=>has(f)?i:null).filter(i=>i!==null).sort((a,b)=>Math.abs(a-this.v.index)-Math.abs(b-this.v.index));
+     if(candidates.length)this.v.move(candidates[0]);
+    }
+   }else for(const id of ids)active.delete(id);
+   this.filtersUI();this.render();this.search();return;
+  }
   const arterialFields=this.data.arterialFields;
   const arterialField=arterialFields?.fields.find(field=>field.id===filter.id);
   const composite=overview?this.data.maskParts?.[976]?.filter(part=>!part.suppressed).map(part=>part.filter):null;
@@ -292,6 +310,22 @@ export class AnnotationLayer{
    const all=document.createElement('button');all.className='groupOpen';all.textContent='Все мышцы головы и основания';all.onclick=()=>{isolateMuscles(true);revealMuscles(true);this.masks=true;this.setMode('labels');this.controls.close()};
    const note=document.createElement('p');note.className='annotationHint';note.textContent='Сиреневый цвет — область мышцы на нашей T1; ≈ — ориентировочная позиция. Мелкие мышцы, для которых границы не подтверждены, обозначены точками. Сверено с отдельным атласом лица и шеи. Сагиттальная серия односторонняя.';
    box.append(mode,all,note);
+  }
+  if(category?.id==='skull-base' && this.data.skullSpaceIds){
+   const showAll=document.createElement('button');showAll.className='groupOpen';showAll.textContent='Все пространства подробно';
+   showAll.onclick=()=>{
+    const active=this.active();active.clear();this.maskChoices.clear();this.hiddenStructures.clear();
+    for(const id of skullSpaceIds)active.add(id);
+    this.selected=this.fieldSelection=null;this.on=this.masks=this.markers=this.names=true;this.syncSwitches();
+    const series=this.v.series,preferred={ax:90,cor:55,sag:14}[series.id];
+    if(!this.data.skullSpaceFields[series.frames[this.v.index].annotation]?.length && preferred!==undefined)this.v.move(preferred);
+    this.render();this.controls.close();
+   };
+   const note=document.createElement('p');note.className='annotationHint';note.textContent='Справа пациента — общие топографические поля ямок, слева — их отдельные области и отверстия. Выбор отдельной структуры показывает доступные метки с обеих сторон. ≈ и пунктир — ориентировочные границы, не сегментация кости. SAG: только срединные срезы и левая половина.';
+   box.append(showAll,note);
+  }
+  if(isSkullSpaceGroup(parent)&&this.data.skullSpaceIds){
+   const show=document.createElement('button');show.className='groupOpen';show.textContent='Показать область и её части';show.onclick=()=>{this.setFilterEnabled(fs.find(f=>f.id===parent),true,true);this.controls.close()};box.append(show);
   }
   if(category?.id==='hemispheres' && canCompareFields(this.v.series) && this.data.maskParts?.[4500]){
    const button=document.createElement('button');
@@ -439,6 +473,7 @@ export class AnnotationLayer{
     swatch.style.cssText='width:1rem;height:1rem;border-radius:50%;flex:0 0 1rem;margin-inline-end:.5rem';
     swatch.style.backgroundColor='rgb('+color.join(',')+')';
     open.append(swatch);
+   }else if(overview && isSkullSpaceGroup(f.id)){const swatch=document.createElement('span');swatch.style.cssText='width:.8rem;height:.8rem;border-radius:50%;flex:0 0 .8rem;margin-inline-end:.5rem;background:'+f.color;open.append(swatch);
    }else if(overview && isHeadMuscleFilter(f.id)){const swatch=document.createElement('span');swatch.style.cssText='width:.8rem;height:.8rem;border-radius:50%;flex:0 0 .8rem;margin-inline-end:.5rem;background:#CF9BFF';open.append(swatch);
    }else if(overview && isNerveFilter(f.id)){const swatch=document.createElement('span');swatch.style.cssText='width:.8rem;height:.8rem;border-radius:50%;flex:0 0 .8rem;margin-inline-end:.5rem;background:#FFE34B';open.append(swatch);
    }else if(!overview){
@@ -451,13 +486,13 @@ export class AnnotationLayer{
    }
    open.append(title);
    const corticalLobe=overview && corticalLobes.includes(f.id);
-   const detail=!corticalLobe && (children(f.id).length>0 || structures.has(f.id) ||
+   const detail=!corticalLobe && (!skullSpaceIds.has(f.id)||isSkullSpaceGroup(f.id)) && (children(f.id).length>0 || structures.has(f.id) ||
     [4441,4442,1001,1003,1011,1012,1000].includes(f.id) ||
     this.data.ventricularFields?.some(field=>field.id===f.id) || this.data.structureLinks?.[f.id]?.length);
    if(!overview || detail){
     const chevron=document.createElement('span');chevron.className='chevron';chevron.textContent='›';
     open.append(chevron);
-    open.onclick=()=>{this.filterPath.push(f.id);this.filtersUI()};
+    open.onclick=()=>{if(isSkullSpaceGroup(f.id))this.setFilterEnabled(f,true,true);this.filterPath.push(f.id);this.filtersUI()};
    }
    const input=document.createElement('input');input.type='checkbox';input.setAttribute('role','switch');input.setAttribute('aria-label',f.name);const ids=[f.id,...this.filterDescendants(f.id,overview).map(x=>x.id)];
    const compositeParts=overview?this.data.maskParts?.[976]?.filter(part=>!part.suppressed).map(part=>part.filter):null;
@@ -469,7 +504,7 @@ export class AnnotationLayer{
     || (active.has(976)&&compositeParts?.includes(id))).length;
    input.checked=selected===relevantIds.length;input.indeterminate=selected>0&&selected<relevantIds.length;
    input.onchange=()=>this.setFilterEnabled(f,input.checked,overview);
-   if(overview && !detail)open.onclick=()=>this.setFilterEnabled(f,!input.checked,overview);
+   if(overview && !detail)open.onclick=()=>{this.setFilterEnabled(f,skullSpaceGroupFor(f.id)&&active.has(skullSpaceGroupFor(f.id))?true:!input.checked,overview);if(skullSpaceIds.has(f.id))this.controls.close()};
    row.append(open,input);
    box.append(row);
   }
@@ -493,9 +528,10 @@ export class AnnotationLayer{
   this.overlay.replaceChildren();this.overlay.setAttribute('viewBox',`0 0 ${w} ${h}`);this.overlay.hidden=!this.on;this.overlay.style.display=this.on?'block':'none';this.labelPager.hidden=true;drawTraining(this,this.displayedSeries||v.series,f,w,h);if(!this.on){this.popup.hidden=true;this.info.textContent='';return;}
   drawPerianalOrientation(this.overlay,this.data,this.displayedSeries||v.series,f,v,w,h);
   const compare=this.fieldComparison && this.data.interactiveFields && canCompareFields(this.displayedSeries||v.series);const fieldFilters=this.filters();const active=compare?compareFieldSelection(this.active()):this.active(),seen=new Set();const atlasLabels=new Set(this.masks?(a?.points||[]).filter(p=>p.atlasLabel).map(p=>p.structure):[]);
+  if(this.data.skullSpaceFields)drawSkullBaseSpaces(this,f,v,w,h);
   if(this.data.headMuscleFields)drawHeadMuscleFields(this,f,v,w,h);
   if(this.data.cranialNerveFields)drawCranialNerveFields(this,f,v,w,h);
-  const pts=(a?.points||[]).filter(p=>{if(p.nerveTrajectory&&this.names)return false;if(p.structure===6340&&active.has(4917)&&p.filter!==4917)return false;if([6811,6813].includes(p.structure)&&active.has(4901)&&p.filter!==4901)return false;if(p.structure===6342&&active.has(4918)&&p.filter!==4918)return false;if((!active.has(p.filter) && !(p.filter===1004 && this.data.arterialFields && active.has(p.structure))) || this.hiddenStructures.has(p.structure))return false;if(compare&&p.filter>=4600&&p.filter<4800&&!this.active().has(p.filter))return false;if(compare&&p.structure!==this.selected&&!fieldPointVisible(p,f,fieldFilters,active))return false;if(p.filter===1011 && (p.atlasLabel?!this.masks:atlasLabels.has(p.structure)))return false;const key=p.structure+'|'+p.x+'|'+p.y;if(seen.has(key))return false;seen.add(key);return true}).map(p=>paintPoint(p.filter===1004 && this.data.arterialFields
+  const pts=(a?.points||[]).filter(p=>{if(p.nerveTrajectory&&this.names)return false;if(p.structure===6340&&active.has(4917)&&p.filter!==4917)return false;if([6811,6813].includes(p.structure)&&active.has(4901)&&p.filter!==4901)return false;if(p.structure===6342&&active.has(4918)&&p.filter!==4918)return false;if((!active.has(p.filter) && !(p.filter===1004 && this.data.arterialFields && active.has(p.structure))) || this.hiddenStructures.has(p.structure))return false;if(compare&&p.filter>=4600&&p.filter<4800&&!this.active().has(p.filter))return false;if(skullSpaceGroupFor(p.filter)&&!skullDetailVisible(p.filter,active,f,p.x,p.y))return false;if(compare&&p.structure!==this.selected&&!fieldPointVisible(p,f,fieldFilters,active))return false;if(p.filter===1011 && (p.atlasLabel?!this.masks:atlasLabels.has(p.structure)))return false;const key=p.structure+'|'+p.x+'|'+p.y;if(seen.has(key))return false;seen.add(key);return true}).map(p=>paintPoint(p.filter===1004 && this.data.arterialFields
    ? {...p,name:arterialPointName(p,f)} : p,this.filters())),visible=distinctReviewPoints(visiblePoints(pts,f,v,w,h),this.selected);
   visible.push(...drawRegions(this.overlay,(a?.regions||[]).filter(r=>(r.lineMarker?this.markers:this.names&&this.masks)&&this.active().has(r.filter)&&!this.hiddenStructures.has(r.structure)),f,v,w,h,this.selected));
   if(this.lastFrame!==f.annotation){this.lastFrame=f.annotation;this.labelPage=0;this.fieldSelection=null}
