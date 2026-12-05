@@ -129,12 +129,22 @@ body.atlasViewer{height:100dvh;overflow:hidden;background:#000}body.atlasViewer>
 /* Compact direct source-point navigation in the reorganized anatomy groups. */
 .majorPointHeading{font-size:13px;margin:12px 4px 3px;color:inherit;font-weight:700}.individualRow .majorPointJump{flex:1;min-width:0;text-align:left;border:0;padding:5px 4px;background:transparent;color:inherit;white-space:normal}
 
-/* Original pictograms and compact, high-contrast anatomy navigation. */
-.brainLayerMenu .brainMenuGlyph{width:32px;height:32px;flex:0 0 32px;display:block}
-.brainLayerMenu .brainSectionOpen{min-height:48px;padding:6px 9px;gap:9px;border:1px solid #d2dfd7;border-radius:10px;background:#f8fbf9;box-shadow:none;font-weight:600;color:#203a2e}
-.brainLayerMenu .brainSectionOpen span:not(.chevron){min-width:0;white-space:normal;line-height:1.2}
-.brainLayerMenu .brainSectionOpen .chevron{font-size:20px;color:#658377;flex:0 0 auto}
-.brainLayerMenu .brainSectionOpen:active{background:#e5f1eb}
-.brainLayerMenu .compactGroup .brainMenuGlyph{width:27px;height:27px;flex-basis:27px}
-.brainLayerMenu .brainMainFields{display:flex;align-items:center;gap:9px;width:100%;min-height:49px;border-radius:10px;padding:5px 9px;text-align:left;font-weight:700;color:#245947;background:#e6f1eb;border:1px solid #b9d6c5}
-.brainLayerMenu .brainSectionOpen:focus-visible,.brainLayerMenu .brainMainFields:focus-visible{outline:2px solid #27856c;outline-offset:1px}
+
+/* 3D T1 drawer: compact dark navigation with independent section switches. */
+.brainMenuDrawer[open]{display:flex;flex-direction:column;overflow:hidden;color-scheme:dark}
+.brainMenuDrawer .drawerHead,.brainMenuDrawer .drawerTabs{position:static;flex-shrink:0}
+.brainMenuDrawer .drawerBody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.brainLayerMenu .brainMenuGlyph{width:27px;height:27px;flex:0 0 27px;display:block}
+.brainLayerMenu .brainSectionRow{display:flex;align-items:center;min-height:48px;gap:8px;margin:0;padding:2px 0;border-bottom:1px solid var(--line,#30434d)}
+.brainLayerMenu .brainSectionRow .brainSectionOpen{flex:1;width:auto;min-width:0;min-height:44px;margin:0;padding:5px 2px;gap:9px;background:transparent;border:0;border-radius:8px;color:var(--text,#e8eff5);box-shadow:none;font-size:14px;font-weight:600;justify-content:flex-start;text-align:left}
+.brainLayerMenu .brainSectionOpen span:not(.chevron){min-width:0;white-space:normal;line-height:1.25}
+.brainLayerMenu .brainSectionOpen .chevron{font-size:19px;color:var(--accent,#66d8c5);flex:0 0 auto}
+.brainLayerMenu .brainSectionRow:has(input:checked),.brainLayerMenu .brainSectionRow:has(input:indeterminate){background:#20343d;border-radius:8px}
+.brainLayerMenu .brainSectionRow input{flex:0 0 34px}
+.brainLayerMenu .brainMainFields{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;border-radius:9px;padding:6px 8px;text-align:left;font-weight:600;color:var(--text,#e8eff5);background:#233c43;border:1px solid #3a5a60}
+.brainLayerMenu .brainSectionOpen:focus-visible,.brainLayerMenu .brainMainFields:focus-visible{outline:2px solid var(--accent,#66d8c5);outline-offset:1px}
+.brainLayerMenu .brainSelectionHint{font-size:12px;color:var(--muted,#a1b2c0);line-height:1.4;margin:8px 0}
+.brainLayerMenu .filterList>button.groupOpen,.brainLayerMenu .filterList>a.groupOpen{display:flex;align-items:center;width:100%;min-width:0;min-height:42px;white-space:normal;overflow-wrap:anywhere;margin:5px 0;padding:8px 10px;text-align:left;line-height:1.25}
+.brainLayerMenu .filterList>a.groupOpen{border:1px solid var(--line,#30434d);border-radius:9px;color:var(--accent,#66d8c5)}
+.brainLayerMenu .cranialNerveModes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.brainLayerMenu .cranialNerveModes button{min-width:0;white-space:normal;overflow-wrap:anywhere}

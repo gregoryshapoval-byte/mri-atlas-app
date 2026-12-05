@@ -104,6 +104,10 @@ export class AnnotationLayer{
   const body=this.controls.querySelector('.drawerBody'),anatomy=document.createElement('div'),settings=document.createElement('div');anatomy.className='drawerAnatomy';settings.className='drawerSettings';let isSettings=false;for(const el of [...body.children]){if(el.tagName==='H3'&&el.textContent==='Режим просмотра')isSettings=true;(isSettings?settings:anatomy).append(el)}body.append(anatomy,settings);const tabs=document.createElement('div');tabs.className='drawerTabs';tabs.innerHTML='<button data-tab="anatomy">Анатомия</button><button data-tab="settings">Вид и жесты</button>';body.before(tabs);this.switchTab=tab=>{anatomy.hidden=tab!=='anatomy';settings.hidden=tab!=='settings';for(const b of tabs.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.tab===tab)};for(const b of tabs.querySelectorAll('button'))b.onclick=()=>this.switchTab(b.dataset.tab);this.switchTab('anatomy');this.controls.querySelector('.regionOnly').closest('label').hidden=true;
   if(data.searchSeries && this.v.series.module==='brain3dmri'){
    mountBrainLayerControls(this,anatomy);
+   this.controls.classList.add('brainMenuDrawer');
+   this.controls.querySelector('.drawerHead h2').textContent='Анатомия · слои и вид';
+   const hint=document.createElement('p');hint.className='brainSelectionHint';hint.textContent='Название — открыть раздел. Переключатель — включить или убрать его слои. Разделы можно сочетать. Режим точек и полей общий.';
+   anatomy.querySelector('.filterButtons').after(hint);
    this.menuButton.addEventListener('click',()=>{
     refreshBrainLayerControls(this);
     this.search();
@@ -138,7 +142,7 @@ export class AnnotationLayer{
     return;
    }
    this.hiddenStructures.clear();for(const f of this.filters())if(!f.gyrus)this.active().add(f.id);this.filtersUI();this.render()};
-  this.controls.querySelector('.none').onclick=()=>{this.active().clear();this.maskChoices.clear();this.filtersUI();this.render();if(this.activeLayerList)this.search()};
+  this.controls.querySelector('.none').onclick=()=>{this.active().clear();this.maskChoices.clear();this.hiddenStructures.clear();this.filtersUI();this.render();if(this.activeLayerList)this.search()};
   const searchInput=this.controls.querySelector('.search');
   if(this.data.searchSeries)searchInput.placeholder='Найти структуру или маску в 3D T1…';
   searchInput.oninput=()=>this.search();
@@ -196,6 +200,51 @@ export class AnnotationLayer{
  filterDescendants(id,overview){
   return this.filterChildren(id,overview).flatMap(f=>[f,...this.filterDescendants(f.id,overview)]);
  }
+ // Group switches are additive; explicit overview/reset and search focus are separate actions.
+ enableBrainFilters(ids){
+  const active=this.active(),chosen=new Set(ids);
+  const composite=this.data.maskParts?.[976]?.filter(p=>!p.suppressed).map(p=>p.filter)??[];
+  if(!chosen.has(976)&&composite.some(id=>chosen.has(id))&&active.delete(976))for(const id of composite)active.add(id);
+  for(const id of chosen){
+   active.add(id);this.hiddenStructures.delete(800000+id);
+   for(const [structure] of this.structureCache?.get(id)??[])this.hiddenStructures.delete(structure);
+  }
+  if(this.hiddenStructures.size)for(const slice of Object.values(this.data.slices))for(const point of [...(slice.points??[]),...(slice.regions??[])])if(chosen.has(point.filter))this.hiddenStructures.delete(point.structure);
+  for(const [structure,choice] of this.maskChoices)if(chosen.has(choice.filter))this.maskChoices.delete(structure);
+ }
+ disableBrainFilters(ids){
+  const active=this.active(),chosen=new Set(ids);
+  const composite=this.data.maskParts?.[976]?.filter(p=>!p.suppressed).map(p=>p.filter)??[];
+  if(!chosen.has(976)&&composite.some(id=>chosen.has(id))&&active.delete(976))for(const id of composite)active.add(id);
+  if(chosen.has(976))for(const id of composite)active.delete(id);
+  const arterial=this.data.arterialFields?.fields??[];
+  if(!chosen.has(1004)&&arterial.some(f=>chosen.has(f.id))&&active.delete(1004))for(const f of arterial)active.add(f.id);
+  if(chosen.has(1004))for(const f of arterial)active.delete(f.id);
+  for(const id of chosen)active.delete(id);
+  for(const [structure,choice] of this.maskChoices)if(chosen.has(choice.filter))this.maskChoices.delete(structure);
+ }
+ brainCategoryIds(group){
+  // The full cerebral composite (976) contains non-cortical fields too.
+  const roots=[...group.filters,...(group.show??[])].filter(id=>id!==976);
+  const available=new Set(this.filters().map(f=>f.id));
+  return [...new Set([...roots.flatMap(id=>[id,...this.filterDescendants(id,true).map(f=>f.id)]),...(group.subsections??[]).flatMap(id=>this.brainCategoryIds(majorBrainCategory(id)))])].filter(id=>available.has(id));
+ }
+ brainCategoryRow(group){
+  const row=document.createElement('div');row.className='brainSectionRow compactGroup';
+  const open=document.createElement('button');open.className='groupOpen brainSectionOpen';
+  const glyph=makeBrainMenuIcon(group.id);if(glyph)open.append(glyph);
+  const title=document.createElement('span');title.textContent=group.name;open.setAttribute('aria-label',group.name);
+  const arrow=document.createElement('span');arrow.className='chevron';arrow.textContent='›';open.append(title,arrow);
+  open.onclick=()=>{this.filterPath.push(group.id);this.filtersUI();};
+  const ids=this.brainCategoryIds(group);
+  const active=this.active(),composite=this.data.maskParts?.[976]?.filter(p=>!p.suppressed).map(p=>p.filter)??[];
+  const selected=ids.filter(id=>active.has(id)||(active.has(976)&&composite.includes(id))||(active.has(1004)&&this.data.arterialFields?.fields.some(f=>f.id===id))).length;
+  const toggle=document.createElement('input');toggle.type='checkbox';toggle.setAttribute('aria-label','Слои: '+group.name);
+  toggle.checked=ids.length>0&&selected===ids.length;toggle.indeterminate=!toggle.checked&&(selected>0||[...this.maskChoices.values()].some(c=>ids.includes(c.filter)));
+  toggle.disabled=!ids.length;
+  toggle.onchange=()=>{if(toggle.checked){const wasOff=!this.on;this.enableBrainFilters(ids);this.on=this.markers=true;if(wasOff&&!this.names&&!this.masks)this.names=this.masks=true;}else this.disableBrainFilters(ids);this.selected=this.fieldSelection=null;this.syncSwitches();this.filtersUI();this.render();this.search();};
+  row.append(open,toggle);return row;
+ }
  setFilterEnabled(filter,checked,overview,forceWhite=false){
   const ids=[filter.id,...this.filterDescendants(filter.id,overview).map(f=>f.id)];
   const corticalLobe=overview && corticalLobes.includes(filter.id);
@@ -204,34 +253,33 @@ export class AnnotationLayer{
    this.selectMajorBrainSelection(ids,true);this.filtersUI();this.search();return;
   }
   if(overview && this.data.softTissueIds && (newSoftTissueIds.has(filter.id)||this.filterPath.includes('head-soft-tissues')&&softTissueIds.has(filter.id))){
-   if(checked)this.selectHeadSoftTissues(ids,true);else for(const id of ids)active.delete(id);
+   if(checked)this.selectHeadSoftTissues(ids,true);else this.disableBrainFilters(ids);
    this.filtersUI();this.render();this.search();return;
   }
   if(overview && this.data.sellarIds && (newSellarIds.has(filter.id)||this.filterPath.includes('sellar-anatomy')&&sellarIds.has(filter.id))){
-   if(checked)this.selectSellar(ids,true);else for(const id of ids)active.delete(id);
+   if(checked)this.selectSellar(ids,true);else this.disableBrainFilters(ids);
    this.filtersUI();this.render();this.search();return;
   }
   if(overview && this.data.sinonasalIds && sinonasalIds.has(filter.id)){
-   if(checked)this.selectSinonasal(ids,true);else for(const id of ids)active.delete(id);
+   if(checked)this.selectSinonasal(ids,true);else this.disableBrainFilters(ids);
    this.filtersUI();this.render();this.search();return;
   }
   if(overview && this.data.orbitalIds && (newOrbitalIds.has(filter.id)||this.filterPath.includes('orbits')&&orbitalIds.has(filter.id))){
-   if(checked)this.selectOrbits(ids,true);else for(const id of ids)active.delete(id);
+   if(checked)this.selectOrbits(ids,true);else this.disableBrainFilters(ids);
    this.filtersUI();this.render();this.search();return;
   }
   if(overview && this.data.skullBoneIds && (newBoneIds.has(filter.id)||this.filterPath.includes('skull-bones')&&boneIds.has(filter.id))){
-   if(checked)this.selectBones(newBoneIds.has(filter.id)?ids:[5609,...ids],true);else for(const id of ids)active.delete(id);
+   if(checked)this.selectBones(newBoneIds.has(filter.id)?ids:[5609,...ids],true);else this.disableBrainFilters(ids);
    this.filtersUI();this.render();this.search();return;
   }
   if(overview && this.data.meningesIds && meningesIds.has(filter.id)){
-   if(checked){this.selectMeninges(ids,true);}else for(const id of ids)active.delete(id);
+   if(checked){this.selectMeninges(ids,true);}else this.disableBrainFilters(ids);
    this.filtersUI();this.render();this.search();return;
   }
   if(overview && ((this.data.skullSpaceIds && skullSpaceIds.has(filter.id)) || (this.data.whiteMatterIds && whiteMatterIds.has(filter.id) && (forceWhite||whiteMatterMenuOnly.has(filter.id)||this.filterPath.includes('white-matter'))))){
    // A single detail is deliberately independent from the comparative parent.
    if(checked){
-    active.clear();this.maskChoices.clear();this.hiddenStructures.clear();
-    for(const id of ids)active.add(id);
+    this.enableBrainFilters(ids);
     this.on=this.masks=this.markers=this.names=true;
     this.selected=this.fieldSelection=null;
     this.syncSwitches();
@@ -240,7 +288,7 @@ export class AnnotationLayer{
      const candidates=series.frames.map((f,i)=>has(f)?i:null).filter(i=>i!==null).sort((a,b)=>Math.abs(a-this.v.index)-Math.abs(b-this.v.index));
      if(candidates.length)this.v.move(candidates[0]);
     }
-   }else {for(const id of ids)active.delete(id);if(filter.parent===1012)active.delete(1012);}
+   }else {this.disableBrainFilters(ids);if(filter.parent===1012)active.delete(1012);}
    this.filtersUI();this.render();this.search();return;
   }
   const arterialFields=this.data.arterialFields;
@@ -294,12 +342,12 @@ export class AnnotationLayer{
   if(overview)this.search();
  }
  selectMajorBrainSelection(ids,labels){
-  const active=this.active();active.clear();this.maskChoices.clear();this.hiddenStructures.clear();
+  const active=this.active();
   const available=new Set(this.filters().map(f=>f.id));
-  for(const id of ids)if(available.has(id))active.add(id);
+  this.enableBrainFilters(ids.filter(id=>available.has(id)));
   this.selected=this.fieldSelection=null;this.on=this.markers=true;this.names=this.masks=labels;
   if(labels&&[4208,4209,989,4450].some(id=>active.has(id)))this.fieldComparison=this.fieldComparisonOverride=true;
-  const target=majorBrainTarget(this.data,this.v.series,this.v.index,[...active]);
+  const target=majorBrainTarget(this.data,this.v.series,this.v.index,ids);
   if(target){if(target.series!==this.v.series){this.v.select.value=target.series.id;this.v.select.onchange()}if(target.index!==this.v.index)this.v.move(target.index);}
   this.syncSwitches();this.render();
  }
@@ -313,48 +361,42 @@ export class AnnotationLayer{
   this.syncSwitches();this.render();this.controls.close();return true;
  }
  selectHeadSoftTissues(ids,labels){
-  const active=this.active();active.clear();this.maskChoices.clear();this.hiddenStructures.clear();
-  for(const id of ids)active.add(id);
+  this.enableBrainFilters(ids);
   this.selected=this.fieldSelection=null;this.on=this.markers=true;this.names=this.masks=labels;
   const target=softTissueFrame(this.data,this.v.series,this.v.index,ids);
   if(target){if(target.series!==this.v.series){this.v.select.value=target.series.id;this.v.select.onchange()}if(target.index!==this.v.index)this.v.move(target.index);}
   this.syncSwitches();this.render();
  }
  selectSellar(ids,labels){
-  const active=this.active();active.clear();this.maskChoices.clear();this.hiddenStructures.clear();
-  for(const id of ids)active.add(id);
+  this.enableBrainFilters(ids);
   this.selected=this.fieldSelection=null;this.on=this.markers=true;this.names=this.masks=labels;
   const target=sellarFrame(this.data,this.v.series,this.v.index,ids);
   if(target){if(target.series!==this.v.series){this.v.select.value=target.series.id;this.v.select.onchange()}if(target.index!==this.v.index)this.v.move(target.index);}
   this.syncSwitches();this.render();
  }
  selectSinonasal(ids,labels){
-  const active=this.active();active.clear();this.maskChoices.clear();this.hiddenStructures.clear();
-  for(const id of ids)active.add(id);
+  this.enableBrainFilters(ids);
   this.selected=this.fieldSelection=null;this.on=this.markers=true;this.names=this.masks=labels;
   const target=sinonasalFrame(this.data,this.v.series,this.v.index,ids);
   if(target){if(target.series!==this.v.series){this.v.select.value=target.series.id;this.v.select.onchange()}if(target.index!==this.v.index)this.v.move(target.index);}
   this.syncSwitches();this.render();
  }
  selectOrbits(ids,labels){
-  const active=this.active();active.clear();this.maskChoices.clear();this.hiddenStructures.clear();
-  for(const id of ids)active.add(id);
+  this.enableBrainFilters(ids);
   this.selected=this.fieldSelection=null;this.on=this.markers=true;this.names=this.masks=labels;
   const target=orbitFrame(this.data,this.v.series,this.v.index,ids);
   if(target){if(target.series!==this.v.series){this.v.select.value=target.series.id;this.v.select.onchange()}if(target.index!==this.v.index)this.v.move(target.index);}
   this.syncSwitches();this.render();
  }
  selectBones(ids,labels){
-  const active=this.active();active.clear();this.maskChoices.clear();this.hiddenStructures.clear();
-  for(const id of ids)active.add(id);
+  this.enableBrainFilters(ids);
   this.selected=this.fieldSelection=null;this.on=this.markers=true;this.names=this.masks=labels;
   const target=boneFrame(this.data,this.v.series,this.v.index,ids);
   if(target){if(target.series!==this.v.series){this.v.select.value=target.series.id;this.v.select.onchange()}if(target.index!==this.v.index)this.v.move(target.index);}
   this.syncSwitches();this.render();
  }
  selectMeninges(ids,labels){
-  const active=this.active();active.clear();this.maskChoices.clear();this.hiddenStructures.clear();
-  for(const id of ids)active.add(id);
+  this.enableBrainFilters(ids);
   this.selected=this.fieldSelection=null;this.on=this.markers=true;this.names=this.masks=labels;
   const target=nearestMeningealFrame(this.data,this.v.series,this.v.index,ids);
   if(target){if(target.series!==this.v.series){this.v.select.value=target.series.id;this.v.select.onchange()}if(target.index!==this.v.index)this.v.move(target.index);}
@@ -376,11 +418,7 @@ export class AnnotationLayer{
    const overviewIcon=makeBrainMenuIcon('overview');if(overviewIcon)anatomy.append(overviewIcon);
    const overviewTitle=document.createElement('span');overviewTitle.textContent='Основные цветовые поля';anatomy.append(overviewTitle);
    anatomy.onclick=()=>{
-    const active=this.active();
-    active.clear();
-    for(const id of this.data.primaryAnatomyFilters)active.add(id);
-    this.maskChoices.clear();
-    this.hiddenStructures.clear();
+    this.enableBrainFilters(this.data.primaryAnatomyFilters);
     this.on=this.masks=true;
     this.selected=this.fieldSelection=null;
     this.syncSwitches();
@@ -388,26 +426,12 @@ export class AnnotationLayer{
     this.controls.close();
    };
    box.append(anatomy);
-   for(const group of brainAnatomyGroups){
-    const open=document.createElement('button');open.className='groupOpen brainSectionOpen';
-    const glyph=makeBrainMenuIcon(group.id);if(glyph)open.append(glyph);
-    const title=document.createElement('span');title.textContent=group.name;open.setAttribute('aria-label',group.name);
-    const arrow=document.createElement('span');arrow.className='chevron';arrow.textContent='›';
-    open.append(title,arrow);
-    open.onclick=()=>{this.filterPath.push(group.id);this.filtersUI()};
-    box.append(open);
-   }
+   for(const group of brainAnatomyGroups)box.append(this.brainCategoryRow(group));
    return;
   }
   if(overview&&majorBrainCategory(parent)){
    const part=majorBrainCategory(parent);
-   for(const childId of part.subsections??[]){
-    const child=majorBrainCategory(childId),open=document.createElement('button');open.className='groupOpen brainSectionOpen';
-    const glyph=makeBrainMenuIcon(child.id);if(glyph)open.append(glyph);
-    const title=document.createElement('span');title.textContent=child.name;
-    const arrow=document.createElement('span');arrow.className='chevron';arrow.textContent='›';open.append(title,arrow);
-    open.onclick=()=>{this.filterPath.push(childId);this.filtersUI()};box.append(open);
-   }
+   for(const childId of part.subsections??[])box.append(this.brainCategoryRow(majorBrainCategory(childId)));
    if(part.show){
     const mode=document.createElement('div');mode.className='cranialNerveModes';
     const show=document.createElement('button');show.type='button';show.textContent=part.showLabel;show.onclick=()=>{this.selectMajorBrainSelection(part.show,true);this.controls.close()};
@@ -434,23 +458,21 @@ export class AnnotationLayer{
    }
   }
   if(category?.id==='nerves' && this.data.nerveFilterIds){
-   const selectAllNerves=()=>{this.active().clear();this.maskChoices.clear();this.hiddenStructures.clear();for(const id of this.data.nerveFilterIds)this.active().add(id);};
+   const selectAllNerves=()=>this.enableBrainFilters(this.data.nerveFilterIds);
    const revealNerves=()=>{const series=this.v.series,frame=series.frames[this.v.index],active=this.active();if(this.data.cranialNerveFields[frame.annotation]?.some(r=>active.has(r.filter)))return;const preferred={ax:100,cor:79,sag:17}[series.id];if(preferred!==undefined){const target=series.frames[preferred];if(target&&this.data.cranialNerveFields[target.annotation]?.some(r=>active.has(r.filter))){this.v.move(preferred);return;}}const available=series.frames.map((f,i)=>({i,found:this.data.cranialNerveFields[f.annotation]?.some(r=>active.has(r.filter))})).filter(x=>x.found).sort((a,b)=>Math.abs(a.i-this.v.index)-Math.abs(b.i-this.v.index));if(available.length)this.v.move(available[0].i);};
    const mode=document.createElement('div');mode.className='cranialNerveModes';
    for(const [name,kind] of [['Жёлтые поля + подписи','labels'],['Только точки хода','points']]){
     const b=document.createElement('button');b.type='button';b.textContent=name;b.setAttribute('aria-pressed',String(this.on&&(kind==='labels'?this.names&&this.masks:!this.names&&this.markers)&&this.data.nerveFilterIds.some(id=>this.active().has(id))));
-    b.onclick=()=>{const active=this.active();const selected=this.data.nerveFilterIds.filter(id=>active.has(id));if(!selected.length)selectAllNerves();else{active.clear();this.maskChoices.clear();for(const id of selected)active.add(id)}revealNerves();this.masks=true;this.setMode(kind);this.controls.close()};mode.append(b);
+    b.onclick=()=>{const active=this.active();const selected=this.data.nerveFilterIds.filter(id=>active.has(id));if(!selected.length)selectAllNerves();revealNerves();this.masks=true;this.setMode(kind);this.controls.close()};mode.append(b);
    }
    const all=document.createElement('button');all.className='groupOpen';all.textContent='Все нервы, ветви V, хиазма';all.onclick=()=>{selectAllNerves();revealNerves();this.masks=true;this.setMode('labels');this.controls.close()};
    const note=document.createElement('p');note.className='annotationHint';note.textContent='Жёлтые ориентиры с названиями сегментов: все исходные метки, в том числе внечерепные отделы. Хиазма и зрительные тракты — отдельно. Пунктир — ожидаемое положение, не точный контур. Сагиттальная исходная серия содержит одну половину головы; AX и COR — обе стороны.';
    box.append(mode,all,note);
   }
   if(category?.id==='muscles'&&this.data.headMuscleFilterIds){
-   const isolateMuscles=all=>{
+   const enableMuscles=all=>{
     const active=this.active(),selected=all?this.data.headMuscleFilterIds:this.data.headMuscleFilterIds.filter(id=>active.has(id));
-    active.clear();this.maskChoices.clear();
-    for(const id of selected.length?selected:this.data.headMuscleFilterIds)active.add(id);
-    if(all||!selected.length)this.hiddenStructures.clear();
+    this.enableBrainFilters(selected.length?selected:this.data.headMuscleFilterIds);
     for(const g of muscleGroups)if(this.filterChildren(g.id,true).every(f=>active.has(f.id)))active.add(g.id);
    };
    const revealMuscles=(showAll=false)=>{
@@ -464,9 +486,9 @@ export class AnnotationLayer{
    const mode=document.createElement('div');mode.className='cranialNerveModes headMuscleModes';
    for(const [name,kind] of [['Цветные поля + подписи','labels'],['Только точки мышц','points']]){
     const b=document.createElement('button');b.type='button';b.textContent=name;b.setAttribute('aria-pressed',String(this.on&&(kind==='labels'?this.names&&this.masks:!this.names&&this.markers)&&this.data.headMuscleFilterIds.some(id=>this.active().has(id))));
-    b.onclick=()=>{isolateMuscles(false);revealMuscles();this.masks=true;this.setMode(kind);this.controls.close()};mode.append(b);
+    b.onclick=()=>{enableMuscles(false);revealMuscles();this.masks=true;this.setMode(kind);this.controls.close()};mode.append(b);
    }
-   const all=document.createElement('button');all.className='groupOpen';all.textContent='Все мышцы головы и основания';all.onclick=()=>{isolateMuscles(true);revealMuscles(true);this.masks=true;this.setMode('labels');this.controls.close()};
+   const all=document.createElement('button');all.className='groupOpen';all.textContent='Все мышцы головы и основания';all.onclick=()=>{enableMuscles(true);revealMuscles(true);this.masks=true;this.setMode('labels');this.controls.close()};
    const note=document.createElement('p');note.className='annotationHint';note.textContent='Сиреневый цвет — область мышцы на нашей T1; ≈ — ориентировочная позиция. Мелкие мышцы, для которых границы не подтверждены, обозначены точками. Сверено с отдельным атласом лица и шеи. Сагиттальная серия односторонняя.';
    box.append(mode,all,note);
   }
@@ -567,8 +589,7 @@ export class AnnotationLayer{
   if(category?.id==='skull-base' && this.data.skullSpaceIds){
    const showAll=document.createElement('button');showAll.className='groupOpen';showAll.textContent='Все пространства подробно';
    showAll.onclick=()=>{
-    const active=this.active();active.clear();this.maskChoices.clear();this.hiddenStructures.clear();
-    for(const id of skullSpaceIds)active.add(id);
+    this.enableBrainFilters([...skullSpaceIds]);
     this.selected=this.fieldSelection=null;this.on=this.masks=this.markers=this.names=true;this.syncSwitches();
     const series=this.v.series,preferred={ax:90,cor:55,sag:14}[series.id];
     if(!this.data.skullSpaceFields[series.frames[this.v.index].annotation]?.length && preferred!==undefined)this.v.move(preferred);
