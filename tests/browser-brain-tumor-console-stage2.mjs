@@ -10,10 +10,10 @@ try{
  await page.locator('.tumorCaseTools').waitFor();
  assert.equal(await page.locator('#case306').inputValue(),'gbm-genu');
  const shot=page.locator('#gbm-scan .gbm-image');
- const box=await shot.boundingBox();
+ const box=await shot.evaluate(el=>{const r=el.getBoundingClientRect();return {height:r.height,y:r.top+window.scrollY};});
  await page.locator('.tumorFrameNav button[aria-label="Следующий кадр"]').click();
  assert.equal(new URL(page.url()).searchParams.get('panel306'),'2');
- const after=await shot.boundingBox();
+ const after=await shot.evaluate(el=>{const r=el.getBoundingClientRect();return {height:r.height,y:r.top+window.scrollY};});
  assert.equal(after.height,box.height);assert.equal(after.y,box.y);
  await page.locator('.tumorShortcuts a').filter({hasText:'Норма · Колено'}).click();
  await page.locator('.panel .pageCount').first().waitFor();
