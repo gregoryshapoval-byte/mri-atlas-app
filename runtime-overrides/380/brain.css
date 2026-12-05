@@ -128,3 +128,13 @@ body.atlasViewer{height:100dvh;overflow:hidden;background:#000}body.atlasViewer>
 
 /* Compact direct source-point navigation in the reorganized anatomy groups. */
 .majorPointHeading{font-size:13px;margin:12px 4px 3px;color:inherit;font-weight:700}.individualRow .majorPointJump{flex:1;min-width:0;text-align:left;border:0;padding:5px 4px;background:transparent;color:inherit;white-space:normal}
+
+/* Original pictograms and compact, high-contrast anatomy navigation. */
+.brainLayerMenu .brainMenuGlyph{width:32px;height:32px;flex:0 0 32px;display:block}
+.brainLayerMenu .brainSectionOpen{min-height:48px;padding:6px 9px;gap:9px;border:1px solid #d2dfd7;border-radius:10px;background:#f8fbf9;box-shadow:none;font-weight:600;color:#203a2e}
+.brainLayerMenu .brainSectionOpen span:not(.chevron){min-width:0;white-space:normal;line-height:1.2}
+.brainLayerMenu .brainSectionOpen .chevron{font-size:20px;color:#658377;flex:0 0 auto}
+.brainLayerMenu .brainSectionOpen:active{background:#e5f1eb}
+.brainLayerMenu .compactGroup .brainMenuGlyph{width:27px;height:27px;flex-basis:27px}
+.brainLayerMenu .brainMainFields{display:flex;align-items:center;gap:9px;width:100%;min-height:49px;border-radius:10px;padding:5px 9px;text-align:left;font-weight:700;color:#245947;background:#e6f1eb;border:1px solid #b9d6c5}
+.brainLayerMenu .brainSectionOpen:focus-visible,.brainLayerMenu .brainMainFields:focus-visible{outline:2px solid #27856c;outline-offset:1px}

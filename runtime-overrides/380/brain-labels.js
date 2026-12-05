@@ -1,19 +1,21 @@
+import {makeBrainMenuIcon} from './brain-menu-icons.js';
+import {brainRasterPlan,brainRasterOpacity,BrainFieldCache} from './brain-raster-plan.js';
 import {majorBrainCategory,majorBrainPath,majorBrainChildren,majorBrainLabel,majorBrainFilterPath,majorBrainTarget,sourceStructureIds,sourceStructureEntries,groupMajorPoints} from './brain-major-menu.js';
 import {softTissueRoots,softTissueIds,newSoftTissueIds,softTissueGroupFor,softTissueFrame,softTissueDetailVisible,drawHeadSoftTissueFields} from './head-soft-tissue-menu.js';
-import {sellarRoots,sellarIds,newSellarIds,sellarGroupFor,sellarFrame,sellarPointVisible,drawSellarFields,sellarMaskChoices,suppressSellarRaster} from './sellar-anatomy-menu.js';
+import {sellarRoots,sellarIds,newSellarIds,sellarGroupFor,sellarFrame,sellarPointVisible,drawSellarFields} from './sellar-anatomy-menu.js';
 import {sinonasalRoots,sinonasalIds,sinonasalGroupFor,sinonasalFrame,sinonasalPointVisible,drawSinonasalFields} from './sinonasal-menu.js';
-import {orbitalRoots,orbitalGroupFor,newOrbitalIds,orbitalIds,orbitalTopographicIds,orbitFrame,orbitPointVisible,drawOrbitalFields} from './orbits-menu.js';
+import {orbitalRoots,orbitalGroupFor,newOrbitalIds,orbitalIds,orbitFrame,orbitPointVisible,drawOrbitalFields} from './orbits-menu.js';
 import {boneRoots,boneGroups,boneGroupFor,newBoneIds,boneIds,boneFrame,drawBoneFields,boneDetailVisible} from './skull-bones-menu.js';
 import {meningesRoots,meningesIds,nearestMeningealFrame,drawMeningealLines} from './meninges-menu.js';
 import {whiteMatterRoots,whiteMatterIds,whiteMatterMenuOnly,isWhiteMatterRoot,whiteMatterHasMask} from './white-matter-menu.js';
 import {skullSpaceGroups,skullSpaceIds,isSkullSpaceGroup,skullSpaceGroupFor,skullDetailVisible,drawSkullBaseSpaces} from './skull-base-spaces.js';
 import {muscleGroups,headMuscleFilterIds,isHeadMuscleFilter,drawHeadMuscleFields} from './head-muscles.js';
 import {nerveFilterIds,isNerveFilter,drawCranialNerveFields} from './cranial-nerves.js';
-import {arterialPointName,addFieldComparison,canCompareFields,compareFieldSelection,composeFields,fieldCoordinates,fieldPointVisible,rasterFieldSelection} from './field-interaction.js';
-import {mountBrainLayerControls,refreshBrainLayerControls,restoreMaskChoices,scopedRasterMasks} from './brain-layer-controls.js';
+import {arterialPointName,addFieldComparison,canCompareFields,compareFieldSelection,composeFields,fieldCoordinates,fieldPointVisible} from './field-interaction.js';
+import {mountBrainLayerControls,refreshBrainLayerControls,restoreMaskChoices} from './brain-layer-controls.js';
 import {searchBrain} from './brain-search.js';
 import {corticalLobes,corticalLobeDetails,limbicCortex} from './gyrus-menu.js';
-import {drawMaskSubset,setMaskFamily,visibleRasterMasks} from './brain-mask-palette.js';
+import {drawMaskSubset,setMaskFamily} from './brain-mask-palette.js';
 import {numberPlacements} from './segment-numbers.js';
 import {DEFAULT_SLICE_STEP,SLICE_STEPS} from './brain-gestures.js';
 import {drawTraining} from './perianal-training.js';
@@ -83,6 +85,8 @@ export class AnnotationLayer{
    }
   }
   if(data.retiredBrainFilters){
+   const activeBrain=this.enabled.get('brain3dmri');
+   if(activeBrain)for(const [legacy,part] of [[4401,4481],[4402,4482],[4403,4483]])if(activeBrain.has(legacy))activeBrain.add(part);
    for(const id of data.retiredBrainFilters)this.enabled.get('brain3dmri')?.delete(id);
    for(const [id,choice] of this.maskChoices){
     if(data.retiredBrainFilters.includes(choice.filter))this.maskChoices.delete(id);
@@ -368,8 +372,9 @@ export class AnnotationLayer{
   if(parent){const back=document.createElement('button');back.className='groupBack';back.textContent='‹ '+(category?.name||(majorPath?majorBrainLabel(parent,fs.find(f=>f.id===parent)?.name):fs.find(f=>f.id===parent)?.name)||'Анатомия');back.onclick=()=>{this.filterPath.pop();this.filtersUI()};box.append(back)}
   if(overview && !parent){
    const anatomy=document.createElement('button');
-   anatomy.className='groupOpen';
-   anatomy.textContent='Основные цветовые поля';
+   anatomy.className='groupOpen brainMainFields';
+   const overviewIcon=makeBrainMenuIcon('overview');if(overviewIcon)anatomy.append(overviewIcon);
+   const overviewTitle=document.createElement('span');overviewTitle.textContent='Основные цветовые поля';anatomy.append(overviewTitle);
    anatomy.onclick=()=>{
     const active=this.active();
     active.clear();
@@ -385,6 +390,7 @@ export class AnnotationLayer{
    box.append(anatomy);
    for(const group of brainAnatomyGroups){
     const open=document.createElement('button');open.className='groupOpen brainSectionOpen';
+    const glyph=makeBrainMenuIcon(group.id);if(glyph)open.append(glyph);
     const title=document.createElement('span');title.textContent=group.name;open.setAttribute('aria-label',group.name);
     const arrow=document.createElement('span');arrow.className='chevron';arrow.textContent='›';
     open.append(title,arrow);
@@ -397,6 +403,7 @@ export class AnnotationLayer{
    const part=majorBrainCategory(parent);
    for(const childId of part.subsections??[]){
     const child=majorBrainCategory(childId),open=document.createElement('button');open.className='groupOpen brainSectionOpen';
+    const glyph=makeBrainMenuIcon(child.id);if(glyph)open.append(glyph);
     const title=document.createElement('span');title.textContent=child.name;
     const arrow=document.createElement('span');arrow.className='chevron';arrow.textContent='›';open.append(title,arrow);
     open.onclick=()=>{this.filterPath.push(childId);this.filtersUI()};box.append(open);
@@ -711,6 +718,7 @@ export class AnnotationLayer{
   if(!parent && callosum && callosumParts)rows.unshift(callosum);
   for(const f of rows){
    const row=document.createElement('div');row.className='compactGroup';const open=document.createElement('button');open.className='groupOpen';
+   if(overview){const glyph=makeBrainMenuIcon(f.id);if(glyph)open.append(glyph);}
    const arterialField=arterialFields?.fields.find(field=>field.id===f.id);
    const color=parent===callosum?.id?callosumParts?.find(part=>part.filter===f.id)?.colors[0]
     : this.data.ventricularFields?.find(field=>field.id===f.id)?.color ?? arterialField?.color;
@@ -858,42 +866,25 @@ export class AnnotationLayer{
   }
   const interactive=this.data.interactiveFields && !f.crop;
   const compare=interactive && this.fieldComparison && canCompareFields(series);
-  const active=new Set(this.active());
-  const rasterActive=interactive?rasterFieldSelection(active,compare):active;
-  // In the bone menu shared skull-base landmarks are points, never the adjacent soft-tissue/topographic fields.
-  if(this.data.skullBoneIds && [...active].some(id=>newBoneIds.has(id)))for(const id of boneIds)if(!newBoneIds.has(id))rasterActive.delete(id);
-  if(this.data.orbitalIds && [...active].some(id=>newOrbitalIds.has(id)))for(const id of orbitalTopographicIds)rasterActive.delete(id);
-  const frameMaskParts=this.data.maskParts;
-  if(this.data.softTissueIds&&active.has(6103)&&active.has(6140)){rasterActive.delete(4306);rasterActive.delete(4311);}
-  if(this.data.sellarIds)suppressSellarRaster(active,rasterActive);
-  const maskChoices=this.data.sellarIds?sellarMaskChoices(active,this.maskChoices):this.maskChoices;
-  const hidden=this.hiddenStructures;
-  const showMasks=this.on&&(this.names||this.data.masksInPoints)&&this.masks;
-  const masksFor=(slice)=>{
-   if(!showMasks)return [];
-   const frameMasks=slice?.masks??[];
-   const scoped=interactive?scopedRasterMasks(frameMasks,active,maskChoices):frameMasks;
-   const maskSources=scoped.some(mask=>mask.onlyStructures)?new Set(rasterActive):rasterActive;
-   if(maskSources!==rasterActive)for(const mask of scoped)if(mask.onlyStructures)maskSources.add(mask.filter);
-   const visible=scoped.filter(m=>(!m.structure||!hidden.has(m.structure))&&(!m.alternateFilter||!active.has(m.alternateFilter)));
-   return visibleRasterMasks(visible,maskSources,frameMaskParts,hidden);
-  };
+  const {active,forSlice:masksFor}=brainRasterPlan(this.data,this.active(),{interactive,compare,showMasks:this.on&&(this.names||this.data.masksInPoints)&&this.masks,maskChoices:this.maskChoices,hidden:this.hiddenStructures});
   const masks=masksFor(a);
   const fieldKey=interactive&&masks.length?[...active].sort((a,b)=>a-b).join(',')+'|':'';
   const key=fieldKey+(compare?'compare|':'')+f.src+(f.crop?'|crop:'+f.crop.join(','):'')+'|'+masks.map(m=>(m.cacheKey||m.src)+(m.onlyStructures?':'+[...m.onlyStructures].join(','):'')).join('|');
   if(key===this.rasterKey){this.frameLoader.version++;this.displayedFrame=f;this.displayedSeries=series;v.nodalFrameChanged?.();this.transform();refreshBrainLayerControls(this);return}
   const index=v.index,previous=series===this.displayedSeries?this.displayedIndex:index;
   const direction=index<previous?-1:1;
-  this.frameLoader.run(()=>Promise.all([decodedImage(f.src),...masks.map(m=>decodedImage(m.src))]),images=>{
+  const cache=interactive&&this.data.searchSeries?(this.brainFieldCache??=new BrainFieldCache()):null;
+  const cached=cache?.get(key);
+  this.frameLoader.run(()=>Promise.all([decodedImage(f.src),...(cached?[]:masks.map(m=>decodedImage(m.src)))]),images=>{
    if(v.series!==series || v.series.frames[v.index]!==f)return;
    const layers=images.slice(1).map((image,i)=>{
     const mask=masks[i];
-    const opacity=mask.filter===976 && this.data.maskParts ? .85
-      : ((mask.filter>=4111 && mask.filter<=4117 || mask.filter>=4301 && mask.filter<=4318 || mask.filter===4499 || mask.structure && [1001,1356].includes(mask.filter)) ? .70 : (this.data.maskOpacity??.4));
+    const opacity=brainRasterOpacity(mask,this.data);
     const layer=mask.parts ? drawMaskSubset(image,{...mask,asPixels:interactive,strictPalette:interactive && mask.filter===976}) : (this.data.maskTransform?.(image,a)||image);
     return {mask,image:layer,opacity};
    });
-   const fields=interactive && layers.length?composeFields(layers,this.data,f,compare,active,this.filters(),a?.points||[]):null;
+   const fields=cached||(interactive && layers.length?composeFields(layers,this.data,f,compare,active,this.filters(),a?.points||[]):null);
+   if(!cached)cache?.set(key,fields);
    const ctx=this.scene.getContext('2d');
    ctx.setTransform(2,0,0,2,0,0);
    ctx.clearRect(0,0,this.scene.width/2,this.scene.height/2);

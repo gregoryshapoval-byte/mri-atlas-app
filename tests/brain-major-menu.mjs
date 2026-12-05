@@ -12,8 +12,10 @@ class Element{
  get childElementCount(){return this.children.length;}
  append(...children){this.children.push(...children);}replaceChildren(...children){this.children=children;}setAttribute(k,v){this.attributes[k]=v;}
 }
-globalThis.document={body:{dataset:{}},createElement:t=>new Element(t),createTextNode:t=>({textContent:t})};
+globalThis.document={body:{dataset:{}},createElement:t=>new Element(t),createElementNS:(ns,t)=>new Element(t),createTextNode:t=>({textContent:t})};
 const {AnnotationLayer}=await local('brain-labels.js');
+const {brainMenuIconSpec}=await local('brain-menu-icons.js');
+const {BrainFieldCache}=await local('brain-raster-plan.js');
 const {sectionPath,searchBrain}=await local('brain-search.js');
 const {majorBrainSections,majorBrainCategories,majorBrainCategory,majorBrainChildren,majorBrainFilterPath,majorBrainTarget,sourceStructureEntries,duplicateCaudateMenuIds,groupMajorPoints}=await local('brain-major-menu.js');
 const {withWhiteMatterMenu}=await local('white-matter-menu.js');
@@ -76,6 +78,13 @@ Object.assign(layer,{data,filterPath:[],hiddenStructures:new Set(),maskChoices:n
 function walk(el){return [el,...(el.children??[]).flatMap(walk)];}
 const button=(label,container=box)=>walk(container).find(e=>e.tagName==='button'&&(e.textContent.replace(/›$/,'')===label||e.attributes?.['aria-label']===label));
 layer.filtersUI();
+const icons=walk(box).filter(e=>e.tagName==='svg'&&e.attributes['data-icon']);
+assert.equal(icons.length,18);assert.equal(new Set(icons.map(e=>e.attributes['data-icon'])).size,18);
+for(const icon of icons){assert.equal(icon.attributes['aria-hidden'],'true');assert.ok(icon.children.length>=3);}
+for(const id of [4202,4203,4204,4205,4206,4207,5300,5301,5302,5303,6000,6001,6002,6003,4901])assert.ok(brainMenuIconSpec(id));
+const cache=new BrainFieldCache(4);
+for(let i=0;i<4;i++)cache.set(i,{i});
+assert.equal(cache.get(0).i,0);cache.set(4,{i:4});assert.equal(cache.get(1),undefined);assert.equal(cache.get(0).i,0);assert.equal(cache.items.size,4);
 for(const name of ['Глубокие структуры','Ствол головного мозга','Мозжечок','Сосуды'])assert.ok(button(name),name);
 assert.ok(!button('Ствол и мозжечок'));
 button('Глубокие структуры').onclick();assert.ok(button('Базальные ядра и ограда'));assert.ok(button('Промежуточный мозг'));assert.ok(button('Гиппокамп и миндалевидное тело'));
