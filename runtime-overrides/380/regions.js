@@ -37,6 +37,15 @@ const brainGroups = [
   ]}
 ];
 const brainIcons = {
+ // Decorative line pictograms, not simplified diagnostic MR images.
+ 'brain-header':['#7db7ff','<path d="M24 7C18 2 9 6 8 13c-5 3-6 11-2 15-1 8 5 14 12 13 3 2 6 0 6-4 0 4 3 6 6 4 7 1 13-5 12-13 4-4 3-12-2-15-1-7-10-11-16-6zM24 7v30M9 14c4-1 7 1 8 5m-11 9c4-3 8-3 11 0m-1 11c-2-5 0-9 5-10m-4-19c-1 4 1 6 4 7M39 14c-4-1-7 1-8 5m11 9c-4-3-8-3-11 0m1 11c2-5 0-9-5-10m4-19c1 4-1 6-4 7"/>'],
+ 'tumor-primary':['#f2a6bd','<path d="M24 8c-9-4-17 3-16 12-4 6 0 15 7 18 4 2 7 2 9-1 2 3 5 3 9 1 7-3 11-12 7-18 1-9-7-16-16-12zM24 8v12m0 13v4"/><circle cx="29" cy="26" r="7"/><circle cx="29" cy="26" r="2.7" fill="currentColor"/>'],
+ 'tumor-metastases':['#ff9990','<path d="M24 7C15 3 7 10 8 18c-5 6-1 15 5 18 3 5 7 6 11 2 4 4 8 3 11-2 6-3 10-12 5-18 1-8-7-15-16-11zM24 7v31"/><circle cx="15" cy="18" r="3.7"/><circle cx="32" cy="15" r="3"/><circle cx="32" cy="30" r="4.5"/><circle cx="16" cy="32" r="2.2" fill="currentColor"/>'],
+ 'tumor-followup':['#8bd9c5','<path d="M35 13a16 16 0 1 0 4 17M35 6v8h-8"/><circle cx="23" cy="24" r="10"/><path d="M23 18v6l4 3m-9-3h2"/>'],
+ 'tumor-mimics':['#f5cb75','<circle cx="16" cy="20" r="10"/><circle cx="16" cy="20" r="4"/><circle cx="33" cy="26" r="8" stroke-dasharray="3 3"/><path d="m39 32 6 6M23 13l4-4"/>'],
+ 'tumor-gallery':['#64d9c4','<rect x="8" y="8" width="14" height="14" rx="3"/><rect x="26" y="8" width="14" height="14" rx="3"/><rect x="8" y="26" width="14" height="14" rx="3"/><rect x="26" y="26" width="14" height="14" rx="3"/><circle cx="15" cy="15" r="3"/><path d="m29 19 4-6 4 6M12 35l6-6m12 5h6"/>'],
+ 'tumor-adult':['#c4a7f7','<circle cx="24" cy="24" r="6"/><circle cx="24" cy="9" r="4"/><circle cx="39" cy="20" r="4"/><circle cx="33" cy="37" r="4"/><circle cx="15" cy="37" r="4"/><circle cx="9" cy="20" r="4"/><path d="M24 13v5m11 3-5 1m0 7 2 4m-14-4-2 4m-3-12 5 1"/>'],
+ 'tumor-other':['#8dc9ff','<path d="M24 7v10m0 0c-6-7-14-7-15 1 0 6 7 8 15 10 8-2 15-4 15-10-1-8-9-8-15-1zM24 28v13M24 35l-8 5m8-5 8 5"/><circle cx="17" cy="19" r="3" fill="currentColor"/><circle cx="32" cy="19" r="2.7"/>'],
  navigator:['#64d9c4','<circle cx="22" cy="22" r="13"/><path d="m18 29 3-9 9-3-3 9z"/><path d="m32 32 8 8"/>'],
  anatomy:['#7db7ff','<path d="M24 10c-8-7-17 1-15 9-6 5-4 13 2 15 0 7 9 10 13 4 4 6 13 3 13-4 6-2 8-10 2-15 2-8-7-16-15-9zM24 10v28M14 17l5 4-4 6m19-10-5 4 4 6"/>'],
  tumor:['#f2a6bd','<path d="M12 36C3 24 11 9 24 9s21 15 12 27"/><circle cx="28" cy="25" r="8"/><circle cx="28" cy="25" r="3" fill="currentColor"/>'],
@@ -49,6 +58,15 @@ const brainIcons = {
  hypoxia:['#b6b2ff','<circle cx="24" cy="24" r="16"/><path d="M15 24h18M24 15v18"/>'],
  reference:['#a5bbc9','<rect x="9" y="9" width="22" height="27" rx="3"/><path d="M16 15h9m-9 6h9m-9 6h9m12-10h3v23H16v-2"/>']
 };
+const tumorMenuIcons = new Map([
+ ['brain-tumors.html','tumor-primary'],
+ ['brain-metastases-module.html','tumor-metastases'],
+ ['after-treatment.html','tumor-followup'],
+ ['brain-mimics331.html','tumor-mimics'],
+ ['brain-tumor-cases.html','tumor-gallery'],
+ ['brain-clinical299.html#tumor-adult','tumor-adult'],
+ ['brain-clinical299.html#tumor-other','tumor-other']
+]);
 function brainIcon(key) {
   const [color,drawing] = brainIcons[key];
   return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="12" fill="#101d2b"/><g color="'+color+'" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</g></svg>');
@@ -151,7 +169,8 @@ function brainRow(tag, {title, description, thumb, url}) {
       area === 'female-pelvis' ? withFemalePelvisOrigin(url) : url;
   }
   const icon = document.createElement('img');
-  icon.src = thumb;
+  const tumorIcon = area === 'brain' ? tumorMenuIcons.get(url) : undefined;
+  icon.src = tumorIcon ? brainIcon(tumorIcon) : thumb;
   icon.alt = '';
   icon.loading = 'lazy';
   const text = document.createElement('span');
@@ -211,7 +230,7 @@ function renderGroupedMenu() {
   host.append(...results.filter(item => !groupedUrls.has(item.url)).map(item => brainRow('a', item)));
 }
 function render(){host.replaceChildren();if(groupedMenu){renderGroupedMenu();return}const items=r.items.filter(i=>matches(i,search.value));count.textContent=items.length+' / '+r.items.length;empty.hidden=!!items.length;for(const g of groupItems(items)){const section=document.createElement('section');section.className='moduleGroup';section.dataset.group=g.id;const h=document.createElement('h2');h.className='moduleGroupTitle';h.textContent=g.title;const n=document.createElement('span');n.textContent=g.items.length;h.append(n);const d=document.createElement('p');d.className='moduleGroupDescription';d.textContent=g.description;const grid=document.createElement('div');grid.className='sectionCards';grid.append(...g.items.map(card));section.append(h,d,grid);host.append(section)}}
-if(r){document.title=r.name+' · MRIAtlas';document.querySelector('#regionImage').src=r.image;search.addEventListener('input',()=>{saveBrainMenu();render()});render()}else{document.querySelector('#regionImage').hidden=true;search.parentElement.hidden=true;count.textContent='0';empty.hidden=true}
+if(r){document.title=r.name+' · MRIAtlas';document.querySelector('#regionImage').src=area==='brain'?brainIcon('brain-header'):r.image;search.addEventListener('input',()=>{saveBrainMenu();render()});render()}else{document.querySelector('#regionImage').hidden=true;search.parentElement.hidden=true;count.textContent='0';empty.hidden=true}
 
 if(r?.id==='shoulder'){const entry=photoEntry268();search.closest('label').before(entry);}
 
