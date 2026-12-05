@@ -1,6 +1,7 @@
 // T1 cranial nerve atlas. The original labels are landmarks, not segmentations.
 // No nerve is extrapolated into unmarked slices or an absent sagittal hemisphere.
 import {projectPoint} from './brain-screen-labels.js';
+import {sellarDetailVisible} from './sellar-anatomy-menu.js';
 
 export const nerveColor = '#FFE34B';
 export const nerveDefinitions = [
@@ -228,7 +229,7 @@ export function drawCranialNerveFields(layer,frame,view,w,h){
  const active=layer.active(),ns='http://www.w3.org/2000/svg';
  const sx=400/frame.width*Math.min(w/700,h/760)*view.zoom;
  for(const r of regions){
-  if(!active.has(r.filter)||layer.hiddenStructures.has(r.structure))continue;
+  if(!active.has(r.filter)||layer.hiddenStructures.has(r.structure)||!sellarDetailVisible(r.filter,r.center[0],r.center[1],frame,active))continue;
   const coords=(r.points??[r.center]).map(([x,y])=>projectPoint({x,y},frame,view,w,h));
   if(!coords.some(p=>p.sx>=0&&p.sx<=w&&p.sy>=0&&p.sy<=h))continue;
   const tag=r.points?'polyline':'circle';

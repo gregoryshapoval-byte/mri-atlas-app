@@ -1,3 +1,4 @@
+import {newSellarIds,sellarGroupFor,sellarSearchReplaced} from './sellar-anatomy-menu.js';
 import {sinonasalIds,sinonasalGroupFor} from './sinonasal-menu.js';
 import {newOrbitalIds,orbitalGroupFor} from './orbits-menu.js';
 import {newBoneIds,boneGroupFor} from './skull-bones-menu.js';
@@ -56,7 +57,7 @@ function buildIndex(layer,groups){
  const seriesById=new Map(data.searchSeries.map(series=>[series.id,series]));
  for(const filter of filters.values()){
   const path=sectionPath(filter.id,filters,groups);
-  if(path && !filter.gyrus && !meningesIds.has(filter.id) && (!newBoneIds.has(filter.id)||boneGroupFor(filter.id)) && (!newOrbitalIds.has(filter.id)||orbitalGroupFor(filter.id)) && (!sinonasalIds.has(filter.id)||sinonasalGroupFor(filter.id)) && (path.length===2 || filter.maskOnly)){
+  if(path && !filter.gyrus && !meningesIds.has(filter.id) && (!newBoneIds.has(filter.id)||boneGroupFor(filter.id)) && (!newOrbitalIds.has(filter.id)||orbitalGroupFor(filter.id)) && (!sinonasalIds.has(filter.id)||sinonasalGroupFor(filter.id)) && (!newSellarIds.has(filter.id)||sellarGroupFor(filter.id)) && (path.length===2 || filter.maskOnly)){
    add('раздел',filter.id,filter.name,filter.id,{path:corticalLobes.includes(filter.id)?path.slice(0,1):path});
   }
  }
@@ -105,6 +106,7 @@ function buildIndex(layer,groups){
    add('маска',id,filters.get(id)?.name,id,{series,index});
   }
   for(const point of slice?.points??[]){
+   if(data.sellarIds&&!point.sellar&&sellarSearchReplaced.has(point.structure))continue;
    add('точка',point.structure,point.name,point.filter,
     {series,index,structure:point.structure,filter:point.filter,atlasLabel:point.atlasLabel},
     point.filter===1011?brodmannAlias(point.name):'');
@@ -171,7 +173,7 @@ export function searchBrain(layer,rawQuery,box,groups){
     viewer.select.onchange();
    }
    if(whiteMatterIds.has(filter))layer.setFilterEnabled(definition,true,true,true);
-   else if(skullSpaceIds.has(filter)||meningesIds.has(filter)||newBoneIds.has(filter)||newOrbitalIds.has(filter)||sinonasalIds.has(filter))layer.setFilterEnabled(definition,true,true);
+   else if(skullSpaceIds.has(filter)||meningesIds.has(filter)||newBoneIds.has(filter)||newOrbitalIds.has(filter)||sinonasalIds.has(filter)||newSellarIds.has(filter))layer.setFilterEnabled(definition,true,true);
    else if(corticalLobe)layer.setFilterEnabled(lobe,true,true);
    else if(entry.kind==='маска')enableSearchMask(layer,filter,location.structure,entry.name);
    else layer.active().add(filter);
