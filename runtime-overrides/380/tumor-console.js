@@ -173,5 +173,5 @@ export function appendTumorScheme(parent,page,condition,entry){
  else if(page==='brain-metastases'&&condition==='ventricle'&&entry&&!/^(met-8-|exp34-iv-met)/.test(entry.id))row=null;
  if(!row)return false;
  const figure=e('figure'),img=e('img');img.src='tumor-schemes/'+row[0];img.alt=row[1];img.loading='lazy';
- img.style.maxWidth='100%';figure.append(img,e('figcaption',row[1]));parent.append(figure);return true;
+ img.width=420;img.height=row[0].startsWith('gbm-')?310:290;img.style.maxWidth='100%';img.style.height='auto';figure.append(img,e('figcaption',row[1]));parent.append(figure);return true;
 }

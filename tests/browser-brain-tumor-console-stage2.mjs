@@ -29,7 +29,10 @@ try{
  assert.equal(await page.locator('#case306').inputValue(),'met-2-series');
  assert.match(await page.locator('.tumorFrameNav span').innerText(),/1 \/ 6/);
  await page.locator('.tumorCaseTools button').filter({hasText:'Схема'}).click();
- assert.ok(await page.locator('.tumorCaseStudy img[src$="met-posterior.svg"]').isVisible());
+ const posterior=page.locator('.tumorCaseStudy img[src$="met-posterior.svg"]');
+ await posterior.waitFor({state:'visible'});
+ await posterior.evaluate(img=>img.decode());
+ assert.ok(await posterior.evaluate(img=>img.naturalWidth>0));
  await page.goto(base+'/brain-mimics331.html?condition306=abscess');
  await page.locator('.tumorCaseTools').waitFor();
  await page.locator('.tumorShortcuts button').filter({hasText:'Сравнение'}).click();
