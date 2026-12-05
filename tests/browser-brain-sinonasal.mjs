@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+const pw=await import(process.env.PLAYWRIGHT_IMPORT||'playwright');const chromium=pw.chromium??pw.default.chromium;
+const root=path.resolve('build/runtime-assets');
+const mime={'.js':'text/javascript','.css':'text/css','.html':'text/html','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.json':'application/json'};
+const server=http.createServer((req,res)=>{try{const f=path.join(root,decodeURIComponent(new URL(req.url,'http://local').pathname));res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.end(fs.readFileSync(f));}catch{res.statusCode=404;res.end();}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
+const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),args:['--no-sandbox']});
+const errors=[];
+try {
+ const page=await browser.newPage({viewport:{width:393,height:852}});
+ page.on('pageerror',e=>errors.push(String(e)));
+ await page.goto(base+'/brain.html?series=cor');
+ await page.waitForSelector('.panel .anatomyScene');
+ const panel=page.locator('.panel').first();
+ const open=async()=>{await panel.locator('[aria-haspopup=dialog]').click();await panel.getByRole('button',{name:'Пазухи и полость носа',exact:true}).click()};
+ await open();await panel.getByRole('button',{name:'Показать все пазухи и полость носа',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelectorAll('.sinonasalField').length>=2);
+ assert.equal(await panel.locator('.slice').inputValue(),'20');
+ await open();await panel.getByRole('button',{name:'Только точки',exact:true}).click();
+ await page.waitForFunction(()=>!document.querySelector('.sinonasalField'));
+ await open();await panel.getByRole('button',{name:'Околоносовые пазухи',exact:true}).click();
+ await panel.getByRole('button',{name:'Верхнечелюстная (гайморова) пазуха',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelectorAll('.sinonasalField[data-filter="5911"]').length===2);
+ assert.equal(await panel.locator('.sinonasalField').count(),2);
+ await panel.locator('.next').click();await page.waitForFunction(()=>document.querySelector('.slice').value==='21');
+ await panel.locator('[aria-haspopup=dialog]').click();
+ const search=panel.locator('.search');await search.fill('клиновидная пазуха');
+ await panel.locator('.searchResults button').first().click();
+ await page.waitForFunction(()=>document.querySelector('.sinonasalField[data-filter="5912"]'));
+ assert.equal(await panel.locator('.sinonasalField[data-filter="5911"]').count(),0);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+ assert.deepEqual(errors,[]);
+ console.log('PASS sinonasal mobile browser: group, dots, individual bilateral field, scroll, search.');
+} finally {await browser.close();server.close();}
