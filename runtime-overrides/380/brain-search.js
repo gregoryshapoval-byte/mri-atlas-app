@@ -1,3 +1,4 @@
+import {newBoneIds,boneGroupFor} from './skull-bones-menu.js';
 import {meningesIds} from './meninges-menu.js';
 import {whiteMatterIds} from './white-matter-menu.js';
 import {skullSpaceIds} from './skull-base-spaces.js';
@@ -53,7 +54,7 @@ function buildIndex(layer,groups){
  const seriesById=new Map(data.searchSeries.map(series=>[series.id,series]));
  for(const filter of filters.values()){
   const path=sectionPath(filter.id,filters,groups);
-  if(path && !filter.gyrus && !meningesIds.has(filter.id) && (path.length===2 || filter.maskOnly)){
+  if(path && !filter.gyrus && !meningesIds.has(filter.id) && (!newBoneIds.has(filter.id)||boneGroupFor(filter.id)) && (path.length===2 || filter.maskOnly)){
    add('раздел',filter.id,filter.name,filter.id,{path:corticalLobes.includes(filter.id)?path.slice(0,1):path});
   }
  }
@@ -168,7 +169,7 @@ export function searchBrain(layer,rawQuery,box,groups){
     viewer.select.onchange();
    }
    if(whiteMatterIds.has(filter))layer.setFilterEnabled(definition,true,true,true);
-   else if(skullSpaceIds.has(filter)||meningesIds.has(filter))layer.setFilterEnabled(definition,true,true);
+   else if(skullSpaceIds.has(filter)||meningesIds.has(filter)||newBoneIds.has(filter))layer.setFilterEnabled(definition,true,true);
    else if(corticalLobe)layer.setFilterEnabled(lobe,true,true);
    else if(entry.kind==='маска')enableSearchMask(layer,filter,location.structure,entry.name);
    else layer.active().add(filter);
