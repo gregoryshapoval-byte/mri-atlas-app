@@ -54,6 +54,10 @@ jobs:
           python3 tools/restore_signing_key.py
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;35.0.0'
           APKSIGNER_JAR="$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" bash build-apk.sh --prepared
+      - name: Install signed update from 3.95 on Android emulator
+        timeout-minutes: 15
+        run: |
+          bash tools/check_android_upgrade.sh "build/MRIAtlas-${ATLAS_VERSION}.apk" "$(python3 -c 'import json; print(json.load(open("release-inputs/current.json"))["versionCode"])')"
       - name: Publish APK only and verify download
         run: |
           tag="atlas-${ATLAS_VERSION}"
@@ -74,5 +78,7 @@ jobs:
           path: |
             build/current-verification.json
             build/browser-current345.json
+            build/upgrade-check/*.txt
+            build/upgrade-check/*.log
           if-no-files-found: ignore
           retention-days: 7

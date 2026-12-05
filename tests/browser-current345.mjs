@@ -710,7 +710,7 @@ try{
   await comparison.getByRole('link',{name:'Все три плоскости',exact:true}).last().click();
   await page.locator('#n306-case-vii-deformity').waitFor();
   await page.goto(origin+'/assets/brain-oncology247.html');
-  const diffusionButton=page.getByRole('button',{name:'Яркий очаг на DWI'});
+  const diffusionButton=page.locator('#openDiffusion327');
   await diffusionButton.click();
   const diffusion=page.getByRole('dialog',{name:'DWI и ADC на реальных снимках'});
   await diffusion.waitFor();
@@ -745,7 +745,9 @@ try{
   await example.waitFor();
   assert.match(await example.textContent(),/Совпадает по разметке случая: .*DWI \/ ИКД/);
   await page.goto(origin+'/assets/region.html?area=brain');
-  await page.locator('a[href="neurofibromatosis.html"]').first().click();
+  const nfRoute=page.locator('a[href="neurofibromatosis.html"]').first();
+  if(!await nfRoute.isVisible())await page.locator('#cards > details').filter({has: nfRoute}).locator('summary').click();
+  await nfRoute.click();
   const gallery=page.locator('#case-grid');
   assert.equal(await gallery.locator('article:visible').count(),7);
   await page.getByRole('button',{name:'NF2',exact:true}).click();

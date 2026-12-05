@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Test the signed release as an in-place update from the user's last installed version.
+set -euo pipefail
+candidate="${1:?signed APK path required}"
+expected="${2:?expected version code required}"
+sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+test -n "$sdk"
+sdkmanager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+avdmanager="$sdk/cmdline-tools/latest/bin/avdmanager"
+adb="$sdk/platform-tools/adb"
+emulator="$sdk/emulator/emulator"
+buildtools="$sdk/build-tools/35.0.0"
+package=ru.grigory.shoulderatlas.restored
+mkdir -p build/upgrade-check
+gh release download atlas-3.95 --pattern 'MRIAtlas-3.95.apk' --dir build/upgrade-check
+previous=build/upgrade-check/MRIAtlas-3.95.apk
+# Compare the actual files, not just the version manifest.
+for file in "$previous" "$candidate"; do
+  "$buildtools/apksigner" verify --verbose --print-certs "$file" > "build/upgrade-check/$(basename "$file").signature.txt"
+  "$buildtools/aapt" dump badging "$file" > "build/upgrade-check/$(basename "$file").badging.txt"
+done
+oldCert=$(grep 'Signer #1 certificate SHA-256 digest:' "build/upgrade-check/$(basename "$previous").signature.txt" | awk '{print $NF}')
+newCert=$(grep 'Signer #1 certificate SHA-256 digest:' "build/upgrade-check/$(basename "$candidate").signature.txt" | awk '{print $NF}')
+test "$oldCert" = "$newCert"
+test "$newCert" = cb7d43e1eb8ff4c1eee663e918b5413b70fb9d6f8221790075f83c7e153624fe
+grep -F "package: name='$package' versionCode='295'" "build/upgrade-check/$(basename "$previous").badging.txt"
+grep -F "package: name='$package' versionCode='$expected'" "build/upgrade-check/$(basename "$candidate").badging.txt"
+# The only device modified is this fresh CI emulator. Do not touch any user device.
+image='system-images;android-36;google_apis;x86_64'
+"$sdkmanager" --install 'emulator' 'platform-tools' "$image"
+if [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; then
+  sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+fi
+printf 'no\n' | "$avdmanager" create avd --force --name atlas-upgrade --package "$image"
+"$emulator" -avd atlas-upgrade -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -partition-size 8192 -memory 3072 > build/upgrade-check/emulator.log 2>&1 &
+emu_pid=$!
+cleanup() {
+  "$adb" logcat -d -s PackageManager PackageInstallerSession > build/upgrade-check/package-manager.log 2>&1 || true
+  "$adb" emu kill >/dev/null 2>&1 || true
+  kill "$emu_pid" >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
+timeout 240 "$adb" wait-for-device
+for i in {1..120}; do
+  if [ "$("$adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; then break; fi
+  sleep 2
+done
+test "$("$adb" shell getprop sys.boot_completed | tr -d '\r')" = 1
+"$adb" shell df -h /data
+"$adb" install "$previous" | tee build/upgrade-check/install-3.95.txt
+grep -q '^Success' build/upgrade-check/install-3.95.txt
+"$adb" shell dumpsys package "$package" > build/upgrade-check/package-3.95.txt
+grep -m1 'versionCode=295' build/upgrade-check/package-3.95.txt
+"$adb" install -r "$candidate" | tee build/upgrade-check/update.txt
+grep -q '^Success' build/upgrade-check/update.txt
+"$adb" shell dumpsys package "$package" > build/upgrade-check/package.txt
+grep -E "versionCode=$expected([[:space:]]|$)" build/upgrade-check/package.txt
+printf 'Android API 36 emulator: signed update 3.95 -> versionCode %s succeeded.\n' "$expected" | tee -a "$GITHUB_STEP_SUMMARY"
