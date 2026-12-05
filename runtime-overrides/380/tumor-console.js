@@ -1,5 +1,6 @@
+import {isWhiteMatterPage,whiteMatterReports,whiteMatterAnatomy,whiteMatterRelated,whiteMatterPractical} from './white-matter-console.js';
 import {isFollowupPage,followupReports} from './followup-console.js';
-// Clinical workflow for the tumor family only; no new diagnostic inference.
+// Reusable fixed-frame clinical workflow; no new diagnostic inference.
 const pages = new Set(['glioblastoma','meningioma','diffuse-gliomas','sellar','vestibular','cns-lymphoma','ependymal','pilocytic','craniopharyngioma','glioneuronal','hemangioblastoma','neurocytoma','brain-oncology247','brain-tumor-cases','brain-metastases','brain-mimics331','brain-cortical330']);
 export const tumorConsoleEnabled = page => pages.has(page)||isFollowupPage(page);
 const fileFor = page => page==='brain-oncology247'?'brain-oncology-reference327.html':page+'.html';
@@ -34,6 +35,7 @@ const siteRules = [
  [/дуральн|пахименинг|тв[её]рд.*оболоч|менингиом/i,'dura']
 ];
 export function anatomyFor(page,entry) {
+  if(isWhiteMatterPage(page))return whiteMatterAnatomy[entry.id];
   const text=[entry.id,entry.title,entry.note].filter(Boolean).join(' ');
   if(entry.id==='gbm-multiple')return anatomyTargets.thalamus;
   if(/колено мозолист|gbm-genu/i.test(text))return anatomyTargets.genu;
@@ -65,6 +67,7 @@ export const reportExamples = {
  'met-7-11':['Определяется лептоменингеальное контрастное усиление.','Лептоменингеальное поражение; в публикации метастатическая природа подтверждена исследованием ликвора.'],
 };
 const related = {
+ ...whiteMatterRelated,
  'glioma-followup':[['Первичная глиобластома','glioblastoma.html'],['Метастазы после лечения','brain-metastases-followup.html'],['Навигатор после лечения','brain-oncology247.html?n_treatment=treated']],
  'brain-metastases-followup':[['Метастазы до лечения','brain-metastases.html'],['Глиомы после лечения','glioma-followup.html'],['Навигатор после лечения','brain-oncology247.html?n_treatment=treated']],
  glioblastoma:[['Метастазы','brain-metastases.html?condition306=single'],['Абсцесс','brain-mimics331.html?condition306=abscess'],['Опухолевидная демиелинизация','brain-mimics331.html?condition306=tdl'],['Лимфома ЦНС','cns-lymphoma.html?condition306=solid']],
@@ -124,10 +127,10 @@ export function makeCaseTools(page,entry,{scheme,comparison,timeline,reference,r
  const shortcuts=e('nav','','tumorShortcuts');shortcuts.setAttribute('aria-label','Быстрые действия');
  const study=e('section','','tumorCaseStudy');
  const heading=e('h3','Разбор случая и пример описания');
- const source=e('p','Учебный разбор по доступным опубликованным панелям; не полный протокол исследования. Заключение не устанавливает гистологию по МРТ.');
+ const source=e('p',isWhiteMatterPage(page)?'Учебный разбор по опубликованным панелям, не полный протокол исследования. Этиологический диагноз и категория по одной иллюстрации не устанавливаются.':'Учебный разбор по доступным опубликованным панелям; не полный протокол исследования. Заключение не устанавливает гистологию по МРТ.');
  source.className='tumorMuted';
  const report=e('details');report.append(e('summary','Описание и заключение по кадрам'));
- const explicit=reportExamples[entry.id];
+ const explicit=isWhiteMatterPage(page)?whiteMatterReports[entry.id]:reportExamples[entry.id];
  if(explicit){
    report.append(e('h4','Описание'),e('p',explicit[0]),e('h4','Заключение (учебный пример)'),e('p',explicit[1]));
  }else{
@@ -138,6 +141,7 @@ export function makeCaseTools(page,entry,{scheme,comparison,timeline,reference,r
    report.append(e('h4','Случай в публикации'),e('p',entry.title));
  }
  const check=e('details');check.append(e('summary','Работа на 1,5 Т'),e('p','Сопоставляйте только реально выполненные серии. Если исследовательская карта или нужная последовательность отсутствует, не заменяйте её другой картой и не делайте отрицательный вывод по отсутствующему признаку.'));
+ if(isWhiteMatterPage(page))check.append(e('p',whiteMatterPractical(page,entry)));
  if(entry.trap)check.append(e('p',entry.trap));
  if(reference)check.append(button('Протокол и критерии выбранного паттерна',()=>{const r=reference();if(r){for(const d of r.querySelectorAll(':scope > details'))d.open=true;reveal(r);}}));
  shortcuts.append(button('Описание',()=>reveal(report)));

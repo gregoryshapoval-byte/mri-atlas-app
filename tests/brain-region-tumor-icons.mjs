@@ -37,8 +37,15 @@ for(const [index,title] of childNames.entries()){
  assert.ok(result, title);assert.equal(result.children[0].src,iconByUrl.get(urls[index]),title);
 }
 search.value='';search.listeners.input();
-const strokes=walk(host).find(e=>e.tagName==='a'&&e.href==='stroke.html');
-assert.ok(strokes);assert.equal(strokes.children[0].src,regions.find(r=>r.id==='brain').items.find(i=>i.url==='stroke.html').thumb,'unrelated cards unchanged');
+const vascular=host.children.find(e=>e.tagName==='details'&&e.children[0].textContent.startsWith('Сосудистые заболевания'));
+const inflammatory=host.children.find(e=>e.tagName==='details'&&e.children[0].textContent.startsWith('Демиелинизация и инфекции'));
+const restIcons=[...vascular.children[1].children,...inflammatory.children[1].children];
+assert.equal(restIcons.length,15);
+assert.equal(new Set(restIcons.map(c=>svg(c.children[0].src))).size,15,'vascular and inflammatory subdivisions have unique icons');
+for(const card of restIcons)assert.ok(fs.existsSync(path.join(root,card.href.split('#')[0])));
+
+const strokes=walk(host).find(e=>e.tagName==='a'&&e.href==='atrophy.html');
+assert.ok(strokes);assert.equal(strokes.children[0].src,regions.find(r=>r.id==='brain').items.find(i=>i.url==='atrophy.html').thumb,'unrelated cards unchanged');
 const other=setup('knee');await import(new URL('regions.js?knee-test','file://'+root));
 assert.equal(other.get('#regionImage').src,regions.find(r=>r.id==='knee').image,'other anatomy header unchanged');
 if(process.env.ATLAS_ICON_SAMPLES){fs.writeFileSync(process.env.ATLAS_ICON_SAMPLES,JSON.stringify(allSvgs));}

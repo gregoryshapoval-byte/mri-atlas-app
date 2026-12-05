@@ -1,0 +1,20 @@
+.whiteMatterConsole .neuro-view-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.whiteMatterConsole .whiteMatterPatternMenu{margin:0;padding:0;border:0;background:transparent}
+.whiteMatterConsole .whiteMatterPatternMenu>summary,.whiteMatterConsole .whiteMatterChoice{display:grid;grid-template-columns:36px minmax(0,1fr) 16px;align-items:center;gap:9px;min-height:50px;padding:6px 10px;border:1px solid #354b60;border-radius:10px;background:#182632;color:#edf4fb;text-align:left;font:inherit;font-weight:600;cursor:pointer;width:100%;box-sizing:border-box;list-style:none;white-space:normal;overflow-wrap:anywhere}
+.whiteMatterConsole summary::-webkit-details-marker{display:none}
+.whiteMatterConsole .whiteMatterPatternMenu>summary::after{content:'›';color:#54e1c1;font-size:1.4rem;transform:rotate(90deg);justify-self:center}
+.whiteMatterConsole .whiteMatterPatternMenu[open]>summary::after{transform:rotate(-90deg)}
+.whiteMatterConsole .whiteMatterPatternMenu img{width:36px;height:36px;object-fit:contain;border-radius:8px;background:#101d2b}
+.whiteMatterConsole .whiteMatterChoiceList{display:grid;gap:5px;margin:6px 0 3px 10px;padding-left:7px;border-left:1px solid #354b60}
+.whiteMatterConsole .whiteMatterChoice[aria-pressed=true]{border-color:#54e1c1;background:#203b43}
+.whiteMatterConsole .whiteMatterChoice small{display:block;font-size:11px;font-weight:400;color:#bdccda;line-height:1.25}
+.whiteMatterConsole .whiteMatterArrow{color:#54e1c1;font-size:1.35rem;justify-self:center}
+.whiteMatterConsole .whiteMatterScheme{margin:7px 0}
+.whiteMatterConsole .whiteMatterScheme img{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+.whiteMatterConsole .whiteMatterScheme figcaption{font-size:.81rem;color:#bdccda;white-space:normal;overflow-wrap:anywhere}
+.whiteMatterConsole .whiteMatterPair a{display:inline-flex;align-items:center;min-height:44px;font-size:.8rem;color:#80e3d2}
+.whiteMatterConsole .whiteMatterPair section{min-width:0;overflow-wrap:anywhere}
+.whiteMatterConsole .whiteMatterPair h4{min-height:0}
+.whiteMatterConsole .whiteMatterPair .neuro-view-image{height:clamp(125px,36vw,240px)}
+@media(min-width:620px){.whiteMatterConsole .whiteMatterPair:has(>section:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}.whiteMatterConsole .whiteMatterPair section:last-child:nth-child(3){grid-column:auto;max-width:none;justify-self:stretch}}
+.whiteMatterConsole .neuro-view-controls label[hidden]{display:none!important}

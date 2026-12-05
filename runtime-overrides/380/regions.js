@@ -37,6 +37,21 @@ const brainGroups = [
   ]}
 ];
 const brainIcons = {
+ 'stroke':['#ff9c8a','<path d="M24 7v34M20 10C8 6 4 18 8 25s4 14 12 13M28 10c12-4 16 8 12 15s-4 14-12 13"/><path d="m28 14-8 11h9l-5 10" stroke-width="3"/>'],
+ 'small-vessel':['#89bdff','<path d="M24 8v32M8 17l16 9 16-9M11 35l13-9 13 9"/><circle cx="9" cy="17" r="3"/><circle cx="40" cy="17" r="3"/><circle cx="11" cy="35" r="3"/><circle cx="37" cy="35" r="3"/>'],
+ 'venous':['#a8b7ff','<path d="M8 12h32M24 12v28M11 33l13-12 13 12"/><circle cx="24" cy="12" r="4"/><circle cx="24" cy="27" r="3" fill="currentColor"/>'],
+ 'sah':['#f38fa6','<path d="M7 29C4 13 15 6 24 7s20 6 17 22M10 35h28M24 15v18"/><path d="M17 19l7 5 9-6" stroke-width="4"/>'],
+ 'malformation':['#f3ae98','<path d="M6 24h8m20 0h8M14 24c8-20 20-19 20 0S14 44 14 24zm4-10c11 24 15-14 9 18m-10-7 14 1"/>'],
+ 'fistula':['#e89cac','<path d="M5 12h13l8 12 9-12h8M5 36h13l8-12 9 12h8"/><circle cx="26" cy="24" r="4"/>'],
+ 'genetic':['#bba0ef','<path d="M13 7c0 17 22 17 22 34M35 7c0 17-22 17-22 34M15 13h18M17 24h14M15 35h18"/>'],
+ 'arterial':['#ffad81','<path d="M7 14c10 0 12 6 17 6s8-6 17-6M7 34c10 0 12-6 17-6s8 6 17 6"/><path d="M24 20v8" stroke-dasharray="2 2"/>'],
+ 'rcvs':['#f6c18b','<path d="M7 11c7 3 5 9 11 9s5-9 11-9 5 8 12 9M7 36c7-3 5-9 11-9s5 9 11 9 5-8 12-9"/>'],
+ 'pacns':['#e8a9a3','<path d="M8 10v28M40 10v28M8 17h32M8 31h32"/><circle cx="16" cy="24" r="3"/><circle cx="24" cy="24" r="3"/><circle cx="32" cy="24" r="3"/>'],
+ 'moyamoya':['#f4c477','<path d="M24 42V29M24 29l-12-12m12 12 12-12M12 17l-5-7m5 7 0-11m0 11 10-9m14 9 5-7m-5 7V6m0 11L26 8"/><path d="m14 23 7-10 7 10 6-9"/>'],
+ 'vascular-mimics':['#e8c582','<circle cx="16" cy="20" r="9"/><path d="M10 20h12m-6-6v12M26 16l11 11m-1-9 1 9-9-1"/><circle cx="33" cy="31" r="8" stroke-dasharray="2 3"/>'],
+ 'demyelination':['#bfa0f6','<path d="M24 7v34M20 12C5 8 3 35 20 36M28 12c15-4 17 23 0 24"/><path d="m17 17 4 5m-8 3 6 3m12-11-3 5" stroke-width="3.5"/>'],
+ 'infection':['#f5cb75','<circle cx="24" cy="24" r="12"/><path d="M24 5v7m0 24v7M5 24h7m24 0h7M10 10l5 5m18 18 5 5m0-28-5 5M15 33l-5 5"/><circle cx="20" cy="20" r="2"/><circle cx="28" cy="28" r="2"/>'],
+ 'encephalitis':['#f2a6bd','<path d="M24 8c-11-5-20 4-16 14-5 7 0 16 9 17 3 1 5-1 7-4 2 3 4 5 7 4 9-1 14-10 9-17 4-10-5-19-16-14v27"/><path d="m12 24 5-4 3 8m8-4 4-6 5 8" stroke-width="3"/>'],
  // Decorative line pictograms, not simplified diagnostic MR images.
  'brain-header':['#7db7ff','<path d="M24 7C18 2 9 6 8 13c-5 3-6 11-2 15-1 8 5 14 12 13 3 2 6 0 6-4 0 4 3 6 6 4 7 1 13-5 12-13 4-4 3-12-2-15-1-7-10-11-16-6zM24 7v30M9 14c4-1 7 1 8 5m-11 9c4-3 8-3 11 0m-1 11c-2-5 0-9 5-10m-4-19c-1 4 1 6 4 7M39 14c-4-1-7 1-8 5m11 9c-4-3-8-3-11 0m1 11c2-5 0-9-5-10m4-19c1 4-1 6-4 7"/>'],
  'tumor-primary':['#f2a6bd','<path d="M24 8c-9-4-17 3-16 12-4 6 0 15 7 18 4 2 7 2 9-1 2 3 5 3 9 1 7-3 11-12 7-18 1-9-7-16-16-12zM24 8v12m0 13v4"/><circle cx="29" cy="26" r="7"/><circle cx="29" cy="26" r="2.7" fill="currentColor"/>'],
@@ -58,7 +73,22 @@ const brainIcons = {
  hypoxia:['#b6b2ff','<circle cx="24" cy="24" r="16"/><path d="M15 24h18M24 15v18"/>'],
  reference:['#a5bbc9','<rect x="9" y="9" width="22" height="27" rx="3"/><path d="M16 15h9m-9 6h9m-9 6h9m12-10h3v23H16v-2"/>']
 };
-const tumorMenuIcons = new Map([
+const sectionMenuIcons = new Map([
+ ['stroke.html','stroke'],
+ ['small-vessel.html','small-vessel'],
+ ['venous-aneurysm-sah.html','venous'],
+ ['brain-clinical299.html#sah','sah'],
+ ['vascular-malformations.html','malformation'],
+ ['dural-av-fistula.html','fistula'],
+ ['brain-clinical299.html#genetic','genetic'],
+ ['brain-clinical299.html#arterial','arterial'],
+ ['rcvs306.html','rcvs'],
+ ['pacns306.html','pacns'],
+ ['moyamoya306.html','moyamoya'],
+ ['vascular-mimics306.html','vascular-mimics'],
+ ['demyelination.html','demyelination'],
+ ['brain-infections.html','infection'],
+ ['brain-clinical299.html#encephalitis','encephalitis'],
  ['brain-tumors.html','tumor-primary'],
  ['brain-metastases-module.html','tumor-metastases'],
  ['after-treatment.html','tumor-followup'],
@@ -169,8 +199,8 @@ function brainRow(tag, {title, description, thumb, url}) {
       area === 'female-pelvis' ? withFemalePelvisOrigin(url) : url;
   }
   const icon = document.createElement('img');
-  const tumorIcon = area === 'brain' ? tumorMenuIcons.get(url) : undefined;
-  icon.src = tumorIcon ? brainIcon(tumorIcon) : thumb;
+  const sectionIcon = area === 'brain' ? sectionMenuIcons.get(url) : undefined;
+  icon.src = sectionIcon ? brainIcon(sectionIcon) : thumb;
   icon.alt = '';
   icon.loading = 'lazy';
   const text = document.createElement('span');

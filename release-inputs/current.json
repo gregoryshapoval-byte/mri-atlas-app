@@ -1334,7 +1334,9 @@
     "ankle274-data.js",
     "ankle274.css",
     "ankle274.js",
-    "foot-mri-anatomy151.json"
+    "foot-mri-anatomy151.json",
+    "multiple-sclerosis.html",
+    "multiple-sclerosis.js"
   ],
   "generated": [
     "app-version-data.js",
@@ -2580,7 +2582,9 @@
     "ankle-console/ligaments-7.jpg",
     "ankle-console/ligaments-9.jpg",
     "ankle-console/posterior.jpg",
-    "ankle-console-data.js"
+    "ankle-console-data.js",
+    "white-matter-console.js",
+    "white-matter-console.css"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

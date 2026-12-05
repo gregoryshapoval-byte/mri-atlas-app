@@ -1,3 +1,4 @@
+import {isWhiteMatterPage,buildWhiteMatterCases} from './white-matter-console.js';
 import {isFollowupPage,buildFollowupCases} from './followup-console.js';
 import {buildTumorCaseGroups} from './tumor-case-groups.js';
 import { modules306 } from './neuro306-data.js';
@@ -42,7 +43,7 @@ const featuredCases = {
   stroke: { ischemia: 'ischemia-lu-fig1' },
   'brain-infections': { abscess: 'abscess-diffusion-pair' },
   'brain-trauma': { contusion: 'contusion-swi312', tai: 'PMC7192808-F5' },
-  'small-vessel': { fazekas: 'dwmh2' },
+  'small-vessel': { fazekas: 'dwmh2', caa: 'cmb2' },
   atrophy: { mta: 'mta-asym1' },
   'csf-disorders': { obstruction: 'aqueduct1' },
   demyelination: { tdl: 'completion-tdl' }
@@ -108,7 +109,8 @@ if (config && root) {
   }].filter(group => group.cases.length) : [];
   mountViewer(root, page, {
     ...config,
-    cases: [...(page==='brain-metastases'?buildTumorCaseGroups(config.cases):[]), ...(page==='brain-tumor-cases'?config.cases.map(linkGalleryCase):isFollowupPage(page)?buildFollowupCases(page,config.cases):config.cases), ...(additionalCases[page] || [])],
+    whiteMatterLibrary: modules306,
+    cases: [...(page==='brain-metastases'?buildTumorCaseGroups(config.cases):[]), ...(page==='brain-tumor-cases'?config.cases.map(linkGalleryCase):isFollowupPage(page)?buildFollowupCases(page,config.cases):isWhiteMatterPage(page)?buildWhiteMatterCases(page,config.cases):config.cases), ...(additionalCases[page] || [])],
     featuredCases: page==='brain-metastases'?{single:'met-1-series',ventricle:'met-2-series',multiple:'met-3-series',blood:'met-3-series'}:page==='brain-metastases-followup'?{necrosis:'asl-necrosis-series',recurrence:'asl-tumor-series',comparison:'cbv-progression-series'}:page==='glioma-followup'?{psp:'pseudo',progression:'progression',necrosis:'completion-radiation-necrosis',mixed:'completion-mixed',antivegf:'completion-pseudoresponse',baseline:'completion-resection-baseline'}:featuredCases[page],
     relatedCases: relatedCases[page]
   }, groups);
