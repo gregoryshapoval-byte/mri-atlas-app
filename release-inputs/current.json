@@ -1336,7 +1336,8 @@
     "ankle274.js",
     "foot-mri-anatomy151.json",
     "multiple-sclerosis.html",
-    "multiple-sclerosis.js"
+    "multiple-sclerosis.js",
+    "vascular-console.js"
   ],
   "generated": [
     "app-version-data.js",

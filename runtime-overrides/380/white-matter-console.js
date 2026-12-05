@@ -88,12 +88,12 @@ export const whiteMatterCaseURL=(page,entry,index)=>page+'.html?'+new URLSearchP
 const e=(tag,text,cls)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;};
 const b=(text,fn)=>{const node=e('button',text);node.type='button';node.onclick=fn;return node;};
 const a=(text,href)=>{const node=e('a',text);node.href=href;return node;};
-export function makeWhiteMatterComparison(page,library,cases,figure,openCase){
- const groups=whiteMatterComparisons[page];if(!groups)return null;
- const details=e('details',null,'followupCompare whiteMatterCompare');details.id='white-matter-comparisons';details.append(e('summary','Сравнение МР-примеров'));
- const control=e('select');control.setAttribute('aria-label','Выбор сравнения белого вещества');
+export function makeWhiteMatterComparison(page,library,cases,figure,openCase,options={}){
+ const groups=options.groups??whiteMatterComparisons[page];if(!groups)return null;
+ const details=e('details',null,'followupCompare whiteMatterCompare');details.id=options.id??'white-matter-comparisons';details.append(e('summary','Сравнение МР-примеров'));
+ const control=e('select');control.setAttribute('aria-label',options.label??'Выбор сравнения белого вещества');
  groups.forEach((g,i)=>{const opt=e('option',g.title);opt.value=String(i);control.append(opt);});
- const linked=typeof location!=='undefined'?new URLSearchParams(location.search).get('wmCompare'):null;
+ const linked=typeof location!=='undefined'?new URLSearchParams(location.search).get(options.parameter??'wmCompare'):null;
  let preferLinked=linked!==null&&/^\d+$/.test(linked)&&Number(linked)<groups.length;
  control.value=preferLinked?linked:'0';
  const note=e('p',null,'tumorMuted'),grid=e('div',null,'followupPair whiteMatterPair');
@@ -118,7 +118,7 @@ export function makeWhiteMatterComparison(page,library,cases,figure,openCase){
   if(next>=0){control.value=String(next);if(details.open)render();else grid.replaceChildren();}
  };
  details.append(control,note,grid);
- if(typeof location!=='undefined'&&location.hash==='#white-matter-comparisons'){details.open=true;render();}
+ if(typeof location!=='undefined'&&location.hash==='#'+details.id){details.open=true;render();}
  details.addEventListener('toggle',()=>{if(details.open&&!grid.childElementCount)render();});
  return details;
 }
@@ -145,7 +145,7 @@ export function whiteMatterIcon(id){
  return vector('<rect x="1" y="1" width="46" height="46" rx="12" fill="#101d2b"/><g color="'+color+'" stroke="'+color+'" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</g>');
 }
 // Preserve the existing select and its URL state; the compact accordion invokes its change event.
-export function mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans){
+export function mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,iconFor=whiteMatterIcon){
  const details=e('details',null,'whiteMatterPatternMenu');
  const summary=e('summary'),icon=e('img'),heading=e('span');icon.alt='';summary.append(icon,heading);details.append(summary);
  const list=e('div',null,'whiteMatterChoiceList'),buttons=new Map();
@@ -153,7 +153,7 @@ export function mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans
  for(const c of items){
   const choice=b('',()=>{pattern.value=c.id;pattern.dispatchEvent(new Event('change',{bubbles:true}));details.open=false;});
   choice.className='whiteMatterChoice';
-  const thumb=e('img');thumb.src=whiteMatterIcon(c.id);thumb.alt='';
+  const thumb=e('img');thumb.src=iconFor(c.id);thumb.alt='';
   const label=e('span');label.append(e('strong',c.title));
   if(c.id!=='all'&&!hasScans(c.id))label.append(e('small','Учебная схема и критерии'));
   choice.append(thumb,label,e('span','›','whiteMatterArrow'));list.append(choice);buttons.set(c.id,choice);
@@ -162,7 +162,7 @@ export function mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans
  pattern.parentElement.hidden=true;
  controls.prepend(details);
  return ()=>{
-  const c=items.find(x=>x.id===pattern.value)??items[0];icon.src=whiteMatterIcon(c.id);
+  const c=items.find(x=>x.id===pattern.value)??items[0];icon.src=iconFor(c.id);
   heading.textContent=c.title;
   for(const [id,choice]of buttons)choice.setAttribute('aria-pressed',String(id===pattern.value));
  };
@@ -224,3 +224,4 @@ export function appendWhiteMatterScheme(parent,page,entry,condition){
  const figure=e('figure',null,'whiteMatterScheme'),img=e('img');img.src=scheme.src;img.alt=scheme.caption;img.width=420;img.height=300;img.loading='lazy';
  figure.append(img,e('figcaption',scheme.caption));parent.append(figure);return true;
 }
+

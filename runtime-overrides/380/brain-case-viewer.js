@@ -1,3 +1,4 @@
+import {isVascularPage,buildVascularCases,vascularFeatured} from './vascular-console.js';
 import {isWhiteMatterPage,buildWhiteMatterCases} from './white-matter-console.js';
 import {isFollowupPage,buildFollowupCases} from './followup-console.js';
 import {buildTumorCaseGroups} from './tumor-case-groups.js';
@@ -110,8 +111,8 @@ if (config && root) {
   mountViewer(root, page, {
     ...config,
     whiteMatterLibrary: modules306,
-    cases: [...(page==='brain-metastases'?buildTumorCaseGroups(config.cases):[]), ...(page==='brain-tumor-cases'?config.cases.map(linkGalleryCase):isFollowupPage(page)?buildFollowupCases(page,config.cases):isWhiteMatterPage(page)?buildWhiteMatterCases(page,config.cases):config.cases), ...(additionalCases[page] || [])],
-    featuredCases: page==='brain-metastases'?{single:'met-1-series',ventricle:'met-2-series',multiple:'met-3-series',blood:'met-3-series'}:page==='brain-metastases-followup'?{necrosis:'asl-necrosis-series',recurrence:'asl-tumor-series',comparison:'cbv-progression-series'}:page==='glioma-followup'?{psp:'pseudo',progression:'progression',necrosis:'completion-radiation-necrosis',mixed:'completion-mixed',antivegf:'completion-pseudoresponse',baseline:'completion-resection-baseline'}:featuredCases[page],
+    cases: [...(page==='brain-metastases'?buildTumorCaseGroups(config.cases):[]), ...(page==='brain-tumor-cases'?config.cases.map(linkGalleryCase):isFollowupPage(page)?buildFollowupCases(page,config.cases):isWhiteMatterPage(page)?buildWhiteMatterCases(page,config.cases):isVascularPage(page)?buildVascularCases(page,config.cases):config.cases), ...(additionalCases[page] || [])],
+    featuredCases: page==='brain-metastases'?{single:'met-1-series',ventricle:'met-2-series',multiple:'met-3-series',blood:'met-3-series'}:page==='brain-metastases-followup'?{necrosis:'asl-necrosis-series',recurrence:'asl-tumor-series',comparison:'cbv-progression-series'}:page==='glioma-followup'?{psp:'pseudo',progression:'progression',necrosis:'completion-radiation-necrosis',mixed:'completion-mixed',antivegf:'completion-pseudoresponse',baseline:'completion-resection-baseline'}:isVascularPage(page)?{...featuredCases[page],...vascularFeatured[page]}:featuredCases[page],
     relatedCases: relatedCases[page]
   }, groups);
 
