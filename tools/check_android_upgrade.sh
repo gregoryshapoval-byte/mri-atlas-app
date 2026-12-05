@@ -31,7 +31,13 @@ image='system-images;android-36;google_apis;x86_64'
 if [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; then
   sudo setfacl -m "u:$(id -un):rw" /dev/kvm
 fi
-printf 'no\n' | "$avdmanager" create avd --force --name atlas-upgrade --package "$image"
+# Both tools must use the same writable AVD location on the hosted runner.
+export ANDROID_AVD_HOME="$PWD/build/upgrade-check/avd"
+mkdir -p "$ANDROID_AVD_HOME"
+printf 'no\n' | "$avdmanager" create avd --force --name atlas-upgrade --package "$image" --path "$ANDROID_AVD_HOME/atlas-upgrade.avd"
+"$emulator" -list-avds
+test -f "$ANDROID_AVD_HOME/atlas-upgrade.ini"
+
 "$emulator" -avd atlas-upgrade -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -partition-size 8192 -memory 3072 > build/upgrade-check/emulator.log 2>&1 &
 emu_pid=$!
 cleanup() {
@@ -43,8 +49,8 @@ trap cleanup EXIT
 # A VM that never boots is an infrastructure failure, not an APK installation failure.
 # Keep the verified candidate deliverable, but never treat a rejected installation as a pass.
 booted=0
-if timeout 90 "$adb" wait-for-device; then
-  for i in {1..30}; do
+if timeout 120 "$adb" wait-for-device; then
+  for i in {1..60}; do
     if [ "$(timeout 5 "$adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; then
       booted=1
       break
