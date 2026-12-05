@@ -1,0 +1,422 @@
+import {appendTumorScheme,tumorConsoleEnabled,installTumorConsole,makeCaseTools,buildCaseToolbar,casePanelFromLocation,saveTumorPanel} from './tumor-console.js';
+import { appendCaseScheme, appendCaseReview } from './case-schemes341.js';
+
+export function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function button(text, className) {
+  const control = element('button', text, className);
+  control.type = 'button';
+  return control;
+}
+
+export function fold(label, ...children) {
+  const details = element('details');
+  details.append(element('summary', label), ...children);
+  return details;
+}
+
+function link(text, href) {
+  const anchor = element('a', text);
+  anchor.href = href;
+  return anchor;
+}
+
+function picture(panel) {
+  const image = element('img');
+  image.src = panel.file;
+  image.alt = panel.label;
+  image.decoding = 'async';
+  if (!panel.box) return image;
+  const [x, y, width, height] = panel.box;
+  const crop = element('span', '', 'neuro-view-crop');
+  crop.style.aspectRatio = `${width} / ${height}`;
+  crop.style.setProperty('--console-ratio',String(width/height));
+  function fit() {
+    image.style.width = `${100 * image.naturalWidth / width}%`;
+    image.style.left = `${-100 * x / width}%`;
+    image.style.top = `${-100 * y / height}%`;
+    crop.classList.add('neuro-view-cropped');
+  }
+  image.addEventListener('load', fit, { once: true });
+  if (image.complete && image.naturalWidth) fit();
+  crop.append(image);
+  return crop;
+}
+
+export function createFigures() {
+  const dialog = element('dialog', '', 'neuro-view-zoom');
+  dialog.setAttribute('aria-label', 'Увеличенный снимок');
+  const close = button('Закрыть');
+  close.autofocus = true;
+  const frame = element('div');
+  dialog.append(close, frame);
+  document.body.append(dialog);
+  let opener;
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => opener?.focus());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  function zoom(panel, from, caption) {
+    opener = from;
+    frame.replaceChildren(picture(panel), caption);
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  function figure(panel) {
+    const result = element('figure');
+    const control = button('', 'neuro-view-image');
+    const label = panel.modality === 'CT' ? 'КТ · ' + panel.label : panel.label;
+    control.setAttribute('aria-label', 'Увеличить: ' + label);
+    const scan = picture(panel);
+    let overlay;
+    if (panel.overlay) {
+      const layer = element('span', '', 'neuro-view-overlay');
+      layer.append(scan);
+      // The overlay is supplied by the packaged teaching case, like the legacy viewer.
+      layer.insertAdjacentHTML('beforeend', panel.overlay);
+      const marks = layer.querySelector('svg');
+      overlay = button('Скрыть разметку');
+      overlay.setAttribute('aria-pressed', 'true');
+      overlay.addEventListener('click', () => {
+        const visible = marks.style.display === 'none';
+        marks.style.display = visible ? '' : 'none';
+        overlay.setAttribute('aria-pressed', String(visible));
+        overlay.textContent = visible ? 'Скрыть разметку' : 'Показать разметку';
+      });
+      control.append(layer);
+    } else {
+      control.append(scan);
+    }
+    const caption = element('figcaption');
+    caption.append(element('strong', label));
+    if (panel.note) caption.append(element('p', panel.note));
+    control.addEventListener('click', () => zoom(panel, control, caption.cloneNode(true)));
+    result.append(control, caption);
+    if (overlay) result.append(overlay);
+    return result;
+  }
+  return { figure, zoom };
+}
+
+export function panelLabel(panel, index) {
+  if (panel.sequence?.length) {
+    return [].concat(panel.sequence).join(' / ').replaceAll('ADC', 'ИКД');
+  }
+  // Use series already identified in the caption. Otherwise retain the figure letter.
+  const series = panel.label.match(/(?:T1\+C|T1 IR|T1|T2\*|T2|FLAIR|DWI|ADC|ИКД|SWAN|SWI|TOF|ASL|ДСА)(?![\p{L}\d])/giu);
+  if (series) return [...new Set(series)].join(' / ').replaceAll('ADC', 'ИКД');
+  if (panel.modality === 'CT') return 'КТ';
+  const letter = panel.label.match(/^([A-ZА-Я]\d?)(?=\s*[·.,:)–—-])/u);
+  return 'Кадр ' + (letter?.[1] ?? (index + 1));
+}
+
+const normalize = value => value.toLocaleLowerCase('ru').replaceAll('ё', 'е').trim();
+const belongs = (entry, id) => id === 'all' || entry.condition === id || entry.conditions?.includes(id);
+const option = (title, value) => {
+  const item = element('option', title);
+  item.value = value;
+  return item;
+};
+
+export function createPatternReading(reference, criteria) {
+  const reading = element('div', '', 'brainPatternReading');
+  criteria.replaceWith(reading);
+  reading.append(criteria);
+  const moduleCriteria = document.querySelector(
+    '#details306 :is(.criteria300, #criteria205, #classification, #criteria, #nphCriteria)'
+  );
+  if (moduleCriteria && !moduleCriteria.id) moduleCriteria.id = 'brain-module-criteria';
+
+  return function showPatternReading(html, { openCriteria = false } = {}) {
+    const keepOpen = {
+      protocol: Boolean(reading.querySelector('.n306-protocol[open]')),
+      report: Boolean(reading.querySelector('.n306-report[open]'))
+    };
+    reading.replaceChildren(criteria);
+    reference.innerHTML = html || '';
+    const hasClassification = [...reference.querySelectorAll('h2,h3,h4,summary')]
+      .some(heading => /классификац|шкалы|критерии/i.test(heading.textContent));
+    if (moduleCriteria && !hasClassification) {
+      const navigation = element('nav', '', 'brainModuleSections');
+      navigation.setAttribute('aria-label', 'Критерии модуля');
+      navigation.append(link('Классификации и шкалы', '#' + moduleCriteria.id));
+      reading.append(navigation);
+    }
+    for (const [kind, title] of [['protocol', 'Протокол МРТ'], ['report', 'Описание и заключение']]) {
+      const section = reference.querySelector('details.n306-' + kind);
+      if (!section) continue;
+      section.querySelector(':scope > summary').textContent = title;
+      section.open = keepOpen[kind];
+      reading.append(section);
+    }
+    criteria.hidden = !reference.textContent.trim();
+    criteria.open = openCriteria;
+    reading.hidden = criteria.hidden && reading.children.length === 1;
+  };
+}
+
+export function mountViewer(root, page, config, comparisons = []) {
+  const { conditions, cases, conditionAliases = {}, featuredCases = {}, relatedCases = {} } = config;
+  const hasScans = id => cases.some(entry => belongs(entry, id) && entry.panels.length);
+  const { figure, zoom } = createFigures();
+  root.classList.add('neuro-view-viewer');
+  const tumor = tumorConsoleEnabled(page);
+  if(tumor)installTumorConsole(root);
+  const heading = element('h2', 'Реальные снимки');
+  const controls = element('div', '', 'neuro-view-controls');
+  const pattern = element('select');
+  pattern.id = 'condition306';
+  const selected = element('select');
+  selected.id = 'case306';
+  for (const [label, field] of [['Паттерн', pattern], ['Случай', selected]]) {
+    const control = element('label', label);
+    control.append(field);
+    controls.append(control);
+  }
+  pattern.append(...conditions.map(item => {
+    const suffix = hasScans(item.id) ? '' : relatedCases[item.id]
+      ? ' · снимки в другом модуле'
+      : ' · без снимков';
+    return option(item.title + suffix, item.id);
+  }));
+  if (conditions.length > 1) pattern.append(option('Все паттерны', 'all'));
+
+  const query = element('input');
+  query.type = 'search';
+  query.id = 'query306';
+  const queryLabel = element('label', 'По названию, серии или подписи');
+  queryLabel.append(query);
+  const search = fold('Поиск по снимкам', queryLabel);
+  search.className = 'neuro-view-search';
+  const status = element('div', '', 'neuro-view-note');
+  status.id = 'count306';
+  status.setAttribute('role', 'status');
+  const series = element('div', '', 'neuro-view-series');
+  series.setAttribute('role', 'group');
+  series.setAttribute('aria-label', 'Серии и кадры');
+  const shot = element('div');
+  if(tumor)shot.classList.add('tumorShot');
+  const context = element('p', '', 'neuro-view-note');
+  const gallery = element('div');
+  gallery.id = 'gallery306';
+  const metadata = element('div');
+  gallery.append(context, series, shot, metadata);
+  const reference = element('div');
+  reference.id = 'reference306';
+  const referenceFold = fold('Признаки и критерии', reference);
+  root.append(heading, controls, search, status, gallery);
+
+  function credit(entry) {
+    const source = element('p');
+    if (entry.source) source.append(link(entry.authors || 'Исходная публикация', entry.source));
+    else if (entry.authors) source.append(entry.authors);
+    if (entry.license) {
+      if (source.childNodes.length) source.append(' · ');
+      source.append(entry.license_url ? link(entry.license, entry.license_url) : entry.license);
+    }
+    const details = fold('Источник и исходная фигура', source);
+    if (entry.original) {
+      const original = button('Открыть исходную фигуру');
+      original.addEventListener('click', () => zoom(
+        { file: entry.original, label: entry.title }, original, element('p', entry.title)));
+      details.append(original);
+    }
+    return details;
+  }
+
+  function comparison(group) {
+    const content = element('div');
+    const details = fold(group.title, content);
+    details.id = group.id;
+    details.addEventListener('toggle', () => {
+      if (!details.open || content.childElementCount) return;
+      for (const { name, example, finding, contextSeries = [] } of group.cases) {
+        const card = element('article', '', 'neuro-view-compare-case');
+        const pair = element('div', '', 'neuro-view-pair');
+        const panels = example.panels.filter(panel => panel.sequence?.some(s => s === 'DWI' || s === 'ADC'));
+        pair.append(...panels.map(figure));
+        card.append(element('h3', name), pair, element('p', finding));
+        const extra = example.panels.filter(panel =>
+          panel.sequence?.some(s => (s === 'T1+C' || contextSeries.includes(s)) && s !== 'DWI' && s !== 'ADC'));
+        if (extra.length) card.append(fold('Дополнительные серии', ...extra.map(figure)));
+        card.append(credit(example));
+        content.append(card);
+      }
+    });
+    return details;
+  }
+
+  const comparisonBlocks=comparisons.map(comparison);
+  root.append(...comparisonBlocks, referenceFold);
+  const showPatternReading = createPatternReading(reference, referenceFold);
+  let current;
+  let visibleCases = [];
+  let selectedPanel=0;
+
+  function showCase(entry,restorePanel=false) {
+    current = entry;
+    selectedPanel=entry&&restorePanel&&tumor?casePanelFromLocation(entry):0;
+    shot.removeAttribute('id');
+    series.replaceChildren();
+    shot.replaceChildren();
+    metadata.replaceChildren();
+    context.textContent = entry?.phase || '';
+    context.hidden = !context.textContent;
+    series.hidden = true;
+    if (!entry) return;
+    shot.id = 'n306-case-' + entry.id;
+    const names = entry.panels.map(panelLabel);
+    entry.panels.forEach((panel, index) => {
+      const name = names[index];
+      const choice = button(names.filter(value => value === name).length > 1 ? `${name} · ${index + 1}` : name);
+      choice.addEventListener('click', () => showPanel(index,true));
+      series.append(choice);
+    });
+    const toolbar=tumor?buildCaseToolbar(shot,entry,index=>showPanel(index,true),selectedPanel):null;
+    function showPanel(index,user=false) {
+      selectedPanel=index;
+      [...series.children].forEach((choice, n) => choice.setAttribute('aria-pressed', String(index === n)));
+      shot.replaceChildren(figure(entry.panels[index]));
+      if(toolbar){toolbar.update(index);shot.append(toolbar.nav);if(user)saveTumorPanel(entry,index);}
+    }
+    appendCaseReview(metadata, [['На снимках', entry.note], ['Ловушка', entry.trap]], { fold: true });
+    const review = metadata.querySelector('details > summary');
+    if (review) review.textContent = 'Что видно на снимках';
+    const scheme = fold('Учебная схема');
+    const schemeOk=(tumor&&appendTumorScheme(scheme,entry.schemePage||page,entry.schemeCondition||entry.condition,entry))||appendCaseScheme(scheme, 'neuro', entry.schemeCondition||entry.condition, entry.schemePage||page);
+    if(tumor){metadata.prepend(makeCaseTools(page,entry,{scheme:schemeOk?scheme:null,comparison:comparisonBlocks[0],reference:()=>root.querySelector('.brainPatternReading'),readIndex:()=>selectedPanel}));}
+    else if(schemeOk)metadata.append(scheme);
+    if (entry.source || entry.original || entry.license) metadata.append(credit(entry));
+    if (entry.canonicalLink) metadata.append(link('Подробный модуль', entry.canonicalLink));
+    if (entry.panels.length) showPanel(selectedPanel);
+    series.hidden = series.childElementCount < 2;
+  }
+
+  function updateReading(scoped) {
+    const id = pattern.value === 'all' ? current?.condition : pattern.value;
+    const condition = conditions.find(item => item.id === id);
+    showPatternReading(condition?.reference, { openCriteria: !scoped.length });
+  }
+
+  function notify() {
+    window.dispatchEvent(new CustomEvent('neuro306change', {
+      detail: { page, condition: pattern.value, caseId: current?.id || 'all' }
+    }));
+  }
+
+  function update(wanted,restorePanel=false) {
+    const scoped = cases.filter(entry => belongs(entry, pattern.value));
+    const searchTerm = normalize(query.value);
+    visibleCases = scoped.filter(entry => !searchTerm || normalize([
+      entry.title, entry.phase, entry.note, entry.trap, entry.authors,
+      ...entry.panels.map(panel => [panel.label, panel.note].join(' '))
+    ].join(' ')).includes(searchTerm));
+    selected.replaceChildren(...visibleCases.map(entry => option(entry.title, entry.id)));
+    const match = visibleCases.find(entry => entry.id === wanted)
+      || visibleCases.find(entry => entry.id === featuredCases[pattern.value])
+      || visibleCases[0];
+    if (match) selected.value = match.id;
+    selected.disabled = !match;
+    status.hidden = Boolean(match);
+    const related = relatedCases[pattern.value];
+    status.replaceChildren();
+    if (!match) {
+      if (scoped.length) status.textContent = 'Снимков по запросу нет. Измените запрос.';
+      else if (related) status.append(link(related.title, related.href));
+      else status.textContent = 'Для этого паттерна доступны справочные материалы.';
+    }
+    showCase(match,restorePanel);
+
+    updateReading(scoped);
+    notify();
+  }
+
+  function readLocation(shouldScroll = false) {
+    query.value = '';
+    const { searchParams, hash } = new URL(location.href);
+    let anchor = hash.slice(1);
+    try { anchor = decodeURIComponent(anchor); } catch {}
+    const requested = searchParams.get('case306');
+    const linked = cases.find(entry => anchor && [entry.id, entry.oldAnchor, 'n306-case-' + entry.id].includes(anchor))
+      || cases.find(entry => entry.id === requested);
+    const valid = id => id === 'all' && conditions.length > 1 || conditions.some(item => item.id === id);
+    const canonical = id => Object.hasOwn(conditionAliases, id) ? conditionAliases[id] : id;
+    const defaultPattern = conditions.find(item => hasScans(item.id)) || conditions[0];
+    let id = [searchParams.get('condition306'), searchParams.get('topic'), anchor, ...searchParams.values()]
+      .map(canonical).find(valid);
+    if (linked && (!id || !belongs(linked, id))) id = linked.condition;
+    let wanted = linked?.id;
+    if (page === 'epilepsy' && [anchor, ...searchParams.values()].includes('DNET · пациентка 20 лет')) {
+      id = 'leat';
+      wanted = 'PMC8813621-F7';
+    }
+    pattern.value = valid(id) ? id : defaultPattern.id;
+    update(wanted,true);
+    if (shouldScroll && (linked || (anchor && anchor === root.id))) root.scrollIntoView();
+  }
+
+  function save() {
+    const url = new URL(location.href);
+    url.searchParams.set('condition306', pattern.value);
+    if (page === 'brain-oncology247' && pattern.value !== 'all') url.searchParams.set('topic', pattern.value);
+    if (current) {url.searchParams.set('case306', current.id);if(tumor)url.searchParams.set('panel306',String(selectedPanel+1));}
+    else {url.searchParams.delete('case306');if(tumor)url.searchParams.delete('panel306');}
+    url.hash = root.id;
+    history.replaceState(history.state, '', url);
+  }
+
+  pattern.addEventListener('change', () => {
+    query.value = '';
+    update();
+    save();
+  });
+  selected.addEventListener('change', () => {
+    const entry = visibleCases.find(item => item.id === selected.value);
+    if (page === 'brain-oncology247' && entry && pattern.value === 'all') {
+      pattern.value = entry.condition;
+      query.value = '';
+      update(entry.id);
+    } else {
+      showCase(entry);
+      if (pattern.value === 'all') updateReading(visibleCases);
+      notify();
+    }
+    save();
+  });
+  query.addEventListener('input', () => {update(current?.id);if(tumor)save();});
+  window.addEventListener('hashchange', () => {
+    const hash = location.hash.slice(1);
+    if (hash === root.id || cases.some(entry => [entry.id, entry.oldAnchor, 'n306-case-' + entry.id].includes(hash))) {
+      readLocation(true);
+    }
+  });
+  window.addEventListener('popstate', () => readLocation(true));
+  readLocation(true);
+}
+
+export function revealLinkedDetails() {
+  function reveal() {
+    let id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch {}
+    const target = id && document.getElementById(id);
+    if (!target) return;
+    let wasHidden = false;
+    for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+      if (parent.tagName === 'DETAILS' && !parent.open) {
+        parent.open = true;
+        wasHidden = true;
+      }
+    }
+    if (wasHidden) requestAnimationFrame(() => target.scrollIntoView());
+  }
+  window.addEventListener('hashchange', reveal);
+  reveal();
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 290">
+ <rect width="420" height="290" rx="14" fill="#101c28"/>
+ <text x="210" y="25" fill="#e6eff6" font-family="sans-serif" font-size="14" text-anchor="middle">Внутрижелудочковое образование · схема</text>
+ <ellipse cx="210" cy="144" rx="155" ry="105" fill="#344657" stroke="#8fa4b5" stroke-width="2"/>
+ <path d="M210 42v206" stroke="#acbbc6" stroke-dasharray="5 5"/>
+ <path d="M192 100l-32-20-25 21 24 42-21 50 27 16 30-57zM228 100l32-20 25 21-24 42 21 50-27 16-30-57z" stroke="#a6d1eb" stroke-width="2.5" fill="#132c3e"/>
+ <circle cx="266" cy="174" r="17" fill="#ef9a76" stroke="#ffe1c6" stroke-width="2"/>
+ <path d="M275 161l66-60" stroke="#d6e7ef"/><text x="290" y="94" font-family="sans-serif" font-size="12" fill="#e6eff6">Условный узел</text>
+ <text x="210" y="268" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#c4d5e3">Расположение в просвете · не МРТ, не в масштабе</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 310">
+ <rect width="420" height="310" rx="14" fill="#101c28"/>
+ <text x="210" y="25" fill="#e6eff6" font-family="sans-serif" font-size="14" text-anchor="middle">Мультифокальный паттерн · схема аксиально</text>
+ <path d="M210 45C153 25 74 64 62 133S113 257 210 260C306 257 358 202 358 133S267 25 210 45Z" fill="#334657" stroke="#8a9faf" stroke-width="2"/>
+ <path d="M210 47v209" stroke="#93a4b5" stroke-dasharray="6 5" fill="none"/>
+ <path d="M193 123q-38-22-44 0l26 35 18-16m34-19q38-22 44 0l-26 35-18-16" fill="#14222d" stroke="#91b8ce" stroke-width="2"/>
+ <g fill="#89b9d5" fill-opacity=".18"><circle cx="116" cy="100" r="36"/><circle cx="171" cy="161" r="31"/><circle cx="108" cy="190" r="22"/></g>
+ <g fill="#ef9a76" stroke="#ffe1c6" stroke-width="2"><circle cx="116" cy="100" r="20"/><circle cx="171" cy="161" r="16"/><circle cx="108" cy="190" r="10"/></g>
+ <text x="75" y="56" fill="#bdcfde" font-family="sans-serif" font-size="12">R</text><text x="337" y="56" fill="#bdcfde" font-family="sans-serif" font-size="12">L</text>
+ <path d="M129 91L275 69M181 161l97 14" stroke="#d6e7ef" fill="none"/><g font-family="sans-serif" font-size="12" fill="#d6e7ef"><text x="280" y="72">Лобный очаг</text><text x="281" y="179">Глубокий очаг</text></g>
+ <circle cx="65" cy="284" r="7" fill="#ef9a76"/><text x="79" y="288" font-family="sans-serif" font-size="12" fill="#e6eff6">Условные очаги</text><text x="245" y="288" fill="#a5b9c9" font-family="sans-serif" font-size="11">Не МРТ · не в масштабе</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 310">
+ <rect width="420" height="310" rx="14" fill="#101c28"/>
+ <text x="210" y="25" fill="#e6eff6" font-family="sans-serif" font-size="14" text-anchor="middle">Мозжечковый паттерн · схема аксиально</text>
+ <path d="M210 58C133 35 76 87 75 154s60 101 135 101 136-35 135-101S287 35 210 58Z" fill="#263849" stroke="#8a9faf" stroke-width="2"/>
+ <path d="M203 139C145 101 92 155 107 203s51 44 98 14L210 164l5 53c47 30 83 34 98-14s-38-102-96-64" fill="#415a6a" stroke="#a7b8c4" stroke-width="2"/>
+ <path d="M178 118q32-33 64 0l-5 36-27 20-27-20z" fill="#7596a2" stroke="#bccdd5"/>
+ <path d="M210 175l-11-16h22z" fill="#101c28"/>
+ <path d="M275 161q28 9 21 43t-46 11l-17-23-19-35 13-18 13 19z" fill="#ef9a76" stroke="#ffe1c6" stroke-width="2" opacity=".88"/>
+ <path d="M243 153l-17-15" stroke="#ffe1c6" stroke-width="10" stroke-linecap="round"/>
+ <g font-family="sans-serif" font-size="12" fill="#e6eff6"><text x="68" y="63">R</text><text x="342" y="63">L</text><text x="270" y="96">Ствол</text><text x="300" y="246">Очаг</text><text x="69" y="281">Распространение в ножку и ствол</text><text x="246" y="298" fill="#a5b9c9" font-size="11">Не МРТ · не в масштабе</text></g>
+ <path d="M268 98l-32 27M301 241l-21-33" fill="none" stroke="#d6e7ef"/>
+</svg>

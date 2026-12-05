@@ -11,6 +11,13 @@
   },
   "certificate_sha256": "cb7d43e1eb8ff4c1eee663e918b5413b70fb9d6f8221790075f83c7e153624fe",
   "overrides": [
+    "brain-case-viewer.js",
+    "neuro-viewer.js",
+    "glioblastoma-viewer.js",
+    "brain-tumors.html",
+    "brain-metastases-module.html",
+    "brain-mimics331.html",
+    "glioblastoma.html",
     "brain-oncology247.html",
     "nav327.js",
     "acl-postop.html",
@@ -1332,6 +1339,13 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "tumor-schemes/met-posterior.svg",
+    "tumor-schemes/gbm-multiple.svg",
+    "tumor-schemes/gbm-cerebellum.svg",
+    "tumor-schemes/met-ventricle.svg",
+    "tumor-case-groups.js",
+    "tumor-console.js",
+    "tumor-console.css",
     "knee-reference-pd-data.js",
     "knee-reference-pd.css",
     "knee-reference-pd.js",
