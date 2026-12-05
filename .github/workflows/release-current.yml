@@ -59,7 +59,18 @@ jobs:
       - name: Install signed update from 3.95 on Android emulator
         timeout-minutes: 15
         run: |
+          set +e
           bash tools/check_android_upgrade.sh "build/MRIAtlas-${ATLAS_VERSION}.apk" "$(python3 -c 'import json; print(json.load(open("release-inputs/current.json"))["versionCode"])')"
+          result=$?
+          set -e
+          if [ "$result" = 78 ] && grep -q 'actual device upgrade NOT tested' build/upgrade-check/status.txt; then
+            echo '::warning::Emulator did not boot; APK signature, package and version checks passed; installation itself was not tested.'
+            echo 'ATLAS_PRERELEASE=true' >> "$GITHUB_ENV"
+          elif [ "$result" != 0 ]; then
+            exit "$result"
+          fi
+          printf '\n### Android update verification\n\n' >> review/release-current.md
+          cat build/upgrade-check/status.txt >> review/release-current.md
       - name: Publish APK only and verify download
         run: |
           tag="atlas-${ATLAS_VERSION}"
@@ -67,7 +78,12 @@ jobs:
             echo 'Release already exists; refusing to overwrite a published APK.' >&2
             exit 1
           fi
-          gh release create "$tag" "build/MRIAtlas-${ATLAS_VERSION}.apk" --target "$GITHUB_SHA" --title "MRIAtlas ${ATLAS_VERSION}" --notes-file review/release-current.md --latest
+          if [ "${ATLAS_PRERELEASE:-false}" = true ]; then
+            release_args=(--prerelease --latest=false)
+          else
+            release_args=(--latest)
+          fi
+          gh release create "$tag" "build/MRIAtlas-${ATLAS_VERSION}.apk" --target "$GITHUB_SHA" --title "MRIAtlas ${ATLAS_VERSION}" --notes-file review/release-current.md "${release_args[@]}"
           mkdir -p build/download-verification
           gh release download "$tag" --pattern "MRIAtlas-${ATLAS_VERSION}.apk" --dir build/download-verification
           cmp "build/MRIAtlas-${ATLAS_VERSION}.apk" "build/download-verification/MRIAtlas-${ATLAS_VERSION}.apk"

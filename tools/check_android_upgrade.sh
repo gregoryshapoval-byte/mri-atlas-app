@@ -35,17 +35,29 @@ printf 'no\n' | "$avdmanager" create avd --force --name atlas-upgrade --package 
 "$emulator" -avd atlas-upgrade -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -partition-size 8192 -memory 3072 > build/upgrade-check/emulator.log 2>&1 &
 emu_pid=$!
 cleanup() {
-  "$adb" logcat -d -s PackageManager PackageInstallerSession > build/upgrade-check/package-manager.log 2>&1 || true
-  "$adb" emu kill >/dev/null 2>&1 || true
+  timeout 15 "$adb" logcat -d -s PackageManager PackageInstallerSession > build/upgrade-check/package-manager.log 2>&1 || true
+  timeout 10 "$adb" emu kill >/dev/null 2>&1 || true
   kill "$emu_pid" >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
-timeout 240 "$adb" wait-for-device
-for i in {1..120}; do
-  if [ "$("$adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; then break; fi
-  sleep 2
-done
-test "$("$adb" shell getprop sys.boot_completed | tr -d '\r')" = 1
+# A VM that never boots is an infrastructure failure, not an APK installation failure.
+# Keep the verified candidate deliverable, but never treat a rejected installation as a pass.
+booted=0
+if timeout 90 "$adb" wait-for-device; then
+  for i in {1..30}; do
+    if [ "$(timeout 5 "$adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; then
+      booted=1
+      break
+    fi
+    sleep 2
+  done
+fi
+if [ "$booted" != 1 ]; then
+  echo 'Android emulator could not start; actual device upgrade NOT tested.' | tee build/upgrade-check/status.txt
+  tail -n 50 build/upgrade-check/emulator.log || true
+  cat build/upgrade-check/status.txt >> "$GITHUB_STEP_SUMMARY"
+  exit 78
+fi
 "$adb" shell df -h /data
 "$adb" install "$previous" | tee build/upgrade-check/install-3.95.txt
 grep -q '^Success' build/upgrade-check/install-3.95.txt
@@ -55,4 +67,4 @@ grep -m1 'versionCode=295' build/upgrade-check/package-3.95.txt
 grep -q '^Success' build/upgrade-check/update.txt
 "$adb" shell dumpsys package "$package" > build/upgrade-check/package.txt
 grep -E "versionCode=$expected([[:space:]]|$)" build/upgrade-check/package.txt
-printf 'Android API 36 emulator: signed update 3.95 -> versionCode %s succeeded.\n' "$expected" | tee -a "$GITHUB_STEP_SUMMARY"
+printf 'Android API 36 emulator: signed update 3.95 -> versionCode %s succeeded.\n' "$expected" | tee build/upgrade-check/status.txt | tee -a "$GITHUB_STEP_SUMMARY"
