@@ -1,3 +1,4 @@
+import {isInfectionPage,infectionIcon,infectionComparisons,appendInfectionScheme} from './infection-console.js';
 import {isVascularPage,vascularIcon,vascularComparisons,appendVascularScheme} from './vascular-console.js';
 import {isWhiteMatterPage,mountWhiteMatterPatternMenu,makeWhiteMatterComparison,appendWhiteMatterScheme} from './white-matter-console.js';
 import {isFollowupPage,makeFollowupTimeline,makeOutcomeComparison} from './followup-console.js';
@@ -173,9 +174,10 @@ export function mountViewer(root, page, config, comparisons = []) {
   root.classList.add('neuro-view-viewer');
   const whiteMatter=isWhiteMatterPage(page);
   const vascular=isVascularPage(page);
-  const tumor = tumorConsoleEnabled(page)||whiteMatter||vascular;
+  const infection=isInfectionPage(page);
+  const tumor = tumorConsoleEnabled(page)||whiteMatter||vascular||infection;
   if(tumor)installTumorConsole(root);
-  if(whiteMatter||vascular){root.classList.add('whiteMatterConsole');const style=element('link');style.rel='stylesheet';style.href='white-matter-console.css';document.head.append(style);}
+  if(whiteMatter||vascular||infection){root.classList.add('whiteMatterConsole');const style=element('link');style.rel='stylesheet';style.href='white-matter-console.css';document.head.append(style);}
   const heading = element('h2', 'Реальные снимки');
   const controls = element('div', '', 'neuro-view-controls');
   const pattern = element('select');
@@ -194,7 +196,7 @@ export function mountViewer(root, page, config, comparisons = []) {
     return option(item.title + suffix, item.id);
   }));
   if (conditions.length > 1) pattern.append(option('Все паттерны', 'all'));
-  const refreshPatternMenu=whiteMatter?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans):vascular?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,vascularIcon):null;
+  const refreshPatternMenu=whiteMatter?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans):vascular?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,vascularIcon):infection?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,infectionIcon):null;
 
   const query = element('input');
   query.type = 'search';
@@ -268,6 +270,8 @@ export function mountViewer(root, page, config, comparisons = []) {
   if(wmComparison)comparisonBlocks.unshift(wmComparison);
   const vascularComparison=vascular?makeWhiteMatterComparison(page,config.whiteMatterLibrary??{},cases,figure,(entry,index)=>{query.value='';pattern.value=entry.condition;update(entry.id,false,index);save();root.scrollIntoView({block:'start'});},{groups:vascularComparisons[page],id:'vascular-comparisons',parameter:'vascularCompare',label:'Выбор сосудистого сравнения'}):null;
   if(vascularComparison)comparisonBlocks.unshift(vascularComparison);
+  const infectionComparison=infection?makeWhiteMatterComparison(page,config.whiteMatterLibrary??{},cases,figure,(entry,index)=>{query.value='';pattern.value=entry.condition;update(entry.id,false,index);save();root.scrollIntoView({block:'start'});},{groups:infectionComparisons,id:'infection-comparisons',parameter:'infectionCompare',label:'Сравнение инфекций и воспаления'}):null;
+  if(infectionComparison)comparisonBlocks.unshift(infectionComparison);
   root.append(...comparisonBlocks, referenceFold);
   const showPatternReading = createPatternReading(reference, referenceFold);
   let current;
@@ -277,7 +281,7 @@ export function mountViewer(root, page, config, comparisons = []) {
   function showCase(entry,restorePanel=false,requestedPanel) {
     current = entry;
     selectedPanel=entry&&Number.isInteger(requestedPanel)&&requestedPanel>=0&&requestedPanel<entry.panels.length?requestedPanel:entry&&restorePanel&&tumor?casePanelFromLocation(entry):0;
-    if(entry){outcome?.selectCase(entry.id);wmComparison?.selectCase(entry.id);vascularComparison?.selectCase(entry.id);}
+    if(entry){outcome?.selectCase(entry.id);wmComparison?.selectCase(entry.id);vascularComparison?.selectCase(entry.id);infectionComparison?.selectCase(entry.id);}
     shot.removeAttribute('id');
     series.replaceChildren();
     shot.replaceChildren();
@@ -285,7 +289,7 @@ export function mountViewer(root, page, config, comparisons = []) {
     context.textContent = entry?.phase || '';
     context.hidden = !context.textContent;
     series.hidden = true;
-    if (!entry) {if(whiteMatter&&!query.value.trim())appendWhiteMatterScheme(metadata,page,null,pattern.value);if(vascular&&!query.value.trim())appendVascularScheme(metadata,page,null,pattern.value);return;}
+    if (!entry) {if(whiteMatter&&!query.value.trim())appendWhiteMatterScheme(metadata,page,null,pattern.value);if(vascular&&!query.value.trim())appendVascularScheme(metadata,page,null,pattern.value);if(infection&&!query.value.trim())appendInfectionScheme(metadata,null,pattern.value);return;}
     shot.id = 'n306-case-' + entry.id;
     const names = entry.panels.map(panelLabel);
     entry.panels.forEach((panel, index) => {
@@ -305,7 +309,7 @@ export function mountViewer(root, page, config, comparisons = []) {
     const review = metadata.querySelector('details > summary');
     if (review) review.textContent = 'Что видно на снимках';
     const scheme = fold('Учебная схема');
-    const schemeOk=(whiteMatter&&appendWhiteMatterScheme(scheme,page,entry,pattern.value))||(tumor&&appendTumorScheme(scheme,entry.schemePage||page,entry.schemeCondition||entry.condition,entry))||appendCaseScheme(scheme, 'neuro', entry.schemeCondition||entry.condition, entry.schemePage||page)||(vascular&&appendVascularScheme(scheme,page,entry,pattern.value));
+    const schemeOk=(infection&&appendInfectionScheme(scheme,entry,pattern.value))||(whiteMatter&&appendWhiteMatterScheme(scheme,page,entry,pattern.value))||(tumor&&appendTumorScheme(scheme,entry.schemePage||page,entry.schemeCondition||entry.condition,entry))||appendCaseScheme(scheme, 'neuro', entry.schemeCondition||entry.condition, entry.schemePage||page)||(vascular&&appendVascularScheme(scheme,page,entry,pattern.value));
     if(tumor){const timeline=isFollowupPage(page)?makeFollowupTimeline(entry,figure,index=>{showPanel(index,true);shot.scrollIntoView({block:'start'});}):null;metadata.prepend(makeCaseTools(page,entry,{scheme:schemeOk?scheme:null,comparison:comparisonBlocks[0],timeline,reference:()=>root.querySelector('.brainPatternReading'),readIndex:()=>selectedPanel}));}
     else if(schemeOk)metadata.append(scheme);
     if (entry.source || entry.original || entry.license) metadata.append(credit(entry));

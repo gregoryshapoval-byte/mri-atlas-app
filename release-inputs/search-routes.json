@@ -3581,6 +3581,306 @@
         "моямоя и обратимая вазоконстрикция",
         "моямоя и васкулит"
       ]
+    },
+    {
+      "url": "brain-infections.html?condition306=abscess&case306=infection-abscess&panel306=1#neuro306",
+      "title": "Абсцесс",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Реальные МР-панели, схема, описание.",
+      "aliases": [
+        "Абсцесс МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=cerebritis&case306=completion-cerebritis&panel306=1#neuro306",
+      "title": "Церебрит",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Реальные МР-панели, схема, описание.",
+      "aliases": [
+        "Церебрит МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=empyema&case306=completion-empyema&panel306=1#neuro306",
+      "title": "Эмпиема",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Реальные МР-панели, схема, описание.",
+      "aliases": [
+        "Эмпиема МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=ventriculitis&case306=completion-ventriculitis&panel306=1#neuro306",
+      "title": "Вентрикулит",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Реальные МР-панели, схема, описание.",
+      "aliases": [
+        "Вентрикулит МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=meningitis&case306=completion-meningitis&panel306=1#neuro306",
+      "title": "Менингит",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Реальные МР-панели, схема, описание.",
+      "aliases": [
+        "Менингит МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=hsv&case306=infection-hsv&panel306=1#neuro306",
+      "title": "Герпетический энцефалит (HSV)",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Реальные МР-панели, схема, описание.",
+      "aliases": [
+        "Герпетический энцефалит (HSV) МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=tb&case306=infection-tb&panel306=1#neuro306",
+      "title": "Туберкулёз ЦНС",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Реальные МР-панели, схема, описание.",
+      "aliases": [
+        "Туберкулёз ЦНС МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=toxo&case306=infection-toxo&panel306=1#neuro306",
+      "title": "Токсоплазмоз",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Реальные МР-панели, схема, описание.",
+      "aliases": [
+        "Токсоплазмоз МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=fungal&case306=completion-fungal&panel306=1#neuro306",
+      "title": "Грибковая инфекция",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Реальные МР-панели, схема, описание.",
+      "aliases": [
+        "Грибковая инфекция МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=pml&case306=infection-pml&panel306=1#neuro306",
+      "title": "Прогрессирующая мультифокальная лейкоэнцефалопатия (ПМЛ)",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Реальные МР-панели, схема, описание.",
+      "aliases": [
+        "Прогрессирующая мультифокальная лейкоэнцефалопатия (ПМЛ) МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=ncc&case306=completion-ncc&panel306=1#neuro306",
+      "title": "Нейроцистицеркоз",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Реальные МР-панели, схема, описание.",
+      "aliases": [
+        "Нейроцистицеркоз МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=mimics&case306=infection-lymphoma&panel306=1#neuro306",
+      "title": "Имитаторы инфекций",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Реальные МР-панели, схема, описание.",
+      "aliases": [
+        "Имитаторы инфекций МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=autoimmune#neuro306",
+      "title": "Аутоиммунный энцефалит",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Учебная схема и критерии; снимков нет.",
+      "aliases": [
+        "Аутоиммунный энцефалит МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=pachy&case306=inflammation-pachy&panel306=1#neuro306",
+      "title": "Гипертрофический пахименингит",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Реальные МР-панели, схема, описание.",
+      "aliases": [
+        "Гипертрофический пахименингит МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=abscess&case306=abscess-t2&panel306=1&infectionCompare=0#infection-comparisons",
+      "title": "Абсцесс: T2, ДВИ, ИКД, T1 с контрастом",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Панели одного опубликованного примера по исходным подписям; не зарегистрированная серия.",
+      "aliases": [
+        "Абсцесс: T2, ДВИ, ИКД, T1 с контрастом МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=abscess&case306=abscess-gd&panel306=1&infectionCompare=1#infection-comparisons",
+      "title": "Кольцевидное усиление: абсцесс, глиобластома, тумефактивная демиелинизация",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Разные опубликованные примеры; не динамика одного пациента. Сопоставить центр, стенку и расположение рестрикции.",
+      "aliases": [
+        "Кольцевидное усиление: абсцесс, глиобластома, тумефактивная демиелинизация МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=abscess&case306=abscess-dwi&panel306=1&infectionCompare=2#infection-comparisons",
+      "title": "Истинное ограничение: полость абсцесса, солидная лимфома, край демиелинизации",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Разные опубликованные примеры; не динамика одного пациента.",
+      "aliases": [
+        "Истинное ограничение: полость абсцесса, солидная лимфома, край демиелинизации МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=cerebritis&case306=completion-cerebritis&panel306=1&infectionCompare=3#infection-comparisons",
+      "title": "Церебрит и сформированный абсцесс",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Разные опубликованные примеры; не динамика одного пациента. На ДВИ при церебрите нет парной карты ИКД в опубликованной фигуре.",
+      "aliases": [
+        "Церебрит и сформированный абсцесс МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=ventriculitis&case306=completion-ventriculitis&panel306=1&infectionCompare=4#infection-comparisons",
+      "title": "Вентрикулит: исходные и контрольные кадры",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Третьи и 93-и сутки одного случая, по подписи источника.",
+      "aliases": [
+        "Вентрикулит: исходные и контрольные кадры МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=empyema&case306=completion-empyema&panel306=1&infectionCompare=5#infection-comparisons",
+      "title": "Эмпиема: парафальцинное скопление и рецидив",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Одно наблюдение в динамике; ДВИ/ИКД в данной фигуре нет.",
+      "aliases": [
+        "Эмпиема: парафальцинное скопление и рецидив МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=meningitis&case306=completion-meningitis&panel306=1&infectionCompare=6#infection-comparisons",
+      "title": "Менингит: нативная FLAIR, постконтрастная FLAIR и T1",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Панели одного опубликованного примера по исходным подписям; не зарегистрированная серия. Бороздовый сигнал неспецифичен.",
+      "aliases": [
+        "Менингит: нативная FLAIR, постконтрастная FLAIR и T1 МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=meningitis&case306=completion-meningitis&panel306=2&infectionCompare=7#infection-comparisons",
+      "title": "Лептоменингеальное и пахименингеальное усиление",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Разные опубликованные примеры; не динамика одного пациента.",
+      "aliases": [
+        "Лептоменингеальное и пахименингеальное усиление МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=hsv&case306=hsv-temporal&panel306=1&infectionCompare=8#infection-comparisons",
+      "title": "Энцефалит: медиальная височная область и островок",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Опубликованные кадры острой фазы.",
+      "aliases": [
+        "Энцефалит: медиальная височная область и островок МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=hsv&case306=hsv-temporal&panel306=1&infectionCompare=9#infection-comparisons",
+      "title": "Энцефалит: поздние структурные изменения",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Острая фаза и поздний контроль по подписям источника; интервалы не выводятся по МРТ.",
+      "aliases": [
+        "Энцефалит: поздние структурные изменения МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=toxo&case306=toxo-gd&panel306=1&infectionCompare=10#infection-comparisons",
+      "title": "Токсоплазмоз и лимфома",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Разные опубликованные примеры; не динамика одного пациента. Изолированный признак диффузии не определяет этиологию.",
+      "aliases": [
+        "Токсоплазмоз и лимфома МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=tb&case306=tb-t2&panel306=1&infectionCompare=11#infection-comparisons",
+      "title": "Туберкулёмы: T2, ДВИ, ИКД и усиление",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Панели одного опубликованного примера по исходным подписям; не зарегистрированная серия.",
+      "aliases": [
+        "Туберкулёмы: T2, ДВИ, ИКД и усиление МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=pml&case306=pml-flair&panel306=1&infectionCompare=12#infection-comparisons",
+      "title": "ПМЛ и воспалительный вариант IRIS",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Разные опубликованные примеры; не динамика одного пациента. Не считать последовательными стадиями одного пациента.",
+      "aliases": [
+        "ПМЛ и воспалительный вариант IRIS МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=pml&case306=pml-flair&panel306=1&infectionCompare=13#infection-comparisons",
+      "title": "ПМЛ: активный край и центр",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Панели одного опубликованного примера по исходным подписям; не зарегистрированная серия.",
+      "aliases": [
+        "ПМЛ: активный край и центр МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=fungal&case306=completion-fungal&panel306=4&infectionCompare=14#infection-comparisons",
+      "title": "Грибковый и пиогенный абсцесс",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Разные опубликованные примеры; не динамика одного пациента. Центральная рестрикция не определяет возбудителя.",
+      "aliases": [
+        "Грибковый и пиогенный абсцесс МРТ"
+      ]
+    },
+    {
+      "url": "brain-infections.html?condition306=ncc&case306=completion-ncc&panel306=1&infectionCompare=15#infection-comparisons",
+      "title": "Нейроцистицеркоз: контроль одного очага",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Опубликованная динамика, последовательности уточнены только там, где известны.",
+      "aliases": [
+        "Нейроцистицеркоз: контроль одного очага МРТ"
+      ]
     }
   ]
 }

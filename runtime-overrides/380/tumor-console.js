@@ -1,3 +1,4 @@
+import {isInfectionPage,infectionReport,infectionPractical,infectionAnatomy,infectionRelated} from './infection-console.js';
 import {isVascularPage,vascularReport,vascularPractical,vascularRelated} from './vascular-console.js';
 import {isWhiteMatterPage,whiteMatterReports,whiteMatterAnatomy,whiteMatterRelated,whiteMatterPractical} from './white-matter-console.js';
 import {isFollowupPage,followupReports} from './followup-console.js';
@@ -36,6 +37,7 @@ const siteRules = [
  [/дуральн|пахименинг|тв[её]рд.*оболоч|менингиом/i,'dura']
 ];
 export function anatomyFor(page,entry) {
+  if(isInfectionPage(page))return anatomyTargets[infectionAnatomy(entry)];
   if(isWhiteMatterPage(page))return whiteMatterAnatomy[entry.id];
   if(isVascularPage(page)){
     const site=page==='stroke'&&(/^(ischemia-[0-3]|series-watershed|hyper-[0-4]|series-hyper)$/.test(entry.id))?'frontal':page==='vascular-malformations'&&(/^tel-\d|^series-tel$/.test(entry.id))?'pons':page==='venous-aneurysm-sah'&&entry.id==='pattern-7-1'?'thalamus':page==='vascular-malformations'&&/^dva-cerebellum-/.test(entry.id)?'cerebellum':null;
@@ -74,6 +76,7 @@ export const reportExamples = {
 const related = {
  ...whiteMatterRelated,
  ...vascularRelated,
+ ...infectionRelated,
  'glioma-followup':[['Первичная глиобластома','glioblastoma.html'],['Метастазы после лечения','brain-metastases-followup.html'],['Навигатор после лечения','brain-oncology247.html?n_treatment=treated']],
  'brain-metastases-followup':[['Метастазы до лечения','brain-metastases.html'],['Глиомы после лечения','glioma-followup.html'],['Навигатор после лечения','brain-oncology247.html?n_treatment=treated']],
  glioblastoma:[['Метастазы','brain-metastases.html?condition306=single'],['Абсцесс','brain-mimics331.html?condition306=abscess'],['Опухолевидная демиелинизация','brain-mimics331.html?condition306=tdl'],['Лимфома ЦНС','cns-lymphoma.html?condition306=solid']],
@@ -133,10 +136,10 @@ export function makeCaseTools(page,entry,{scheme,comparison,timeline,reference,r
  const shortcuts=e('nav','','tumorShortcuts');shortcuts.setAttribute('aria-label','Быстрые действия');
  const study=e('section','','tumorCaseStudy');
  const heading=e('h3','Разбор случая и пример описания');
- const source=e('p',(isWhiteMatterPage(page)||isVascularPage(page))?'Учебный разбор по опубликованным панелям, не полный протокол исследования. Этиологический диагноз и категория по одной иллюстрации не устанавливаются.':'Учебный разбор по доступным опубликованным панелям; не полный протокол исследования. Заключение не устанавливает гистологию по МРТ.');
+ const source=e('p',(isWhiteMatterPage(page)||isVascularPage(page)||isInfectionPage(page))?'Учебный разбор по опубликованным панелям, не полный протокол исследования. Этиологический диагноз и категория по одной иллюстрации не устанавливаются.':'Учебный разбор по доступным опубликованным панелям; не полный протокол исследования. Заключение не устанавливает гистологию по МРТ.');
  source.className='tumorMuted';
  const report=e('details');report.append(e('summary','Описание и заключение по кадрам'));
- const explicit=isWhiteMatterPage(page)?whiteMatterReports[entry.id]:isVascularPage(page)?vascularReport(page,entry):reportExamples[entry.id];
+ const explicit=isWhiteMatterPage(page)?whiteMatterReports[entry.id]:isVascularPage(page)?vascularReport(page,entry):isInfectionPage(page)?infectionReport(entry):reportExamples[entry.id];
  if(explicit){
    report.append(e('h4','Описание'),e('p',explicit[0]),e('h4','Заключение (учебный пример)'),e('p',explicit[1]));
  }else{
@@ -149,6 +152,7 @@ export function makeCaseTools(page,entry,{scheme,comparison,timeline,reference,r
  const check=e('details');check.append(e('summary','Работа на 1,5 Т'),e('p','Сопоставляйте только реально выполненные серии. Если исследовательская карта или нужная последовательность отсутствует, не заменяйте её другой картой и не делайте отрицательный вывод по отсутствующему признаку.'));
  if(isWhiteMatterPage(page))check.append(e('p',whiteMatterPractical(page,entry)));
  if(isVascularPage(page))check.append(e('p',vascularPractical(page,entry)));
+ if(isInfectionPage(page))check.append(e('p',infectionPractical(entry)));
  if(entry.trap)check.append(e('p',entry.trap));
  if(reference)check.append(button('Протокол и критерии выбранного паттерна',()=>{const r=reference();if(r){for(const d of r.querySelectorAll(':scope > details'))d.open=true;reveal(r);}}));
  shortcuts.append(button('Описание',()=>reveal(report)));
