@@ -1,6 +1,7 @@
+import {isFollowupPage,followupReports} from './followup-console.js';
 // Clinical workflow for the tumor family only; no new diagnostic inference.
 const pages = new Set(['glioblastoma','meningioma','diffuse-gliomas','sellar','vestibular','cns-lymphoma','ependymal','pilocytic','craniopharyngioma','glioneuronal','hemangioblastoma','neurocytoma','brain-oncology247','brain-tumor-cases','brain-metastases','brain-mimics331','brain-cortical330']);
-export const tumorConsoleEnabled = page => pages.has(page);
+export const tumorConsoleEnabled = page => pages.has(page)||isFollowupPage(page);
 const fileFor = page => page==='brain-oncology247'?'brain-oncology-reference327.html':page+'.html';
 const e = (tag,text,cls) => {const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
 function button(text,fn){const n=e('button',text);n.type='button';n.onclick=fn;return n}
@@ -49,6 +50,7 @@ export function normalURL(target,returnPath) {
  return 'brain.html?'+params.toString();
 }
 export const reportExamples = {
+ ...followupReports,
  'gbm-henriksen-fig10':['В некротической полости очага сигнал на ДВИ b1000 снижен, на карте ИКД повышен.','Представленные карты соответствуют облегчённой диффузии в некротической полости. В публикации — глиобластома; по двум картам тип опухоли не устанавливается.'],
  gbm:['В левой лобной доле определяется образование с неоднородным контрастным усилением.','В публикации — глиобластома. Представленные исследовательские карты не заменяют рутинную оценку ИКД.'],
  'gbm-multiple':['В правом полушарии множественные внутримозговые образования, в том числе в правой лобной доле и глубокой перивентрикулярной области с вовлечением таламуса.','Множественное опухолевое поражение правого полушария. В публикации — мультифокальная глиобластома.'],
@@ -63,6 +65,8 @@ export const reportExamples = {
  'met-7-11':['Определяется лептоменингеальное контрастное усиление.','Лептоменингеальное поражение; в публикации метастатическая природа подтверждена исследованием ликвора.'],
 };
 const related = {
+ 'glioma-followup':[['Первичная глиобластома','glioblastoma.html'],['Метастазы после лечения','brain-metastases-followup.html'],['Навигатор после лечения','brain-oncology247.html?n_treatment=treated']],
+ 'brain-metastases-followup':[['Метастазы до лечения','brain-metastases.html'],['Глиомы после лечения','glioma-followup.html'],['Навигатор после лечения','brain-oncology247.html?n_treatment=treated']],
  glioblastoma:[['Метастазы','brain-metastases.html?condition306=single'],['Абсцесс','brain-mimics331.html?condition306=abscess'],['Опухолевидная демиелинизация','brain-mimics331.html?condition306=tdl'],['Лимфома ЦНС','cns-lymphoma.html?condition306=solid']],
  meningioma:[['Дуральный метастаз','brain-metastases.html?condition306=dural'],['Пахименингит','brain-mimics331.html?condition306=pachy']],
  'diffuse-gliomas':[['Глиобластома','glioblastoma.html'],['Демиелинизация','brain-mimics331.html?condition306=tdl']],
@@ -115,7 +119,7 @@ export function buildCaseToolbar(root,entry,onChange,initial=0) {
  root.ontouchend=ev=>{if(!start||!ev.changedTouches.length)return;const t=ev.changedTouches[0];const dx=t.clientX-start[0],dy=t.clientY-start[1];start=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){suppressClick=true;go(index+(dx<0?1:-1));}};
  return {nav,update};
 }
-export function makeCaseTools(page,entry,{scheme,comparison,reference,readIndex=()=>0}={}) {
+export function makeCaseTools(page,entry,{scheme,comparison,timeline,reference,readIndex=()=>0}={}) {
  const section=e('section','','tumorCaseTools');
  const shortcuts=e('nav','','tumorShortcuts');shortcuts.setAttribute('aria-label','Быстрые действия');
  const study=e('section','','tumorCaseStudy');
@@ -138,6 +142,7 @@ export function makeCaseTools(page,entry,{scheme,comparison,reference,readIndex=
  if(reference)check.append(button('Протокол и критерии выбранного паттерна',()=>{const r=reference();if(r){for(const d of r.querySelectorAll(':scope > details'))d.open=true;reveal(r);}}));
  shortcuts.append(button('Описание',()=>reveal(report)));
  if(scheme)shortcuts.append(button('Схема',()=>reveal(scheme)));
+ if(timeline)shortcuts.append(button(entry.id==='completion-mixed'?'Разные участки':'Динамика',()=>reveal(timeline)));
  if(comparison)shortcuts.append(button('Сравнение',()=>reveal(comparison)));
  const target=anatomyFor(page,entry);
  if(target){
@@ -153,6 +158,7 @@ export function makeCaseTools(page,entry,{scheme,comparison,reference,readIndex=
  const abbreviations=e('details');abbreviations.append(e('summary','Сокращения МРТ'),e('p','ДВИ (DWI) — диффузионно-взвешенные изображения; ИКД (ADC) — измеряемый коэффициент диффузии; FLAIR — серия с подавлением сигнала свободной жидкости; КУ — контрастное усиление; SWI — изображения, взвешенные по магнитной восприимчивости.'),link('Полный словарь','neuro-glossary299.html'));
  study.prepend(heading,source,report,check,abbreviations);
  if(scheme) study.prepend(scheme);
+ if(timeline)study.prepend(timeline);
  section.append(shortcuts,study);
  return section;
 }

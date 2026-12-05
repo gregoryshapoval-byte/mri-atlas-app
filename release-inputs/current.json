@@ -11,6 +11,9 @@
   },
   "certificate_sha256": "cb7d43e1eb8ff4c1eee663e918b5413b70fb9d6f8221790075f83c7e153624fe",
   "overrides": [
+    "after-treatment.html",
+    "glioma-followup.html",
+    "brain-metastases-followup.html",
     "brain-case-viewer.js",
     "neuro-viewer.js",
     "glioblastoma-viewer.js",
@@ -1339,6 +1342,7 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "followup-console.js",
     "tumor-schemes/met-posterior.svg",
     "tumor-schemes/gbm-multiple.svg",
     "tumor-schemes/gbm-cerebellum.svg",

@@ -18,3 +18,17 @@
 .tumorCaseTools details{scroll-margin-top:12px}
 .tumorConsole .gbm-series,.tumorConsole .neuro-view-series{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:3px}
 .tumorConsole .gbm-series button,.tumorConsole .neuro-view-series button{flex:none;max-width:min(80%,220px);white-space:normal}
+
+/* The pair preserves the source's crops: same series label is not registration. */
+.followupCompare{padding:.65rem 0;overflow-wrap:anywhere}
+.followupCompare select{display:block;width:100%;min-width:0;max-width:100%;margin:6px 0;min-height:44px;background:#192837;color:#edf4fb;border:1px solid #465d72;border-radius:8px;font:inherit}
+.followupPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+.followupPair section{min-width:0;background:#13222e;border:1px solid #354b60;border-radius:8px;padding:6px}
+.followupPair h4{margin:0 0 6px;min-height:2.6rem;font-size:.82rem;font-weight:600}
+.followupPair .neuro-view-image{height:clamp(125px,38vw,260px);display:grid;place-items:center;overflow:hidden}
+.followupPair .neuro-view-image>img{max-width:100%;max-height:100%;object-fit:contain}
+.followupPair figcaption{font-size:.78rem;overflow-wrap:anywhere}
+.followupPair button:not(.neuro-view-image){max-width:100%;font-size:.8rem;min-height:44px}
+.followupPair section:last-child:nth-child(3){grid-column:1/-1;max-width:50%;justify-self:center}
+.followupPair .neuro-view-crop{max-width:100%}
+@media(max-width:340px){.followupPair{gap:4px}.followupPair section{padding:4px}.followupPair h4{font-size:.75rem}}

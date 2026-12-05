@@ -1,3 +1,4 @@
+import {isFollowupPage,buildFollowupCases} from './followup-console.js';
 import {buildTumorCaseGroups} from './tumor-case-groups.js';
 import { modules306 } from './neuro306-data.js';
 import { diffusionCases } from './nav327-diffusion.js';
@@ -107,8 +108,8 @@ if (config && root) {
   }].filter(group => group.cases.length) : [];
   mountViewer(root, page, {
     ...config,
-    cases: [...(page==='brain-metastases'?buildTumorCaseGroups(config.cases):[]), ...(page==='brain-tumor-cases'?config.cases.map(linkGalleryCase):config.cases), ...(additionalCases[page] || [])],
-    featuredCases: page==='brain-metastases'?{single:'met-1-series',ventricle:'met-2-series',multiple:'met-3-series',blood:'met-3-series'}:featuredCases[page],
+    cases: [...(page==='brain-metastases'?buildTumorCaseGroups(config.cases):[]), ...(page==='brain-tumor-cases'?config.cases.map(linkGalleryCase):isFollowupPage(page)?buildFollowupCases(page,config.cases):config.cases), ...(additionalCases[page] || [])],
+    featuredCases: page==='brain-metastases'?{single:'met-1-series',ventricle:'met-2-series',multiple:'met-3-series',blood:'met-3-series'}:page==='brain-metastases-followup'?{necrosis:'asl-necrosis-series',recurrence:'asl-tumor-series',comparison:'cbv-progression-series'}:page==='glioma-followup'?{psp:'pseudo',progression:'progression',necrosis:'completion-radiation-necrosis',mixed:'completion-mixed',antivegf:'completion-pseudoresponse',baseline:'completion-resection-baseline'}:featuredCases[page],
     relatedCases: relatedCases[page]
   }, groups);
 

@@ -1,3 +1,4 @@
+import {isFollowupPage,makeFollowupTimeline,makeOutcomeComparison} from './followup-console.js';
 import {appendTumorScheme,tumorConsoleEnabled,installTumorConsole,makeCaseTools,buildCaseToolbar,casePanelFromLocation,saveTumorPanel} from './tumor-console.js';
 import { appendCaseScheme, appendCaseReview } from './case-schemes341.js';
 
@@ -255,15 +256,18 @@ export function mountViewer(root, page, config, comparisons = []) {
   }
 
   const comparisonBlocks=comparisons.map(comparison);
+  const outcome=isFollowupPage(page)?makeOutcomeComparison(page,cases,figure,(entry,index)=>{query.value='';pattern.value=entry.condition;update(entry.id,false,index);save();root.scrollIntoView({block:'start'});}):null;
+  if(outcome)comparisonBlocks.unshift(outcome);
   root.append(...comparisonBlocks, referenceFold);
   const showPatternReading = createPatternReading(reference, referenceFold);
   let current;
   let visibleCases = [];
   let selectedPanel=0;
 
-  function showCase(entry,restorePanel=false) {
+  function showCase(entry,restorePanel=false,requestedPanel) {
     current = entry;
-    selectedPanel=entry&&restorePanel&&tumor?casePanelFromLocation(entry):0;
+    selectedPanel=entry&&Number.isInteger(requestedPanel)&&requestedPanel>=0&&requestedPanel<entry.panels.length?requestedPanel:entry&&restorePanel&&tumor?casePanelFromLocation(entry):0;
+    if(entry)outcome?.selectCase(entry.id);
     shot.removeAttribute('id');
     series.replaceChildren();
     shot.replaceChildren();
@@ -292,10 +296,10 @@ export function mountViewer(root, page, config, comparisons = []) {
     if (review) review.textContent = 'Что видно на снимках';
     const scheme = fold('Учебная схема');
     const schemeOk=(tumor&&appendTumorScheme(scheme,entry.schemePage||page,entry.schemeCondition||entry.condition,entry))||appendCaseScheme(scheme, 'neuro', entry.schemeCondition||entry.condition, entry.schemePage||page);
-    if(tumor){metadata.prepend(makeCaseTools(page,entry,{scheme:schemeOk?scheme:null,comparison:comparisonBlocks[0],reference:()=>root.querySelector('.brainPatternReading'),readIndex:()=>selectedPanel}));}
+    if(tumor){const timeline=isFollowupPage(page)?makeFollowupTimeline(entry,figure,index=>{showPanel(index,true);shot.scrollIntoView({block:'start'});}):null;metadata.prepend(makeCaseTools(page,entry,{scheme:schemeOk?scheme:null,comparison:comparisonBlocks[0],timeline,reference:()=>root.querySelector('.brainPatternReading'),readIndex:()=>selectedPanel}));}
     else if(schemeOk)metadata.append(scheme);
     if (entry.source || entry.original || entry.license) metadata.append(credit(entry));
-    if (entry.canonicalLink) metadata.append(link('Подробный модуль', entry.canonicalLink));
+    if (entry.canonicalLink) metadata.append(link(entry.canonicalLabel||'Подробный модуль', entry.canonicalLink));
     if (entry.panels.length) showPanel(selectedPanel);
     series.hidden = series.childElementCount < 2;
   }
@@ -312,7 +316,7 @@ export function mountViewer(root, page, config, comparisons = []) {
     }));
   }
 
-  function update(wanted,restorePanel=false) {
+  function update(wanted,restorePanel=false,requestedPanel) {
     const scoped = cases.filter(entry => belongs(entry, pattern.value));
     const searchTerm = normalize(query.value);
     visibleCases = scoped.filter(entry => !searchTerm || normalize([
@@ -333,7 +337,7 @@ export function mountViewer(root, page, config, comparisons = []) {
       else if (related) status.append(link(related.title, related.href));
       else status.textContent = 'Для этого паттерна доступны справочные материалы.';
     }
-    showCase(match,restorePanel);
+    showCase(match,restorePanel,requestedPanel);
 
     updateReading(scoped);
     notify();
