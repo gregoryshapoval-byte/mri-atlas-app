@@ -27,6 +27,7 @@ export function arterialPointName(point,frame) {
 const isArterialTerritory = id => id>=4336 && id<=4349;
 
 const wholeByPart = new Map([
+ [4481,4223], [4482,4223], [4483,4223],
  [4421,4208], [4422,4208], [4423,4208], [4431,4212], [4432,4212],
  [4210,4209], [4211,4209], [4212,4209], [4213,4209], [4214,4209],
  [4219,989], [4220,989], [4221,989], [4224,989], [4451,4450], [4452,4450], [4453,4450]
@@ -50,7 +51,7 @@ function wholeField(part, active) {
  }
  const whole = wholeByPart.get(part);
  // Turning on an individual lentiform component shows that component on both sides.
- if (whole === 4208 && active && !active.has(4208) && !active.has(976)) return undefined;
+ if ([4208,4223].includes(whole) && active && !active.has(whole) && !active.has(976)) return undefined;
  if (whole === 989 && !active.has(989) && !active.has(976)) return undefined;
  if (whole === 4450 && !active.has(4450)) return undefined;
  return whole;
@@ -81,6 +82,7 @@ export function fieldPointVisible(point, frame, filters, active) {
  if(skullSpaceGroupFor(point.filter)&&!skullDetailVisible(point.filter,active,frame,point.x,point.y))return false;
  const field = filters.find(candidate => candidate.id === point.filter);
  const right = isRight(frame,point.x,point.y);
+ if(right&&point.filter===4223&&[6834,6835,6836].includes(point.structure)&&(active.has(4223)||active.has(976)))return false;
  const mesialFilter = point.structure === 6760 ? 4441 : point.structure === 6784 ? 4442 : point.filter;
  const compareGyrus = field?.gyrus && useGyrusOverview(field.parent, active);
  return !right || !(compareGyrus || wholeField(mesialFilter, active));

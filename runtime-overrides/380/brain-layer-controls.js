@@ -1,3 +1,4 @@
+import {majorBrainLabel} from './brain-major-menu.js';
 export const maskGroupParts = new Map([
  [4450,[4451,4452,4453]],
  [4460,[4461,4462,4463,4464]],
@@ -86,7 +87,7 @@ export function refreshBrainLayerControls(layer){
   for(const id of descendants)covered.add(id);
  }
  const entries=filters.filter(f=>active.has(f.id) && !covered.has(f.id)).map(f=>({
-  key:'filter-'+f.id,name:f.id===976?'Общий цветной слой':f.name,ids:families.get(f.id),
+  key:'filter-'+f.id,name:f.id===976?'Общий цветной слой':majorBrainLabel(f.id,f.name),ids:families.get(f.id),
   remove:()=>layer.setFilterEnabled(f,false,true)
  }));
  for(const choice of layer.maskChoices.values()){

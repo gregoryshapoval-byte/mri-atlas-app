@@ -125,3 +125,6 @@ body.atlasViewer{height:100dvh;overflow:hidden;background:#000}body.atlasViewer>
 
 .headMuscleModes button { color:#cf9bff;border-color:#a886c7; }
 .headMuscleModes button[aria-pressed=true] { background:#402b52;color:#f2dfff; }
+
+/* Compact direct source-point navigation in the reorganized anatomy groups. */
+.majorPointHeading{font-size:13px;margin:12px 4px 3px;color:inherit;font-weight:700}.individualRow .majorPointJump{flex:1;min-width:0;text-align:left;border:0;padding:5px 4px;background:transparent;color:inherit;white-space:normal}

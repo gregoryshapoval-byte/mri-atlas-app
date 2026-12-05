@@ -1345,6 +1345,7 @@
     "sellar-anatomy-menu.js",
     "head-soft-tissue-menu.js",
     "head-soft-tissue-data.js",
+    "brain-major-menu.js",
     "head-muscle-qc.js",
     "knee-zip-normal.js",
     "knee-zip/normal-yoo14.webp",

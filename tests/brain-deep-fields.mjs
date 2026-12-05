@@ -598,7 +598,8 @@ try {
  await fields('sag',0,[4463],true);
  await page.getByRole('button',{name:'☰ Анатомия'}).click();
  const callosumMenu=page.locator('dialog.anatomyDrawer');
- await callosumMenu.getByRole('button',{name:'Глубокие структуры'}).click();
+ await callosumMenu.getByRole('button',{name:'Белое вещество и проводящие пути'}).click();
+ await callosumMenu.locator('.filterList').getByRole('button',{name:'Комиссуральные волокна'}).click();
  await callosumMenu.locator('.filterList').getByRole('button',{name:'Мозолистое тело'}).click();
  await callosumMenu.getByRole('button',{name:'Показать все четыре части'}).click();
  await page.waitForFunction(() => window.observedBrainLayer.fieldHits?.metadata.some(info=>info?.structure===804461));
@@ -717,7 +718,7 @@ try {
 
  await page.getByRole('button',{name:'☰ Анатомия'}).click();
  const arteryMenu=page.locator('dialog.anatomyDrawer');
- await arteryMenu.getByRole('button',{name:'Сосуды и основание черепа'}).click();
+ await arteryMenu.getByRole('button',{name:'Сосуды'}).click();
  await arteryMenu.locator('.filterList').getByRole('button',{name:'Бассейны кровоснабжения'}).click();
  await arteryMenu.getByRole('button',{name:/Корковая пограничная зона.*справа/}).waitFor();
  await arteryMenu.getByRole('switch',{name:'Бассейн ПМА',exact:true}).uncheck();

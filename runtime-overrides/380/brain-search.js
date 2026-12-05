@@ -1,3 +1,4 @@
+import {majorBrainCategories,majorBrainFilterPath,majorBrainLabel,duplicateCaudateMenuIds,majorSourcePointFilters} from './brain-major-menu.js';
 import {newSoftTissueIds,softTissueGroupFor} from './head-soft-tissue-menu.js';
 import {newSellarIds,sellarGroupFor,sellarSearchReplaced} from './sellar-anatomy-menu.js';
 import {sinonasalIds,sinonasalGroupFor} from './sinonasal-menu.js';
@@ -23,11 +24,17 @@ const aliases = new Map([
  [4344,'СМА|MCA|CMA|средняя мозговая артерия'],
  [4347,'ЗМА|PCA|задняя мозговая артерия'],
  [1012,'ассоциативные пучки|белое вещество'],
- [1000,'ядра ствола|ядра черепных нервов']
+ [1000,'ядра ствола|ядра черепных нервов'],
+ [6834,'головка хвостатого ядра|caudate head'],
+ [6835,'тело хвостатого ядра|caudate body'],
+ [6836,'хвост хвостатого ядра|caudate tail'],
+ [5009,'кавернозный синус|пещеристый синус|cavernous sinus'],
+ [4942,'ВЯВ|внутренняя яремная вена|IJV']
 ]);
 const planes = {ax:'AX',cor:'COR',sag:'SAG'};
 
-function sectionPath(filter,filters,groups){
+export function sectionPath(filter,filters,groups){
+ const major=majorBrainFilterPath(filter,filters);if(major)return major;
  const path=[filter];
  let group=groups.find(entry=>entry.filters.includes(filter));
  while(!group && filters.get(path[0])?.parent){
@@ -56,10 +63,13 @@ function buildIndex(layer,groups){
   return number?'BA '+number+'|поле Бродмана '+number:'';
  };
  const seriesById=new Map(data.searchSeries.map(series=>[series.id,series]));
+ for(const section of majorBrainCategories)add('раздел',section.id,section.name,section.id,{path:section.parent?[section.parent,section.id]:[section.id]},section.aliases);
  for(const filter of filters.values()){
+  const major=majorBrainFilterPath(filter.id,filters);
   const path=sectionPath(filter.id,filters,groups);
-  if(path && !filter.gyrus && !meningesIds.has(filter.id) && (!newBoneIds.has(filter.id)||boneGroupFor(filter.id)) && (!newOrbitalIds.has(filter.id)||orbitalGroupFor(filter.id)) && (!sinonasalIds.has(filter.id)||sinonasalGroupFor(filter.id)) && (!newSellarIds.has(filter.id)||sellarGroupFor(filter.id)) && (!newSoftTissueIds.has(filter.id)||softTissueGroupFor(filter.id)) && (path.length===2 || filter.maskOnly)){
-   add('раздел',filter.id,filter.name,filter.id,{path:corticalLobes.includes(filter.id)?path.slice(0,1):path});
+  if(duplicateCaudateMenuIds.has(filter.id)||major&&typeof major.at(-1)==='string')continue;
+  if(path && !filter.gyrus && !meningesIds.has(filter.id) && (!newBoneIds.has(filter.id)||boneGroupFor(filter.id)) && (!newOrbitalIds.has(filter.id)||orbitalGroupFor(filter.id)) && (!sinonasalIds.has(filter.id)||sinonasalGroupFor(filter.id)) && (!newSellarIds.has(filter.id)||sellarGroupFor(filter.id)) && (!newSoftTissueIds.has(filter.id)||softTissueGroupFor(filter.id)) && (path.length===2 || filter.maskOnly || major)){
+   add('раздел',filter.id,major?majorBrainLabel(filter.id,filter.name):filter.name,filter.id,{path:corticalLobes.includes(filter.id)?path.slice(0,1):path});
   }
  }
  for(const field of data.ventricularFields??[]){
@@ -108,6 +118,8 @@ function buildIndex(layer,groups){
   }
   for(const point of slice?.points??[]){
    if(data.sellarIds&&!point.sellar&&sellarSearchReplaced.has(point.structure))continue;
+   if((duplicateCaudateMenuIds.has(point.filter)||point.filter===986&&[6834,6835,6836].includes(point.structure))&&slice.points.some(p=>p.filter===4223&&p.structure===point.structure&&p.x===point.x&&p.y===point.y))continue;
+   if(point.filter===987&&point.structure===6803&&slice.points.some(p=>p.filter===4407&&p.structure===point.structure&&p.x===point.x&&p.y===point.y))continue;
    add('точка',point.structure,point.name,point.filter,
     {series,index,structure:point.structure,filter:point.filter,atlasLabel:point.atlasLabel},
     point.filter===1011?brodmannAlias(point.name):'');
@@ -138,7 +150,7 @@ export function searchBrain(layer,rawQuery,box,groups){
  }
  const filters=new Map(layer.filters().map(filter=>[filter.id,filter]));
  const kinds=['маска','точка','область','раздел'];
- const rank=entry=>entry.id===1011 && entry.kind==='раздел'?-1:kinds.indexOf(entry.kind);
+ const rank=entry=>entry.kind==='раздел'&&typeof entry.id==='string'?-2:entry.id===1011&&entry.kind==='раздел'?-1:kinds.indexOf(entry.kind);
  const results=index.flatMap(entry=>{
   const score=Math.min(...entry.terms.map(term=>term===query?0:term.startsWith(query)?1:term.includes(query)?2:Infinity));
   return Number.isFinite(score)?[{entry,score}]:[];
@@ -167,6 +179,9 @@ export function searchBrain(layer,rawQuery,box,groups){
     box.replaceChildren();
     layer.filtersUI();
     return;
+   }
+   if(entry.kind==='точка'&&location.structure!=null&&majorSourcePointFilters.has(filter)&&layer.selectMajorPoint(filter,location.structure,location)){
+    layer.controls.querySelector('.search').value='';box.replaceChildren();return;
    }
    const viewer=layer.v;
    if(viewer.series!==location.series){
