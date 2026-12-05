@@ -1,3 +1,4 @@
+import {softTissueDetailVisible} from './head-soft-tissue-menu.js';
 import {headMuscleQC} from './head-muscle-qc.js';
 import {projectPoint} from './brain-screen-labels.js';
 
@@ -350,7 +351,7 @@ export function drawHeadMuscleFields(layer,frame,view,w,h){
  const fields=layer.data.headMuscleFields?.[frame.annotation];if(!fields||!layer.names||!layer.masks)return;
  const active=layer.active();
  for(const r of fields){
-  if(!active.has(r.filter)||layer.hiddenStructures.has(r.structure))continue;
+  if(!active.has(r.filter)||layer.hiddenStructures.has(r.structure)||!softTissueDetailVisible(r.filter,r.x,r.y,frame,active))continue;
   const a=r.angle*Math.PI/180;
   const points=Array.from({length:24},(_,i)=>{
    const t=i*Math.PI/12,u=r.rx*Math.cos(t),v=r.ry*Math.sin(t);
