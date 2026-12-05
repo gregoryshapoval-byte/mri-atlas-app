@@ -26,6 +26,9 @@ jobs:
         run: |
           python3 tools/prepare_runtime.py
           node tests/current345.mjs
+          node tests/brain-console-stage1.mjs
+          node tests/brain-tumor-console-stage2.mjs
+          node tests/brain-followup-stage3.mjs
           python3 tests/runtime-integrity345.py
           python3 tools/verify_current.py
           echo "ATLAS_VERSION=$(python3 tools/release_metadata.py --version)" >> "$GITHUB_ENV"
@@ -37,7 +40,15 @@ jobs:
           node tests/dom-smart345.mjs smart-rifil
           node tests/dom-smart345.mjs smart-hope
           build/test-deps/node_modules/.bin/playwright install --with-deps chromium
-          PLAYWRIGHT_IMPORT="$PWD/build/test-deps/node_modules/playwright/index.mjs" node tests/browser-current345.mjs
+          export PLAYWRIGHT_IMPORT="$PWD/build/test-deps/node_modules/playwright/index.mjs"
+          node tests/browser-current345.mjs
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory build/runtime-assets > build/brain-browser-server.log 2>&1 &
+          atlas_server=$!
+          trap 'kill "$atlas_server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/region.html >/dev/null && break; sleep 1; done
+          node tests/browser-brain-console-stage1.mjs
+          node tests/browser-brain-tumor-console-stage2.mjs
+          node tests/browser-brain-followup-stage3.mjs
       - name: Restore previous key and sign preserved native payload
         run: |
           python3 tools/restore_signing_key.py
