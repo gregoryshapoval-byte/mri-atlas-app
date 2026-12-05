@@ -1,3 +1,4 @@
+import {whiteMatterIds} from './white-matter-menu.js';
 import {skullSpaceIds} from './skull-base-spaces.js';
 import {enableSearchMask,maskGroupParts,searchMaskSelected} from './brain-layer-controls.js';
 import {corticalLobes,limbicCortex} from './gyrus-menu.js';
@@ -146,7 +147,8 @@ export function searchBrain(layer,rawQuery,box,groups){
   const detail=document.createElement('small');
   detail.textContent=entry.kind+(location.series?' · '+planes[location.series.id]+' '+(location.index+1):'');
   button.append(title,detail);
-  const filter=location.filter??entry.filter;
+  const sourceFilter=location.filter??entry.filter;
+  const filter=sourceFilter===1012&&whiteMatterIds.has(location.structure)?location.structure:sourceFilter;
   const definition=filters.get(filter);
   const gyrus=definition?.gyrus;
   const lobe=filters.get(gyrus?definition.parent:filter);
@@ -164,7 +166,8 @@ export function searchBrain(layer,rawQuery,box,groups){
     viewer.select.value=location.series.id;
     viewer.select.onchange();
    }
-   if(skullSpaceIds.has(filter))layer.setFilterEnabled(definition,true,true);
+   if(whiteMatterIds.has(filter))layer.setFilterEnabled(definition,true,true,true);
+   else if(skullSpaceIds.has(filter))layer.setFilterEnabled(definition,true,true);
    else if(corticalLobe)layer.setFilterEnabled(lobe,true,true);
    else if(entry.kind==='маска')enableSearchMask(layer,filter,location.structure,entry.name);
    else layer.active().add(filter);
@@ -197,7 +200,7 @@ export function searchBrain(layer,rawQuery,box,groups){
    add.setAttribute('aria-label',(enabled?'Включено «':'Добавить «')+entry.name+'» на текущем срезе');
    add.disabled=enabled;
    add.onclick=()=>{
-    if(skullSpaceIds.has(filter)){layer.setFilterEnabled(definition,true,true);return}
+    if(whiteMatterIds.has(filter)||skullSpaceIds.has(filter)){layer.setFilterEnabled(definition,true,true,whiteMatterIds.has(filter));return}
     if(corticalLobe){layer.setFilterEnabled(lobe,true,true);return}
     enableSearchMask(layer,filter,location.structure,entry.name);
     layer.syncSwitches();
