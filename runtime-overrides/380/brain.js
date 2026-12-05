@@ -1,3 +1,4 @@
+import {withCranialNerves} from './cranial-nerves.js';
 import {setFieldOrientation} from './field-interaction.js';
 import {setupViewerPage,fitZoom,iconMarkup,applySeriesFit,fitViewer,watchViewerSize} from './viewer-ui.js';
 import {SliceGestures} from './brain-gestures.js';
@@ -223,7 +224,7 @@ async function withRegionalMasks(original) {
  }));
  const fieldNames={...added.fieldNames};
  for(const parts of Object.values(colorLegend.palettes))for(const part of parts)fieldNames[part.filter]=part.name;
- return {
+ return withCranialNerves({
   ...original,slices,colorLegend,brainMaskCoverage,hindbrainBoundaries,deepWhiteBoundaries,lobeBoundaries:{4202:frontalBoundaries,4203:parietalBoundaries,4204:temporalBoundaries,4205:occipitalBoundaries},primaryAnatomyFilters,retiredBrainFilters:[4201,retiredHindbrainField,...duplicateBasalPointFilters],searchSeries:data.series.filter(series=>series.module==='brain3dmri'),arterialFields:arterial,ventricularFields:ventricular.fields,interactiveFields:true,defaultFieldComparison:true,atlasDefaultFilters:[4450,4451,4452,4453,4460,4461,4462,4463,4464],namedCompositeColors:{...added.namedCompositeColors,...colorLegend.palettes},fieldNames,brodmannNote:added.brodmannNote,cisternCatalog:added.cisternCatalog,structureLinks:added.structureLinks,masksInPoints:true,maskParts,
   filters:{...original.filters,brain3dmri:[...original.filters.brain3dmri.map(filter=>filter.id===1001?{...filter,name:'Цистерны и ликворные ориентиры'}:
     filter.id===1000?{...filter,name:'Ядра черепных нервов'}:filter),
@@ -231,7 +232,7 @@ async function withRegionalMasks(original) {
    {id:ventricularGroup,name:'Желудочки · цветные поля'},...ventricularFilters,...arterialFilters,...added.filters.filter(filter=>filter.id!==retiredHindbrainField && !duplicateBasalPointFilters.has(filter.id))]},
   structureNotes:{...original.structureNotes,...added.structureNotes,4455:'Учебное поле глубокого белого вещества на исходной T1. Различимые ядра, капсулы и размеченный ликвор исключены. Граница покрытия ориентировочная.',804441:mesialFieldNote,804442:mesialFieldNote,804451:peduncleFieldNote,804452:peduncleFieldNote,804453:peduncleFieldNote,804219:cerebellarLobeNote,804220:cerebellarLobeNote,804221:cerebellarLobeNote},
   searchAliases:{...original.searchAliases,...added.searchAliases}
- };
+ },data.series);
 }
 try{const res=await fetch('brain-data.json');if(!res.ok)throw Error('manifest');data=await res.json();data.series.forEach(setFieldOrientation);await applySeriesFit(data,'brain');const labels=await fetch('brain-labels.json');if(!labels.ok)throw Error('labels');annotationData=await labels.json();regionalAnnotations=await withRegionalMasks(annotationData);let saved;try{saved=JSON.parse(localStorage.getItem('brain-view-v1'));if(saved?.group!==group)saved=null}catch{}const requested=new URLSearchParams(location.search).get('series');if(data.series.some(s=>s.id===requested&&s.group===group))saved={ids:[requested],indices:[0]};build(saved)}catch(e){$('#summary').textContent='Не удалось открыть набор изображений.';$('#error').hidden=false;$('#error').textContent='Вернись в меню и открой раздел повторно.';console.error(e)}
 

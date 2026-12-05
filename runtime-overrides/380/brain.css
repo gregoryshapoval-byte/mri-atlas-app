@@ -117,3 +117,8 @@ body.atlasViewer{height:100dvh;overflow:hidden;background:#000}body.atlasViewer>
  text-transform: none;
  letter-spacing: 0;
 }
+
+/* Cranial nerve preset keeps the two display modes immediately accessible. */
+.cranialNerveModes { display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.45rem 0; }
+.cranialNerveModes button { min-height:44px;white-space:normal;font-size:.9rem;color:#ffe34b;border-color:#a89139; }
+.cranialNerveModes button[aria-pressed=true] { background:#443b1a;color:#fff1a3; }

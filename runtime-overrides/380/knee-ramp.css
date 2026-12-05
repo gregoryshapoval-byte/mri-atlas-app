@@ -32,3 +32,6 @@
 .zip-dot-approximate { border-style: dashed; border-color: #ffd899; background: #15171780; }
 .zip-normal-key { padding-left: 1.4rem; margin: .55rem 0; }
 .zip-normal-key:empty { display: none; }
+
+.zip-normal-key li.knee-slice-inactive { opacity: .48; }
+.zip-normal [hidden] { display: none !important; }

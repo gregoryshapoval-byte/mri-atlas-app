@@ -1,3 +1,4 @@
+import {attachSliceGestures, meniscalPoints, renderSliceLegend} from './knee-slice-controls.js';
 import {comparisons, kneeOnly, modelReference, planes} from './knee-reference-pd-data.js';
 
 const query = new URLSearchParams(location.search);
@@ -79,6 +80,8 @@ function normalColumn(item, manifest, labelData, container, startAt) {
   const dots = el('div', '', 'knee-reference-dots');
   dots.setAttribute('aria-hidden', 'true');
   box.append(dots);
+  box.style.aspectRatio = normal.crop[2] + ' / ' + (normal.crop[3] ?? normal.crop[2]);
+  box.classList.add('knee-slice-stage');
   const controls = el('div', '', 'knee-reference-controls');
   const previous = el('button', '‹');
   const next = el('button', '›');
@@ -101,7 +104,8 @@ function normalColumn(item, manifest, labelData, container, startAt) {
   const key = el('ol', '', 'knee-reference-key');
   key.setAttribute('aria-label', 'Подписи точек на МРТ');
   const atlasLink = link('Срез в полном атласе', 'knee-mri.html');
-  figure.append(box, caption, controls, position, toggleLabel, key, atlasLink);
+  const hint = el('p', 'Листайте пальцем по МР-снимку ↑↓ · двойное касание — масштаб. Серым — нет метки на срезе.', 'knee-slice-hint');
+  figure.append(caption, controls, position, toggleLabel, box, hint, key, atlasLink);
 
   function togglePoints() {
     dots.hidden = key.hidden = !toggle.checked;
@@ -110,29 +114,23 @@ function normalColumn(item, manifest, labelData, container, startAt) {
   function render() {
     const number = Number(slider.value);
     const frame = frames.get(number);
-    const [left, top, size] = normal.crop;
-    const points = (labelData.slices[frame.annotation]?.points ?? []).filter(({structure, x, y}) =>
-      Object.hasOwn(normal.labels, structure) && x >= left && x <= left + size && y >= top && y <= top + size);
+    const [left, top, width, height = width] = normal.crop;
+    const points = [...(labelData.slices[frame.annotation]?.points ?? []),
+      ...meniscalPoints(number, Number(id.split('-')[0]), Object.keys(normal.labels).map(Number))]
+      .filter(({structure, x, y}) =>
+        Object.hasOwn(normal.labels, structure) && x >= left && x <= left + width && y >= top && y <= top + height);
     setImage(img, frame.src, frame.width, frame.height, normal.crop, plane + ' PD с подавлением жира, кадр ' + number);
     previous.disabled = number === normal.first;
     next.disabled = number === normal.last;
     position.textContent = number + ' · ' + normal.first + '–' + normal.last;
     slider.setAttribute('aria-valuetext', 'Кадр ' + number);
-    dots.replaceChildren();
-    key.replaceChildren();
-    for (const [index, point] of points.entries()) {
-      const dot = el('span', String(index + 1));
-      dot.style.left = ((point.x - left) / size * 100) + '%';
-      dot.style.top = ((point.y - top) / size * 100) + '%';
-      dots.append(dot);
-      key.append(el('li', normal.labels[point.structure]));
-    }
-    if (!points.length) key.append(el('li', 'На этом срезе нет исходной точки для выбранной области.'));
+    renderSliceLegend(dots, key, points, normal.labels, normal.crop, 'knee-reference-dot', 'knee-reference-dot-approximate');
     const route = new URLSearchParams({series: id, frame: number, kneeReference: page, kneeCase: item.id, kneePanel: container.id});
     if (points.length) route.set('structure', points[0].structure);
     atlasLink.href = 'knee-mri.html?' + route;
   }
 
+  attachSliceGestures(box, slider, render);
   slider.oninput = render;
   previous.onclick = () => { slider.stepDown(); render(); };
   next.onclick = () => { slider.stepUp(); render(); };

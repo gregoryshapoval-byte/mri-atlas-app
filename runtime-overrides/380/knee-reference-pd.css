@@ -122,3 +122,16 @@
   margin: 0 auto;
   padding-inline: 0.75rem;
 }
+
+/* Same gestures as the perianal viewer, without capturing scroll outside the image. */
+.knee-slice-stage { touch-action: none; cursor: ns-resize; user-select: none; }
+.knee-slice-stage:focus-visible { outline: 2px solid #82e0d1; }
+.knee-slice-canvas { position: absolute; inset: 0; transform-origin: center; }
+.knee-slice-hint { font-size: .78rem; color: #adbecb; margin: .35rem 0; }
+.knee-reference-dots span.knee-reference-dot-approximate {
+  color: #dcfff6; background: #142b30; border: 1.5px dashed #a4ffea;
+}
+.knee-slice-inactive { opacity: .48; }
+.knee-reference-key { line-height: 1.4; }
+.knee-reference figure figcaption { margin: 0 0 .35rem; }
+.knee-reference figure:has(.knee-slice-stage) { align-self: start; }

@@ -1,3 +1,4 @@
+import {nerveFilterIds,isNerveFilter,drawCranialNerveFields} from './cranial-nerves.js';
 import {arterialPointName,addFieldComparison,canCompareFields,compareFieldSelection,composeFields,fieldCoordinates,fieldPointVisible,rasterFieldSelection} from './field-interaction.js';
 import {mountBrainLayerControls,refreshBrainLayerControls,restoreMaskChoices,scopedRasterMasks} from './brain-layer-controls.js';
 import {searchBrain} from './brain-search.js';
@@ -21,7 +22,8 @@ const brainAnatomyGroups = [
  {id:'deep', name:'Глубокие структуры', filters:[4460,4400,4470,988,4455,985]},
  {id:'hindbrain', name:'Ствол и мозжечок', filters:[994,989,4222,1000]},
  {id:'fluid', name:'Желудочки и цистерны', filters:[4490,1001,1002]},
- {id:'other', name:'Сосуды, нервы, основание черепа', filters:[1003,1004,1005,998,4100]},
+ {id:'nerves', name:'Черепные нервы', filters:nerveFilterIds},
+ {id:'other', name:'Сосуды и основание черепа', filters:[1003,1004,1005,4100]},
  {id:'additional', name:'Дополнительно', filters:[1012,1011]},
 ];
 const brainAnatomyDetails = {
@@ -48,6 +50,10 @@ export class AnnotationLayer{
   try{const saved=JSON.parse(localStorage.getItem(this.storageKey)??localStorage.getItem(data.storageKey||'brain-anatomy-v2'));if(saved){this.atlasDefaultsApplied=saved.atlasDefaultsApplied===true;for(const [k,v]of Object.entries(saved.groups||{}))this.enabled.set(k,new Set(v));this.hiddenStructures=new Set(saved.hidden||[]);if(data.searchSeries)this.maskChoices=restoreMaskChoices(saved.maskChoices);this.on=saved.on??true;this.names=saved.names??true;this.masks=saved.masks??true;this.markers=saved.markers??true;this.regionOnly=saved.regionOnly??false;if(typeof saved.fieldComparisonOverride==='boolean'){this.fieldComparisonOverride=saved.fieldComparisonOverride;this.fieldComparison=saved.fieldComparisonOverride;}if(SLICE_STEPS.includes(saved.scrollStep))viewer.gestures.step=saved.scrollStep}}catch{}
   if(data.searchSeries){
    const brainFilters=this.enabled.get('brain3dmri');
+   if(data.nerveFilterIds && brainFilters){
+    if(brainFilters.has(999)&&!data.nerveFilterIds.some(id=>brainFilters.has(id)))for(const id of data.nerveFilterIds)brainFilters.add(id);
+    brainFilters.delete(999);brainFilters.delete(998);
+   }
    if(brainFilters?.has(limbicCortex)){
     for(const filter of corticalLobeDetails(data.filters.brain3dmri,limbicCortex))brainFilters.add(filter.id);
    }
@@ -194,6 +200,11 @@ export class AnnotationLayer{
    this.syncSwitches();
   }
   if(checked && this.data.maskParts)setMaskFamily(active,ids,this.data.maskParts);
+  if(checked&&this.data.nerveFilterIds&&isNerveFilter(filter.id)){
+   const wasOff=!this.names&&!this.markers;this.on=this.markers=true;if(wasOff)this.names=this.masks=true;this.syncSwitches();
+   const series=this.v.series,has=f=>this.data.cranialNerveFields[f.annotation]?.some(r=>r.filter===filter.id);
+   if(!has(series.frames[this.v.index])){const candidates=series.frames.map((f,i)=>has(f)?i:null).filter(i=>i!==null).sort((a,b)=>Math.abs(a-this.v.index)-Math.abs(b-this.v.index));if(candidates.length)this.v.move(candidates[0]);}
+  }
   this.filtersUI();
   this.render();
   if(overview)this.search();
@@ -226,13 +237,25 @@ export class AnnotationLayer{
    box.append(anatomy);
    for(const group of brainAnatomyGroups){
     const open=document.createElement('button');open.className='groupOpen brainSectionOpen';
-    const title=document.createElement('span');title.textContent=group.name;
+    const title=document.createElement('span');title.textContent=group.name;open.setAttribute('aria-label',group.name);
     const arrow=document.createElement('span');arrow.className='chevron';arrow.textContent='›';
     open.append(title,arrow);
     open.onclick=()=>{this.filterPath.push(group.id);this.filtersUI()};
     box.append(open);
    }
    return;
+  }
+  if(category?.id==='nerves' && this.data.nerveFilterIds){
+   const selectAllNerves=()=>{this.active().clear();this.maskChoices.clear();this.hiddenStructures.clear();for(const id of this.data.nerveFilterIds)this.active().add(id);};
+   const revealNerves=()=>{const series=this.v.series,frame=series.frames[this.v.index],active=this.active();if(this.data.cranialNerveFields[frame.annotation]?.some(r=>active.has(r.filter)))return;const preferred={ax:100,cor:79,sag:17}[series.id];if(preferred!==undefined){const target=series.frames[preferred];if(target&&this.data.cranialNerveFields[target.annotation]?.some(r=>active.has(r.filter))){this.v.move(preferred);return;}}const available=series.frames.map((f,i)=>({i,found:this.data.cranialNerveFields[f.annotation]?.some(r=>active.has(r.filter))})).filter(x=>x.found).sort((a,b)=>Math.abs(a.i-this.v.index)-Math.abs(b.i-this.v.index));if(available.length)this.v.move(available[0].i);};
+   const mode=document.createElement('div');mode.className='cranialNerveModes';
+   for(const [name,kind] of [['Жёлтые поля + подписи','labels'],['Только точки хода','points']]){
+    const b=document.createElement('button');b.type='button';b.textContent=name;b.setAttribute('aria-pressed',String(this.on&&(kind==='labels'?this.names&&this.masks:!this.names&&this.markers)&&this.data.nerveFilterIds.some(id=>this.active().has(id))));
+    b.onclick=()=>{const active=this.active();const selected=this.data.nerveFilterIds.filter(id=>active.has(id));if(!selected.length)selectAllNerves();else{active.clear();this.maskChoices.clear();for(const id of selected)active.add(id)}revealNerves();this.masks=true;this.setMode(kind);this.controls.close()};mode.append(b);
+   }
+   const all=document.createElement('button');all.className='groupOpen';all.textContent='Все нервы, ветви V, хиазма';all.onclick=()=>{selectAllNerves();revealNerves();this.masks=true;this.setMode('labels');this.controls.close()};
+   const note=document.createElement('p');note.className='annotationHint';note.textContent='Жёлтые ориентиры с названиями сегментов: все исходные метки, в том числе внечерепные отделы. Хиазма и зрительные тракты — отдельно. Пунктир — ожидаемое положение, не точный контур. Сагиттальная исходная серия содержит одну половину головы; AX и COR — обе стороны.';
+   box.append(mode,all,note);
   }
   if(category?.id==='hemispheres' && canCompareFields(this.v.series) && this.data.maskParts?.[4500]){
    const button=document.createElement('button');
@@ -380,6 +403,7 @@ export class AnnotationLayer{
     swatch.style.cssText='width:1rem;height:1rem;border-radius:50%;flex:0 0 1rem;margin-inline-end:.5rem';
     swatch.style.backgroundColor='rgb('+color.join(',')+')';
     open.append(swatch);
+   }else if(overview && isNerveFilter(f.id)){const swatch=document.createElement('span');swatch.style.cssText='width:.8rem;height:.8rem;border-radius:50%;flex:0 0 .8rem;margin-inline-end:.5rem;background:#FFE34B';open.append(swatch);
    }else if(!overview){
     const im=document.createElement('img');im.src=anatomyGroupIcon(f,this.v.series.module);
     im.alt='';im.width=40;im.height=40;im.decoding='async';open.append(im);
@@ -432,7 +456,8 @@ export class AnnotationLayer{
   this.overlay.replaceChildren();this.overlay.setAttribute('viewBox',`0 0 ${w} ${h}`);this.overlay.hidden=!this.on;this.overlay.style.display=this.on?'block':'none';this.labelPager.hidden=true;drawTraining(this,this.displayedSeries||v.series,f,w,h);if(!this.on){this.popup.hidden=true;this.info.textContent='';return;}
   drawPerianalOrientation(this.overlay,this.data,this.displayedSeries||v.series,f,v,w,h);
   const compare=this.fieldComparison && this.data.interactiveFields && canCompareFields(this.displayedSeries||v.series);const fieldFilters=this.filters();const active=compare?compareFieldSelection(this.active()):this.active(),seen=new Set();const atlasLabels=new Set(this.masks?(a?.points||[]).filter(p=>p.atlasLabel).map(p=>p.structure):[]);
-  const pts=(a?.points||[]).filter(p=>{if((!active.has(p.filter) && !(p.filter===1004 && this.data.arterialFields && active.has(p.structure))) || this.hiddenStructures.has(p.structure))return false;if(compare&&p.filter>=4600&&p.filter<4800&&!this.active().has(p.filter))return false;if(compare&&p.structure!==this.selected&&!fieldPointVisible(p,f,fieldFilters,active))return false;if(p.filter===1011 && (p.atlasLabel?!this.masks:atlasLabels.has(p.structure)))return false;const key=p.structure+'|'+p.x+'|'+p.y;if(seen.has(key))return false;seen.add(key);return true}).map(p=>paintPoint(p.filter===1004 && this.data.arterialFields
+  if(this.data.cranialNerveFields)drawCranialNerveFields(this,f,v,w,h);
+  const pts=(a?.points||[]).filter(p=>{if(p.nerveTrajectory&&this.names)return false;if(p.structure===6340&&active.has(4917)&&p.filter!==4917)return false;if([6811,6813].includes(p.structure)&&active.has(4901)&&p.filter!==4901)return false;if(p.structure===6342&&active.has(4918)&&p.filter!==4918)return false;if((!active.has(p.filter) && !(p.filter===1004 && this.data.arterialFields && active.has(p.structure))) || this.hiddenStructures.has(p.structure))return false;if(compare&&p.filter>=4600&&p.filter<4800&&!this.active().has(p.filter))return false;if(compare&&p.structure!==this.selected&&!fieldPointVisible(p,f,fieldFilters,active))return false;if(p.filter===1011 && (p.atlasLabel?!this.masks:atlasLabels.has(p.structure)))return false;const key=p.structure+'|'+p.x+'|'+p.y;if(seen.has(key))return false;seen.add(key);return true}).map(p=>paintPoint(p.filter===1004 && this.data.arterialFields
    ? {...p,name:arterialPointName(p,f)} : p,this.filters())),visible=distinctReviewPoints(visiblePoints(pts,f,v,w,h),this.selected);
   visible.push(...drawRegions(this.overlay,(a?.regions||[]).filter(r=>(r.lineMarker?this.markers:this.names&&this.masks)&&this.active().has(r.filter)&&!this.hiddenStructures.has(r.structure)),f,v,w,h,this.selected));
   if(this.lastFrame!==f.annotation){this.lastFrame=f.annotation;this.labelPage=0;this.fieldSelection=null}
@@ -447,7 +472,7 @@ export class AnnotationLayer{
    const text=svgEl('text',{x:tx,y:top+15,fill:p.color,'text-anchor':p.side?'end':'start','font-size':font,'font-family':'sans-serif',stroke:'#000','stroke-width':.7,'stroke-linejoin':'round','paint-order':'stroke'});
    lines.forEach((line,i)=>{const t=svgEl('tspan',{x:tx,dy:i?15:0});t.textContent=line;text.append(t)});g.append(text);g.onkeydown=e=>{if(e.key==='Enter'){this.selected=p.structure;this.drawOverlay()}};this.overlay.append(g);
   }
-  const numberPositions=numberPlacements(visible.filter(p=>this.data.numberedStructures?.[p.structure]),w,h);if(this.markers)for(const p of visible.filter(p=>!p.region)){const g=svgEl('g',{'data-structure':p.structure,'aria-label':p.fullName||p.name});const number=this.data.numberedStructures?.[p.structure];if(number){const pos=numberPositions.get(p.structure);g.classList.add('segmentNumber');g.append(svgEl('line',{x1:p.sx,y1:p.sy,x2:pos.x,y2:pos.y,stroke:p.color,'stroke-width':1}),svgEl('circle',{cx:p.sx,cy:p.sy,r:2,fill:p.color}));g.append(svgEl('rect',{x:pos.x-(number.length>3?29:23),y:pos.y-11,width:number.length>3?58:46,height:22,rx:5,fill:'#071014','fill-opacity':.72,stroke:p.color,'stroke-width':1}));const text=svgEl('text',{x:pos.x,y:pos.y+5,'text-anchor':'middle','font-size':14,'font-weight':700,'font-family':'sans-serif',fill:'#F4F7FA'});text.textContent=(p.approximate?'≈':'')+number;g.append(text);this.overlay.append(g);continue}g.append(svgEl('circle',{cx:p.sx,cy:p.sy,r:9,fill:'transparent'}),svgEl('circle',{cx:p.sx,cy:p.sy,r:p.approximate?6:(p.structure===this.selected?5:3.5),fill:p.approximate?'none':p.color,stroke:p.approximate?p.color:'#304039','stroke-width':p.approximate?2:1,'stroke-dasharray':p.approximate?'3 2':'none'}));this.overlay.append(g)}
+  const numberPositions=numberPlacements(visible.filter(p=>this.data.numberedStructures?.[p.structure]),w,h);if(this.markers)for(const p of visible.filter(p=>!p.region)){const g=svgEl('g',{'data-structure':p.structure,'aria-label':p.fullName||p.name});const number=this.data.numberedStructures?.[p.structure];if(number){const pos=numberPositions.get(p.structure);g.classList.add('segmentNumber');g.append(svgEl('line',{x1:p.sx,y1:p.sy,x2:pos.x,y2:pos.y,stroke:p.color,'stroke-width':1}),svgEl('circle',{cx:p.sx,cy:p.sy,r:2,fill:p.color}));g.append(svgEl('rect',{x:pos.x-(number.length>3?29:23),y:pos.y-11,width:number.length>3?58:46,height:22,rx:5,fill:'#071014','fill-opacity':.72,stroke:p.color,'stroke-width':1}));const text=svgEl('text',{x:pos.x,y:pos.y+5,'text-anchor':'middle','font-size':14,'font-weight':700,'font-family':'sans-serif',fill:'#F4F7FA'});text.textContent=(p.approximate?'≈':'')+number;g.append(text);this.overlay.append(g);continue}g.append(svgEl('circle',{cx:p.sx,cy:p.sy,r:9,fill:'transparent'}),svgEl('circle',{cx:p.sx,cy:p.sy,r:p.nerveLandmark&&!this.names?(p.structure===this.selected?5:3.2):(p.approximate?6:(p.structure===this.selected?5:3.5)),fill:p.approximate?'none':p.color,stroke:p.approximate?p.color:'#304039','stroke-width':p.approximate?(p.nerveLandmark&&!this.names?1.2:2):1,'stroke-dasharray':p.approximate?'3 2':'none'}));this.overlay.append(g)}
   this.labelPager.hidden=!this.names||(layout.pages<=1&&!layout.labels.some(p=>p.requiresFilter));this.labelPager.textContent=layout.labels.some(p=>p.requiresFilter)?'Плотная разметка · выберите группы в «Анатомии»':`Подписи ${layout.page+1}/${layout.pages} · ещё ›`;
   const selected=this.fieldSelection || visible.find(p=>p.structure===this.selected);
   this.popup.hidden=!selected;

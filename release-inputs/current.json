@@ -1333,6 +1333,8 @@
     "knee-reference-pd-data.js",
     "knee-reference-pd.css",
     "knee-reference-pd.js",
+    "knee-slice-controls.js",
+    "cranial-nerves.js",
     "knee-zip-normal.js",
     "knee-zip/normal-yoo14.webp",
     "knee-zip/wrisberg-yoo12.webp",

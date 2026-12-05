@@ -717,7 +717,7 @@ try {
 
  await page.getByRole('button',{name:'☰ Анатомия'}).click();
  const arteryMenu=page.locator('dialog.anatomyDrawer');
- await arteryMenu.getByRole('button',{name:'Сосуды, нервы, основание черепа'}).click();
+ await arteryMenu.getByRole('button',{name:'Сосуды и основание черепа'}).click();
  await arteryMenu.locator('.filterList').getByRole('button',{name:'Бассейны кровоснабжения'}).click();
  await arteryMenu.getByRole('button',{name:/Корковая пограничная зона.*справа/}).waitFor();
  await arteryMenu.getByRole('switch',{name:'Бассейн ПМА',exact:true}).uncheck();

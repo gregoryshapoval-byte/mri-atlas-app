@@ -1,16 +1,13 @@
+import {attachSliceGestures, meniscalPoints, renderSliceLegend} from './knee-slice-controls.js';
 import {meniscalLandmarks} from './knee-meniscal-anatomy.js';
 
 const panel = document.getElementById('zipNormalPd');
 const section = document.getElementById('zipKnee');
 const seriesId = '653-contraste_dp';
 const crop = {left: 112, top: 230, size: 236};
-const anatomy = new Map([
-  [1703, 'Латеральный мениск'],
-  [1706, 'Передняя менискобедренная связка Хамфри'],
-  [1707, 'Задняя менискобедренная связка Врисберга'],
-  [1713, 'Задняя крестообразная связка'],
-]);
-const neighboringLandmarks = meniscalLandmarks.filter(item => [39412, 39413, 39414, 39417].includes(item.id));
+const anatomy = Object.fromEntries(meniscalLandmarks
+  .filter(item => [1706, 1707, 39412, 39413, 39414, 39417].includes(item.id))
+  .map(item => [item.id, item.name]));
 
 async function read(path) {
   const response = await fetch(path);
@@ -43,17 +40,12 @@ async function mount() {
     function render() {
       const number = Number(knob.value);
       const frame = framesByNumber.get(number);
-      const points = (labels.slices[frame.annotation]?.points ?? [])
-        .filter(point => anatomy.has(point.structure))
-        .map(point => ({...point, label: anatomy.get(point.structure)}));
-      for (const item of neighboringLandmarks) {
-        const expected = item.expected.find(([plane, slice]) => plane === 653 && slice === number);
-        if (expected) points.push({x: expected[2], y: expected[3], label: item.name, approximate: true});
-      }
+      const points = [...(labels.slices[frame.annotation]?.points ?? []).filter(point => Object.hasOwn(anatomy, point.structure)),
+        ...meniscalPoints(number, 653, Object.keys(anatomy).map(Number))];
       const visiblePoints = points.filter(point => point.x >= crop.left && point.x <= crop.left + crop.size &&
         point.y >= crop.top && point.y <= crop.top + crop.size);
       const route = new URLSearchParams({series: seriesId, frame: number, zipReturn: '1'});
-      const named = [1707, 1706].find(id => points.some(point => point.structure === id));
+      const named = [1707, 1706, 39412, 39413, 39414, 39417].find(id => visiblePoints.some(point => point.structure === id));
       if (named) route.set('structure', named);
       full.href = 'knee-mri.html?' + route;
       full.textContent = named ? 'Открыть этот срез в атласе с меткой' : 'Открыть этот срез в атласе';
@@ -65,24 +57,9 @@ async function mount() {
       image.style.left = (-crop.left / crop.size * 100) + '%';
       image.style.top = (-crop.top / crop.size * 100) + '%';
       image.alt = 'Сагиттальная PD с подавлением жира, кадр ' + number;
-      layer.replaceChildren();
-      caption.replaceChildren();
-      status.textContent = '';
-      for (const [index, point] of visiblePoints.entries()) {
-        const marker = document.createElement('span');
-        marker.className = point.approximate ? 'zip-dot zip-dot-approximate' : 'zip-dot';
-        marker.style.left = ((point.x - crop.left) / crop.size * 100) + '%';
-        marker.style.top = ((point.y - crop.top) / crop.size * 100) + '%';
-        marker.textContent = index + 1;
-        marker.title = (point.approximate ? '≈ ' : '') + point.label;
-        marker.setAttribute('aria-hidden', 'true');
-        layer.append(marker);
-        const line = document.createElement('li');
-        line.textContent = marker.title;
-        caption.append(line);
-      }
+      renderSliceLegend(layer, caption, visiblePoints, anatomy, [crop.left, crop.top, crop.size], 'zip-dot', 'zip-dot-approximate');
       layer.hidden = caption.hidden = !toggle.checked;
-      if (toggle.checked && !visiblePoints.length) status.textContent = 'На этом кадре нет исходной метки выбранной области.';
+      status.textContent = '≈ — область поиска; серым — нет метки на текущем срезе.';
       image.src = frame.src;
     }
 
@@ -91,6 +68,7 @@ async function mount() {
       caption.replaceChildren();
       status.textContent = 'Не удалось открыть этот снимок.';
     });
+    attachSliceGestures(image.parentElement, knob, render);
     knob.disabled = false;
     knob.oninput = render;
     toggle.onchange = render;
