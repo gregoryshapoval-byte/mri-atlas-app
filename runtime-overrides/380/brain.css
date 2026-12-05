@@ -122,3 +122,6 @@ body.atlasViewer{height:100dvh;overflow:hidden;background:#000}body.atlasViewer>
 .cranialNerveModes { display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.45rem 0; }
 .cranialNerveModes button { min-height:44px;white-space:normal;font-size:.9rem;color:#ffe34b;border-color:#a89139; }
 .cranialNerveModes button[aria-pressed=true] { background:#443b1a;color:#fff1a3; }
+
+.headMuscleModes button { color:#cf9bff;border-color:#a886c7; }
+.headMuscleModes button[aria-pressed=true] { background:#402b52;color:#f2dfff; }
