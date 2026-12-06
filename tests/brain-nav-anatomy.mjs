@@ -6,7 +6,8 @@ import {chooseEntries,readSelection,anatomyURL,tumorPresets} from '../runtime-ov
 const read=p=>readFileSync(p,'utf8');
 const manifest=JSON.parse(read('release-inputs/current.json'));
 for(const f of ['brain-nav-anatomy.html','brain-nav-anatomy.js','brain-nav-anatomy-data.js'])assert.ok(manifest.additions.includes(f));
-const registered=new Set(JSON.parse(read('release-inputs/search-routes.json')).additions.map(x=>x.url));
+const searchRoutes=JSON.parse(read('release-inputs/search-routes.json'));
+const registered=new Set([...searchRoutes.existing,...searchRoutes.additions].map(x=>x.url));
 const source=read('runtime-overrides/380/neuro306-data.js');
 const modules=JSON.parse(source.slice(source.indexOf('{'),source.indexOf('\n};')+2));
 for(const [page,entries] of Object.entries(externalBrainCases)){assert.ok(modules[page]);modules[page].cases.push(...entries);}
