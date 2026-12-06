@@ -1337,7 +1337,9 @@
     "foot-mri-anatomy151.json",
     "multiple-sclerosis.html",
     "multiple-sclerosis.js",
-    "chiari.js"
+    "chiari.js",
+    "neurofibromatosis.html",
+    "neurofibromatosis.js"
   ],
   "generated": [
     "app-version-data.js",
@@ -2588,7 +2590,8 @@
     "white-matter-console.css",
     "vascular-console.js",
     "infection-console.js",
-    "atrophy-csf-console.js"
+    "atrophy-csf-console.js",
+    "brain-stage8-console.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

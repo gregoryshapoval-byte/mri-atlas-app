@@ -1,3 +1,4 @@
+import {isStage8Page,stage8Icon,stage8Comparisons,appendStage8Scheme} from './brain-stage8-console.js';
 import {isStage7Page,stage7Icon,stage7Comparisons,appendStage7Scheme} from './atrophy-csf-console.js';
 import {isInfectionPage,infectionIcon,infectionComparisons,appendInfectionScheme} from './infection-console.js';
 import {isVascularPage,vascularIcon,vascularComparisons,appendVascularScheme} from './vascular-console.js';
@@ -177,10 +178,11 @@ export function mountViewer(root, page, config, comparisons = []) {
   const vascular=isVascularPage(page);
   const infection=isInfectionPage(page);
   const stage7=isStage7Page(page);
-  const tumor = tumorConsoleEnabled(page)||whiteMatter||vascular||infection||stage7;
+  const stage8=isStage8Page(page);
+  const tumor = tumorConsoleEnabled(page)||whiteMatter||vascular||infection||stage7||stage8;
   if(tumor)installTumorConsole(root);
-  if(whiteMatter||vascular||infection||stage7){root.classList.add('whiteMatterConsole');const style=element('link');style.rel='stylesheet';style.href='white-matter-console.css';document.head.append(style);}
-  const heading = element('h2', 'Реальные снимки');
+  if(whiteMatter||vascular||infection||stage7||stage8){root.classList.add('whiteMatterConsole');const style=element('link');style.rel='stylesheet';style.href='white-matter-console.css';document.head.append(style);}
+  const heading = element('h2', page==='brain-trauma'?'Реальные МРТ и КТ':'Реальные снимки');
   const controls = element('div', '', 'neuro-view-controls');
   const pattern = element('select');
   pattern.id = 'condition306';
@@ -198,7 +200,7 @@ export function mountViewer(root, page, config, comparisons = []) {
     return option(item.title + suffix, item.id);
   }));
   if (conditions.length > 1) pattern.append(option('Все паттерны', 'all'));
-  const refreshPatternMenu=whiteMatter?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans):vascular?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,vascularIcon):infection?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,infectionIcon):stage7?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,id=>stage7Icon(id,page)):null;
+  const refreshPatternMenu=whiteMatter?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans):vascular?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,vascularIcon):infection?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,infectionIcon):stage7?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,id=>stage7Icon(id,page)):stage8?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,id=>stage8Icon(id,page)):null;
 
   const query = element('input');
   query.type = 'search';
@@ -276,6 +278,8 @@ export function mountViewer(root, page, config, comparisons = []) {
   if(infectionComparison)comparisonBlocks.unshift(infectionComparison);
   const stage7Comparison=stage7?makeWhiteMatterComparison(page,config.whiteMatterLibrary??{},cases,figure,(entry,index)=>{query.value='';pattern.value=entry.condition;update(entry.id,false,index);save();root.scrollIntoView({block:'start'});},{groups:stage7Comparisons[page],id:'stage7-comparisons',parameter:'stage7Compare',label:'Выбор МР-сравнения'}):null;
   if(stage7Comparison)comparisonBlocks.unshift(stage7Comparison);
+  const stage8Comparison=stage8?makeWhiteMatterComparison(page,config.whiteMatterLibrary??{},cases,figure,(entry,index)=>{query.value='';pattern.value=entry.condition;update(entry.id,false,index);save();root.scrollIntoView({block:'start'});},{groups:stage8Comparisons[page],id:'stage8-comparisons',parameter:'stage8Compare',label:'Выбор МР-сравнения'}):null;
+  if(stage8Comparison)comparisonBlocks.unshift(stage8Comparison);
   root.append(...comparisonBlocks, referenceFold);
   const showPatternReading = createPatternReading(reference, referenceFold);
   let current;
@@ -285,7 +289,7 @@ export function mountViewer(root, page, config, comparisons = []) {
   function showCase(entry,restorePanel=false,requestedPanel) {
     current = entry;
     selectedPanel=entry&&Number.isInteger(requestedPanel)&&requestedPanel>=0&&requestedPanel<entry.panels.length?requestedPanel:entry&&restorePanel&&tumor?casePanelFromLocation(entry):0;
-    if(entry){outcome?.selectCase(entry.id);wmComparison?.selectCase(entry.id);vascularComparison?.selectCase(entry.id);infectionComparison?.selectCase(entry.id);stage7Comparison?.selectCase(entry.id);}
+    if(entry){outcome?.selectCase(entry.id);wmComparison?.selectCase(entry.id);vascularComparison?.selectCase(entry.id);infectionComparison?.selectCase(entry.id);stage7Comparison?.selectCase(entry.id);stage8Comparison?.selectCase(entry.id);}
     shot.removeAttribute('id');
     series.replaceChildren();
     shot.replaceChildren();
@@ -293,7 +297,7 @@ export function mountViewer(root, page, config, comparisons = []) {
     context.textContent = entry?.phase || '';
     context.hidden = !context.textContent;
     series.hidden = true;
-    if (!entry) {if(whiteMatter&&!query.value.trim())appendWhiteMatterScheme(metadata,page,null,pattern.value);if(vascular&&!query.value.trim())appendVascularScheme(metadata,page,null,pattern.value);if(infection&&!query.value.trim())appendInfectionScheme(metadata,null,pattern.value);if(stage7&&!query.value.trim())appendStage7Scheme(metadata,page,null,pattern.value);return;}
+    if (!entry) {if(whiteMatter&&!query.value.trim())appendWhiteMatterScheme(metadata,page,null,pattern.value);if(vascular&&!query.value.trim())appendVascularScheme(metadata,page,null,pattern.value);if(infection&&!query.value.trim())appendInfectionScheme(metadata,null,pattern.value);if(stage7&&!query.value.trim())appendStage7Scheme(metadata,page,null,pattern.value);if(stage8&&!query.value.trim())appendStage8Scheme(metadata,page,null,pattern.value,config.stage8Figures);return;}
     shot.id = 'n306-case-' + entry.id;
     const names = entry.panels.map(panelLabel);
     entry.panels.forEach((panel, index) => {
@@ -313,7 +317,7 @@ export function mountViewer(root, page, config, comparisons = []) {
     const review = metadata.querySelector('details > summary');
     if (review) review.textContent = 'Что видно на снимках';
     const scheme = fold('Учебная схема');
-    const schemeOk=(infection&&appendInfectionScheme(scheme,entry,pattern.value))||(whiteMatter&&appendWhiteMatterScheme(scheme,page,entry,pattern.value))||(tumor&&appendTumorScheme(scheme,entry.schemePage||page,entry.schemeCondition||entry.condition,entry))||appendCaseScheme(scheme, 'neuro', entry.schemeCondition||entry.condition, entry.schemePage||page)||(vascular&&appendVascularScheme(scheme,page,entry,pattern.value))||(stage7&&appendStage7Scheme(scheme,page,entry,pattern.value));
+    const schemeOk=(infection&&appendInfectionScheme(scheme,entry,pattern.value))||(whiteMatter&&appendWhiteMatterScheme(scheme,page,entry,pattern.value))||(tumor&&appendTumorScheme(scheme,entry.schemePage||page,entry.schemeCondition||entry.condition,entry))||(stage8&&config.stage8Figures?.[entry.condition]&&appendStage8Scheme(scheme,page,entry,pattern.value,config.stage8Figures))||appendCaseScheme(scheme, 'neuro', entry.schemeCondition||entry.condition, entry.schemePage||page)||(vascular&&appendVascularScheme(scheme,page,entry,pattern.value))||(stage7&&appendStage7Scheme(scheme,page,entry,pattern.value))||(stage8&&appendStage8Scheme(scheme,page,entry,pattern.value,config.stage8Figures));
     if(tumor){const timeline=isFollowupPage(page)?makeFollowupTimeline(entry,figure,index=>{showPanel(index,true);shot.scrollIntoView({block:'start'});}):null;metadata.prepend(makeCaseTools(page,entry,{scheme:schemeOk?scheme:null,comparison:comparisonBlocks[0],timeline,reference:()=>root.querySelector('.brainPatternReading'),readIndex:()=>selectedPanel}));}
     else if(schemeOk)metadata.append(scheme);
     if (entry.source || entry.original || entry.license) metadata.append(credit(entry));
@@ -341,7 +345,7 @@ export function mountViewer(root, page, config, comparisons = []) {
       entry.title, entry.phase, entry.note, entry.trap, entry.authors,
       ...entry.panels.map(panel => [panel.label, panel.note].join(' '))
     ].join(' ')).includes(searchTerm));
-    selected.replaceChildren(...visibleCases.map(entry => option(entry.title, entry.id)));
+    selected.replaceChildren(...visibleCases.map(entry => option(page==='brain-trauma'?(entry.panels.every(p=>p.modality==='CT')?'КТ · ':entry.panels.some(p=>p.modality==='CT')?'МРТ + КТ · ':'МРТ · ')+entry.title:entry.title, entry.id)));
     const match = visibleCases.find(entry => entry.id === wanted)
       || visibleCases.find(entry => entry.id === featuredCases[pattern.value])
       || visibleCases[0];

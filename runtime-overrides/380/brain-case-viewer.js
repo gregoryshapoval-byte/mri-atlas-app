@@ -1,3 +1,4 @@
+import {isStage8Page,buildStage8Cases,stage8Conditions,stage8Featured} from './brain-stage8-console.js';
 import {isStage7Page,stage7Cases,stage7Conditions,stage7Featured,loadChiariCases} from './atrophy-csf-console.js';
 import {isInfectionPage,buildInfectionCases,infectionFeatured,infectionConditions} from './infection-console.js';
 import {isVascularPage,buildVascularCases,vascularFeatured} from './vascular-console.js';
@@ -70,24 +71,18 @@ const additionalCases = {
     reuseDiffusionCase('ischemia-lu-fig1', 'ischemia'),
     reuseDiffusionCase('subacute-infarct-cai-fig1', 'ischemia')
   ],
-  'brain-infections': [{ ...reuseDiffusionCase('brain-infections--abscess-gd', 'abscess'), id: 'abscess-diffusion-pair' }],
-  nvc310: [{
-    id: 'v-contact-fiesta',
-    condition: 'v-contact',
-    title: 'V нерв · контакт без деформации на FIESTA',
-    authors: 'Kumar и соавт., рис. 1',
-    source: 'https://doi.org/10.25259/SNI_1021_2024',
-    license: 'CC BY-NC-SA 4.0',
-    license_url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
-    panels: [{
-      file: 'nvc310/v-contact-fig1.png',
-      label: 'FIESTA · аксиальная и корональная реконструкции',
-      note: 'Белые стрелки указывают на V нервы. Ход и калибр нервов в зонах контакта сохранены.'
-    }]
-  }]
+  'brain-infections': [{ ...reuseDiffusionCase('brain-infections--abscess-gd', 'abscess'), id: 'abscess-diffusion-pair' }]
 };
 
 const relatedCases = {
+  'brain-clinical299': {
+    arterial:{title:'Артериальные заболевания и имитаторы',href:'vascular-mimics306.html'},
+    sah:{title:'Открыть реальные примеры САК',href:'venous-aneurysm-sah.html'},
+    'after-treatment':{title:'Контроль опухолей после лечения',href:'after-treatment.html'},
+    'tumor-adult':{title:'Опухоли головного мозга',href:'brain-tumors.html'},
+    'tumor-other':{title:'Глионейрональные опухоли',href:'glioneuronal.html'},
+    encephalitis:{title:'Инфекции и воспаление',href:'brain-infections.html'}
+  },
   'csf-disorders': {
     low: {
       title: 'Открыть случай внутричерепной гипотензии в модуле Киари',
@@ -107,6 +102,13 @@ const infectionCases=isInfectionPage(page)&&config?buildInfectionCases(config.ca
 let chiariCases=[];
 if(page==='csf-disorders')try{chiariCases=await loadChiariCases();}catch(e){console.warn(e);}
 const clinical7=isStage7Page(page)&&config?stage7Cases(page,config.cases,modules306,chiariCases):null;
+const clinical8=isStage8Page(page)&&config?buildStage8Cases(page,config.cases,modules306):null;
+let stage8Figures={};
+try{
+ if(page==='epilepsy')stage8Figures=(await import('./epilepsy-figures.js')).figures;
+ else if(page==='brain-trauma')stage8Figures=(await import('./brain-trauma-figures.js')).figures;
+ else if(page==='toxic-hypoxic')stage8Figures=(await import('./toxic-hypoxic-figures.js')).figures;
+}catch(e){console.warn('Local schematic gallery unavailable',e);}
 if (config && root) {
   document.body.classList.add('neuroCompact309');
   const data = comparisons[page];
@@ -117,9 +119,10 @@ if (config && root) {
   mountViewer(root, page, {
     ...config,
     whiteMatterLibrary: modules306,
-    conditions: infectionCases?infectionConditions(config.conditions,infectionCases):clinical7?stage7Conditions(page,config.conditions,clinical7):config.conditions,
-    cases: [...(page==='brain-metastases'?buildTumorCaseGroups(config.cases):[]), ...(page==='brain-tumor-cases'?config.cases.map(linkGalleryCase):isFollowupPage(page)?buildFollowupCases(page,config.cases):isWhiteMatterPage(page)?buildWhiteMatterCases(page,config.cases):isVascularPage(page)?buildVascularCases(page,config.cases):infectionCases??clinical7??config.cases), ...(additionalCases[page] || [])],
-    featuredCases: page==='brain-metastases'?{single:'met-1-series',ventricle:'met-2-series',multiple:'met-3-series',blood:'met-3-series'}:page==='brain-metastases-followup'?{necrosis:'asl-necrosis-series',recurrence:'asl-tumor-series',comparison:'cbv-progression-series'}:page==='glioma-followup'?{psp:'pseudo',progression:'progression',necrosis:'completion-radiation-necrosis',mixed:'completion-mixed',antivegf:'completion-pseudoresponse',baseline:'completion-resection-baseline'}:isVascularPage(page)?{...featuredCases[page],...vascularFeatured[page]}:isInfectionPage(page)?{...featuredCases[page],...infectionFeatured}:isStage7Page(page)?{...featuredCases[page],...stage7Featured[page]}:featuredCases[page],
+    stage8Figures,
+    conditions: infectionCases?infectionConditions(config.conditions,infectionCases):clinical7?stage7Conditions(page,config.conditions,clinical7):clinical8?stage8Conditions(page,config.conditions):config.conditions,
+    cases: [...(page==='brain-metastases'?buildTumorCaseGroups(config.cases):[]), ...(page==='brain-tumor-cases'?config.cases.map(linkGalleryCase):isFollowupPage(page)?buildFollowupCases(page,config.cases):isWhiteMatterPage(page)?buildWhiteMatterCases(page,config.cases):isVascularPage(page)?buildVascularCases(page,config.cases):infectionCases??clinical7??clinical8??config.cases), ...(additionalCases[page] || [])],
+    featuredCases: page==='brain-metastases'?{single:'met-1-series',ventricle:'met-2-series',multiple:'met-3-series',blood:'met-3-series'}:page==='brain-metastases-followup'?{necrosis:'asl-necrosis-series',recurrence:'asl-tumor-series',comparison:'cbv-progression-series'}:page==='glioma-followup'?{psp:'pseudo',progression:'progression',necrosis:'completion-radiation-necrosis',mixed:'completion-mixed',antivegf:'completion-pseudoresponse',baseline:'completion-resection-baseline'}:isVascularPage(page)?{...featuredCases[page],...vascularFeatured[page]}:isInfectionPage(page)?{...featuredCases[page],...infectionFeatured}:isStage7Page(page)?{...featuredCases[page],...stage7Featured[page]}:isStage8Page(page)?{...featuredCases[page],...stage8Featured[page]}:featuredCases[page],
     relatedCases: relatedCases[page]
   }, groups);
 
