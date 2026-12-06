@@ -1,0 +1,25 @@
+#cuff-stage3{margin:18px 0;color:#e5edf7}
+#cuff-stage3 .cs3-nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#cuff-stage3 button{font-size:14px;padding:8px 10px;min-height:40px}
+#cuff-stage3 button[aria-pressed=true]{background:#64d5ba;color:#0b2926;border-color:#64d5ba;font-weight:700}
+#cuff-stage3 button:disabled{opacity:.45;cursor:default}
+#cuff-stage3 .cs3-card{background:#162332;border:1px solid #2b4054;border-radius:14px;padding:12px;margin:12px 0}
+#cuff-stage3 .cs3-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#cuff-stage3 h2,#cuff-stage3 h3{margin:6px 0}
+#cuff-stage3 .cs3-vis{color:#9be0d2;font-size:13px}
+#cs3-picture{height:clamp(265px,55vw,470px);background:#080d13;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:auto;touch-action:pan-y}
+#cs3-picture img{height:100%;width:100%;object-fit:contain;display:block;max-width:none}
+#cs3-picture img.zoomed{width:160%;height:160%;object-fit:contain;align-self:flex-start;flex-shrink:0;margin:auto}
+#cs3-picture img[hidden],#cuff-stage3 [hidden]{display:none!important}
+#cs3-empty{color:#bac8d7;text-align:center;padding:20px}
+#cs3-caption{min-height:3.3em;font-size:14px;color:#c2d0dc;margin:8px 0}
+#cs3-scheme svg{width:100%;max-width:420px;height:auto;display:block;margin:auto;background:#101b26;border-radius:10px}
+#cs3-source{font-size:12px;color:#a3b5c9}
+#cuff-stage3 .cs3-links{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+#cuff-stage3 details{margin-top:10px;padding:12px;border:1px solid #3b4e60;border-radius:10px}
+#cuff-stage3 summary,#cs3-old>summary{cursor:pointer;font-weight:700;color:#a5e2d6}
+#cs3-old{margin:20px 0}
+#cuff-stage3 .cs3-table{overflow-x:auto}
+#cuff-stage3 table{min-width:0;font-size:14px;width:100%;table-layout:auto}
+#cuff-stage3 th,#cuff-stage3 td{overflow-wrap:anywhere;vertical-align:top}
+@media(max-width:450px){#cuff-stage3 .cs3-card{padding:8px}#cuff-stage3 button{padding:7px 9px}#cuff-stage3 .cs3-nav{gap:5px}#cuff-stage3 .cs3-vis{font-size:12px}}

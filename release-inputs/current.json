@@ -1347,6 +1347,9 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "cuff-stage3.js",
+    "cuff-stage3-data.js",
+    "cuff-stage3.css",
     "brain-nav-compare.js",
     "brain-nav-compare-data.js",
     "brain-nav-features-data.js",
