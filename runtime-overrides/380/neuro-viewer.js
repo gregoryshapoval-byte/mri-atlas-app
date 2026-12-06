@@ -86,6 +86,19 @@ export function createFigures() {
     if (panel.overlay) {
       const layer = element('span', '', 'neuro-view-overlay');
       layer.append(scan);
+      // Fit the wrapper to the same aspect ratio as the image, so the
+      // teaching SVG keeps its coordinates even in a height-limited frame.
+      if (panel.box) {
+        layer.style.setProperty('--console-ratio', String(panel.box[2] / panel.box[3]));
+      } else {
+        const fitLayer = () => {
+          if (scan.naturalWidth && scan.naturalHeight) {
+            layer.style.setProperty('--console-ratio', String(scan.naturalWidth / scan.naturalHeight));
+          }
+        };
+        scan.addEventListener('load', fitLayer, { once: true });
+        if (scan.complete) fitLayer();
+      }
       // The overlay is supplied by the packaged teaching case, like the legacy viewer.
       layer.insertAdjacentHTML('beforeend', panel.overlay);
       const marks = layer.querySelector('svg');

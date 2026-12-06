@@ -15,7 +15,7 @@
 .whiteMatterConsole .whiteMatterPair a{display:inline-flex;align-items:center;min-height:44px;font-size:.8rem;color:#80e3d2}
 .whiteMatterConsole .whiteMatterPair section{min-width:0;overflow-wrap:anywhere}
 .whiteMatterConsole .whiteMatterPair h4{min-height:0}
-.whiteMatterConsole .whiteMatterPair .neuro-view-image{height:clamp(125px,36vw,240px)}
+.whiteMatterConsole .whiteMatterPair{--console-frame-h:clamp(125px,36vw,240px)}
 @media(min-width:620px){.whiteMatterConsole .whiteMatterPair:has(>section:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}.whiteMatterConsole .whiteMatterPair section:last-child:nth-child(3){grid-column:auto;max-width:none;justify-self:stretch}}
 .whiteMatterConsole .neuro-view-controls label[hidden]{display:none!important}
 

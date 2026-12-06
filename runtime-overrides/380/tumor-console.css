@@ -1,13 +1,16 @@
-.tumorConsole{--console-frame-h:clamp(235px,67vw,430px);overflow-anchor:none}
+.tumorConsole{--console-frame-h:clamp(235px,100vw,430px);overflow-anchor:none}
 .tumorConsole .tumorShot{min-width:0;outline-offset:3px;touch-action:pan-y}
 .tumorConsole .tumorShot>.tumorFrameNav{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;text-align:center;margin:5px 0}
 .tumorFrameNav button,.tumorShortcuts button,.tumorShortcuts a,.tumorCaseStudy button{border:1px solid #465d72;border-radius:8px;color:#d7f7f2;background:#152b38;font:inherit;font-size:.86rem;min-height:44px;padding:8px;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
 .tumorFrameNav button:disabled{opacity:.35}
-.tumorConsole .tumorShot .gbm-image,.tumorConsole .tumorShot .neuro-view-image{height:var(--console-frame-h);display:grid;place-items:center;overflow:hidden}
-.tumorConsole .tumorShot .gbm-image>img,.tumorConsole .tumorShot .neuro-view-image>img{max-width:100%;max-height:100%;object-fit:contain}
-.tumorConsole .tumorShot :is(.gbm-crop,.neuro-view-crop){width:min(100%,calc(var(--console-frame-h) * var(--console-ratio,1)));max-width:100%;max-height:100%}
-.tumorConsole .tumorShot .neuro-view-overlay{max-height:100%;max-width:100%;height:100%;display:flex;align-items:center;justify-content:center}
-.tumorConsole .tumorShot .neuro-view-overlay img{max-height:var(--console-frame-h)}
+/* Definite flex bounds: grid's implicit auto row used to grow to the image's
+   intrinsic height and hide the bottom of portrait MR images. */
+.tumorConsole .tumorShot :is(.gbm-image,.neuro-view-image),.followupPair .neuro-view-image{height:var(--console-frame-h);display:flex;align-items:center;justify-content:center;overflow:hidden;min-width:0;padding:0}
+.tumorConsole .tumorShot :is(.gbm-image,.neuro-view-image)>img,.followupPair .neuro-view-image>img{display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain}
+.tumorConsole .tumorShot :is(.gbm-image,.neuro-view-image)>:is(.gbm-crop,.neuro-view-crop),.followupPair .neuro-view-image>.neuro-view-crop{flex:none;width:min(100%,calc(var(--console-frame-h) * var(--console-ratio,1)));max-width:100%;max-height:none}
+.tumorConsole .tumorShot .neuro-view-overlay,.followupPair .neuro-view-overlay{flex:none;display:block;position:relative;width:min(100%,calc(var(--console-frame-h) * var(--console-ratio,1)));max-width:100%;height:auto}
+.tumorConsole .tumorShot .neuro-view-overlay>img,.followupPair .neuro-view-overlay>img{display:block;width:100%;height:auto;max-height:none}
+.tumorConsole .tumorShot .neuro-view-overlay>.neuro-view-crop,.followupPair .neuro-view-overlay>.neuro-view-crop{width:100%;max-width:100%}
 .tumorConsole .tumorShot figcaption{height:6.4rem;overflow:auto;overflow-wrap:anywhere;overscroll-behavior:contain;font-size:.9rem}
 .tumorCaseTools{margin:8px 0}.tumorShortcuts{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .tumorCaseStudy{margin-top:8px;border-top:1px solid #354b60;padding-top:6px}
@@ -25,8 +28,7 @@
 .followupPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
 .followupPair section{min-width:0;background:#13222e;border:1px solid #354b60;border-radius:8px;padding:6px}
 .followupPair h4{margin:0 0 6px;min-height:2.6rem;font-size:.82rem;font-weight:600}
-.followupPair .neuro-view-image{height:clamp(125px,38vw,260px);display:grid;place-items:center;overflow:hidden}
-.followupPair .neuro-view-image>img{max-width:100%;max-height:100%;object-fit:contain}
+.followupPair{--console-frame-h:clamp(125px,38vw,260px)}
 .followupPair figcaption{font-size:.78rem;overflow-wrap:anywhere}
 .followupPair button:not(.neuro-view-image){max-width:100%;font-size:.8rem;min-height:44px}
 .followupPair section:last-child:nth-child(3){grid-column:1/-1;max-width:50%;justify-self:center}
