@@ -37,13 +37,22 @@ if (document.querySelector('#gD')) {
   const {GT, delta, percent, kind} = calculation;
   const tolerance = uncertainty.valueAsNumber;
   const close = Number.isFinite(tolerance) && tolerance >= 0 && Math.abs(delta) <= tolerance;
-  const category = kind === 'borderline' ? 'Граница: HSI = GT.' : kind + '.';
+  const category = kind === 'borderline' ? 'Граница: HSI = GT.' : kind === 'on-track' && delta < 8 ? 'On-track · near-track (DTD < 8 мм, опубликованный прогностический порог).' : kind + '.';
+  const nearCaveat = Number.isFinite(tolerance) && tolerance >= 0 && kind === 'on-track' && Math.abs(delta - 8) <= tolerance ? ' DTD близок к условному порогу 8 мм с учётом погрешности.' : '';
   const caveat = close && kind !== 'borderline'
    ? ' Близко к границе: модуль DTD не больше указанной погрешности.'
    : '';
-  result.textContent = `GT ${GT.toFixed(2)} мм · DTD ${delta.toFixed(2)} мм · линейная потеря ширины ${percent.toFixed(1)}%. ${category}${caveat}`;
+  result.textContent = `GT ${GT.toFixed(2)} мм · DTD ${delta.toFixed(2)} мм · линейная потеря ширины ${percent.toFixed(1)}%. ${category}${caveat}${nearCaveat}`;
  }
  for (const input of [...inputs, uncertainty]) input.addEventListener('input', update);
+ const onExample = document.querySelector('[data-track-example="30,4,12"]');
+ if (onExample) {
+  const nearExample = document.createElement('button');
+  nearExample.type = 'button';
+  nearExample.dataset.trackExample = '30,4,16';
+  nearExample.textContent = 'Учебный near-track';
+  onExample.after(nearExample);
+ }
  for (const example of document.querySelectorAll('[data-track-example]')) {
   example.onclick = () => {
    example.dataset.trackExample.split(',').forEach((value, index) => { inputs[index].value = value; });

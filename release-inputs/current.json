@@ -2616,7 +2616,9 @@
     "brain-nav-external/vs-a.jpg",
     "brain-nav-external/vs-b.jpg",
     "brain-nav-external/vs-c.jpg",
-    "brain-nav-external/vs-d.jpg"
+    "brain-nav-external/vs-d.jpg",
+    "shoulder-instability-stage5.js",
+    "shoulder-instability-stage5.css"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
