@@ -15,7 +15,7 @@ const section=html.match(/<section id="quick332"[\s\S]*?<\/section>/)[0];
 assert.equal([...section.matchAll(/<svg /g)].length,12);
 const links=[...section.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
 for(const url of links){const path=url.replaceAll('&amp;','&');
- assert.ok(menu.includes("'"+path+"'")||['glioma-followup.html','brain-metastases-followup.html','index.html#globalSearch252'].includes(path),url);
+ assert.ok(menu.includes("'"+path+"'")||['glioma-followup.html','brain-metastases-followup.html','index.html#globalSearch252','brain-nav-anatomy.html'].includes(path),url);
 }
 assert.ok(js.includes('closeStartGroups();'));assert.ok(!js.includes('otherPatterns332'));
 assert.ok(html.includes('по признакам; остальные направления открывают профильные клинические разборы'));

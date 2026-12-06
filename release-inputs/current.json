@@ -1347,6 +1347,9 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "brain-nav-anatomy.html",
+    "brain-nav-anatomy.js",
+    "brain-nav-anatomy-data.js",
     "followup-console.js",
     "tumor-schemes/met-posterior.svg",
     "tumor-schemes/gbm-multiple.svg",
