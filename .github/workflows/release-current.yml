@@ -29,6 +29,11 @@ jobs:
           node tests/brain-console-stage1.mjs
           node tests/brain-tumor-console-stage2.mjs
           node tests/brain-followup-stage3.mjs
+          node tests/brain-navigator-start.mjs
+          node tests/brain-nav-anatomy.mjs
+          node tests/brain-nav-features.mjs
+          node tests/brain-nav-compare.mjs
+          node tests/brain-nav-final-audit.mjs
           python3 tests/runtime-integrity345.py
           python3 tools/verify_current.py
           echo "ATLAS_VERSION=$(python3 tools/release_metadata.py --version)" >> "$GITHUB_ENV"
