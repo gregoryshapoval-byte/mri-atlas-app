@@ -818,6 +818,14 @@ export const regions=[
         "contentKind": "model"
       },
       {
+        "title": "Кости и суставной хрящ",
+        "description": "Гленогумеральный артроз · дефекты · переломы · остеонекроз · свободные тела",
+        "url": "shoulder-stage8.html?group=bone",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/shoulder-stage8.svg",
+        "contentKind": "clinical"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк · реконверсия · перелом · замещение · CSI / DWI",
         "url": "bone-marrow.html?from=shoulder",
@@ -834,17 +842,17 @@ export const regions=[
         "contentKind": "reference"
       },
       {
-        "title": "Плечевой сустав · туннельные невропатии",
-        "description": "Только нервы и уровни компрессии этой области. Исходные анатомические ориентиры, распределение денервации и заготовки описания сохранены.",
-        "url": "shoulder-nerves.html",
+        "title": "Нервы и денервация",
+        "description": "Надлопаточный и подмышечный нервы · карты мышц · реальные МРТ",
+        "url": "shoulder-stage8.html?group=nerve",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "module231/tunnel-neuropathies.svg",
         "contentKind": "clinical"
       },
       {
-        "title": "Плечевой сустав · воспалительные изменения",
-        "description": "Манжета, сухожилие длинной головки бицепса, субакромиально-поддельтовидная сумка и суставная синовия.",
-        "url": "shoulder-arthritis.html",
+        "title": "Артриты и синовия",
+        "description": "Выпот · эрозии · инфекционный паттерн · кристаллические артропатии",
+        "url": "shoulder-stage8.html?group=arthritis",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "menu-thumbs/shoulder-mri.webp",
         "contentKind": "clinical"

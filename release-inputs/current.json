@@ -1347,7 +1347,12 @@
     "shoulder-stage7.html",
     "shoulder-stage7.js",
     "shoulder-stage7-data.js",
-    "shoulder-stage7-schemes.js"
+    "shoulder-stage7-schemes.js",
+    "shoulder-stage8-data.js",
+    "shoulder-stage8-schemes.js",
+    "shoulder-stage8.html",
+    "shoulder-stage8.js",
+    "menu-thumbs/shoulder-stage8.svg"
   ],
   "generated": [
     "app-version-data.js",
@@ -2634,7 +2639,12 @@
     "shoulder-stage7.html",
     "shoulder-stage7.js",
     "shoulder-stage7-data.js",
-    "shoulder-stage7-schemes.js"
+    "shoulder-stage7-schemes.js",
+    "shoulder-stage8-data.js",
+    "shoulder-stage8-schemes.js",
+    "shoulder-stage8.html",
+    "shoulder-stage8.js",
+    "menu-thumbs/shoulder-stage8.svg"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
