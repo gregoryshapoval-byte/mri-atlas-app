@@ -759,13 +759,28 @@ try{
   const nfRoute=page.locator('a[href="neurofibromatosis.html"]').first();
   if(!await nfRoute.isVisible())await page.locator('#cards > details').filter({has: nfRoute}).locator('summary').click();
   await nfRoute.click();
-  const gallery=page.locator('#case-grid');
-  assert.equal(await gallery.locator('article:visible').count(),7);
-  await page.getByRole('button',{name:'NF2',exact:true}).click();
-  assert.equal(await gallery.locator('article:visible').count(),2);
-  await gallery.locator('article:visible [data-zoom]').first().click();
-  await page.locator('#nf-zoom[open] img').evaluate(img=>img.decode());
-  await page.getByRole('button',{name:'Закрыть',exact:true}).click();
+  const nfViewer=page.locator('#neuro306');
+  const nfMenu=nfViewer.locator('.whiteMatterPatternMenu');
+  await nfMenu.locator('summary').waitFor();
+  const chooseNFPattern=async id=>{
+   const title=await nfViewer.locator('#condition306 option[value="'+id+'"]').textContent();
+   await nfMenu.locator('summary').click();
+   await nfMenu.locator('.whiteMatterChoice').filter({has:page.getByText(title.trim(),{exact:true})}).click();
+   assert.equal(await nfViewer.locator('#condition306').inputValue(),id);
+  };
+  await chooseNFPattern('all');
+  assert.equal(await nfViewer.locator('#case306 option').count(),7);
+  for(const [id,caseId] of [['nf2vest','vestibular-bilateral'],['nf2spine','spinal-schwannoma']]){
+   await chooseNFPattern(id);
+   assert.equal(await nfViewer.locator('#case306').inputValue(),caseId);
+   const shot=nfViewer.locator('#n306-case-'+caseId);
+   await shot.waitFor();
+   await shot.locator('.neuro-view-image').first().click();
+   const nfZoom=page.locator('.neuro-view-zoom[open]');
+   await nfZoom.locator('img').evaluate(img=>img.decode());
+   await nfZoom.getByRole('button',{name:'Закрыть',exact:true}).click();
+   await nfZoom.waitFor({state:'hidden'});
+  }
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'NF1/NF2 overflow');
 
   await page.goto(origin+'/assets/region.html?area=knee');
