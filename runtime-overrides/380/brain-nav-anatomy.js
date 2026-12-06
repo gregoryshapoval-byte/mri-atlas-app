@@ -1,6 +1,6 @@
 import {catalog} from './brain-nav-anatomy-data.js';
 import {featureDefinitions,caseEvidence} from './brain-nav-features-data.js';
-import {caseKey,installComparison} from './brain-nav-compare.js';
+import {caseKey,canCompare,installComparison} from './brain-nav-compare.js';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
 export function chooseEntries(region,selected){
@@ -59,12 +59,26 @@ export function anatomyURL(region,active,features={},compare=''){
  return 'brain.html?'+p.toString();
 }
 export const tumorPresets = {"cortex":"n_loc=cortical_region&n_comp=intra","hemisphere":"n_comp=intra","white":"n_loc=deep","callosal":"n_loc=deep","thalamus":"n_loc=deep","midbrain":"n_loc=posterior","pons":"n_loc=posterior","medulla":"n_loc=posterior","cerebellum":"n_loc=posterior","ventricles":"n_loc=ventricular&n_comp=ventricular","fourth":"n_loc=ventricular&n_comp=ventricular","pineal":"n_loc=pineal_region&n_comp=pineal","sellar":"n_loc=sellar_region&n_comp=sellar","cpa":"n_loc=posterior","meninges":"n_dura=broad"};
+const foldText=value=>(value||'').toLocaleLowerCase('ru').replaceAll('ё','е').trim();
+export function filterMaterials(rows,query='',mode='all'){
+ const q=foldText(query);const result=rows.filter(row=>{
+  if(mode==='images'&&!row.preview)return false;if(mode==='compare'&&!canCompare(row))return false;
+  return !q||foldText([row.title,row.previewLabel,row.scopeNote,...row.patterns.map(p=>catalog.patterns[p])].filter(Boolean).join(' ')).includes(q);
+ });
+ const priority=row=>row.preview?0:row.type==='case'?1:row.type==='compare'?2:3;
+ return result.sort((a,b)=>priority(a)-priority(b));
+}
 function install(){
  let {region,active,features}=readSelection(new URLSearchParams(location.search));
+ let query='',view='all',renderedRegion;const regionPicker=$('region-picker');regionPicker.open=!region;
  const save=()=>{const u=new URL(location.href);if(region)u.searchParams.set('region',region.id);else u.searchParams.delete('region');if(active.size)u.searchParams.set('patterns',[...active].join(','));else u.searchParams.delete('patterns');const encoded=encodeFeatures(features);if(encoded)u.searchParams.set('features',encoded);else u.searchParams.delete('features');const comparison=comparator.encoded();if(comparison)u.searchParams.set('compare',comparison);else u.searchParams.delete('compare');history.replaceState(history.state,'',u)};
  const comparator=installComparison({getRegion:()=>region,getFeatures:()=>features,matchCase,onChange:()=>{save();const normal=$('normal').querySelector('a');if(region&&normal)normal.href=anatomyURL(region,active,features,comparator.encoded());}});
  comparator.restore(new URLSearchParams(location.search).get('compare'));
- const buttons=catalog.regions.map(r=>{const b=el('button',r.label);b.type='button';b.dataset.region=r.id;b.onclick=()=>{region=r;active.clear();features={};comparator.clear();save();render();$('selected-title').focus({preventScroll:true});$('selection').scrollIntoView({block:'start'});};$('regions').append(b);return b;});
+ const buttons=catalog.regions.map(r=>{const b=el('button',r.label);b.type='button';b.dataset.region=r.id;b.onclick=()=>{region=r;active.clear();features={};query='';view='all';$('material-search').value='';$('material-filter').value='all';regionPicker.open=false;comparator.clear();save();render();$('selected-title').focus({preventScroll:true});$('selection').scrollIntoView({block:'start'});};$('regions').append(b);return b;});
+ $('region-search').oninput=e=>{const q=foldText(e.target.value);for(const b of buttons)b.hidden=!!q&&!foldText(b.textContent).includes(q);};
+ $('material-search').oninput=e=>{query=e.target.value;renderResults();};
+ $('material-filter').onchange=e=>{view=e.target.value;renderResults();};
+ $('jump-results').onclick=()=>{$('result-title').scrollIntoView({block:'start'});};
  const selects=new Map();
  for(const f of featureDefinitions){const box=el('div'),label=el('label',f.label),select=el('select');select.id='feature-'+f.id;label.htmlFor=select.id;
   select.append(new Option('Не оценено',''));for(const [value,title] of f.options)select.append(new Option(title,value));
@@ -74,8 +88,8 @@ function install(){
  $('clear-features').onclick=()=>{features={};save();render();};
  function createCard(row,showEvidence=false){
   const a=el('a',null,'case');a.href=row.url;
-  if(row.preview){const image=el('img');image.src=row.preview;image.loading='lazy';image.alt=row.previewLabel||'Исходная иллюстрация';image.onerror=()=>image.remove();a.append(image);}
-  const d=el('span');d.append(el('span',({case:'Клинический пример',compare:'Сравнение',reference:'Критерии / справочник'})[row.type],'marker'),el('strong',row.title),el('small',row.patterns.map(p=>catalog.patterns[p]).join(' · ')));if(row.previewLabel)d.append(el('small',row.previewLabel));a.append(d,el('span','›','arrow'));
+  if(row.preview){const image=el('img');image.loading='lazy';image.decoding='async';image.src=row.preview;image.alt=row.previewLabel||'Исходная иллюстрация';image.onerror=()=>image.remove();a.append(image);}
+  const d=el('span');d.append(el('span',({case:'Клинический пример',compare:'Сравнение',reference:'Критерии / справочник'})[row.type],'marker'),el('strong',row.title),el('small',row.patterns.map(p=>catalog.patterns[p]).join(' · ')));if(row.previewLabel)d.append(el('small',row.previewLabel));if(row.scopeNote)d.append(el('small',row.scopeNote,'scope-note'));a.append(d,el('span','›','arrow'));
   const compareButton=comparator.buttonFor(row);if(!showEvidence&&!compareButton)return a;
   const wrap=el('article',null,'evidence-row');wrap.append(a);if(compareButton)wrap.append(compareButton);if(!showEvidence)return wrap;
   const note=el('details',null,'evidence-note');note.append(el('summary','Совпало: '+row.match+' · отличия: '+row.different+' · не уточнено: '+(row.details.length-row.match-row.different)));
@@ -84,13 +98,19 @@ function install(){
  function render(){
   for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.region===region?.id));
   $('selection').hidden=$('result-panel').hidden=!region;if(!region){comparator.refresh();return;}
-  $('selected-title').textContent=region.label;
+  $('region-summary').textContent='1. '+region.label+' · изменить';$('selected-title').textContent=region.label;
+  if(renderedRegion!==region.id){renderedRegion=region.id;
   const img=el('img');img.src=region.normal.image;img.alt='Нормальная анатомия · '+region.normal.name;
   const information=el('div');information.append(el('strong',region.normal.name),el('p','Кадр нормальной анатомии; точка открывается в атласе.','muted'));
   const normal=el('a','Открыть в 3D T1 →');normal.href=anatomyURL(region,active,features,comparator.encoded());if(region.normal.set==='vascular'){normal.textContent='Открыть сосудистую анатомию →';information.lastChild.textContent='Нормальная сосудистая анатомия.';}information.append(normal);if(tumorPresets[region.id]){const oldNav=el('a','Уточнить объёмное образование →');oldNav.href='brain-oncology247.html?'+tumorPresets[region.id];oldNav.style.marginTop='6px';information.append(oldNav);}$('normal').replaceChildren(img,information);
-  const chips=region.blocks.map(({pattern})=>{const b=el('button',catalog.patterns[pattern]);b.type='button';b.dataset.pattern=pattern;b.setAttribute('aria-pressed',String(active.has(pattern)));b.onclick=()=>{if(active.has(pattern))active.delete(pattern);else active.add(pattern);save();render();$('patterns').querySelector('[data-pattern="'+pattern+'"]')?.focus({preventScroll:true});};return b;});$('patterns').replaceChildren(...chips);
+  const chips=region.blocks.map(({pattern})=>{const b=el('button',catalog.patterns[pattern]);b.type='button';b.dataset.pattern=pattern;b.setAttribute('aria-pressed',String(active.has(pattern)));b.onclick=()=>{if(active.has(pattern))active.delete(pattern);else active.add(pattern);save();render();$('patterns').querySelector('[data-pattern="'+pattern+'"]')?.focus({preventScroll:true});};return b;});$('patterns').replaceChildren(...chips);}
+  const normLink=$('normal').querySelector('a');if(normLink)normLink.href=anatomyURL(region,active,features,comparator.encoded());
+  for(const b of $('patterns').querySelectorAll('[data-pattern]'))b.setAttribute('aria-pressed',String(active.has(b.dataset.pattern)));
   for(const [id,select] of selects)select.value=features[id]||'';
-  const rows=chooseEntries(region,active);$('count').textContent=rows.length+' материалов';$('feature-coverage').textContent=rows.filter(row=>caseEvidence[sourceKey(row)]).length+' из '+rows.length+' материалов имеют разметку хотя бы одного уточняющего признака.';
+  renderResults();
+ }
+ function renderResults(){if(!region)return;
+  const allRows=chooseEntries(region,active),rows=filterMaterials(allRows,query,view);$('count').textContent=rows.length+' / '+allRows.length+' материалов';$('feature-coverage').textContent=allRows.filter(row=>caseEvidence[sourceKey(row)]).length+' из '+allRows.length+' материалов имеют разметку хотя бы одного уточняющего признака.';$('empty-results').hidden=!!rows.length;
   const has=Object.keys(features).length>0;$('results').hidden=has;$('ranked-results').hidden=!has;
   if(!has){$('ranked-results').replaceChildren();$('results').replaceChildren(...rows.map(row=>createCard(row)));comparator.refresh();return;}
   $('results').replaceChildren();const groups=rankEntries(rows,features);
@@ -98,8 +118,8 @@ function install(){
   const sections=[];for(const key of ['all','partial','different','unknown']){if(!groups[key].length)continue;const section=el('section',null,'evidence-group');section.dataset.matchGroup=key;section.append(el('h3',labels[key]+' · '+groups[key].length));const grid=el('div',null,'cases');grid.append(...groups[key].map(row=>createCard(row,true)));section.append(grid);sections.push(section);}
   $('ranked-results').replaceChildren(...sections);comparator.refresh();
  }
- $('clear').onclick=()=>{active.clear();save();render();};$('reset').onclick=()=>{region=undefined;active.clear();features={};comparator.clear();$('features').open=false;save();render();$('region-title').scrollIntoView({block:'start'});buttons[0]?.focus({preventScroll:true});};
- window.addEventListener('popstate',()=>{({region,active,features}=readSelection(new URLSearchParams(location.search)));comparator.restore(new URLSearchParams(location.search).get('compare'));if(Object.keys(features).length)$('features').open=true;render();});
+ $('clear').onclick=()=>{active.clear();save();render();};$('reset').onclick=()=>{region=undefined;active.clear();features={};query='';view='all';renderedRegion=undefined;comparator.clear();$('features').open=false;$('region-summary').textContent='1. Где изменения?';regionPicker.open=true;$('material-search').value='';$('material-filter').value='all';$('region-search').value='';for(const b of buttons)b.hidden=false;save();render();$('region-title').scrollIntoView({block:'start'});buttons[0]?.focus({preventScroll:true});};
+ window.addEventListener('popstate',()=>{({region,active,features}=readSelection(new URLSearchParams(location.search)));comparator.restore(new URLSearchParams(location.search).get('compare'));regionPicker.open=!region;if(Object.keys(features).length)$('features').open=true;render();});
  render();
 }
 if(typeof document!=='undefined')install();

@@ -1158,5 +1158,401 @@ export const caseEvidence = {
         "quote": "одиночный очаг в динамике"
       }
     ]
+  },
+  "demyelination/ms-cortical": {
+    "spread": [
+      {
+        "value": "cortical",
+        "quote": "Кортикальное поражение в опубликованном примере РС"
+      }
+    ]
+  },
+  "brain-trauma/contusion-swi312": {
+    "side": [
+      {
+        "value": "right",
+        "quote": "правой височной доли"
+      }
+    ],
+    "spread": [
+      {
+        "value": "cortical",
+        "quote": "Передневисочный кортикальный очаг"
+      }
+    ],
+    "swan": [
+      {
+        "value": "blood",
+        "quote": "Геморрагический ушиб"
+      }
+    ]
+  },
+  "brain-oncology247/exp34-import-pxa": {
+    "spread": [
+      {
+        "value": "cystic",
+        "quote": "усиливающаяся ткань и кистозные компоненты"
+      }
+    ],
+    "enhancement": [
+      {
+        "value": "present",
+        "quote": "усиливающаяся ткань"
+      }
+    ]
+  },
+  "vascular-malformations/exp34-cortical-cavernoma": {
+    "side": [
+      {
+        "value": "right",
+        "quote": "правого крючка"
+      }
+    ],
+    "swan": [
+      {
+        "value": "susceptibility",
+        "quote": "тёмный ободок и blooming"
+      }
+    ]
+  },
+  "brain-infections/hsv-late": {
+    "spread": [
+      {
+        "value": "cystic",
+        "quote": "Поздние кистозные изменения"
+      }
+    ]
+  },
+  "atrophy/mta-asym1": {
+    "side": [
+      {
+        "value": "asymmetric",
+        "quote": "MTA 2 справа / 3 слева"
+      }
+    ]
+  },
+  "brain-infections/abscess-adc": {
+    "diffusion": [
+      {
+        "value": "restricted",
+        "quote": "Низкий ADC в содержимом полости соответствует DWI-гиперинтенсивности"
+      }
+    ]
+  },
+  "stroke/ischemia-2": {
+    "side": [
+      {
+        "value": "left",
+        "quote": "Острый левый лобно-теменной водораздельный инфаркт"
+      }
+    ],
+    "diffusion": [
+      {
+        "value": "restricted",
+        "quote": "DWI/ADC подтверждают ограничение диффузии"
+      }
+    ]
+  },
+  "demyelination/completion-adem": {
+    "age": [
+      {
+        "value": "child",
+        "quote": "ребёнок шести лет"
+      }
+    ]
+  },
+  "brain-cysts/porencephaly": {
+    "side": [
+      {
+        "value": "left",
+        "quote": "Ликвороподобная затылочная полость слева"
+      }
+    ],
+    "spread": [
+      {
+        "value": "cystic",
+        "quote": "Ликвороподобная затылочная полость"
+      }
+    ]
+  },
+  "stroke/acute-4": {
+    "side": [
+      {
+        "value": "right",
+        "quote": "Гематома базальных ганглиев справа"
+      }
+    ],
+    "swan": [
+      {
+        "value": "blood",
+        "quote": "Гематома базальных ганглиев справа"
+      }
+    ]
+  },
+  "brain-infections/toxo-t2": {
+    "count": [
+      {
+        "value": "multiple",
+        "quote": "Множественные очаги с отёком"
+      }
+    ]
+  },
+  "venous-aneurysm-sah/pattern-7-1": {
+    "side": [
+      {
+        "value": "left",
+        "quote": "таламусе слева"
+      }
+    ],
+    "swan": [
+      {
+        "value": "blood",
+        "quote": "Геморрагическая трансформация венозного инфаркта"
+      }
+    ]
+  },
+  "brain-midline329/exp34-hypothalamic-glioma": {
+    "enhancement": [
+      {
+        "value": "present",
+        "quote": "небольшой усиливающийся участок"
+      }
+    ]
+  },
+  "demyelination/hypothalamus": {
+    "spread": [
+      {
+        "value": "periventricular",
+        "quote": "периепендимальное распределение"
+      }
+    ]
+  },
+  "brain-trauma/tai-stem312": {
+    "count": [
+      {
+        "value": "multiple",
+        "quote": "Геморрагические очаги в среднем мозге и мосту"
+      }
+    ],
+    "swan": [
+      {
+        "value": "blood",
+        "quote": "Геморрагические очаги"
+      }
+    ]
+  },
+  "brain-trauma/PMC7192808-F9": {
+    "side": [
+      {
+        "value": "right",
+        "quote": "Очаг в правой ножке мозга"
+      }
+    ]
+  },
+  "diffuse-gliomas/pediatric-dmg": {
+    "enhancement": [
+      {
+        "value": "present",
+        "quote": "с минимальным усилением"
+      }
+    ]
+  },
+  "vascular-malformations/tel-dva-0": {
+    "enhancement": [
+      {
+        "value": "present",
+        "quote": "Фокальное усиление телеангиэктазии"
+      }
+    ]
+  },
+  "brain-oncology247/pediatric-medullo": {
+    "age": [
+      {
+        "value": "child",
+        "quote": "7-летнего ребёнка"
+      }
+    ],
+    "diffusion": [
+      {
+        "value": "restricted",
+        "quote": "рестрикцией солидной ткани"
+      }
+    ]
+  },
+  "vascular-malformations/dva-cerebellum-0": {
+    "side": [
+      {
+        "value": "right",
+        "quote": "правой мозжечковой ВАР"
+      }
+    ]
+  },
+  "brain-ventricular328/exp34-chordoid": {
+    "spread": [
+      {
+        "value": "intraventricular",
+        "quote": "внутрижелудочковое распространение"
+      }
+    ]
+  },
+  "brain-ventricular328/exp34-import-sega": {
+    "age": [
+      {
+        "value": "child",
+        "quote": "ребёнка8 лет"
+      }
+    ],
+    "enhancement": [
+      {
+        "value": "present",
+        "quote": "и усиление"
+      }
+    ]
+  },
+  "brain-oncology247/exp34-import-plexus": {
+    "age": [
+      {
+        "value": "child",
+        "quote": "мальчик10 лет"
+      }
+    ],
+    "side": [
+      {
+        "value": "left",
+        "quote": "опухоль левого бокового желудочка"
+      }
+    ],
+    "spread": [
+      {
+        "value": "intraventricular",
+        "quote": "опухоль левого бокового желудочка"
+      }
+    ],
+    "enhancement": [
+      {
+        "value": "present",
+        "quote": "с усилением и гидроцефалией"
+      }
+    ]
+  },
+  "brain-cysts/colloid-t1": {
+    "spread": [
+      {
+        "value": "intraventricular",
+        "quote": "киста передневерхнего отдела III желудочка"
+      },
+      {
+        "value": "cystic",
+        "quote": "T1-гиперинтенсивная киста"
+      }
+    ]
+  },
+  "csf-disorders/edema2": {
+    "age": [
+      {
+        "value": "adult",
+        "quote": "взрослого пациента"
+      }
+    ],
+    "spread": [
+      {
+        "value": "periventricular",
+        "quote": "Перивентрикулярные caps"
+      }
+    ]
+  },
+  "brain-oncology247/exp34-pineoblastoma": {
+    "age": [
+      {
+        "value": "child",
+        "quote": "ребёнок 18 месяцев"
+      }
+    ]
+  },
+  "epilepsy/exp34-hamartoma": {
+    "enhancement": [
+      {
+        "value": "none",
+        "quote": "Неусиливающееся образование серого бугра"
+      }
+    ]
+  },
+  "brain-oncology247/pediatric-atrt": {
+    "age": [
+      {
+        "value": "child",
+        "quote": "у маленького ребёнка"
+      }
+    ],
+    "side": [
+      {
+        "value": "bilateral",
+        "quote": "контралатеральным очагом в ВСП"
+      }
+    ],
+    "count": [
+      {
+        "value": "multiple",
+        "quote": "контралатеральным очагом в ВСП"
+      }
+    ]
+  },
+  "brain-infections/completion-empyema-enhancement": {
+    "side": [
+      {
+        "value": "left",
+        "quote": "субдуральная эмпиема слева"
+      }
+    ],
+    "enhancement": [
+      {
+        "value": "meningeal",
+        "quote": "усиливаются прилежащие оболочки"
+      }
+    ]
+  },
+  "demyelination/optic": {
+    "side": [
+      {
+        "value": "left",
+        "quote": "усиление левого зрительного нерва"
+      }
+    ],
+    "enhancement": [
+      {
+        "value": "present",
+        "quote": "Протяжённое усиление"
+      }
+    ]
+  },
+  "nvc310/asym-indent": {
+    "side": [
+      {
+        "value": "left",
+        "quote": "цистернального сегмента слева"
+      }
+    ]
+  },
+  "vascular-malformations/avm-contrast": {
+    "enhancement": [
+      {
+        "value": "present",
+        "quote": "интенсивное сосудистое усиление"
+      }
+    ]
+  },
+  "pacns306/biopsy2": {
+    "age": [
+      {
+        "value": "adult",
+        "quote": "38-летний мужчина"
+      }
+    ],
+    "enhancement": [
+      {
+        "value": "present",
+        "quote": "точечное периваскулярное усиление"
+      }
+    ]
   }
 };

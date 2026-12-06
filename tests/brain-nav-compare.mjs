@@ -14,7 +14,7 @@ for(const [key,c] of Object.entries(compareCases)){
  assert.ok(all.some(e=>caseKey(e)===key));assert.ok(c.panels.length);
  for(const p of c.panels){const raw=source.panels[p.index];assert.equal(p.file,raw.file);assert.equal(p.label,raw.label);assert.equal(p.note,raw.note||'');assert.ok(!raw.modality||raw.modality==='MRI');assert.ok(!(raw.frameCount>1||raw.box||raw.crop));assert.ok(sequenceLabels[p.seq]);assert.ok(['ax','cor','sag','unknown'].includes(p.plane));n++;}
 }
-assert.equal(Object.keys(compareCases).length,83);assert.equal(n,230);
+assert.equal(Object.keys(compareCases).length,144);assert.equal(n,377);
 for(const k of ['ependymal/subependymoma','vestibular/koos','epilepsy/hippocampal-inversion311','epilepsy/cortical-tubers311'])assert.ok(!compareCases[k]);
 const pa=compareCases['pilocytic/pa-cerebellum'],hb=compareCases['hemangioblastoma/hb'];
 assert.ok(sequenceChoices([pa,hb]).some(x=>x.seq==='adc'&&x.count===2));
@@ -31,4 +31,4 @@ const row=region.blocks.flatMap(b=>b.entries).find(e=>caseKey(e)===keys[0]);asse
 assert.ok(anatomyURL(region,new Set(),{},keys.join(',')).includes('navCompare='));
 assert.ok(read('runtime-overrides/380/brain.js').includes("q.set('compare',navCompare)"));
 const manifest=JSON.parse(read('release-inputs/current.json'));for(const f of ['brain-nav-compare.js','brain-nav-compare-data.js'])assert.ok(manifest.additions.includes(f));
-console.log('PASS: 83 cases, 230 exact source panels, strict sequence/contrast labels, plane selection, no substitute for missing sequence, case identity, max 3 and return state.');
+console.log('PASS: 144 cases, 377 exact source panels, strict sequence/contrast labels, plane selection, no substitute for missing sequence, case identity, max 3 and return state.');

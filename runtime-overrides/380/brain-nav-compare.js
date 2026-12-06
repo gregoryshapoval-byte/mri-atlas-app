@@ -7,6 +7,7 @@ export function caseKey(row){
  const page=url.pathname.slice(1,-5).replace('brain-oncology-reference327','brain-oncology247');
  const id=url.searchParams.get('case306');return id?page+'/'+id:null;
 }
+export function canCompare(row){const key=caseKey(row);return !!key&&Object.hasOwn(compareCases,key);}
 export function availableKeys(region){
  return new Set((region?.blocks||[]).flatMap(b=>b.entries.map(caseKey)).filter(k=>Object.hasOwn(compareCases,k)));
 }
@@ -76,7 +77,7 @@ export function installComparison({getRegion,getFeatures,matchCase,onChange}){
  function clear(){keys=[];refresh();}
  function encoded(){return keys.join(',');}
  function rowFor(key){return profileRow(getRegion(),key);}
- function eligible(row){const key=caseKey(row);return key&&Object.hasOwn(compareCases,key);}
+ function eligible(row){return canCompare(row);}
  function toggle(row){const key=caseKey(row);if(!eligible(row))return;
   if(keys.includes(key))keys=keys.filter(k=>k!==key);else if(keys.length<3)keys.push(key);else return;
   refresh();onChange();
@@ -112,7 +113,7 @@ export function installComparison({getRegion,getFeatures,matchCase,onChange}){
    const panels=panelsFor(c,currentSeq,currentPlane);const viewport=el('div',null,'compare-frame');
    if(!panels.length){viewport.append(el('p','Нет отдельно подписанной панели этой серии / плоскости.','muted'));container.append(viewport);return container;}
    const key=keys[i]+'|'+currentSeq+'|'+currentPlane;let index=Math.min(panelIndexes.get(key)||0,panels.length-1);const p=panels[index];
-   const b=el('button',null,'compare-image-button');b.type='button';b.setAttribute('aria-label','Увеличить: '+p.label);const image=el('img');image.src=p.file;image.alt=p.label;image.onerror=()=>{b.disabled=true;viewport.replaceChildren(el('p','Не удалось открыть исходную панель.','muted'));};b.append(image);b.onclick=()=>openZoom(p,c);viewport.append(b);container.append(viewport,el('p',p.label,'compare-panel-label'));
+   const b=el('button',null,'compare-image-button');b.type='button';b.setAttribute('aria-label','Увеличить: '+p.label);const image=el('img');image.decoding='async';image.src=p.file;image.alt=p.label;image.onerror=()=>{b.disabled=true;viewport.replaceChildren(el('p','Не удалось открыть исходную панель.','muted'));};b.append(image);b.onclick=()=>openZoom(p,c);viewport.append(b);container.append(viewport,el('p',p.label,'compare-panel-label'));
    if(panels.length>1){const controls=el('div',null,'compare-controls');const prev=el('button','‹'),next=el('button','›');prev.type=next.type='button';prev.disabled=index===0;next.disabled=index===panels.length-1;prev.setAttribute('aria-label','Предыдущая панель');next.setAttribute('aria-label','Следующая панель');prev.onclick=()=>{panelIndexes.set(key,index-1);renderSequence();};next.onclick=()=>{panelIndexes.set(key,index+1);renderSequence();};controls.append(prev,el('small',(index+1)+'/'+panels.length),next);container.append(controls);}
    if(p.note)container.append(el('p',p.note,'compare-panel-note'));
    if(c.phase)container.append(el('small',c.phase,'compare-panel-note'));

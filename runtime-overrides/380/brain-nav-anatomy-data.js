@@ -118,6 +118,13 @@ export const catalog = {
               "title": "БКЯ · ДВИ, ИКД и FLAIR",
               "url": "brain-clinical299.html?stage8Compare=2&condition306=cjd&case306=cjd-adc&panel306=1#stage8-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "Кортикальный височный очаг",
+              "url": "demyelination.html?case306=ms-cortical#neuro306",
+              "type": "case",
+              "preview": "demy286/ms-cortical.png",
+              "previewLabel": "COR T2"
             }
           ]
         },
@@ -133,6 +140,13 @@ export const catalog = {
               "title": "БКЯ · ДВИ, ИКД и FLAIR",
               "url": "brain-clinical299.html?stage8Compare=2&condition306=cjd&case306=cjd-adc&panel306=1#stage8-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "БКЯ · нарастание корковых изменений за два дня",
+              "url": "brain-clinical299.html?case306=cjd-real#neuro306",
+              "type": "case",
+              "preview": "neuro299/cjd-real-0.jpg",
+              "previewLabel": "A · DWI · исходно"
             }
           ]
         },
@@ -163,6 +177,25 @@ export const catalog = {
               "title": "Геморрагический ушиб · SWI и FLAIR",
               "url": "brain-trauma.html?stage8Compare=0&condition306=contusion&case306=contusion-swi312&panel306=1#stage8-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "Геморрагический ушиб правой височной доли",
+              "url": "brain-trauma.html?case306=contusion-swi312#neuro306",
+              "type": "case",
+              "preview": "trauma312/JMDH-17-2921-g0002-1.png",
+              "previewLabel": "A · SWI"
+            }
+          ]
+        },
+        {
+          "pattern": "enhance",
+          "entries": [
+            {
+              "title": "Подострый инфаркт · усиление коры и постконтрастная FLAIR",
+              "url": "stroke.html?case306=exp34-subacute-infarct#neuro306",
+              "type": "case",
+              "preview": "neuro-expansion/subacute-infarct-0.jpg",
+              "previewLabel": "DWI · аксиально"
             }
           ]
         }
@@ -247,6 +280,20 @@ export const catalog = {
               "title": "MTA · асимметрия",
               "url": "atrophy.html?stage7Compare=1&condition306=mta&case306=mta-asym0&panel306=1#stage7-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "После HSV: поздняя деструкция",
+              "url": "brain-infections.html?case306=hsv-late#neuro306",
+              "type": "case",
+              "preview": "infect287/hsv-late.png",
+              "previewLabel": "AX FLAIR"
+            },
+            {
+              "title": "MTA 2 справа / 3 слева",
+              "url": "atrophy.html?case306=mta-asym1#neuro306",
+              "type": "case",
+              "preview": "neuro288/mta-asym1.png",
+              "previewLabel": "COR T1"
             }
           ]
         },
@@ -266,6 +313,37 @@ export const catalog = {
               "type": "case",
               "preview": "neuro-expansion/mvnt-complete-t2-0.jpg",
               "previewLabel": "T2 · аксиально, уровень A"
+            }
+          ]
+        },
+        {
+          "pattern": "blood",
+          "entries": [
+            {
+              "title": "Кавернозная мальформация правого крючка",
+              "url": "vascular-malformations.html?case306=exp34-cortical-cavernoma#neuro306",
+              "type": "case",
+              "preview": "neuro-expansion/cortical-cavernoma-0.jpg",
+              "previewLabel": "T2 · аксиально"
+            }
+          ]
+        },
+        {
+          "pattern": "csf",
+          "entries": [
+            {
+              "title": "Расширенное периваскулярное пространство · передняя височная область",
+              "url": "brain-cysts.html?case306=exp34-pvs#neuro306",
+              "type": "case",
+              "preview": "neuro-expansion/pvs-0.jpg",
+              "previewLabel": "T1 до контраста · сагиттально"
+            },
+            {
+              "title": "Периваскулярные",
+              "url": "brain-cysts.html?condition306=pvs&case306=pvs&panel306=1#neuro306",
+              "type": "case",
+              "preview": "neuro289/pvs.png",
+              "previewLabel": "AX FLAIR"
             }
           ]
         }
@@ -322,6 +400,28 @@ export const catalog = {
               "title": "Кольцевидное усиление: абсцесс, глиобластома, тумефактивная демиелинизация",
               "url": "brain-infections.html?condition306=abscess&case306=abscess-gd&panel306=1&infectionCompare=1#infection-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "Астроцитома IDH-mutant · динамика grade 2 → grade 4",
+              "url": "diffuse-gliomas.html?case306=PMC10411771-f1#neuro306",
+              "type": "case",
+              "preview": "neuro291/PMC10411771-f1-0.jpg",
+              "previewLabel": "A · T2 · 2010"
+            },
+            {
+              "title": "Олигодендроглиома · IDH-mutant / 1p19q-codeleted",
+              "url": "diffuse-gliomas.html?case306=PMC10411771-f2#neuro306",
+              "type": "case",
+              "preview": "neuro291/PMC10411771-f2-0.jpg",
+              "previewLabel": "B · T1 после контраста"
+            },
+            {
+              "title": "PXA · солидно-кистозное образование",
+              "url": "brain-oncology-reference327.html?case306=exp34-import-pxa#neuro306",
+              "type": "case",
+              "scopeNote": "Точная топография в исходной подписи не уточнена; пример опухоли полушарий.",
+              "preview": "neuro-expansion/import-pxa-0.jpg",
+              "previewLabel": "T1 после контраста · коронально"
             }
           ]
         },
@@ -392,6 +492,21 @@ export const catalog = {
               "title": "Истинное ограничение: полость абсцесса, солидная лимфома, край демиелинизации",
               "url": "brain-infections.html?condition306=abscess&case306=abscess-dwi&panel306=1&infectionCompare=2#infection-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "Водораздельный инфаркт · AX DWI",
+              "url": "stroke.html?case306=ischemia-2#neuro306",
+              "type": "case",
+              "preview": "neuro289/ischemia-2.png",
+              "previewLabel": "AX DWI"
+            },
+            {
+              "title": "Пиогенный абсцесс: ADC",
+              "url": "brain-infections.html?case306=abscess-adc#neuro306",
+              "type": "case",
+              "scopeNote": "Низкий ИКД в полости абсцесса; отдельно подписанная панель, не самостоятельный новый пациент.",
+              "preview": "infect287/abscess-adc.png",
+              "previewLabel": "AX ADC"
             }
           ]
         },
@@ -429,6 +544,20 @@ export const catalog = {
               "title": "Метастаз после СРХ · рецидив, гистология",
               "url": "brain-metastases-followup.html?case306=hist-mets-recurrence#neuro306",
               "type": "case"
+            },
+            {
+              "title": "После операции · краевая ишемия с усилением",
+              "url": "glioma-followup.html?case306=completion-postop-ischemia#neuro306",
+              "type": "case",
+              "preview": "neuro-completion/glioma-postop-3.jpg",
+              "previewLabel": "DWI · край резекционной полости"
+            },
+            {
+              "title": "Лучевой некроз после лечения глиомы · 26 месяцев",
+              "url": "glioma-followup.html?case306=completion-radiation-necrosis#neuro306",
+              "type": "case",
+              "preview": "neuro-completion/glioma-rn-6.jpg",
+              "previewLabel": "T2 · позднее наблюдение"
             }
           ]
         }
@@ -519,6 +648,20 @@ export const catalog = {
               "type": "case",
               "preview": "infect287/pml-flair.png",
               "previewLabel": "AX FLAIR"
+            },
+            {
+              "title": "Бало-подобный очаг при РС · исходно и через три месяца",
+              "url": "demyelination.html?case306=completion-balo#neuro306",
+              "type": "case",
+              "preview": "neuro-completion/balo-0.jpg",
+              "previewLabel": "PD/T2 · исходно"
+            },
+            {
+              "title": "ОДЭМ · ребёнок шести лет",
+              "url": "demyelination.html?case306=completion-adem#neuro306",
+              "type": "case",
+              "preview": "neuro-completion/adem-t1.jpg",
+              "previewLabel": "T1 · аксиально"
             }
           ]
         },
@@ -679,6 +822,13 @@ export const catalog = {
               "title": "Аксональное повреждение · мозолистое тело и ствол",
               "url": "brain-trauma.html?stage8Compare=4&condition306=tai&case306=PMC7192808-F5&panel306=1#stage8-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "Аксональное повреждение · белое вещество и валик",
+              "url": "brain-trauma.html?case306=tai-vo312&panel306=2#neuro306",
+              "type": "case",
+              "preview": "trauma312/gr2.jpg",
+              "previewLabel": "A–B · FLAIR · C · DWI · D · ADC"
             }
           ]
         }
@@ -704,16 +854,10 @@ export const catalog = {
               "type": "compare"
             },
             {
-              "title": "Периваскулярные",
-              "url": "brain-cysts.html?condition306=pvs&case306=pvs&panel306=1#neuro306",
-              "type": "case",
-              "preview": "neuro289/pvs.png",
-              "previewLabel": "AX FLAIR"
-            },
-            {
               "title": "ПВП · сочетание серий",
               "url": "brain-cysts.html?stage7Compare=8&condition306=pvs&case306=exp34-pvs&panel306=1#stage7-comparisons",
-              "type": "compare"
+              "type": "compare",
+              "scopeNote": "Общий дифференциальный ориентир; локализация каждой панели указана в профильном сравнении."
             }
           ]
         },
@@ -753,6 +897,20 @@ export const catalog = {
               "title": "Атипичный паркинсонизм · средний мозг и скорлупа",
               "url": "brain-clinical299.html?stage8Compare=3&condition306=parkinson&case306=psp&panel306=1#stage8-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "Токсоплазмоз: множественные очаги",
+              "url": "brain-infections.html?case306=toxo-t2#neuro306",
+              "type": "case",
+              "preview": "infect287/toxo-t2.png",
+              "previewLabel": "AX T2"
+            },
+            {
+              "title": "MSA-P · изменения скорлупы",
+              "url": "brain-clinical299.html?case306=msa-real#neuro306",
+              "type": "case",
+              "preview": "neuro299/msa-real-0.jpg",
+              "previewLabel": "Слева · T2 · скорлупа"
             }
           ]
         },
@@ -770,6 +928,20 @@ export const catalog = {
               "type": "case",
               "preview": "neuro288/cmb1.png",
               "previewLabel": "AX GRE T2*"
+            },
+            {
+              "title": "Острая гематома · AX SWI",
+              "url": "stroke.html?case306=acute-4#neuro306",
+              "type": "case",
+              "preview": "neuro289/acute-4.png",
+              "previewLabel": "AX SWI"
+            },
+            {
+              "title": "Геморрагическая трансформация венозного инфаркта в хвостатом ядре и таламусе слева.",
+              "url": "venous-aneurysm-sah.html?case306=pattern-7-1#neuro306",
+              "type": "case",
+              "preview": "neuro290/pattern-7-1.png",
+              "previewLabel": "AX SWI"
             }
           ]
         },
@@ -837,6 +1009,13 @@ export const catalog = {
               "type": "case",
               "preview": "neuro291/PMC4433303-f01-0.jpg",
               "previewLabel": "A · корональная FLAIR"
+            },
+            {
+              "title": "Гипоталамический паттерн",
+              "url": "demyelination.html?case306=hypothalamus#neuro306",
+              "type": "case",
+              "preview": "demy286/hypothalamus.png",
+              "previewLabel": "AX FLAIR"
             }
           ]
         },
@@ -849,6 +1028,13 @@ export const catalog = {
               "type": "case",
               "preview": "recovery305/gbm-multiple-0.jpg",
               "previewLabel": "C · предоперационная МРТ"
+            },
+            {
+              "title": "Глиальная опухоль гипоталамической области",
+              "url": "brain-midline329.html?case306=exp34-hypothalamic-glioma#neuro306",
+              "type": "case",
+              "preview": "neuro-expansion/hypothalamic-glioma-0.jpg",
+              "previewLabel": "T2 · аксиально"
             }
           ]
         },
@@ -866,6 +1052,13 @@ export const catalog = {
               "type": "case",
               "preview": "neuro288/cmb1.png",
               "previewLabel": "AX GRE T2*"
+            },
+            {
+              "title": "Геморрагическая трансформация венозного инфаркта в хвостатом ядре и таламусе слева.",
+              "url": "venous-aneurysm-sah.html?case306=pattern-7-1#neuro306",
+              "type": "case",
+              "preview": "neuro290/pattern-7-1.png",
+              "previewLabel": "AX SWI"
             }
           ]
         },
@@ -945,6 +1138,26 @@ export const catalog = {
               "title": "Вторичные изменения ствола и инфаркты",
               "url": "brain-trauma.html?stage8Compare=6&condition306=herniation&case306=PMC7192808-F9&panel306=1#stage8-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "Вторичное повреждение ножки мозга · феномен Кернохана",
+              "url": "brain-trauma.html?case306=PMC7192808-F9#neuro306",
+              "type": "case",
+              "scopeNote": "Вторичное повреждение ножки мозга после дислокации; не первичная ишемия без контекста.",
+              "preview": "neuro291/PMC7192808-F9-0.jpg",
+              "previewLabel": "C · T2"
+            }
+          ]
+        },
+        {
+          "pattern": "blood",
+          "entries": [
+            {
+              "title": "Аксональное повреждение · ствол мозга",
+              "url": "brain-trauma.html?case306=tai-stem312#neuro306",
+              "type": "case",
+              "preview": "trauma312/JMDH-17-2921-g0004-1.png",
+              "previewLabel": "A · SWI"
             }
           ]
         }
@@ -997,6 +1210,13 @@ export const catalog = {
               "type": "case",
               "preview": "neuro290/tel-00.png",
               "previewLabel": "AX T2"
+            },
+            {
+              "title": "Телеангиэктазия и понтинная ВАР",
+              "url": "vascular-malformations.html?case306=tel-dva-0#neuro306",
+              "type": "case",
+              "preview": "neuro290/tel-dva-0.png",
+              "previewLabel": "AX T1 +C"
             }
           ]
         },
@@ -1019,6 +1239,13 @@ export const catalog = {
               "type": "case",
               "preview": "neuro290/tel-00.png",
               "previewLabel": "AX T2"
+            },
+            {
+              "title": "Аксональное повреждение · ствол мозга",
+              "url": "brain-trauma.html?case306=tai-stem312#neuro306",
+              "type": "case",
+              "preview": "trauma312/JMDH-17-2921-g0004-1.png",
+              "previewLabel": "A · SWI"
             }
           ]
         },
@@ -1031,6 +1258,13 @@ export const catalog = {
               "type": "case",
               "preview": "neuro290/met-2-21.png",
               "previewLabel": "AX T1 +C"
+            },
+            {
+              "title": "Диффузная срединная глиома: мало усиления",
+              "url": "diffuse-gliomas.html?case306=pediatric-dmg#neuro306",
+              "type": "case",
+              "preview": "neuro306-panels/pediatric-006a-0.jpg",
+              "previewLabel": "A · AX T2"
             }
           ]
         }
@@ -1083,6 +1317,19 @@ export const catalog = {
               "type": "compare"
             }
           ]
+        },
+        {
+          "pattern": "mass",
+          "entries": [
+            {
+              "title": "Эпендимома задней черепной ямки · PFB по публикации",
+              "url": "ependymal.html?case306=ep-pfb#neuro306",
+              "type": "case",
+              "scopeNote": "Смежная опухоль ЗЧЯ и компрессия ствола; не первичный очаг в продолговатом мозге.",
+              "preview": "neuro301/ep-pfb-0.jpg",
+              "previewLabel": "A · аксиальная T1"
+            }
+          ]
         }
       ],
       "normal": {
@@ -1127,6 +1374,14 @@ export const catalog = {
               "type": "case",
               "preview": "neuro290/met-2-00.png",
               "previewLabel": "AX T1"
+            },
+            {
+              "title": "Медуллобластома: диффузия, усиление и дополнительные методы",
+              "url": "brain-oncology-reference327.html?case306=pediatric-medullo#neuro306",
+              "type": "case",
+              "scopeNote": "Срединная опухоль задней черепной ямки; точный компартмент уточняется в профильном разборе.",
+              "preview": "neuro306-panels/pediatric-001a-0.jpg",
+              "previewLabel": "A · AX T2"
             }
           ]
         },
@@ -1193,6 +1448,30 @@ export const catalog = {
               "previewLabel": "A · аксиальная T1"
             }
           ]
+        },
+        {
+          "pattern": "vascular",
+          "entries": [
+            {
+              "title": "Мозжечковая ВАР · COR 3D T1 +C",
+              "url": "vascular-malformations.html?case306=dva-cerebellum-0#neuro306",
+              "type": "case",
+              "preview": "neuro290/dva-cerebellum-0.png",
+              "previewLabel": "COR 3D T1 +C"
+            }
+          ]
+        },
+        {
+          "pattern": "follow",
+          "entries": [
+            {
+              "title": "Перфузия: постлечебные изменения · AX T1 +C",
+              "url": "brain-metastases-followup.html?case306=cbv-10#neuro306",
+              "type": "case",
+              "preview": "neuro290/cbv-10.png",
+              "previewLabel": "AX T1 +C"
+            }
+          ]
         }
       ],
       "normal": {
@@ -1230,6 +1509,27 @@ export const catalog = {
               "type": "case",
               "preview": "neuro-expansion/iv-met-0.jpg",
               "previewLabel": "T1 после контраста · аксиально"
+            },
+            {
+              "title": "Хордоидная глиома III желудочка · опубликованный случай",
+              "url": "brain-ventricular328.html?case306=exp34-chordoid#neuro306",
+              "type": "case",
+              "preview": "neuro-expansion/chordoid-0.jpg",
+              "previewLabel": "T1 до контраста · сагиттально"
+            },
+            {
+              "title": "SEGA у ребёнка8 лет с туберозным склерозом",
+              "url": "brain-ventricular328.html?case306=exp34-import-sega#neuro306",
+              "type": "case",
+              "preview": "neuro-expansion/import-sega-0.jpg",
+              "previewLabel": "A · Аксиальная T2"
+            },
+            {
+              "title": "Папиллома сосудистого сплетения · мальчик10 лет",
+              "url": "brain-oncology-reference327.html?case306=exp34-import-plexus#neuro306",
+              "type": "case",
+              "preview": "neuro-expansion/import-plexus-0.jpg",
+              "previewLabel": "A · Корональная T1"
             }
           ]
         },
@@ -1288,6 +1588,28 @@ export const catalog = {
               "title": "Коллоидная киста · T1/T2",
               "url": "brain-cysts.html?stage7Compare=4&condition306=colloid&case306=colloid-t1&panel306=1#stage7-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "Коллоидная киста · SAG T1",
+              "url": "brain-cysts.html?case306=colloid-t1#neuro306",
+              "type": "case",
+              "preview": "neuro289/colloid-t1.png",
+              "previewLabel": "SAG T1"
+            },
+            {
+              "title": "Перивентрикулярные «шапочки»: имитатор",
+              "url": "csf-disorders.html?case306=edema2#neuro306",
+              "type": "case",
+              "preview": "neuro288/edema2.png",
+              "previewLabel": "AX FLAIR"
+            },
+            {
+              "title": "Порэнцефалическая полость · AX T2",
+              "url": "brain-cysts.html?case306=porencephaly#neuro306",
+              "type": "case",
+              "scopeNote": "Пример полости, сообщающейся с желудочком; не перивентрикулярный очаг.",
+              "preview": "neuro289/porencephaly.png",
+              "previewLabel": "AX T2"
             }
           ]
         },
@@ -1396,18 +1718,6 @@ export const catalog = {
           ]
         },
         {
-          "pattern": "blood",
-          "entries": [
-            {
-              "title": "Внутрижелудочковое кровоизлияние",
-              "url": "brain-trauma.html?condition306=ivh&case306=traumatic-ivh312&panel306=1#neuro306",
-              "type": "case",
-              "preview": "trauma312/JMDH-17-2921-g0008-1.png",
-              "previewLabel": "A · FLAIR"
-            }
-          ]
-        },
-        {
           "pattern": "diff",
           "entries": [
             {
@@ -1479,6 +1789,13 @@ export const catalog = {
               "type": "case",
               "preview": "neuro-expansion/import-pineal-parenchymal-0.jpg",
               "previewLabel": "a · T2 аксиально"
+            },
+            {
+              "title": "Пинеобластома · ребёнок 18 месяцев",
+              "url": "brain-oncology-reference327.html?case306=exp34-pineoblastoma#neuro306",
+              "type": "case",
+              "preview": "neuro-expansion/pineoblastoma-0.jpg",
+              "previewLabel": "T1 до контраста · сагиттально"
             }
           ]
         },
@@ -1489,6 +1806,18 @@ export const catalog = {
               "title": "Пинеальная киста · сдавление водопровода",
               "url": "brain-cysts.html?stage7Compare=3&condition306=pineal&case306=exp34-pineal-cyst&panel306=1#stage7-comparisons",
               "type": "compare"
+            }
+          ]
+        },
+        {
+          "pattern": "t1",
+          "entries": [
+            {
+              "title": "Пинеальная липома · подтверждение жирового сигнала",
+              "url": "brain-cysts.html?case306=exp34-lipoma#neuro306",
+              "type": "case",
+              "preview": "neuro-expansion/lipoma-0.jpg",
+              "previewLabel": "T1 до контраста · сагиттально"
             }
           ]
         }
@@ -1535,6 +1864,13 @@ export const catalog = {
               "type": "case",
               "preview": "neuro301/pcp-0.jpg",
               "previewLabel": "A · сагиттальная T1"
+            },
+            {
+              "title": "Гипоталамическая гамартома · связь с серым бугром",
+              "url": "epilepsy.html?case306=exp34-hamartoma#neuro306",
+              "type": "case",
+              "preview": "neuro-expansion/hamartoma-0.jpg",
+              "previewLabel": "T2 · сагиттально"
             }
           ]
         },
@@ -1568,6 +1904,13 @@ export const catalog = {
               "type": "case",
               "preview": "neuro-expansion/hypophysitis-tissue-0.jpg",
               "previewLabel": "T1 после контраста · сагиттально"
+            },
+            {
+              "title": "Метастаз рака щитовидной железы · селлярный инфильтративный дифряд",
+              "url": "sellar.html?case306=exp34-stalk-met#neuro306",
+              "type": "case",
+              "preview": "neuro-expansion/stalk-met-0.jpg",
+              "previewLabel": "T2 · сагиттально"
             }
           ]
         },
@@ -1646,6 +1989,13 @@ export const catalog = {
               "title": "NF2 · внутричерепные шванномы и менингиомы",
               "url": "neurofibromatosis.html?condition306=nf2vest&case306=vestibular-bilateral&panel306=1#neuro306",
               "type": "case"
+            },
+            {
+              "title": "AT/RT: неоднородная опухоль ЗЧЯ у маленького ребёнка",
+              "url": "brain-oncology-reference327.html?case306=pediatric-atrt#neuro306",
+              "type": "case",
+              "preview": "neuro306-panels/pediatric-004a-0.jpg",
+              "previewLabel": "A · AX T2"
             }
           ]
         },
@@ -1655,12 +2005,14 @@ export const catalog = {
             {
               "title": "Арахноидальная и эпидермоидная киста",
               "url": "brain-cysts.html?stage7Compare=1&condition306=arachnoid&case306=arach-ax&panel306=1#stage7-comparisons",
-              "type": "compare"
+              "type": "compare",
+              "scopeNote": "Сравнительные примеры жидкостных образований в других локализациях; не выдаются за случай ММУ."
             },
             {
               "title": "Эпидермоид · FLAIR и ДВИ",
               "url": "brain-cysts.html?stage7Compare=2&condition306=epidermoid&case306=epid-flair&panel306=1#stage7-comparisons",
-              "type": "compare"
+              "type": "compare",
+              "scopeNote": "Сравнительные примеры жидкостных образований в других локализациях; не выдаются за случай ММУ."
             }
           ]
         },
@@ -1733,6 +2085,13 @@ export const catalog = {
               "type": "case",
               "preview": "neuro290/met-7-11.png",
               "previewLabel": "COR T1 +C"
+            },
+            {
+              "title": "Субдуральная эмпиема · распространение вдоль серпа и конвекситально",
+              "url": "brain-infections.html?case306=completion-empyema-enhancement#neuro306",
+              "type": "case",
+              "preview": "neuro-completion/empyema-postcontrast-4.jpg",
+              "previewLabel": "T1 после контраста · панель E"
             }
           ]
         },
@@ -1759,6 +2118,20 @@ export const catalog = {
               "type": "case",
               "preview": "neuro-expansion/import-dural-lymphoma-0.jpg",
               "previewLabel": "a · T1 до контраста · аксиально"
+            },
+            {
+              "title": "Солитарная фиброзная опухоль · опубликованный случай",
+              "url": "brain-oncology-reference327.html?case306=exp34-import-sft#neuro306",
+              "type": "case",
+              "preview": "neuro-expansion/import-sft-0.jpg",
+              "previewLabel": "a · T1 до контраста · аксиально"
+            },
+            {
+              "title": "Вовлечение верхнего сагиттального синуса",
+              "url": "meningioma.html?case306=PMC3948902-Fig14#neuro306",
+              "type": "case",
+              "preview": "neuro291/PMC3948902-Fig14-0.jpg",
+              "previewLabel": "T1 после контраста · аксиально"
             }
           ]
         },
@@ -1825,6 +2198,18 @@ export const catalog = {
               "title": "Эмпиема: парафальцинное скопление и рецидив",
               "url": "brain-infections.html?condition306=empyema&case306=completion-empyema&panel306=1&infectionCompare=5#infection-comparisons",
               "type": "compare"
+            }
+          ]
+        },
+        {
+          "pattern": "t1",
+          "entries": [
+            {
+              "title": "Разрыв дермоидной кисты · SAG T1",
+              "url": "brain-cysts.html?case306=dermoid-rupture#neuro306",
+              "type": "case",
+              "preview": "neuro289/dermoid-rupture.png",
+              "previewLabel": "SAG T1"
             }
           ]
         }
@@ -1901,6 +2286,20 @@ export const catalog = {
               "title": "VIII нерв · сопоставление CISS и TOF",
               "url": "nvc310.html?stage8Compare=5&condition306=viii&case306=stage8-viii&panel306=1#stage8-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "Тройничная невралгия · прохождение артерии через нерв",
+              "url": "nvc310.html?case306=v-penetrating#neuro306",
+              "type": "case",
+              "preview": "neuro299/nvc-0.jpg",
+              "previewLabel": "A · 3D FIESTA · нерв и сосуд"
+            },
+            {
+              "title": "Бессимптомная находка · вдавление VII нервa AICA",
+              "url": "nvc310.html?case306=asym-indent#neuro306",
+              "type": "case",
+              "preview": "nvc310/saman-fig4-original.jpg",
+              "previewLabel": "A — AX; B — косая COR CISS. VII: белая стрелка; AICA: красная."
             }
           ]
         },
@@ -1977,6 +2376,18 @@ export const catalog = {
               "type": "compare"
             }
           ]
+        },
+        {
+          "pattern": "enhance",
+          "entries": [
+            {
+              "title": "Протяжённый оптический неврит",
+              "url": "demyelination.html?case306=optic#neuro306",
+              "type": "case",
+              "preview": "demy286/optic.png",
+              "previewLabel": "AX T1 после Gd"
+            }
+          ]
         }
       ],
       "normal": {
@@ -2048,6 +2459,90 @@ export const catalog = {
               "title": "Диссекция · просвет и стенка",
               "url": "vascular-mimics306.html?condition306=rcvs12&case306=rcvs12&panel306=1&vascularCompare=1#vascular-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "АВМ · AX T1 +C",
+              "url": "vascular-malformations.html?case306=avm-contrast#neuro306",
+              "type": "case",
+              "preview": "neuro290/avm-contrast.png",
+              "previewLabel": "AX T1 +C"
+            },
+            {
+              "title": "ВАР с глубоким дренажем",
+              "url": "vascular-malformations.html?case306=dva-t1#neuro306",
+              "type": "case",
+              "preview": "neuro290/dva-t1.png",
+              "previewLabel": "AX T1 +C"
+            },
+            {
+              "title": "Расширенные питающие артерии дуральной фистулы при хроническом тромбозе.",
+              "url": "vascular-malformations.html?case306=davf-1#neuro306",
+              "type": "case",
+              "preview": "neuro290/davf-1.png",
+              "previewLabel": "AX TOF MIP"
+            },
+            {
+              "title": "Правый латеральный синус · CE-MRV · исходный срез",
+              "url": "venous-aneurysm-sah.html?case306=mrv-2#neuro306",
+              "type": "case",
+              "preview": "neuro290/mrv-2.png",
+              "previewLabel": "CE-MRV · исходный срез"
+            },
+            {
+              "title": "Арахноидальная грануляция · CE-MRV",
+              "url": "venous-aneurysm-sah.html?case306=granulation-1#neuro306",
+              "type": "case",
+              "preview": "neuro290/granulation-1.png",
+              "previewLabel": "CE-MRV"
+            },
+            {
+              "title": "Аневризма и устье передней хориоидальной артерии",
+              "url": "venous-aneurysm-sah.html?case306=aneurysm#neuro306",
+              "type": "case",
+              "preview": "neuro302/aneurysm-0.jpg",
+              "previewLabel": "a · TOF-MRA — времяпролётная МР-ангиография"
+            },
+            {
+              "title": "Инфундибулярное расширение · ветвь из вершины",
+              "url": "venous-aneurysm-sah.html?case306=infundibulum#neuro306",
+              "type": "case",
+              "preview": "neuro302/infundibulum-0.jpg",
+              "previewLabel": "A · обычная МР-ангиография · объёмная реконструкция"
+            },
+            {
+              "title": "Клинический случай 6; обратимость сужений на контрольной ангиографии.",
+              "url": "rcvs306.html?case306=rcvs9#neuro306",
+              "type": "case",
+              "preview": "vascular306/rcvs9-1.jpg",
+              "previewLabel": "A · TOF-MRA: у 30-летней пациентки после родов множественные сужения M1, A1 и A2 — сегментов средней и передней мозговых артерий."
+            },
+            {
+              "title": "38-летний мужчина; PACNS подтверждён биопсией мозга. Изображение само по себе не подтверждает васкулит.",
+              "url": "pacns306.html?case306=biopsy2#neuro306",
+              "type": "case",
+              "preview": "vascular306/biopsy2-1.jpg",
+              "previewLabel": "a · Аксиальная 3D T1 TSE после гадолиния: точечное периваскулярное усиление."
+            },
+            {
+              "title": "Случай 9: диссекция подтверждена по МРТ стенки сосуда в публикации, не гистологически.",
+              "url": "vascular-mimics306.html?case306=rcvs12#neuro306",
+              "type": "case",
+              "preview": "vascular306/rcvs12-1.jpg",
+              "previewLabel": "A · MRA: локальное расширение левого сегмента A2 передней мозговой артерии у пациента с громоподобной головной болью."
+            },
+            {
+              "title": "Случай 11: моямоя как имитатор RCVS. Стадия Suzuki по этим МР-панелям не назначается.",
+              "url": "vascular-mimics306.html?case306=rcvs14#neuro306",
+              "type": "case",
+              "preview": "vascular306/rcvs14-1.jpg",
+              "previewLabel": "A · MRA, 1-й день: окклюзия дистальной левой внутренней сонной артерии."
+            },
+            {
+              "title": "Глубокий венозный тромбоз · AX SWI",
+              "url": "venous-aneurysm-sah.html?case306=deep-0#neuro306",
+              "type": "case",
+              "preview": "neuro290/deep-0.png",
+              "previewLabel": "AX SWI"
             }
           ]
         },
@@ -2088,6 +2583,20 @@ export const catalog = {
               "title": "Конвекситальное САК · исходно и контроль",
               "url": "venous-aneurysm-sah.html?condition306=csah&case306=csah&panel306=1&vascularCompare=5#vascular-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "Кавернома II типа · AX T2*",
+              "url": "vascular-malformations.html?case306=ccm2-2#neuro306",
+              "type": "case",
+              "preview": "neuro290/ccm2-2.png",
+              "previewLabel": "AX T2*"
+            },
+            {
+              "title": "Конвекситальное САК · обратимая церебральная вазоконстрикция",
+              "url": "venous-aneurysm-sah.html?case306=csah#neuro306",
+              "type": "case",
+              "preview": "neuro302/csah-0.jpg",
+              "previewLabel": "B · FLAIR · исходно"
             }
           ]
         }
