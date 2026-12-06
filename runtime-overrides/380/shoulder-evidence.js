@@ -1,6 +1,7 @@
 import { figures } from './clinical239-data.js';
 import { levels, hillVisibility, labrumVisibility } from './shoulder-visibility-data.js';
 import { cases } from './labrum267-data.js';
+import {modelCases,framesFor,showFrames,normalLink,reportFor,modeLabel} from './labrum-stage4.js';
 
 const shoulder = document.querySelector('[data-shoulder-evidence]');
 const mode = shoulder.dataset.shoulderEvidence;
@@ -80,8 +81,8 @@ function drawSector(hours, side, kind) {
   svg.innerHTML = '<ellipse cx="175" cy="106" rx="61" ry="76" fill="#20384a" stroke="#88bcce" stroke-width="9"/><g fill="#c9dbe6" font-size="14" text-anchor="middle"><text x="175" y="17">12 · верх</text><text x="175" y="215">6 · низ</text><text x="52" y="112"></text><text x="297" y="112"></text></g>';
   const left = side === 'left';
   const labels = svg.querySelectorAll('text');
-  labels[2].textContent = left ? '9 · зад' : '9 · перед';
-  labels[3].textContent = left ? '3 · перед' : '3 · зад';
+  labels[2].textContent = left ? '9 · зад' : '3 · перед';
+  labels[3].textContent = left ? '3 · перед' : '9 · зад';
   if (hours) {
     const [start, finish] = hours;
     const length = (finish - start + 12) % 12;
@@ -116,12 +117,19 @@ function render(id) {
     photo.append(box);
   }
   const record = cases.find(c => c.id === entry.caseId);
-  if (record) {
-    const frame = record.frames[0];
-    const technique = frame.mode === 'mra' ? 'Пример: МР-артрография' : 'Пример: обычная МРТ';
-    photo.append(element('p', technique));
-    addFrame('labrum267/' + frame.file, frame.label + ' — ' + frame.note);
-    photo.append(link('shoulder-labrum.html?labrum267=' + record.id, 'Все кадры и источник'));
+  const reportBox = element('div');
+  if (mode === 'labrum' && modelCases(id).length) {
+    const records = modelCases(id), available = ['mri','mra','mixed'].filter(m=>framesFor(records,m).length);
+    const chooser = element('select');chooser.setAttribute('aria-label','Метод МР-исследования');
+    for(const m of available){const o=element('option',modeLabel[m]);o.value=m;chooser.append(o);}
+    const viewer=element('div'),normal=link('shoulder-mri.html','Норма →'),gallery=link('shoulder-labrum.html','Клинический разбор и источники →');
+    photo.append(chooser,viewer,normal,element('p',''),gallery);
+    const update=()=>showFrames(viewer,framesFor(records,chooser.value),(f,i)=>{
+      const l=normalLink(id,f);normal.href=l.url;normal.textContent=l.same?'Норма · та же плоскость PD-SPIR · точки →':'Норма · ближайшая информативная плоскость · точки →';
+      gallery.href='shoulder-labrum.html?labrum267='+f.record.id+'&mode='+chooser.value;
+      const r=reportFor(f.record,f);reportBox.replaceChildren(element('p','Учебное описание: '+r[0]),element('p','Заключение: '+r[1]));
+    });
+    chooser.onchange=update;update();
   } else if (entry.frame) {
     addFrame(...entry.frame);
     if (entry.source) {
@@ -148,6 +156,7 @@ function render(id) {
       diagram.append(details);
     }
   }
+  if (mode === 'labrum' && modelCases(id).length) diagram.append(reportBox);
   if (entry.sign) diagram.append(element('p', entry.sign));
   else if (record) diagram.append(element('p', record.sign));
 }

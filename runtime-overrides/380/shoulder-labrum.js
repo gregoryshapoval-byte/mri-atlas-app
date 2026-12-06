@@ -68,8 +68,8 @@ function rebuild(){invalidate();applyHead();current=cases.find(c=>c.id===(compar
  if(current.id==='meniscoid')label('Нависающий свободный край',labralPoint(12,[.24,.9],current),true);
  $('#hillLink').href='shoulder-hill-sachs.html?case='+(selected==='reverse'?'reverse':'hill');$('#recessGuide').hidden=current.kind!=='recess';$('#bufordGuide').hidden=current.kind!=='buford';const locationGuide=extraClock[current.id]||(current.kind==='buford'?bufordClock:current.kind==='recess'?recessClock:clockGuide[current.id]);$('#typicalHours').textContent=locationGuide.typical;$('#notTypicalHours').textContent=locationGuide.notTypical;$('#extensionHours').textContent=locationGuide.extension;const shown=cases.find(c=>c.id===selected);$('#title').textContent=compare?(selected==='recess'?'Норма · без заданной борозды':'Норма · сравнение'):shown.name;$('#description').textContent=current.note;$('#sector').textContent=current.kind==='buford'?'ВАРИАНТ АНАТОМИИ · 1–3 ЧАСА':current.kind==='recess'?'ВАРИАНТ НОРМЫ · 11–1 ЧАС':current.hours?'ПРИМЕР · '+formatHours(current.hours)+' ЧАСОВ':'ПРАВОЕ ПЛЕЧО · НОРМА';$('#periosteumStatus').textContent='Надкостница: '+(current.periosteum==='ruptured'?'разрыв':'сохранена');$('#anchorStatus').textContent='Якорь бицепса: '+({intact:'сохранён',detached:'отрыв',split:'разрыв в сухожилие'}[current.anchor]);$('#mr').textContent=current.mr;const assessment=extraMRI[current.id]||(current.kind==='buford'?bufordMRI:current.kind==='recess'?recessMRI:mriAssessment[current.id]);const visibility=labrumVisibility[current.id];$('#mriAssessment').dataset.level=visibility.level;$('#mriLevel').textContent=levels[visibility.level];$('#mriVisible').textContent=visibility.sign;$('#mriLimit').textContent=visibility.limit;$('#mriContext').textContent=mriContext.note;$('#report').textContent=assessment.report;$('#compare').setAttribute('aria-pressed',String(compare));$('#compare').textContent=isNormalVariant(cases.find(c=>c.id===selected))&&selected!=='recess'&&selected!=='buford'?(compare?'К варианту':'Обычная анатомия'):selected==='buford'?(compare?'К Буфорду':'Обычная анатомия'):selected==='recess'?(compare?'К борозде':'Без борозды'):(compare?'К повреждению':'С нормой');$('#compare').disabled=selected==='normal';const brief=concise[current.id];$('#fullDescription').textContent=current.note;$('#sector').textContent=current.hours?'Сектор '+formatHours(current.hours)+' ч':brief[0];$('#description').textContent=brief[1];$('#mriSummary').textContent='Нативная МРТ 1,5 Т · '+levels[visibility.level];$('#mriSummary').dataset.level=visibility.level;$('#title').textContent=current.name;$('#modeLabel').textContent=compare?'Сравнение · норма':current.id==='normal'?'Норма':isNormalVariant(current)?'Вариант анатомии':'Учебная модель повреждения';$('#modeLabel').dataset.mode=compare||current.id==='normal'?'normal':isNormalVariant(current)?'variant':'lesion';$('#showSection').hidden=current.id!=='kim';updateComparisons();drawSection();updateLabels();document.dispatchEvent(new CustomEvent('shoulder-model-case',{detail:current.id}));}
 function sideSign(){return $('#shoulder-side').value==='right'?-1:1;}
-function displayHour(h){return ((sideSign()*h)%12+12)%12||12;}
-function formatHours(range){const order=$('#shoulder-side').value==='right'?[...range].reverse():range;return order.map(displayHour).join('–')}
+function displayHour(h){return ((h%12)+12)%12||12;}
+function formatHours(range){return range.map(displayHour).join('–')}
 const svgEl=(name,attrs={})=>{const e=document.createElementNS('http://www.w3.org/2000/svg',name);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);return e};
 function drawSection(){
  const capsView=['hagl','gagl'].includes(selected),h=capsView?4.2:current.hours?(current.hours[0]+current.hours[1])/2:4,sx=capsView?50:70,ox=capsView?45:115;$('#sectionTitle').textContent=capsView?'Через передний пучок нижней суставно-плечевой связки (IGHL) · сечение учебной модели, не МР-изображение':'На '+displayHour(h)+' ч · пересечение поверхности 3D-модели, не МР-изображение';
@@ -89,14 +89,14 @@ const groups=new Map();for(const c of cases){const key=c.id==='normal'||isNormal
 $('#denervation').onchange=rebuild;$('#clock').onchange=e=>{clockGroup.visible=e.target.checked;invalidate()};$('#names').onchange=()=>invalidate();$('#head').onchange=e=>{headOverride=e.target.checked;if(!['hagl','gagl'].includes(selected))headPreference=e.target.checked;applyHead();invalidate()};$('#periosteum').onchange=e=>{invalidate();model.getObjectByName('periosteum').visible=e.target.checked};function applyClockSide(){
  const side=$('#shoulder-side').value;
  const right=side==='right';
- const anterior=right?'9':'3';
- const posterior=right?'3':'9';
+ const anterior='3';
+ const posterior='9';
  model.scale.z=clockGroup.scale.z=headGroup.scale.z=sideSign();
  $('#sideBadge').textContent=right?'ПРАВОЕ':'ЛЕВОЕ';
  $('#sideCaption').textContent=(right?'Правое':'Левое')+' плечо · вид на суставную впадину';
  $('#sideAnterior').textContent=anterior+' — передний край';
  $('#sidePosterior').textContent=posterior+' — задний край';
- $('#clockContext').textContent='Шкала модели: '+(right?'правое плечо, 9 — перед, 3 — зад.':'левое плечо, 3 — перед, 9 — зад.')+' 12 — верх, 6 — низ. Справочная таблица ниже использует другую конвенцию: '+clockContext;
+ $('#clockContext').textContent='Единая анатомическая шкала для обеих сторон: 12 — верх, 3 — перед, 6 — низ, 9 — зад. При смене стороны модель зеркально отражается; номер анатомического сектора не меняется. '+clockContext;
  for(const label of clockLabels)label.el.textContent=displayHour(label.h);
 }
 $('#shoulder-side').onchange=()=>{

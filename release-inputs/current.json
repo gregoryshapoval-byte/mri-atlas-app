@@ -1347,6 +1347,8 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "labrum-stage4.js",
+    "labrum-stage4.css",
     "cuff-stage3.js",
     "cuff-stage3-data.js",
     "cuff-stage3.css",
