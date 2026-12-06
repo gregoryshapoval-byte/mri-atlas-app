@@ -267,7 +267,15 @@ try{
    assert.equal(await page.locator('#fistulaLesson').isVisible(),false);
   }
   await page.goto(origin+'/assets/vascular-malformations.html?condition306=cavernoma&zabramski=IV#zabramski-photos');
-  await page.locator('#condition306').waitFor();
+  const vascularMenu = page.locator('.whiteMatterPatternMenu');
+  await vascularMenu.locator('summary').waitFor();
+  assert.equal(await page.locator('#condition306').inputValue(),'cavernoma');
+  const chooseVascularPattern = async id => {
+   const title = await page.locator('#condition306 option[value="'+id+'"]').textContent();
+   await vascularMenu.locator('summary').click();
+   await vascularMenu.locator('.whiteMatterChoice').filter({has:page.getByText(title.trim(),{exact:true})}).click();
+   assert.equal(await page.locator('#condition306').inputValue(),id);
+  };
   const zabramski = page.locator('#zabramski-type');
   assert.equal(await zabramski.inputValue(),'IV');
   for (const [type, panels] of [['I',3],['II',3],['III',2],['IV',4]]) {
@@ -292,9 +300,9 @@ try{
   await enlarged.getByRole('button',{name:'Сброс'}).click();
   assert.equal(await enlarged.locator('#z284-brightness').inputValue(),'100');
   await enlarged.getByRole('button',{name:'Закрыть'}).click();
-  await page.locator('#condition306').selectOption('dva');
+  await chooseVascularPattern('dva');
   assert.equal(await zabramski.isVisible(),false);
-  await page.locator('#condition306').selectOption('cavernoma');
+  await chooseVascularPattern('cavernoma');
   assert.equal(await zabramski.inputValue(),'IV');
 
   await page.goto(origin+'/assets/region.html?area=elbow');
