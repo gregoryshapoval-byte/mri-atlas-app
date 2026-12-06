@@ -24,9 +24,19 @@ panels = {p["file"] for c in cases.values() for p in c["panels"]}
 previews = {e["preview"] for r in cat["regions"] for b in r["blocks"] for e in b["entries"] if e.get("preview")}
 norm = {r["normal"]["image"] for r in cat["regions"]}
 files = panels | previews | norm
+manifest=json.loads((root / "release-inputs/current.json").read_text())
+provenance={p["file"]:p for p in json.loads((root / "review/brain-nav-external-provenance.json").read_text())}
 with zipfile.ZipFile(apk) as z:
     for file in sorted(files):
-        with Image.open(io.BytesIO(z.read("assets/" + file))) as im:
+        if file in provenance:
+            assert file in manifest["additions"]
+            data=(root / "runtime-overrides/380" / file).read_bytes()
+            assert hashlib.sha256(data).hexdigest()==provenance[file]["sha256"], file
+        else:
+            data=z.read("assets/" + file)
+        with Image.open(io.BytesIO(data)) as im:
+            if file in provenance: assert list(im.size)==provenance[file]["size"], file
             im.load()
             assert im.width > 0 and im.height > 0, file
 print(f"PASS: SHA-256, {len(panels | previews)} clinical and {len(norm)} unique anatomy files, {len(files)} decoded images")
+

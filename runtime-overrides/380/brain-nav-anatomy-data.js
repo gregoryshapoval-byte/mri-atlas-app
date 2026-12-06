@@ -1288,8 +1288,27 @@ export const catalog = {
       "label": "Продолговатый мозг и краниовертебральный переход",
       "blocks": [
         {
+          "pattern": "diff",
+          "entries": [
+            {
+              "title": "Острый левосторонний инфаркт продолговатого мозга",
+              "url": "stroke.html?case306=oa-medulla-12552016&panel306=1#neuro306",
+              "type": "case",
+              "preview": "brain-nav-external/medulla-dwi.jpg",
+              "previewLabel": "DWI · аксиально"
+            }
+          ]
+        },
+        {
           "pattern": "flair",
           "entries": [
+            {
+              "title": "Острый левосторонний инфаркт продолговатого мозга",
+              "url": "stroke.html?case306=oa-medulla-12552016&panel306=2#neuro306",
+              "type": "case",
+              "preview": "brain-nav-external/medulla-flair.jpg",
+              "previewLabel": "FLAIR · аксиально"
+            },
             {
               "title": "NMOSD · область area postrema",
               "url": "demyelination.html?condition306=nmosd&case306=postrema&panel306=1#neuro306",
@@ -1497,6 +1516,13 @@ export const catalog = {
           "pattern": "mass",
           "entries": [
             {
+              "title": "Хордоидная глиома III желудочка · три плоскости",
+              "url": "brain-ventricular328.html?case306=oa-chordoid-6913282&panel306=1#neuro306",
+              "type": "case",
+              "preview": "brain-nav-external/chordoid-d.jpg",
+              "previewLabel": "T1 после контраста · сагиттально"
+            },
+            {
               "title": "Центральная нейроцитома · септальная связь и микрокисты",
               "url": "neurocytoma.html?case306=cn&panel306=2#neuro306",
               "type": "case",
@@ -1677,6 +1703,13 @@ export const catalog = {
         {
           "pattern": "mass",
           "entries": [
+            {
+              "title": "RGNT · IV желудочек, T2",
+              "url": "glioneuronal.html?case306=oa-rgnt-8369514&panel306=1#neuro306",
+              "type": "case",
+              "preview": "brain-nav-external/rgnt-t2.jpg",
+              "previewLabel": "T2 · аксиально"
+            },
             {
               "title": "Эпендимома задней черепной ямки · PFB по публикации",
               "url": "ependymal.html?case306=ep-pfb&panel306=3#neuro306",
@@ -1974,6 +2007,13 @@ export const catalog = {
         {
           "pattern": "mass",
           "entries": [
+            {
+              "title": "Кистозная вестибулярная шваннома · один пациент",
+              "url": "vestibular.html?case306=oa-vs-10669422&panel306=1#neuro306",
+              "type": "case",
+              "preview": "brain-nav-external/vs-a.jpg",
+              "previewLabel": "T1 после контраста · аксиально"
+            },
             {
               "title": "Реальные МРТ · Koos I–IV",
               "url": "vestibular.html?case306=koos&panel306=3#neuro306",
@@ -2330,6 +2370,13 @@ export const catalog = {
         {
           "pattern": "mass",
           "entries": [
+            {
+              "title": "Кистозная вестибулярная шваннома · один пациент",
+              "url": "vestibular.html?case306=oa-vs-10669422&panel306=1#neuro306",
+              "type": "case",
+              "preview": "brain-nav-external/vs-a.jpg",
+              "previewLabel": "T1 после контраста · аксиально"
+            },
             {
               "title": "NF2 · внутричерепные шванномы и менингиомы",
               "url": "neurofibromatosis.html?condition306=nf2vest&case306=vestibular-bilateral&panel306=1#neuro306",

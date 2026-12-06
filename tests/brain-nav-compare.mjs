@@ -1,3 +1,4 @@
+import {externalBrainCases} from '../runtime-overrides/380/brain-nav-external-data.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {catalog} from '../runtime-overrides/380/brain-nav-anatomy-data.js';
@@ -6,6 +7,7 @@ import {availableKeys,readCompare,sequenceChoices,planeChoices,panelsFor,caseKey
 import {anatomyURL} from '../runtime-overrides/380/brain-nav-anatomy.js';
 const read=p=>readFileSync(p,'utf8'),src=read('runtime-overrides/380/neuro306-data.js');
 const modules=JSON.parse(src.slice(src.indexOf('{'),src.indexOf('\n};')+2));
+for(const [page,entries] of Object.entries(externalBrainCases)){assert.ok(modules[page]);modules[page].cases.push(...entries);}
 const stage8=read('runtime-overrides/380/brain-stage8-console.js');
 let n=0;
 const all=catalog.regions.flatMap(r=>r.blocks.flatMap(b=>b.entries));
@@ -16,7 +18,7 @@ for(const [key,c] of Object.entries(compareCases)){
  assert.ok(all.some(e=>caseKey(e)===key));assert.ok(c.panels.length);
  for(const p of c.panels){const raw=source.panels[p.index];assert.equal(p.file,raw.file);assert.equal(p.label,raw.label);assert.equal(p.note,raw.note||'');assert.ok(!raw.modality||raw.modality==='MRI');assert.ok(!(raw.frameCount>1||raw.box||raw.crop));assert.ok(sequenceLabels[p.seq]);assert.ok(['ax','cor','sag','unknown'].includes(p.plane));n++;}
 }
-assert.equal(Object.keys(compareCases).length,147);assert.equal(n,375);
+assert.equal(Object.keys(compareCases).length,151);assert.equal(n,388);
 for(const k of ['ependymal/subependymoma','vestibular/koos','epilepsy/hippocampal-inversion311','epilepsy/cortical-tubers311'])assert.ok(!compareCases[k]);
 const pa=compareCases['pilocytic/pa-cerebellum'],hb=compareCases['hemangioblastoma/hb'];
 assert.ok(sequenceChoices([pa,hb]).some(x=>x.seq==='adc'&&x.count===2));
@@ -36,4 +38,4 @@ const row=region.blocks.flatMap(b=>b.entries).find(e=>caseKey(e)===keys[0]);asse
 assert.ok(anatomyURL(region,new Set(),{},keys.join(',')).includes('navCompare='));
 assert.ok(read('runtime-overrides/380/brain.js').includes("q.set('compare',navCompare)"));
 const manifest=JSON.parse(read('release-inputs/current.json'));for(const f of ['brain-nav-compare.js','brain-nav-compare-data.js'])assert.ok(manifest.additions.includes(f));
-console.log('PASS: 147 cases, 375 exact source panels, strict sequence/contrast labels, plane selection, no substitute for missing sequence, case identity, max 3 and return state.');
+console.log('PASS: 151 cases, 388 exact source panels, strict sequence/contrast labels, plane selection, no substitute for missing sequence, case identity, max 3 and return state.');

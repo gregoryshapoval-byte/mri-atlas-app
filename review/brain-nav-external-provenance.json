@@ -1,0 +1,226 @@
+[
+  {
+    "file": "brain-nav-external/chordoid-d.jpg",
+    "original": "CRIRA2019-3584837.002.jpg",
+    "figure": "2D",
+    "box": [
+      375,
+      381,
+      726,
+      798
+    ],
+    "size": [
+      351,
+      417
+    ],
+    "sha256": "6d3cfd091d79a6c9eeabcab786863746164827c1c894e0e9738566753a92d9a4",
+    "source_sha256": "93896debb6de3e397a4999b092c1adbbe4211a97be846a78b501ac1e5c90b9c0",
+    "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6913282.1/CRIRA2019-3584837.002.jpg"
+  },
+  {
+    "file": "brain-nav-external/chordoid-b.jpg",
+    "original": "CRIRA2019-3584837.002.jpg",
+    "figure": "2B",
+    "box": [
+      375,
+      1,
+      726,
+      338
+    ],
+    "size": [
+      351,
+      337
+    ],
+    "sha256": "c3bbfc7f4cc74e2753e38ebdecbb1bb79b99c2c1a41664ffa284dd1da193f6f8",
+    "source_sha256": "93896debb6de3e397a4999b092c1adbbe4211a97be846a78b501ac1e5c90b9c0",
+    "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6913282.1/CRIRA2019-3584837.002.jpg"
+  },
+  {
+    "file": "brain-nav-external/chordoid-c.jpg",
+    "original": "CRIRA2019-3584837.002.jpg",
+    "figure": "2C",
+    "box": [
+      4,
+      381,
+      355,
+      798
+    ],
+    "size": [
+      351,
+      417
+    ],
+    "sha256": "77cff4853ee0ede16fec60099d819d301ba78dc14a840578f1fd53799ec05c9e",
+    "source_sha256": "93896debb6de3e397a4999b092c1adbbe4211a97be846a78b501ac1e5c90b9c0",
+    "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6913282.1/CRIRA2019-3584837.002.jpg"
+  },
+  {
+    "file": "brain-nav-external/chordoid-a.jpg",
+    "original": "CRIRA2019-3584837.002.jpg",
+    "figure": "2A",
+    "box": [
+      6,
+      1,
+      356,
+      338
+    ],
+    "size": [
+      350,
+      337
+    ],
+    "sha256": "7481869154c9e09b0c6e7c5e448695bb8d89e01f06871a3df08c67458cb25fb4",
+    "source_sha256": "93896debb6de3e397a4999b092c1adbbe4211a97be846a78b501ac1e5c90b9c0",
+    "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6913282.1/CRIRA2019-3584837.002.jpg"
+  },
+  {
+    "file": "brain-nav-external/chordoid-e.jpg",
+    "original": "CRIRA2019-3584837.002.jpg",
+    "figure": "2E",
+    "box": [
+      0,
+      839,
+      355,
+      1285
+    ],
+    "size": [
+      355,
+      446
+    ],
+    "sha256": "43e802b216af1dbdbe9b23850dd961111eeed9b882048609dc8c0b636edc4e31",
+    "source_sha256": "93896debb6de3e397a4999b092c1adbbe4211a97be846a78b501ac1e5c90b9c0",
+    "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6913282.1/CRIRA2019-3584837.002.jpg"
+  },
+  {
+    "file": "brain-nav-external/chordoid-f.jpg",
+    "original": "CRIRA2019-3584837.002.jpg",
+    "figure": "2F",
+    "box": [
+      375,
+      839,
+      730,
+      1285
+    ],
+    "size": [
+      355,
+      446
+    ],
+    "sha256": "0de974a979c372548fe2b2381a3a5766d9cd1e5c68810baa30c7a0ae2a36ffb2",
+    "source_sha256": "93896debb6de3e397a4999b092c1adbbe4211a97be846a78b501ac1e5c90b9c0",
+    "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6913282.1/CRIRA2019-3584837.002.jpg"
+  },
+  {
+    "file": "brain-nav-external/rgnt-t2.jpg",
+    "original": "s3.bin",
+    "figure": "1B",
+    "box": [
+      444,
+      27,
+      658,
+      272
+    ],
+    "size": [
+      214,
+      245
+    ],
+    "sha256": "68e22ef8aaef9c4e5c678fcc76d18de5a511ec05c5a56e48f605427256677280",
+    "source_sha256": "fc56d40900c30440e45c2bc431f51ce191c539a8717126bc33f91204b3c7e87a",
+    "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8369514.1/CCR3-9-e04355-g002.jpg"
+  },
+  {
+    "file": "brain-nav-external/medulla-dwi.jpg",
+    "original": "medulla-dwi.jpg",
+    "figure": "1",
+    "box": null,
+    "size": [
+      750,
+      750
+    ],
+    "sha256": "96bc569da46004ae36a6b880d2018c4492c7b55205ae8d6ccdd9f2ef0e668d32",
+    "source_sha256": "96bc569da46004ae36a6b880d2018c4492c7b55205ae8d6ccdd9f2ef0e668d32",
+    "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12552016.1/cureus-0017-00000095227-i01.jpg"
+  },
+  {
+    "file": "brain-nav-external/medulla-flair.jpg",
+    "original": "cureus-0017-00000095227-i02.jpg",
+    "figure": "2",
+    "box": null,
+    "size": [
+      750,
+      750
+    ],
+    "sha256": "26b10eed9a98e2849a2fd1edab940e9e0f1e90cbca961680cd94a5e58869cd11",
+    "source_sha256": "26b10eed9a98e2849a2fd1edab940e9e0f1e90cbca961680cd94a5e58869cd11",
+    "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12552016.1/cureus-0017-00000095227-i02.jpg"
+  },
+  {
+    "file": "brain-nav-external/vs-a.jpg",
+    "original": "brainsci-13-01548-g004.jpg",
+    "figure": "4A",
+    "box": [
+      4,
+      4,
+      184,
+      215
+    ],
+    "size": [
+      180,
+      211
+    ],
+    "sha256": "3ded430d22c45eeb1a832086ecd816ba5cb5266453428f0a457f9df6338e3aba",
+    "source_sha256": "cf9319b6caefa2ffa83f7c939872aa0313b43560551e0a5670e097e277771fce",
+    "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10669422.1/brainsci-13-01548-g004.jpg"
+  },
+  {
+    "file": "brain-nav-external/vs-b.jpg",
+    "original": "brainsci-13-01548-g004.jpg",
+    "figure": "4B",
+    "box": [
+      191,
+      4,
+      371,
+      215
+    ],
+    "size": [
+      180,
+      211
+    ],
+    "sha256": "dfe83d7860429a07a63708325c853d88c6b8f03b621b786d6b79d67dcd453de3",
+    "source_sha256": "cf9319b6caefa2ffa83f7c939872aa0313b43560551e0a5670e097e277771fce",
+    "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10669422.1/brainsci-13-01548-g004.jpg"
+  },
+  {
+    "file": "brain-nav-external/vs-c.jpg",
+    "original": "brainsci-13-01548-g004.jpg",
+    "figure": "4C",
+    "box": [
+      377,
+      4,
+      557,
+      215
+    ],
+    "size": [
+      180,
+      211
+    ],
+    "sha256": "e0e9a2e86224e743549fe73df63ba806721631f3d915c31b320fa41c827a8d00",
+    "source_sha256": "cf9319b6caefa2ffa83f7c939872aa0313b43560551e0a5670e097e277771fce",
+    "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10669422.1/brainsci-13-01548-g004.jpg"
+  },
+  {
+    "file": "brain-nav-external/vs-d.jpg",
+    "original": "brainsci-13-01548-g004.jpg",
+    "figure": "4D",
+    "box": [
+      563,
+      4,
+      748,
+      215
+    ],
+    "size": [
+      185,
+      211
+    ],
+    "sha256": "1910a56bc4dd98453338376fc69f4deb14566d10f1a28cd630348791d1084fc5",
+    "source_sha256": "cf9319b6caefa2ffa83f7c939872aa0313b43560551e0a5670e097e277771fce",
+    "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10669422.1/brainsci-13-01548-g004.jpg"
+  }
+]

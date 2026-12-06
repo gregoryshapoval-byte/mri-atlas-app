@@ -1,3 +1,4 @@
+import {externalBrainCases} from '../runtime-overrides/380/brain-nav-external-data.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {catalog} from '../runtime-overrides/380/brain-nav-anatomy-data.js';
@@ -6,6 +7,7 @@ import {parseFeatures,encodeFeatures,sourceKey,matchCase,rankEntries,chooseEntri
 const read=p=>readFileSync(p,'utf8');
 const source=read('runtime-overrides/380/neuro306-data.js');
 const modules=JSON.parse(source.slice(source.indexOf('{'),source.indexOf('\n};')+2));
+for(const [page,entries] of Object.entries(externalBrainCases)){assert.ok(modules[page]);modules[page].cases.push(...entries);}
 assert.equal(featureDefinitions.length,7);
 let tags=0;
 const all=catalog.regions.flatMap(r=>r.blocks.flatMap(b=>b.entries));
@@ -43,3 +45,4 @@ assert.ok(anatomyURL(state.region,state.active,state.features).includes('navFeat
 const manifest=JSON.parse(read('release-inputs/current.json'));assert.ok(manifest.additions.includes('brain-nav-features-data.js'));
 assert.ok(read('runtime-overrides/380/brain.js').includes("q.set('features',navFeatures)"));
 console.log('PASS: '+Object.keys(caseEvidence).length+' individual source cases, '+tags+' exact source quotations, 7 feature fields, matching/unknown/different, no comparison inheritance, URL state.');
+

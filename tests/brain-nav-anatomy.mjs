@@ -1,3 +1,4 @@
+import {externalBrainCases} from '../runtime-overrides/380/brain-nav-external-data.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {catalog} from '../runtime-overrides/380/brain-nav-anatomy-data.js';
@@ -8,6 +9,7 @@ for(const f of ['brain-nav-anatomy.html','brain-nav-anatomy.js','brain-nav-anato
 const registered=new Set(JSON.parse(read('release-inputs/search-routes.json')).additions.map(x=>x.url));
 const source=read('runtime-overrides/380/neuro306-data.js');
 const modules=JSON.parse(source.slice(source.indexOf('{'),source.indexOf('\n};')+2));
+for(const [page,entries] of Object.entries(externalBrainCases)){assert.ok(modules[page]);modules[page].cases.push(...entries);}
 const stage8=read('runtime-overrides/380/brain-stage8-console.js');
 const derived={
  'neurofibromatosis/vestibular-bilateral':['neurofibromatosis/vestibular-bilateral.jpg','Аксиальная T1 после контраста · A–C'],

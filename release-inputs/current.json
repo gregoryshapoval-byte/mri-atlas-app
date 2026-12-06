@@ -2597,7 +2597,21 @@
     "vascular-console.js",
     "infection-console.js",
     "atrophy-csf-console.js",
-    "brain-stage8-console.js"
+    "brain-stage8-console.js",
+    "brain-nav-external-data.js",
+    "brain-nav-external/chordoid-d.jpg",
+    "brain-nav-external/chordoid-b.jpg",
+    "brain-nav-external/chordoid-c.jpg",
+    "brain-nav-external/chordoid-a.jpg",
+    "brain-nav-external/chordoid-e.jpg",
+    "brain-nav-external/chordoid-f.jpg",
+    "brain-nav-external/rgnt-t2.jpg",
+    "brain-nav-external/medulla-dwi.jpg",
+    "brain-nav-external/medulla-flair.jpg",
+    "brain-nav-external/vs-a.jpg",
+    "brain-nav-external/vs-b.jpg",
+    "brain-nav-external/vs-c.jpg",
+    "brain-nav-external/vs-d.jpg"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

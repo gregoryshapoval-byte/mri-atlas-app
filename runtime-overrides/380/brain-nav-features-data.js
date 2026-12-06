@@ -1578,5 +1578,37 @@ export const caseEvidence = {
         "quote": "susceptibility-сигналом"
       }
     ]
+  },
+  "brain-ventricular328/oa-chordoid-6913282": {
+    "enhancement": [
+      {
+        "value": "present",
+        "quote": "интенсивное преимущественно однородное усиление"
+      }
+    ]
+  },
+  "glioneuronal/oa-rgnt-8369514": {
+    "spread": [
+      {
+        "value": "intraventricular",
+        "quote": "опухоль IV желудочка"
+      }
+    ]
+  },
+  "stroke/oa-medulla-12552016": {
+    "side": [
+      {
+        "value": "left",
+        "quote": "Левосторонний очаг"
+      }
+    ]
+  },
+  "vestibular/oa-vs-10669422": {
+    "enhancement": [
+      {
+        "value": "present",
+        "quote": "Контрастирующий солидный компонент"
+      }
+    ]
   }
 };

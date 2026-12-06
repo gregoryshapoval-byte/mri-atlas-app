@@ -5097,5 +5097,165 @@ export const compareCases = {
         "plane": "unknown"
       }
     ]
+  },
+  "brain-ventricular328/oa-chordoid-6913282": {
+    "title": "Хордоидная глиома III желудочка · три плоскости",
+    "page": "brain-ventricular328",
+    "id": "oa-chordoid-6913282",
+    "condition": "chordoid",
+    "phase": "",
+    "note": "Передний отдел III желудочка: интенсивное преимущественно однородное усиление, небольшой кистозный компонент; компрессия хиазмы и отёк зрительных трактов.",
+    "authors": "Suetens K, Swinnen J, Stessens L et al. · 2019 · рис. 2 A–F",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6913282/",
+    "license": "CC BY 4.0 · кадрирование MRIAtlas",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "panels": [
+      {
+        "index": 0,
+        "file": "brain-nav-external/chordoid-d.jpg",
+        "label": "T1 после контраста · сагиттально",
+        "note": "Связь с передним отделом III желудочка.",
+        "seq": "t1post",
+        "plane": "sag"
+      },
+      {
+        "index": 1,
+        "file": "brain-nav-external/chordoid-b.jpg",
+        "label": "T1 после контраста · коронально",
+        "note": "Интенсивное усиление опухоли.",
+        "seq": "t1post",
+        "plane": "cor"
+      },
+      {
+        "index": 2,
+        "file": "brain-nav-external/chordoid-c.jpg",
+        "label": "T1 после контраста · аксиально",
+        "note": "Контур и небольшой центральный компонент.",
+        "seq": "t1post",
+        "plane": "ax"
+      },
+      {
+        "index": 3,
+        "file": "brain-nav-external/chordoid-a.jpg",
+        "label": "T1 до контраста · коронально",
+        "note": "Сигнал близок к серому веществу.",
+        "seq": "t1pre",
+        "plane": "cor"
+      },
+      {
+        "index": 4,
+        "file": "brain-nav-external/chordoid-e.jpg",
+        "label": "T2 · аксиально",
+        "note": "Красная стрелка: небольшой кистозный компонент.",
+        "seq": "t2",
+        "plane": "ax"
+      },
+      {
+        "index": 5,
+        "file": "brain-nav-external/chordoid-f.jpg",
+        "label": "T2 · аксиально",
+        "note": "Жёлтая стрелка: отёк зрительного тракта.",
+        "seq": "t2",
+        "plane": "ax"
+      }
+    ]
+  },
+  "glioneuronal/oa-rgnt-8369514": {
+    "title": "RGNT · IV желудочек, T2",
+    "page": "glioneuronal",
+    "id": "oa-rgnt-8369514",
+    "condition": "rgnt",
+    "phase": "",
+    "note": "Гистологически подтверждённая розеткообразующая глионейрональная опухоль IV желудочка. Хорошо очерченное образование на T2.",
+    "authors": "Verbančič T, Ravnik J, Kavalar R · 2021 · рис. 1B",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8369514/",
+    "license": "CC BY 4.0 · кадрирование MRIAtlas",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "panels": [
+      {
+        "index": 0,
+        "file": "brain-nav-external/rgnt-t2.jpg",
+        "label": "T2 · аксиально",
+        "note": "Образование заполняет область IV желудочка. Служебные поля исходника исключены.",
+        "seq": "t2",
+        "plane": "ax"
+      }
+    ]
+  },
+  "stroke/oa-medulla-12552016": {
+    "title": "Острый левосторонний инфаркт продолговатого мозга",
+    "page": "stroke",
+    "id": "oa-medulla-12552016",
+    "condition": "ischemia",
+    "phase": "",
+    "note": "Левосторонний очаг в продолговатом мозге: гиперинтенсивность на DWI и FLAIR по публикации.",
+    "authors": "Khalid M, Mahmood M · 2025 · рис. 1–2",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12552016/",
+    "license": "CC BY 4.0 · без изменений",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "panels": [
+      {
+        "index": 0,
+        "file": "brain-nav-external/medulla-dwi.jpg",
+        "label": "DWI · аксиально",
+        "note": "Стрелка автора указывает на очаг.",
+        "seq": "dwi",
+        "plane": "ax"
+      },
+      {
+        "index": 1,
+        "file": "brain-nav-external/medulla-flair.jpg",
+        "label": "FLAIR · аксиально",
+        "note": "Стрелка автора указывает на соответствующую область.",
+        "seq": "flair",
+        "plane": "ax"
+      }
+    ]
+  },
+  "vestibular/oa-vs-10669422": {
+    "title": "Кистозная вестибулярная шваннома · один пациент",
+    "page": "vestibular",
+    "id": "oa-vs-10669422",
+    "condition": "koos",
+    "phase": "",
+    "note": "Крупное кистозное образование мостомозжечкового угла с масс-эффектом; дооперационные кадры одного пациента.",
+    "authors": "Keles A, Ozaydin B, Erginoglu U et al. · 2023 · случай 2, рис. 4",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10669422/",
+    "license": "CC BY 4.0 · кадрирование MRIAtlas",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "panels": [
+      {
+        "index": 0,
+        "file": "brain-nav-external/vs-a.jpg",
+        "label": "T1 после контраста · аксиально",
+        "note": "Контрастирующий солидный компонент и кистозные участки.",
+        "seq": "t1post",
+        "plane": "ax"
+      },
+      {
+        "index": 1,
+        "file": "brain-nav-external/vs-b.jpg",
+        "label": "T2 · аксиально",
+        "note": "Кистозные участки и отношение к стволу.",
+        "seq": "t2",
+        "plane": "ax"
+      },
+      {
+        "index": 2,
+        "file": "brain-nav-external/vs-c.jpg",
+        "label": "T1 после контраста · коронально",
+        "note": "Корональная оценка протяжённости.",
+        "seq": "t1post",
+        "plane": "cor"
+      },
+      {
+        "index": 3,
+        "file": "brain-nav-external/vs-d.jpg",
+        "label": "FLAIR · коронально",
+        "note": "Дополнительная плоскость.",
+        "seq": "flair",
+        "plane": "cor"
+      }
+    ]
   }
 };
