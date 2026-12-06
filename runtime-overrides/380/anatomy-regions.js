@@ -763,16 +763,16 @@ export const regions=[
       },
       {
         "title": "Адгезивный капсулит плеча",
-        "description": "Аксиллярный карман · ротаторный интервал · реальные МР-снимки",
-        "url": "shoulder-capsulitis.html",
+        "description": "Капсулит · норма · травма · дифференциальная диагностика",
+        "url": "shoulder-stage7.html?group=capsule",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "capsulitis-pd-fs/pd-edema.png",
         "contentKind": "clinical"
       },
       {
         "title": "Акромиально-ключичное сочленение",
-        "description": "Разрыв связок или артроз · реальные МРТ · формулировки",
-        "url": "shoulder-ac-joint.html",
+        "description": "Rockwood · связки · остеолиз · артроз · реальные МРТ",
+        "url": "shoulder-stage7.html?group=ac",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "ac314/bagnoud-2-4.png",
         "contentKind": "clinical"
@@ -802,7 +802,15 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
-        "title": "Сумки плеча",
+        "title": "Сумки и завороты на МРТ",
+        "description": "Нормальные ориентиры · жидкость · дифференциальная диагностика",
+        "url": "shoulder-stage7.html?group=bursae",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/shoulder.webp",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Сумки плеча · 3D",
         "description": "Сумки, завороты и влагалище бицепса",
         "url": "shoulder.html",
         "type": "3D-МОДЕЛЬ",

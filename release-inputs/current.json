@@ -1343,7 +1343,11 @@
     "biceps-elbow.html",
     "biceps-stage6-data.js",
     "biceps-stage6.js",
-    "biceps-stage6.css"
+    "biceps-stage6.css",
+    "shoulder-stage7.html",
+    "shoulder-stage7.js",
+    "shoulder-stage7-data.js",
+    "shoulder-stage7-schemes.js"
   ],
   "generated": [
     "app-version-data.js",
@@ -2626,7 +2630,11 @@
     "biceps-elbow.html",
     "biceps-stage6-data.js",
     "biceps-stage6.js",
-    "biceps-stage6.css"
+    "biceps-stage6.css",
+    "shoulder-stage7.html",
+    "shoulder-stage7.js",
+    "shoulder-stage7-data.js",
+    "shoulder-stage7-schemes.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
