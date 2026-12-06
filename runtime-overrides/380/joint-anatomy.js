@@ -7,5 +7,6 @@ export async function addJointAnatomy(moduleName,data){
  data.structureNotes={...data.structureNotes,...extra.structureNotes};data.displayNames=extra.displayNames;data.shortNames=extra.shortNames;data.seriesSlices=extra.seriesSlices;data.pointPresentation=extra.pointPresentation;data.searchAliases={...data.searchAliases,...extra.searchAliases};data.shoulderGuide=extra;
  if(extra.catalog)data.catalog=extra.catalog;
  if(extra.structureLinks)data.structureLinks={...data.structureLinks,...extra.structureLinks};
+ if(moduleName==='shoulder-mri'){const {configureShoulderStage2}=await import('./shoulder-anatomy.js');configureShoulderStage2(data,extra)}
  try{const key=data.storageKey+':r'+(extra.defaultsRevision||revision);if(!localStorage.getItem(key)){const saved=JSON.parse(localStorage.getItem(data.storageKey));if(saved?.groups?.[code]){saved.groups[code]=[...new Set([...saved.groups[code],...extra.filters.filter(f=>f.default).map(f=>f.id)])];localStorage.setItem(data.storageKey,JSON.stringify(saved))}localStorage.setItem(key,'1')}}catch{}
 }

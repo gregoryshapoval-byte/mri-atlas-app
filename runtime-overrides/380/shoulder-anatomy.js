@@ -38,7 +38,8 @@ export function showShoulderLandmark(layer, series, index, id) {
  }
  layer.active().add(marker.filter);
  layer.hiddenStructures.delete(id);
- layer.on = layer.names = layer.markers = layer.masks = true;
+ if(!layer.on){layer.on=true;layer.names=true;layer.masks=true;}
+ layer.markers=true;
  layer.regionOnly = false;
  layer.labelPage = 0;
  layer.selected = id;
@@ -52,60 +53,94 @@ function make(tag, label) {
  return node;
 }
 
+// Shoulder-only presentation. The underlying source coordinates and identifiers are retained.
+export function configureShoulderStage2(data,extra){
+ const approximate=new Set(extra.approximateSourceIds||[]);
+ data.masksInPoints=true;
+ data.shoulderStage2=true;
+ for(const id of approximate){
+  const existing=data.displayNames?.[id],short=data.shortNames?.[id];
+  if(existing&&!existing.startsWith('≈'))data.displayNames[id]='≈ '+existing;
+  if(short&&!short.startsWith('≈'))data.shortNames[id]='≈ '+short;
+ }
+ for(const slice of Object.values(data.slices)){
+  slice.points=(slice.points||[]).map(p=>approximate.has(p.structure)?{
+   ...p,approximate:true,name:p.name.startsWith('≈')?p.name:'≈ '+p.name
+  }:p);
+ }
+ // A ribbon can also be shown as a true hollow point in the points-only mode.
+ // Its anchor is on the reviewed polyline; no projection between sequences.
+ for(const ss of Object.values(extra.seriesSlices||{}))for(const slice of Object.values(ss)){
+  slice.points??=[];
+  for(const r of slice.regions||[]){
+   if(!r.vertices?.length)continue;
+   if(slice.points.some(p=>p.structure===r.structure)){r.labelAnchor=false;continue;}
+   const [x,y]=r.vertices[Math.floor(r.vertices.length/2)];
+   slice.points.push({structure:r.structure,name:r.name,shortName:r.shortName,filter:r.filter,
+    category:r.category,x,y,approximate:true,provenance:'existing-ribbon-anchor'});
+   r.labelAnchor=false;
+  }
+ }
+}
+const shoulderIndex=new WeakMap();
+export function indexShoulderLandmarks(layer){
+ let cache=shoulderIndex.get(layer.data);if(cache)return cache;
+ cache=new Map();
+ for(const view of layer.data.seriesIndex)for(const [index,frame]of view.frames.entries()){
+  const slice=layer.slice(frame,view);
+  const seen=new Set();
+  for(const marker of [...(slice.points||[]),...(slice.regions||[])]){
+   if(seen.has(marker.structure))continue;seen.add(marker.structure);
+   if(!cache.has(marker.structure))cache.set(marker.structure,new Map());
+   const bySeries=cache.get(marker.structure);
+   if(!bySeries.has(view.id))bySeries.set(view.id,[]);
+   bySeries.get(view.id).push({view,index,marker});
+  }
+ }
+ shoulderIndex.set(layer.data,cache);return cache;
+}
+export function shoulderLandmarkTargets(layer,id){
+ const indexed=indexShoulderLandmarks(layer).get(id);
+ if(!indexed)return [];
+ const presets=layer.data.shoulderGuide.guideTargets[id]||[];
+ return layer.data.seriesIndex.flatMap(view=>{
+  const matches=indexed.get(view.id)||[];if(!matches.length)return [];
+  const preset=presets.find(([key])=>key===view.id);
+  return [matches.find(x=>view.frames[x.index].sourceFrame===preset?.[1])||matches[Math.floor(matches.length/2)]];
+ });
+}
 function renderShoulderGuide(layer, box) {
- const {guideTitle, guideHint, guideChapters, guideTargets, catalogNames, sources, limitations} = layer.data.shoulderGuide;
+ const {guideTitle, guideHint, guideChapters, catalogNames, sources, limitations} = layer.data.shoulderGuide;
  const section = make('details');
  section.className = 'shoulderGuide';
  section.append(make('summary', guideTitle), make('p', guideHint));
- const series = layer.data.seriesIndex;
  for (const [title, ids] of guideChapters) {
   const group = make('details');
   group.append(make('summary', title));
   for (const id of ids) {
-   const presets = guideTargets[id];
-   const targets = [];
-   for (const view of series) {
-    const preset = presets?.find(([key]) => key === view.id);
-    if (presets && !preset || !presets && !view.id.endsWith('_dp')) continue;
-    const matches = view.frames.flatMap((frame, index) => {
-     const marker = (!preset || frame.sourceFrame === preset[1]) && onFrame(layer, view, frame, id);
-     return marker ? [{index, marker}] : [];
-    });
-    const match = matches[Math.floor(matches.length / 2)];
-    if (match) targets.push({view, ...match});
-   }
-   const row = make('details');
-   row.dataset.landmark = id;
-   row.append(make('summary', catalogNames[id] || targets[0]?.marker.name || String(id)));
-   const note = layer.data.structureNotes[id];
-   if (note) row.append(make('p', note));
-   for (const {view, index} of targets) {
-    const button = make('button', view.title + ' · ' + (index + 1));
-    button.type = 'button';
-    button.dataset.landmarkSeries = view.id;
-    button.onclick = () => {
-     showShoulderLandmark(layer, view, index, id);
-     layer.controls.close();
-    };
+   const targets=shoulderLandmarkTargets(layer,id);
+   const row=make('details');row.dataset.landmark=id;
+   const name=catalogNames[id]||targets[0]?.marker.name||String(id);
+   row.append(make('summary', name));
+   const note=layer.data.structureNotes[id];
+   if(note)row.append(make('p',note));
+   if(targets.some(t=>t.marker.approximate))row.append(make('p','≈ Ориентировочная топография; на нативной МРТ структура может отдельно не различаться.'));
+   for(const {view,index,marker} of targets){
+    const button=make('button',(marker.approximate?'≈ ':'')+view.title+' · '+(index+1));
+    button.type='button';button.dataset.landmarkSeries=view.id;
+    button.onclick=()=>{showShoulderLandmark(layer,view,index,id);layer.controls.close()};
     row.append(button);
    }
-   if (!targets.length) row.append(make('p', 'Ориентир описан в справочнике.'));
+   if(!targets.length)row.append(make('p','Отдельная покадровая метка не подтверждена.'));
    group.append(row);
   }
   section.append(group);
  }
- const refs = make('details');
- refs.append(make('summary', 'Источники и границы разметки'));
- for (const text of limitations) refs.append(make('p', text));
- for (const source of sources) {
-  const a = make('a', source.title);
-  a.href = source.url;
-  a.target = '_blank';
-  a.rel = 'noopener noreferrer';
-  const line = make('p');
-  line.append(a);
-  refs.append(line);
+ const refs=make('details');refs.append(make('summary','Источники и границы разметки'));
+ for(const text of limitations)refs.append(make('p',text));
+ for(const source of sources){
+  const a=make('a',source.title);a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';
+  const line=make('p');line.append(a);refs.append(line);
  }
- section.append(refs);
- box.append(section);
+ section.append(refs);box.append(section);
 }

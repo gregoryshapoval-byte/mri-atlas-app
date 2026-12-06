@@ -1,5 +1,5 @@
 {
-  "revision": "1.46",
+  "revision": "1.46-stage2",
   "filters": [
     {
       "id": 14301,
@@ -12,6 +12,36 @@
       "name": "Аксиллярный карман · капсула и прикрепления",
       "default": true,
       "icon": "wrist-mri-source/group-1259.png"
+    },
+    {
+      "id": 14601,
+      "name": "Прикрепления сухожилий · ориентиры",
+      "default": false,
+      "icon": "wrist-mri-source/group-1261.png"
+    },
+    {
+      "id": 14602,
+      "name": "Мышцы манжеты · цветные поля",
+      "default": false,
+      "icon": "wrist-mri-source/group-1260.png"
+    },
+    {
+      "id": 14603,
+      "name": "Суставная губа · отделы",
+      "default": false,
+      "icon": "wrist-mri-source/group-1252.png"
+    },
+    {
+      "id": 14604,
+      "name": "Суставной хрящ · ориентиры",
+      "default": false,
+      "icon": "wrist-mri-source/group-1252.png"
+    },
+    {
+      "id": 14605,
+      "name": "Нервные пространства · ориентиры",
+      "default": false,
+      "icon": "wrist-mri-source/group-1266.png"
     }
   ],
   "structureNotes": {
@@ -43,7 +73,25 @@
     "9319": "Сравните задневерхний ход сухожилия на аксиальных и его прикрепление к большому бугорку на задних корональных кадрах. Есть перекрытие с надостным в зоне прикрепления.",
     "9318": "На верхних аксиальных кадрах проследите сухожилие до малого бугорка. Сухожилие длинной головки бицепса расположено латеральнее в межбугорковой борозде. Сопоставьте с кососагиттальной плоскостью.",
     "9354": "Сухожилие идёт ниже подостного, к нижней фасетке большого бугорка. Подтвердите взаимное положение на соседних задних корональных и аксиальных кадрах.",
-    "9344": "Проследите переход внутрисуставного отдела в межбугорковую борозду на смежных аксиальных кадрах. Сверьте положение с верхними волокнами подлопаточного."
+    "9344": "Проследите переход внутрисуставного отдела в межбугорковую борозду на смежных аксиальных кадрах. Сверьте положение с верхними волокнами подлопаточного.",
+    "146101": "Верхняя область большого бугорка; передние волокна и переход к подостному сухожилию вариабельны. Не измерять площадь по условной ленте.",
+    "146102": "Задневерхняя область большого бугорка, с перекрытием зоны прикрепления надостного сухожилия.",
+    "146103": "Область малого бугорка. Волокна могут продолжаться к межбугорковой борозде; граница энтеза условная.",
+    "146104": "Нижняя область большого бугорка; мелкий энтез следует сопоставлять в нескольких плоскостях.",
+    "146105": "Верхняя губа и надсуставной бугорок. Тип прикрепления вариабелен; метка не разделяет отдельные волокна якоря.",
+    "146201": "Мышечное брюшко над остью лопатки. T1 в сагиттальной плоскости удобно для оценки атрофии и жировой инфильтрации.",
+    "146202": "Мышечное брюшко позади лопатки, ниже её ости.",
+    "146203": "Мышечное брюшко на передней поверхности лопатки.",
+    "146204": "Ниже подостной мышцы; не смешивать с большой круглой.",
+    "146301": "Передний край гленоида; форма и видимость зависят от среза и варианта строения.",
+    "146302": "Задний край гленоида. Не принимать переход к капсуле за достоверную границу губы.",
+    "146303": "Верхний край гленоида, зона прикрепления длинной головки бицепса. Не диагностировать SLAP по учебной точке.",
+    "146304": "Нижний край гленоида, рядом с капсульно-связочным комплексом.",
+    "146401": "Топография суставного покрытия головки; тонкая линия не является измерением толщины.",
+    "146402": "Топография суставного покрытия впадины. Раздельная оценка двух хрящевых поверхностей на этих JPEG ограничена.",
+    "146501": "Ожидаемый межмышечный промежуток между малой и большой круглыми мышцами, длинной головкой трицепса и плечевой костью; здесь проходят подмышечный нерв и задние огибающие сосуды.",
+    "146502": "Область прохождения надлопаточного нерва под верхней поперечной связкой лопатки; сам нерв на данном срезе может не дифференцироваться.",
+    "146503": "Топография хода надлопаточного нерва к подостной мышце; это ориентир пространства, не разметка самого нерва."
   },
   "catalogNames": {
     "1620": "Клювовидно-плечевая связка (CHL)",
@@ -63,7 +111,25 @@
     "143101": "Подакромиально-поддельтовидная сумка (SA–SD)",
     "143102": "Подклювовидная сумка",
     "143103": "Подлопаточный суставной заворот",
-    "143201": "Аксиллярный заворот"
+    "143201": "Аксиллярный заворот",
+    "146101": "Прикрепление надостного сухожилия",
+    "146102": "Прикрепление подостного сухожилия",
+    "146103": "Прикрепление подлопаточного сухожилия",
+    "146104": "Прикрепление сухожилия малой круглой мышцы",
+    "146105": "Якорь длинной головки бицепса",
+    "146201": "Надостная мышца · поле",
+    "146202": "Подостная мышца · поле",
+    "146203": "Подлопаточная мышца · поле",
+    "146204": "Малая круглая мышца · поле",
+    "146301": "Передняя суставная губа",
+    "146302": "Задняя суставная губа",
+    "146303": "Верхняя суставная губа",
+    "146304": "Нижняя суставная губа",
+    "146401": "Хрящ головки плечевой кости",
+    "146402": "Хрящ гленоида",
+    "146501": "Четырёхстороннее отверстие",
+    "146502": "Вырезка лопатки · надлопаточный нерв",
+    "146503": "Остисто-гленоидальная вырезка"
   },
   "displayNames": {
     "9863": "Верхняя суставно-плечевая связка · SGHL",
@@ -313,7 +379,19 @@
         ]
       },
       "17792": {
-        "points": [],
+        "points": [
+          {
+            "id": 146200113,
+            "structure": 146502,
+            "name": "≈ Вырезка лопатки · надлопаточный нерв",
+            "filter": 14605,
+            "x": 336,
+            "y": 324,
+            "category": "nerves",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          }
+        ],
         "regions": [
           {
             "structure": 143101,
@@ -437,7 +515,30 @@
         ]
       },
       "17793": {
-        "points": [],
+        "points": [
+          {
+            "id": 146200071,
+            "structure": 146301,
+            "name": "≈ Передняя суставная губа",
+            "filter": 14603,
+            "x": 237,
+            "y": 280,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200072,
+            "structure": 146302,
+            "name": "≈ Задняя суставная губа",
+            "filter": 14603,
+            "x": 227,
+            "y": 337,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          }
+        ],
         "regions": [
           {
             "structure": 143101,
@@ -605,11 +706,90 @@
         ],
         "suppress": [
           2380,
-          2384
+          2384,
+          1618
         ]
       },
       "17794": {
-        "points": [],
+        "points": [
+          {
+            "id": 146200068,
+            "structure": 146103,
+            "name": "≈ Прикрепление подлопаточного сухожилия",
+            "filter": 14601,
+            "x": 145,
+            "y": 225,
+            "category": "ligaments",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200073,
+            "structure": 146301,
+            "name": "≈ Передняя суставная губа",
+            "filter": 14603,
+            "x": 241,
+            "y": 276,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200074,
+            "structure": 146302,
+            "name": "≈ Задняя суставная губа",
+            "filter": 14603,
+            "x": 223,
+            "y": 345,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200099,
+            "structure": 146401,
+            "name": "≈ Хрящ головки плечевой кости",
+            "filter": 14604,
+            "x": 226,
+            "y": 318,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200100,
+            "structure": 146402,
+            "name": "≈ Хрящ гленоида",
+            "filter": 14604,
+            "x": 237,
+            "y": 311,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200107,
+            "structure": 146202,
+            "name": "≈ Подостная мышца · поле",
+            "filter": 14602,
+            "x": 291,
+            "y": 443,
+            "category": "muscles",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200108,
+            "structure": 146203,
+            "name": "≈ Подлопаточная мышца · поле",
+            "filter": 14602,
+            "x": 351,
+            "y": 304,
+            "category": "muscles",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          }
+        ],
         "regions": [
           {
             "structure": 143101,
@@ -722,15 +902,216 @@
             "color": "#a182dd",
             "preserveColor": true,
             "closed": true
+          },
+          {
+            "structure": 146103,
+            "name": "≈ Прикрепление подлопаточного сухожилия",
+            "filter": 14601,
+            "category": "ligaments",
+            "approximate": true,
+            "vertices": [
+              [
+                138,
+                225
+              ],
+              [
+                147,
+                221
+              ],
+              [
+                158,
+                220
+              ]
+            ],
+            "width": 5,
+            "closed": false,
+            "labelAnchor": false,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "structure": 146401,
+            "name": "≈ Хрящ головки плечевой кости",
+            "filter": 14604,
+            "category": "cartilage",
+            "approximate": true,
+            "vertices": [
+              [
+                231,
+                293
+              ],
+              [
+                230,
+                311
+              ],
+              [
+                223,
+                327
+              ],
+              [
+                213,
+                342
+              ]
+            ],
+            "width": 3,
+            "closed": false,
+            "labelAnchor": false,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "structure": 146402,
+            "name": "≈ Хрящ гленоида",
+            "filter": 14604,
+            "category": "cartilage",
+            "approximate": true,
+            "vertices": [
+              [
+                240,
+                292
+              ],
+              [
+                239,
+                309
+              ],
+              [
+                233,
+                327
+              ]
+            ],
+            "width": 3,
+            "closed": false,
+            "labelAnchor": false,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "structure": 146202,
+            "name": "≈ Подостная мышца · поле",
+            "filter": 14602,
+            "category": "muscles",
+            "approximate": true,
+            "vertices": [
+              [
+                185,
+                401
+              ],
+              [
+                238,
+                410
+              ],
+              [
+                280,
+                420
+              ],
+              [
+                336,
+                421
+              ],
+              [
+                382,
+                440
+              ],
+              [
+                365,
+                466
+              ],
+              [
+                291,
+                473
+              ],
+              [
+                226,
+                457
+              ],
+              [
+                192,
+                435
+              ]
+            ],
+            "width": 2,
+            "closed": true,
+            "labelAnchor": false,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "structure": 146203,
+            "name": "≈ Подлопаточная мышца · поле",
+            "filter": 14602,
+            "category": "muscles",
+            "approximate": true,
+            "vertices": [
+              [
+                279,
+                277
+              ],
+              [
+                312,
+                268
+              ],
+              [
+                344,
+                270
+              ],
+              [
+                385,
+                290
+              ],
+              [
+                420,
+                315
+              ],
+              [
+                402,
+                337
+              ],
+              [
+                370,
+                336
+              ],
+              [
+                329,
+                320
+              ],
+              [
+                294,
+                304
+              ]
+            ],
+            "width": 2,
+            "closed": true,
+            "labelAnchor": false,
+            "provenance": "manual-shoulder-stage2"
           }
         ],
         "suppress": [
           2380,
-          2384
+          2384,
+          1618
         ]
       },
       "17795": {
-        "points": [],
+        "points": [
+          {
+            "id": 146200075,
+            "structure": 146301,
+            "name": "≈ Передняя суставная губа",
+            "filter": 14603,
+            "x": 245,
+            "y": 284,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200076,
+            "structure": 146302,
+            "name": "≈ Задняя суставная губа",
+            "filter": 14603,
+            "x": 219,
+            "y": 352,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          }
+        ],
         "regions": [
           {
             "structure": 143101,
@@ -847,11 +1228,35 @@
         ],
         "suppress": [
           2380,
-          2384
+          2384,
+          1618
         ]
       },
       "17796": {
-        "points": [],
+        "points": [
+          {
+            "id": 146200077,
+            "structure": 146301,
+            "name": "≈ Передняя суставная губа",
+            "filter": 14603,
+            "x": 249,
+            "y": 289,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200078,
+            "structure": 146302,
+            "name": "≈ Задняя суставная губа",
+            "filter": 14603,
+            "x": 219,
+            "y": 357,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          }
+        ],
         "regions": [
           {
             "structure": 143101,
@@ -968,11 +1373,35 @@
         ],
         "suppress": [
           2380,
-          2384
+          2384,
+          1618
         ]
       },
       "17797": {
-        "points": [],
+        "points": [
+          {
+            "id": 146200079,
+            "structure": 146301,
+            "name": "≈ Передняя суставная губа",
+            "filter": 14603,
+            "x": 244,
+            "y": 281,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200080,
+            "structure": 146302,
+            "name": "≈ Задняя суставная губа",
+            "filter": 14603,
+            "x": 217,
+            "y": 357,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          }
+        ],
         "regions": [
           {
             "structure": 143101,
@@ -1054,11 +1483,35 @@
         ],
         "suppress": [
           2380,
-          2384
+          2384,
+          1618
         ]
       },
       "17798": {
-        "points": [],
+        "points": [
+          {
+            "id": 146200081,
+            "structure": 146301,
+            "name": "≈ Передняя суставная губа",
+            "filter": 14603,
+            "x": 240,
+            "y": 278,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200082,
+            "structure": 146302,
+            "name": "≈ Задняя суставная губа",
+            "filter": 14603,
+            "x": 215,
+            "y": 357,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          }
+        ],
         "regions": [
           {
             "structure": 143101,
@@ -1092,7 +1545,8 @@
         ],
         "suppress": [
           2380,
-          2384
+          2384,
+          1618
         ]
       },
       "17802": {
@@ -2569,6 +3023,39 @@
             "category": "ligaments",
             "approximate": true,
             "provenance": "manual-pd-topography-1.46"
+          },
+          {
+            "id": 146200095,
+            "structure": 146301,
+            "name": "≈ Передняя суставная губа",
+            "filter": 14603,
+            "x": 257,
+            "y": 193,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200096,
+            "structure": 146302,
+            "name": "≈ Задняя суставная губа",
+            "filter": 14603,
+            "x": 322,
+            "y": 179,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200111,
+            "structure": 146501,
+            "name": "≈ Четырёхстороннее отверстие",
+            "filter": 14605,
+            "x": 248,
+            "y": 255,
+            "category": "nerves",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
           }
         ],
         "regions": [
@@ -2651,7 +3138,8 @@
         "suppress": [
           2380,
           2384,
-          9865
+          9865,
+          1618
         ]
       },
       "17820": {
@@ -2703,11 +3191,35 @@
         ]
       },
       "17840": {
-        "points": [],
+        "points": [
+          {
+            "id": 146200097,
+            "structure": 146301,
+            "name": "≈ Передняя суставная губа",
+            "filter": 14603,
+            "x": 257,
+            "y": 193,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200098,
+            "structure": 146302,
+            "name": "≈ Задняя суставная губа",
+            "filter": 14603,
+            "x": 322,
+            "y": 179,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          }
+        ],
         "regions": [],
         "suppress": [
           2380,
-          2384
+          2384,
+          1618
         ]
       },
       "17841": {
@@ -2881,6 +3393,17 @@
             "category": "ligaments",
             "approximate": true,
             "provenance": "manual-pd-topography-1.46"
+          },
+          {
+            "id": 146200115,
+            "structure": 146502,
+            "name": "≈ Вырезка лопатки · надлопаточный нерв",
+            "filter": 14605,
+            "x": 240,
+            "y": 155,
+            "category": "nerves",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
           }
         ],
         "regions": [
@@ -2923,32 +3446,6 @@
             "width": 5,
             "shortName": "≈ Сумка SA–SD",
             "color": "#009fe3",
-            "preserveColor": true
-          },
-          {
-            "structure": 143103,
-            "name": "≈ Подлопаточный суставной заворот",
-            "filter": 14301,
-            "category": "organs",
-            "approximate": true,
-            "vertices": [
-              [
-                151,
-                152
-              ],
-              [
-                164,
-                159
-              ],
-              [
-                178,
-                168
-              ]
-            ],
-            "width": 4,
-            "shortName": "≈ Подлопаточный заворот",
-            "kind": "synovial-area",
-            "color": "#4cb982",
             "preserveColor": true
           }
         ],
@@ -3007,6 +3504,39 @@
             "category": "ligaments",
             "approximate": true,
             "provenance": "manual-pd-topography-1.46"
+          },
+          {
+            "id": 146200070,
+            "structure": 146105,
+            "name": "≈ Якорь длинной головки бицепса",
+            "filter": 14601,
+            "x": 163,
+            "y": 139,
+            "category": "ligaments",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200083,
+            "structure": 146303,
+            "name": "≈ Верхняя суставная губа",
+            "filter": 14603,
+            "x": 163,
+            "y": 139,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200084,
+            "structure": 146304,
+            "name": "≈ Нижняя суставная губа",
+            "filter": 14603,
+            "x": 162,
+            "y": 200,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
           }
         ],
         "regions": [
@@ -3055,7 +3585,8 @@
         "suppress": [
           2380,
           2384,
-          9865
+          9865,
+          1618
         ]
       },
       "17872": {
@@ -3095,6 +3626,28 @@
             "category": "ligaments",
             "approximate": true,
             "provenance": "manual-pd-topography-1.46"
+          },
+          {
+            "id": 146200085,
+            "structure": 146303,
+            "name": "≈ Верхняя суставная губа",
+            "filter": 14603,
+            "x": 162,
+            "y": 139,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200086,
+            "structure": 146304,
+            "name": "≈ Нижняя суставная губа",
+            "filter": 14603,
+            "x": 159,
+            "y": 208,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
           }
         ],
         "regions": [
@@ -3173,7 +3726,8 @@
         "suppress": [
           2380,
           2384,
-          9865
+          9865,
+          1618
         ]
       },
       "17873": {
@@ -3213,6 +3767,28 @@
             "category": "ligaments",
             "approximate": true,
             "provenance": "manual-pd-topography-1.46"
+          },
+          {
+            "id": 146200087,
+            "structure": 146303,
+            "name": "≈ Верхняя суставная губа",
+            "filter": 14603,
+            "x": 171,
+            "y": 143,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200088,
+            "structure": 146304,
+            "name": "≈ Нижняя суставная губа",
+            "filter": 14603,
+            "x": 162,
+            "y": 208,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
           }
         ],
         "regions": [
@@ -3291,7 +3867,8 @@
         "suppress": [
           2380,
           2384,
-          9865
+          9865,
+          1618
         ]
       },
       "17874": {
@@ -3331,6 +3908,83 @@
             "category": "ligaments",
             "approximate": true,
             "provenance": "manual-pd-topography-1.46"
+          },
+          {
+            "id": 146200066,
+            "structure": 146101,
+            "name": "≈ Прикрепление надостного сухожилия",
+            "filter": 14601,
+            "x": 79,
+            "y": 136,
+            "category": "ligaments",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200089,
+            "structure": 146303,
+            "name": "≈ Верхняя суставная губа",
+            "filter": 14603,
+            "x": 169,
+            "y": 143,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200090,
+            "structure": 146304,
+            "name": "≈ Нижняя суставная губа",
+            "filter": 14603,
+            "x": 162,
+            "y": 212,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200101,
+            "structure": 146401,
+            "name": "≈ Хрящ головки плечевой кости",
+            "filter": 14604,
+            "x": 158,
+            "y": 169,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200102,
+            "structure": 146402,
+            "name": "≈ Хрящ гленоида",
+            "filter": 14604,
+            "x": 172,
+            "y": 177,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200109,
+            "structure": 146201,
+            "name": "≈ Надостная мышца · поле",
+            "filter": 14602,
+            "x": 281,
+            "y": 121,
+            "category": "muscles",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200110,
+            "structure": 146203,
+            "name": "≈ Подлопаточная мышца · поле",
+            "filter": 14602,
+            "x": 333,
+            "y": 289,
+            "category": "muscles",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
           }
         ],
         "regions": [
@@ -3404,12 +4058,206 @@
             "kind": "recess",
             "color": "#28b9b5",
             "preserveColor": true
+          },
+          {
+            "structure": 146101,
+            "name": "≈ Прикрепление надостного сухожилия",
+            "filter": 14601,
+            "category": "ligaments",
+            "approximate": true,
+            "vertices": [
+              [
+                71,
+                146
+              ],
+              [
+                78,
+                137
+              ],
+              [
+                90,
+                129
+              ]
+            ],
+            "width": 5,
+            "closed": false,
+            "labelAnchor": false,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "structure": 146401,
+            "name": "≈ Хрящ головки плечевой кости",
+            "filter": 14604,
+            "category": "cartilage",
+            "approximate": true,
+            "vertices": [
+              [
+                152,
+                143
+              ],
+              [
+                160,
+                155
+              ],
+              [
+                163,
+                168
+              ],
+              [
+                160,
+                181
+              ],
+              [
+                153,
+                192
+              ]
+            ],
+            "width": 3,
+            "closed": false,
+            "labelAnchor": false,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "structure": 146402,
+            "name": "≈ Хрящ гленоида",
+            "filter": 14604,
+            "category": "cartilage",
+            "approximate": true,
+            "vertices": [
+              [
+                172,
+                154
+              ],
+              [
+                172,
+                170
+              ],
+              [
+                168,
+                186
+              ],
+              [
+                163,
+                199
+              ]
+            ],
+            "width": 3,
+            "closed": false,
+            "labelAnchor": false,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "structure": 146201,
+            "name": "≈ Надостная мышца · поле",
+            "filter": 14602,
+            "category": "muscles",
+            "approximate": true,
+            "vertices": [
+              [
+                184,
+                111
+              ],
+              [
+                232,
+                96
+              ],
+              [
+                295,
+                93
+              ],
+              [
+                353,
+                102
+              ],
+              [
+                390,
+                117
+              ],
+              [
+                409,
+                140
+              ],
+              [
+                367,
+                149
+              ],
+              [
+                310,
+                150
+              ],
+              [
+                253,
+                141
+              ],
+              [
+                201,
+                130
+              ]
+            ],
+            "width": 2,
+            "closed": true,
+            "labelAnchor": false,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "structure": 146203,
+            "name": "≈ Подлопаточная мышца · поле",
+            "filter": 14602,
+            "category": "muscles",
+            "approximate": true,
+            "vertices": [
+              [
+                250,
+                200
+              ],
+              [
+                300,
+                181
+              ],
+              [
+                359,
+                195
+              ],
+              [
+                402,
+                223
+              ],
+              [
+                425,
+                274
+              ],
+              [
+                424,
+                326
+              ],
+              [
+                389,
+                367
+              ],
+              [
+                347,
+                352
+              ],
+              [
+                314,
+                315
+              ],
+              [
+                268,
+                270
+              ]
+            ],
+            "width": 2,
+            "closed": true,
+            "labelAnchor": false,
+            "provenance": "manual-shoulder-stage2"
           }
         ],
         "suppress": [
           2380,
           2384,
-          9865
+          9865,
+          1618
         ]
       },
       "17875": {
@@ -3449,6 +4297,28 @@
             "category": "ligaments",
             "approximate": true,
             "provenance": "manual-pd-topography-1.46"
+          },
+          {
+            "id": 146200091,
+            "structure": 146303,
+            "name": "≈ Верхняя суставная губа",
+            "filter": 14603,
+            "x": 172,
+            "y": 149,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200092,
+            "structure": 146304,
+            "name": "≈ Нижняя суставная губа",
+            "filter": 14603,
+            "x": 162,
+            "y": 212,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
           }
         ],
         "regions": [
@@ -3527,7 +4397,8 @@
         "suppress": [
           2380,
           2384,
-          9865
+          9865,
+          1618
         ]
       },
       "17876": {
@@ -3567,6 +4438,28 @@
             "category": "ligaments",
             "approximate": true,
             "provenance": "manual-pd-topography-1.46"
+          },
+          {
+            "id": 146200093,
+            "structure": 146303,
+            "name": "≈ Верхняя суставная губа",
+            "filter": 14603,
+            "x": 178,
+            "y": 156,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200094,
+            "structure": 146304,
+            "name": "≈ Нижняя суставная губа",
+            "filter": 14603,
+            "x": 168,
+            "y": 205,
+            "category": "cartilage",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
           }
         ],
         "regions": [
@@ -3615,7 +4508,8 @@
         "suppress": [
           2380,
           2384,
-          9865
+          9865,
+          1618
         ]
       },
       "17877": {
@@ -3991,7 +4885,30 @@
         ]
       },
       "17881": {
-        "points": [],
+        "points": [
+          {
+            "id": 146200067,
+            "structure": 146102,
+            "name": "≈ Прикрепление подостного сухожилия",
+            "filter": 14601,
+            "x": 94,
+            "y": 151,
+            "category": "ligaments",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200069,
+            "structure": 146104,
+            "name": "≈ Прикрепление сухожилия малой круглой мышцы",
+            "filter": 14601,
+            "x": 103,
+            "y": 195,
+            "category": "ligaments",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          }
+        ],
         "regions": [
           {
             "structure": 143101,
@@ -4029,6 +4946,56 @@
             "shortName": "≈ Сумка SA–SD",
             "color": "#009fe3",
             "preserveColor": true
+          },
+          {
+            "structure": 146102,
+            "name": "≈ Прикрепление подостного сухожилия",
+            "filter": 14601,
+            "category": "ligaments",
+            "approximate": true,
+            "vertices": [
+              [
+                87,
+                157
+              ],
+              [
+                93,
+                148
+              ],
+              [
+                106,
+                139
+              ]
+            ],
+            "width": 5,
+            "closed": false,
+            "labelAnchor": false,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "structure": 146104,
+            "name": "≈ Прикрепление сухожилия малой круглой мышцы",
+            "filter": 14601,
+            "category": "ligaments",
+            "approximate": true,
+            "vertices": [
+              [
+                96,
+                187
+              ],
+              [
+                101,
+                197
+              ],
+              [
+                109,
+                205
+              ]
+            ],
+            "width": 4,
+            "closed": false,
+            "labelAnchor": false,
+            "provenance": "manual-shoulder-stage2"
           }
         ],
         "suppress": [
@@ -4038,33 +5005,7 @@
       },
       "17865": {
         "points": [],
-        "regions": [
-          {
-            "structure": 143102,
-            "name": "≈ Подклювовидная сумка",
-            "filter": 14301,
-            "category": "organs",
-            "approximate": true,
-            "vertices": [
-              [
-                159,
-                130
-              ],
-              [
-                173,
-                132
-              ],
-              [
-                187,
-                138
-              ]
-            ],
-            "width": 4,
-            "shortName": "≈ Подклювовидная сумка",
-            "color": "#f49b32",
-            "preserveColor": true
-          }
-        ],
+        "regions": [],
         "suppress": [
           2380,
           2384
@@ -4072,33 +5013,7 @@
       },
       "17866": {
         "points": [],
-        "regions": [
-          {
-            "structure": 143102,
-            "name": "≈ Подклювовидная сумка",
-            "filter": 14301,
-            "category": "organs",
-            "approximate": true,
-            "vertices": [
-              [
-                154,
-                132
-              ],
-              [
-                169,
-                134
-              ],
-              [
-                186,
-                141
-              ]
-            ],
-            "width": 4,
-            "shortName": "≈ Подклювовидная сумка",
-            "color": "#f49b32",
-            "preserveColor": true
-          }
-        ],
+        "regions": [],
         "suppress": [
           2380,
           2384
@@ -4106,33 +5021,7 @@
       },
       "17867": {
         "points": [],
-        "regions": [
-          {
-            "structure": 143102,
-            "name": "≈ Подклювовидная сумка",
-            "filter": 14301,
-            "category": "organs",
-            "approximate": true,
-            "vertices": [
-              [
-                151,
-                133
-              ],
-              [
-                167,
-                136
-              ],
-              [
-                185,
-                144
-              ]
-            ],
-            "width": 4,
-            "shortName": "≈ Подклювовидная сумка",
-            "color": "#f49b32",
-            "preserveColor": true
-          }
-        ],
+        "regions": [],
         "suppress": [
           2380,
           2384
@@ -4140,59 +5029,7 @@
       },
       "17868": {
         "points": [],
-        "regions": [
-          {
-            "structure": 143102,
-            "name": "≈ Подклювовидная сумка",
-            "filter": 14301,
-            "category": "organs",
-            "approximate": true,
-            "vertices": [
-              [
-                148,
-                135
-              ],
-              [
-                163,
-                138
-              ],
-              [
-                180,
-                145
-              ]
-            ],
-            "width": 4,
-            "shortName": "≈ Подклювовидная сумка",
-            "color": "#f49b32",
-            "preserveColor": true
-          },
-          {
-            "structure": 143103,
-            "name": "≈ Подлопаточный суставной заворот",
-            "filter": 14301,
-            "category": "organs",
-            "approximate": true,
-            "vertices": [
-              [
-                151,
-                146
-              ],
-              [
-                163,
-                151
-              ],
-              [
-                177,
-                158
-              ]
-            ],
-            "width": 4,
-            "shortName": "≈ Подлопаточный заворот",
-            "kind": "synovial-area",
-            "color": "#4cb982",
-            "preserveColor": true
-          }
-        ],
+        "regions": [],
         "suppress": [
           2380,
           2384
@@ -4200,34 +5037,7 @@
       },
       "17869": {
         "points": [],
-        "regions": [
-          {
-            "structure": 143103,
-            "name": "≈ Подлопаточный суставной заворот",
-            "filter": 14301,
-            "category": "organs",
-            "approximate": true,
-            "vertices": [
-              [
-                151,
-                148
-              ],
-              [
-                163,
-                154
-              ],
-              [
-                179,
-                163
-              ]
-            ],
-            "width": 4,
-            "shortName": "≈ Подлопаточный заворот",
-            "kind": "synovial-area",
-            "color": "#4cb982",
-            "preserveColor": true
-          }
-        ],
+        "regions": [],
         "suppress": [
           2380,
           2384
@@ -4393,9 +5203,274 @@
           2384
         ]
       }
+    },
+    "657-contraste_": {
+      "17846": {
+        "points": [
+          {
+            "id": 146200103,
+            "structure": 146201,
+            "name": "≈ Надостная мышца · поле",
+            "filter": 14602,
+            "x": 303,
+            "y": 111,
+            "category": "muscles",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200104,
+            "structure": 146202,
+            "name": "≈ Подостная мышца · поле",
+            "filter": 14602,
+            "x": 350,
+            "y": 183,
+            "category": "muscles",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200105,
+            "structure": 146203,
+            "name": "≈ Подлопаточная мышца · поле",
+            "filter": 14602,
+            "x": 261,
+            "y": 220,
+            "category": "muscles",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200106,
+            "structure": 146204,
+            "name": "≈ Малая круглая мышца · поле",
+            "filter": 14602,
+            "x": 356,
+            "y": 245,
+            "category": "muscles",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "id": 146200112,
+            "structure": 146503,
+            "name": "≈ Остисто-гленоидальная вырезка",
+            "filter": 14605,
+            "x": 312,
+            "y": 176,
+            "category": "nerves",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          }
+        ],
+        "regions": [
+          {
+            "structure": 146201,
+            "name": "≈ Надостная мышца · поле",
+            "filter": 14602,
+            "category": "muscles",
+            "approximate": true,
+            "vertices": [
+              [
+                276,
+                85
+              ],
+              [
+                302,
+                79
+              ],
+              [
+                323,
+                88
+              ],
+              [
+                333,
+                108
+              ],
+              [
+                319,
+                137
+              ],
+              [
+                299,
+                147
+              ],
+              [
+                279,
+                133
+              ],
+              [
+                269,
+                111
+              ]
+            ],
+            "width": 2,
+            "closed": true,
+            "labelAnchor": false,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "structure": 146202,
+            "name": "≈ Подостная мышца · поле",
+            "filter": 14602,
+            "category": "muscles",
+            "approximate": true,
+            "vertices": [
+              [
+                334,
+                145
+              ],
+              [
+                359,
+                135
+              ],
+              [
+                380,
+                150
+              ],
+              [
+                389,
+                178
+              ],
+              [
+                381,
+                204
+              ],
+              [
+                360,
+                219
+              ],
+              [
+                348,
+                204
+              ],
+              [
+                336,
+                182
+              ]
+            ],
+            "width": 2,
+            "closed": true,
+            "labelAnchor": false,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "structure": 146203,
+            "name": "≈ Подлопаточная мышца · поле",
+            "filter": 14602,
+            "category": "muscles",
+            "approximate": true,
+            "vertices": [
+              [
+                236,
+                157
+              ],
+              [
+                262,
+                150
+              ],
+              [
+                274,
+                175
+              ],
+              [
+                279,
+                203
+              ],
+              [
+                279,
+                233
+              ],
+              [
+                263,
+                253
+              ],
+              [
+                240,
+                249
+              ],
+              [
+                227,
+                226
+              ],
+              [
+                222,
+                194
+              ]
+            ],
+            "width": 2,
+            "closed": true,
+            "labelAnchor": false,
+            "provenance": "manual-shoulder-stage2"
+          },
+          {
+            "structure": 146204,
+            "name": "≈ Малая круглая мышца · поле",
+            "filter": 14602,
+            "category": "muscles",
+            "approximate": true,
+            "vertices": [
+              [
+                335,
+                222
+              ],
+              [
+                351,
+                228
+              ],
+              [
+                369,
+                222
+              ],
+              [
+                381,
+                230
+              ],
+              [
+                375,
+                254
+              ],
+              [
+                361,
+                269
+              ],
+              [
+                342,
+                264
+              ],
+              [
+                331,
+                246
+              ]
+            ],
+            "width": 2,
+            "closed": true,
+            "labelAnchor": false,
+            "provenance": "manual-shoulder-stage2"
+          }
+        ],
+        "suppress": []
+      },
+      "17849": {
+        "points": [
+          {
+            "id": 146200114,
+            "structure": 146502,
+            "name": "≈ Вырезка лопатки · надлопаточный нерв",
+            "filter": 14605,
+            "x": 262,
+            "y": 131,
+            "category": "nerves",
+            "approximate": true,
+            "provenance": "manual-shoulder-stage2"
+          }
+        ],
+        "regions": [],
+        "suppress": []
+      }
     }
   },
-  "guideTitle": "Сухожилия, нижняя капсула, сумки и завороты",
+  "guideTitle": "Контрольные МР-срезы · анатомический справочник",
   "guideChapters": [
     [
       "Манжета и длинная головка бицепса",
@@ -4443,6 +5518,181 @@
         144102,
         144103
       ]
+    ],
+    [
+      "Площадки прикрепления и якорь бицепса",
+      [
+        146101,
+        146102,
+        146103,
+        146104,
+        146105
+      ]
+    ],
+    [
+      "Суставная губа и хрящ",
+      [
+        1618,
+        146301,
+        146302,
+        146303,
+        146304,
+        146401,
+        146402
+      ]
+    ],
+    [
+      "Мышечные брюшки и поля",
+      [
+        2158,
+        2160,
+        2164,
+        2162,
+        9338,
+        9340,
+        9343,
+        2163,
+        146201,
+        146202,
+        146203,
+        146204
+      ]
+    ],
+    [
+      "Нервы и пространства",
+      [
+        7304,
+        7317,
+        7364,
+        7315,
+        7319,
+        7320,
+        7321,
+        7327,
+        7366,
+        9363,
+        146501,
+        146502,
+        146503
+      ]
+    ],
+    [
+      "Костные ориентиры",
+      [
+        1042,
+        1044,
+        1046,
+        1048,
+        1049,
+        1050,
+        1052,
+        1053,
+        1054,
+        1055,
+        1056,
+        1057,
+        1059,
+        1060,
+        1061,
+        1062,
+        1063,
+        1064,
+        1065,
+        1077,
+        1078,
+        1079,
+        1080,
+        1081,
+        1082,
+        1083,
+        1084,
+        1085
+      ]
+    ],
+    [
+      "Суставы и прочие ориентиры",
+      [
+        1600,
+        1617,
+        2380,
+        2384
+      ]
+    ],
+    [
+      "Прочие сухожилия",
+      [
+        9320,
+        9345,
+        9346,
+        9347,
+        9359
+      ]
+    ],
+    [
+      "Прочие мышцы",
+      [
+        1942,
+        1947,
+        1948,
+        1949,
+        1950,
+        2008,
+        2012,
+        2013,
+        2014,
+        2169,
+        2170,
+        9350,
+        9357,
+        9360,
+        9361,
+        9365
+      ]
+    ],
+    [
+      "Артерии",
+      [
+        4516,
+        4523,
+        4532,
+        4535,
+        4541,
+        4543,
+        4544,
+        4545,
+        4546,
+        4547,
+        4548,
+        4550,
+        9339,
+        9341,
+        9349,
+        9351
+      ]
+    ],
+    [
+      "Вены",
+      [
+        5139,
+        5149,
+        5152,
+        5163
+      ]
+    ],
+    [
+      "Лимфатические узлы",
+      [
+        5385,
+        5395,
+        5396,
+        5397,
+        5403,
+        9353,
+        9356,
+        9358,
+        9362,
+        9364
+      ]
     ]
   ],
   "sources": [
@@ -4473,13 +5723,20 @@
     {
       "title": "O’Brien et al. 1990 · IGHL anatomy and histology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/2252083/"
+    },
+    {
+      "title": "De Maeseneer et al. · Normal MR imaging anatomy of the shoulder",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16829244/"
     }
   ],
   "limitations": [
     "Контрольные кадры проверены по смежным срезам в доступных плоскостях. Исходные МР-точки сохраняются.",
     "Ленты и контурные точки приблизительные. При спавшемся аксиллярном кармане отдельные волокна IGHL могут сливаться с капсулой. Нормальные сумки часто не отграничиваются.",
     "Разметка показывает ориентиры ожидаемого хода, прикрепления и топографии. Ленты не описывают толщину стенки, объём жидкости или целостность волокон. Контуры между размеченными кадрами не интерполируются.",
-    "Подлопаточный суставной заворот прослеживайте глубже сухожилия. Оценивайте анатомическую вариабельность и сообщение с суставом."
+    "Подлопаточный суставной заворот прослеживайте глубже сухожилия. Оценивайте анатомическую вариабельность и сообщение с суставом.",
+    "Все 230 исходных JPEG просмотрены на контактных листах; это не независимая послойная верификация всех исходных меток. Тонкие связки, мелкие нервы и суставная губа на обычной нативной МРТ могут различаться неполно. Границы хряща и отдельных фасеток оценены условно; точная площадь энтеза не измерялась. Поля мышц — учебные внутренние области, а не полная сегментация объёма.",
+    "T1 и PD-SPIR связаны только внутри одноимённой плоскости. Поля не переносятся автоматически на соседние кадры или другую последовательность. Напряжённость поля и параметры исходного сканирования по JPEG подтвердить нельзя.",
+    "На фронтальных PD-SPIR 88–93 удалены семь старых лент подклювовидной сумки/подлопаточного заворота: они пересекали клювовидный отросток либо не позволяли надёжно различить полости. Для этих структур оставлены доступные аксиальные и сагиттальные ориентиры."
   ],
   "coordinates": "Исходные пиксели JPEG 458 × 554. Короткие ориентировочные ленты и точки на PD-SPIR. Контуры между срезами не интерполируются.",
   "guideTargets": {
@@ -4667,10 +5924,6 @@
         15
       ],
       [
-        "658-contraste_dp",
-        90
-      ],
-      [
         "657-contraste_dp",
         59
       ]
@@ -4679,10 +5932,6 @@
       [
         "656-contraste_dp",
         16
-      ],
-      [
-        "658-contraste_dp",
-        92
       ],
       [
         "657-contraste_dp",
@@ -4694,9 +5943,157 @@
         "656-contraste_dp",
         17
       ]
+    ],
+    "146101": [
+      [
+        "658-contraste_dp",
+        97
+      ]
+    ],
+    "146102": [
+      [
+        "658-contraste_dp",
+        104
+      ]
+    ],
+    "146103": [
+      [
+        "656-contraste_dp",
+        17
+      ]
+    ],
+    "146104": [
+      [
+        "658-contraste_dp",
+        104
+      ]
+    ],
+    "146105": [
+      [
+        "658-contraste_dp",
+        94
+      ]
+    ],
+    "146201": [
+      [
+        "658-contraste_dp",
+        97
+      ],
+      [
+        "657-contraste_",
+        69
+      ]
+    ],
+    "146202": [
+      [
+        "656-contraste_dp",
+        17
+      ],
+      [
+        "657-contraste_",
+        69
+      ]
+    ],
+    "146203": [
+      [
+        "656-contraste_dp",
+        17
+      ],
+      [
+        "658-contraste_dp",
+        97
+      ],
+      [
+        "657-contraste_",
+        69
+      ]
+    ],
+    "146204": [
+      [
+        "657-contraste_",
+        69
+      ]
+    ],
+    "146301": [
+      [
+        "656-contraste_dp",
+        19
+      ],
+      [
+        "657-contraste_dp",
+        63
+      ]
+    ],
+    "146302": [
+      [
+        "656-contraste_dp",
+        19
+      ],
+      [
+        "657-contraste_dp",
+        63
+      ]
+    ],
+    "146303": [
+      [
+        "658-contraste_dp",
+        97
+      ]
+    ],
+    "146304": [
+      [
+        "658-contraste_dp",
+        97
+      ]
+    ],
+    "146401": [
+      [
+        "656-contraste_dp",
+        17
+      ],
+      [
+        "658-contraste_dp",
+        97
+      ]
+    ],
+    "146402": [
+      [
+        "656-contraste_dp",
+        17
+      ],
+      [
+        "658-contraste_dp",
+        97
+      ]
+    ],
+    "146501": [
+      [
+        "657-contraste_dp",
+        62
+      ]
+    ],
+    "146502": [
+      [
+        "656-contraste_dp",
+        15
+      ],
+      [
+        "658-contraste_dp",
+        93
+      ],
+      [
+        "657-contraste_",
+        72
+      ]
+    ],
+    "146503": [
+      [
+        "657-contraste_",
+        69
+      ]
     ]
   },
-  "guideHint": "Выберите структуру и плоскость. Пунктир и контурная точка обозначают ожидаемую топографию. Для оценки прикрепления пролистайте соседние срезы.",
+  "guideHint": "Выберите структуру, затем конкретную последовательность и плоскость. Сплошные точки — исходные или различимые ориентиры; ≈, контурные точки и пунктир — ожидаемая топография, не точная сегментация. Контрольные срезы не являются доказательством видимости структуры на всех кадрах.",
   "structureLinks": {
     "143201": [
       {
@@ -4808,5 +6205,52 @@
         "title": "Ротаторный интервал и подклювовидный жир"
       }
     ]
+  },
+  "approximateSourceIds": [
+    1597,
+    1620,
+    1621,
+    9863,
+    9864,
+    9865,
+    2380,
+    2384,
+    7304,
+    7315,
+    7317,
+    7319,
+    7320,
+    7321,
+    7327,
+    7364,
+    7366,
+    9363
+  ],
+  "pointPresentation": {
+    "1618": {
+      "filter": 14603,
+      "category": "cartilage"
+    }
+  },
+  "searchAliases": {
+    "9316": "supraspinatus SSP надостное манжета",
+    "9319": "infraspinatus ISP подостное манжета",
+    "9318": "subscapularis SSC подлопаточное манжета",
+    "9354": "teres minor малая круглая манжета",
+    "9344": "LHB LHBT длинная головка бицепса",
+    "1618": "labrum гленоидальная губа",
+    "7317": "надлопаточный нерв suprascapular",
+    "7364": "подмышечный нерв axillary",
+    "1620": "CHL ротаторный интервал",
+    "9863": "SGHL верхняя суставно-плечевая связка",
+    "9864": "MGHL средняя суставно-плечевая связка",
+    "9865": "IGHL нижняя суставно-плечевая связка",
+    "146101": "footprint SSP энтез",
+    "146102": "footprint ISP энтез",
+    "146103": "footprint SSC энтез",
+    "146104": "footprint teres minor",
+    "146105": "biceps anchor SLAP",
+    "146501": "quadrilateral space",
+    "146503": "spinoglenoid notch"
   }
 }
