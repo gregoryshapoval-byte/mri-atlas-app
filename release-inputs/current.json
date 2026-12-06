@@ -1347,6 +1347,8 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "brain-nav-compare.js",
+    "brain-nav-compare-data.js",
     "brain-nav-features-data.js",
     "brain-nav-anatomy.html",
     "brain-nav-anatomy.js",
