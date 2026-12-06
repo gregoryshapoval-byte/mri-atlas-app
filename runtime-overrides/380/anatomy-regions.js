@@ -795,8 +795,8 @@ export const regions=[
       },
       {
         "title": "Плечо после операции",
-        "description": "Шов манжеты · повторный разрыв · анкеры · тенодез",
-        "url": "shoulder-postop.html",
+        "description": "Sugaya I–V · повторный разрыв · губа · анкеры · тенодез · Latarjet",
+        "url": "shoulder-stage9.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "shoulder-followup-mri/post-3.jpg",
         "contentKind": "clinical"
