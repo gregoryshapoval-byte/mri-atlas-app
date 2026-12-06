@@ -2,7 +2,7 @@ import {isStage8Page,stage8Report,stage8Practical,stage8Anatomy,stage8Related} f
 import {isStage7Page,stage7Report,stage7Practical,stage7Anatomy,stage7Related} from './atrophy-csf-console.js';
 import {isInfectionPage,infectionReport,infectionPractical,infectionAnatomy,infectionRelated} from './infection-console.js';
 import {isVascularPage,vascularReport,vascularPractical,vascularRelated} from './vascular-console.js';
-import {isWhiteMatterPage,whiteMatterReports,whiteMatterAnatomy,whiteMatterRelated,whiteMatterPractical} from './white-matter-console.js';
+import {isWhiteMatterPage,whiteMatterReports,whiteMatterAnatomy,whiteMatterRelated,whiteMatterPractical,whiteMatterIcon} from './white-matter-console.js';
 import {isFollowupPage,followupReports} from './followup-console.js';
 // Reusable fixed-frame clinical workflow; no new diagnostic inference.
 const pages = new Set(['glioblastoma','meningioma','diffuse-gliomas','sellar','vestibular','cns-lymphoma','ependymal','pilocytic','craniopharyngioma','glioneuronal','hemangioblastoma','neurocytoma','brain-oncology247','brain-tumor-cases','brain-metastases','brain-mimics331','brain-cortical330']);
@@ -109,6 +109,8 @@ const related = {
 };
 function navigationToCase(page,entry,index) {
   const url=new URL(fileFor(page),location.href);url.searchParams.set('condition306',entry.condition);url.searchParams.set('case306',entry.id);url.searchParams.set('panel306',String(index+1));url.hash=page==='chiari'?'cases':'neuro306';
+  const current=new URL(location.href);
+  if(current.pathname===url.pathname)for(const key of ['wmCompare','vascularCompare','infectionCompare','stage7Compare','stage8Compare'])if(current.searchParams.has(key))url.searchParams.set(key,current.searchParams.get(key));
   return url.pathname.split('/').pop()+url.search+url.hash;
 }
 export function casePanelFromLocation(entry) {
@@ -122,7 +124,22 @@ export function saveTumorPanel(entry,index) {
  // Keep the topic/condition that the viewer has already set.
  history.replaceState(history.state,'',url);
 }
+// Decorative, never a diagnostic schematic. Shared neutral glyph for unclassified patterns.
+export function clinicalPatternIcon(page,id){
+  if(id==='all')return whiteMatterIcon('all');
+  if(/демиел|tdl|demyel/iu.test(id))return whiteMatterIcon('tdl');
+  if(/имит|mimic|differ|comparison/iu.test(id))return whiteMatterIcon('mimics');
+  if(/кров|blood|hemorr/iu.test(id))return whiteMatterIcon('microbleeds');
+  const geometry=/ventric|желудоч|csf/iu.test(id)?'<path d="M12 9v12l12 8 12-8V9M24 29v10"/><circle cx="24" cy="27" r="5"/>':/multiple|множеств/iu.test(id)?'<circle cx="14" cy="17" r="5"/><circle cx="33" cy="15" r="3"/><circle cx="29" cy="33" r="6"/>':/necrosis|некроз|cyst|кист/iu.test(id)?'<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="7" stroke-dasharray="3 3"/>':'<path d="M24 7C12 3 5 14 8 27c2 13 9 16 16 10 7 6 14 3 16-10C43 14 36 3 24 7v30"/><circle cx="30" cy="21" r="6"/>';
+  return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="12" fill="#101d2b"/><g fill="none" stroke="#e2a9cf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+geometry+'</g></svg>');
+}
+export function clearCaseToolbar(root){
+ if(root._tumorSwipeClick){root.removeEventListener('click',root._tumorSwipeClick,true);root._tumorSwipeClick=null;}
+ root.onkeydown=root.ontouchstart=root.ontouchmove=root.ontouchend=root.ontouchcancel=null;
+ root.removeAttribute('tabindex');root.removeAttribute('aria-label');
+}
 export function buildCaseToolbar(root,entry,onChange,initial=0) {
+ clearCaseToolbar(root);
  let index=initial;
  const nav=e('div','','tumorFrameNav');
  const previous=button('‹',()=>go(index-1));previous.setAttribute('aria-label','Предыдущий кадр');
@@ -141,6 +158,7 @@ export function buildCaseToolbar(root,entry,onChange,initial=0) {
  root.addEventListener('click',root._tumorSwipeClick,true);
  root.ontouchstart=ev=>{suppressClick=false;start=ev.touches.length===1?[ev.touches[0].clientX,ev.touches[0].clientY]:null;};
  root.ontouchmove=ev=>{if(ev.touches.length!==1)start=null;};
+ root.ontouchcancel=()=>{start=null;suppressClick=false;};
  root.ontouchend=ev=>{if(!start||!ev.changedTouches.length)return;const t=ev.changedTouches[0];const dx=t.clientX-start[0],dy=t.clientY-start[1];start=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){suppressClick=true;go(index+(dx<0?1:-1));}};
  return {nav,update};
 }

@@ -33,7 +33,7 @@ for(const p of vascularPages){
  const controls=new E('div'),label=new E('label'),pattern=new E('select');controls.append(label);label.append(pattern);pattern.value=conditions[0].id;
  let selected;pattern.addEventListener('change',()=>selected=pattern.value);
  const refresh=wm.mountWhiteMatterPatternMenu(controls,pattern,conditions,id=>built.some(c=>c.condition===id||c.conditions?.includes(id)),vascularIcon);
- refresh();assert.ok(label.hidden);const menu=controls.children[0],choices=menu.children[1].children;assert.equal(choices.length,conditions.length+1);
+ refresh();assert.ok(label.hidden);const menu=controls.children[0],choices=menu.children[1].children;assert.equal(choices.length,conditions.length+(conditions.length>1?1:0));
  for(let i=0;i<conditions.length;i++){choices[i].onclick();refresh();assert.equal(selected,conditions[i].id);assert.equal(choices[i].attrs['aria-pressed'],'true');assert.ok(vascularIcon(conditions[i].id).startsWith('data:image/svg+xml,'));const parent=new E('div');assert.ok(v.appendVascularScheme(parent,p,null,conditions[i].id));}
  let opened;
  const cmp=wm.makeWhiteMatterComparison(p,modules,built,panel=>{const e=new E('figure');e.panel=panel;return e;},(entry,index)=>opened={entry,index},opts(p));

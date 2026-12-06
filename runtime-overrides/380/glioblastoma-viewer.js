@@ -1,4 +1,5 @@
-import {appendTumorScheme,installTumorConsole,makeCaseTools,buildCaseToolbar,casePanelFromLocation,saveTumorPanel} from './tumor-console.js';
+import {mountWhiteMatterPatternMenu} from './white-matter-console.js';
+import {appendTumorScheme,installTumorConsole,makeCaseTools,buildCaseToolbar,casePanelFromLocation,saveTumorPanel,clinicalPatternIcon} from './tumor-console.js';
 import {appendCaseScheme} from './case-schemes341.js';
 import { createPatternReading } from './neuro-viewer.js';
 import { modules306 } from './neuro306-data.js';
@@ -73,7 +74,7 @@ function picture(panel) {
 const dialog = at('gbm-zoom');
 let zoomOpener;
 dialog.querySelector('button').addEventListener('click', () => dialog.close());
-dialog.addEventListener('close', () => zoomOpener?.focus());
+dialog.addEventListener('close', () => {at('gbm-zoom-frame').replaceChildren();zoomOpener?.focus();zoomOpener=null;});
 
 function figure(panel) {
   const frame = node('figure');
@@ -117,6 +118,9 @@ function credit(example) {
 const conditionSelect = at('condition306');
 const caseSelect = at('case306');
 const panelButtons = at('gbm-series');
+const patternControls=conditionSelect.closest('label')?.parentElement;
+let refreshMenu;
+if(patternControls){root.classList.add('whiteMatterConsole');patternControls.classList.add('neuro-view-controls');const css=node('link');css.rel='stylesheet';css.href='white-matter-console.css';document.head.append(css);refreshMenu=mountWhiteMatterPatternMenu(patternControls,conditionSelect,conditions,id=>gallery.some(c=>c.condition===id),id=>clinicalPatternIcon('glioblastoma',id),{includeAll:false});}
 const reference = at('gbm-reference');
 const criteria = reference.closest('details');
 criteria.querySelector('summary').textContent = 'Признаки и критерии';
@@ -140,7 +144,7 @@ function showPanel(index,user=false) {
   [...panelButtons.children].forEach((button, n) =>
     button.setAttribute('aria-pressed', String(n === index)));
   shot.replaceChildren(figure(activeCase.panels[index]));
-  toolbar.update(index);shot.append(toolbar.nav);
+  toolbar.update(index);if(activeCase.panels.length>1)shot.append(toolbar.nav);
   if(user)saveTumorPanel(activeCase,index);
 }
 
@@ -157,6 +161,7 @@ function showCase(example,restorePanel=false) {
     button.addEventListener('click', () => showPanel(index,true));
     return button;
   }));
+  panelButtons.hidden=example.panels.length<2;
   const extra = credit(example);
   for (const text of [context?.context, example.trap].filter(Boolean)) {
     extra.append(node('p', text));
@@ -189,7 +194,7 @@ function setCondition(id, wanted, restorePanel=false) {
   const selected = available.find(example => example.id === wanted) || available[0];
   caseSelect.value = selected.id;
   showCase(selected,restorePanel);
-  showPatternReading(conditions.find(condition => condition.id === id).reference);
+  showPatternReading(conditions.find(condition => condition.id === id).reference);refreshMenu?.();
 }
 
 function readLocation() {

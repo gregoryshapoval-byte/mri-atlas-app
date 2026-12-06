@@ -73,7 +73,24 @@ const brainIcons = {
  hypoxia:['#b6b2ff','<circle cx="24" cy="24" r="16"/><path d="M15 24h18M24 15v18"/>'],
  reference:['#a5bbc9','<rect x="9" y="9" width="22" height="27" rx="3"/><path d="M16 15h9m-9 6h9m-9 6h9m12-10h3v23H16v-2"/>']
 };
+// Stage 9: cover the remaining brain-menu leaves with the same vector visual language.
+Object.assign(brainIcons,{
+ atrophy:['#a6c9f3','<path d="M24 8v32M20 11C8 5 5 19 10 28s2 12 10 10M28 11c12-6 15 8 10 17s-2 12-10 10M12 17l6 5-5 7m23-12-6 5 5 7"/>'],
+ cyst:['#80d6e2','<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="9" stroke-dasharray="3 2"/>'],
+ chiari:['#d4a8f4','<path d="M9 9h30v21H28l-4 11-4-11H9zM11 30h26"/><path d="M18 20q6 9 12 0"/>'],
+ cognition:['#b8a6ee','<path d="M8 17q8-12 16-5 8-7 16 5v15q-8 10-16 3-8 7-16-3zM24 12v23"/><circle cx="16" cy="23" r="3"/><circle cx="32" cy="23" r="3"/>'],
+ movement:['#f2b78a','<path d="M7 24h9l4-12 8 24 4-12h9M9 39h30"/>'],
+ nf:['#e8c384','<path d="M9 8c30 8 0 24 30 32M39 8C9 16 39 32 9 40M15 13h18m-15 11h12M15 35h18"/><circle cx="24" cy="24" r="5"/>'],
+ ct:['#8dbbd8','<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="12"/><path d="M24 8v7m0 18v7M8 24h7m18 0h7"/>'],
+ mra:['#fca192','<path d="M24 41V26L12 15V7m12 19 12-11V7M12 15l-6 4m30-4 6 4"/>'],
+ mrv:['#aaaaff','<path d="M7 9h34M24 9v29m0-14L9 38m15-14 15 14"/>'],
+ cube:['#91c5e5','<path d="m24 6 16 9v18l-16 9-16-9V15zM8 15l16 9 16-9M24 24v18"/>']
+});
 const sectionMenuIcons = new Map([
+ ['atrophy.html','atrophy'],['csf-disorders.html','csf'],['brain-cysts.html','cyst'],['chiari.html','chiari'],
+ ['brain-clinical299.html#cjd','cognition'],['brain-clinical299.html#parkinson','movement'],['nvc310.html','nerve'],['neurofibromatosis.html','nf'],
+ ['toxic-hypoxic.html','hypoxia'],['brain-clinical299.html#hypoxia','hypoxia'],['head-ct.html','ct'],['brain.html?set=contrast','anatomy'],
+ ['cerebral-arteries.html','mra'],['brain.html?set=vascular&series=arteries3d','mra'],['brain.html?set=vascular&series=veins3d','mrv'],['brain-3d.html?set=vascular','cube'],
  ['stroke.html','stroke'],
  ['small-vessel.html','small-vessel'],
  ['venous-aneurysm-sah.html','venous'],

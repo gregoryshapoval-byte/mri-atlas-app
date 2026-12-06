@@ -4,7 +4,7 @@ import {isInfectionPage,infectionIcon,infectionComparisons,appendInfectionScheme
 import {isVascularPage,vascularIcon,vascularComparisons,appendVascularScheme} from './vascular-console.js';
 import {isWhiteMatterPage,mountWhiteMatterPatternMenu,makeWhiteMatterComparison,appendWhiteMatterScheme} from './white-matter-console.js';
 import {isFollowupPage,makeFollowupTimeline,makeOutcomeComparison} from './followup-console.js';
-import {appendTumorScheme,tumorConsoleEnabled,installTumorConsole,makeCaseTools,buildCaseToolbar,casePanelFromLocation,saveTumorPanel} from './tumor-console.js';
+import {appendTumorScheme,tumorConsoleEnabled,installTumorConsole,makeCaseTools,buildCaseToolbar,casePanelFromLocation,clearCaseToolbar,clinicalPatternIcon} from './tumor-console.js';
 import { appendCaseScheme, appendCaseReview } from './case-schemes341.js';
 
 export function element(tag, text, className) {
@@ -34,8 +34,8 @@ function link(text, href) {
 
 function picture(panel) {
   const image = element('img');
+  image.alt = panel.label || 'Клинический кадр';
   image.src = panel.file;
-  image.alt = panel.label;
   image.decoding = 'async';
   if (!panel.box) return image;
   const [x, y, width, height] = panel.box;
@@ -64,7 +64,7 @@ export function createFigures() {
   document.body.append(dialog);
   let opener;
   close.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => opener?.focus());
+  dialog.addEventListener('close', () => { frame.replaceChildren(); opener?.focus(); opener=null; });
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
   });
@@ -79,7 +79,7 @@ export function createFigures() {
   function figure(panel) {
     const result = element('figure');
     const control = button('', 'neuro-view-image');
-    const label = panel.modality === 'CT' ? 'КТ · ' + panel.label : panel.label;
+    const label = panel.modality === 'CT' && !/^КТ[ ·]/.test(panel.label) ? 'КТ · ' + panel.label : panel.label;
     control.setAttribute('aria-label', 'Увеличить: ' + label);
     const scan = picture(panel);
     let overlay;
@@ -117,10 +117,10 @@ export function panelLabel(panel, index) {
     return [].concat(panel.sequence).join(' / ').replaceAll('ADC', 'ИКД');
   }
   // Use series already identified in the caption. Otherwise retain the figure letter.
-  const series = panel.label.match(/(?:T1\+C|T1 IR|T1|T2\*|T2|FLAIR|DWI|ADC|ИКД|SWAN|SWI|TOF|ASL|ДСА)(?![\p{L}\d])/giu);
+  const series = (panel.label || '').match(/(?:T1\+C|T1 IR|T1|T2\*|T2|FLAIR|DWI|ADC|ИКД|SWAN|SWI|TOF|ASL|ДСА)(?![\p{L}\d])/giu);
   if (series) return [...new Set(series)].join(' / ').replaceAll('ADC', 'ИКД');
   if (panel.modality === 'CT') return 'КТ';
-  const letter = panel.label.match(/^([A-ZА-Я]\d?)(?=\s*[·.,:)–—-])/u);
+  const letter = (panel.label || '').match(/^([A-ZА-Я]\d?)(?=\s*[·.,:)–—-])/u);
   return 'Кадр ' + (letter?.[1] ?? (index + 1));
 }
 
@@ -179,9 +179,9 @@ export function mountViewer(root, page, config, comparisons = []) {
   const infection=isInfectionPage(page);
   const stage7=isStage7Page(page);
   const stage8=isStage8Page(page);
-  const tumor = tumorConsoleEnabled(page)||whiteMatter||vascular||infection||stage7||stage8;
+  const tumor = tumorConsoleEnabled(page)||whiteMatter||vascular||infection||stage7||stage8||['brain-midline329','brain-ventricular328'].includes(page);
   if(tumor)installTumorConsole(root);
-  if(whiteMatter||vascular||infection||stage7||stage8){root.classList.add('whiteMatterConsole');const style=element('link');style.rel='stylesheet';style.href='white-matter-console.css';document.head.append(style);}
+  if(tumor){root.classList.add('whiteMatterConsole');if(!document.querySelector('link[data-clinical-patterns]')){const style=element('link');style.rel='stylesheet';style.href='white-matter-console.css';style.dataset.clinicalPatterns='';document.head.append(style);}}
   const heading = element('h2', page==='brain-trauma'?'Реальные МРТ и КТ':'Реальные снимки');
   const controls = element('div', '', 'neuro-view-controls');
   const pattern = element('select');
@@ -200,7 +200,7 @@ export function mountViewer(root, page, config, comparisons = []) {
     return option(item.title + suffix, item.id);
   }));
   if (conditions.length > 1) pattern.append(option('Все паттерны', 'all'));
-  const refreshPatternMenu=whiteMatter?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans):vascular?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,vascularIcon):infection?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,infectionIcon):stage7?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,id=>stage7Icon(id,page)):stage8?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,id=>stage8Icon(id,page)):null;
+  const refreshPatternMenu=whiteMatter?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans):vascular?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,vascularIcon):infection?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,infectionIcon):stage7?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,id=>stage7Icon(id,page)):stage8?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,id=>stage8Icon(id,page)):tumor?mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,id=>clinicalPatternIcon(page,id)):null;
 
   const query = element('input');
   query.type = 'search';
@@ -283,13 +283,17 @@ export function mountViewer(root, page, config, comparisons = []) {
   root.append(...comparisonBlocks, referenceFold);
   const showPatternReading = createPatternReading(reference, referenceFold);
   let current;
+  let renderedPattern;
+  let readingKey;
+  const selectionByPattern=new Map();
   let visibleCases = [];
   let selectedPanel=0;
 
   function showCase(entry,restorePanel=false,requestedPanel) {
     current = entry;
-    selectedPanel=entry&&Number.isInteger(requestedPanel)&&requestedPanel>=0&&requestedPanel<entry.panels.length?requestedPanel:entry&&restorePanel&&tumor?casePanelFromLocation(entry):0;
+    selectedPanel=entry&&Number.isInteger(requestedPanel)&&requestedPanel>=0&&requestedPanel<entry.panels.length?requestedPanel:entry&&restorePanel?casePanelFromLocation(entry):0;
     if(entry){outcome?.selectCase(entry.id);wmComparison?.selectCase(entry.id);vascularComparison?.selectCase(entry.id);infectionComparison?.selectCase(entry.id);stage7Comparison?.selectCase(entry.id);stage8Comparison?.selectCase(entry.id);}
+    if(tumor) clearCaseToolbar(shot);
     shot.removeAttribute('id');
     series.replaceChildren();
     shot.replaceChildren();
@@ -308,10 +312,13 @@ export function mountViewer(root, page, config, comparisons = []) {
     });
     const toolbar=tumor?buildCaseToolbar(shot,entry,index=>showPanel(index,true),selectedPanel):null;
     function showPanel(index,user=false) {
+      if(!entry.panels[index])return;
       selectedPanel=index;
+      selectionByPattern.set(pattern.value,{id:entry.id,panel:index});
       [...series.children].forEach((choice, n) => choice.setAttribute('aria-pressed', String(index === n)));
       shot.replaceChildren(figure(entry.panels[index]));
-      if(toolbar){toolbar.update(index);shot.append(toolbar.nav);if(user)saveTumorPanel(entry,index);}
+      if(toolbar){toolbar.update(index);if(entry.panels.length>1)shot.append(toolbar.nav);}
+      if(user)save();
     }
     appendCaseReview(metadata, [['На снимках', entry.note], ['Ловушка', entry.trap]], { fold: true });
     const review = metadata.querySelector('details > summary');
@@ -321,7 +328,7 @@ export function mountViewer(root, page, config, comparisons = []) {
     if(tumor){const timeline=isFollowupPage(page)?makeFollowupTimeline(entry,figure,index=>{showPanel(index,true);shot.scrollIntoView({block:'start'});}):null;metadata.prepend(makeCaseTools(page,entry,{scheme:schemeOk?scheme:null,comparison:comparisonBlocks[0],timeline,reference:()=>root.querySelector('.brainPatternReading'),readIndex:()=>selectedPanel}));}
     else if(schemeOk)metadata.append(scheme);
     if (entry.source || entry.original || entry.license) metadata.append(credit(entry));
-    if (entry.canonicalLink) metadata.append(link(entry.canonicalLabel||'Подробный модуль', entry.canonicalLink));
+    if (entry.canonicalLink && !(tumor&&page==='brain-tumor-cases')) metadata.append(link(entry.canonicalLabel||'Подробный модуль', entry.canonicalLink));
     if (entry.panels.length) showPanel(selectedPanel);
     series.hidden = series.childElementCount < 2;
   }
@@ -329,6 +336,9 @@ export function mountViewer(root, page, config, comparisons = []) {
   function updateReading(scoped) {
     const id = pattern.value === 'all' ? current?.condition : pattern.value;
     const condition = conditions.find(item => item.id === id);
+    const key=String(id)+':'+String(!scoped.length);
+    if(key===readingKey)return;
+    readingKey=key;
     showPatternReading(condition?.reference, { openCriteria: !scoped.length });
   }
 
@@ -345,8 +355,11 @@ export function mountViewer(root, page, config, comparisons = []) {
       entry.title, entry.phase, entry.note, entry.trap, entry.authors,
       ...entry.panels.map(panel => [panel.label, panel.note].join(' '))
     ].join(' ')).includes(searchTerm));
+    const previous=current;
     selected.replaceChildren(...visibleCases.map(entry => option(page==='brain-trauma'?(entry.panels.every(p=>p.modality==='CT')?'КТ · ':entry.panels.some(p=>p.modality==='CT')?'МРТ + КТ · ':'МРТ · ')+entry.title:entry.title, entry.id)));
+    const remembered=restorePanel?undefined:selectionByPattern.get(pattern.value);
     const match = visibleCases.find(entry => entry.id === wanted)
+      || visibleCases.find(entry => entry.id === remembered?.id)
       || visibleCases.find(entry => entry.id === featuredCases[pattern.value])
       || visibleCases[0];
     if (match) selected.value = match.id;
@@ -359,7 +372,11 @@ export function mountViewer(root, page, config, comparisons = []) {
       else if (related) status.append(link(related.title, related.href));
       else status.textContent = 'Для этого паттерна доступны справочные материалы.';
     }
-    showCase(match,restorePanel,requestedPanel);
+    if(match!==previous||renderedPattern!==pattern.value||!match||restorePanel||Number.isInteger(requestedPanel)){
+      const panel=requestedPanel??(match&&remembered?.id===match.id?remembered.panel:undefined);
+      showCase(match,restorePanel,panel);
+    }
+    renderedPattern=pattern.value;
 
     updateReading(scoped);
     refreshPatternMenu?.();
@@ -394,8 +411,8 @@ export function mountViewer(root, page, config, comparisons = []) {
     const url = new URL(location.href);
     url.searchParams.set('condition306', pattern.value);
     if (page === 'brain-oncology247' && pattern.value !== 'all') url.searchParams.set('topic', pattern.value);
-    if (current) {url.searchParams.set('case306', current.id);if(tumor)url.searchParams.set('panel306',String(selectedPanel+1));}
-    else {url.searchParams.delete('case306');if(tumor)url.searchParams.delete('panel306');}
+    if (current) {url.searchParams.set('case306', current.id);url.searchParams.set('panel306',String(selectedPanel+1));}
+    else {url.searchParams.delete('case306');url.searchParams.delete('panel306');}
     url.hash = root.id;
     history.replaceState(history.state, '', url);
   }
@@ -418,7 +435,7 @@ export function mountViewer(root, page, config, comparisons = []) {
     }
     save();
   });
-  query.addEventListener('input', () => {update(current?.id);if(tumor)save();});
+  query.addEventListener('input', () => {update(current?.id);if(current)save();});
   window.addEventListener('hashchange', () => {
     const hash = location.hash.slice(1);
     if (hash === root.id || cases.some(entry => [entry.id, entry.oldAnchor, 'n306-case-' + entry.id].includes(hash))) {

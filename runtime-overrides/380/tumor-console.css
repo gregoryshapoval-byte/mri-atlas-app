@@ -32,3 +32,10 @@
 .followupPair section:last-child:nth-child(3){grid-column:1/-1;max-width:50%;justify-self:center}
 .followupPair .neuro-view-crop{max-width:100%}
 @media(max-width:340px){.followupPair{gap:4px}.followupPair section{padding:4px}.followupPair h4{font-size:.75rem}}
+
+/* Stage 9: a compact one-row selector and stable controls on narrow phones. */
+.tumorConsole .gbm-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.tumorConsole .gbm-controls label[hidden],.tumorConsole .gbm-series[hidden]{display:none!important}
+.tumorConsole .gbm-controls select,.tumorConsole .neuro-view-controls select{color-scheme:dark;background:#192837;color:#edf4fb;min-height:44px;min-width:0;max-width:100%;font-size:16px}
+.tumorConsole .tumorFrameNav span{min-width:0;overflow-wrap:anywhere}
+.tumorConsole .tumorShot figcaption{scrollbar-width:thin}

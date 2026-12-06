@@ -46,7 +46,7 @@ export const whiteMatterAnatomy={
  'ms-cortical':['Височная доля','ax',83,6579],
  postrema:['Продолговатый мозг','ax',107,5808],hypothalamus:['Гипоталамус','ax',71,6338],
  chiasm:['Цистерна перекреста (смежная область)','ax',76,5644],
- pvs:['Скорлупа · область базальных ядер','ax',49,804421],cmb1:['Таламус','ax',62,6328]
+ pvs:['Скорлупа · область базальных ядер','ax',63,6838],cmb1:['Таламус','ax',62,6328]
 };
 export const whiteMatterRelated={
  demyelination:[['Критерии РС (McDonald 2024)','multiple-sclerosis.html#criteria'],['Болезнь мелких сосудов','small-vessel.html?condition306=fazekas#neuro306'],['Инфекции и опухолевые имитаторы','brain-mimics331.html']],
@@ -83,7 +83,7 @@ export const whiteMatterComparisons={
  group('Микрокровоизлияния · инфратенториальные, глубокие, лобарные','T2* из обзорной публикации. Это примеры локализаций, не диагноз ЦАА у конкретного пациента.',[item(S,'cmb0'),item(S,'cmb1'),item(S,'cmb2')]),
  cross
  ]};
-export const whiteMatterCaseURL=(page,entry,index)=>page+'.html?'+new URLSearchParams({condition306:entry.condition,case306:entry.id,panel306:String(index+1)})+'#neuro306';
+export const whiteMatterCaseURL=(page,entry,index)=>(page==='brain-oncology247'?'brain-oncology-reference327':page)+'.html?'+new URLSearchParams({condition306:entry.condition,case306:entry.id,panel306:String(index+1)})+(page==='chiari'?'#cases':'#neuro306');
 
 const e=(tag,text,cls)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;};
 const b=(text,fn)=>{const node=e('button',text);node.type='button';node.onclick=fn;return node;};
@@ -93,7 +93,8 @@ export function makeWhiteMatterComparison(page,library,cases,figure,openCase,opt
  const details=e('details',null,'followupCompare whiteMatterCompare');details.id=options.id??'white-matter-comparisons';details.append(e('summary','Сравнение МР-примеров'));
  const control=e('select');control.setAttribute('aria-label',options.label??'Выбор сравнения белого вещества');
  groups.forEach((g,i)=>{const opt=e('option',g.title);opt.value=String(i);control.append(opt);});
- const linked=typeof location!=='undefined'?new URLSearchParams(location.search).get(options.parameter??'wmCompare'):null;
+ const parameter=options.parameter??'wmCompare';
+ const linked=typeof location!=='undefined'?new URLSearchParams(location.search).get(parameter):null;
  let preferLinked=linked!==null&&/^\d+$/.test(linked)&&Number(linked)<groups.length;
  control.value=preferLinked?linked:'0';
  const note=e('p',null,'tumorMuted'),grid=e('div',null,'followupPair whiteMatterPair');
@@ -109,7 +110,7 @@ export function makeWhiteMatterComparison(page,library,cases,figure,openCase,opt
    return node;
   }));
  }
- control.onchange=render;
+ control.onchange=()=>{render();if(typeof location!=='undefined'&&typeof history!=='undefined'){const url=new URL(location.href);url.searchParams.set(parameter,control.value);history.replaceState(history.state,'',url);}};
  details.selectCase=id=>{
   if(preferLinked){preferLinked=false;return;}
   const current=groups[Number(control.value)]||groups[0];
@@ -145,11 +146,11 @@ export function whiteMatterIcon(id){
  return vector('<rect x="1" y="1" width="46" height="46" rx="12" fill="#101d2b"/><g color="'+color+'" stroke="'+color+'" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</g>');
 }
 // Preserve the existing select and its URL state; the compact accordion invokes its change event.
-export function mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,iconFor=whiteMatterIcon){
+export function mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans,iconFor=whiteMatterIcon,{includeAll=true}={}){
  const details=e('details',null,'whiteMatterPatternMenu');
  const summary=e('summary'),icon=e('img'),heading=e('span');icon.alt='';summary.append(icon,heading);details.append(summary);
  const list=e('div',null,'whiteMatterChoiceList'),buttons=new Map();
- const items=[...conditions,{id:'all',title:'Все паттерны'}];
+ const items=includeAll&&conditions.length>1?[...conditions,{id:'all',title:'Все паттерны'}]:[...conditions];
  for(const c of items){
   const choice=b('',()=>{pattern.value=c.id;pattern.dispatchEvent(new Event('change',{bubbles:true}));details.open=false;});
   choice.className='whiteMatterChoice';
