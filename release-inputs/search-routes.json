@@ -1700,21 +1700,14 @@
       "text": "Акромиально-ключичное сочленение, ключичное прикрепление, акромиальное прикрепление, разрыв"
     },
     {
-      "url": "shoulder-visibility.html",
-      "title": "Что видно на МРТ плеча 1,5 Т",
-      "text": "МРТ 1,5 Т нативная без артрографии · плечо · видимость повреждений губы, манжеты, бицепса, АКС и капсулы",
-      "kind": "Клинический модуль",
-      "area": "shoulder"
-    },
-    {
-      "url": "shoulder-visibility.html#labrum",
+      "url": "shoulder-labrum.html#visibility-labrum",
       "title": "Губа и капсула на нативной МРТ 1,5 Т",
       "text": "Bankart, ALPSA, Perthes, SLAP I–IV, GLAD, HAGL, GAGL, Kim, POLPSA",
       "kind": "Клинический модуль",
       "area": "shoulder"
     },
     {
-      "url": "shoulder-visibility.html#bone",
+      "url": "shoulder-hill-sachs.html#visibility-bone",
       "title": "Hill–Sachs и glenoid track · возможности МРТ",
       "text": "Хилл Сакс, обратный Hill–Sachs, костный Bankart, гленоид, DTD, 3D-КТ, костные дефекты",
       "kind": "Клинический модуль",

@@ -1448,7 +1448,9 @@
     "shoulder-stage11/tgct-2-c.jpg",
     "shoulder-stage11/tgct-3-a.jpg",
     "shoulder-stage11/tgct-3-b.jpg",
-    "shoulder-stage11/tgct-3-c.jpg"
+    "shoulder-stage11/tgct-3-c.jpg",
+    "shoulder-menu.js",
+    "shoulder-visibility-inline.js"
   ],
   "generated": [
     "app-version-data.js",
@@ -2836,7 +2838,9 @@
     "shoulder-stage11/tgct-2-c.jpg",
     "shoulder-stage11/tgct-3-a.jpg",
     "shoulder-stage11/tgct-3-b.jpg",
-    "shoulder-stage11/tgct-3-c.jpg"
+    "shoulder-stage11/tgct-3-c.jpg",
+    "shoulder-menu.js",
+    "shoulder-visibility-inline.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

@@ -1,9 +1,9 @@
 import {femalePelvisGroups,withFemalePelvisOrigin} from './female-pelvis-navigation.js';
 import {malePelvisGroups,withMalePelvisOrigin} from './male-pelvis-navigation.js';
-import {photoEntry268} from './labrum-entry268.js';
+import {shoulderGroups, shoulderIcons, shoulderSectionIcons} from './shoulder-menu.js';
 import {regions} from './anatomy-regions.js';
 import {groupItems,matches,cardBadge} from './navigation238.js';
-const area=new URLSearchParams(location.search).get('area'),r=regions.find(r=>r.id===(area==='brachial-plexus'?'shoulder':area));
+const requestedArea=new URLSearchParams(location.search).get('area'),area=requestedArea==='brachial-plexus'?'shoulder':requestedArea,r=regions.find(r=>r.id===area);
 const host=document.querySelector('#cards'),search=document.querySelector('#moduleSearch'),count=document.querySelector('#sectionCount'),empty=document.querySelector('#noModules');
 document.querySelector('#heading').textContent=r?r.name:'Область не найдена';
 document.querySelector('#regionDescription').textContent=r?.description||'Вернитесь к списку анатомических областей.';
@@ -115,7 +115,7 @@ const sectionMenuIcons = new Map([
  ['brain-clinical299.html#tumor-other','tumor-other']
 ]);
 function brainIcon(key) {
-  const [color,drawing] = brainIcons[key];
+  const [color,drawing] = (area==='shoulder' ? shoulderIcons[key] : undefined) ?? brainIcons[key];
   return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="12" fill="#101d2b"/><g color="'+color+'" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</g></svg>');
 }
 const temporalBoneGroups = [
@@ -195,17 +195,20 @@ const kneeGroups = [
     'bone-lesions.html?from=knee', 'knee-nerves.html', 'knee-arthritis.html',
   ]},
 ];
-const groupedMenu = area === 'brain' ? brainGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : area === 'knee' ? kneeGroups : null;
-const groupedItems = r ? [...new Map([...r.items, ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()] : [];
-const menuStateKey = 'mriatlas-brain-menu-v1';
+const groupedMenu = area === 'brain' ? brainGroups : area === 'shoulder' ? shoulderGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : area === 'knee' ? kneeGroups : null;
+const groupedItems = r ? [...new Map([...r.items, ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()].filter(item => area!=='shoulder' || item.url!=='shoulder-visibility.html') : [];
+const illustratedMenu = area==='brain'||area==='shoulder';
+const menuStateKey = 'mriatlas-'+area+'-menu-v1';
+const menuIcon = key => brainIcon(key);
+const menuSectionIcons = area==='shoulder' ? shoulderSectionIcons : sectionMenuIcons;
 const openGroups = new Set();
-if(area==='brain') try {
+if(illustratedMenu) try {
   const saved=JSON.parse(sessionStorage.getItem(menuStateKey)||'{}');
   if(typeof saved.term==='string') search.value=saved.term;
   for(const title of Array.isArray(saved.groups)?saved.groups:[]) openGroups.add(title);
 } catch {}
 function saveBrainMenu(){
-  if(area==='brain') try{sessionStorage.setItem(menuStateKey,JSON.stringify({term:search.value,groups:[...openGroups]}));}catch{}
+  if(illustratedMenu) try{sessionStorage.setItem(menuStateKey,JSON.stringify({term:search.value,groups:[...openGroups]}));}catch{}
 }
 
 function brainRow(tag, {title, description, thumb, url}) {
@@ -216,7 +219,7 @@ function brainRow(tag, {title, description, thumb, url}) {
       area === 'female-pelvis' ? withFemalePelvisOrigin(url) : url;
   }
   const icon = document.createElement('img');
-  const sectionIcon = area === 'brain' ? sectionMenuIcons.get(url) : undefined;
+  const sectionIcon = illustratedMenu ? menuSectionIcons.get(url) : undefined;
   icon.src = sectionIcon ? brainIcon(sectionIcon) : thumb;
   icon.alt = '';
   icon.loading = 'lazy';
@@ -242,11 +245,11 @@ function renderGroupedMenu() {
   const term = search.value.trim();
   const groupedUrls = new Set(groupedMenu.flatMap(group => group.urls));
   const query = term.toLocaleLowerCase('ru').replace(/ё/g,'е');
-  const matchingGroups = area==='brain' && query ? groupedMenu.filter(g=>g.title?.toLocaleLowerCase('ru').replace(/ё/g,'е').includes(query)) : [];
+  const matchingGroups = illustratedMenu && query ? groupedMenu.filter(g=>g.title?.toLocaleLowerCase('ru').replace(/ё/g,'е').includes(query)) : [];
   const groupMatches = new Set(matchingGroups.flatMap(g=>g.urls));
   const results = groupedItems.filter(item => matches(item, term) || groupMatches.has(item.url));
   const byUrl = new Map(results.map(item => [item.url, item]));
-  if (area === 'brain') document.querySelector('#regionDescription').textContent = 'МР-анатомия, диагностический навигатор и клинические модули';
+  if (illustratedMenu) document.querySelector('#regionDescription').textContent = 'МР-анатомия, диагностический навигатор и клинические модули';
   document.querySelector('#crumb').hidden = true;
   search.placeholder = 'Найти тему в разделе';
   count.textContent = term ? String(results.length) : '';
@@ -256,7 +259,7 @@ function renderGroupedMenu() {
     const items = urls.map(url => byUrl.get(url)).filter(Boolean);
     if (!items.length) continue;
     if (direct || (term && items.length === 1)) {
-      host.append(brainRow('a', {...items[0], ...(area==='brain' && icon ? {thumb:brainIcon(icon), ...(direct && title ? {title,description} : {})} : {})}));
+      host.append(brainRow('a', {...items[0], ...(illustratedMenu && icon ? {thumb:menuIcon(icon), ...(direct && title ? {title,description} : {})} : {})}));
       continue;
     }
     const details = document.createElement('details');
@@ -267,7 +270,7 @@ function renderGroupedMenu() {
       else openGroups.delete(title);
       saveBrainMenu();
     });
-    const summary = brainRow('summary', { title, thumb: area==='brain' && icon ? brainIcon(icon) : items[0].thumb, description });
+    const summary = brainRow('summary', { title, thumb: illustratedMenu && icon ? menuIcon(icon) : items[0].thumb, description });
     const children = document.createElement('div');
     children.className = 'brainChildren';
     children.append(...items.map(item => brainRow('a', item)));
@@ -277,8 +280,6 @@ function renderGroupedMenu() {
   host.append(...results.filter(item => !groupedUrls.has(item.url)).map(item => brainRow('a', item)));
 }
 function render(){host.replaceChildren();if(groupedMenu){renderGroupedMenu();return}const items=r.items.filter(i=>matches(i,search.value));count.textContent=items.length+' / '+r.items.length;empty.hidden=!!items.length;for(const g of groupItems(items)){const section=document.createElement('section');section.className='moduleGroup';section.dataset.group=g.id;const h=document.createElement('h2');h.className='moduleGroupTitle';h.textContent=g.title;const n=document.createElement('span');n.textContent=g.items.length;h.append(n);const d=document.createElement('p');d.className='moduleGroupDescription';d.textContent=g.description;const grid=document.createElement('div');grid.className='sectionCards';grid.append(...g.items.map(card));section.append(h,d,grid);host.append(section)}}
-if(r){document.title=r.name+' · MRIAtlas';document.querySelector('#regionImage').src=area==='brain'?brainIcon('brain-header'):r.image;search.addEventListener('input',()=>{saveBrainMenu();render()});render()}else{document.querySelector('#regionImage').hidden=true;search.parentElement.hidden=true;count.textContent='0';empty.hidden=true}
-
-if(r?.id==='shoulder'){const entry=photoEntry268();search.closest('label').before(entry);}
+if(r){document.title=r.name+' · MRIAtlas';document.querySelector('#regionImage').src=illustratedMenu?menuIcon(area+'-header'):r.image;search.addEventListener('input',()=>{saveBrainMenu();render()});render()}else{document.querySelector('#regionImage').hidden=true;search.parentElement.hidden=true;count.textContent='0';empty.hidden=true}
 
 if(r?.id==='knee')document.body.classList.add('knee272-menu');
