@@ -1554,5 +1554,29 @@ export const caseEvidence = {
         "quote": "точечное периваскулярное усиление"
       }
     ]
+  },
+  "brain-metastases/met-2-01": {
+    "enhancement": [
+      {
+        "value": "ring",
+        "quote": "Кольцевидное усиление с масс-эффектом на IV желудочек"
+      }
+    ]
+  },
+  "vascular-malformations/tel-02": {
+    "enhancement": [
+      {
+        "value": "present",
+        "quote": "очаг с усилением"
+      }
+    ]
+  },
+  "vascular-malformations/tel-11": {
+    "swan": [
+      {
+        "value": "susceptibility",
+        "quote": "susceptibility-сигналом"
+      }
+    ]
   }
 };

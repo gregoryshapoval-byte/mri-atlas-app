@@ -1,0 +1,510 @@
+{
+  "base": {
+    "version": "3.80",
+    "sha256": "b09519608c5be19155ae5b98330134f136be78a8b3c44308c612f15ce3f08600"
+  },
+  "before": {
+    "clinicalUnique": 392,
+    "comparisonPanels": 377,
+    "previewReferences": 173,
+    "exactBinaryDuplicates": 0,
+    "missing": 0
+  },
+  "after": {
+    "clinicalUnique": 392,
+    "normalUnique": 18,
+    "totalUnique": 410,
+    "comparisonPanels": 375,
+    "previewReferences": 179,
+    "comparisonCases": 147,
+    "missing": 0
+  },
+  "decisions": {
+    "previewSwaps": [
+      {
+        "key": "glioneuronal/dnet",
+        "old": "neuro301/dnet-0.jpg",
+        "new": "neuro301/dnet-1.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 1
+      },
+      {
+        "key": "brain-clinical299/cjd-real",
+        "old": "neuro299/cjd-real-0.jpg",
+        "new": "neuro299/cjd-real-5.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 5
+      },
+      {
+        "key": "vascular-malformations/exp34-cortical-cavernoma",
+        "old": "neuro-expansion/cortical-cavernoma-0.jpg",
+        "new": "neuro-expansion/cortical-cavernoma-3.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 3
+      },
+      {
+        "key": "brain-cysts/exp34-pvs",
+        "old": "neuro-expansion/pvs-0.jpg",
+        "new": "neuro-expansion/pvs-5.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 5
+      },
+      {
+        "key": "cns-lymphoma/pcnsl",
+        "old": "neuro300/pcnsl-0.jpg",
+        "new": "neuro300/pcnsl-1.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 1
+      },
+      {
+        "key": "ependymal/ep-supra",
+        "old": "neuro301/ep-supra-0.jpg",
+        "new": "neuro301/ep-supra-1.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 1
+      },
+      {
+        "key": "diffuse-gliomas/PMC10411771-f1",
+        "old": "neuro291/PMC10411771-f1-0.jpg",
+        "new": "neuro291/PMC10411771-f1-1.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 1
+      },
+      {
+        "key": "toxic-hypoxic/dphl",
+        "old": "neuro299/hie-0.jpg",
+        "new": "neuro299/hie-4.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 4
+      },
+      {
+        "key": "demyelination/completion-balo",
+        "old": "neuro-completion/balo-0.jpg",
+        "new": "neuro-completion/balo-1.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 1
+      },
+      {
+        "key": "demyelination/completion-adem",
+        "old": "neuro-completion/adem-t1.jpg",
+        "new": "neuro-completion/adem-t2-0.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 1
+      },
+      {
+        "key": "demyelination/completion-tdl",
+        "old": "infect287/tdl-dwi.png",
+        "new": "infect287/tdl-gd.png",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 2
+      },
+      {
+        "key": "brain-trauma/PMC7192808-F5",
+        "old": "neuro291/PMC7192808-F5-0.jpg",
+        "new": "neuro291/PMC7192808-F5-2.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 2
+      },
+      {
+        "key": "toxic-hypoxic/PMC4433303-f02",
+        "old": "neuro291/PMC4433303-f02-0.jpg",
+        "new": "neuro291/PMC4433303-f02-3.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 3
+      },
+      {
+        "key": "pilocytic/pa-midbrain",
+        "old": "neuro304/pa-midbrain-0.jpg",
+        "new": "neuro304/pa-midbrain-4.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 4
+      },
+      {
+        "key": "brain-metastases/exp34-iv-met",
+        "old": "neuro-expansion/iv-met-0.jpg",
+        "new": "neuro-expansion/iv-met-1.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 1
+      },
+      {
+        "key": "brain-ventricular328/exp34-chordoid",
+        "old": "neuro-expansion/chordoid-0.jpg",
+        "new": "neuro-expansion/chordoid-3.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 3
+      },
+      {
+        "key": "brain-ventricular328/exp34-import-sega",
+        "old": "neuro-expansion/import-sega-0.jpg",
+        "new": "neuro-expansion/import-sega-2.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 2
+      },
+      {
+        "key": "brain-oncology247/exp34-import-plexus",
+        "old": "neuro-expansion/import-plexus-0.jpg",
+        "new": "neuro-expansion/import-plexus-2.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 2
+      },
+      {
+        "key": "glioneuronal/exp34-rgnt",
+        "old": "neuro-expansion/rgnt-0.jpg",
+        "new": "neuro-expansion/rgnt-1.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 1
+      },
+      {
+        "key": "brain-oncology247/pediatric-bifocal",
+        "old": "neuro306-panels/pediatric-012-0.jpg",
+        "new": "neuro306-panels/pediatric-012-2.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 2
+      },
+      {
+        "key": "brain-oncology247/exp34-pptid",
+        "old": "neuro-expansion/pptid-0.jpg",
+        "new": "neuro-expansion/pptid-2.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 2
+      },
+      {
+        "key": "brain-oncology247/exp34-import-pineal-parenchymal",
+        "old": "neuro-expansion/import-pineal-parenchymal-0.jpg",
+        "new": "neuro-expansion/import-pineal-parenchymal-1.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 1
+      },
+      {
+        "key": "brain-oncology247/exp34-pineoblastoma",
+        "old": "neuro-expansion/pineoblastoma-0.jpg",
+        "new": "neuro-expansion/pineoblastoma-2.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 2
+      },
+      {
+        "key": "sellar/exp34-pitnet-micro",
+        "old": "neuro-expansion/pitnet-micro-0.jpg",
+        "new": "neuro-expansion/pitnet-micro-1.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 1
+      },
+      {
+        "key": "craniopharyngioma/pcp",
+        "old": "neuro301/pcp-0.jpg",
+        "new": "neuro301/pcp-2.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 2
+      },
+      {
+        "key": "sellar/exp34-hypophysitis-pattern",
+        "old": "neuro-expansion/hypophysitis-pattern-0.jpg",
+        "new": "neuro-expansion/hypophysitis-pattern-2.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 2
+      },
+      {
+        "key": "sellar/exp34-stalk-sarcoid",
+        "old": "neuro-expansion/stalk-sarcoid-0.jpg",
+        "new": "neuro-expansion/stalk-sarcoid-2.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 2
+      },
+      {
+        "key": "sellar/exp34-hypophysitis-tissue",
+        "old": "neuro-expansion/hypophysitis-tissue-0.jpg",
+        "new": "neuro-expansion/hypophysitis-tissue-1.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 1
+      },
+      {
+        "key": "sellar/exp34-stalk-met",
+        "old": "neuro-expansion/stalk-met-0.jpg",
+        "new": "neuro-expansion/stalk-met-1.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 1
+      },
+      {
+        "key": "sellar/completion-apoplexy-acute",
+        "old": "neuro-completion/apoplexy-acute-0.jpg",
+        "new": "neuro-completion/apoplexy-acute-4.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 4
+      },
+      {
+        "key": "sellar/completion-apoplexy-subacute",
+        "old": "neuro-completion/apoplexy-subacute-0.jpg",
+        "new": "neuro-completion/apoplexy-subacute-1.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 1
+      },
+      {
+        "key": "brain-oncology247/pediatric-atrt",
+        "old": "neuro306-panels/pediatric-004a-0.jpg",
+        "new": "neuro306-panels/pediatric-004a-1.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 1
+      },
+      {
+        "key": "brain-infections/completion-meningitis",
+        "old": "neuro-completion/meningitis-native.jpg",
+        "new": "neuro-completion/meningitis-post.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 1
+      },
+      {
+        "key": "cns-lymphoma/exp34-import-dural-lymphoma",
+        "old": "neuro-expansion/import-dural-lymphoma-0.jpg",
+        "new": "neuro-expansion/import-dural-lymphoma-1.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 1
+      },
+      {
+        "key": "brain-oncology247/exp34-import-sft",
+        "old": "neuro-expansion/import-sft-0.jpg",
+        "new": "neuro-expansion/import-sft-1.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 1
+      },
+      {
+        "key": "pilocytic/pa-optic",
+        "old": "neuro304/pa-optic-0.jpg",
+        "new": "neuro304/pa-optic-2.jpg",
+        "reason": "Более наглядная исходная панель этого наблюдения",
+        "index": 2
+      },
+      {
+        "key": "stroke/exp34-subacute-infarct",
+        "old": "neuro-expansion/subacute-infarct-0.jpg",
+        "new": "neuro-expansion/subacute-infarct-3.jpg",
+        "reason": "Панель соответствует выбранному МР-признаку",
+        "index": 3
+      },
+      {
+        "key": "toxic-hypoxic/PMC4433303-f04",
+        "old": "neuro291/PMC4433303-f04-0.jpg",
+        "new": "neuro291/PMC4433303-f04-1.jpg",
+        "reason": "Панель соответствует выбранному МР-признаку",
+        "index": 1
+      },
+      {
+        "key": "toxic-hypoxic/PMC4433303-f01",
+        "old": "neuro291/PMC4433303-f01-0.jpg",
+        "new": "neuro291/PMC4433303-f01-3.jpg",
+        "reason": "Панель соответствует выбранному МР-признаку",
+        "index": 3
+      },
+      {
+        "key": "ependymal/ep-pfb",
+        "old": "neuro301/ep-pfb-0.jpg",
+        "new": "neuro301/ep-pfb-3.jpg",
+        "reason": "Панель соответствует выбранному МР-признаку",
+        "index": 3
+      },
+      {
+        "key": "ependymal/ep-pfb",
+        "old": "neuro301/ep-pfb-0.jpg",
+        "new": "neuro301/ep-pfb-2.jpg",
+        "reason": "Панель соответствует выбранному МР-признаку",
+        "index": 2
+      },
+      {
+        "key": "ependymal/pediatric-ependymoma",
+        "old": "neuro306-panels/pediatric-009-0.jpg",
+        "new": "neuro306-panels/pediatric-009-1.jpg",
+        "reason": "Панель соответствует выбранному МР-признаку",
+        "index": 1
+      },
+      {
+        "key": "ependymal/pediatric-ependymoma",
+        "old": "neuro306-panels/pediatric-009-0.jpg",
+        "new": "neuro306-panels/pediatric-009-5.jpg",
+        "reason": "Панель соответствует выбранному МР-признаку",
+        "index": 5
+      },
+      {
+        "key": "pilocytic/pa-cerebellum",
+        "old": "neuro301/pa-cerebellum-0.jpg",
+        "new": "neuro301/pa-cerebellum-3.jpg",
+        "reason": "Панель соответствует выбранному МР-признаку",
+        "index": 3
+      },
+      {
+        "key": "hemangioblastoma/hb",
+        "old": "neuro301/hb-0.jpg",
+        "new": "neuro301/hb-3.jpg",
+        "reason": "Панель соответствует выбранному МР-признаку",
+        "index": 3
+      },
+      {
+        "key": "pilocytic/pa-cerebellum",
+        "old": "neuro301/pa-cerebellum-0.jpg",
+        "new": "neuro301/pa-cerebellum-2.jpg",
+        "reason": "Панель соответствует выбранному МР-признаку",
+        "index": 2
+      },
+      {
+        "key": "hemangioblastoma/hb",
+        "old": "neuro301/hb-0.jpg",
+        "new": "neuro301/hb-2.jpg",
+        "reason": "Панель соответствует выбранному МР-признаку",
+        "index": 2
+      },
+      {
+        "key": "neurocytoma/cn",
+        "old": "neuro302/cn-0.jpg",
+        "new": "neuro302/cn-1.jpg",
+        "reason": "Панель соответствует выбранному МР-признаку",
+        "index": 1
+      },
+      {
+        "key": "neurocytoma/cn",
+        "old": "neuro302/cn-0.jpg",
+        "new": "neuro302/cn-5.jpg",
+        "reason": "Панель соответствует выбранному МР-признаку",
+        "index": 5
+      },
+      {
+        "key": "brain-infections/completion-ncc",
+        "old": "neuro-completion/ncc-ax.jpg",
+        "new": "neuro-completion/ncc-cor.jpg",
+        "reason": "Панель кольцевидного усиления",
+        "index": 1
+      },
+      {
+        "key": "ependymal/subependymoma",
+        "old": "neuro304/subependymoma-0.jpg",
+        "new": "neuro304/subependymoma-3.jpg",
+        "reason": "Аксиальная T2 с отмеченной локализацией",
+        "index": 3
+      },
+      {
+        "key": "vestibular/koos",
+        "old": "neuro300/koos-0.jpg",
+        "new": "neuro300/koos-2.jpg",
+        "reason": "Наглядный Koos III; спектр разных примеров",
+        "index": 2
+      },
+      {
+        "key": "vestibular/koos",
+        "old": "neuro300/koos-0.jpg",
+        "new": "neuro300/koos-2.jpg",
+        "reason": "Наглядный Koos III; спектр разных примеров",
+        "index": 2
+      },
+      {
+        "key": "brain-infections/completion-empyema",
+        "old": "neuro-completion/empyema-initial-0.jpg",
+        "new": "neuro-completion/empyema-recurrent.jpg",
+        "reason": "Постконтрастная серия",
+        "index": 2
+      }
+    ],
+    "caseReplacements": [
+      {
+        "region": "sellar",
+        "oldKey": "sellar/exp34-pitnet-macro",
+        "newKey": "sellar/pitnet-3",
+        "old": "neuro-expansion/pitnet-macro-0.jpg",
+        "new": "neuro300/pitnet-3-0.jpg",
+        "reason": "514×513 вместо 124×193, предоперационная макроаденома"
+      },
+      {
+        "region": "cerebellum",
+        "oldKey": "brain-metastases/met-2-00",
+        "newKey": "brain-metastases/met-2-01",
+        "old": "neuro290/met-2-00.png",
+        "new": "neuro290/met-2-01.png",
+        "reason": "Контрастная панель того же опубликованного мозжечкового очага вместо нативной T1"
+      },
+      {
+        "region": "pons",
+        "oldKey": "vascular-malformations/tel-00",
+        "newKey": "vascular-malformations/tel-02",
+        "old": "neuro290/tel-00.png",
+        "new": "neuro290/tel-02.png",
+        "reason": "Фактическая серия усиления вместо T2"
+      },
+      {
+        "region": "pons",
+        "oldKey": "vascular-malformations/tel-00",
+        "newKey": "vascular-malformations/tel-11",
+        "old": "neuro290/tel-00.png",
+        "new": "neuro290/tel-11.png",
+        "reason": "Фактическая SWI вместо T2"
+      }
+    ],
+    "patternMoves": [
+      {
+        "case": "toxic-hypoxic/PMC4433303-f04",
+        "from": "flair",
+        "to": "diff",
+        "reason": "Нет подтверждённой FLAIR; есть ДВИ/ИКД"
+      },
+      {
+        "case": "brain-trauma/PMC7192808-F9",
+        "from": "diff",
+        "to": "flair",
+        "reason": "T2/FLAIR без ДВИ/ИКД"
+      },
+      {
+        "case": "brain-infections/completion-ventriculitis",
+        "from": "enhance",
+        "to": "diff",
+        "reason": "Документированы ДВИ и FLAIR, нет КУ"
+      },
+      {
+        "case": "brain-infections/completion-empyema",
+        "from": "diff",
+        "to": "enhance",
+        "reason": "Нет ДВИ/ИКД, есть постконтрастная FS"
+      }
+    ],
+    "removedFromQuickComparison": [
+      {
+        "key": "sellar/completion-apoplexy-acute",
+        "file": "neuro-completion/apoplexy-acute-0.jpg",
+        "label": "T1 до контраста · аксиально",
+        "index": 0,
+        "reason": "Недостаточная наглядность для быстрого просмотра; исходник оставлен в профильном разделе"
+      },
+      {
+        "key": "sellar/completion-apoplexy-acute",
+        "file": "neuro-completion/apoplexy-acute-3.jpg",
+        "label": "T2 · аксиально",
+        "index": 3,
+        "reason": "Недостаточная наглядность для быстрого просмотра; исходник оставлен в профильном разделе"
+      },
+      {
+        "key": "demyelination/completion-adem",
+        "file": "neuro-completion/adem-t1.jpg",
+        "label": "T1 · аксиально",
+        "index": 0,
+        "reason": "Недостаточная наглядность для быстрого просмотра; исходник оставлен в профильном разделе"
+      }
+    ],
+    "reorderedCases": 44,
+    "derivedPreviewSources": {
+      "neurofibromatosis/vestibular-bilateral": {
+        "file": "neurofibromatosis/vestibular-bilateral.jpg",
+        "label": "Аксиальная T1 после контраста · A–C",
+        "note": "Исходная составная фигура: двусторонние вестибулярные шванномы, V нервы и менингиома; разные панели не выдаются за одну серию."
+      },
+      "neurofibromatosis/optic-glioma": {
+        "file": "neurofibromatosis/optic-glioma.jpg",
+        "label": "Аксиальная T2 · глиома и отдельные очаги",
+        "note": "Исходная составная фигура, не одиночный срез."
+      },
+      "nvc310/v-contact-fiesta": {
+        "file": "nvc310/v-contact-fig1.png",
+        "label": "FIESTA · аксиальная и корональная реконструкции",
+        "note": "Исходная фигура двух реконструкций."
+      },
+      "nvc310/stage8-viii": {
+        "file": "temporal-bone/viii-conflict-ciss.webp",
+        "label": "A · 3D CISS",
+        "note": "Исходная панель CISS; контакт не доказывает симптомность."
+      }
+    }
+  }
+}

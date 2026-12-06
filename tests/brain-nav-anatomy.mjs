@@ -8,6 +8,13 @@ for(const f of ['brain-nav-anatomy.html','brain-nav-anatomy.js','brain-nav-anato
 const registered=new Set(JSON.parse(read('release-inputs/search-routes.json')).additions.map(x=>x.url));
 const source=read('runtime-overrides/380/neuro306-data.js');
 const modules=JSON.parse(source.slice(source.indexOf('{'),source.indexOf('\n};')+2));
+const stage8=read('runtime-overrides/380/brain-stage8-console.js');
+const derived={
+ 'neurofibromatosis/vestibular-bilateral':['neurofibromatosis/vestibular-bilateral.jpg','Аксиальная T1 после контраста · A–C'],
+ 'neurofibromatosis/optic-glioma':['neurofibromatosis/optic-glioma.jpg','Аксиальная T2 · глиома и отдельные очаги'],
+ 'nvc310/v-contact-fiesta':['nvc310/v-contact-fig1.png','FIESTA · аксиальная и корональная реконструкции'],
+ 'nvc310/stage8-viii':['temporal-bone/viii-conflict-ciss.webp','A · 3D CISS']
+};
 const nav=read('runtime-overrides/380/nav327.js');
 const presets=Function('return '+nav.match(/const starts=(\{[^\n]+\});/)[1])();
 for(const [id,query] of Object.entries(tumorPresets)){
@@ -39,7 +46,7 @@ for(const r of catalog.regions){
    const id=uri.searchParams.get('case306');
    const entry=modules[page]?.cases.find(c=>c.id===id);
    assert.ok(registered.has(e.url)||entry,e.url);
-   if(e.preview){previews++;const p=entry?.panels[(Number(uri.searchParams.get('panel306'))||1)-1];assert.equal(p?.file,e.preview);}
+   if(e.preview){previews++;if(e.derivedPreview){const d=derived[page+'/'+id];assert.deepEqual([e.preview,e.previewLabel],d);assert.ok(stage8.includes(id)&&stage8.includes(e.previewLabel));assert.ok(stage8.includes(e.preview)||page==='neurofibromatosis'&&stage8.includes("'neurofibromatosis/'+id+'.jpg'"));}else{const p=entry?.panels[(Number(uri.searchParams.get('panel306'))||1)-1];assert.equal(p?.file,e.preview);}}
    assert.ok(['case','compare','reference'].includes(e.type));
   }
  }

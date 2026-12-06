@@ -33,7 +33,10 @@ export const sequenceLabels = {
   "tofhrvol": "TOF-МРА высокого разрешения · объёмная реконструкция",
   "tofhrsag": "TOF-МРА высокого разрешения · сагиттальная реконструкция",
   "mravol": "МРА · объёмная реконструкция",
-  "mrasag": "МРА · сагиттальная реконструкция"
+  "mrasag": "МРА · сагиттальная реконструкция",
+  "pdt2": "PD/T2 · точная весомость не уточнена",
+  "pdmravol": "PD-МРА · объёмная реконструкция",
+  "pdmrasag": "PD-МРА · сагиттальная реконструкция"
 };
 export const compareCases = {
   "epilepsy/PMC8813621-F3": {
@@ -171,19 +174,19 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro301/dnet-0.jpg",
-        "label": "A · аксиальная T1",
-        "note": "Кистоподобное образование правой медиальной височной области.",
-        "seq": "t1unknown",
-        "plane": "ax"
-      },
-      {
         "index": 1,
         "file": "neuro301/dnet-1.jpg",
         "label": "B · аксиальная T2",
         "note": "Отчётливый высокий сигнал, кортикальная/юкстакортикальная локализация.",
         "seq": "t2",
+        "plane": "ax"
+      },
+      {
+        "index": 0,
+        "file": "neuro301/dnet-0.jpg",
+        "label": "A · аксиальная T1",
+        "note": "Кистоподобное образование правой медиальной височной области.",
+        "seq": "t1unknown",
         "plane": "ax"
       },
       {
@@ -505,19 +508,19 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro300/pcnsl-0.jpg",
-        "label": "A · T2",
-        "note": "Левозатылочная солидная опухоль и окружающий отёк.",
-        "seq": "t2",
-        "plane": "unknown"
-      },
-      {
         "index": 1,
         "file": "neuro300/pcnsl-1.jpg",
         "label": "B · T1 после контраста",
         "note": "Относительно однородное усиление солидного компонента.",
         "seq": "t1post",
+        "plane": "unknown"
+      },
+      {
+        "index": 0,
+        "file": "neuro300/pcnsl-0.jpg",
+        "label": "A · T2",
+        "note": "Левозатылочная солидная опухоль и окружающий отёк.",
+        "seq": "t2",
         "plane": "unknown"
       },
       {
@@ -543,20 +546,20 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro301/ep-supra-0.jpg",
-        "label": "A · сагиттальная T1",
-        "note": "Кистозное образование левой затылочной доли; определить паренхиматозный и желудочковый компоненты.",
-        "seq": "t1unknown",
-        "plane": "sag"
-      },
-      {
         "index": 1,
         "file": "neuro301/ep-supra-1.jpg",
         "label": "B · аксиальная T2",
         "note": "Киста, отёк и смещение срединных структур.",
         "seq": "t2",
         "plane": "ax"
+      },
+      {
+        "index": 0,
+        "file": "neuro301/ep-supra-0.jpg",
+        "label": "A · сагиттальная T1",
+        "note": "Кистозное образование левой затылочной доли; определить паренхиматозный и желудочковый компоненты.",
+        "seq": "t1unknown",
+        "plane": "sag"
       },
       {
         "index": 2,
@@ -787,38 +790,6 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro299/hie-0.jpg",
-        "label": "A · FLAIR · исходно",
-        "note": "Исходно: немного неспецифических очагов белого вещества, без диффузного сливного поражения.",
-        "seq": "flair",
-        "plane": "unknown"
-      },
-      {
-        "index": 1,
-        "file": "neuro299/hie-1.jpg",
-        "label": "B · T2 · исходно",
-        "note": "Исходная T2: сравнить с последующей серией на том же уровне.",
-        "seq": "t2",
-        "plane": "unknown"
-      },
-      {
-        "index": 2,
-        "file": "neuro299/hie-2.jpg",
-        "label": "C · DWI · исходно",
-        "note": "Исходно нет убедительного ограничения диффузии.",
-        "seq": "dwi",
-        "plane": "unknown"
-      },
-      {
-        "index": 3,
-        "file": "neuro299/hie-3.jpg",
-        "label": "D · ADC · исходно",
-        "note": "Исходная ADC: нет сливного снижения сигнала в белом веществе.",
-        "seq": "adc",
-        "plane": "unknown"
-      },
-      {
         "index": 4,
         "file": "neuro299/hie-4.jpg",
         "label": "E · FLAIR · при неврологическом ухудшении",
@@ -847,6 +818,38 @@ export const compareCases = {
         "file": "neuro299/hie-7.jpg",
         "label": "H · ADC · при ухудшении",
         "note": "Снижение ADC подтверждает рестрикцию лишь в части DWI-изменений; не приравнивать всю яркую DWI к цитотоксическому отёку.",
+        "seq": "adc",
+        "plane": "unknown"
+      },
+      {
+        "index": 0,
+        "file": "neuro299/hie-0.jpg",
+        "label": "A · FLAIR · исходно",
+        "note": "Исходно: немного неспецифических очагов белого вещества, без диффузного сливного поражения.",
+        "seq": "flair",
+        "plane": "unknown"
+      },
+      {
+        "index": 1,
+        "file": "neuro299/hie-1.jpg",
+        "label": "B · T2 · исходно",
+        "note": "Исходная T2: сравнить с последующей серией на том же уровне.",
+        "seq": "t2",
+        "plane": "unknown"
+      },
+      {
+        "index": 2,
+        "file": "neuro299/hie-2.jpg",
+        "label": "C · DWI · исходно",
+        "note": "Исходно нет убедительного ограничения диффузии.",
+        "seq": "dwi",
+        "plane": "unknown"
+      },
+      {
+        "index": 3,
+        "file": "neuro299/hie-3.jpg",
+        "label": "D · ADC · исходно",
+        "note": "Исходная ADC: нет сливного снижения сигнала в белом веществе.",
         "seq": "adc",
         "plane": "unknown"
       },
@@ -895,6 +898,14 @@ export const compareCases = {
     "licenseURL": "",
     "panels": [
       {
+        "index": 2,
+        "file": "infect287/tdl-gd.png",
+        "label": "AX T1 после Gd",
+        "note": "Незамкнутое кольцевое усиление в подтверждённом случае.",
+        "seq": "t1post",
+        "plane": "ax"
+      },
+      {
         "index": 0,
         "file": "infect287/tdl-dwi.png",
         "label": "AX DWI",
@@ -908,14 +919,6 @@ export const compareCases = {
         "label": "AX ADC",
         "note": "Центр очага с более свободной диффузией.",
         "seq": "adc",
-        "plane": "ax"
-      },
-      {
-        "index": 2,
-        "file": "infect287/tdl-gd.png",
-        "label": "AX T1 после Gd",
-        "note": "Незамкнутое кольцевое усиление в подтверждённом случае.",
-        "seq": "t1post",
         "plane": "ax"
       }
     ]
@@ -955,6 +958,14 @@ export const compareCases = {
     "licenseURL": "",
     "panels": [
       {
+        "index": 2,
+        "file": "neuro291/PMC7192808-F5-2.jpg",
+        "label": "C · DWI",
+        "note": "Поражение мозолистого тела; в валике DWI↑ и ADC↓.",
+        "seq": "dwi",
+        "plane": "unknown"
+      },
+      {
         "index": 0,
         "file": "neuro291/PMC7192808-F5-0.jpg",
         "label": "A · FLAIR",
@@ -968,14 +979,6 @@ export const compareCases = {
         "label": "B · T2",
         "note": "Поражение мозолистого тела; в валике DWI↑ и ADC↓.",
         "seq": "t2",
-        "plane": "unknown"
-      },
-      {
-        "index": 2,
-        "file": "neuro291/PMC7192808-F5-2.jpg",
-        "label": "C · DWI",
-        "note": "Поражение мозолистого тела; в валике DWI↑ и ADC↓.",
-        "seq": "dwi",
         "plane": "unknown"
       },
       {
@@ -1023,6 +1026,14 @@ export const compareCases = {
     "licenseURL": "",
     "panels": [
       {
+        "index": 3,
+        "file": "neuro291/PMC4433303-f02-3.jpg",
+        "label": "D · T1 аксиально",
+        "note": "Спонтанный высокий T1-сигнал в глубоких ядрах.",
+        "seq": "t1unknown",
+        "plane": "ax"
+      },
+      {
         "index": 0,
         "file": "neuro291/PMC4433303-f02-0.jpg",
         "label": "A · T1 сагиттально",
@@ -1042,14 +1053,6 @@ export const compareCases = {
         "index": 2,
         "file": "neuro291/PMC4433303-f02-2.jpg",
         "label": "C · T1 аксиально",
-        "note": "Спонтанный высокий T1-сигнал в глубоких ядрах.",
-        "seq": "t1unknown",
-        "plane": "ax"
-      },
-      {
-        "index": 3,
-        "file": "neuro291/PMC4433303-f02-3.jpg",
-        "label": "D · T1 аксиально",
         "note": "Спонтанный высокий T1-сигнал в глубоких ядрах.",
         "seq": "t1unknown",
         "plane": "ax"
@@ -1121,6 +1124,14 @@ export const compareCases = {
     "licenseURL": "",
     "panels": [
       {
+        "index": 3,
+        "file": "neuro291/PMC4433303-f01-3.jpg",
+        "label": "D · T1 после контраста",
+        "note": "Паравентрикулярные и периакведуктальные изменения; усиление мамиллярных тел.",
+        "seq": "t1post",
+        "plane": "unknown"
+      },
+      {
         "index": 0,
         "file": "neuro291/PMC4433303-f01-0.jpg",
         "label": "A · корональная FLAIR",
@@ -1143,14 +1154,6 @@ export const compareCases = {
         "note": "Паравентрикулярные и периакведуктальные изменения; усиление мамиллярных тел.",
         "seq": "t2",
         "plane": "ax"
-      },
-      {
-        "index": 3,
-        "file": "neuro291/PMC4433303-f01-3.jpg",
-        "label": "D · T1 после контраста",
-        "note": "Паравентрикулярные и периакведуктальные изменения; усиление мамиллярных тел.",
-        "seq": "t1post",
-        "plane": "unknown"
       }
     ]
   },
@@ -1166,6 +1169,14 @@ export const compareCases = {
     "license": "CC BY 4.0",
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
+      {
+        "index": 4,
+        "file": "neuro304/pa-midbrain-4.jpg",
+        "label": "E · аксиальная T1 после контраста",
+        "note": "Неоднородное усиление. Фокальный экзофитный узел не равнозначен диффузной срединной глиоме.",
+        "seq": "t1post",
+        "plane": "ax"
+      },
       {
         "index": 0,
         "file": "neuro304/pa-midbrain-0.jpg",
@@ -1197,14 +1208,6 @@ export const compareCases = {
         "note": "Нет яркого сигнала на DWI; без карты ADC — измеряемого коэффициента диффузии — не делать самостоятельный вывод о рестрикции.",
         "seq": "dwi",
         "plane": "unknown"
-      },
-      {
-        "index": 4,
-        "file": "neuro304/pa-midbrain-4.jpg",
-        "label": "E · аксиальная T1 после контраста",
-        "note": "Неоднородное усиление. Фокальный экзофитный узел не равнозначен диффузной срединной глиоме.",
-        "seq": "t1post",
-        "plane": "ax"
       }
     ]
   },
@@ -1347,6 +1350,22 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
+        "index": 3,
+        "file": "neuro301/pa-cerebellum-3.jpg",
+        "label": "D · аксиальная T1 после контраста",
+        "note": "Яркое усиление узла само по себе не означает высокую степень злокачественности.",
+        "seq": "t1post",
+        "plane": "ax"
+      },
+      {
+        "index": 2,
+        "file": "neuro301/pa-cerebellum-2.jpg",
+        "label": "C · ADC — измеряемый коэффициент диффузии",
+        "note": "Повышенная диффузия в узле не исключает опухоль.",
+        "seq": "adc",
+        "plane": "unknown"
+      },
+      {
         "index": 0,
         "file": "neuro301/pa-cerebellum-0.jpg",
         "label": "A · аксиальная T1",
@@ -1360,22 +1379,6 @@ export const compareCases = {
         "label": "B · аксиальная T2",
         "note": "Высокий T2-сигнал; оценить компрессию IV желудочка.",
         "seq": "t2",
-        "plane": "ax"
-      },
-      {
-        "index": 2,
-        "file": "neuro301/pa-cerebellum-2.jpg",
-        "label": "C · ADC — измеряемый коэффициент диффузии",
-        "note": "Повышенная диффузия в узле не исключает опухоль.",
-        "seq": "adc",
-        "plane": "unknown"
-      },
-      {
-        "index": 3,
-        "file": "neuro301/pa-cerebellum-3.jpg",
-        "label": "D · аксиальная T1 после контраста",
-        "note": "Яркое усиление узла само по себе не означает высокую степень злокачественности.",
-        "seq": "t1post",
         "plane": "ax"
       }
     ]
@@ -1393,6 +1396,22 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
+        "index": 3,
+        "file": "neuro301/hb-3.jpg",
+        "label": "D · аксиальная T1 после контраста",
+        "note": "Интенсивное усиление солидной ткани; форма узла бывает нерегулярной.",
+        "seq": "t1post",
+        "plane": "ax"
+      },
+      {
+        "index": 2,
+        "file": "neuro301/hb-2.jpg",
+        "label": "C · ADC — измеряемый коэффициент диффузии",
+        "note": "В источнике нет ограничения диффузии; сравнивать с солидным узлом пилоцитарной астроцитомы.",
+        "seq": "adc",
+        "plane": "unknown"
+      },
+      {
         "index": 0,
         "file": "neuro301/hb-0.jpg",
         "label": "A · аксиальная T1",
@@ -1406,44 +1425,6 @@ export const compareCases = {
         "label": "B · аксиальная T2",
         "note": "Сосудистые структуры с выпадением сигнала поддерживают гиперваскулярность.",
         "seq": "t2",
-        "plane": "ax"
-      },
-      {
-        "index": 2,
-        "file": "neuro301/hb-2.jpg",
-        "label": "C · ADC — измеряемый коэффициент диффузии",
-        "note": "В источнике нет ограничения диффузии; сравнивать с солидным узлом пилоцитарной астроцитомы.",
-        "seq": "adc",
-        "plane": "unknown"
-      },
-      {
-        "index": 3,
-        "file": "neuro301/hb-3.jpg",
-        "label": "D · аксиальная T1 после контраста",
-        "note": "Интенсивное усиление солидной ткани; форма узла бывает нерегулярной.",
-        "seq": "t1post",
-        "plane": "ax"
-      }
-    ]
-  },
-  "brain-metastases/met-2-00": {
-    "title": "Метастаз рака эндометрия в мозжечке до контраста.",
-    "page": "brain-metastases",
-    "id": "met-2-00",
-    "condition": "single",
-    "phase": "До лечения · серия опубликованного случая",
-    "note": "Метастаз рака эндометрия в мозжечке до контраста.",
-    "authors": "Fink et al.",
-    "source": "https://doi.org/10.4103/2152-7806.111298",
-    "license": "CC BY-NC-SA 3.0",
-    "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
-    "panels": [
-      {
-        "index": 0,
-        "file": "neuro290/met-2-00.png",
-        "label": "AX T1",
-        "note": "Метастаз рака эндометрия в мозжечке до контраста.",
-        "seq": "t1unknown",
         "plane": "ax"
       }
     ]
@@ -1461,12 +1442,12 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro302/cn-0.jpg",
-        "label": "A · аксиальная T1 до контраста",
-        "note": "Внутрижелудочковое дольчатое образование. Определить связь с прозрачной перегородкой и отверстиями Монро.",
-        "seq": "t1pre",
-        "plane": "ax"
+        "index": 5,
+        "file": "neuro302/cn-5.jpg",
+        "label": "B · ADC — измеряемый коэффициент диффузии",
+        "note": "Снижение сигнала солидной ткани подтверждает рестрикцию в примере. Это не специфический критерий нейроцитомы.",
+        "seq": "adc",
+        "plane": "unknown"
       },
       {
         "index": 1,
@@ -1474,6 +1455,14 @@ export const compareCases = {
         "label": "B · аксиальная T1 после контраста",
         "note": "Неоднородное усиление солидной ткани. Яркость усиления не определяет степень или Ki-67.",
         "seq": "t1post",
+        "plane": "ax"
+      },
+      {
+        "index": 0,
+        "file": "neuro302/cn-0.jpg",
+        "label": "A · аксиальная T1 до контраста",
+        "note": "Внутрижелудочковое дольчатое образование. Определить связь с прозрачной перегородкой и отверстиями Монро.",
+        "seq": "t1pre",
         "plane": "ax"
       },
       {
@@ -1498,14 +1487,6 @@ export const compareCases = {
         "label": "A · DWI — диффузионно-взвешенное изображение",
         "note": "Высокий сигнал в солидном компоненте сопоставить с ADC того же участка.",
         "seq": "dwi",
-        "plane": "unknown"
-      },
-      {
-        "index": 5,
-        "file": "neuro302/cn-5.jpg",
-        "label": "B · ADC — измеряемый коэффициент диффузии",
-        "note": "Снижение сигнала солидной ткани подтверждает рестрикцию в примере. Это не специфический критерий нейроцитомы.",
-        "seq": "adc",
         "plane": "unknown"
       },
       {
@@ -1569,6 +1550,14 @@ export const compareCases = {
     "licenseURL": "http://creativecommons.org/licenses/by-nc-sa/4.0",
     "panels": [
       {
+        "index": 2,
+        "file": "neuro-expansion/iv-met-2.jpg",
+        "label": "T1 после контраста · сагиттально",
+        "note": "",
+        "seq": "t1post",
+        "plane": "sag"
+      },
+      {
         "index": 0,
         "file": "neuro-expansion/iv-met-0.jpg",
         "label": "T1 после контраста · аксиально",
@@ -1583,14 +1572,6 @@ export const compareCases = {
         "note": "",
         "seq": "t1post",
         "plane": "cor"
-      },
-      {
-        "index": 2,
-        "file": "neuro-expansion/iv-met-2.jpg",
-        "label": "T1 после контраста · сагиттально",
-        "note": "",
-        "seq": "t1post",
-        "plane": "sag"
       },
       {
         "index": 3,
@@ -1795,22 +1776,6 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro301/ep-pfb-0.jpg",
-        "label": "A · аксиальная T1",
-        "note": "Центр у правого отверстия Люшка; важен путь роста, а не только размер.",
-        "seq": "t1unknown",
-        "plane": "ax"
-      },
-      {
-        "index": 1,
-        "file": "neuro301/ep-pfb-1.jpg",
-        "label": "B · аксиальная T2",
-        "note": "Солидные и кистозные участки; оценить продолговатый мозг.",
-        "seq": "t2",
-        "plane": "ax"
-      },
-      {
         "index": 2,
         "file": "neuro301/ep-pfb-2.jpg",
         "label": "C · аксиальная T1 после контраста",
@@ -1825,6 +1790,22 @@ export const compareCases = {
         "note": "Продолжение через большое затылочное отверстие до C3; компрессия ствола и обструктивная гидроцефалия.",
         "seq": "t1post",
         "plane": "sag"
+      },
+      {
+        "index": 0,
+        "file": "neuro301/ep-pfb-0.jpg",
+        "label": "A · аксиальная T1",
+        "note": "Центр у правого отверстия Люшка; важен путь роста, а не только размер.",
+        "seq": "t1unknown",
+        "plane": "ax"
+      },
+      {
+        "index": 1,
+        "file": "neuro301/ep-pfb-1.jpg",
+        "label": "B · аксиальная T2",
+        "note": "Солидные и кистозные участки; оценить продолговатый мозг.",
+        "seq": "t2",
+        "plane": "ax"
       }
     ]
   },
@@ -1841,20 +1822,28 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro306-panels/pediatric-009-0.jpg",
-        "label": "A · SAG T2",
-        "note": "Неоднородная опухоль IV желудочка с выходом через Люшка; в исходном случае ADC повышен относительно окружающей ткани.",
-        "seq": "t2",
-        "plane": "sag"
-      },
-      {
         "index": 1,
         "file": "neuro306-panels/pediatric-009-1.jpg",
         "label": "B · AX T2",
         "note": "Неоднородная опухоль IV желудочка с выходом через Люшка; в исходном случае ADC повышен относительно окружающей ткани.",
         "seq": "t2",
         "plane": "ax"
+      },
+      {
+        "index": 5,
+        "file": "neuro306-panels/pediatric-009-5.jpg",
+        "label": "F · ADC",
+        "note": "Неоднородная опухоль IV желудочка с выходом через Люшка; в исходном случае ADC повышен относительно окружающей ткани.",
+        "seq": "adc",
+        "plane": "unknown"
+      },
+      {
+        "index": 0,
+        "file": "neuro306-panels/pediatric-009-0.jpg",
+        "label": "A · SAG T2",
+        "note": "Неоднородная опухоль IV желудочка с выходом через Люшка; в исходном случае ADC повышен относительно окружающей ткани.",
+        "seq": "t2",
+        "plane": "sag"
       },
       {
         "index": 2,
@@ -1878,14 +1867,6 @@ export const compareCases = {
         "label": "E · DWI",
         "note": "Неоднородная опухоль IV желудочка с выходом через Люшка; в исходном случае ADC повышен относительно окружающей ткани.",
         "seq": "dwi",
-        "plane": "unknown"
-      },
-      {
-        "index": 5,
-        "file": "neuro306-panels/pediatric-009-5.jpg",
-        "label": "F · ADC",
-        "note": "Неоднородная опухоль IV желудочка с выходом через Люшка; в исходном случае ADC повышен относительно окружающей ткани.",
-        "seq": "adc",
         "plane": "unknown"
       }
     ]
@@ -2011,6 +1992,14 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
+        "index": 2,
+        "file": "neuro306-panels/pediatric-012-2.jpg",
+        "label": "C · SAG T1 после Gd",
+        "note": "В исходном случае герминогенной опухоли — пинеальный узел с гидроцефалией и второй очаг в области ножки. КТ показывает кальцинат.",
+        "seq": "t1post",
+        "plane": "sag"
+      },
+      {
         "index": 0,
         "file": "neuro306-panels/pediatric-012-0.jpg",
         "label": "A · AX T2",
@@ -2025,14 +2014,6 @@ export const compareCases = {
         "note": "В исходном случае герминогенной опухоли — пинеальный узел с гидроцефалией и второй очаг в области ножки. КТ показывает кальцинат.",
         "seq": "t2",
         "plane": "cor"
-      },
-      {
-        "index": 2,
-        "file": "neuro306-panels/pediatric-012-2.jpg",
-        "label": "C · SAG T1 после Gd",
-        "note": "В исходном случае герминогенной опухоли — пинеальный узел с гидроцефалией и второй очаг в области ножки. КТ показывает кальцинат.",
-        "seq": "t1post",
-        "plane": "sag"
       }
     ]
   },
@@ -2079,6 +2060,14 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by-nc/2.0/",
     "panels": [
       {
+        "index": 2,
+        "file": "neuro-expansion/pptid-2.jpg",
+        "label": "T1 после контраста · сагиттально",
+        "note": "",
+        "seq": "t1post",
+        "plane": "sag"
+      },
+      {
         "index": 0,
         "file": "neuro-expansion/pptid-0.jpg",
         "label": "T2 · аксиально",
@@ -2092,14 +2081,6 @@ export const compareCases = {
         "label": "T2 · сагиттально",
         "note": "",
         "seq": "t2",
-        "plane": "sag"
-      },
-      {
-        "index": 2,
-        "file": "neuro-expansion/pptid-2.jpg",
-        "label": "T1 после контраста · сагиттально",
-        "note": "",
-        "seq": "t1post",
         "plane": "sag"
       }
     ]
@@ -2117,19 +2098,19 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by-nc/2.0/",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro-expansion/import-pineal-parenchymal-0.jpg",
-        "label": "a · T2 аксиально",
-        "note": "Низкий–промежуточный сигнал образования.",
-        "seq": "t2",
-        "plane": "ax"
-      },
-      {
         "index": 1,
         "file": "neuro-expansion/import-pineal-parenchymal-1.jpg",
         "label": "b · T1 после контраста, аксиально",
         "note": "Усиление ткани.",
         "seq": "t1post",
+        "plane": "ax"
+      },
+      {
+        "index": 0,
+        "file": "neuro-expansion/import-pineal-parenchymal-0.jpg",
+        "label": "a · T2 аксиально",
+        "note": "Низкий–промежуточный сигнал образования.",
+        "seq": "t2",
         "plane": "ax"
       },
       {
@@ -2139,52 +2120,6 @@ export const compareCases = {
         "note": "Пинеальная масса.",
         "seq": "t1post",
         "plane": "sag"
-      }
-    ]
-  },
-  "sellar/exp34-pitnet-macro": {
-    "title": "PitNET · макроаденома с супраселлярным распространением",
-    "page": "sellar",
-    "id": "exp34-pitnet-macro",
-    "condition": "pitnet",
-    "phase": "",
-    "note": "Связь с гипофизом и отношение к хиазме. Диагноз приведён по ткани в публикации.",
-    "authors": "Ugga Lorenzo, Franca Raduan Ahmed, Scaravilli Alessandra et al. · 2023",
-    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10033642/",
-    "license": "CC BY 4.0",
-    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
-    "panels": [
-      {
-        "index": 0,
-        "file": "neuro-expansion/pitnet-macro-0.jpg",
-        "label": "T2 · сагиттально",
-        "note": "",
-        "seq": "t2",
-        "plane": "sag"
-      },
-      {
-        "index": 1,
-        "file": "neuro-expansion/pitnet-macro-1.jpg",
-        "label": "T1 после контраста · сагиттально",
-        "note": "",
-        "seq": "t1post",
-        "plane": "sag"
-      },
-      {
-        "index": 2,
-        "file": "neuro-expansion/pitnet-macro-2.jpg",
-        "label": "T2 · коронально",
-        "note": "",
-        "seq": "t2",
-        "plane": "cor"
-      },
-      {
-        "index": 3,
-        "file": "neuro-expansion/pitnet-macro-3.jpg",
-        "label": "T1 после контраста · коронально",
-        "note": "",
-        "seq": "t1post",
-        "plane": "cor"
       }
     ]
   },
@@ -2201,19 +2136,19 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro-expansion/pitnet-micro-0.jpg",
-        "label": "T2 · коронально",
-        "note": "",
-        "seq": "t2",
-        "plane": "cor"
-      },
-      {
         "index": 1,
         "file": "neuro-expansion/pitnet-micro-1.jpg",
         "label": "T1 после контраста · коронально",
         "note": "",
         "seq": "t1post",
+        "plane": "cor"
+      },
+      {
+        "index": 0,
+        "file": "neuro-expansion/pitnet-micro-0.jpg",
+        "label": "T2 · коронально",
+        "note": "",
+        "seq": "t2",
         "plane": "cor"
       }
     ]
@@ -2277,6 +2212,14 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
+        "index": 2,
+        "file": "neuro301/pcp-2.jpg",
+        "label": "C · сагиттальная T1 после контраста",
+        "note": "Выраженное относительно однородное усиление; тип подтверждён после операции.",
+        "seq": "t1post",
+        "plane": "sag"
+      },
+      {
         "index": 0,
         "file": "neuro301/pcp-0.jpg",
         "label": "A · сагиттальная T1",
@@ -2290,14 +2233,6 @@ export const compareCases = {
         "label": "B · сагиттальная T2",
         "note": "Преимущественно солидная ткань с небольшими кистозными участками.",
         "seq": "t2",
-        "plane": "sag"
-      },
-      {
-        "index": 2,
-        "file": "neuro301/pcp-2.jpg",
-        "label": "C · сагиттальная T1 после контраста",
-        "note": "Выраженное относительно однородное усиление; тип подтверждён после операции.",
-        "seq": "t1post",
         "plane": "sag"
       }
     ]
@@ -2315,6 +2250,14 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
+        "index": 2,
+        "file": "neuro-expansion/hypophysitis-pattern-2.jpg",
+        "label": "T1 после контраста · сагиттально",
+        "note": "",
+        "seq": "t1post",
+        "plane": "sag"
+      },
+      {
         "index": 0,
         "file": "neuro-expansion/hypophysitis-pattern-0.jpg",
         "label": "T2 · сагиттально",
@@ -2328,14 +2271,6 @@ export const compareCases = {
         "label": "T1 до контраста · сагиттально",
         "note": "",
         "seq": "t1pre",
-        "plane": "sag"
-      },
-      {
-        "index": 2,
-        "file": "neuro-expansion/hypophysitis-pattern-2.jpg",
-        "label": "T1 после контраста · сагиттально",
-        "note": "",
-        "seq": "t1post",
         "plane": "sag"
       }
     ]
@@ -2353,6 +2288,14 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
+        "index": 2,
+        "file": "neuro-expansion/stalk-sarcoid-2.jpg",
+        "label": "T1 после контраста · коронально",
+        "note": "",
+        "seq": "t1post",
+        "plane": "cor"
+      },
+      {
         "index": 0,
         "file": "neuro-expansion/stalk-sarcoid-0.jpg",
         "label": "T1 до контраста · сагиттально",
@@ -2367,14 +2310,6 @@ export const compareCases = {
         "note": "",
         "seq": "t1post",
         "plane": "sag"
-      },
-      {
-        "index": 2,
-        "file": "neuro-expansion/stalk-sarcoid-2.jpg",
-        "label": "T1 после контраста · коронально",
-        "note": "",
-        "seq": "t1post",
-        "plane": "cor"
       }
     ]
   },
@@ -2391,20 +2326,20 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro-expansion/hypophysitis-tissue-0.jpg",
-        "label": "T1 после контраста · сагиттально",
-        "note": "",
-        "seq": "t1post",
-        "plane": "sag"
-      },
-      {
         "index": 1,
         "file": "neuro-expansion/hypophysitis-tissue-1.jpg",
         "label": "T1 после контраста · коронально",
         "note": "",
         "seq": "t1post",
         "plane": "cor"
+      },
+      {
+        "index": 0,
+        "file": "neuro-expansion/hypophysitis-tissue-0.jpg",
+        "label": "T1 после контраста · сагиттально",
+        "note": "",
+        "seq": "t1post",
+        "plane": "sag"
       }
     ]
   },
@@ -2459,12 +2394,12 @@ export const compareCases = {
     "licenseURL": "",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro-completion/apoplexy-acute-0.jpg",
-        "label": "T1 до контраста · аксиально",
+        "index": 4,
+        "file": "neuro-completion/apoplexy-acute-4.jpg",
+        "label": "T2 · коронально",
         "note": "",
-        "seq": "t1pre",
-        "plane": "ax"
+        "seq": "t2",
+        "plane": "cor"
       },
       {
         "index": 1,
@@ -2481,22 +2416,6 @@ export const compareCases = {
         "note": "",
         "seq": "t1pre",
         "plane": "sag"
-      },
-      {
-        "index": 3,
-        "file": "neuro-completion/apoplexy-acute-3.jpg",
-        "label": "T2 · аксиально",
-        "note": "",
-        "seq": "t2",
-        "plane": "ax"
-      },
-      {
-        "index": 4,
-        "file": "neuro-completion/apoplexy-acute-4.jpg",
-        "label": "T2 · коронально",
-        "note": "",
-        "seq": "t2",
-        "plane": "cor"
       },
       {
         "index": 5,
@@ -2521,14 +2440,6 @@ export const compareCases = {
     "licenseURL": "",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro-completion/apoplexy-subacute-0.jpg",
-        "label": "T2 · коронально",
-        "note": "",
-        "seq": "t2",
-        "plane": "cor"
-      },
-      {
         "index": 1,
         "file": "neuro-completion/apoplexy-subacute-1.jpg",
         "label": "T1 до контраста · коронально",
@@ -2542,6 +2453,14 @@ export const compareCases = {
         "label": "T1 после контраста · коронально",
         "note": "",
         "seq": "t1post",
+        "plane": "cor"
+      },
+      {
+        "index": 0,
+        "file": "neuro-completion/apoplexy-subacute-0.jpg",
+        "label": "T2 · коронально",
+        "note": "",
+        "seq": "t2",
         "plane": "cor"
       },
       {
@@ -2605,19 +2524,19 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by-nc/4.0/",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro-completion/meningitis-native.jpg",
-        "label": "FLAIR до контраста · аксиально",
-        "note": "",
-        "seq": "flairpre",
-        "plane": "ax"
-      },
-      {
         "index": 1,
         "file": "neuro-completion/meningitis-post.jpg",
         "label": "FLAIR после контраста · аксиально",
         "note": "",
         "seq": "flairpost",
+        "plane": "ax"
+      },
+      {
+        "index": 0,
+        "file": "neuro-completion/meningitis-native.jpg",
+        "label": "FLAIR до контраста · аксиально",
+        "note": "",
+        "seq": "flairpre",
         "plane": "ax"
       },
       {
@@ -2709,19 +2628,19 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro-expansion/import-dural-lymphoma-0.jpg",
-        "label": "a · T1 до контраста · аксиально",
-        "note": "",
-        "seq": "t1pre",
-        "plane": "ax"
-      },
-      {
         "index": 1,
         "file": "neuro-expansion/import-dural-lymphoma-1.jpg",
         "label": "b · T1 после контраста · аксиально",
         "note": "",
         "seq": "t1post",
+        "plane": "ax"
+      },
+      {
+        "index": 0,
+        "file": "neuro-expansion/import-dural-lymphoma-0.jpg",
+        "label": "a · T1 до контраста · аксиально",
+        "note": "",
+        "seq": "t1pre",
         "plane": "ax"
       },
       {
@@ -2983,6 +2902,14 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
+        "index": 2,
+        "file": "neuro304/pa-optic-2.jpg",
+        "label": "C · аксиальная T1 после контраста",
+        "note": "Усиление заднего экстраконального компонента.",
+        "seq": "t1post",
+        "plane": "ax"
+      },
+      {
         "index": 0,
         "file": "neuro304/pa-optic-0.jpg",
         "label": "A · аксиальная T2",
@@ -2997,14 +2924,6 @@ export const compareCases = {
         "note": "Сравнить увеличенный правый нерв с левым.",
         "seq": "stir",
         "plane": "cor"
-      },
-      {
-        "index": 2,
-        "file": "neuro304/pa-optic-2.jpg",
-        "label": "C · аксиальная T1 после контраста",
-        "note": "Усиление заднего экстраконального компонента.",
-        "seq": "t1post",
-        "plane": "ax"
       },
       {
         "index": 3,
@@ -3073,6 +2992,30 @@ export const compareCases = {
     "licenseURL": "",
     "panels": [
       {
+        "index": 5,
+        "file": "neuro299/cjd-real-5.jpg",
+        "label": "F · DWI · через два дня",
+        "note": "",
+        "seq": "dwi",
+        "plane": "unknown"
+      },
+      {
+        "index": 3,
+        "file": "neuro299/cjd-real-3.jpg",
+        "label": "D · DWI · через два дня",
+        "note": "",
+        "seq": "dwi",
+        "plane": "unknown"
+      },
+      {
+        "index": 4,
+        "file": "neuro299/cjd-real-4.jpg",
+        "label": "E · DWI · через два дня",
+        "note": "",
+        "seq": "dwi",
+        "plane": "unknown"
+      },
+      {
         "index": 0,
         "file": "neuro299/cjd-real-0.jpg",
         "label": "A · DWI · исходно",
@@ -3095,30 +3038,6 @@ export const compareCases = {
         "note": "",
         "seq": "dwi",
         "plane": "unknown"
-      },
-      {
-        "index": 3,
-        "file": "neuro299/cjd-real-3.jpg",
-        "label": "D · DWI · через два дня",
-        "note": "",
-        "seq": "dwi",
-        "plane": "unknown"
-      },
-      {
-        "index": 4,
-        "file": "neuro299/cjd-real-4.jpg",
-        "label": "E · DWI · через два дня",
-        "note": "",
-        "seq": "dwi",
-        "plane": "unknown"
-      },
-      {
-        "index": 5,
-        "file": "neuro299/cjd-real-5.jpg",
-        "label": "F · DWI · через два дня",
-        "note": "",
-        "seq": "dwi",
-        "plane": "unknown"
       }
     ]
   },
@@ -3134,6 +3053,14 @@ export const compareCases = {
     "license": "CC BY 4.0",
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
+      {
+        "index": 3,
+        "file": "neuro-expansion/subacute-infarct-3.jpg",
+        "label": "FLAIR после контраста · аксиально",
+        "note": "",
+        "seq": "flairpost",
+        "plane": "ax"
+      },
       {
         "index": 0,
         "file": "neuro-expansion/subacute-infarct-0.jpg",
@@ -3157,14 +3084,6 @@ export const compareCases = {
         "note": "",
         "seq": "t1post",
         "plane": "ax"
-      },
-      {
-        "index": 3,
-        "file": "neuro-expansion/subacute-infarct-3.jpg",
-        "label": "FLAIR после контраста · аксиально",
-        "note": "",
-        "seq": "flairpost",
-        "plane": "ax"
       }
     ]
   },
@@ -3181,17 +3100,17 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by-nc/3.0/",
     "panels": [
       {
-        "index": 0,
-        "file": "trauma312/JMDH-17-2921-g0002-1.png",
-        "label": "A · SWI",
+        "index": 1,
+        "file": "trauma312/JMDH-17-2921-g0002-2.png",
+        "label": "B · SWI",
         "note": "",
         "seq": "swi",
         "plane": "unknown"
       },
       {
-        "index": 1,
-        "file": "trauma312/JMDH-17-2921-g0002-2.png",
-        "label": "B · SWI",
+        "index": 0,
+        "file": "trauma312/JMDH-17-2921-g0002-1.png",
+        "label": "A · SWI",
         "note": "",
         "seq": "swi",
         "plane": "unknown"
@@ -3241,6 +3160,14 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by-nc/4.0/",
     "panels": [
       {
+        "index": 3,
+        "file": "neuro-expansion/cortical-cavernoma-3.jpg",
+        "label": "SWI · аксиально",
+        "note": "",
+        "seq": "swi",
+        "plane": "ax"
+      },
+      {
         "index": 0,
         "file": "neuro-expansion/cortical-cavernoma-0.jpg",
         "label": "T2 · аксиально",
@@ -3262,14 +3189,6 @@ export const compareCases = {
         "label": "FLAIR · аксиально",
         "note": "",
         "seq": "flair",
-        "plane": "ax"
-      },
-      {
-        "index": 3,
-        "file": "neuro-expansion/cortical-cavernoma-3.jpg",
-        "label": "SWI · аксиально",
-        "note": "",
-        "seq": "swi",
         "plane": "ax"
       }
     ]
@@ -3331,6 +3250,14 @@ export const compareCases = {
     "licenseURL": "",
     "panels": [
       {
+        "index": 5,
+        "file": "neuro-expansion/pvs-5.jpg",
+        "label": "T2 · аксиально",
+        "note": "",
+        "seq": "t2",
+        "plane": "ax"
+      },
+      {
         "index": 0,
         "file": "neuro-expansion/pvs-0.jpg",
         "label": "T1 до контраста · сагиттально",
@@ -3369,14 +3296,6 @@ export const compareCases = {
         "note": "",
         "seq": "t1post",
         "plane": "ax"
-      },
-      {
-        "index": 5,
-        "file": "neuro-expansion/pvs-5.jpg",
-        "label": "T2 · аксиально",
-        "note": "",
-        "seq": "t2",
-        "plane": "ax"
       }
     ]
   },
@@ -3393,19 +3312,19 @@ export const compareCases = {
     "licenseURL": "",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro291/PMC10411771-f1-0.jpg",
-        "label": "A · T2 · 2010",
-        "note": "Исходный T2/FLAIR mismatch; спустя 11 лет усиление и повышенный rCBV.",
-        "seq": "t2",
-        "plane": "unknown"
-      },
-      {
         "index": 1,
         "file": "neuro291/PMC10411771-f1-1.jpg",
         "label": "B · FLAIR · 2010",
         "note": "Исходный T2/FLAIR mismatch; спустя 11 лет усиление и повышенный rCBV.",
         "seq": "flair",
+        "plane": "unknown"
+      },
+      {
+        "index": 0,
+        "file": "neuro291/PMC10411771-f1-0.jpg",
+        "label": "A · T2 · 2010",
+        "note": "Исходный T2/FLAIR mismatch; спустя 11 лет усиление и повышенный rCBV.",
+        "seq": "t2",
         "plane": "unknown"
       },
       {
@@ -3565,19 +3484,19 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro-completion/balo-0.jpg",
-        "label": "PD/T2 · исходно",
-        "note": "",
-        "seq": "t2",
-        "plane": "unknown"
-      },
-      {
         "index": 1,
         "file": "neuro-completion/balo-1.jpg",
         "label": "FLAIR · исходно",
         "note": "",
         "seq": "flair",
+        "plane": "unknown"
+      },
+      {
+        "index": 0,
+        "file": "neuro-completion/balo-0.jpg",
+        "label": "PD/T2 · исходно",
+        "note": "",
+        "seq": "pdt2",
         "plane": "unknown"
       },
       {
@@ -3618,14 +3537,6 @@ export const compareCases = {
     "license": "CC BY 3.0",
     "licenseURL": "https://creativecommons.org/licenses/by/3.0/",
     "panels": [
-      {
-        "index": 0,
-        "file": "neuro-completion/adem-t1.jpg",
-        "label": "T1 · аксиально",
-        "note": "",
-        "seq": "t1unknown",
-        "plane": "ax"
-      },
       {
         "index": 1,
         "file": "neuro-completion/adem-t2-0.jpg",
@@ -3835,6 +3746,22 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by-nc/3.0/",
     "panels": [
       {
+        "index": 3,
+        "file": "trauma312/JMDH-17-2921-g0004-4.png",
+        "label": "D · FLAIR",
+        "note": "",
+        "seq": "flair",
+        "plane": "unknown"
+      },
+      {
+        "index": 2,
+        "file": "trauma312/JMDH-17-2921-g0004-3.png",
+        "label": "C · SWI",
+        "note": "",
+        "seq": "swi",
+        "plane": "unknown"
+      },
+      {
         "index": 0,
         "file": "trauma312/JMDH-17-2921-g0004-1.png",
         "label": "A · SWI",
@@ -3848,22 +3775,6 @@ export const compareCases = {
         "label": "B · SWI",
         "note": "",
         "seq": "swi",
-        "plane": "unknown"
-      },
-      {
-        "index": 2,
-        "file": "trauma312/JMDH-17-2921-g0004-3.png",
-        "label": "C · SWI",
-        "note": "",
-        "seq": "swi",
-        "plane": "unknown"
-      },
-      {
-        "index": 3,
-        "file": "trauma312/JMDH-17-2921-g0004-4.png",
-        "label": "D · FLAIR",
-        "note": "",
-        "seq": "flair",
         "plane": "unknown"
       },
       {
@@ -4085,6 +3996,14 @@ export const compareCases = {
     "licenseURL": "http://creativecommons.org/licenses/by-nc/3.0/",
     "panels": [
       {
+        "index": 3,
+        "file": "neuro-expansion/chordoid-3.jpg",
+        "label": "T1 после контраста · сагиттально",
+        "note": "",
+        "seq": "t1post",
+        "plane": "sag"
+      },
+      {
         "index": 0,
         "file": "neuro-expansion/chordoid-0.jpg",
         "label": "T1 до контраста · сагиттально",
@@ -4107,14 +4026,6 @@ export const compareCases = {
         "note": "",
         "seq": "swi",
         "plane": "ax"
-      },
-      {
-        "index": 3,
-        "file": "neuro-expansion/chordoid-3.jpg",
-        "label": "T1 после контраста · сагиттально",
-        "note": "",
-        "seq": "t1post",
-        "plane": "sag"
       },
       {
         "index": 4,
@@ -4147,6 +4058,14 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
+        "index": 2,
+        "file": "neuro-expansion/import-sega-2.jpg",
+        "label": "C · Корональная T1 после контраста",
+        "note": "Выраженное усиление; плоскость исправлена по изображению.",
+        "seq": "t1post",
+        "plane": "cor"
+      },
+      {
         "index": 0,
         "file": "neuro-expansion/import-sega-0.jpg",
         "label": "A · Аксиальная T2",
@@ -4161,14 +4080,6 @@ export const compareCases = {
         "note": "Сопоставьте субэпендимальный узел и корковые изменения.",
         "seq": "flair",
         "plane": "ax"
-      },
-      {
-        "index": 2,
-        "file": "neuro-expansion/import-sega-2.jpg",
-        "label": "C · Корональная T1 после контраста",
-        "note": "Выраженное усиление; плоскость исправлена по изображению.",
-        "seq": "t1post",
-        "plane": "cor"
       }
     ]
   },
@@ -4185,6 +4096,14 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by-nc/3.0/",
     "panels": [
       {
+        "index": 2,
+        "file": "neuro-expansion/import-plexus-2.jpg",
+        "label": "C · Корональная T1 после контраста",
+        "note": "Связь с боковым желудочком.",
+        "seq": "t1post",
+        "plane": "cor"
+      },
+      {
         "index": 0,
         "file": "neuro-expansion/import-plexus-0.jpg",
         "label": "A · Корональная T1",
@@ -4199,14 +4118,6 @@ export const compareCases = {
         "note": "Усиление солидной ткани.",
         "seq": "t1post",
         "plane": "ax"
-      },
-      {
-        "index": 2,
-        "file": "neuro-expansion/import-plexus-2.jpg",
-        "label": "C · Корональная T1 после контраста",
-        "note": "Связь с боковым желудочком.",
-        "seq": "t1post",
-        "plane": "cor"
       },
       {
         "index": 3,
@@ -4283,6 +4194,14 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by-nc/2.0/",
     "panels": [
       {
+        "index": 2,
+        "file": "neuro-expansion/pineoblastoma-2.jpg",
+        "label": "T1 после контраста · сагиттально",
+        "note": "",
+        "seq": "t1post",
+        "plane": "sag"
+      },
+      {
         "index": 0,
         "file": "neuro-expansion/pineoblastoma-0.jpg",
         "label": "T1 до контраста · сагиттально",
@@ -4297,14 +4216,6 @@ export const compareCases = {
         "note": "",
         "seq": "t2",
         "plane": "ax"
-      },
-      {
-        "index": 2,
-        "file": "neuro-expansion/pineoblastoma-2.jpg",
-        "label": "T1 после контраста · сагиттально",
-        "note": "",
-        "seq": "t1post",
-        "plane": "sag"
       },
       {
         "index": 3,
@@ -4389,19 +4300,19 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro-expansion/stalk-met-0.jpg",
-        "label": "T2 · сагиттально",
-        "note": "",
-        "seq": "t2",
-        "plane": "sag"
-      },
-      {
         "index": 1,
         "file": "neuro-expansion/stalk-met-1.jpg",
         "label": "T1 после контраста · сагиттально",
         "note": "",
         "seq": "t1post",
+        "plane": "sag"
+      },
+      {
+        "index": 0,
+        "file": "neuro-expansion/stalk-met-0.jpg",
+        "label": "T2 · сагиттально",
+        "note": "",
+        "seq": "t2",
         "plane": "sag"
       },
       {
@@ -4427,19 +4338,19 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro306-panels/pediatric-004a-0.jpg",
-        "label": "A · AX T2",
-        "note": "В исходном случае AT/RT — неоднородная опухоль ММУ с внутриканальным распространением и контралатеральным очагом в ВСП.",
-        "seq": "t2",
-        "plane": "ax"
-      },
-      {
         "index": 1,
         "file": "neuro306-panels/pediatric-004a-1.jpg",
         "label": "B · AX T1 после Gd",
         "note": "В исходном случае AT/RT — неоднородная опухоль ММУ с внутриканальным распространением и контралатеральным очагом в ВСП.",
         "seq": "t1post",
+        "plane": "ax"
+      },
+      {
+        "index": 0,
+        "file": "neuro306-panels/pediatric-004a-0.jpg",
+        "label": "A · AX T2",
+        "note": "В исходном случае AT/RT — неоднородная опухоль ММУ с внутриканальным распространением и контралатеральным очагом в ВСП.",
+        "seq": "t2",
         "plane": "ax"
       },
       {
@@ -4473,19 +4384,19 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro-expansion/import-sft-0.jpg",
-        "label": "a · T1 до контраста · аксиально",
-        "note": "",
-        "seq": "t1pre",
-        "plane": "ax"
-      },
-      {
         "index": 1,
         "file": "neuro-expansion/import-sft-1.jpg",
         "label": "b · T1 после контраста · аксиально",
         "note": "",
         "seq": "t1post",
+        "plane": "ax"
+      },
+      {
+        "index": 0,
+        "file": "neuro-expansion/import-sft-0.jpg",
+        "label": "a · T1 до контраста · аксиально",
+        "note": "",
+        "seq": "t1pre",
         "plane": "ax"
       },
       {
@@ -4739,20 +4650,28 @@ export const compareCases = {
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "panels": [
       {
-        "index": 0,
-        "file": "neuro302/aneurysm-0.jpg",
-        "label": "a · TOF-MRA — времяпролётная МР-ангиография",
-        "note": "Объёмная реконструкция показывает выпячивание. Для шейки и отходящей ветви нужны исходные срезы.",
-        "seq": "tof",
-        "plane": "unknown"
-      },
-      {
         "index": 1,
         "file": "neuro302/aneurysm-1.jpg",
         "label": "c · TOF · корональная реконструкция",
         "note": "На TOF связь выпячивания с устьем передней хориоидальной артерии неясна.",
         "seq": "tofcor",
         "plane": "cor"
+      },
+      {
+        "index": 4,
+        "file": "neuro302/aneurysm-4.jpg",
+        "label": "f · 3D-PD — трёхмерная протонно-плотностная МРТ",
+        "note": "В данном исследовательском протоколе ветвь и мешок лучше разделяются. Это не DSA и не стандартная TOF.",
+        "seq": "pd3d",
+        "plane": "unknown"
+      },
+      {
+        "index": 0,
+        "file": "neuro302/aneurysm-0.jpg",
+        "label": "a · TOF-MRA — времяпролётная МР-ангиография",
+        "note": "Объёмная реконструкция показывает выпячивание. Для шейки и отходящей ветви нужны исходные срезы.",
+        "seq": "tof",
+        "plane": "unknown"
       },
       {
         "index": 2,
@@ -4768,14 +4687,6 @@ export const compareCases = {
         "label": "e · TOF · соседний срез",
         "note": "Проекционное наложение мешает отделить шейку от ветви.",
         "seq": "tof",
-        "plane": "unknown"
-      },
-      {
-        "index": 4,
-        "file": "neuro302/aneurysm-4.jpg",
-        "label": "f · 3D-PD — трёхмерная протонно-плотностная МРТ",
-        "note": "В данном исследовательском протоколе ветвь и мешок лучше разделяются. Это не DSA и не стандартная TOF.",
-        "seq": "pd3d",
         "plane": "unknown"
       },
       {
@@ -4845,7 +4756,7 @@ export const compareCases = {
         "file": "neuro302/infundibulum-4.jpg",
         "label": "C · PD-MRA — протонно-плотностная МР-ангиография",
         "note": "Специальная МР-последовательность из исследовательской работы; не считать её обычной TOF.",
-        "seq": "pdmra",
+        "seq": "pdmravol",
         "plane": "unknown"
       },
       {
@@ -4853,7 +4764,7 @@ export const compareCases = {
         "file": "neuro302/infundibulum-5.jpg",
         "label": "C · PD-MRA · сагиттальная реконструкция",
         "note": "Ветвь выходит из вершины расширения, что поддерживает инфундибулум в этом подтверждённом случае. Если ветвь не видна, нельзя автоматически ставить аневризму.",
-        "seq": "pdmra",
+        "seq": "pdmrasag",
         "plane": "sag"
       }
     ]
@@ -5065,6 +4976,125 @@ export const compareCases = {
         "note": "SWI-признаки тромбоза глубоких вен/прямого синуса, T1-яркость прямого синуса; FLAIR-признак тромба латерального синуса на отдельной панели.",
         "seq": "swi",
         "plane": "ax"
+      }
+    ]
+  },
+  "sellar/pitnet-3": {
+    "title": "Нефункционирующая макроаденома · Knosp 4 по источнику",
+    "page": "sellar",
+    "id": "pitnet-3",
+    "condition": "knosp",
+    "phase": "",
+    "note": "",
+    "authors": "Celtikci et al., 2021",
+    "source": "https://doi.org/10.3389/fonc.2021.733838",
+    "license": "CC BY 4.0; кадрирование и русские пояснения добавлены MRIAtlas",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "panels": [
+      {
+        "index": 0,
+        "file": "neuro300/pitnet-3-0.jpg",
+        "label": "Корональная T1 после контраста · до операции",
+        "note": "Сопоставьте опухоль, хиазмальную область и кавернозные отделы ВСА. Степень справа и слева оценивать по полной серии.",
+        "seq": "t1post",
+        "plane": "cor"
+      }
+    ]
+  },
+  "brain-metastases/met-2-01": {
+    "title": "Кольцевидное усиление с масс-эффектом на IV желудочек.",
+    "page": "brain-metastases",
+    "id": "met-2-01",
+    "condition": "ventricle",
+    "phase": "До лечения · серия опубликованного случая",
+    "note": "Кольцевидное усиление с масс-эффектом на IV желудочек.",
+    "authors": "Fink et al.",
+    "source": "https://doi.org/10.4103/2152-7806.111298",
+    "license": "CC BY-NC-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "panels": [
+      {
+        "index": 0,
+        "file": "neuro290/met-2-01.png",
+        "label": "AX T1 +C",
+        "note": "Кольцевидное усиление с масс-эффектом на IV желудочек.",
+        "seq": "t1post",
+        "plane": "ax"
+      }
+    ]
+  },
+  "vascular-malformations/tel-02": {
+    "title": "Телеангиэктазия моста · AX T1 +C",
+    "page": "vascular-malformations",
+    "id": "tel-02",
+    "condition": "combined",
+    "phase": "Клинический пример · по публикации",
+    "note": "Парамедианный понтинный очаг с усилением и susceptibility-сигналом; диагноз по авторам.",
+    "authors": "Nicolosi et al.",
+    "source": "https://doi.org/10.1186/s13244-026-02209-4",
+    "license": "CC BY 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "panels": [
+      {
+        "index": 0,
+        "file": "neuro290/tel-02.png",
+        "label": "AX T1 +C",
+        "note": "Парамедианный понтинный очаг с усилением и susceptibility-сигналом; диагноз по авторам.",
+        "seq": "t1post",
+        "plane": "ax"
+      }
+    ]
+  },
+  "vascular-malformations/tel-11": {
+    "title": "Телеангиэктазия моста · AX SWI",
+    "page": "vascular-malformations",
+    "id": "tel-11",
+    "condition": "telangiectasia",
+    "phase": "Клинический пример · по публикации",
+    "note": "Парамедианный понтинный очаг с усилением и susceptibility-сигналом; диагноз по авторам.",
+    "authors": "Nicolosi et al.",
+    "source": "https://doi.org/10.1186/s13244-026-02209-4",
+    "license": "CC BY 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "panels": [
+      {
+        "index": 0,
+        "file": "neuro290/tel-11.png",
+        "label": "AX SWI",
+        "note": "Парамедианный понтинный очаг с усилением и susceptibility-сигналом; диагноз по авторам.",
+        "seq": "swi",
+        "plane": "ax"
+      }
+    ]
+  },
+  "nvc310/stage8-viii": {
+    "title": "VIII нерв · контакт с AICA на CISS и TOF",
+    "page": "nvc310",
+    "id": "stage8-viii",
+    "condition": "viii",
+    "phase": "",
+    "note": "Контакт в цистернальном сегменте правого VIII нерва; на TOF соответствующая петля передней нижней мозжечковой артерии (AICA).",
+    "authors": "Dieterich и Brandt, 2025, рис. 3A–B",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11814022/#Fig3",
+    "license": "CC BY 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "derivedSource": "brain-stage8-console.js",
+    "panels": [
+      {
+        "index": 0,
+        "file": "temporal-bone/viii-conflict-ciss.webp",
+        "label": "A · 3D CISS",
+        "note": "Контакт в цистернальном сегменте правого VIII нерва.",
+        "seq": "ciss",
+        "plane": "unknown"
+      },
+      {
+        "index": 1,
+        "file": "temporal-bone/viii-conflict-tof.webp",
+        "label": "B · TOF",
+        "note": "Соответствующая петля правой AICA.",
+        "seq": "tof",
+        "plane": "unknown"
       }
     ]
   }

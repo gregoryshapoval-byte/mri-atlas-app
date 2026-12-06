@@ -14,9 +14,13 @@ export function availableKeys(region){
 export function readCompare(raw,region){
  const allowed=availableKeys(region);return [...new Set((raw||'').split(',').filter(k=>allowed.has(k)))].slice(0,3);
 }
-export function sequenceChoices(cases){
+export function sequenceChoices(cases,preferred=[]){
  return Object.keys(sequenceLabels).map(seq=>({seq,count:cases.filter(c=>c.panels.some(p=>p.seq===seq)).length}))
- .filter(x=>x.count).sort((a,b)=>b.count-a.count);
+ .filter(x=>x.count).sort((a,b)=>b.count-a.count||(preferred.indexOf(a.seq)<0?999:preferred.indexOf(a.seq))-(preferred.indexOf(b.seq)<0?999:preferred.indexOf(b.seq)));
+}
+export function preferredSequenceOrder(patterns,features={}){
+ const by={enhance:['t1post','flairpost','t1postfs'],diff:['dwi','adc'],blood:['swi','swan','t2star'],flair:['flair','t2'],csf:['heavyt2','t2','flair'],mass:['t1post','t2','flair'],nerve:['ciss','fiesta','mrta'],vascular:['tofmip','tof','mra','cemrvsrc','cemrv'],atrophy:['t1pre','t1unknown'],t1:['t1pre','t1unknown']};
+ const out=[];if(features.diffusion)out.push(...by.diff);if(features.enhancement)out.push(...by.enhance);if(features.swan)out.push(...by.blood);for(const p of patterns||[])out.push(...(by[p]||[]));return [...new Set([...out,'t1post','t2','flair','dwi','adc','swi'])];
 }
 export function planeChoices(cases,seq){
  const planes=['ax','cor','sag','unknown'];return planes.map(plane=>({plane,count:cases.filter(c=>c.panels.some(p=>p.seq===seq&&p.plane===plane)).length})).filter(p=>p.count).sort((a,b)=>b.count-a.count);
@@ -70,7 +74,7 @@ async function appendExistingScheme(root,c){
  }catch(e){console.warn('Existing diagram unavailable',c.id,e)}
  return false;
 }
-export function installComparison({getRegion,getFeatures,matchCase,onChange}){
+export function installComparison({getRegion,getFeatures,getPatterns=()=>new Set(),matchCase,onChange}){
  let keys=[],currentSeq='',currentPlane='any',panelIndexes=new Map(),generation=0;
  const dialog=$('compare-dialog'),zoom=$('compare-zoom'),tray=$('compare-tray');
  function restore(raw){keys=readCompare(raw,getRegion());}
@@ -98,7 +102,7 @@ export function installComparison({getRegion,getFeatures,matchCase,onChange}){
  function selectedCases(){return keys.map(k=>compareCases[k]);}
  function openZoom(panel,c){$('compare-zoom-title').textContent=c.title;$('compare-zoom-image').src=panel.file;$('compare-zoom-image').alt=panel.label;$('compare-zoom-label').textContent=panel.label;zoom.showModal();}
  function renderSequence(){
-  const cases=selectedCases(),options=sequenceChoices(cases);
+  const cases=selectedCases(),options=sequenceChoices(cases,preferredSequenceOrder(getPatterns(),getFeatures()));
   if(!options.some(x=>x.seq===currentSeq))currentSeq=options[0]?.seq||'';
   const select=$('compare-sequence');select.replaceChildren(...options.map(x=>new Option(sequenceLabels[x.seq]+' · '+x.count+'/'+cases.length,x.seq)));
   select.value=currentSeq;
@@ -149,7 +153,7 @@ export function installComparison({getRegion,getFeatures,matchCase,onChange}){
   await Promise.all(cases.map(async(c,i)=>{const host=el('div',null,'compare-scheme');const ok=await appendExistingScheme(host,c);if(token!==generation)return;if(ok)cells[i].append(host);else cells[i].append(el('p','Встроенная схема не найдена. Откройте профильный разбор.','muted'));const row=rowFor(keys[i]);if(row){const a=el('a','Профильная схема / разбор →');a.href=row.url;cells[i].append(a);}}));
  }
  function open(){
-  if(keys.length<2)return;currentSeq=sequenceChoices(selectedCases())[0]?.seq||'';currentPlane='any';
+  if(keys.length<2)return;currentSeq=sequenceChoices(selectedCases(),preferredSequenceOrder(getPatterns(),getFeatures()))[0]?.seq||'';currentPlane='any';
   panelIndexes.clear();const known=planeChoices(selectedCases(),currentSeq).find(p=>p.plane!=='unknown'&&p.count===keys.length);if(known)currentPlane=known.plane;
   $('compare-schemes').open=false;$('compare-scheme-grid').replaceChildren();renderSequence();renderDifferences();renderProfiles();if(!dialog.open)dialog.showModal();
  }

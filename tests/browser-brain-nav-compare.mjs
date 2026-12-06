@@ -19,7 +19,7 @@ for(const width of [320,360,393,768]){
  await p.reload();assert.equal(await p.locator('[data-compare-key][aria-pressed=true]').count(),2);
  await p.locator('#normal a').first().click();await p.getByText('К подбору по локализации',{exact:false}).click();
  assert.equal(await p.locator('[data-compare-key][aria-pressed=true]').count(),2);
- await p.locator('[data-compare-key="brain-metastases/met-2-00"]').click();
+ await p.locator('[data-compare-key="brain-metastases/met-2-01"]').click();
  assert.equal(await p.locator('[data-compare-key][aria-pressed=true]').count(),3);
  await p.locator('#compare-open').click();assert.equal(await p.locator('#compare-images article').count(),3);
  await p.locator('#compare-sequence').selectOption('adc');assert.equal(await p.locator('#compare-images img').count(),2);assert.ok(await p.locator('#compare-images').getByText('Нет отдельно подписанной панели', {exact:false}).isVisible());
