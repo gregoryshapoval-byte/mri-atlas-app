@@ -348,7 +348,7 @@ export function withHeadMuscles(data,seriesList,applyQC=true){
   filters:{...data.filters,brain3dmri:[...data.filters.brain3dmri,...muscleGroups.map(g=>({...g,default:false})),...headMuscles.map(m=>({id:m.id,name:m.name,parent:m.group,default:false,color:muscleColor}))]}};
 }
 export function drawHeadMuscleFields(layer,frame,view,w,h){
- const fields=layer.data.headMuscleFields?.[frame.annotation];if(!fields||!layer.names||!layer.masks)return;
+ const fields=layer.data.headMuscleFields?.[frame.annotation];if(!fields||!layer.masks)return;
  const active=layer.active();
  for(const r of fields){
   if(!active.has(r.filter)||layer.hiddenStructures.has(r.structure)||!softTissueDetailVisible(r.filter,r.x,r.y,frame,active))continue;

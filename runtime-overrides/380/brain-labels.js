@@ -179,7 +179,7 @@ export class AnnotationLayer{
    }
   }
  }
- setMode(mode){this.fieldSelection=null;this.on=mode!=='off';this.names=mode==='labels';this.markers=mode!=='off';this.selected=null;this.syncSwitches();this.render()}
+ setMode(mode,showMasks){this.fieldSelection=null;this.on=mode!=='off';this.names=mode==='labels';this.markers=mode!=='off';if(this.data.masksInPoints&&this.on)this.masks=showMasks??true;this.selected=null;this.syncSwitches();this.render()}
  updateModeButtons(){if(this.segmentToggle)this.segmentToggle.setAttribute('aria-pressed',String(this.on&&this.masks&&this.active().has(4)));const mode=!this.on?'off':this.names?'labels':'points';for(const b of this.modeBar?.children||[])b.setAttribute('aria-pressed',String(b.dataset.mode===mode));this.v.el.dataset.labelMode=mode}
  slice(frame,series=this.v.series){return annotationSlice(this.data,series,frame)}
  filters(){return this.data.filters[this.v.series.module]||[]}
@@ -435,7 +435,7 @@ export class AnnotationLayer{
    if(part.show){
     const mode=document.createElement('div');mode.className='cranialNerveModes';
     const show=document.createElement('button');show.type='button';show.textContent=part.showLabel;show.onclick=()=>{this.selectMajorBrainSelection(part.show,true);this.controls.close()};
-    const dots=document.createElement('button');dots.type='button';dots.textContent='Только точки группы';dots.onclick=()=>{this.selectMajorBrainSelection(part.show,false);this.controls.close()};mode.append(show,dots);box.append(mode);
+    const dots=document.createElement('button');dots.type='button';dots.textContent='Только точки группы без полей';dots.onclick=()=>{this.selectMajorBrainSelection(part.show,false);this.controls.close()};mode.append(show,dots);box.append(mode);
    }
    if(part.id==='cerebellum'){
     const lobes=document.createElement('button');lobes.className='groupOpen';lobes.textContent='Только цветные поля долей';lobes.onclick=()=>{this.selectMajorBrainSelection([989,4219,4220,4221,4224],true);this.controls.close()};box.append(lobes);
@@ -462,8 +462,8 @@ export class AnnotationLayer{
    const revealNerves=()=>{const series=this.v.series,frame=series.frames[this.v.index],active=this.active();if(this.data.cranialNerveFields[frame.annotation]?.some(r=>active.has(r.filter)))return;const preferred={ax:100,cor:79,sag:17}[series.id];if(preferred!==undefined){const target=series.frames[preferred];if(target&&this.data.cranialNerveFields[target.annotation]?.some(r=>active.has(r.filter))){this.v.move(preferred);return;}}const available=series.frames.map((f,i)=>({i,found:this.data.cranialNerveFields[f.annotation]?.some(r=>active.has(r.filter))})).filter(x=>x.found).sort((a,b)=>Math.abs(a.i-this.v.index)-Math.abs(b.i-this.v.index));if(available.length)this.v.move(available[0].i);};
    const mode=document.createElement('div');mode.className='cranialNerveModes';
    for(const [name,kind] of [['Жёлтые поля + подписи','labels'],['Только точки хода','points']]){
-    const b=document.createElement('button');b.type='button';b.textContent=name;b.setAttribute('aria-pressed',String(this.on&&(kind==='labels'?this.names&&this.masks:!this.names&&this.markers)&&this.data.nerveFilterIds.some(id=>this.active().has(id))));
-    b.onclick=()=>{const active=this.active();const selected=this.data.nerveFilterIds.filter(id=>active.has(id));if(!selected.length)selectAllNerves();revealNerves();this.masks=true;this.setMode(kind);this.controls.close()};mode.append(b);
+    const b=document.createElement('button');b.type='button';b.textContent=name;b.setAttribute('aria-pressed',String(this.on&&(kind==='labels'?this.names&&this.masks:!this.names&&this.markers&&!this.masks)&&this.data.nerveFilterIds.some(id=>this.active().has(id))));
+    b.onclick=()=>{const active=this.active();const selected=this.data.nerveFilterIds.filter(id=>active.has(id));if(!selected.length)selectAllNerves();revealNerves();this.setMode(kind,kind==='labels');this.controls.close()};mode.append(b);
    }
    const all=document.createElement('button');all.className='groupOpen';all.textContent='Все нервы, ветви V, хиазма';all.onclick=()=>{selectAllNerves();revealNerves();this.masks=true;this.setMode('labels');this.controls.close()};
    const note=document.createElement('p');note.className='annotationHint';note.textContent='Жёлтые ориентиры с названиями сегментов: все исходные метки, в том числе внечерепные отделы. Хиазма и зрительные тракты — отдельно. Пунктир — ожидаемое положение, не точный контур. Сагиттальная исходная серия содержит одну половину головы; AX и COR — обе стороны.';
@@ -485,8 +485,8 @@ export class AnnotationLayer{
    };
    const mode=document.createElement('div');mode.className='cranialNerveModes headMuscleModes';
    for(const [name,kind] of [['Цветные поля + подписи','labels'],['Только точки мышц','points']]){
-    const b=document.createElement('button');b.type='button';b.textContent=name;b.setAttribute('aria-pressed',String(this.on&&(kind==='labels'?this.names&&this.masks:!this.names&&this.markers)&&this.data.headMuscleFilterIds.some(id=>this.active().has(id))));
-    b.onclick=()=>{enableMuscles(false);revealMuscles();this.masks=true;this.setMode(kind);this.controls.close()};mode.append(b);
+    const b=document.createElement('button');b.type='button';b.textContent=name;b.setAttribute('aria-pressed',String(this.on&&(kind==='labels'?this.names&&this.masks:!this.names&&this.markers&&!this.masks)&&this.data.headMuscleFilterIds.some(id=>this.active().has(id))));
+    b.onclick=()=>{enableMuscles(false);revealMuscles();this.setMode(kind,kind==='labels');this.controls.close()};mode.append(b);
    }
    const all=document.createElement('button');all.className='groupOpen';all.textContent='Все мышцы головы и основания';all.onclick=()=>{enableMuscles(true);revealMuscles(true);this.masks=true;this.setMode('labels');this.controls.close()};
    const note=document.createElement('p');note.className='annotationHint';note.textContent='Сиреневый цвет — область мышцы на нашей T1; ≈ — ориентировочная позиция. Мелкие мышцы, для которых границы не подтверждены, обозначены точками. Сверено с отдельным атласом лица и шеи. Сагиттальная серия односторонняя.';
@@ -494,7 +494,7 @@ export class AnnotationLayer{
   }
   if(category?.id==='head-soft-tissues'&&this.data.softTissueIds){
    const mode=document.createElement('div');mode.className='cranialNerveModes';
-   for(const [name,labels] of [['Цветные поля и подписи',true],['Только точки',false]]){
+   for(const [name,labels] of [['Цветные поля и подписи',true],['Только точки без полей',false]]){
     const button=document.createElement('button');button.type='button';button.textContent=name;button.onclick=()=>{const selected=[...softTissueIds].filter(id=>this.active().has(id));this.selectHeadSoftTissues(selected.length?selected:[...softTissueIds],labels);this.controls.close()};mode.append(button);
    }
    const all=document.createElement('button');all.className='groupOpen';all.textContent='Показать все мягкие ткани';all.onclick=()=>{this.selectHeadSoftTissues([...softTissueIds],true);const p={ax:128,cor:76,sag:50}[this.v.series.id];if(p!==undefined)this.v.move(p);this.controls.close()};
@@ -509,7 +509,7 @@ export class AnnotationLayer{
   }
   if(category?.id==='sellar-anatomy'&&this.data.sellarIds){
    const mode=document.createElement('div');mode.className='cranialNerveModes';
-   for(const [name,labels] of [['Цветные поля и подписи',true],['Только точки',false]]){
+   for(const [name,labels] of [['Цветные поля и подписи',true],['Только точки без полей',false]]){
     const button=document.createElement('button');button.type='button';button.textContent=name;button.onclick=()=>{const selected=[...sellarIds].filter(id=>this.active().has(id));this.selectSellar(selected.length?selected:[...sellarIds],labels);this.controls.close()};mode.append(button);
    }
    const all=document.createElement('button');all.className='groupOpen';all.textContent='Показать всю селлярную область';all.onclick=()=>{this.selectSellar([...sellarIds],true);const p={ax:89,cor:55,sag:2}[this.v.series.id];if(p!==undefined)this.v.move(p);this.controls.close()};
@@ -524,7 +524,7 @@ export class AnnotationLayer{
   }
   if(category?.id==='sinonasal'&&this.data.sinonasalIds){
    const mode=document.createElement('div');mode.className='cranialNerveModes';
-   for(const [name,labels] of [['Цветные поля и подписи',true],['Только точки',false]]){
+   for(const [name,labels] of [['Цветные поля и подписи',true],['Только точки без полей',false]]){
     const button=document.createElement('button');button.type='button';button.textContent=name;button.onclick=()=>{const selected=[...sinonasalIds].filter(id=>this.active().has(id));this.selectSinonasal(selected.length?selected:[...sinonasalIds],labels);this.controls.close()};mode.append(button);
    }
    const all=document.createElement('button');all.className='groupOpen';all.textContent='Показать все пазухи и полость носа';all.onclick=()=>{this.selectSinonasal([...sinonasalIds],true);const p={ax:108,cor:20,sag:9}[this.v.series.id];if(p!==undefined)this.v.move(p);this.controls.close()};
@@ -537,7 +537,7 @@ export class AnnotationLayer{
   }
   if(category?.id==='orbits'&&this.data.orbitalIds){
    const mode=document.createElement('div');mode.className='cranialNerveModes';
-   for(const [name,labels] of [['Цветные поля и подписи',true],['Только точки',false]]){
+   for(const [name,labels] of [['Цветные поля и подписи',true],['Только точки без полей',false]]){
     const button=document.createElement('button');button.type='button';button.textContent=name;button.onclick=()=>{const selected=[...orbitalIds].filter(id=>this.active().has(id));this.selectOrbits(selected.length?selected:[...orbitalIds],labels);this.controls.close()};mode.append(button);
    }
    const all=document.createElement('button');all.className='groupOpen';all.textContent='Все структуры орбит';all.onclick=()=>{this.selectOrbits([...orbitalIds],true);const p={ax:80,cor:24,sag:28}[this.v.series.id];if(p!==undefined)this.v.move(p);this.controls.close()};
@@ -551,7 +551,7 @@ export class AnnotationLayer{
   }
   if(category?.id==='skull-bones'&&this.data.skullBoneIds){
    const mode=document.createElement('div');mode.className='cranialNerveModes';
-   for(const [name,labels] of [['Цветные ориентиры и подписи',true],['Только точки',false]]){
+   for(const [name,labels] of [['Цветные ориентиры и подписи',true],['Только точки без полей',false]]){
     const button=document.createElement('button');button.type='button';button.textContent=name;button.onclick=()=>{const ids=[...boneIds].filter(id=>this.active().has(id));this.selectBones(ids.length?ids:[...boneIds],labels);this.controls.close()};mode.append(button);
    }
    const all=document.createElement('button');all.className='groupOpen';all.textContent='Все кости подробно';all.onclick=()=>{this.selectBones([...boneIds],true);this.controls.close()};
@@ -565,7 +565,7 @@ export class AnnotationLayer{
   }
   if(category?.id==='meninges'&&this.data.meningesIds){
    const mode=document.createElement('div');mode.className='cranialNerveModes';
-   for(const [name,labels] of [['Контуры и подписи',true],['Только точки',false]]){
+   for(const [name,labels] of [['Контуры и подписи',true],['Только точки без полей',false]]){
     const button=document.createElement('button');button.type='button';button.textContent=name;
     button.onclick=()=>{const ids=meningesRoots.filter(id=>this.active().has(id));this.selectMeninges(ids.length?ids:meningesRoots,labels);this.controls.close()};mode.append(button);
    }
@@ -843,7 +843,7 @@ export class AnnotationLayer{
   if(this.data.cranialNerveFields)drawCranialNerveFields(this,f,v,w,h);
   const pts=(a?.points||[]).filter(p=>{if(p.nerveTrajectory&&this.names)return false;if(p.structure===6340&&active.has(4917)&&p.filter!==4917)return false;if([6811,6813].includes(p.structure)&&active.has(4901)&&p.filter!==4901)return false;if(p.structure===6342&&active.has(4918)&&p.filter!==4918)return false;if((!active.has(p.filter) && !(active.has(1012)&&this.data.whiteMatterIds&&p.filter>=6886&&p.filter<=6899) && !(p.filter===1004 && this.data.arterialFields && active.has(p.structure))) || this.hiddenStructures.has(p.structure))return false;if(compare&&p.filter>=4600&&p.filter<4800&&!this.active().has(p.filter))return false;if(!boneDetailVisible(p,f,active)||!orbitPointVisible(p,f,active)||!sinonasalPointVisible(p,active,f)||!sellarPointVisible(p,active,f)||!softTissueDetailVisible(p.filter,p.x,p.y,f,active))return false;if(skullSpaceGroupFor(p.filter)&&!skullDetailVisible(p.filter,active,f,p.x,p.y))return false;if(compare&&p.structure!==this.selected&&!fieldPointVisible(p,f,fieldFilters,active))return false;if(p.filter===1011 && (p.atlasLabel?!this.masks:atlasLabels.has(p.structure)))return false;const key=p.structure+'|'+p.x+'|'+p.y;if(seen.has(key))return false;seen.add(key);return true}).map(p=>paintPoint(p.filter===1004 && this.data.arterialFields
    ? {...p,name:arterialPointName(p,f)} : p,this.filters())),visible=distinctReviewPoints(visiblePoints(pts,f,v,w,h),this.selected);
-  visible.push(...drawRegions(this.overlay,(a?.regions||[]).filter(r=>(r.lineMarker?this.markers:this.names&&this.masks)&&this.active().has(r.filter)&&!this.hiddenStructures.has(r.structure)),f,v,w,h,this.selected));
+  visible.push(...drawRegions(this.overlay,(a?.regions||[]).filter(r=>(r.lineMarker?this.markers:(this.names||this.data.masksInPoints)&&this.masks)&&this.active().has(r.filter)&&!this.hiddenStructures.has(r.structure)),f,v,w,h,this.selected));
   if(this.lastFrame!==f.annotation){this.lastFrame=f.annotation;this.labelPage=0;this.fieldSelection=null}
   this.textMeasure??=document.createElement('canvas').getContext('2d');this.textMeasure.font='12px sans-serif';
   const layout=screenLayout(wristLabels(this,visible),w,h,this.labelPage,this.selected,t=>this.textMeasure.measureText(t).width);this.labelPage=layout.page;this.totalPages=layout.pages;

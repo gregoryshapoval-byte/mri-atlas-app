@@ -82,7 +82,7 @@ try{
  assert.ok(await page.locator('polyline.cranialNerveField[data-structure="3490215"]').count());
  assert.ok(await page.locator('polyline.cranialNerveField[data-structure="3490216"]').count());
  await page.locator('.panel .labelModes [data-mode=points]').click();
- assert.equal(await fields.count(),0);
+ assert.ok(await fields.count(),'toolbar points hide text, not enabled nerve fields');
  assert.ok(await page.locator('.screenLabels g[data-structure="3490215"] circle').count()>2);
  await openNerves();
  await menu.getByRole('button',{name:'Жёлтые поля + подписи'}).click();

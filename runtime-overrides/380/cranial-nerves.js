@@ -225,7 +225,7 @@ export function withCranialNerves(data,seriesList){
 
 export function drawCranialNerveFields(layer,frame,view,w,h){
  const regions=layer.data.cranialNerveFields?.[frame.annotation];
- if(!regions||!layer.names||!layer.masks)return;
+ if(!regions||!layer.masks)return;
  const active=layer.active(),ns='http://www.w3.org/2000/svg';
  const sx=400/frame.width*Math.min(w/700,h/760)*view.zoom;
  for(const r of regions){
