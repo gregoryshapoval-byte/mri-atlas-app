@@ -706,6 +706,14 @@ export const regions=[
     "image": "menu-art/shoulder.webp",
     "items": [
       {
+        "title": "Диагностический навигатор",
+        "description": "Выбор нескольких МР-признаков · дифференциальный ряд · реальные снимки и переходы",
+        "url": "shoulder-navigator.html",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/shoulder-navigator.svg",
+        "contentKind": "clinical"
+      },
+      {
         "title": "МРТ плечевого сустава",
         "description": "230 кадров · T1 / PD-SPIR в трёх плоскостях",
         "url": "shoulder-mri.html",

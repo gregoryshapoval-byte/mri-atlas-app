@@ -1375,7 +1375,12 @@
     "shoulder-stage9/sugaya-ii.jpg",
     "shoulder-stage9/sugaya-iii.png",
     "shoulder-stage9/sugaya-iv.jpg",
-    "shoulder-stage9/sugaya-v.jpg"
+    "shoulder-stage9/sugaya-v.jpg",
+    "shoulder-navigator.html",
+    "shoulder-navigator.js",
+    "shoulder-navigator-data.js",
+    "shoulder-navigator.css",
+    "menu-thumbs/shoulder-navigator.svg"
   ],
   "generated": [
     "app-version-data.js",
@@ -2690,7 +2695,12 @@
     "shoulder-stage9/sugaya-ii.jpg",
     "shoulder-stage9/sugaya-iii.png",
     "shoulder-stage9/sugaya-iv.jpg",
-    "shoulder-stage9/sugaya-v.jpg"
+    "shoulder-stage9/sugaya-v.jpg",
+    "shoulder-navigator.html",
+    "shoulder-navigator.js",
+    "shoulder-navigator-data.js",
+    "shoulder-navigator.css",
+    "menu-thumbs/shoulder-navigator.svg"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
