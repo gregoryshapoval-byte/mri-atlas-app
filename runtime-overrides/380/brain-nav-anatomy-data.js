@@ -225,6 +225,13 @@ export const catalog = {
               "title": "Пери-иктальные изменения · динамика",
               "url": "epilepsy.html?stage8Compare=5&condition306=periictal&case306=periictal-evolution311&panel306=1#stage8-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "HSV: медиальная височная область",
+              "url": "brain-infections.html?case306=hsv-temporal#neuro306",
+              "type": "case",
+              "preview": "infect287/hsv-temporal.png",
+              "previewLabel": "AX FLAIR"
             }
           ]
         },
@@ -349,6 +356,27 @@ export const catalog = {
               "type": "case",
               "preview": "neuro290/met-1-01.png",
               "previewLabel": "AX T1 +C"
+            },
+            {
+              "title": "Пиогенный абсцесс: капсула",
+              "url": "brain-infections.html?case306=abscess-gd#neuro306",
+              "type": "case",
+              "preview": "infect287/abscess-gd.png",
+              "previewLabel": "AX T1 после Gd"
+            },
+            {
+              "title": "Токсоплазмоз: кольцевое усиление",
+              "url": "brain-infections.html?case306=toxo-gd#neuro306",
+              "type": "case",
+              "preview": "infect287/toxo-gd.png",
+              "previewLabel": "AX T1 после Gd"
+            },
+            {
+              "title": "Нейроцистицеркоз · одиночный очаг в динамике",
+              "url": "brain-infections.html?case306=completion-ncc#neuro306",
+              "type": "case",
+              "preview": "neuro-completion/ncc-ax.jpg",
+              "previewLabel": "МРТ · аксиально, исходно"
             }
           ]
         },
@@ -455,6 +483,41 @@ export const catalog = {
               "url": "demyelination.html?condition306=ms&case306=ms-pv&panel306=1#neuro306",
               "type": "case",
               "preview": "demy286/ms-pv.png",
+              "previewLabel": "AX FLAIR"
+            },
+            {
+              "title": "PVH 2",
+              "url": "small-vessel.html?case306=pvh2#neuro306",
+              "type": "case",
+              "preview": "neuro288/pvh2.png",
+              "previewLabel": "AX T2"
+            },
+            {
+              "title": "DWMH 2",
+              "url": "small-vessel.html?case306=dwmh2#neuro306",
+              "type": "case",
+              "preview": "neuro288/dwmh2.png",
+              "previewLabel": "AX T2"
+            },
+            {
+              "title": "CADASIL · височные полюса и наружные капсулы",
+              "url": "brain-clinical299.html?case306=cadasil#neuro306",
+              "type": "case",
+              "preview": "neuro299/cadasil-0.jpg",
+              "previewLabel": "a · FLAIR · передние височные отделы"
+            },
+            {
+              "title": "Отсроченная постгипоксическая лейкоэнцефалопатия · до и после ухудшения",
+              "url": "toxic-hypoxic.html?case306=dphl#neuro306",
+              "type": "case",
+              "preview": "neuro299/hie-0.jpg",
+              "previewLabel": "A · FLAIR · исходно"
+            },
+            {
+              "title": "ПМЛ: асимметричное поражение белого вещества",
+              "url": "brain-infections.html?case306=pml-flair#neuro306",
+              "type": "case",
+              "preview": "infect287/pml-flair.png",
               "previewLabel": "AX FLAIR"
             }
           ]
@@ -599,6 +662,13 @@ export const catalog = {
               "title": "Аксональное повреждение · мозолистое тело и ствол",
               "url": "brain-trauma.html?stage8Compare=4&condition306=tai&case306=PMC7192808-F5&panel306=1#stage8-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "Травматическое аксональное повреждение · пациент 48 лет",
+              "url": "brain-trauma.html?case306=PMC7192808-F5#neuro306",
+              "type": "case",
+              "preview": "neuro291/PMC7192808-F5-0.jpg",
+              "previewLabel": "A · FLAIR"
             }
           ]
         },
@@ -659,6 +729,13 @@ export const catalog = {
               "title": "Симметричные глубокие ядра: T1 и диффузия",
               "url": "toxic-hypoxic.html?stage8Compare=7&condition306=liver&case306=PMC4433303-f02&panel306=3#stage8-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "Хроническая печёночная энцефалопатия · пациентка 69 лет",
+              "url": "toxic-hypoxic.html?case306=PMC4433303-f02#neuro306",
+              "type": "case",
+              "preview": "neuro291/PMC4433303-f02-0.jpg",
+              "previewLabel": "A · T1 сагиттально"
             }
           ]
         },
@@ -686,6 +763,13 @@ export const catalog = {
               "title": "Микрокровоизлияния · сравнение локализаций",
               "url": "small-vessel.html?condition306=microbleeds&case306=cmb1&wmCompare=3#white-matter-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "Глубокие микрокровоизлияния",
+              "url": "small-vessel.html?case306=cmb1#neuro306",
+              "type": "case",
+              "preview": "neuro288/cmb1.png",
+              "previewLabel": "AX GRE T2*"
             }
           ]
         },
@@ -701,6 +785,18 @@ export const catalog = {
               "title": "Атипичный паркинсонизм · средний мозг и скорлупа",
               "url": "brain-clinical299.html?stage8Compare=3&condition306=parkinson&case306=psp&panel306=1#stage8-comparisons",
               "type": "compare"
+            }
+          ]
+        },
+        {
+          "pattern": "diff",
+          "entries": [
+            {
+              "title": "Интоксикация метанолом · пациентка 25 лет",
+              "url": "toxic-hypoxic.html?case306=PMC4433303-f04#neuro306",
+              "type": "case",
+              "preview": "neuro291/PMC4433303-f04-0.jpg",
+              "previewLabel": "A · анатомическая серия"
             }
           ]
         }
@@ -734,6 +830,13 @@ export const catalog = {
               "title": "Паттерн Вернике · FLAIR, T2 и усиление",
               "url": "toxic-hypoxic.html?stage8Compare=4&condition306=wernicke&case306=PMC4433303-f01&panel306=1#stage8-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "Энцефалопатия Вернике · пациентка 47 лет",
+              "url": "toxic-hypoxic.html?case306=PMC4433303-f01#neuro306",
+              "type": "case",
+              "preview": "neuro291/PMC4433303-f01-0.jpg",
+              "previewLabel": "A · корональная FLAIR"
             }
           ]
         },
@@ -756,6 +859,25 @@ export const catalog = {
               "title": "Микрокровоизлияния · сравнение локализаций",
               "url": "small-vessel.html?condition306=microbleeds&case306=cmb1&wmCompare=3#white-matter-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "Глубокие микрокровоизлияния",
+              "url": "small-vessel.html?case306=cmb1#neuro306",
+              "type": "case",
+              "preview": "neuro288/cmb1.png",
+              "previewLabel": "AX GRE T2*"
+            }
+          ]
+        },
+        {
+          "pattern": "enhance",
+          "entries": [
+            {
+              "title": "Энцефалопатия Вернике · пациентка 47 лет",
+              "url": "toxic-hypoxic.html?case306=PMC4433303-f01#neuro306",
+              "type": "case",
+              "preview": "neuro291/PMC4433303-f01-0.jpg",
+              "previewLabel": "A · корональная FLAIR"
             }
           ]
         }
@@ -796,6 +918,13 @@ export const catalog = {
               "title": "Атипичный паркинсонизм · средний мозг и скорлупа",
               "url": "brain-clinical299.html?stage8Compare=3&condition306=parkinson&case306=psp&panel306=1#stage8-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "PSP · атрофия среднего мозга",
+              "url": "brain-clinical299.html?case306=psp#neuro306",
+              "type": "case",
+              "preview": "neuro299/psp-0.jpg",
+              "previewLabel": "Сагиттальная T1 · симптом колибри"
             }
           ]
         },
@@ -839,6 +968,13 @@ export const catalog = {
               "title": "Осмотическая демиелинизация · мост",
               "url": "toxic-hypoxic.html?stage8Compare=5&condition306=ods&case306=PMC4433303-f03&panel306=1#stage8-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "Осмотическая демиелинизация · пациент 49 лет",
+              "url": "toxic-hypoxic.html?case306=PMC4433303-f03#neuro306",
+              "type": "case",
+              "preview": "neuro291/PMC4433303-f03-0.jpg",
+              "previewLabel": "A · аксиальная T2"
             }
           ]
         },
@@ -854,6 +990,13 @@ export const catalog = {
               "title": "Телеангиэктазия моста · T2, усиление и SWI",
               "url": "vascular-malformations.html?condition306=telangiectasia&case306=tel-00&panel306=1&vascularCompare=2#vascular-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "Телеангиэктазия моста · AX T2",
+              "url": "vascular-malformations.html?case306=tel-00#neuro306",
+              "type": "case",
+              "preview": "neuro290/tel-00.png",
+              "previewLabel": "AX T2"
             }
           ]
         },
@@ -869,6 +1012,13 @@ export const catalog = {
               "title": "Аксональное повреждение · мозолистое тело и ствол",
               "url": "brain-trauma.html?stage8Compare=4&condition306=tai&case306=PMC7192808-F5&panel306=1#stage8-comparisons",
               "type": "compare"
+            },
+            {
+              "title": "Телеангиэктазия моста · AX T2",
+              "url": "vascular-malformations.html?case306=tel-00#neuro306",
+              "type": "case",
+              "preview": "neuro290/tel-00.png",
+              "previewLabel": "AX T2"
             }
           ]
         },
@@ -1024,6 +1174,25 @@ export const catalog = {
               "type": "compare"
             }
           ]
+        },
+        {
+          "pattern": "diff",
+          "entries": [
+            {
+              "title": "Пилоцитарная астроцитома · киста с узлом",
+              "url": "pilocytic.html?case306=pa-cerebellum#neuro306",
+              "type": "case",
+              "preview": "neuro301/pa-cerebellum-0.jpg",
+              "previewLabel": "A · аксиальная T1"
+            },
+            {
+              "title": "Гемангиобластома · кистозно-солидный вариант",
+              "url": "hemangioblastoma.html?case306=hb#neuro306",
+              "type": "case",
+              "preview": "neuro301/hb-0.jpg",
+              "previewLabel": "A · аксиальная T1"
+            }
+          ]
         }
       ],
       "normal": {
@@ -1155,6 +1324,18 @@ export const catalog = {
               "type": "compare"
             }
           ]
+        },
+        {
+          "pattern": "diff",
+          "entries": [
+            {
+              "title": "Центральная нейроцитома · септальная связь и микрокисты",
+              "url": "neurocytoma.html?case306=cn#neuro306",
+              "type": "case",
+              "preview": "neuro302/cn-0.jpg",
+              "previewLabel": "A · аксиальная T1 до контраста"
+            }
+          ]
         }
       ],
       "normal": {
@@ -1223,6 +1404,18 @@ export const catalog = {
               "type": "case",
               "preview": "trauma312/JMDH-17-2921-g0008-1.png",
               "previewLabel": "A · FLAIR"
+            }
+          ]
+        },
+        {
+          "pattern": "diff",
+          "entries": [
+            {
+              "title": "Эпендимома: IV желудочек и выход через Люшка",
+              "url": "ependymal.html?case306=pediatric-ependymoma#neuro306",
+              "type": "case",
+              "preview": "neuro306-panels/pediatric-009-0.jpg",
+              "previewLabel": "A · SAG T2"
             }
           ]
         }
@@ -1368,6 +1561,13 @@ export const catalog = {
               "type": "case",
               "preview": "recovery305/knosp3a-0.jpg",
               "previewLabel": "A1 · корональная предоперационная МРТ"
+            },
+            {
+              "title": "Лимфоцитарный гипофизит · железа и воронка",
+              "url": "sellar.html?case306=exp34-hypophysitis-tissue#neuro306",
+              "type": "case",
+              "preview": "neuro-expansion/hypophysitis-tissue-0.jpg",
+              "previewLabel": "T1 после контраста · сагиттально"
             }
           ]
         },
