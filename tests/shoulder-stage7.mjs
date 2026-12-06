@@ -11,7 +11,7 @@ const sourcePoints=new Set([1601,1604,1605]);
 const paths=new Set();
 for(const f of ['shoulder-stage7.html','shoulder-stage7.js','shoulder-stage7-data.js','shoulder-stage7-schemes.js'])assert(manifest.overrides.includes(f)&&manifest.additions.includes(f));
 assert.equal(cases.length,19);assert.equal(new Set(cases.map(c=>c.id)).size,19);
-assert.equal(cases.reduce((n,c)=>n+c.frames.length,0),61);
+assert.equal(cases.reduce((n,c)=>n+c.frames.length,0),66);
 assert.deepEqual(rockwood.map(r=>r[0]),['I','II','III','IV','V','VI']);
 assert.equal(new Set(rockwood.map((_,i)=>rockDiagram(i))).size,6);
 assert(cases.find(c=>c.id==='hagl').frames.at(-1).caption.startsWith('Прямая МР-артрография'));
@@ -31,7 +31,7 @@ for(const c of cases){
   assert(sourcePoints.has(n.structure)||guide[String(n.structure)]?.some(x=>x[0]===n.series&&x[1]===n.frame),JSON.stringify(n));
  }
 }
-assert.equal(paths.size,58);
+assert.equal(paths.size,63);
 // Optional verification against separately extracted base assets.
 if(process.env.SHOULDER_FIXTURES){
  const base=process.env.SHOULDER_FIXTURES;
@@ -81,4 +81,4 @@ for(const g of [...E.groups.children]){
  }
 }
 assert(normalUrl(cases.find(c=>c.id==='subscap').normals[0]).includes('structure=143103'));
-console.log('Stage 7: 19 cards, 61 positions, 58 files, all groups and frame navigation, six Rockwood schemes, routes and normal links verified.');
+console.log('Stage 7: 19 cards, 66 positions, 63 files, all groups and frame navigation, six Rockwood schemes, routes and normal links verified.');

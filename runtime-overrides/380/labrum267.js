@@ -5,7 +5,8 @@ const $=s=>document.querySelector(s),params=new URLSearchParams(location.search)
 const group=$('#ls4-group'),mode=$('#ls4-mode'),select=$('#ls4-case');
 const rank={variant:0,visible:1,conditional:2,limited:3};
 const sorted=[...cases].sort((a,b)=>rank[labrumVisibility[a.model].level]-rank[labrumVisibility[b.model].level]);
-function credit(c){
+function credit(c,f){
+ if(f?.source){const p=$('#ls4-credit'),a=document.createElement('a');a.textContent=f.source;a.href=f.sourceUrl;p.replaceChildren(a);if(f.licenseUrl){const l=document.createElement('a');l.href=f.licenseUrl;l.textContent=f.license||'Лицензия';p.append(' · ',l)}return;}
  const a=document.createElement('a');a.textContent=c.credit||(c.source==='slap'?'Boutin, Marder, 2018':'Pouliart и соавт., 2016');
  if(c.source!=='atlas')a.href=c.sourceUrl||(c.source==='slap'?'https://doi.org/10.2174/1874325001812010314':'https://doi.org/10.5334/jbr-btr.1227');
  const p=$('#ls4-credit');p.replaceChildren(a);if(c.license!==''&&c.source!=='atlas'){const l=document.createElement('a');l.textContent=c.license||'CC BY 4.0';l.href=c.licenseUrl||'https://creativecommons.org/licenses/by/4.0/';p.append(' · ',l);}
@@ -17,7 +18,7 @@ function paint(i=0){
  $('#ls4-context').textContent=c.context;$('#ls4-sign').textContent='Искать: '+c.sign;$('#ls4-trap').textContent='Ловушка: '+c.trap+' '+v.limit;
 
  sector($('#ls4-scheme'),c.model);$('#ls4-model').href='shoulder-labrum-model.html?lesion='+c.model;credit(c);
- showFrames($('#ls4-view'),framesFor([c],mode.value),(f,n)=>{const [desc,conclusion]=reportFor(c,f);$('#ls4-report').textContent='Описание: '+desc;$('#ls4-conclusion').textContent='Заключение: '+conclusion;const l=normalLink(c.model,f);$('#ls4-normal').href=l.url;$('#ls4-normal').textContent=l.same?'Норма · та же плоскость PD-SPIR · точки →':'Норма · ближайшая информативная плоскость PD-SPIR · точки →';save(c,n);},i);
+ showFrames($('#ls4-view'),framesFor([c],mode.value),(f,n)=>{credit(c,f);const [desc,conclusion]=reportFor(c,f);$('#ls4-report').textContent='Описание: '+desc;$('#ls4-conclusion').textContent='Заключение: '+conclusion;const l=normalLink(c.model,f);$('#ls4-normal').href=l.url;$('#ls4-normal').textContent=l.same?'Норма · та же плоскость PD-SPIR · точки →':'Норма · ближайшая информативная плоскость PD-SPIR · точки →';save(c,n);},i);
 }
 function filter(id,i=0){
  const visible=sorted.filter(c=>(group.value==='all'||c.group===group.value)&&framesFor([c],mode.value).length);

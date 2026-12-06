@@ -758,24 +758,13 @@ export const cases = [
     "title": "Аксиллярный карман · капсулит",
     "frames": [
       {
-        "src": "capsulitis-pd-fs/pd-edema.png",
-        "caption": "Корональная PD FS · отёк капсулы · Кадр A. Стрелки показывают отёк нижней плечелопаточной связки с плечевой и гленоидальной сторон.",
-        "source": "Chellathurai и соавт. · рис. 1A · CC BY-NC-SA 4.0 · кадр выделен",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6467040/#F1",
-        "normal": {
-          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
-          "caption": "PD-SPIR · Фронтальный · контрольный срез 97",
-          "series": "658-contraste_dp",
-          "frame": 97,
-          "structure": 143201,
-          "source": "Исходный пользовательский МР-атлас IMAIOS · напряжённость поля не указана"
-        }
-      },
-      {
-        "src": "capsulitis-pd-fs/pd-measurement.png",
-        "caption": "Корональная PD FS · измерение толщины · Кадр B. Сплошная стрелка отмечает плечевую часть нижней плечелопаточной связки, контурная — гленоидальную.",
-        "source": "Chellathurai и соавт. · рис. 2B · CC BY-NC-SA 4.0 · кадр выделен",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6467040/#F2",
+        "src": "shoulder-stage11/capsulitis-a.jpg",
+        "caption": "Косая корональная T2 FS · утолщение и гиперинтенсивность аксиллярной капсулы; измерения авторов",
+        "source": "Choi, Kim, 2020 · рис. 1 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s12891-020-03569-8",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
         "normal": {
           "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
           "caption": "PD-SPIR · Фронтальный · контрольный срез 97",
@@ -857,16 +846,47 @@ export const cases = [
     "title": "Ротаторный интервал · подклювовидный жир",
     "frames": [
       {
-        "src": "shoulder-capsule-mri/9431985-F7-b.png",
-        "caption": "B · Косая сагиттальная T2 без подавления жира · Звёздочка — сохранённый жир подклювовидного треугольника. Оранжевые стрелки — клювовидно-плечевая связка.",
-        "source": "Choi и соавт. · рис. 7 · CC BY-NC 4.0 · кадры разделены",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9431985/#F7"
+        "src": "shoulder-stage11/capsulitis-b.jpg",
+        "caption": "Косая сагиттальная T2 · измерение толщины клювовидно-плечевой связки",
+        "source": "Choi, Kim, 2020 · рис. 1 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s12891-020-03569-8",
+        "method": "МРТ",
+        "plane": "sag",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/d4d9955b00b3ff911458c9e24d9b94ae4d0469ac041e2ed4ddb37cd4c44e033f.jpg",
+          "caption": "T1 · Сагиттальный · контрольный срез 60",
+          "series": "657-contraste_",
+          "frame": 60,
+          "structure": 1620,
+          "source": "Исходный пользовательский МР-атлас IMAIOS · напряжённость поля не указана"
+        }
       },
       {
-        "src": "shoulder-capsule-mri/9431985-F7-c.png",
-        "caption": "C · Косая сагиттальная T2 без подавления жира · Звёздочка — замещение жира тканью низкого сигнала. Оранжевые стрелки — клювовидно-плечевая связка.",
-        "source": "Choi и соавт. · рис. 7 · CC BY-NC 4.0 · кадры разделены",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9431985/#F7"
+        "src": "shoulder-stage11/capsulitis-d.jpg",
+        "caption": "Косая корональная T2 FS · гиперинтенсивность подклювовидного жирового треугольника на уровне клювовидного отростка",
+        "source": "Choi, Kim, 2020 · рис. 1 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s12891-020-03569-8",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "src": "shoulder-stage11/capsulitis-e.jpg",
+        "caption": "Косая сагиттальная T1 · замещение жировой клетчатки подклювовидного треугольника",
+        "source": "Choi, Kim, 2020 · рис. 1 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s12891-020-03569-8",
+        "method": "МРТ",
+        "plane": "sag",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/d4d9955b00b3ff911458c9e24d9b94ae4d0469ac041e2ed4ddb37cd4c44e033f.jpg",
+          "caption": "T1 · Сагиттальный · контрольный срез 60",
+          "series": "657-contraste_",
+          "frame": 60,
+          "structure": 1620,
+          "source": "Исходный пользовательский МР-атлас IMAIOS · напряжённость поля не указана"
+        }
       },
       {
         "src": "subcoracoid-triangle/zhao-3a.webp",
@@ -947,6 +967,23 @@ export const cases = [
     "group": "capsule",
     "title": "Передняя капсула",
     "frames": [
+      {
+        "src": "shoulder-stage11/capsulitis-c.jpg",
+        "caption": "Аксиальная PD FS · измерение передней капсулы",
+        "source": "Choi, Kim, 2020 · рис. 1 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s12891-020-03569-8",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/8db4d71990b86d48c615660eaca1a691c4f4454a9b5e1d00718fc95b8cdd3e09.jpg",
+          "caption": "PD-SPIR · Аксиальный · контрольный срез 15",
+          "series": "656-contraste_dp",
+          "frame": 15,
+          "structure": 9318,
+          "source": "Исходный пользовательский МР-атлас IMAIOS · напряжённость поля не указана"
+        }
+      },
       {
         "src": "capsulitis-pd-fs/pd-anterior.png",
         "caption": "Аксиальная PD FS · передняя капсула · Кадр C. Пунктирная стрелка отмечает измерение передней капсулы под подлопаточным сухожилием.",
@@ -1101,6 +1138,74 @@ export const cases = [
     "title": "Подакромиально-поддельтовидная сумка",
     "frames": [
       {
+        "src": "shoulder-stage11/bursa-calcium-a.jpg",
+        "caption": "Корональная PD FS · миграция кальцината в подакромиально-поддельтовидную сумку, жидкость и гипертрофия синовии",
+        "source": "Albano и соавт., 2021 · рис. 5 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1007/s11547-020-01300-0",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/8886a8fa9a740d45c67462538f816ae55cf03b7b0540111ef489ca9c7a329f8c.jpg",
+          "caption": "PD-SPIR · Фронтальный · контрольный срез 99",
+          "series": "658-contraste_dp",
+          "frame": 99,
+          "structure": 143101,
+          "source": "Исходный пользовательский МР-атлас IMAIOS · напряжённость поля не указана"
+        }
+      },
+      {
+        "src": "shoulder-stage11/bursa-calcium-b.jpg",
+        "caption": "Аксиальная GRE · тот же случай, мигрировавший кальцинат и выпот",
+        "source": "Albano и соавт., 2021 · рис. 5 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1007/s11547-020-01300-0",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/02bc5496a9861b72f30839abb8a9937d27267c6cf98160ddc14045d66de16eef.jpg",
+          "caption": "PD-SPIR · Аксиальный · контрольный срез 17",
+          "series": "656-contraste_dp",
+          "frame": 17,
+          "structure": 143101,
+          "source": "Исходный пользовательский МР-атлас IMAIOS · напряжённость поля не указана"
+        }
+      },
+      {
+        "src": "shoulder-stage11/bursa-calcium-c.jpg",
+        "caption": "Сагиттальная T2 · тот же случай, жидкость и кальцинат",
+        "source": "Albano и соавт., 2021 · рис. 5 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1007/s11547-020-01300-0",
+        "method": "МРТ",
+        "plane": "sag",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/1513f68275a51530b0d626f48eb6680e3099f368402d286df2614a4fa2cf4a85.jpg",
+          "caption": "PD-SPIR · Сагиттальный · контрольный срез 54",
+          "series": "657-contraste_dp",
+          "frame": 54,
+          "structure": 143101,
+          "source": "Исходный пользовательский МР-атлас IMAIOS · напряжённость поля не указана"
+        }
+      },
+      {
+        "src": "shoulder-stage11/bursa-simple.jpg",
+        "caption": "Косая корональная PD FS · жидкость и небольшое утолщение стенки подакромиальной сумки; отдельный пациент",
+        "source": "Kvalvaag и соавт., 2017 · рис. 1g · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s12891-017-1827-3",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/8886a8fa9a740d45c67462538f816ae55cf03b7b0540111ef489ca9c7a329f8c.jpg",
+          "caption": "PD-SPIR · Фронтальный · контрольный срез 99",
+          "series": "658-contraste_dp",
+          "frame": 99,
+          "structure": 143101,
+          "source": "Исходный пользовательский МР-атлас IMAIOS · напряжённость поля не указана"
+        }
+      },
+      {
         "src": "shoulder-mri-source/8886a8fa9a740d45c67462538f816ae55cf03b7b0540111ef489ca9c7a329f8c.jpg",
         "caption": "PD-SPIR · Фронтальный · контрольный срез 99",
         "series": "658-contraste_dp",
@@ -1194,7 +1299,7 @@ export const cases = [
         "source": "Исходный пользовательский МР-атлас IMAIOS · напряжённость поля не указана"
       }
     ],
-    "visibility": "Контрольная анатомия + послеоперационный пример жидкости"
+    "visibility": "Нативная МРТ · бурсит, кальцифицирующий бурсит, послеоперационная жидкость и норма"
   },
   {
     "id": "subcoracoid",

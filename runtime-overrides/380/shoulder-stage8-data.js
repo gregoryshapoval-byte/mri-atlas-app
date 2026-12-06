@@ -3,7 +3,102 @@ export const cases = [
     "id": "oa",
     "group": "bone",
     "title": "Гленогумеральный артроз",
-    "frames": [],
+    "frames": [
+      {
+        "src": "shoulder-stage11/oa-b.jpg",
+        "caption": "Корональная T2 FS · диффузное истончение хряща, остеофит головки",
+        "source": "Gonçalves и соавт., 2026 · рис. 7 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1590/0100-3984.2025.0132",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 146402,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/oa-a.jpg",
+        "caption": "Аксиальная T2 FS · выраженный артроз: хрящ, краевые остеофиты (стрелки)",
+        "source": "Gonçalves и соавт., 2026 · рис. 7 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1590/0100-3984.2025.0132",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/02bc5496a9861b72f30839abb8a9937d27267c6cf98160ddc14045d66de16eef.jpg",
+          "caption": "PD-SPIR · Аксиальный · срез 17",
+          "series": "656-contraste_dp",
+          "frame": 17,
+          "structure": 146401,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/oa-c.jpg",
+        "caption": "Сагиттальная T2 FS · выпот, синовит и внутрисуставные оссификаты",
+        "source": "Gonçalves и соавт., 2026 · рис. 7 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1590/0100-3984.2025.0132",
+        "method": "МРТ",
+        "plane": "sag",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "src": "shoulder-stage11/oa-trauma-c.jpg",
+        "caption": "Другой пациент · посттравматический артроз · корональная T2 FS, субхондральные кисты и отёк",
+        "source": "Gonçalves и соавт., 2026 · рис. 8 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1590/0100-3984.2025.0132",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 146402,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/oa-trauma-d.jpg",
+        "caption": "Корональная T1 · тот же пациент: краевые остеофиты",
+        "source": "Gonçalves и соавт., 2026 · рис. 8 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1590/0100-3984.2025.0132",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 146402,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/cuff-arthropathy.jpg",
+        "caption": "Корональная PD · массивный разрыв манжеты с верхней миграцией головки и вторичной артропатией",
+        "source": "Llopis, Perez, Cerezal, 2021 · рис. 2.9 · CC BY 4.0 · исходная иллюстрация; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1007/978-3-030-71281-5_2",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 146402,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      }
+    ],
     "normals": [
       {
         "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
@@ -33,8 +128,136 @@ export const cases = [
   {
     "id": "cartilage",
     "group": "bone",
-    "title": "Хондральный дефект · передний GLAD и задний дефект",
+    "title": "Хондральные дефекты гленоида и головки · расслоение · GLAD",
     "frames": [
+      {
+        "src": "shoulder-stage11/glenoid-cart-a.jpg",
+        "caption": "Косая корональная T2 FS · глубокий передний дефект хряща гленоида (стрелка)",
+        "source": "Gonçalves и соавт., 2026 · рис. 3 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1590/0100-3984.2025.0132",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 146402,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/glenoid-cart-b.jpg",
+        "caption": "Косая сагиттальная T2 FS · тот же случай, локализация дефекта гленоида",
+        "source": "Gonçalves и соавт., 2026 · рис. 3 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1590/0100-3984.2025.0132",
+        "method": "МРТ",
+        "plane": "sag",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "src": "shoulder-stage11/glenoid-cart-c.jpg",
+        "caption": "Аксиальная PD · тот же дефект переднего хряща",
+        "source": "Gonçalves и соавт., 2026 · рис. 3 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1590/0100-3984.2025.0132",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/02bc5496a9861b72f30839abb8a9937d27267c6cf98160ddc14045d66de16eef.jpg",
+          "caption": "PD-SPIR · Аксиальный · срез 17",
+          "series": "656-contraste_dp",
+          "frame": 17,
+          "structure": 146402,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/humeral-cart-a.jpg",
+        "caption": "Корональная T2 FS · очаговый дефект хряща головки, без изменений субхондрального костного мозга",
+        "source": "Gonçalves и соавт., 2026 · рис. 4 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1590/0100-3984.2025.0132",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 146402,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/humeral-cart-b.jpg",
+        "caption": "Корональная T1 · тот же пациент: субхондральный костный мозг без сигнальных изменений",
+        "source": "Gonçalves и соавт., 2026 · рис. 4 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1590/0100-3984.2025.0132",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 146402,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/cart-delamination-a.jpg",
+        "caption": "Первичная корональная T2 FS · фокальное расслоение хряща головки",
+        "source": "Gonçalves и соавт., 2026 · рис. 5 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1590/0100-3984.2025.0132",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 146402,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/cart-delamination-b.jpg",
+        "caption": "Через 10 дней · корональная T2 FS · отслоение хряща",
+        "source": "Gonçalves и соавт., 2026 · рис. 5 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1590/0100-3984.2025.0132",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 146402,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/cart-delamination-c.jpg",
+        "caption": "Через 10 дней · аксиальная PD · смещённый хрящевой лоскут в заднем завороте",
+        "source": "Gonçalves и соавт., 2026 · рис. 5 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1590/0100-3984.2025.0132",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/02bc5496a9861b72f30839abb8a9937d27267c6cf98160ddc14045d66de16eef.jpg",
+          "caption": "PD-SPIR · Аксиальный · срез 17",
+          "series": "656-contraste_dp",
+          "frame": 17,
+          "structure": 146402,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
       {
         "src": "shoulder380/glad-native.webp",
         "caption": "Аксиальная T2 FS · короткая стрелка — хрящевой дефект; длинная — губа.",
@@ -108,7 +331,50 @@ export const cases = [
     "id": "osteochondral",
     "group": "bone",
     "title": "Остеохондральный дефект",
-    "frames": [],
+    "frames": [
+      {
+        "src": "shoulder-followup-mri/posterior-1.png",
+        "caption": "Аксиальная МРТ · переднемедиальный остеохондральный импрессионный дефект (обратный Hill–Sachs), травматический пример",
+        "source": "Khanna и соавт., рис. 2 · CC BY-NC 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11664744/#F2",
+        "method": "МРТ",
+        "plane": "ax"
+      },
+      {
+        "src": "shoulder-stage11/sif-c.jpg",
+        "caption": "МРТ, корональная плоскость · субхондральный перелом с вдавлением суставной поверхности и отёком; отдельный дифференциальный пример",
+        "source": "Murayama, Mizuki, 2026 · рис. 1 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.7759/cureus.101654",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 146401,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/sif-d.jpg",
+        "caption": "Корональная МРТ · тот же случай, выпот и изменения со стороны гленоида (стрелки)",
+        "source": "Murayama, Mizuki, 2026 · рис. 1 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.7759/cureus.101654",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 146401,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      }
+    ],
     "normals": [
       {
         "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
@@ -124,14 +390,32 @@ export const cases = [
     "trap": "Не приравнивать субхондральную кисту к остеохондральному дефекту; КТ уточняет костный фрагмент.",
     "description": "В задневерхнем отделе головки плеча — дефект хряща и субхондральной пластинки 9 × 6 мм с прилежащим отёком костного мозга.",
     "conclusion": "Локальное остеохондральное повреждение головки плечевой кости.",
-    "visibility": "Нативная МРТ · практические ориентиры для 1,5 Т",
+    "visibility": "Нативная МРТ · импрессионный остеохондральный дефект; отдельно дифференциальный пример субхондрального перелома",
     "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3548665/"
   },
   {
     "id": "fracture",
     "group": "bone",
     "title": "Перелом большого бугорка / проксимального плеча",
-    "frames": [],
+    "frames": [
+      {
+        "src": "shoulder-stage11/greater-tuberosity-fracture.jpg",
+        "caption": "Корональная инверсионная последовательность · скрытый перелом большого бугорка, костномозговой отёк",
+        "source": "Jarraya и соавт., 2013 · рис. из обзора Radiographically Occult and Subtle Fractures · CC BY 3.0 · исходная иллюстрация; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1155/2013/370169",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 9316,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      }
+    ],
     "normals": [
       {
         "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
@@ -198,7 +482,62 @@ export const cases = [
     "id": "on",
     "group": "bone",
     "title": "Остеонекроз головки · Cruess I–V",
-    "frames": [],
+    "frames": [
+      {
+        "src": "shoulder-stage11/on-stage1.jpg",
+        "caption": "Корональная T2 · Cruess I: МР-изменения при нормальной рентгенограмме по источнику",
+        "source": "Scheidt и соавт., 2023 · рис. 2B · CC BY-NC 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.5397/cise.2022.00969",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 146401,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        },
+        "cruessStage": 0
+      },
+      {
+        "src": "shoulder-stage11/on-stage2.jpg",
+        "caption": "Сагиттальная T2 · Cruess II по источнику: субхондральный остеонекроз, без коллапса",
+        "source": "Scheidt и соавт., 2023 · рис. 3B · CC BY-NC 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.5397/cise.2022.00969",
+        "method": "МРТ",
+        "plane": "sag",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "cruessStage": 1
+      },
+      {
+        "src": "shoulder-stage11/on-postop-b.jpg",
+        "caption": "Корональная T1 · остеонекроз верхнемедиальной части головки через год после шва манжеты; стадия Cruess не указана",
+        "source": "Kim, 2022 · рис. 4 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s12891-022-05494-4",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 146401,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/on-postop-c.jpg",
+        "caption": "Аксиальная T2 · тот же послеоперационный остеонекроз",
+        "source": "Kim, 2022 · рис. 4 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s12891-022-05494-4",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
     "normals": [
       {
         "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
@@ -214,14 +553,100 @@ export const cases = [
     "trap": "Не переносить ARCO для бедра на плечо. Cruess опирается также на рентгенографию; оценку коллапса уточняет КТ. Не путать с ушибом или субхондральным переломом.",
     "description": "В верхнем отделе головки участок костного мозга с дугообразным гипоинтенсивным ободком на T1; сферичность головки сохранена, субхондрального коллапса нет.",
     "conclusion": "МР-признаки остеонекроза головки плечевой кости без коллапса.",
-    "visibility": "Нативная МРТ · практические ориентиры для 1,5 Т",
+    "visibility": "Нативная МРТ · опубликованные Cruess I и II; поздний пример без подтверждённого номера стадии",
     "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7670135/"
   },
   {
     "id": "loose",
     "group": "bone",
     "title": "Свободные тела и синовиальный хондроматоз",
-    "frames": [],
+    "frames": [
+      {
+        "src": "shoulder-stage11/chondromatosis.jpg",
+        "caption": "Аксиальная T2 · множественные гипоинтенсивные тела в выпоте; гистологически подтверждённый синовиальный хондроматоз",
+        "source": "Trevisan и соавт., 2022 · рис. 1 · CC BY 4.0 · исходная иллюстрация; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s13052-022-01332-4",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/d7b4faf13640d29e4b7c8269f76fc4959f758e0c1181935858e3060534637cff.jpg",
+          "caption": "PD-SPIR · Аксиальный · срез 16",
+          "series": "656-contraste_dp",
+          "frame": 16,
+          "structure": 143103,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/glenoid-cart-d.jpg",
+        "caption": "Аксиальная PD · хрящевой фрагмент в аксиллярном завороте",
+        "source": "Gonçalves и соавт., 2026 · рис. 3 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1590/0100-3984.2025.0132",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/d7b4faf13640d29e4b7c8269f76fc4959f758e0c1181935858e3060534637cff.jpg",
+          "caption": "PD-SPIR · Аксиальный · срез 16",
+          "series": "656-contraste_dp",
+          "frame": 16,
+          "structure": 143103,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/humeral-cart-c.jpg",
+        "caption": "Корональная T1 · хрящевой фрагмент в подклювовидном завороте",
+        "source": "Gonçalves и соавт., 2026 · рис. 4 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1590/0100-3984.2025.0132",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 143201,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/loose-ossified-e.jpg",
+        "caption": "Корональная T1 · оссифицированное свободное тело (наконечники стрелок)",
+        "source": "Gonçalves и соавт., 2026 · рис. 8 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1590/0100-3984.2025.0132",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 143201,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/loose-ossified-f.jpg",
+        "caption": "Аксиальная T2 FS · то же свободное тело",
+        "source": "Gonçalves и соавт., 2026 · рис. 8 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1590/0100-3984.2025.0132",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/d7b4faf13640d29e4b7c8269f76fc4959f758e0c1181935858e3060534637cff.jpg",
+          "caption": "PD-SPIR · Аксиальный · срез 16",
+          "series": "656-contraste_dp",
+          "frame": 16,
+          "structure": 143103,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      }
+    ],
     "normals": [
       {
         "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
@@ -311,6 +736,40 @@ export const cases = [
     "group": "nerve",
     "title": "Надлопаточный нерв · спиногленоидальная вырезка",
     "frames": [
+      {
+        "src": "shoulder-stage11/notch-cyst-t2.jpg",
+        "caption": "Косая сагиттальная T2 FS · киста и денервационный отёк подостной",
+        "source": "Tuite, Pfirrmann, 2021 · рис. 1.9 · CC BY 4.0 · исходная иллюстрация; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1007/978-3-030-71281-5_1",
+        "method": "МРТ",
+        "plane": "sag",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/56107f98f39ede47a47b876297dfa80d6a5847da9ad4f7ffa8616d0044a5ffa5.jpg",
+          "caption": "T1 · Сагиттальный · срез 69",
+          "series": "657-contraste_",
+          "frame": 69,
+          "structure": 146202,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/notch-cyst-t1.jpg",
+        "caption": "Косая сагиттальная T1 · паралабральная киста спиногленоидальной вырезки",
+        "source": "Tuite, Pfirrmann, 2021 · рис. 1.9 · CC BY 4.0 · исходная иллюстрация; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1007/978-3-030-71281-5_1",
+        "method": "МРТ",
+        "plane": "sag",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/56107f98f39ede47a47b876297dfa80d6a5847da9ad4f7ffa8616d0044a5ffa5.jpg",
+          "caption": "T1 · Сагиттальный · срез 69",
+          "series": "657-contraste_",
+          "frame": 69,
+          "structure": 146202,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
       {
         "src": "shoulder-nerve-mri/8a.png",
         "caption": "Аксиальная T2 · киста и нерв (стрелки).",
@@ -438,7 +897,26 @@ export const cases = [
     "id": "plexus",
     "group": "nerve",
     "title": "Мультифокальная денервация · сплетение",
-    "frames": [],
+    "frames": [
+      {
+        "src": "shoulder-stage11/plexus-198.jpg",
+        "caption": "T2 FS · отёк надостной и верхней части подлопаточной мышцы · клинический случай невралгической амиотрофии",
+        "source": "Drakou и соавт., 2024 · рис. 1 · CC BY 4.0 · исходная иллюстрация; уменьшена до 1250 px; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.7759/cureus.63305",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "src": "shoulder-stage11/plexus-216.jpg",
+        "caption": "МРТ · отёк подостной, дельтовидной и малой круглой мышц · клинический случай невралгической амиотрофии",
+        "source": "Drakou и соавт., 2024 · рис. 3 · CC BY 4.0 · исходная иллюстрация; уменьшена до 1250 px; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.7759/cureus.63305",
+        "method": "МРТ",
+        "plane": "",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
     "normals": [
       {
         "src": "shoulder-mri-source/56107f98f39ede47a47b876297dfa80d6a5847da9ad4f7ffa8616d0044a5ffa5.jpg",
@@ -547,10 +1025,22 @@ export const cases = [
     "title": "Септический артрит · опасный паттерн",
     "frames": [
       {
-        "src": "shoulder-inflammation/gr4.jpg",
-        "caption": "A аксиальная PD; B постконтрастная МРТ; C КТ грудной клетки того же пациента.",
-        "source": "Prakash и соавт., 2024 · исходный файл из APK 3.80, без редактирования; условия повторной публикации не проверены",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10998274/#fig4"
+        "src": "shoulder-stage11/septic-pre.jpg",
+        "caption": "Аксиальная МРТ до операции · септический артрит, значительный выпот и абсцесс подостной мышцы",
+        "source": "Senra и соавт., 2025 · рис. 1 · CC BY 4.0 · выделена панель из опубликованного PDF, JPEG",
+        "url": "https://doi.org/10.5194/jbji-10-193-2025",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "src": "shoulder-stage11/septic-after.jpg",
+        "caption": "Аксиальная МРТ сразу после дренирования абсцесса и санации сустава · тот же пациент",
+        "source": "Senra и соавт., 2025 · рис. 1 · CC BY 4.0 · выделена панель из опубликованного PDF, JPEG",
+        "url": "https://doi.org/10.5194/jbji-10-193-2025",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
       }
     ],
     "normals": [
@@ -568,8 +1058,8 @@ export const cases = [
     "trap": "МРТ не исключает инфекцию и не отличает её достоверно от стерильного артрита. При подозрении срочная клиническая оценка и пункция сустава.",
     "description": "Выраженный выпот, диффузное утолщение и интенсивное контрастирование синовии, периартикулярный отёк.",
     "conclusion": "Активный синовит; при соответствующей клинике необходимо срочно исключить септический артрит.",
-    "visibility": "Нативная и постконтрастная МРТ · исходная смешанная композиция",
-    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10998274/"
+    "visibility": "МРТ · подтверждённый септический артрит с абсцессом · до и сразу после операции",
+    "reference": "https://doi.org/10.5194/jbji-10-193-2025"
   },
   {
     "id": "cppd",
@@ -581,6 +1071,32 @@ export const cases = [
         "caption": "A корональная T2; B аксиальная PD; C сагиттальная T1 · кальцинат, бурсит.",
         "source": "Prakash и соавт., 2024 · исходный файл из APK 3.80, без редактирования; условия повторной публикации не проверены",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10998274/#fig6"
+      },
+      {
+        "src": "shoulder-stage11/bursa-calcium-a.jpg",
+        "caption": "Корональная PD FS · миграция кальцината в подакромиально-поддельтовидную сумку, жидкость и гипертрофия синовии",
+        "source": "Albano и соавт., 2021 · рис. 5 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1007/s11547-020-01300-0",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 146402,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/bursa-calcium-b.jpg",
+        "caption": "Аксиальная GRE · тот же случай, мигрировавший кальцинат и выпот",
+        "source": "Albano и соавт., 2021 · рис. 5 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1007/s11547-020-01300-0",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
       }
     ],
     "normals": [
@@ -605,7 +1121,104 @@ export const cases = [
     "id": "tgct",
     "group": "arthritis",
     "title": "Теносиновиальная гигантоклеточная опухоль (ТГКО)",
-    "frames": [],
+    "frames": [
+      {
+        "src": "shoulder-stage11/tgct-1-a.jpg",
+        "caption": "Случай 1 · Корональная T1 · образование в нижнем завороте · ТГКО",
+        "source": "Stadelmeier и соавт., 2026 · рис. 1A · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1007/s00402-026-06237-z",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 143201,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/tgct-1-b.jpg",
+        "caption": "Случай 1 · Аксиальная T2 · образование в задненижнем завороте · ТГКО",
+        "source": "Stadelmeier и соавт., 2026 · рис. 1B · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1007/s00402-026-06237-z",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "src": "shoulder-stage11/tgct-2-a.jpg",
+        "caption": "Случай 2 · Сагиттальная PD TSE FS · образования в области сухожилия бицепса и подакромиально · ТГКО",
+        "source": "Stadelmeier и соавт., 2026 · рис. 2A · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1007/s00402-026-06237-z",
+        "method": "МРТ",
+        "plane": "sag",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "src": "shoulder-stage11/tgct-2-b.jpg",
+        "caption": "Случай 2 · Аксиальная PD TSE FS · узловой компонент · ТГКО",
+        "source": "Stadelmeier и соавт., 2026 · рис. 2B · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1007/s00402-026-06237-z",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "src": "shoulder-stage11/tgct-2-c.jpg",
+        "caption": "Случай 2 · Корональная T1 TSE · образование в нижнем завороте · ТГКО",
+        "source": "Stadelmeier и соавт., 2026 · рис. 2C · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1007/s00402-026-06237-z",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 143201,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/tgct-3-a.jpg",
+        "caption": "Случай 3 · Сагиттальная PD FS · образование ниже клювовидного отростка · ТГКО",
+        "source": "Stadelmeier и соавт., 2026 · рис. 3A · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1007/s00402-026-06237-z",
+        "method": "МРТ",
+        "plane": "sag",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "src": "shoulder-stage11/tgct-3-b.jpg",
+        "caption": "Случай 3 · Корональная T2 · нижний заворот · ТГКО",
+        "source": "Stadelmeier и соавт., 2026 · рис. 3B · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1007/s00402-026-06237-z",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "PD-SPIR · Фронтальный · срез 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 143201,
+          "source": "Исходный пользовательский атлас IMAIOS · поле не указано"
+        }
+      },
+      {
+        "src": "shoulder-stage11/tgct-3-c.jpg",
+        "caption": "Случай 3 · аксиальная T1 FS · узловое образование нижнего заворота (по подписи источника) · ТГКО",
+        "source": "Stadelmeier и соавт., 2026 · рис. 3C · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1007/s00402-026-06237-z",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
     "normals": [
       {
         "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",

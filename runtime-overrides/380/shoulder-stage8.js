@@ -12,6 +12,7 @@ let saved=null;try{saved=JSON.parse(sessionStorage.getItem('shoulder-stage8')||'
 let active=cases.find(c=>c.id===params.get('case'))||cases.find(c=>c.id===saved?.id&&(!group||c.group===group))||cases.find(c=>c.group===group)||cases[0];
 const frames=()=>active.frames.length?active.frames:active.normals;
 if(active.id===saved?.id){index=Math.min(Math.max(0,Math.trunc(Number(saved.index)||0)),frames().length-1);compare=Boolean(saved.compare);stage=Math.min(4,Math.max(0,Math.trunc(Number(saved.stage)||0)))}
+if(params.has('frame')){index=Math.max(0,Math.min(frames().length-1,Math.trunc(Number(params.get('frame'))||0)));if(active.id==='on'&&Number.isInteger(frames()[index].cruessStage))stage=frames()[index].cruessStage;}
 function save(){try{sessionStorage.setItem('shoulder-stage8',JSON.stringify({id:active.id,index,compare,stage}))}catch{}}
 function choose(c){active=c;index=0;stage=0;render();save()}
 function photo(f,label){const fig=node('figure',null,'imagebox'),b=button('',()=>{const d=$('zoom');d.querySelector('img').src=f.src;d.querySelector('img').alt=label;d.showModal()});b.setAttribute('aria-label','Увеличить: '+label);const img=node('img');img.src=f.src;img.alt=label;b.append(img);fig.append(b,node('figcaption',label));return fig}
@@ -25,17 +26,17 @@ function render(){
  images.append(photo(f,(isNormal?'НОРМА · ':'')+f.caption));
  if(comparison)images.append(photo(f.normal,'НОРМА · другой пациент, та же плоскость, ориентировочный уровень · '+f.normal.caption));
  v.append(images);
- const nav=node('div',null,'controls'),prev=button('←',()=>{index--;render();save()}),next=button('→',()=>{index++;render();save()});
+ const nav=node('div',null,'controls'),prev=button('←',()=>{index--;if(active.id==='on'&&Number.isInteger(frames()[index].cruessStage))stage=frames()[index].cruessStage;render();save()}),next=button('→',()=>{index++;if(active.id==='on'&&Number.isInteger(frames()[index].cruessStage))stage=frames()[index].cruessStage;render();save()});
  prev.disabled=index===0;next.disabled=index===frames().length-1;
  const count=node('span',(index+1)+' / '+frames().length);count.setAttribute('aria-live','polite');nav.append(prev,count,next);
  const toggle=button(comparison?'Скрыть норму':'Сравнить с нормой',()=>{compare=!compare;render();save()},Boolean(comparison));toggle.disabled=!f.normal;nav.append(toggle);v.append(nav,node('p',f.source,'muted'));
- if(f.url)v.append(link('Источник кадра →',f.url));
+ if(f.url)v.append(link('Источник кадра →',f.url));if(f.licenseUrl)v.append(link('Лицензия',f.licenseUrl));
  const controls=node('div',null,'controls');for(const n of active.normals)controls.append(link(n.caption+' →',normalUrl(n)));
  v.append(node('h3','Открыть норму с анатомическими точками'),controls);
  const diagram=$('diagram');diagram.replaceChildren(node('h2','Учебная схема · локализация'));
  if(active.id==='on'){
-   const stages=node('div',null,'controls');for(let i=0;i<cruess.length;i++)stages.append(button(cruess[i][0],()=>{stage=i;render();save()},stage===i));
-   diagram.append(stages);diagram.insertAdjacentHTML('beforeend',cruessScheme(stage));diagram.append(node('p',cruess[stage][1]));
+   const stages=node('div',null,'controls');for(let i=0;i<cruess.length;i++)stages.append(button(cruess[i][0],()=>{stage=i;const found=active.frames.findIndex(f=>f.cruessStage===i);if(found>=0)index=found;render();save()},stage===i));
+   diagram.append(stages);diagram.insertAdjacentHTML('beforeend',cruessScheme(stage));diagram.append(node('p',cruess[stage][1]));if(f.cruessStage!==stage)diagram.append(node('p',active.frames.some(f=>f.cruessStage===stage)?'Текущий МР-кадр не соответствует выбранной стадии; нажмите кнопку стадии для перехода.':'Для выбранной стадии нет подтверждённого отдельного МР-примера; показан другой случай, не эта стадия.','notice'));
  }else diagram.insertAdjacentHTML('beforeend',scheme(active.scheme));
  diagram.append(node('p','Оригинальная условная схема, не сегментация снимка.','muted'));
  const report=$('report');report.replaceChildren(node('h2','Что искать на МРТ'),node('p',active.sign),node('p',active.trap,'notice'),node('h3','Учебный пример описания (условный)'),node('p',active.description,'reportText'),node('h3','Заключение'),node('p',active.conclusion),button('Скопировать описание и заключение',async()=>{try{await navigator.clipboard.writeText(active.description+'\nЗаключение: '+active.conclusion)}catch{const selection=window.getSelection(),range=document.createRange();range.selectNodeContents(report);selection.removeAllRanges();selection.addRange(range)}}));

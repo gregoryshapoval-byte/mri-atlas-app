@@ -41,7 +41,7 @@ function render(){
   const card=el('article',null,'result'+(r.priority?' urgent':''));
   card.append(el('h3',r.title),el('p','Совпали: '+r.matched.map(id=>names.get(id)).join(' · '),'match'),el('p',r.check));
   const examples=el('div',null,'examples');
-  const visible=r.refs.filter(x=>allMethods||!(/артрография|КТ|Составная/.test(x.method)));
+  const visible=r.refs.filter(x=>allMethods||!(/артрография|КТ|Составная|контрастированием/.test(x.method)));
   for(const ref of visible)examples.append(example(ref));
   if(visible.length)card.append(examples);
   if(visible.length<r.refs.length)card.append(el('p','Дополнительные методы: '+(r.refs.length-visible.length)+'. Включите их в фильтре выше.','muted'));

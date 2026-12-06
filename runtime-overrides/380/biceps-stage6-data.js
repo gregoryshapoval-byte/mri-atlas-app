@@ -274,6 +274,15 @@ export const cases = [
           "frame": 58,
           "structure": 9344
         }
+      },
+      {
+        "src": "shoulder-stage11/ssc-bridge.jpg",
+        "caption": "Косая корональная PD FS · краниальные волокна подлопаточного смещены суперомедиально, признак мостика удерживающего комплекса",
+        "source": "Yubran и соавт., 2024 · рис. 22 · CC BY 4.0 · исходная иллюстрация; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s13244-024-01607-w",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
       }
     ],
     "scheme": "medial",
@@ -501,6 +510,22 @@ export const cases = [
           "frame": 19,
           "structure": 9319
         }
+      },
+      {
+        "src": "shoulder-stage11/internal-thrower.jpg",
+        "caption": "Косая корональная T1 FS, МР-артрография · сочетание задневерхнего разрыва губы и суставного частичного разрыва манжеты у метателя",
+        "source": "Tuite, Pfirrmann, 2021 · рис. 1.8 · CC BY 4.0 · исходная иллюстрация; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1007/978-3-030-71281-5_1",
+        "method": "МР-артрография",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normal": {
+          "src": "shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+          "caption": "Фронтальный · PD-SPIR · норма, кадр 97",
+          "series": "658-contraste_dp",
+          "frame": 97,
+          "structure": 9316
+        }
       }
     ],
     "scheme": "internal",
@@ -556,8 +581,17 @@ export const cases = [
     "id": "os-acromiale",
     "group": "impingement",
     "title": "Os acromiale",
-    "visibility": "Обычно виден",
+    "visibility": "Обычно виден · симптомный os acromiale и контрольная норма",
     "frames": [
+      {
+        "src": "shoulder-stage11/os-acromiale.jpg",
+        "caption": "МРТ · симптомный os acromiale; зона несращения акромиона, сопутствующий бурсит подтверждён артроскопией",
+        "source": "Eckl, Scheibel, 2023 · рис. 2 · CC BY 4.0 · исходная иллюстрация; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1007/s00402-022-04341-4",
+        "method": "МРТ",
+        "plane": "",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
       {
         "src": "shoulder-mri-source/9b6dd53040cfc5a46f14ba89f2ef91ae36495ea48953f0db292cbcc75861ba61.jpg",
         "caption": "Аксиальный · PD-SPIR · норма, кадр 7",

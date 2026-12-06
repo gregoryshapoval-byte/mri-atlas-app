@@ -1,4 +1,38 @@
-export const cases=[
+export const cases = [
+  {
+    "id": "normal-native",
+    "group": "variants",
+    "title": "Норма · три плоскости PD-SPIR",
+    "original": "../shoulder-mri-source/b6d5ed8f3ea27db561af816db27be04b12e27c8a85cacd5d8f8f87d951a39f05.jpg",
+    "source": "atlas",
+    "credit": "Пользовательский учебный атлас IMAIOS",
+    "license": "",
+    "licenseUrl": "",
+    "frames": [
+      {
+        "file": "../shoulder-mri-source/b6d5ed8f3ea27db561af816db27be04b12e27c8a85cacd5d8f8f87d951a39f05.jpg",
+        "label": "Аксиальная PD-SPIR · передняя и задняя губа",
+        "mode": "mri",
+        "note": "Контрольный кадр нормальной анатомии; полный набор срезов доступен по кнопке сравнения."
+      },
+      {
+        "file": "../shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
+        "label": "Косая корональная PD-SPIR · верхняя и нижняя губа",
+        "mode": "mri",
+        "note": "Контрольный кадр нормальной анатомии; полный набор срезов доступен по кнопке сравнения."
+      },
+      {
+        "file": "../shoulder-mri-source/c4c6c185ca356ecd29c6620f0e6a2afba039f530647f71eac4f7422e076936a4.jpg",
+        "label": "Косая сагиттальная PD-SPIR · контур губы",
+        "mode": "mri",
+        "note": "Контрольный кадр нормальной анатомии; полный набор срезов доступен по кнопке сравнения."
+      }
+    ],
+    "sign": "Губа прилежит к краю гленоида, без патологической жидкостной щели на контрольном уровне.",
+    "trap": "Форма губы вариабельна; одиночный срез не исключает небольшой разрыв.",
+    "context": "Три контрольных кадра нормальной анатомии, напряжённость поля не указана.",
+    "model": "normal"
+  },
   {
     "id": "bankart",
     "group": "anterior",
@@ -375,7 +409,7 @@ export const cases=[
   {
     "id": "buford-pd",
     "group": "variants",
-    "title": "Комплекс Буфорда на обычной PD · две плоскости",
+    "title": "Комплекс Буфорда на нативной МРТ · три плоскости",
     "model": "buford",
     "context": "A и B показывают один пример. C — другой пациент.",
     "sign": "Отсутствие передневерхней губы сочетается с толстой шнуровидной средней плечелопаточной связкой.",
@@ -386,16 +420,24 @@ export const cases=[
     "original": "../shoulder-review/variants-original.jpg",
     "frames": [
       {
-        "file": "../shoulder-review/buford-ax.png",
-        "label": "A · Аксиальная PD · МРТ",
-        "note": "Стрелка отмечает комплекс Буфорда в зоне отсутствующей передневерхней губы.",
-        "mode": "mri"
+        "file": "../shoulder-stage11/buford-ax.jpg",
+        "label": "Аксиальная T1 · отсутствует передневерхняя губа, утолщённая средняя суставно-плечевая связка",
+        "mode": "mri",
+        "note": "Опубликованный пример нормы; не разрыв губы.",
+        "source": "Tuite, Pfirrmann, 2021 · рис. 1.10 · CC BY 4.0 · исходная иллюстрация; JPEG без улучшения сигнала",
+        "sourceUrl": "https://doi.org/10.1007/978-3-030-71281-5_1",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
       },
       {
-        "file": "../shoulder-review/buford-sag.png",
-        "label": "B · Сагиттальная PD · МРТ",
-        "note": "Стрелки — толстая шнуровидная средняя плечелопаточная связка.",
-        "mode": "mri"
+        "file": "../shoulder-stage11/buford-sag.jpg",
+        "label": "Косая сагиттальная T2 FS · тот же вариант комплекса Буфорда",
+        "mode": "mri",
+        "note": "Опубликованный пример нормы; не разрыв губы.",
+        "source": "Tuite, Pfirrmann, 2021 · рис. 1.10 · CC BY 4.0 · исходная иллюстрация; JPEG без улучшения сигнала",
+        "sourceUrl": "https://doi.org/10.1007/978-3-030-71281-5_1",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
       },
       {
         "file": "../shoulder-review/buford-pdfs.png",
@@ -485,10 +527,7 @@ export const cases=[
     "trap": "Не называйте это Bankart. Форма J и внесуставной контраст без видимого дефекта связки недостаточны: возможна ятрогенная экстравазация.",
     "context": "Сравнение нормы и HAGL из публикации; не серия одного пациента.",
     "model": "hagl"
-  }
-];
-
-cases.push(...[
+  },
   {
     "id": "bankart-conventional",
     "group": "anterior",
@@ -698,64 +737,27 @@ cases.push(...[
     "trap": "При возможности уточните характер повреждения капсулы и надкостницы.",
     "context": "Кадр из существующего послеоперационного и травматического архива плеча.",
     "model": "reverse"
+  },
+  {
+    "id": "slap1-example",
+    "group": "slap",
+    "title": "SLAP I · разволокнение свободного края",
+    "original": "../shoulder380/slap1-mra.webp",
+    "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10879901/#F0001",
+    "credit": "Mercouris и Mercouris · рис. 1b, выделена панель",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "frames": [
+      {
+        "file": "../shoulder380/slap1-mra.webp",
+        "label": "Корональная МР-артрография · SLAP I",
+        "mode": "mra",
+        "note": "Белая стрелка отмечает неровный разволокнённый свободный край верхней губы."
+      }
+    ],
+    "sign": "Оцените свободный край верхней губы и место прикрепления якоря.",
+    "trap": "Чёрная стрелка отмечает высокое прикрепление IGHL.",
+    "context": "Случай с артроскопическим подтверждением.",
+    "model": "slap1"
   }
-]);
-
-cases.push({
-  "id": "slap1-example",
-  "group": "slap",
-  "title": "SLAP I · разволокнение свободного края",
-  "original": "../shoulder380/slap1-mra.webp",
-  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10879901/#F0001",
-  "credit": "Mercouris и Mercouris · рис. 1b, выделена панель",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-  "frames": [
-    {
-      "file": "../shoulder380/slap1-mra.webp",
-      "label": "Корональная МР-артрография · SLAP I",
-      "mode": "mra",
-      "note": "Белая стрелка отмечает неровный разволокнённый свободный край верхней губы."
-    }
-  ],
-  "sign": "Оцените свободный край верхней губы и место прикрепления якоря.",
-  "trap": "Чёрная стрелка отмечает высокое прикрепление IGHL.",
-  "context": "Случай с артроскопическим подтверждением.",
-  "model": "slap1"
-});
-
-// Контрольные кадры из исходной серии нормальной анатомии.
-cases.unshift({
-  "id": "normal-native",
-  "group": "variants",
-  "title": "Норма · три плоскости PD-SPIR",
-  "original": "../shoulder-mri-source/b6d5ed8f3ea27db561af816db27be04b12e27c8a85cacd5d8f8f87d951a39f05.jpg",
-  "source": "atlas",
-  "credit": "Пользовательский учебный атлас IMAIOS",
-  "license": "",
-  "licenseUrl": "",
-  "frames": [
-    {
-      "file": "../shoulder-mri-source/b6d5ed8f3ea27db561af816db27be04b12e27c8a85cacd5d8f8f87d951a39f05.jpg",
-      "label": "Аксиальная PD-SPIR · передняя и задняя губа",
-      "mode": "mri",
-      "note": "Контрольный кадр нормальной анатомии; полный набор срезов доступен по кнопке сравнения."
-    },
-    {
-      "file": "../shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg",
-      "label": "Косая корональная PD-SPIR · верхняя и нижняя губа",
-      "mode": "mri",
-      "note": "Контрольный кадр нормальной анатомии; полный набор срезов доступен по кнопке сравнения."
-    },
-    {
-      "file": "../shoulder-mri-source/c4c6c185ca356ecd29c6620f0e6a2afba039f530647f71eac4f7422e076936a4.jpg",
-      "label": "Косая сагиттальная PD-SPIR · контур губы",
-      "mode": "mri",
-      "note": "Контрольный кадр нормальной анатомии; полный набор срезов доступен по кнопке сравнения."
-    }
-  ],
-  "sign": "Губа прилежит к краю гленоида, без патологической жидкостной щели на контрольном уровне.",
-  "trap": "Форма губы вариабельна; одиночный срез не исключает небольшой разрыв.",
-  "context": "Три контрольных кадра нормальной анатомии, напряжённость поля не указана.",
-  "model": "normal"
-});
+];

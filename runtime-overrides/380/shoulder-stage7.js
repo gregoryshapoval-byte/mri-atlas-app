@@ -12,6 +12,7 @@ let hash=location.hash.slice(1);try{hash=decodeURIComponent(hash)}catch{}
 const params=new URLSearchParams(location.search);const requested=params.get('case')||aliases[hash]||hash;const initialGroup=params.get('group');
 let saved=null;try{saved=JSON.parse(sessionStorage.getItem('shoulder-stage7')||'null')}catch{}
 active=cases.find(c=>c.id===requested)||cases.find(c=>c.id===saved?.id&&(!initialGroup||c.group===initialGroup))||cases.find(c=>c.group===initialGroup)||active;index=active.id===saved?.id?Math.min(Math.max(0,Math.trunc(Number(saved.index)||0)),active.frames.length-1):0;compare=Boolean(saved?.compare);rockIndex=active.id===saved?.id?Math.min(5,Math.max(0,Number(saved.rockIndex)||0)):0;
+if(new URLSearchParams(location.search).has('frame'))index=Math.max(0,Math.min(active.frames.length-1,Math.trunc(Number(new URLSearchParams(location.search).get('frame'))||0)));
 function save(){try{sessionStorage.setItem('shoulder-stage7',JSON.stringify({id:active.id,index,compare,rockIndex}))}catch{}}
 function choose(c){active=c;index=0;rockIndex=0;render();save()}
 function photo(f,label){const fig=node('figure',null,'imagebox'), b=button('',()=>{const d=$('zoom');d.querySelector('img').src=f.src;d.querySelector('img').alt=label;d.showModal()});b.setAttribute('aria-label','Увеличить: '+label);const img=node('img');img.src=f.src;img.alt=label;b.append(img);fig.append(b,node('figcaption',label));return fig}
@@ -26,7 +27,7 @@ function render(){
  const nav=node('div',null,'controls'),prev=button('←',()=>{index--;render();save()}),next=button('→',()=>{index++;render();save()});
  prev.disabled=index===0;next.disabled=index===active.frames.length-1;nav.append(prev,node('span',(index+1)+' / '+active.frames.length),next);
  const toggle=button(compare&&f.normal&&f.normal.src!==f.src?'Скрыть норму':'Сравнить с нормой',()=>{compare=!compare;render();save()},compare);toggle.disabled=!f.normal||f.normal.src===f.src;nav.append(toggle);v.append(nav);
- v.append(node('p',f.source,'muted'));if(f.url)v.append(link('Источник →',f.url));
+ v.append(node('p',f.source,'muted'));if(f.url)v.append(link('Источник →',f.url));if(f.licenseUrl)v.append(link('Лицензия',f.licenseUrl));
  if(f.normal){const p=node('p');p.append(link('Открыть норму в той же плоскости с точками →',normalUrl(f.normal)));v.append(p)}
  if(active.normals.length){const controls=node('div',null,'controls');for(const n of active.normals){controls.append(link(n.caption+' →',normalUrl(n)))} v.append(node('h3','Контрольные срезы с точками'),controls)}
  const diagram=$('diagram');diagram.replaceChildren(node('h2','Учебная схема · локализация'));if(active.scheme==='rockwood'){

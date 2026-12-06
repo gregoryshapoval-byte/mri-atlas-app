@@ -25,6 +25,7 @@ let active=cases[0],index=0,compare=false;
 let hash=location.hash.slice(1);try{hash=decodeURIComponent(hash)}catch{}
 const requested=new URLSearchParams(location.search).get('case')||aliases[hash]||hash;
 try{const saved=JSON.parse(sessionStorage.getItem('biceps-stage6')||'null');active=cases.find(c=>c.id===requested)||cases.find(c=>c.id===saved?.id)||active;index=active.id===saved?.id?Math.min(Math.max(0,saved.index||0),active.frames.length-1):0;compare=Boolean(saved?.compare)}catch{}
+if(new URLSearchParams(location.search).has('frame'))index=Math.max(0,Math.min(active.frames.length-1,Math.trunc(Number(new URLSearchParams(location.search).get('frame'))||0)));
 function save(){try{sessionStorage.setItem('biceps-stage6',JSON.stringify({id:active.id,index,compare}))}catch{}}
 function choose(c){active=c;index=0;render();save()}
 function photo(f,label){const fig=node('figure',null,'imagebox'), b=button('',()=>{const d=$('zoom');d.querySelector('img').src=f.src;d.querySelector('img').alt=label;d.showModal()});b.setAttribute('aria-label','Увеличить: '+label);const img=node('img');img.src=f.src;img.alt=label;b.append(img);fig.append(b,node('figcaption',label));return fig}
@@ -39,7 +40,7 @@ function render(){
  const nav=node('div',null,'controls'),prev=button('←',()=>{index--;render();save()}),next=button('→',()=>{index++;render();save()});
  prev.disabled=index===0;next.disabled=index===active.frames.length-1;nav.append(prev,node('span',(index+1)+' / '+active.frames.length),next);
  const toggle=button(compare?'Скрыть норму':'Сравнить с нормой',()=>{compare=!compare;render();save()},compare);toggle.disabled=!f.normal||f.normal.src===f.src;nav.append(toggle);v.append(nav);
- v.append(f.url?link(f.source,f.url):node('p',f.source,'muted'));
+ v.append(f.url?link(f.source,f.url):node('p',f.source,'muted'));if(f.licenseUrl)v.append(link('Лицензия',f.licenseUrl));
  if(f.normal){const p=node('p');p.append(link('Открыть норму в той же плоскости с точками →',normalUrl(f.normal)));v.append(p)}
  const diagram=$('diagram');diagram.replaceChildren(node('h2','Учебная схема · локализация'));diagram.insertAdjacentHTML('beforeend',scheme(active.scheme));diagram.append(node('p','Оригинальная условная схема, не сегментация показанного изображения.','muted'));
  const report=$('report');report.replaceChildren(node('h2','Что искать на МРТ'),node('p',active.sign),node('p',active.trap,'notice'),node('h3','Учебный пример описания (условный)'),node('p',active.description,'reportText'),node('h3','Заключение'),node('p',active.conclusion),button('Скопировать описание и заключение',async()=>{try{await navigator.clipboard.writeText(active.description+'\nЗаключение: '+ active.conclusion)}catch{const selection=window.getSelection();const range=document.createRange();range.selectNodeContents(report);selection.removeAllRanges();selection.addRange(range)}}));

@@ -281,7 +281,7 @@ export const cases = [
     "id": "ssc-part",
     "group": "subscap",
     "title": "Частичный разрыв",
-    "visibility": "Мелкие — ограниченно",
+    "visibility": "Нативная МРТ · ограниченная видимость малых дефектов; отдельно — МР-артрография",
     "frames": [
       {
         "src": "shoulder-capsule-mri/8767392-fig7-a.png",
@@ -294,6 +294,20 @@ export const cases = [
       {
         "src": "shoulder-capsule-mri/8767392-fig7-c.png",
         "caption": "Кососагиттальная T1 · одно наблюдение"
+      },
+      {
+        "src": "shoulder-stage11/ssc-part-mra.jpg",
+        "caption": "МР-артрография, косая сагиттальная PD FS · частичный разрыв верхней трети подлопаточного",
+        "source": "Yubran и соавт., 2024 · рис. 19d · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s13244-024-01607-w",
+        "method": "МР-артрография",
+        "plane": "sag",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normalTarget": [
+          "657-contraste_dp",
+          53,
+          9318
+        ]
       }
     ],
     "scheme": 10,
@@ -366,8 +380,78 @@ export const cases = [
     "id": "ssc-full",
     "group": "subscap",
     "title": "Полнослойный разрыв",
-    "visibility": "Обычно видим",
+    "visibility": "Нативная МРТ · отдельные наблюдения; в конце — примеры МР-артрографии верхней и средней части",
     "frames": [
+      {
+        "src": "shoulder-stage11/ssc-full-b.jpg",
+        "caption": "Нативная аксиальная PD FS · тот же полный разрыв, головка центрирована",
+        "source": "Yubran и соавт., 2024 · рис. 20 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s13244-024-01607-w",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normalTarget": [
+          "656-contraste_dp",
+          15,
+          9318
+        ]
+      },
+      {
+        "src": "shoulder-stage11/ssc-full-a.jpg",
+        "caption": "Нативная косая сагиттальная PD FS · полный разрыв подлопаточного с ретракцией",
+        "source": "Yubran и соавт., 2024 · рис. 20 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s13244-024-01607-w",
+        "method": "МРТ",
+        "plane": "sag",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normalTarget": [
+          "657-contraste_dp",
+          53,
+          9318
+        ]
+      },
+      {
+        "src": "shoulder-stage11/ssc-full-c.jpg",
+        "caption": "Нативная аксиальная PD FS · другой случай, массивный разрыв и передний подвывих головки",
+        "source": "Yubran и соавт., 2024 · рис. 20 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s13244-024-01607-w",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normalTarget": [
+          "656-contraste_dp",
+          15,
+          9318
+        ]
+      },
+      {
+        "src": "shoulder-stage11/ssc-full-d.jpg",
+        "caption": "Косая сагиттальная PD · тот же массивный разрыв, жировая инфильтрация",
+        "source": "Yubran и соавт., 2024 · рис. 20 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s13244-024-01607-w",
+        "method": "МРТ",
+        "plane": "sag",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normalTarget": [
+          "657-contraste_dp",
+          53,
+          9318
+        ]
+      },
+      {
+        "src": "shoulder-stage11/ssc-trauma-a.jpg",
+        "caption": "Аксиальная PD FS · острый полный разрыв подлопаточного с ретракцией",
+        "source": "Yubran и соавт., 2024 · рис. 21 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s13244-024-01607-w",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normalTarget": [
+          "656-contraste_dp",
+          15,
+          9318
+        ]
+      },
       {
         "src": "shoulder-capsule-mri/8767392-fig5-a.png",
         "caption": "Аксиальная PD"
@@ -375,6 +459,48 @@ export const cases = [
       {
         "src": "shoulder-capsule-mri/8767392-fig5-b.png",
         "caption": "Аксиальная T2 FS · одно наблюдение"
+      },
+      {
+        "src": "shoulder-stage11/ssc-bridge.jpg",
+        "caption": "Косая корональная PD FS · краниальные волокна подлопаточного смещены суперомедиально, признак мостика удерживающего комплекса",
+        "source": "Yubran и соавт., 2024 · рис. 22 · CC BY 4.0 · исходная иллюстрация; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s13244-024-01607-w",
+        "method": "МРТ",
+        "plane": "cor",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normalTarget": [
+          "658-contraste_dp",
+          91,
+          9318
+        ]
+      },
+      {
+        "src": "shoulder-stage11/ssc-upper-full-mra.jpg",
+        "caption": "МР-артрография, косая сагиттальная PD FS · полный разрыв верхней трети",
+        "source": "Yubran и соавт., 2024 · рис. 19e · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s13244-024-01607-w",
+        "method": "МР-артрография",
+        "plane": "sag",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normalTarget": [
+          "657-contraste_dp",
+          53,
+          9318
+        ]
+      },
+      {
+        "src": "shoulder-stage11/ssc-upper-middle-mra.jpg",
+        "caption": "МР-артрография, косая сагиттальная PD FS · полный разрыв верхней и средней части, нижняя сохранена",
+        "source": "Yubran и соавт., 2024 · рис. 19f · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s13244-024-01607-w",
+        "method": "МР-артрография",
+        "plane": "sag",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normalTarget": [
+          "657-contraste_dp",
+          53,
+          9318
+        ]
       }
     ],
     "scheme": 10,
@@ -419,18 +545,29 @@ export const cases = [
     "id": "tm-tear",
     "group": "teres",
     "title": "Изолированный разрыв",
-    "visibility": "Редкий; пример только условный",
-    "frames": [],
+    "visibility": "Редкий · подтверждённый МР-пример мышечно-сухожильного разрыва",
+    "frames": [
+      {
+        "src": "shoulder-stage11/teres-minor.jpg",
+        "caption": "Пять МР-панелей одного пациента · изолированный разрыв малой круглой мышцы в области мышечно-сухожильного перехода; ограниченное исходное разрешение",
+        "source": "Jacquot и соавт., 2019 · рис. 2 · CC BY-NC 3.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.13107/jocr.2250-0685.1418",
+        "method": "МРТ",
+        "plane": "",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/3.0/"
+      }
+    ],
     "scheme": "teres-tear",
-    "tip": "Ищите дефект волокон на нижней площадке большого бугорка, отличайте от денервационного отёка. Реального подтверждённого изолированного разрыва здесь нет.",
-    "description": "На месте прикрепления малой круглой мышцы сквозной дефект сухожилия шириной 6 мм, ретракция 5 мм; остальные сухожилия непрерывны.",
-    "conclusion": "Изолированный полнослойный разрыв части ширины сухожилия малой круглой мышцы.",
+    "tip": "Проследить мышечно-сухожильный переход и дистальное прикрепление малой круглой; разграничивать дефект волокон и денервационный отёк. Представлен редкий изолированный разрыв перехода, не отрыв от бугорка.",
+    "description": "В области мышечно-сухожильного перехода малой круглой мышцы определяется нарушение непрерывности волокон с перифокальным отёком. Другие сухожилия манжеты без признаков разрыва.",
+    "conclusion": "Изолированное повреждение мышечно-сухожильного перехода малой круглой мышцы.",
     "normal": [
       "656-contraste_dp",
       22,
       9354
     ],
-    "source": "Учебный текст, без клинического кадра"
+    "source": "Jacquot и соавт., 2019 · рис. 2 · CC BY-NC 3.0 · выделена исходная панель; JPEG без улучшения сигнала",
+    "sourceUrl": "https://doi.org/10.13107/jocr.2250-0685.1418"
   },
   {
     "id": "joint-layer",
@@ -506,17 +643,47 @@ export const cases = [
     "group": "layers",
     "title": "Мышечно-сухожильный переход",
     "visibility": "При отёке обычно видим",
-    "frames": [],
+    "frames": [
+      {
+        "src": "shoulder-stage11/mtj-partial.jpg",
+        "caption": "Аксиальная PD FS · частичный разрыв мышечно-сухожильного перехода надостной мышцы и отёк",
+        "source": "Yubran и соавт., 2024 · рис. 18 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s13244-024-01607-w",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normalTarget": [
+          "656-contraste_dp",
+          13,
+          9316
+        ]
+      },
+      {
+        "src": "shoulder-stage11/mtj-full.jpg",
+        "caption": "Аксиальная PD FS · сквозной ретрагированный разрыв перехода переднего брюшка надостной мышцы",
+        "source": "Yubran и соавт., 2024 · рис. 18 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+        "url": "https://doi.org/10.1186/s13244-024-01607-w",
+        "method": "МРТ",
+        "plane": "ax",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "normalTarget": [
+          "656-contraste_dp",
+          13,
+          9316
+        ]
+      }
+    ],
     "scheme": 9,
-    "tip": "Сопоставить отёк, дефект и ретракцию перехода с интактным прикреплением. Не путать с изолированным отёком при денервации. Подтверждённого кадра в наборе нет.",
-    "description": "На уровне мышечно-сухожильного перехода подостной мышцы дефект части волокон с перифокальным отёком; дистальное прикрепление непрерывно.",
-    "conclusion": "Частичный разрыв мышечно-сухожильного перехода подостной мышцы.",
+    "tip": "Сопоставить отёк, дефект и ретракцию мышечно-сухожильного перехода с сохранным дистальным прикреплением. Исключить изолированный денервационный отёк. Два разных случая надостной мышцы.",
+    "description": "В переднем брюшке надостной мышцы на уровне мышечно-сухожильного перехода определяется дефект части волокон и перифокальный отёк; дистальное сухожильное прикрепление сохранено.",
+    "conclusion": "Частичный разрыв мышечно-сухожильного перехода надостной мышцы.",
     "normal": [
       "657-contraste_dp",
-      54,
-      9319
+      53,
+      9316
     ],
-    "source": "Учебный текст, без клинического кадра"
+    "source": "Yubran и соавт., 2024 · рис. 18 · CC BY 4.0 · выделена исходная панель; JPEG без улучшения сигнала",
+    "sourceUrl": "https://doi.org/10.1186/s13244-024-01607-w"
   },
   {
     "id": "patte1",

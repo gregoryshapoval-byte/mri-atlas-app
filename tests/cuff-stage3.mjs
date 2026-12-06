@@ -20,7 +20,7 @@ for(const c of cases){
  if(!c.frames.length){missing++;assert(c.source.includes('без клинического кадра'))}
  for(const f of c.frames){assert(fs.existsSync(path.join(runtime,f.src)),f.src);assert(f.caption.length>10);total++}
 }
-assert.equal(total,32);assert.equal(missing,2);
+assert.equal(total,44);assert.equal(missing,0);
 for(const f of ['cuff-stage3-data.js','cuff-stage3.js','cuff-stage3.css'])assert(manifest.additions.includes(f)&&!manifest.overrides.includes(f));
 assert(manifest.overrides.includes('cuff.html'));
 for(const id of ['cs3-groups','cs3-cases','cs3-picture','cs3-image','cs3-empty','cs3-prev','cs3-next','cs3-zoom','cs3-title','cs3-normal','cs3-description','cs3-conclusion','cs3-old','legacy279','subscap-partial','panel5'])assert(html.includes('id="'+id+'"'),id);
@@ -29,4 +29,4 @@ assert(html.includes('Lafosse')&&html.includes('Ellman')&&html.includes('Goutall
 assert(js.includes('history.replaceState')&&js.includes('structure:String(structure)'));
 assert(read('cuff-stage3.css').includes('object-fit:contain'));
 assert(!html.includes('Пока в галерее нет подтверждённого снимка подлопаточного'));
-console.log('PASS 27 cards; 32 MRI frame paths; 2 clearly marked examples without clinical images; 7 groups; 27 normal targets; manifest, controls and legacy anchors.');
+console.log('PASS 27 cards; 44 MRI frame paths; no empty clinical cards; 7 groups; 27 normal targets; manifest, controls and legacy anchors.');

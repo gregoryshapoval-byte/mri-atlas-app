@@ -13,6 +13,7 @@ let saved=null;try{saved=JSON.parse(sessionStorage.getItem('shoulder-stage9')||'
 let active=cases.find(c=>c.id===params.get('case'))||cases.find(c=>c.id===saved?.id&&(!group||c.group===group))||cases.find(c=>c.group===group)||cases[0];
 const frames=()=>active.frames.length?active.frames:active.normals;
 if(active.id===saved?.id){index=Math.min(Math.max(0,Math.trunc(Number(saved.index)||0)),frames().length-1);compare=Boolean(saved.compare)}
+if(params.has('frame'))index=Math.max(0,Math.min(frames().length-1,Math.trunc(Number(params.get('frame'))||0)));
 function save(){try{sessionStorage.setItem('shoulder-stage9',JSON.stringify({id:active.id,index,compare}))}catch{}}
 function choose(c){active=c;index=0;compare=false;render();save()}
 function zoom(f,label,b){opener=b;$('zoomImage').src=f.src;$('zoomImage').alt=label;$('zoomRange').value='100';scale();$('zoomView').scrollTop=0;$('zoomView').scrollLeft=0;$('zoom').showModal()}

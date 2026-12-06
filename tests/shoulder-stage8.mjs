@@ -8,7 +8,7 @@ const manifest=JSON.parse(fs.readFileSync(new URL('../release-inputs/current.jso
 const search=JSON.parse(fs.readFileSync(new URL('../release-inputs/search-routes.json',import.meta.url)));
 const extra=JSON.parse(read('shoulder-mri-anatomy146.json'));
 assert.equal(cases.length,18);assert.equal(new Set(cases.map(c=>c.id)).size,18);
-assert.equal(cases.reduce((n,c)=>n+c.frames.length,0),18);
+assert.equal(cases.reduce((n,c)=>n+c.frames.length,0),60);
 assert.deepEqual(cruess.map(c=>c[0]),['I','II','III','IV','V']);
 assert.equal(new Set(cruess.map((_,i)=>cruessScheme(i))).size,5);
 for(const f of ['shoulder-stage8.html','shoulder-stage8.js','shoulder-stage8-data.js','shoulder-stage8-schemes.js','menu-thumbs/shoulder-stage8.svg'])assert(manifest.overrides.includes(f)&&manifest.additions.includes(f));
@@ -71,4 +71,4 @@ for(const g of [...E.groups.children]){
  }
 }
 assert(normalUrl(cases[0].normals[0]).includes('structure=146402'));
-console.log('Stage 8: 18 cards, 18 clinical frames, '+paths.size+' unique image files, three groups, five Cruess schemes, links, comparisons and viewer logic passed.');
+console.log('Stage 8: 18 cards, 60 clinical frames, '+paths.size+' unique image files, three groups, five Cruess schemes, links, comparisons and viewer logic passed.');

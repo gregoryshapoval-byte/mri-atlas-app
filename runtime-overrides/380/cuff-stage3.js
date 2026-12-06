@@ -11,7 +11,8 @@ function save(){
 function select(c){current=c;frame=0;zoom=false;render();save()}
 function move(delta){frame=Math.min(current.frames.length-1,Math.max(0,frame+delta));zoom=false;renderFrame();save()}
 function normalTarget(){
- const cap=current.frames[frame]?.caption||'';
+ const selected=current.frames[frame];if(selected?.normalTarget)return selected.normalTarget;
+ const cap=selected?.caption||'';
  if(cap.includes('Кососагиттальная')&&current.group==='subscap')return cap.includes('T1')?['657-contraste_',69,146203]:['657-contraste_dp',53,9318];
  if(cap.includes('Кососагиттальная')&&current.group==='teres')return ['657-contraste_dp',55,9354];
  return current.normal;
@@ -27,6 +28,10 @@ function renderFrame(){
  const [series,index,structure]=normalTarget();
  $('#cs3-normal').href='shoulder-mri.html?'+new URLSearchParams({series,frame:String(index),structure:String(structure)});
  $('#cs3-normal').textContent='Норма · контрольный срез ↗';
+ const source=$('#cs3-source');source.textContent=f?.source||current.source;
+ const sourceUrl=f?.url||current.sourceUrl;if(sourceUrl){const a=document.createElement('a');a.href=sourceUrl;a.textContent=' · публикация';source.append(a)}
+ if(f?.licenseUrl){const a=document.createElement('a');a.href=f.licenseUrl;a.textContent=' · лицензия';source.append(a)}
+
 }
 function scheme(){
  const target=$('#cs3-scheme');target.replaceChildren();
@@ -54,8 +59,7 @@ function render(){
  $('#cs3-groups').replaceChildren(...groups.map(([id,label])=>{let b=btn(label,()=>select(cases.find(c=>c.group===id)));b.setAttribute('aria-pressed',String(current.group===id));return b}));
  $('#cs3-cases').replaceChildren(...cases.filter(c=>c.group===current.group).map(c=>{let b=btn(c.title,()=>select(c));b.setAttribute('aria-pressed',String(current===c));return b}));
  $('#cs3-title').textContent=current.title;$('#cs3-vis').textContent=current.visibility;
- $('#cs3-tip').textContent=current.tip;$('#cs3-description').textContent=current.description;$('#cs3-conclusion').textContent=current.conclusion;const source=$('#cs3-source');source.textContent=current.source;
- if(current.sourceUrl){const a=document.createElement('a');a.href=current.sourceUrl;a.textContent=' · публикация';source.append(a)}
+ $('#cs3-tip').textContent=current.tip;$('#cs3-description').textContent=current.description;$('#cs3-conclusion').textContent=current.conclusion;
  renderFrame();scheme();
 }
 $('#cs3-prev').addEventListener('click',()=>move(-1));$('#cs3-next').addEventListener('click',()=>move(1));
