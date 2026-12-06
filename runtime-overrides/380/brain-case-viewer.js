@@ -1,3 +1,4 @@
+import {isStage7Page,stage7Cases,stage7Conditions,stage7Featured,loadChiariCases} from './atrophy-csf-console.js';
 import {isInfectionPage,buildInfectionCases,infectionFeatured,infectionConditions} from './infection-console.js';
 import {isVascularPage,buildVascularCases,vascularFeatured} from './vascular-console.js';
 import {isWhiteMatterPage,buildWhiteMatterCases} from './white-matter-console.js';
@@ -103,6 +104,9 @@ const root = document.getElementById('neuro306');
 const page = root?.dataset.neuroModule || location.pathname.split('/').pop().replace(/\.html$/, '');
 const config = modules306[page];
 const infectionCases=isInfectionPage(page)&&config?buildInfectionCases(config.cases,modules306):null;
+let chiariCases=[];
+if(page==='csf-disorders')try{chiariCases=await loadChiariCases();}catch(e){console.warn(e);}
+const clinical7=isStage7Page(page)&&config?stage7Cases(page,config.cases,modules306,chiariCases):null;
 if (config && root) {
   document.body.classList.add('neuroCompact309');
   const data = comparisons[page];
@@ -113,9 +117,9 @@ if (config && root) {
   mountViewer(root, page, {
     ...config,
     whiteMatterLibrary: modules306,
-    conditions: infectionCases?infectionConditions(config.conditions,infectionCases):config.conditions,
-    cases: [...(page==='brain-metastases'?buildTumorCaseGroups(config.cases):[]), ...(page==='brain-tumor-cases'?config.cases.map(linkGalleryCase):isFollowupPage(page)?buildFollowupCases(page,config.cases):isWhiteMatterPage(page)?buildWhiteMatterCases(page,config.cases):isVascularPage(page)?buildVascularCases(page,config.cases):infectionCases??config.cases), ...(additionalCases[page] || [])],
-    featuredCases: page==='brain-metastases'?{single:'met-1-series',ventricle:'met-2-series',multiple:'met-3-series',blood:'met-3-series'}:page==='brain-metastases-followup'?{necrosis:'asl-necrosis-series',recurrence:'asl-tumor-series',comparison:'cbv-progression-series'}:page==='glioma-followup'?{psp:'pseudo',progression:'progression',necrosis:'completion-radiation-necrosis',mixed:'completion-mixed',antivegf:'completion-pseudoresponse',baseline:'completion-resection-baseline'}:isVascularPage(page)?{...featuredCases[page],...vascularFeatured[page]}:isInfectionPage(page)?{...featuredCases[page],...infectionFeatured}:featuredCases[page],
+    conditions: infectionCases?infectionConditions(config.conditions,infectionCases):clinical7?stage7Conditions(page,config.conditions,clinical7):config.conditions,
+    cases: [...(page==='brain-metastases'?buildTumorCaseGroups(config.cases):[]), ...(page==='brain-tumor-cases'?config.cases.map(linkGalleryCase):isFollowupPage(page)?buildFollowupCases(page,config.cases):isWhiteMatterPage(page)?buildWhiteMatterCases(page,config.cases):isVascularPage(page)?buildVascularCases(page,config.cases):infectionCases??clinical7??config.cases), ...(additionalCases[page] || [])],
+    featuredCases: page==='brain-metastases'?{single:'met-1-series',ventricle:'met-2-series',multiple:'met-3-series',blood:'met-3-series'}:page==='brain-metastases-followup'?{necrosis:'asl-necrosis-series',recurrence:'asl-tumor-series',comparison:'cbv-progression-series'}:page==='glioma-followup'?{psp:'pseudo',progression:'progression',necrosis:'completion-radiation-necrosis',mixed:'completion-mixed',antivegf:'completion-pseudoresponse',baseline:'completion-resection-baseline'}:isVascularPage(page)?{...featuredCases[page],...vascularFeatured[page]}:isInfectionPage(page)?{...featuredCases[page],...infectionFeatured}:isStage7Page(page)?{...featuredCases[page],...stage7Featured[page]}:featuredCases[page],
     relatedCases: relatedCases[page]
   }, groups);
 

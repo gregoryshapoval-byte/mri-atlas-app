@@ -3881,6 +3881,606 @@
       "aliases": [
         "Нейроцистицеркоз: контроль одного очага МРТ"
       ]
+    },
+    {
+      "url": "atrophy.html?condition306=mta&case306=mta-asym0&panel306=1#neuro306",
+      "title": "Медиальная височная атрофия · MTA",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Медиальная височная атрофия · MTA МРТ"
+      ]
+    },
+    {
+      "url": "atrophy.html?condition306=gca&case306=gca0&panel306=1#neuro306",
+      "title": "Корковая атрофия · GCA",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Корковая атрофия · GCA МРТ"
+      ]
+    },
+    {
+      "url": "atrophy.html?condition306=pa&case306=pa0&panel306=1#neuro306",
+      "title": "Задняя атрофия · Koedam",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Задняя атрофия · Koedam МРТ"
+      ]
+    },
+    {
+      "url": "atrophy.html?condition306=ad#neuro306",
+      "title": "Альцгеймеровский паттерн",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Критерии и схема; собственных снимков нет.",
+      "aliases": [
+        "Альцгеймеровский паттерн МРТ"
+      ]
+    },
+    {
+      "url": "atrophy.html?condition306=ftld#neuro306",
+      "title": "Лобно-височный паттерн",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Критерии и схема; собственных снимков нет.",
+      "aliases": [
+        "Лобно-височный паттерн МРТ"
+      ]
+    },
+    {
+      "url": "atrophy.html?condition306=vascular#neuro306",
+      "title": "Сосудистый / смешанный вклад",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Критерии и схема; собственных снимков нет.",
+      "aliases": [
+        "Сосудистый / смешанный вклад МРТ"
+      ]
+    },
+    {
+      "url": "atrophy.html?condition306=parkinson&case306=stage7-psp&panel306=1#neuro306",
+      "title": "Атипичный паркинсонизм · MSA / PSP",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Атипичный паркинсонизм · MSA / PSP МРТ"
+      ]
+    },
+    {
+      "url": "atrophy.html?stage7Compare=0&condition306=mta&case306=mta0&panel306=1#stage7-comparisons",
+      "title": "MTA 0–4 · все степени",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Отдельные опубликованные примеры, не динамика одного пациента. Оценка правой и левой стороны отдельно.",
+      "aliases": [
+        "MTA 0–4 · все степени МРТ"
+      ]
+    },
+    {
+      "url": "atrophy.html?stage7Compare=1&condition306=mta&case306=mta-asym0&panel306=1#stage7-comparisons",
+      "title": "MTA · асимметрия",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Отдельные опубликованные примеры, не динамика одного пациента.",
+      "aliases": [
+        "MTA · асимметрия МРТ"
+      ]
+    },
+    {
+      "url": "atrophy.html?stage7Compare=2&condition306=gca&case306=gca0&panel306=1#stage7-comparisons",
+      "title": "GCA 0–3 · борозды и объём извилин",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Отдельные опубликованные примеры, не динамика одного пациента.",
+      "aliases": [
+        "GCA 0–3 · борозды и объём извилин МРТ"
+      ]
+    },
+    {
+      "url": "atrophy.html?stage7Compare=3&condition306=pa&case306=pa0&panel306=1#stage7-comparisons",
+      "title": "Koedam 0–3 · задняя атрофия",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Отдельные опубликованные примеры, не динамика одного пациента. Полная оценка проводится в трёх ориентациях.",
+      "aliases": [
+        "Koedam 0–3 · задняя атрофия МРТ"
+      ]
+    },
+    {
+      "url": "atrophy.html?stage7Compare=4&condition306=mta&case306=mta3&panel306=1#stage7-comparisons",
+      "title": "Медиальная височная и задняя атрофия",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Отдельные опубликованные примеры, не динамика одного пациента. Это сравнение локализаций, не специфический диагноз болезни Альцгеймера.",
+      "aliases": [
+        "Медиальная височная и задняя атрофия МРТ"
+      ]
+    },
+    {
+      "url": "atrophy.html?stage7Compare=5&condition306=parkinson&case306=stage7-msa&panel306=1#stage7-comparisons",
+      "title": "Атипичный паркинсонизм · MSA и PSP",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Отдельные опубликованные примеры, не динамика одного пациента. Признаки поддерживают клиническую гипотезу.",
+      "aliases": [
+        "Атипичный паркинсонизм · MSA и PSP МРТ"
+      ]
+    },
+    {
+      "url": "atrophy.html?stage7Compare=6#stage7-comparisons",
+      "title": "Атрофия ex vacuo и DESH",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Отдельные опубликованные примеры, не динамика одного пациента.",
+      "aliases": [
+        "Атрофия ex vacuo и DESH МРТ"
+      ]
+    },
+    {
+      "url": "csf-disorders.html?condition306=obstruction&case306=aqueduct1&panel306=1#neuro306",
+      "title": "Обструктивная гидроцефалия",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Обструктивная гидроцефалия МРТ"
+      ]
+    },
+    {
+      "url": "csf-disorders.html?condition306=communicating&case306=edema1&panel306=1#neuro306",
+      "title": "Сообщающаяся / вторичная гидроцефалия",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Сообщающаяся / вторичная гидроцефалия МРТ"
+      ]
+    },
+    {
+      "url": "csf-disorders.html?condition306=nph&case306=nph&panel306=1#neuro306",
+      "title": "Нормотензивная гидроцефалия · DESH",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Нормотензивная гидроцефалия · DESH МРТ"
+      ]
+    },
+    {
+      "url": "csf-disorders.html?condition306=exvacuo&case306=exvacuo&panel306=1#neuro306",
+      "title": "Расширение ex vacuo · атрофический паттерн",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Расширение ex vacuo · атрофический паттерн МРТ"
+      ]
+    },
+    {
+      "url": "csf-disorders.html?condition306=evans&case306=evans&panel306=1#neuro306",
+      "title": "Индекс Эванса · EI = A / B",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Индекс Эванса · EI = A / B МРТ"
+      ]
+    },
+    {
+      "url": "csf-disorders.html?condition306=angle&case306=angle&panel306=1#neuro306",
+      "title": "Каллозальный угол · правильная COR",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Каллозальный угол · правильная COR МРТ"
+      ]
+    },
+    {
+      "url": "csf-disorders.html?condition306=low&case306=stage7-sih&panel306=1#neuro306",
+      "title": "Внутричерепная гипотензия · SIH",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Внутричерепная гипотензия · SIH МРТ"
+      ]
+    },
+    {
+      "url": "csf-disorders.html?condition306=high&case306=stage7-iih12&panel306=1#neuro306",
+      "title": "Внутричерепная гипертензия · косвенные признаки",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Внутричерепная гипертензия · косвенные признаки МРТ"
+      ]
+    },
+    {
+      "url": "csf-disorders.html?stage7Compare=0&condition306=nph&case306=nph&panel306=1#stage7-comparisons",
+      "title": "Нормотензивная гидроцефалия и ex vacuo",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Отдельные опубликованные примеры, не динамика одного пациента. Сравнить верхние борозды, сильвиевы щели и каллозальный угол.",
+      "aliases": [
+        "Нормотензивная гидроцефалия и ex vacuo МРТ"
+      ]
+    },
+    {
+      "url": "csf-disorders.html?stage7Compare=1&condition306=nph&case306=evans&panel306=1#stage7-comparisons",
+      "title": "НТГ · индекс Эванса и каллозальный угол",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Опубликованные ориентиры измерения, не автоматическая оценка пациента.",
+      "aliases": [
+        "НТГ · индекс Эванса и каллозальный угол МРТ"
+      ]
+    },
+    {
+      "url": "csf-disorders.html?stage7Compare=2&condition306=nph&case306=vertex&panel306=1#stage7-comparisons",
+      "title": "DESH · высокая конвекситальная поверхность и сильвиевы щели",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Сопоставление признаков по публикации; наличие одного признака недостаточно.",
+      "aliases": [
+        "DESH · высокая конвекситальная поверхность и сильвиевы щели МРТ"
+      ]
+    },
+    {
+      "url": "csf-disorders.html?stage7Compare=3&condition306=obstruction&case306=aqueduct0&panel306=1#stage7-comparisons",
+      "title": "Водопровод · норма и обструкция",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Отдельные опубликованные примеры, не динамика одного пациента.",
+      "aliases": [
+        "Водопровод · норма и обструкция МРТ"
+      ]
+    },
+    {
+      "url": "csf-disorders.html?stage7Compare=4&condition306=communicating&case306=edema0&panel306=1#stage7-comparisons",
+      "title": "Перивентрикулярный сигнал: отёк или шапочки",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Отдельные опубликованные примеры, не динамика одного пациента. Не считать каждый FLAIR-сигнал трансэпендимальным отёком.",
+      "aliases": [
+        "Перивентрикулярный сигнал: отёк или шапочки МРТ"
+      ]
+    },
+    {
+      "url": "csf-disorders.html?stage7Compare=5&condition306=low&case306=stage7-sih&panel306=1#stage7-comparisons",
+      "title": "Внутричерепная гипотензия · мозг и оболочки",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Панели опубликованного наблюдения по подписям; не зарегистрированная серия. Исходные кадры и поздний контроль из публикации.",
+      "aliases": [
+        "Внутричерепная гипотензия · мозг и оболочки МРТ"
+      ]
+    },
+    {
+      "url": "csf-disorders.html?stage7Compare=6&condition306=high&case306=stage7-iih11&panel306=1#stage7-comparisons",
+      "title": "Внутричерепная гипертензия · пустое седло и орбиты",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Отдельные опубликованные примеры, не динамика одного пациента. Case 11 и Case 12 — разные пациенты.",
+      "aliases": [
+        "Внутричерепная гипертензия · пустое седло и орбиты МРТ"
+      ]
+    },
+    {
+      "url": "csf-disorders.html?stage7Compare=7&condition306=obstruction&case306=aqueduct1&panel306=1#stage7-comparisons",
+      "title": "Киста и блок водопровода",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Отдельные опубликованные примеры, не динамика одного пациента.",
+      "aliases": [
+        "Киста и блок водопровода МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?condition306=arachnoid&case306=stage7-arach&panel306=1#neuro306",
+      "title": "Арахноидальная",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Арахноидальная МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?condition306=pineal&case306=exp34-pineal-cyst&panel306=1#neuro306",
+      "title": "Пинеальная",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Пинеальная МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?condition306=pvs&case306=pvs&panel306=1#neuro306",
+      "title": "Периваскулярные",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Периваскулярные МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?condition306=fissure#neuro306",
+      "title": "Хориоидальная щель",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Критерии и схема; собственных снимков нет.",
+      "aliases": [
+        "Хориоидальная щель МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?condition306=mega#neuro306",
+      "title": "Mega cisterna magna",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Критерии и схема; собственных снимков нет.",
+      "aliases": [
+        "Mega cisterna magna МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?condition306=epidermoid&case306=stage7-epid&panel306=1#neuro306",
+      "title": "Эпидермоид",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Эпидермоид МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?condition306=colloid&case306=stage7-colloid&panel306=1#neuro306",
+      "title": "Коллоидная",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Коллоидная МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?condition306=dermoid&case306=dermoid&panel306=1#neuro306",
+      "title": "Дермоид",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Дермоид МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?condition306=neuroglial&case306=neuroglial&panel306=1#neuro306",
+      "title": "Нейроэпителиальная",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Нейроэпителиальная МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?condition306=porencephaly&case306=porencephaly&panel306=1#neuro306",
+      "title": "Энцефаломаляция",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Энцефаломаляция МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?condition306=rathke&case306=exp34-import-rathke&panel306=1#neuro306",
+      "title": "Кармана Ратке",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Кармана Ратке МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?condition306=fat&case306=exp34-lipoma&panel306=1#neuro306",
+      "title": "Жиросодержащие образования · липома / дермоид",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Жиросодержащие образования · липома / дермоид МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?stage7Compare=0&condition306=arachnoid&case306=arach-ax&panel306=1#stage7-comparisons",
+      "title": "Арахноидальная киста · три плоскости",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Панели опубликованного наблюдения по подписям; не зарегистрированная серия.",
+      "aliases": [
+        "Арахноидальная киста · три плоскости МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?stage7Compare=1&condition306=arachnoid&case306=arach-ax&panel306=1#stage7-comparisons",
+      "title": "Арахноидальная и эпидермоидная киста",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Отдельные опубликованные примеры, не динамика одного пациента. Сопоставить FLAIR и ДВИ/ИКД полного исследования.",
+      "aliases": [
+        "Арахноидальная и эпидермоидная киста МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?stage7Compare=2&condition306=epidermoid&case306=epid-flair&panel306=1#stage7-comparisons",
+      "title": "Эпидермоид · FLAIR и ДВИ",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Панели опубликованного наблюдения по подписям; не зарегистрированная серия. ИКД в этой паре не представлен.",
+      "aliases": [
+        "Эпидермоид · FLAIR и ДВИ МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?stage7Compare=3&condition306=pineal&case306=exp34-pineal-cyst&panel306=1#stage7-comparisons",
+      "title": "Пинеальная киста · сдавление водопровода",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Панели опубликованного наблюдения по подписям; не зарегистрированная серия.",
+      "aliases": [
+        "Пинеальная киста · сдавление водопровода МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?stage7Compare=4&condition306=colloid&case306=colloid-t1&panel306=1#stage7-comparisons",
+      "title": "Коллоидная киста · T1/T2",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Панели опубликованного наблюдения по подписям; не зарегистрированная серия.",
+      "aliases": [
+        "Коллоидная киста · T1/T2 МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?stage7Compare=5&condition306=rathke&case306=exp34-import-rathke&panel306=1#stage7-comparisons",
+      "title": "Киста Ратке · внутрикистозный узел",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Панели опубликованного наблюдения по подписям; не зарегистрированная серия.",
+      "aliases": [
+        "Киста Ратке · внутрикистозный узел МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?stage7Compare=6&condition306=fat&case306=exp34-lipoma&panel306=1#stage7-comparisons",
+      "title": "Липома, дермоид и диссеминация жира",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Отдельные опубликованные примеры, не динамика одного пациента.",
+      "aliases": [
+        "Липома, дермоид и диссеминация жира МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?stage7Compare=7&condition306=pvs&case306=pvs&panel306=1#stage7-comparisons",
+      "title": "Ликворные полости: ПВП, нейроглиальная киста, порэнцефалия",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Отдельные опубликованные примеры, не динамика одного пациента.",
+      "aliases": [
+        "Ликворные полости: ПВП, нейроглиальная киста, порэнцефалия МРТ"
+      ]
+    },
+    {
+      "url": "brain-cysts.html?stage7Compare=8&condition306=pvs&case306=exp34-pvs&panel306=1#stage7-comparisons",
+      "title": "ПВП · сочетание серий",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Панели опубликованного наблюдения по подписям; не зарегистрированная серия.",
+      "aliases": [
+        "ПВП · сочетание серий МРТ"
+      ]
+    },
+    {
+      "url": "chiari.html?condition306=chiari&case306=chiari-1&panel306=1#cases",
+      "title": "Киари I",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Киари I МРТ"
+      ]
+    },
+    {
+      "url": "chiari.html?condition306=chiari15&case306=chiari-15a&panel306=1#cases",
+      "title": "Киари 1,5",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Киари 1,5 МРТ"
+      ]
+    },
+    {
+      "url": "chiari.html?condition306=measure&case306=chiari-measure-a&panel306=1#cases",
+      "title": "Измерение по линии Мак-Рея",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Измерение по линии Мак-Рея МРТ"
+      ]
+    },
+    {
+      "url": "chiari.html?condition306=mimics&case306=chiari-sih&panel306=1#cases",
+      "title": "Приобретённое опущение миндалин",
+      "kind": "Клинический паттерн",
+      "area": "Головной мозг",
+      "text": "Снимки, схема, критерии.",
+      "aliases": [
+        "Приобретённое опущение миндалин МРТ"
+      ]
+    },
+    {
+      "url": "chiari.html?stage7Compare=0&condition306=chiari&case306=chiari-1&panel306=1#stage7-comparisons",
+      "title": "Киари I и измерение по линии Мак-Рея",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Отдельные опубликованные примеры, не динамика одного пациента. Опущение измеряется перпендикулярно линии, не вертикально по экрану.",
+      "aliases": [
+        "Киари I и измерение по линии Мак-Рея МРТ"
+      ]
+    },
+    {
+      "url": "chiari.html?stage7Compare=1&condition306=chiari15&case306=chiari-15a&panel306=1#stage7-comparisons",
+      "title": "Киари 1,5 · положение ствола и obex",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Отдельные опубликованные примеры, не динамика одного пациента. Две пациентки, не динамика.",
+      "aliases": [
+        "Киари 1,5 · положение ствола и obex МРТ"
+      ]
+    },
+    {
+      "url": "chiari.html?stage7Compare=2&condition306=chiari&case306=chiari-1&panel306=1#stage7-comparisons",
+      "title": "Киари I и приобретённое опущение",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Отдельные опубликованные примеры, не динамика одного пациента.",
+      "aliases": [
+        "Киари I и приобретённое опущение МРТ"
+      ]
+    },
+    {
+      "url": "chiari.html?stage7Compare=3&condition306=mimics&case306=chiari-sih&panel306=2#stage7-comparisons",
+      "title": "Гипотензия · исходно и после устранения утечки",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Один пациент; постдекомпрессионный кадр не использовать для обычного измерения Мак-Рея.",
+      "aliases": [
+        "Гипотензия · исходно и после устранения утечки МРТ"
+      ]
+    },
+    {
+      "url": "chiari.html?stage7Compare=4&condition306=mimics&case306=chiari-iih-11&panel306=1#stage7-comparisons",
+      "title": "Гипертензия · два примера",
+      "kind": "Клиническое сравнение",
+      "area": "Головной мозг",
+      "text": "Отдельные опубликованные примеры, не динамика одного пациента.",
+      "aliases": [
+        "Гипертензия · два примера МРТ"
+      ]
     }
   ]
 }

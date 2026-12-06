@@ -1336,7 +1336,8 @@
     "ankle274.js",
     "foot-mri-anatomy151.json",
     "multiple-sclerosis.html",
-    "multiple-sclerosis.js"
+    "multiple-sclerosis.js",
+    "chiari.js"
   ],
   "generated": [
     "app-version-data.js",
@@ -2586,7 +2587,8 @@
     "white-matter-console.js",
     "white-matter-console.css",
     "vascular-console.js",
-    "infection-console.js"
+    "infection-console.js",
+    "atrophy-csf-console.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
