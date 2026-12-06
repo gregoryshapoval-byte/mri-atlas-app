@@ -754,8 +754,8 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
-        "title": "Сухожилия бицепса",
-        "description": "Длинная головка · удерживающий комплекс · нестабильность · разрывы",
+        "title": "Бицепс и импинджменты",
+        "description": "Длинная головка · удерживающий комплекс · три вида импинджмента · акромион",
         "url": "biceps-tendon.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "biceps-mri/3.jpg",
@@ -871,9 +871,9 @@ export const regions=[
       {
         "title": "Дистальное сухожилие бицепса",
         "description": "Разрывы пучков · МР-снимки · прикрепление к лучевой кости",
-        "url": "biceps-tendon.html?from=elbow",
+        "url": "biceps-elbow.html?from=elbow",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
-        "thumb": "biceps-mri/3.jpg",
+        "thumb": "biceps-mri/6-1.jpg",
         "contentKind": "clinical"
       },
       {

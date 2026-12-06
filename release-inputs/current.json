@@ -1339,7 +1339,11 @@
     "multiple-sclerosis.js",
     "chiari.js",
     "neurofibromatosis.html",
-    "neurofibromatosis.js"
+    "neurofibromatosis.js",
+    "biceps-elbow.html",
+    "biceps-stage6-data.js",
+    "biceps-stage6.js",
+    "biceps-stage6.css"
   ],
   "generated": [
     "app-version-data.js",
@@ -2618,7 +2622,11 @@
     "brain-nav-external/vs-c.jpg",
     "brain-nav-external/vs-d.jpg",
     "shoulder-instability-stage5.js",
-    "shoulder-instability-stage5.css"
+    "shoulder-instability-stage5.css",
+    "biceps-elbow.html",
+    "biceps-stage6-data.js",
+    "biceps-stage6.js",
+    "biceps-stage6.css"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
