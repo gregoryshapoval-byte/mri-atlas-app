@@ -719,6 +719,9 @@ try{
   await page.locator('#n306-case-vii-deformity').waitFor();
   await page.goto(origin+'/assets/brain-oncology247.html');
   const diffusionButton=page.locator('#openDiffusion327');
+  const diffusionGroup=page.locator('#quick332 [data-nav-group="diffusion"]');
+  await diffusionGroup.locator('summary').waitFor();
+  if(!await diffusionButton.isVisible()) await diffusionGroup.locator('summary').click();
   await diffusionButton.click();
   const diffusion=page.getByRole('dialog',{name:'DWI и ADC на реальных снимках'});
   await diffusion.waitFor();
