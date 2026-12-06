@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(p,'utf8');
+const html=read('runtime-overrides/380/brain-oncology247.html');
+const js=read('runtime-overrides/380/nav327.js');
+const menu=read('runtime-overrides/380/regions.js');
+const previous=Function('return '+js.match(/const starts=(\{[^\n]+\});/)[1])();
+const groupIds=[...html.matchAll(/data-nav-group="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(groupIds.length,12);assert.equal(new Set(groupIds).size,12);
+const presets=[...html.matchAll(/data-start="([^"]+)"/g)].map(m=>m[1]);
+assert.deepEqual(new Set(presets),new Set(Object.keys(previous)));
+assert.equal(presets.length,17);assert.equal(presets.length,new Set(presets).size);
+assert.equal([...html.matchAll(/id="openDiffusion327"/g)].length,1);
+const section=html.match(/<section id="quick332"[\s\S]*?<\/section>/)[0];
+assert.equal([...section.matchAll(/<svg /g)].length,12);
+const links=[...section.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+for(const url of links){const path=url.replaceAll('&amp;','&');
+ assert.ok(menu.includes("'"+path+"'")||['glioma-followup.html','brain-metastases-followup.html','index.html#globalSearch252'].includes(path),url);
+}
+assert.ok(js.includes('closeStartGroups();'));assert.ok(!js.includes('otherPatterns332'));
+assert.ok(html.includes('по признакам; остальные направления открывают профильные клинические разборы'));
+console.log('PASS: 12 groups/icons, 17 unique existing presets, diffusion entry and '+links.length+' local clinical/search/anatomy routes.');

@@ -19,9 +19,21 @@ try {
  assert.ok(await page.locator('#cards a[href="brain-mimics331.html"]').isVisible());
  await page.locator('#moduleSearch').fill('');await page.locator('#cards > a').first().click();
  await page.waitForFunction(()=>document.documentElement.dataset.nav327==='ready');
+ assert.equal(await page.locator('#quick332 [data-nav-group]').count(),12);
+ for(const width of [320,360,393,768]){
+   await page.setViewportSize({width,height:852});
+   for(const group of await page.locator('#quick332 [data-nav-group]').all()){
+     await group.locator('summary').click();
+     assert.equal(await page.locator('#quick332 details[open]').count(),1);
+     assert.ok(await group.locator('.navStartChoices').isVisible());
+     assert.ok(await page.locator('#quick332').evaluate(el=>el.scrollWidth<=el.clientWidth));
+   }
+   await page.locator('#quick332 details[open] > summary').click();
+ }
+ await page.setViewportSize({width:393,height:852});
  const presets={deep:['loc','deep'],uniform:['enhance','uniform'],openring:['enhance','open_ring'],noenhance:['enhance','none'],csf:['structure','csf'],blood:['blood','suspected'],vessels:['vessels','yes']};
  for(const [id,[field,value]] of Object.entries(presets)){
-   await page.locator('#otherPatterns332 > summary').click();
+   await page.locator('[data-start="'+id+'"]').locator('xpath=ancestor::details[1]/summary').click();
    await page.locator('[data-start="'+id+'"]').click();
    assert.equal(new URL(page.url()).searchParams.get('n_'+field),value);
    assert.ok(await page.locator('#output327').isVisible());

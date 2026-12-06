@@ -26,10 +26,17 @@ function showResults() {
  target.scrollIntoView({block:'start'});
 }
 
+const startGroups = [...document.querySelectorAll('#quick332 [data-nav-group]')];
+function closeStartGroups() { for (const group of startGroups) group.open = false; }
+for (const group of startGroups) {
+ group.querySelector('summary').addEventListener('click', () => {
+  if (!group.open) for (const other of startGroups) if (other !== group) other.open = false;
+ });
+}
 for (const button of document.querySelectorAll('[data-start]')) {
  button.onclick = () => {
   $('#filters332').open = false;
-  $('#otherPatterns332').open = false;
+  closeStartGroups();
   $('#more327').open = false;
   $('#less327').open = false;
   for (const group of document.querySelectorAll('.advanced')) group.open = false;
