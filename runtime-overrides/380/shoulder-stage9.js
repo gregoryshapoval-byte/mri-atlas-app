@@ -18,7 +18,7 @@ function save(){try{sessionStorage.setItem('shoulder-stage9',JSON.stringify({id:
 function choose(c){active=c;index=0;compare=false;render();save()}
 function zoom(f,label,b){opener=b;$('zoomImage').src=f.src;$('zoomImage').alt=label;$('zoomRange').value='100';scale();$('zoomView').scrollTop=0;$('zoomView').scrollLeft=0;$('zoom').showModal()}
 function scale(){const v=$('zoomRange').value;$('zoomImage').style.width=v+'%';$('zoomValue').textContent=v+'%'}
-function photo(f,label){const fig=node('figure',null,'imagebox'),b=button('',()=>zoom(f,label,b));b.setAttribute('aria-label','Увеличить: '+label);const img=node('img');img.src=f.src;img.alt=label;b.append(img);fig.append(b,node('figcaption',label));return fig}
+function photo(f,label){const fig=node('figure',null,'imagebox'),b=button('',()=>zoom(f,label,b));b.setAttribute('aria-label','Увеличить: '+label);const img=node('img');img.src=f.src;img.alt=label;if(f.structure&&label.includes("другой пациент"))img.dataset.focusStructure=String(f.structure);b.append(img);fig.append(b,node('figcaption',label));return fig}
 export function comparisonFor(c,f,i){
  if(f.normal)return {frame:f.normal,label:'Норма · другой пациент, та же плоскость, близкий уровень'};
  const control=c.comparison&&(c.comparisonFrame===undefined||c.comparisonFrame===i)&&cases.find(x=>x.id===c.comparison);

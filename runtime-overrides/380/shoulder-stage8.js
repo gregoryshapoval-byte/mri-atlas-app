@@ -15,7 +15,7 @@ if(active.id===saved?.id){index=Math.min(Math.max(0,Math.trunc(Number(saved.inde
 if(params.has('frame')){index=Math.max(0,Math.min(frames().length-1,Math.trunc(Number(params.get('frame'))||0)));if(active.id==='on'&&Number.isInteger(frames()[index].cruessStage))stage=frames()[index].cruessStage;}
 function save(){try{sessionStorage.setItem('shoulder-stage8',JSON.stringify({id:active.id,index,compare,stage}))}catch{}}
 function choose(c){active=c;index=0;stage=0;render();save()}
-function photo(f,label){const fig=node('figure',null,'imagebox'),b=button('',()=>{const d=$('zoom');d.querySelector('img').src=f.src;d.querySelector('img').alt=label;d.showModal()});b.setAttribute('aria-label','Увеличить: '+label);const img=node('img');img.src=f.src;img.alt=label;b.append(img);fig.append(b,node('figcaption',label));return fig}
+function photo(f,label){const fig=node('figure',null,'imagebox'),b=button('',()=>{const d=$('zoom');d.querySelector('img').src=f.src;d.querySelector('img').alt=label;d.showModal()});b.setAttribute('aria-label','Увеличить: '+label);const img=node('img');img.src=f.src;img.alt=label;if(f.structure&&label.includes("другой пациент"))img.dataset.focusStructure=String(f.structure);b.append(img);fig.append(b,node('figcaption',label));return fig}
 function render(){
  $('groups').replaceChildren(...groups.map(([id,title])=>button(title,()=>choose(cases.find(c=>c.group===id)),active.group===id)));
  $('choices').replaceChildren(...cases.filter(c=>c.group===active.group).map(c=>button(c.title,()=>choose(c),c===active)));
