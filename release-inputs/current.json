@@ -1454,7 +1454,8 @@
     "prostate-rules.js",
     "pirr258.js",
     "rectal-cancer-data.js",
-    "rectal-cancer.js"
+    "rectal-cancer.js",
+    "pilonidal-sinus.html"
   ],
   "generated": [
     "app-version-data.js",
@@ -2912,7 +2913,13 @@
     "rectal-stage7/ATTRIBUTION.json",
     "rectal-stage7/ww-10.jpg",
     "rectal-stage7/ww-6.jpg",
-    "rectal-stage7/ww-7.jpg"
+    "rectal-stage7/ww-7.jpg",
+    "perianal-stage8-data.js",
+    "perianal-stage8-figures.js",
+    "perianal-stage8-rules.js",
+    "perianal-stage8-tools.js",
+    "perianal-stage8-viewer.js",
+    "perianal-stage8.css"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

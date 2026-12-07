@@ -241,6 +241,12 @@ function setupMalePelvisProfiles(series, annotations, jumpTo, getPanels) {
     if(buttons.has(requested)){selected.add(requested);modeReset=true;}
     const caseId=params.get('returnCase'),sector=params.get('returnSector');
     const rectal=params.get('returnRectal'),rectalFrame=params.get('returnFrame');
+    const perianal=params.get('returnPerianal');
+    if(perianal&&/^[A-Za-z0-9-]{1,60}$/.test(perianal)){
+      const back=make('a','‹ К тому же МР-примеру свища');
+      back.href='perianal-cases.html?case252='+encodeURIComponent(perianal)+'&pelvisOrigin='+(params.get('returnOrigin')==='female'?'female':'male')+(rectalFrame&&/^\d{1,2}$/.test(rectalFrame)?'&frame='+rectalFrame:'')+'#cases';
+      document.querySelector('.intro')?.append(back);
+    }
     const postRectal=params.get('returnPostRectal'),postScenario=params.get('returnPostScenario');
     if(postRectal&&/^[A-Za-z0-9-]{1,60}$/.test(postRectal)){
       const back=make('a','‹ К тому же МР-примеру после лечения прямой кишки');

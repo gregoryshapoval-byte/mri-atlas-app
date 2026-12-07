@@ -37,10 +37,11 @@ select.addEventListener('change', renderExample);
 renderExample();
 
 const smartTargets = new Set(['smart2024', 'smart-rifil', 'smart-hope', 'smart-garg']);
-const diagnosticTargets = new Set(['fistula-diagnostic-pairs', 'fistula-pair-opening', 'fistula-pair-high', 'fistula-pair-levator']);
+const diagnosticTargets = new Set(['stage8Classification','fistula-diagnostic-pairs', 'fistula-pair-opening', 'fistula-pair-high', 'fistula-pair-levator']);
 function revealReport() {
   const id = location.hash.slice(1);
   const direct = tabs.some(tab => tab.dataset.section === id);
+  if (id==='stage8Followup') {document.querySelector('[data-section=followup]')?.click();document.getElementById(id)?.scrollIntoView();return;}
   if (!direct && !smartTargets.has(id) && !diagnosticTargets.has(id)) return;
   const section = direct ? id : diagnosticTargets.has(id) ? 'guide' : 'report';
   showSection(section);

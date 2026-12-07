@@ -1,13 +1,22 @@
-import {makeScanHint} from './perianal-report-examples.js';
+import {parksTypes,jamesGrades,classificationSvg} from './perianal-classifications.js';
+import {stage8NormalLink,modelForCase} from './perianal-stage8-data.js';
+import {stablePerianalViewer} from './perianal-stage8-viewer.js';
+import {makeScanHint,reportExample} from './perianal-report-examples.js';
 import {clinicalFistulaLinks,anatomyCaseUrl,clinicalCaseUrl,fistulaModelUrl} from './perianal-clinical-links.js';
 import { appendCaseScheme, appendCaseReview } from './case-schemes341.js';
 import {initPanelZoom} from './case-panels.js';
-import {cases, sources, perianalGallery, perianalCredit} from './perianal-case-gallery.js';
+import {cases, sources, perianalLayout, perianalCredit} from './perianal-case-gallery.js';
 import {clinicalFrameSummary} from './perianal-frame-summary.js';
 const el=id=>document.getElementById(id);
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
-let selected=cases[0],filter='Все',query='';
 const params = new URLSearchParams(location.search);
+const origin=params.get('pelvisOrigin'),storageKey='perianal-stage8-'+(origin||'all');let saved={};
+try{saved=JSON.parse(sessionStorage.getItem(storageKey)||'{}')||{}}catch{}
+let selected=cases.find(c=>c.id===params.get('case252'))||cases.find(c=>c.id===params.get('lessonVariant'))||cases.find(c=>c.id===saved.id)||cases[0],filter='Все',query='';
+let frame=params.has('frame')&&/^\d+$/.test(params.get('frame'))?+params.get('frame'):selected.id===saved.id?saved.frame:0;
+function remember(){if(!selected)return;try{sessionStorage.setItem(storageKey,JSON.stringify({id:selected.id,frame}))}catch{}
+ const url=new URL(location.href);url.searchParams.set('case252',selected.id);url.searchParams.set('frame',String(frame??0));history.replaceState(history.state,'',url.href);}
+
 const lessonLink = el('lessonModelLink');
 const groups=['Все',...new Set(cases.map(c=>c.group))];
 const caseAliases = {
@@ -23,33 +32,44 @@ function visible() {
  });
 }
 function renderFilters(){const label=make('label','Тема'),select=make('select');select.id='caseGroup';label.htmlFor=select.id;for(const g of groups){const o=make('option',g);o.value=g;select.append(o);}select.value=filter;select.onchange=()=>{filter=select.value;refresh();};el('caseFilters').replaceChildren(label,select);}
-function refresh(){const items=visible();if(!items.includes(selected))selected=items[0];renderFilters();renderChoices();renderCase();}
+function refresh(){const items=visible();if(!items.includes(selected)){selected=items[0];frame=0;}renderFilters();renderChoices();renderCase();}
 function renderChoices(){
  const items=visible(),label=make('label',`Пример · ${items.length} из ${cases.length}`),select=make('select');select.id='caseSelect';label.htmlFor=select.id;
  for(const c of items){const o=make('option',c.title);o.value=c.id;o.dataset.case=c.id;select.append(o);}select.value=selected?.id||'';select.disabled=!items.length;
- select.onchange=()=>{selected=cases.find(c=>c.id===select.value);renderCase();};
+ select.onchange=()=>{if(selected?.id!==select.value)frame=0;selected=cases.find(c=>c.id===select.value);renderCase();remember();};
  const prev=make('button','←'),next=make('button','→');
  prev.type=next.type='button';
  prev.setAttribute('aria-label','Предыдущая иллюстрация');
  next.setAttribute('aria-label','Следующая иллюстрация');
  prev.disabled=next.disabled=!items.length;
- const step=d=>{selected=items[(items.indexOf(selected)+d+items.length)%items.length];select.value=selected.id;renderCase();};prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+ const step=d=>{selected=items[(items.indexOf(selected)+d+items.length)%items.length];select.value=selected.id;frame=0;renderCase();remember();};prev.onclick=()=>step(-1);next.onclick=()=>step(1);
  el('caseChoices').replaceChildren(label,select,prev,next);
 }
 function renderCase(){
  const c=selected,root=el('realCase');
- lessonLink.href = fistulaModelUrl(params.has('lessonVariant') ? undefined : c?.id, params);
+ lessonLink.href = fistulaModelUrl(c?.id, params);
+ lessonLink.textContent=modelForCase(c?.id)?'Учебный ход · этот вариант':'Учебные ходы';
  root.replaceChildren();
  if(!c){root.append(make('p','По этому запросу нет иллюстраций. Измените поиск или выберите «Все».'));return;}
- root.append(make('h3',c.title),makeScanHint(c.id),perianalGallery(c),
-  make('p',c.series,'caseMeta'),clinicalFrameSummary(c.id,c.finding));
+ const jumps=make('div',null,'fistula8-jumps'),normal=[];
+ if(origin==='female'){const a=make('a','Норма · женский таз');a.href='female-pelvis-mri.html';jumps.append(a)}
+ for(const [plane,label] of [['ax','AX'],['sag','SAG'],['cor','COR']]){const a=make('a','Норма (муж.) · '+label);normal.push([a,plane]);jumps.append(a);}
+ const v=stablePerianalViewer(c,perianalLayout(c),{frame,onChange:i=>{frame=i;for(const [a,p] of normal)a.href=stage8NormalLink(c.id,i,p,origin);remember()}});
+ frame=v.index;for(const [a,p] of normal)a.href=stage8NormalLink(c.id,frame,p,origin);
+ root.append(make('h3',c.title),v.root,jumps);
+ if(modelForCase(c.id)){const link=make('a','Открыть соответствующий учебный ход →','caseFeature');link.href=fistulaModelUrl(c.id,params);root.append(link)}
+ root.append(make('p',c.series,'caseMeta'),clinicalFrameSummary(c.id,c.finding));
  const anatomy = clinicalFistulaLinks[c.id];
  if(anatomy){
   const a = make('a','Открыть контрольный срез анатомии →','caseFeature');
   a.href = anatomyCaseUrl(c.id);
   root.append(a,make('p',anatomy.landmark,'caseMeta'));
  }
- appendCaseScheme(root, 'perianal', c.id);
+ if(!appendCaseScheme(root, 'perianal', c.id)&&modelForCase(c.id)){
+  const [system,num]=modelForCase(c.id).split('-'),m=(system==='parks'?parksTypes:jamesGrades).find(n=>n.number===Number(num));
+  if(m){const f=make('figure',null,'case-scheme');f.innerHTML=classificationSvg(m,system==='parks'?'Parks':'St James',{showBadge:false});f.append(make('figcaption','Условная схема основного типа, не реконструкция хода конкретного пациента. '+m.note));root.append(f)}
+ }
+ root.append(makeScanHint(c.id));
  root.append(make('p',c.question,'casePanelNote'));
  const review=make('details',null,'caseAnswer');
  appendCaseReview(root, [
@@ -59,7 +79,10 @@ function renderCase(){
  const reportLink = make('a','Условный пример описания и заключения →','caseFeature');
  reportLink.href = clinicalCaseUrl(c.id,'report');
  root.append(reportLink);
- review.append(perianalCredit(c));
+ const sample=reportExample(c.id),worked=make('article',null,'fistula8-report');
+ worked.append(make('h3','Условный пример описания'),make('p','Учебный случай: размеры, часы и классификация в этом тексте не относятся автоматически к опубликованным кадрам.'),make('p',sample.description),make('h4','Заключение'),make('p',sample.impression));
+ if(sample.classifications){const p=make('p','Для условного примера: '+Object.entries(sample.classifications).map(([k,v])=>({parks:'Parks',james:'St James',garg:'Garg'})[k]+': '+v).join(' · '));worked.append(p)}
+ const copy=make('button','Копировать учебный текст');copy.type='button';copy.onclick=async()=>{const text=sample.description+'\nЗаключение: '+sample.impression;try{await navigator.clipboard.writeText(text);copy.textContent='Скопировано'}catch{const t=make('textarea');t.value=text;worked.append(t);t.select()}};worked.append(copy);root.append(worked,v.original);review.append(perianalCredit(c));
 }
 initPanelZoom();
 el('caseSearch').oninput=e=>{query=e.target.value.trim().toLowerCase();refresh();};

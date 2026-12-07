@@ -1,3 +1,4 @@
+import {modelForCase} from './perianal-stage8-data.js';
 import {reportExampleId} from './perianal-report-examples.js';
 export const clinicalFistulaLinks = {
   'vo-low': {
@@ -80,7 +81,7 @@ export function fistulaModelUrl(caseId, params = new URLSearchParams(location.se
     }
     return queryUrl('perianal-mri.html',target);
   }
-  const model = Object.hasOwn(clinicalFistulaLinks,caseId) && clinicalFistulaLinks[caseId].model;
+  const model = modelForCase(caseId);
   return queryUrl('perianal-mri.html',model ? {fistula:model, variant:caseId} : {fistula:'parks-1'});
 }
 

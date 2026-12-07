@@ -1,0 +1,24 @@
+.fistula8-viewer{--fistula8-height:clamp(220px,48vh,420px);min-width:0;display:block!important;margin:10px 0}
+.fistula8-viewport{height:var(--fistula8-height);width:100%;display:flex!important;align-items:center;justify-content:center;background:#05090d;border:1px solid #45606f;border-radius:10px;padding:0;overflow:hidden}
+.fistula8-viewport>img{width:100%;height:100%;object-fit:contain;display:block}
+.fistula8-crop{position:relative;display:block;overflow:hidden;flex:none;max-width:100%}
+#caseZoom .fistula8-crop{max-width:none}
+.fistula8-paging{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:6px;align-items:center;text-align:center;margin:5px 0}
+.fistula8-paging button{padding:0;min-height:44px;font-size:1.35rem}
+.fistula8-strip{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.fistula8-strip button{white-space:normal;overflow-wrap:anywhere;flex:1 1 90px;min-width:0;font-size:.78rem;padding:6px;line-height:1.25}
+.fistula8-strip button[aria-pressed=true]{background:#214f51;border-color:#79d7cb}
+.fistula8-caption{height:4.5em;overflow:auto;font-size:.85rem;color:#bdcbd2;margin:5px 0}
+.fistula8-jumps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.fistula8-jumps a{padding:6px;border:1px solid #425768;border-radius:7px;font-size:.82rem}
+.fistula8-report{margin:12px 0;padding:10px;border:1px solid #425768;border-radius:9px}
+.fistula8-report p{line-height:1.5}
+.fistula8-tool .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px}
+.fistula8-tool label{display:block;min-width:0;overflow-wrap:anywhere}
+.fistula8-tool select,.fistula8-tool input{width:100%;min-width:0;max-width:100%;font:inherit}
+.fistula8-tool input[type=checkbox]{width:auto}
+.fistula8-tool output{display:block;color:#a5e0d5;font-weight:600;margin:8px 0;line-height:1.5}
+.fistula8-tool [hidden]{display:none!important}
+.fistula8-tool label{margin:8px 0}
+.fistula8-tool select{display:block;margin-top:3px}
+.fistula8-paging select{width:100%;min-width:0}

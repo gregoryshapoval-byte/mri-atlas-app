@@ -1,3 +1,4 @@
+import {publishedFigures} from './perianal-stage8-figures.js';
 import {makeScanHint, reportExample} from './perianal-report-examples.js';
 import {initPanelZoom, createPanelGallery} from './case-panels.js';
 import {cases, perianalGallery, perianalCredit} from './perianal-case-gallery.js';
@@ -141,95 +142,6 @@ export function fistulaVariants(model) {
   }));
 }
 
-const publishedFigures = {
-  'khanduri-5': {
-    title: 'Транссфинктерный свищ с седалищно-анальным абсцессом',
-    caption: 'На корональной STIR (A) оранжевая стрелка отмечает ход, синяя — полость в седалищно-анальной ямке. На B и C авторы показывают ответвления.',
-    source: 'Khanduri и соавт., 2025 · рис. 5',
-    url: 'https://doi.org/10.7759/cureus.93825',
-    license: 'CC BY 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    file: 'khanduri-5.jpg',
-    size: [750,662],
-    panels: [
-      {box:[0,0,394,314],label:'A · Корональная STIR: ход и полость'},
-      {box:[394,0,356,314],label:'B · Корональная STIR: ответвления'},
-      {box:[0,314,394,348],label:'C · Сагиттальная STIR: ответвление'},
-      {box:[394,314,356,348],label:'D · Т2: область пересечения сфинктеров'},
-    ],
-  },
-  'pham-1': {
-    title: 'Супрасфинктерный свищ',
-    caption: 'По классификации авторов — Parks III / St James 5 / Garg V. Корональные T2, STIR и T1 FS после контрастирования.',
-    source: 'Pham и соавт., 2026 · рис. 1',
-    url: 'https://link.springer.com/article/10.1186/s12880-026-02616-5/figures/1',
-    license: 'CC BY-NC-ND 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
-    file: 'pham-1.png',
-    size: [685,243],
-  },
-  'zhao-2f': {
-    title: 'Экстрасфинктерный свищ',
-    caption: 'На панели F авторы показывают экстрасфинктерный ход на сагиттальной T2 с подавлением жира.',
-    source: 'Zhao и соавт., 2023 · рис. 2F',
-    url: 'https://e-century.us/files/ajtr/15/5/ajtr0147197.pdf#page=4',
-    license: 'CC BY-NC · условия издателя',
-    licenseUrl: 'https://e-century.us/web/journal_author_info.php?journal=ajtr',
-    file: 'zhao-2.jpg',
-    size: [1200, 755],
-    panels: [{box:[800,381,400,374], label:'F · сагиттальная T2 FS'}],
-  },
-  'aggarwal-1': {
-    title: 'Простой межсфинктерный свищ',
-    caption: 'На STIR и постконтрастных T1 FS ход расположен между сфинктерами. Внутреннее отверстие на 6 часах по данным авторов.',
-    source: 'Aggarwal и соавт., 2024 · рис. 1',
-    url: 'https://doi.org/10.7759/cureus.53485',
-    license: 'CC BY 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    file: 'aggarwal-1.jpg',
-    size: [986,1214],
-    panels: [
-      {box:[0,0,493,369], label:'A · аксиальная STIR, межсфинктерный ход'},
-      {box:[493,0,493,369], label:'B · аксиальная STIR, внутреннее отверстие'},
-      {box:[0,369,493,443], label:'C · корональная STIR'},
-      {box:[493,369,493,443], label:'D · аксиальная T1 FS после контраста'},
-      {box:[0,812,493,402], label:'E · аксиальная DWI'},
-    ],
-  },
-  'aggarwal-3': {
-    title: 'Транссфинктерный свищ без осложнений',
-    caption: 'Ход справа на корональной STIR и на постконтрастной T1 FS. Проследите пересечение наружного сфинктера.',
-    source: 'Aggarwal и соавт., 2024 · рис. 3',
-    url: 'https://doi.org/10.7759/cureus.53485',
-    license: 'CC BY 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    file: 'aggarwal-3.jpg',
-    size: [986,755],
-    panels: [
-      {box:[0,0,493,374], label:'A · корональная STIR'},
-      {box:[493,0,493,374], label:'B · аксиальная T1 FS после контраста'},
-      {box:[0,374,493,381], label:'C · корональная T1 FS после контраста'},
-      {box:[493,374,493,381], label:'D · аксиальная DWI'},
-    ],
-  },
-  'aggarwal-4': {
-    title: 'Транссфинктерный свищ с вторичной ветвью',
-    caption: 'На панелях A–C показан основной ход. На D–E стрелки указывают на заднюю вторичную ветвь. Авторы относят этот случай к St James 4.',
-    source: 'Aggarwal и соавт., 2024 · рис. 4',
-    url: 'https://doi.org/10.7759/cureus.53485',
-    license: 'CC BY 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    file: 'aggarwal-4.jpg',
-    size: [986,1234],
-    panels: [
-      {box:[0,0,499,411], label:'A · аксиальная STIR, основной ход'},
-      {box:[499,0,487,411], label:'B · аксиальная T1 FS после контраста, основной ход'},
-      {box:[0,411,499,433], label:'C · аксиальная DWI'},
-      {box:[499,411,487,433], label:'D · аксиальная STIR, вторичная ветвь'},
-      {box:[0,844,499,390], label:'E · аксиальная T1 FS после контраста, вторичная ветвь'},
-    ],
-  },
-};
 
 const casesById = new Map(cases.map(item => [item.id, item]));
 
@@ -298,6 +210,7 @@ export function createFistulaLesson() {
     const report = reportExample(model.variant);
     const grades = document.createElement('dl');
     grades.className = 'fistulaClassification';
+    grades.setAttribute('aria-label','Классификации условного учебного примера, не отдельного опубликованного пациента');
     for (const [key, name] of [['parks', 'Parks'], ['james', 'St James'], ['garg', 'Garg']]) {
       const row = document.createElement('div');
       row.dataset.classification = key;
@@ -306,6 +219,7 @@ export function createFistulaLesson() {
     }
     diagram.innerHTML = classificationSvg(model.drawing, model.system, {showBadge: false});
     diagram.prepend(grades);
+    diagram.prepend(element('p', 'Классификации ниже относятся к условной схеме и примеру описания. Для опубликованного пациента доля сфинктера и клинические факторы могут быть неизвестны.'));
     diagram.append(element('figcaption', model.drawing.note));
     description.textContent = report.description;
     impression.textContent = report.impression;
