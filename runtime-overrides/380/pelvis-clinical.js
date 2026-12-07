@@ -1,3 +1,4 @@
+import {setMalePelvisBreadcrumbs} from './male-pelvis-navigation.js';
 import {appendPelvicDiagram} from './pelvic-case-diagrams.js';
 import {comparisons, urethra, adt, sources, figureSizes} from './pelvis-clinical-data.js';
 
@@ -95,3 +96,14 @@ zoomToggle.onclick = () => {
 };
 dialog.addEventListener('close', () => opener?.focus({preventScroll:true}));
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+
+// Menu entry into comparisons, ADT and urethra must preserve the selected area.
+if (new URLSearchParams(location.search).get('pelvisOrigin') === 'male') {
+  setMalePelvisBreadcrumbs();
+  const header = document.querySelector('header');
+  if (header && !header.querySelector('a[href="region.html?area=male-pelvis"]')) {
+    const back = element('a', '‹ Мужской таз');
+    back.href = 'region.html?area=male-pelvis';
+    header.prepend(back);
+  }
+}

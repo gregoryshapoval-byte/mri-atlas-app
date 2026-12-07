@@ -1245,21 +1245,21 @@ export const regions=[
   {
     "id": "male-pelvis",
     "name": "Мужской таз",
-    "description": "Простата и мошонка · общие модули таза",
+    "description": "МР-анатомия, лимфоузлы и клиническая диагностика",
     "image": "menu-thumbs/male-pelvis-mri.webp",
     "homeThumb": "male-pelvis-mri-images/sag-001.jpg",
     "items": [
       {
-        "title": "МРТ мужского таза · исходный атлас",
-        "description": "Предстательная железа, органы и структуры таза",
+        "title": "Нормальная МР-анатомия",
+        "description": "220 кадров в трёх плоскостях · органы, мышцы, фасции и точки",
         "url": "male-pelvis-mri.html",
         "type": "МРТ",
         "thumb": "menu-thumbs/male-pelvis-mri.webp",
         "contentKind": "mri"
       },
       {
-        "title": "Образования яичка и придатка",
-        "description": "Доброкачественные образования · 12 карточек · МР-признаки и ловушки",
+        "title": "Яички и мошонка · образования",
+        "description": "Яичко и придаток · доброкачественные образования, 12 карточек",
         "url": "testis-benign.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "recovery305/testis-icon.jpg",
@@ -1267,14 +1267,14 @@ export const regions=[
       },
       {
         "title": "Рак простаты · PI-RADS",
-        "description": "Зоны простаты · требования к МРТ · оценка очагов",
+        "description": "PI-RADS v2.1 · зоны, оценка очагов, секторная карта и протокол",
         "url": "prostate-cancer.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "menu-thumbs/prostate-cancer.svg",
         "contentKind": "clinical"
       },
       {
-        "title": "Рецидив рака простаты · PI-RR",
+        "title": "Простата после операции и лучевой терапии · PI-RR",
         "description": "После РПЭ и ЛТ · DWI / DCE · категория · протокол и описание",
         "url": "prostate-recurrence.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
@@ -1290,7 +1290,7 @@ export const regions=[
         "contentKind": "mri"
       },
       {
-        "title": "ЭКХ и пилонидальная киста",
+        "title": "Эпителиальный копчиковый ход (ЭКХ)",
         "description": "Реальные МРТ · ветви · абсцесс · копчик · отличие от анального свища",
         "url": "pilonidal-sinus.html?from=pelvis",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
@@ -1306,7 +1306,7 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
-        "title": "Рак прямой кишки",
+        "title": "Рак прямой кишки · первичное стадирование",
         "description": "Стадирование · MRF / EMVI · ответ на лечение · протокол GE",
         "url": "rectal-cancer.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
@@ -1407,6 +1407,30 @@ export const regions=[
         "url": "perianal-cases.html#followup",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "menu-thumbs/perianal-mri.webp",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Лимфоузлы · цветовые зоны",
+        "description": "16 групп в трёх плоскостях · тазовые лимфатические узлы, латеральные группы ESGAR",
+        "url": "male-pelvis-mri.html?nodes=all&series=312-contraste_&frame=10",
+        "type": "МРТ",
+        "thumb": "menu-thumbs/male-pelvis-mri.webp",
+        "contentKind": "mri"
+      },
+      {
+        "title": "Простата · диагностические сравнения",
+        "description": "ДГПЖ, простатит, рак, экстрапростатическое распространение и имитаторы",
+        "url": "prostate-comparisons.html",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/prostate-cancer.svg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Простата на фоне гормонотерапии · АДТ",
+        "description": "Андрогенная депривация, оценка изменений и динамики",
+        "url": "prostate-adt.html",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/prostate-cancer.svg",
         "contentKind": "clinical"
       }
     ],

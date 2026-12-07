@@ -1,5 +1,5 @@
 import {femalePelvisGroups,withFemalePelvisOrigin} from './female-pelvis-navigation.js';
-import {malePelvisGroups,withMalePelvisOrigin} from './male-pelvis-navigation.js';
+import {malePelvisGroups,withMalePelvisOrigin,malePelvisIcons,malePelvisSectionIcons} from './male-pelvis-navigation.js';
 import {shoulderGroups, shoulderIcons, shoulderSectionIcons} from './shoulder-menu.js';
 import {regions} from './anatomy-regions.js';
 import {groupItems,matches,cardBadge} from './navigation238.js';
@@ -115,7 +115,7 @@ const sectionMenuIcons = new Map([
  ['brain-clinical299.html#tumor-other','tumor-other']
 ]);
 function brainIcon(key) {
-  const [color,drawing] = (area==='shoulder' ? shoulderIcons[key] : undefined) ?? brainIcons[key];
+  const [color,drawing] = (area==='shoulder' ? shoulderIcons[key] : area==='male-pelvis' ? malePelvisIcons[key] : undefined) ?? brainIcons[key];
   return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="12" fill="#101d2b"/><g color="'+color+'" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</g></svg>');
 }
 const temporalBoneGroups = [
@@ -197,10 +197,10 @@ const kneeGroups = [
 ];
 const groupedMenu = area === 'brain' ? brainGroups : area === 'shoulder' ? shoulderGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : area === 'knee' ? kneeGroups : null;
 const groupedItems = r ? [...new Map([...r.items, ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()].filter(item => area!=='shoulder' || item.url!=='shoulder-visibility.html') : [];
-const illustratedMenu = area==='brain'||area==='shoulder';
+const illustratedMenu = ['brain','shoulder','male-pelvis'].includes(area);
 const menuStateKey = 'mriatlas-'+area+'-menu-v1';
 const menuIcon = key => brainIcon(key);
-const menuSectionIcons = area==='shoulder' ? shoulderSectionIcons : sectionMenuIcons;
+const menuSectionIcons = area==='shoulder' ? shoulderSectionIcons : area==='male-pelvis' ? malePelvisSectionIcons : sectionMenuIcons;
 const openGroups = new Set();
 if(illustratedMenu) try {
   const saved=JSON.parse(sessionStorage.getItem(menuStateKey)||'{}');
@@ -249,7 +249,7 @@ function renderGroupedMenu() {
   const groupMatches = new Set(matchingGroups.flatMap(g=>g.urls));
   const results = groupedItems.filter(item => matches(item, term) || groupMatches.has(item.url));
   const byUrl = new Map(results.map(item => [item.url, item]));
-  if (illustratedMenu) document.querySelector('#regionDescription').textContent = 'МР-анатомия, диагностический навигатор и клинические модули';
+  if (illustratedMenu) document.querySelector('#regionDescription').textContent = area==='male-pelvis' ? 'МР-анатомия, лимфоузлы и клиническая диагностика' : 'МР-анатомия, диагностический навигатор и клинические модули';
   document.querySelector('#crumb').hidden = true;
   search.placeholder = 'Найти тему в разделе';
   count.textContent = term ? String(results.length) : '';
