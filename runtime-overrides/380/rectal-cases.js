@@ -41,7 +41,7 @@ function refresh(){
 }
 function crop(path,layout,panel,stage=false){
  const [x,y,w,h]=panel.box,frame=make('span',null,'rectal6-frame');
- frame.style.aspectRatio=w+' / '+h;frame.style.width=stage?'min(100%, calc(var(--stage-h) * '+(w/h)+'))':'100%';
+ frame.style.aspectRatio=w+' / '+h;frame.style.width=stage?'min(100%, calc((var(--stage-h) - 2px) * '+(w/h)+'))':'100%';
  const im=make('img');im.src=path;im.alt=panel.label;im.decoding='async';
  Object.assign(im.style,{width:layout.width/w*100+'%',height:layout.height/h*100+'%',left:-x/w*100+'%',top:-y/h*100+'%'});
  frame.append(im);return frame;

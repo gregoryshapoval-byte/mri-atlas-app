@@ -6,7 +6,7 @@ export function stablePerianalViewer(c,layout,{frame,onChange}={}){
  let index=clamp(frame,panels.length);
  function crop(p,stage){
   const [x,y,w,h]=p.box,box=el('span',undefined,'fistula8-crop'),img=el('img');
-  box.style.aspectRatio=w+'/'+h;box.style.width=stage?'min(100%, calc(var(--fistula8-height) * '+(w/h)+'))':'100%';
+  box.style.aspectRatio=w+'/'+h;box.style.width=stage?'min(100%, calc((var(--fistula8-height) - 2px) * '+(w/h)+'))':'100%';
   Object.assign(img.style,{position:'absolute',width:layout.width/w*100+'%',height:layout.height/h*100+'%',left:-x/w*100+'%',top:-y/h*100+'%',maxWidth:'none',maxHeight:'none',objectFit:'fill'});
   img.src=path;img.alt=p.label;box.append(img);return box;
  }

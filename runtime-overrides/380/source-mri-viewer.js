@@ -1,5 +1,5 @@
 import {zoneSeries,resolveSeriesFrame,flowPosition} from './viewer-series-flow.js';
-import {setupViewerPage,fitZoom,iconMarkup,applySeriesFit,fitViewer,watchViewerSize} from './viewer-ui.js';
+import {setupViewerPage,fitZoom,iconMarkup,applySeriesFit,fitViewer,fittedView,watchViewerSize} from './viewer-ui.js';
 import {SliceGestures} from './brain-gestures.js';
 import {AnnotationLayer} from './brain-labels.js';
 setupViewerPage();
@@ -12,6 +12,30 @@ const malePelvis = moduleName==='male-pelvis-mri';
 const femalePelvis = moduleName==='female-pelvis-mri';
 const wrist = moduleName==='wrist-mri';
 const pelvicAtlas = malePelvis || femalePelvis;
+// Pelvic two-window fit: a reset/series change may run before a pending
+// ResizeObserver callback. Keep the baseline from the actual completed fit,
+// rather than recomputing it for the new series at the previous window size.
+const stablePelvicFit=malePelvis||moduleName==='perianal-mri';
+function watchPelvicViewerSize(viewer){
+ if(typeof ResizeObserver==='undefined')return;
+ let width=0,height=0,baseline;
+ viewer.syncFitBaseline=()=>{
+  width=viewer.stage.clientWidth;height=viewer.stage.clientHeight;
+  baseline=fittedView(viewer,width,height);
+ };
+ viewer.syncFitBaseline();
+ const observer=new ResizeObserver(()=>{
+  const w=viewer.stage.clientWidth,h=viewer.stage.clientHeight;
+  if(!w||!h||(w===width&&h===height))return;
+  const old=baseline,next=fittedView(viewer,w,h),ratio=viewer.zoom/old.zoom;
+  const dx=(viewer.x-old.x*ratio)/Math.max(1,width),dy=(viewer.y-old.y*ratio)/Math.max(1,height);
+  viewer.zoom=clamp(next.zoom*ratio,1,5);const r=viewer.zoom/next.zoom;
+  viewer.x=next.x*r+dx*w;viewer.y=next.y*r+dy*h;
+  width=w;height=h;baseline=next;viewer.transform();
+ });
+ observer.observe(viewer.stage);viewer.sizeObserver=observer;
+}
+
 const nodalOverview = moduleName==='abdomen-pelvis-ct' && new URLSearchParams(location.search).has('nodes');
 let pelvisStart = {}, pelvisPositions = {};
 function initialIndex(series){
@@ -84,9 +108,9 @@ class Viewer{
  transform(){this.stage.style.touchAction='none';const maxX=this.stage.clientWidth*(this.zoom-1)/2,maxY=this.stage.clientHeight*(this.zoom-1)/2;this.x=clamp(this.x,-maxX,maxX);this.y=clamp(this.y,-maxY,maxY);this.img.style.transform=`translate(${this.x}px,${this.y}px) scale(${this.zoom}) rotate(${this.rotation}deg) scale(${this.flipX},${this.flipY})`;this.el.querySelector('.fit').textContent='↺ '+Math.round(this.zoom/fitZoom(this)*100)+'%';this.el.querySelector('.fit').setAttribute('aria-label','Сбросить масштаб');this.ann?.transform();nodalLayer?.transform(this)}
  scale(z){this.zoom=clamp(z,1,5);this.transform()}
  applyDefaultView(){const frontal=moduleName==='wrist-mri'&&this.series.sourceSeries===668;this.rotation=0;this.flipX=1;this.flipY=frontal?-1:1;this.x=this.y=0;if(this.stage)fitViewer(this);else this.zoom=frontal?2.14:1}
- reset(){if(this.gestures)this.gestures.lastTap=0;this.applyDefaultView();this.el.querySelector('.bright').value=this.el.querySelector('.ct').value=100;this.img.style.filter='none';this.transform()}
+ reset(){if(this.gestures)this.gestures.lastTap=0;this.applyDefaultView();this.el.querySelector('.bright').value=this.el.querySelector('.ct').value=100;this.img.style.filter='none';this.transform();this.syncFitBaseline?.()}
  applyFrame(target){
-  if(target.series!==this.series){const ratio=this.zoom/fitZoom(this);this.series=target.series;this.index=target.index;this.select.value=this.series.id;fitViewer(this);const fitted=this.zoom;this.zoom=clamp(fitted*ratio,1,5);const r=this.zoom/fitted;this.x*=r;this.y*=r;if(this.ann){this.ann.selected=null;this.ann.labelPage=0}}
+  if(target.series!==this.series){const ratio=this.zoom/fitZoom(this);this.series=target.series;this.index=target.index;this.select.value=this.series.id;fitViewer(this);const fitted=this.zoom;this.zoom=clamp(fitted*ratio,1,5);const r=this.zoom/fitted;this.x*=r;this.y*=r;this.syncFitBaseline?.();if(this.ann){this.ann.selected=null;this.ann.labelPage=0}}
   else this.index=target.index;
  }
  neighborFrame(delta){const t=resolveSeriesFrame(data,moduleName,this.series,this.index+delta);return t.series.frames[t.index]}
@@ -131,7 +155,7 @@ function updateViewerPair(){
 }
 function build(restore){
  const ss=data.series.filter(s=>s.group===group),count=$('#compare').checked?2:1;for(const p of panels){p.sizeObserver?.disconnect();p.setFullscreen(false)}panels=[];$('#viewers').replaceChildren();$('#viewers').classList.toggle('compare',count===2);
- for(let i=0;i<count;i++){const series=ss.find(s=>s.id===restore?.ids?.[i])||(i===0&&ss.find(s=>s.id===document.body.dataset.defaultSeries))||((femalePelvis||wrist)&&i===1&&ss.find(s=>pairedSequence(panels[0].series,s)))||((pelvicAtlas||wrist)&&i===1&&ss.find(s=>s!==panels[0].series))||ss[i]||ss[0];const p=new Viewer(series,restore?.indices?.[i]??initialIndex(series));panels.push(p);if(pelvicAtlas&&!Object.hasOwn(pelvisPositions,series.id))pelvisPositions[series.id]=p.index;$('#viewers').append(p.el);p.ann=new AnnotationLayer(p,annotationData);p.reset();watchViewerSize(p)}
+ for(let i=0;i<count;i++){const series=ss.find(s=>s.id===restore?.ids?.[i])||(i===0&&ss.find(s=>s.id===document.body.dataset.defaultSeries))||((femalePelvis||wrist)&&i===1&&ss.find(s=>pairedSequence(panels[0].series,s)))||((pelvicAtlas||wrist)&&i===1&&ss.find(s=>s!==panels[0].series))||ss[i]||ss[0];const p=new Viewer(series,restore?.indices?.[i]??initialIndex(series));panels.push(p);if(pelvicAtlas&&!Object.hasOwn(pelvisPositions,series.id))pelvisPositions[series.id]=p.index;$('#viewers').append(p.el);p.ann=new AnnotationLayer(p,annotationData);p.reset();(stablePelvicFit?watchPelvicViewerSize:watchViewerSize)(p)}
  for(const id of ['vascular','multi','contrast']){
   const button=$('#'+id);
   if(!button)continue;

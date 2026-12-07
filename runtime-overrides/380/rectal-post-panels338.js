@@ -16,7 +16,7 @@ export const pairsFor=entry=>entry.pairs??publishedPairs[entry.id]??[];
 export const defaultFrame=entry=>entry.initialFrame??initialFrames[entry.id]??0;
 function crop(entry,panel,layout,stage=false){
  const [x,y,w,h]=panel.box,frame=el('span',undefined,'reviewFrame338'),image=el('img');
- frame.style.aspectRatio=w+'/'+h;frame.style.width=stage?'min(100%, calc('+ (stage==='pair'?'(var(--post7-height) - 56px)':'var(--post7-height)') +' * '+(w/h)+'))':'100%';
+ frame.style.aspectRatio=w+'/'+h;frame.style.width=stage?'min(100%, calc('+ (stage==='pair'?'(var(--post7-height) - 56px)':'(var(--post7-height) - 2px)') +' * '+(w/h)+'))':'100%';
  image.src=entry.file;image.alt=panel.label;image.decoding='async';
  Object.assign(image.style,{position:'absolute',width:layout.width/w*100+'%',height:layout.height/h*100+'%',left:-x/w*100+'%',top:-y/h*100+'%',maxWidth:'none',maxHeight:'none',objectFit:'fill'});
  frame.append(image);return frame;
