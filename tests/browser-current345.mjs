@@ -66,7 +66,7 @@ try{
   assert.equal(await page.locator('#caseSelect').inputValue(),'maps-26');
   await page.locator('#caseSearch').fill('подковообразный свищ');
   assert.equal(await page.locator('#caseSelect').inputValue(),'maps-26');
-  assert.match(await page.locator('#realCase h3 + .perianalScanHint').innerText(),/соединение обеих сторон кпереди/);
+  assert.match(await page.locator('#realCase .perianalScanHint').innerText(),/соединение обеих сторон кпереди/);
   await page.getByRole('link',{name:'Условный пример описания и заключения →'}).click();
   await page.waitForURL('**/perianal-cases.html?example=anteriorHorseshoe#report');
   assert.match(await page.locator('#reportImpression').innerText(),/подковообразным распространением/);
@@ -185,7 +185,7 @@ try{
     const example = page.locator('#fistulaExamples .casePanelGallery');
     assert(await example.isVisible());
     assert.match(await page.locator('#fistulaExamples .clinicalFrameSummary').innerText(),/Что видно на кадрах/);
-    assert.match(await page.locator('#fistulaExamples h3 + .perianalScanHint').innerText(),/Что искать на 1,5 Т/);
+    assert.match(await page.locator('#fistulaExamples .perianalScanHint').innerText(),/Что искать на 1,5 Т/);
     assert(await page.locator('#viewers .stage').first().evaluate(stage=>stage.clientHeight > 160));
     assert(await page.locator('#fistulaDiagram').evaluate(diagram=>diagram.getBoundingClientRect().bottom + scrollY <= document.scrollingElement.scrollHeight));
     await example.locator('.panelCrop img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
@@ -408,10 +408,9 @@ try{
   await page.goto(origin+'/assets/rectal-cancer.html?case252=t4b&tab252=cases');
   const rectalCase = page.locator('#realCase');
   assert.equal(await page.locator('#caseSelect').inputValue(),'t4b');
-  const rectalJumps = page.getByRole('navigation',{name:'Разделы примера'});
-  await rectalJumps.getByRole('button',{name:'Описание'}).click();
-  assert.match(await rectalCase.locator('.rectal-worked').innerText(),/Вариант заключения.*cT4b/s);
-  await rectalCase.getByRole('button',{name:/Открыть раздел.*Стадирование/}).click();
+  assert(await rectalCase.locator('.rectal6-stage img').isVisible());
+  assert.match(await rectalCase.locator('.rectal6-example').innerText(),/Условный пример описания и заключения.*cT4b/s);
+  await rectalCase.getByRole('button',{name:'Открыть критерии →'}).click();
   assert.equal(await page.locator('#stage').inputValue(),'t4b');
   await page.locator('[data-tab=nodes]').click();
   assert.equal(await page.locator('.pelvicNodalLinks a:visible').count(),2);
@@ -477,13 +476,22 @@ try{
   await page.locator('#calcZone').selectOption('TZ');
   await page.locator('#calcT2').selectOption('3');
   await page.locator('#calcDwi').selectOption('5');
-  await page.getByRole('button',{name:'МР-пример TZ · PI-RADS 4'}).click();
+  await page.getByRole('button',{name:'Типичный МР-пример категории TZ · PI-RADS 4'}).click();
   assert.equal(await page.getByLabel('Реальный пример простаты').inputValue(),'TZ-4');
-  await page.getByRole('button',{name:'К оценке PI-RADS ↑'}).click();
+  await page.getByRole('button',{name:'↑ Вернуться к калькулятору'}).click();
   assert.equal(await page.locator('#calcDwi').inputValue(),'5');
   await page.locator('#adequate').uncheck();
   assert.equal(await page.locator('#calcExample').isVisible(),false);
 
+  await page.goto(origin+'/assets/male-pelvis-navigator.html');
+  await page.locator('.card').first().waitFor({state:'visible'});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'male pelvis navigator overflow');
+  await page.goto(origin+'/assets/prostate-recurrence.html?case338=rp-low-1&frame=1#real338');
+  assert.equal(await page.getByLabel('Клинический пример после лечения').inputValue(),'rp-low-1');
+  assert.match(await page.locator('#real338 .post5-caption').innerText(),/DWI · PI-RR 1/);
+  await page.goto(origin+'/assets/presacral-masses.html?topic10=chordoma&frame=2#stage10PresacralTopics');
+  assert.equal(await page.locator('#stage10PresacralTopics .p10-controls output').innerText(),'3 / 5');
+  assert.match(await page.locator('#stage10PresacralTopics .p10-caption').innerText(),/T1 FS COR/);
   await page.goto(origin+'/assets/endometrial-cancer.html?ucase281=ec-4');
   await page.getByRole('link',{name:'Критерии FIGO IB'}).click();
   await page.locator('#ec-stages:visible').waitFor();
