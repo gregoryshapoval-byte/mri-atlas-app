@@ -1455,7 +1455,8 @@
     "pirr258.js",
     "rectal-cancer-data.js",
     "rectal-cancer.js",
-    "pilonidal-sinus.html"
+    "pilonidal-sinus.html",
+    "virads.html"
   ],
   "generated": [
     "app-version-data.js",
@@ -2919,7 +2920,29 @@
     "perianal-stage8-rules.js",
     "perianal-stage8-tools.js",
     "perianal-stage8-viewer.js",
-    "perianal-stage8.css"
+    "perianal-stage8.css",
+    "urinary-stage9-data.js",
+    "urinary-stage9.js",
+    "urinary-stage9.css",
+    "urinary-stage9-media.js",
+    "urinary-stage9/ATTRIBUTION.json",
+    "urinary-stage9/stricture-b.jpg",
+    "urinary-stage9/stricture-c.jpg",
+    "urinary-stage9/stricture-a.jpg",
+    "urinary-stage9/stricture-d.jpg",
+    "urinary-stage9/scar-a.jpg",
+    "urinary-stage9/scar-b.jpg",
+    "urinary-stage9/vua-a.jpg",
+    "urinary-stage9/vua-b.jpg",
+    "urinary-stage9/vua-c.jpg",
+    "urinary-stage9/vua-d.jpg",
+    "urinary-stage9/abscess-b.jpg",
+    "urinary-stage9/abscess-c.jpg",
+    "urinary-stage9/abscess-d.jpg",
+    "urinary-stage9/abscess-e.jpg",
+    "urinary-stage9/abscess-f.jpg",
+    "urinary-stage9/abscess-a.jpg",
+    "urinary-stage9-rules.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

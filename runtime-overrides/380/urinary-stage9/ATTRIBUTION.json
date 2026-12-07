@@ -1,0 +1,306 @@
+[
+  {
+    "file": "urinary-stage9/stricture-b.jpg",
+    "original": "pelvis-clinical/urethral-stricture.jpg",
+    "box": [
+      237,
+      0,
+      476,
+      324
+    ],
+    "source_size": [
+      708,
+      600
+    ],
+    "license": "CC BY 4.0",
+    "method": "МРТ",
+    "source": "Fiedler et al., 2023, рис. 1",
+    "url": "https://doi.org/10.1590/0100-3984.2023.0084",
+    "changes": "Кадрирование опубликованной композиции, сохранены исходные обозначения."
+  },
+  {
+    "file": "urinary-stage9/stricture-c.jpg",
+    "original": "pelvis-clinical/urethral-stricture.jpg",
+    "box": [
+      480,
+      0,
+      708,
+      324
+    ],
+    "source_size": [
+      708,
+      600
+    ],
+    "license": "CC BY 4.0",
+    "method": "МРТ",
+    "source": "Fiedler et al., 2023, рис. 1",
+    "url": "https://doi.org/10.1590/0100-3984.2023.0084",
+    "changes": "Кадрирование опубликованной композиции, сохранены исходные обозначения."
+  },
+  {
+    "file": "urinary-stage9/stricture-a.jpg",
+    "original": "pelvis-clinical/urethral-stricture.jpg",
+    "box": [
+      0,
+      0,
+      232,
+      324
+    ],
+    "source_size": [
+      708,
+      600
+    ],
+    "license": "CC BY 4.0",
+    "method": "Рентгеновская уретрография",
+    "source": "Fiedler et al., 2023, рис. 1",
+    "url": "https://doi.org/10.1590/0100-3984.2023.0084",
+    "changes": "Кадрирование опубликованной композиции, сохранены исходные обозначения."
+  },
+  {
+    "file": "urinary-stage9/stricture-d.jpg",
+    "original": "pelvis-clinical/urethral-stricture.jpg",
+    "box": [
+      0,
+      330,
+      708,
+      600
+    ],
+    "source_size": [
+      708,
+      600
+    ],
+    "license": "CC BY 4.0",
+    "method": "Макропрепарат",
+    "source": "Fiedler et al., 2023, рис. 1",
+    "url": "https://doi.org/10.1590/0100-3984.2023.0084",
+    "changes": "Кадрирование опубликованной композиции, сохранены исходные обозначения."
+  },
+  {
+    "file": "urinary-stage9/scar-a.jpg",
+    "original": "pelvis-clinical/rp-scar.jpg",
+    "box": [
+      2,
+      2,
+      344,
+      239
+    ],
+    "source_size": [
+      738,
+      484
+    ],
+    "license": "CC BY 4.0",
+    "method": "МРТ",
+    "source": "Renard-Penna et al., 2022, рис. 1 A–B",
+    "url": "https://doi.org/10.3389/fonc.2022.775387",
+    "changes": "Кадрирование опубликованной композиции, сохранены исходные обозначения."
+  },
+  {
+    "file": "urinary-stage9/scar-b.jpg",
+    "original": "pelvis-clinical/rp-scar.jpg",
+    "box": [
+      398,
+      2,
+      735,
+      239
+    ],
+    "source_size": [
+      738,
+      484
+    ],
+    "license": "CC BY 4.0",
+    "method": "МРТ",
+    "source": "Renard-Penna et al., 2022, рис. 1 A–B",
+    "url": "https://doi.org/10.3389/fonc.2022.775387",
+    "changes": "Кадрирование опубликованной композиции, сохранены исходные обозначения."
+  },
+  {
+    "file": "urinary-stage9/vua-a.jpg",
+    "original": "pelvis-clinical/urethral-anastomosis.jpg",
+    "box": [
+      1,
+      1,
+      187,
+      209
+    ],
+    "source_size": [
+      729,
+      211
+    ],
+    "license": "CC BY 4.0",
+    "method": "МРТ",
+    "source": "Fiedler et al., 2026, рис. 5",
+    "url": "https://doi.org/10.1590/S1677-5538.IBJU.2025.0264",
+    "changes": "Кадрирование опубликованной композиции, сохранены исходные обозначения."
+  },
+  {
+    "file": "urinary-stage9/vua-b.jpg",
+    "original": "pelvis-clinical/urethral-anastomosis.jpg",
+    "box": [
+      190,
+      1,
+      320,
+      209
+    ],
+    "source_size": [
+      729,
+      211
+    ],
+    "license": "CC BY 4.0",
+    "method": "МРТ",
+    "source": "Fiedler et al., 2026, рис. 5",
+    "url": "https://doi.org/10.1590/S1677-5538.IBJU.2025.0264",
+    "changes": "Кадрирование опубликованной композиции, сохранены исходные обозначения."
+  },
+  {
+    "file": "urinary-stage9/vua-c.jpg",
+    "original": "pelvis-clinical/urethral-anastomosis.jpg",
+    "box": [
+      322,
+      1,
+      484,
+      209
+    ],
+    "source_size": [
+      729,
+      211
+    ],
+    "license": "CC BY 4.0",
+    "method": "МРТ",
+    "source": "Fiedler et al., 2026, рис. 5",
+    "url": "https://doi.org/10.1590/S1677-5538.IBJU.2025.0264",
+    "changes": "Кадрирование опубликованной композиции, сохранены исходные обозначения."
+  },
+  {
+    "file": "urinary-stage9/vua-d.jpg",
+    "original": "pelvis-clinical/urethral-anastomosis.jpg",
+    "box": [
+      488,
+      1,
+      728,
+      209
+    ],
+    "source_size": [
+      729,
+      211
+    ],
+    "license": "CC BY 4.0",
+    "method": "МРТ",
+    "source": "Fiedler et al., 2026, рис. 5",
+    "url": "https://doi.org/10.1590/S1677-5538.IBJU.2025.0264",
+    "changes": "Кадрирование опубликованной композиции, сохранены исходные обозначения."
+  },
+  {
+    "file": "urinary-stage9/abscess-b.jpg",
+    "original": "pelvis-clinical/urethral-abscess.jpg",
+    "box": [
+      307,
+      0,
+      609,
+      302
+    ],
+    "source_size": [
+      609,
+      917
+    ],
+    "license": "CC BY 4.0",
+    "method": "МРТ",
+    "source": "Tonolini и Ippolito, 2016, рис. 15",
+    "url": "https://doi.org/10.1007/s13244-016-0503-8",
+    "changes": "Кадрирование опубликованной композиции, сохранены исходные обозначения."
+  },
+  {
+    "file": "urinary-stage9/abscess-c.jpg",
+    "original": "pelvis-clinical/urethral-abscess.jpg",
+    "box": [
+      0,
+      308,
+      302,
+      609
+    ],
+    "source_size": [
+      609,
+      917
+    ],
+    "license": "CC BY 4.0",
+    "method": "МРТ",
+    "source": "Tonolini и Ippolito, 2016, рис. 15",
+    "url": "https://doi.org/10.1007/s13244-016-0503-8",
+    "changes": "Кадрирование опубликованной композиции, сохранены исходные обозначения."
+  },
+  {
+    "file": "urinary-stage9/abscess-d.jpg",
+    "original": "pelvis-clinical/urethral-abscess.jpg",
+    "box": [
+      307,
+      308,
+      609,
+      609
+    ],
+    "source_size": [
+      609,
+      917
+    ],
+    "license": "CC BY 4.0",
+    "method": "МРТ",
+    "source": "Tonolini и Ippolito, 2016, рис. 15",
+    "url": "https://doi.org/10.1007/s13244-016-0503-8",
+    "changes": "Кадрирование опубликованной композиции, сохранены исходные обозначения."
+  },
+  {
+    "file": "urinary-stage9/abscess-e.jpg",
+    "original": "pelvis-clinical/urethral-abscess.jpg",
+    "box": [
+      0,
+      615,
+      302,
+      917
+    ],
+    "source_size": [
+      609,
+      917
+    ],
+    "license": "CC BY 4.0",
+    "method": "МРТ",
+    "source": "Tonolini и Ippolito, 2016, рис. 15",
+    "url": "https://doi.org/10.1007/s13244-016-0503-8",
+    "changes": "Кадрирование опубликованной композиции, сохранены исходные обозначения."
+  },
+  {
+    "file": "urinary-stage9/abscess-f.jpg",
+    "original": "pelvis-clinical/urethral-abscess.jpg",
+    "box": [
+      307,
+      615,
+      609,
+      917
+    ],
+    "source_size": [
+      609,
+      917
+    ],
+    "license": "CC BY 4.0",
+    "method": "МРТ",
+    "source": "Tonolini и Ippolito, 2016, рис. 15",
+    "url": "https://doi.org/10.1007/s13244-016-0503-8",
+    "changes": "Кадрирование опубликованной композиции, сохранены исходные обозначения."
+  },
+  {
+    "file": "urinary-stage9/abscess-a.jpg",
+    "original": "pelvis-clinical/urethral-abscess.jpg",
+    "box": [
+      0,
+      0,
+      302,
+      302
+    ],
+    "source_size": [
+      609,
+      917
+    ],
+    "license": "CC BY 4.0",
+    "method": "КТ",
+    "source": "Tonolini и Ippolito, 2016, рис. 15",
+    "url": "https://doi.org/10.1007/s13244-016-0503-8",
+    "changes": "Кадрирование опубликованной композиции, сохранены исходные обозначения."
+  }
+]

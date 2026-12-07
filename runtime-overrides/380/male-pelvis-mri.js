@@ -242,6 +242,13 @@ function setupMalePelvisProfiles(series, annotations, jumpTo, getPanels) {
     const caseId=params.get('returnCase'),sector=params.get('returnSector');
     const rectal=params.get('returnRectal'),rectalFrame=params.get('returnFrame');
     const perianal=params.get('returnPerianal');
+    const uPage=params.get('returnUrinary'),uCase=params.get('returnUC'),uFrame=params.get('returnUF');
+    if(['bladder','urethra'].includes(uPage)&&/^[a-z0-9-]{1,60}$/.test(uCase||'')){
+      const back=make('a','‹ К тому же урологическому примеру');
+      back.href=(uPage==='bladder'?'virads.html':'male-urethra.html')+'?'+new URLSearchParams({pelvisOrigin:'male',urinaryCase:uCase,frame:/^[0-9]{1,2}$/.test(uFrame||'')?uFrame:'0'})+'#examples';
+      document.querySelector('.intro')?.append(back);
+    }
+
     if(perianal&&/^[A-Za-z0-9-]{1,60}$/.test(perianal)){
       const back=make('a','‹ К тому же МР-примеру свища');
       back.href='perianal-cases.html?case252='+encodeURIComponent(perianal)+'&pelvisOrigin='+(params.get('returnOrigin')==='female'?'female':'male')+(rectalFrame&&/^\d{1,2}$/.test(rectalFrame)?'&frame='+rectalFrame:'')+'#cases';
