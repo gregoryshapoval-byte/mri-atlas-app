@@ -1459,7 +1459,9 @@
     "virads.html",
     "peritoneum-spaces.html",
     "shoulder-focus.js",
-    "peritoneum262.js"
+    "peritoneum262.js",
+    "endometriosis.html",
+    "endometriosis-data.js"
   ],
   "generated": [
     "app-version-data.js",
@@ -3005,7 +3007,23 @@
     "ovary-stage4/elged2.jpg",
     "ovary-stage4/foti3.jpg",
     "ovary-stage4/foti10.jpg",
-    "ovary-stage4/elged3.jpg"
+    "ovary-stage4/elged3.jpg",
+    "endo-stage5-data.js",
+    "endo-stage5-map.js",
+    "endo-stage5.css",
+    "endo-stage5/esur5.jpg",
+    "endo-stage5/esur6.jpg",
+    "endo-stage5/esur1.jpg",
+    "endo-stage5/ATTRIBUTION.json",
+    "endo-stage5/esur3.jpg",
+    "endo-stage5/esur4.jpg",
+    "endo-stage5/nerve10.jpg",
+    "endo-stage5/nerve11.jpg",
+    "endo-stage5/nerve2.jpg",
+    "endo-stage5/nerve3.jpg",
+    "endo-stage5/nerve5.jpg",
+    "endo-stage5/nerve6.jpg",
+    "endo-stage5/nerve7.jpg"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
