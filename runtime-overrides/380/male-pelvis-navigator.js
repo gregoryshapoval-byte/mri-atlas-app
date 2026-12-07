@@ -1,4 +1,4 @@
-import {cases,filters,classify,normalLinks} from './male-pelvis-navigator-data.js';
+import {cases,filters,classify,normalLinks,leadingFrame} from './male-pelvis-navigator-data.js';
 const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};
 const btn=(text,fn,cls)=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b};
 const link=(text,href)=>{const a=el('a',text);a.href=href;return a};
@@ -40,7 +40,7 @@ function comparison(){
  const pager=el('div',undefined,'pager'),prev=btn('‹',()=>move(-1)),next=btn('›',()=>move(1));prev.disabled=i===0;next.disabled=i===c.frames.length-1;pager.append(prev,el('span',(i+1)+' / '+c.frames.length),next);box.append(pager,el('p',f.label+' · '+f.method,'fixed-caption caption'));
  }else box.append(el('p','Нет подтверждённого МР-примера · только учебная карточка','muted'));
  box.append(el('p',c.description),el('p',c.source,'caption'),el('p',c.positive.map(v=>labels.get(v)).join(' · ')||'МР-признаки отдельно не индексированы','tag'));
- const actions=el('div',undefined,'links');actions.append(link('Случай →',c.dest(actualIndex(f,i))),btn('Убрать',()=>compareToggle(c)));normal(c,actions);box.append(actions);grid.append(box)
+ const actions=el('div',undefined,'links');actions.append(link(f?.virtualPanel?'Оригинальная композиция →':'Случай →',c.dest(actualIndex(f,i))),btn('Убрать',()=>compareToggle(c)));normal(c,actions);box.append(actions);grid.append(box)
  }$('compare').append(grid)
 }
 const headings=['Все выбранные признаки / контекст','Часть признаков совпадает','Недостаточно документированных сведений','Документированы отличия'];
@@ -54,7 +54,7 @@ function renderResults(){
  matches.sort((a,b)=>a[1].rank-b[1].rank||b[1].matched.length-a[1].matched.length);
  $('resultCount').textContent=matches.length+' материалов';const host=$('results');host.replaceChildren();
  for(let rank=0;rank<4;rank++){const bucket=matches.filter(([,m])=>m.rank===rank);if(!bucket.length)continue;host.append(el('h3',headings[rank]+' · '+bucket.length,'section-title'));
- for(const [c,m] of bucket){const article=el('article',undefined,'card'),i=c.frames.findIndex(f=>f.method==='МРТ'),index=Math.max(0,i),f=c.frames[index],thumb=btn('',()=>f&&showZoom(c,f,thumb),'thumb');thumb.disabled=!f;
+ for(const [c,m] of bucket){const article=el('article',undefined,'card'),index=leadingFrame(c),f=c.frames[index],thumb=btn('',()=>f&&showZoom(c,f,thumb),'thumb');thumb.disabled=!f;
  if(f){renderImage(f,thumb);thumb.setAttribute('aria-label','Увеличить: '+c.title)}else thumb.textContent='Нет МР-кадра';
  const box=el('div');box.append(el('h3',c.title),el('p',labels.get(c.context)+' · '+c.location.map(l=>labels.get(l)).join(' / '),'caption'));
  if(f)box.append(el('p',f.label+' · '+f.method,'caption'));
@@ -62,7 +62,7 @@ function renderResults(){
  if(m.different.length)box.append(el('p','Отличие: '+m.different.map(x=>labels.get(x)).join(' · '),'tag diff'));
  if(m.unknown.length)box.append(el('p','Нет сведений: '+m.unknown.map(x=>labels.get(x)).join(' · '),'tag unknown'));
  const actions=el('div',undefined,'links'),toggle=btn(selected.includes(c.id)?'✓ В сравнении':'+ Сравнить',()=>{if(!selected.includes(c.id))frames[c.id]=index;compareToggle(c)});toggle.setAttribute('aria-pressed',String(selected.includes(c.id)));toggle.disabled=!selected.includes(c.id)&&selected.length>=3;
- actions.append(link('Открыть случай →',c.dest(actualIndex(f,index))),toggle,link('Норма AX',normalLinks(c)[0]));
+ actions.append(link(f?.virtualPanel?'Открыть композицию →':'Открыть случай →',c.dest(actualIndex(f,index))),toggle,link('Норма AX',normalLinks(c)[0]));
  box.append(actions);article.append(thumb,box);host.append(article)
  }}
  if(!matches.length)host.append(el('p','Нет материалов для этого контекста. Измените локализацию или запрос.'));

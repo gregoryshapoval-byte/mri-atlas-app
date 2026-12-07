@@ -10,8 +10,8 @@ const {mrfAssessment,report}=await import(url('rectal-cancer-data.js'));
 const {searchEntries}=await import(url('search252-data.js'));
 const {cases:old}=await import(url('rectal-cases-data.js'));
 const primary=rectalCases.filter(c=>c.tab!=='response');
-assert.equal(primary.length,22);assert.equal(primary.reduce((s,c)=>s+media(c).panels.length,0),59);assert.equal(rectalCases.length,30);
-assert.equal(new Set(rectalCases.map(c=>c.id)).size,30);for(const c of old)assert.ok(rectalCases.some(x=>x.id===c.id));
+assert.equal(primary.length,23);assert.equal(primary.reduce((s,c)=>s+media(c).panels.length,0),63);assert.equal(rectalCases.length,31);
+assert.equal(new Set(rectalCases.map(c=>c.id)).size,31);for(const c of old)assert.ok(rectalCases.some(x=>x.id===c.id));
 const hash=f=>createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex');
 const anatomy=JSON.parse(fs.readFileSync(path.join(root,'male-pelvis-mri-data.json')));
 for(const c of rectalCases){
@@ -71,7 +71,7 @@ function mount(query){
 let get=mount('?case252=t3b-depth&frame=1');
 await import(url('rectal-cases.js')+'?test=1');
 let section=get('realCase'),select=get('caseChoices').querySelector('select');
-assert.equal(select.value,'t3b-depth');assert.equal(select.children.length,22);assert.ok(section.querySelector('img').alt.startsWith('f ·'));
+assert.equal(select.value,'t3b-depth');assert.equal(select.children.length,23);assert.ok(section.querySelector('img').alt.startsWith('f ·'));
 section.querySelectorAll('button').find(b=>b.attrs['aria-label']==='Следующая панель').onclick();
 assert.ok(section.querySelector('img').alt.startsWith('e ·'));assert.ok(location.href.includes('frame=0'));
 for(const c of primary){select.value=c.id;select.onchange();assert.equal(select.value,c.id);assert.ok(section.querySelector('img').src===media(c).path);assert.ok(section.querySelectorAll('figure').length>=1,c.id)}
@@ -81,4 +81,4 @@ get=mount('?case252=low-eas&frame=0');
 await import(url('rectal-cases.js')+'?test=2');assert.equal(get('caseChoices').querySelector('select').value,'low-eas');
 assert.ok(get('realCase').querySelectorAll('a').some(a=>a.href.includes('series=314-contraste_&frame=197')));
 get=mount('?case252=complete');await import(url('rectal-cases.js')+'?test=3');assert.equal(get('caseChoices').querySelector('select').children.length,8);
-console.log('PASS primary rectal: 22 cards / 59 positions, 8 archived response routes, 2 new licensed compositions, '+n+' node boundary cases, 18 regional mappings, T3/MRF/EMVI, report, normal AX/SAG/COR return and DOM viewer');
+console.log('PASS primary rectal: 23 cards / 63 positions, 8 archived response routes, 2 new licensed compositions, '+n+' node boundary cases, 18 regional mappings, T3/MRF/EMVI, report, normal AX/SAG/COR return and DOM viewer');
