@@ -33,3 +33,14 @@
 .ovGuideFigure { max-width: 390px; margin: 10px 0; }
 .ovGuideFigure svg { margin: 0; }
 #ov-guide:focus, #real:focus, .ovWorked:focus, [data-case]:focus { outline: none; }
+
+.ovStableStage{height:clamp(230px,48vw,420px);display:grid;place-items:center;background:#05090e;border-radius:8px;overflow:hidden}
+.ovStableStage .ovImage{width:100%;height:100%;min-height:0;border:0;padding:0;display:flex;align-items:center;justify-content:center}
+.ovStableStage .ovImage img{width:100%;height:100%;max-height:100%;object-fit:contain}
+.ovStableStage .ovCropped,#ovZoomStage.ovCropped{position:relative;aspect-ratio:var(--panel-aspect);width:min(100%,calc(clamp(230px,48vw,420px)*var(--panel-aspect)));height:auto;max-height:100%;overflow:hidden;margin:auto;display:block}
+.ovStableStage .ovCropped img,#ovZoomStage.ovCropped img{position:absolute;display:block;height:auto!important;max-height:none!important;max-width:none!important;object-fit:fill}
+#ovZoomStage.ovCropped{width:min(100%,calc(65dvh*var(--panel-aspect)));max-height:none}
+.ovStableFigure figcaption{min-height:4.7em;margin:0;padding:7px 0}
+.ovPager{align-items:center;justify-content:space-between}
+.ovPanelChoices button[aria-pressed=true]{background:#196557;color:#fff}
+.ovStableFigure .ovActions{margin:5px 0}

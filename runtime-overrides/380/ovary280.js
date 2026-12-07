@@ -1,5 +1,7 @@
 import {appendOvarianScheme} from './female-case-schemes.js';
-import {ovarianCases} from './ovary280-data.js';
+import {ovarianCases as priorCases} from './ovary280-data.js';
+import {stage4Cases} from './ovary-stage4-data.js';
+const ovarianCases=[...priorCases,...stage4Cases];
 import {assessOvary,scoreFields} from './ovary280-score.js';
 import {categoryCases} from './orads-cases.js';
 import {caseDiagram} from './orads-schemes.js';
@@ -15,15 +17,17 @@ const params = new URLSearchParams(location.search);
 const cases = new Map(ovarianCases.map(entry => [entry.id, entry]));
 const galleryToCriterion = {
   endo: ['2','endo'], collision: ['2','fat'], mucinous: ['3','multi'],
-  fibroma: ['2','fibrous'], metastasis: ['5','solidHigh'],
+  fibroma: ['2','fibrous'], metastasis: ['5','solidHigh'],...Object.fromEntries(stage4Cases.filter(c=>c.criterion).map(c=>[c.id,c.criterion])),
 };
 const criterionToGallery = {
-  endo:'endo', fat:'collision', fatSolid:'collision', multi:'mucinous',
-  fibrous:'fibroma', solidIntermediate:'metastasis', solidHigh:'metastasis',
+  endo:'endo', multi:'mucinous',
+  fibrous:'fibroma', solidIntermediate:'clearcell-dce',
+  normal:'normal-atlas',follicle:'normal-atlas',incomplete:'dce-incomplete',tube:'hydrosalpinx',tubeComplex:'hematosalpinx',tubeThick:'hematosalpinx',
+  fat:'dermoid-confirmed',fatSolid:'immature-teratoma',earlyLow:'dysgerminoma',earlyHigh:'serous-highgrade',solidLow:'borderline-dce',
 };
 const morphologyCriteria = {
   noWall:'blood', simple:'simple', endo:'endo', complex:'bloodWall', multi:'multi',
-  fat:'fat', fatSolid:'fatSolid', dark:'fibrous', tube:'tube', para:'para',
+  fat:'fat', fatSolid:'fatSolid', dark:'fibrous', tube:'tube', tube3:'tubeComplex', para:'para', normal:'normal', phys:'follicle',
 };
 const kineticCriteria = {
   low:'solidLow', intermediate:'solidIntermediate', high:'solidHigh',
@@ -77,9 +81,14 @@ function rememberView(hash, changes) {
 
 const dialog = $('#ovZoom');
 const image = $('#ovZoomImg');
-function zoom(src,title,caption) {
+function setPanelCrop(host,img,p){
+  host.classList.toggle('ovCropped',!!p?.crop);
+  if(p?.crop){const [x,y,w,h]=p.crop;host.style.setProperty('--panel-aspect',String(p.aspect));img.style.width=(100/w)+'%';img.style.left=(-100*x/w)+'%';img.style.top=(-100*y/h)+'%';}
+  else{host.style.removeProperty('--panel-aspect');for(const k of ['width','left','top'])img.style[k]='';}
+}
+function zoom(src,title,caption,p=null) {
   image.src = src;
-  image.alt = title;
+  image.alt = title;setPanelCrop($('#ovZoomStage'),image,p);
   $('#ovZoomTitle').textContent = title;
   $('#ovZoomCaption').textContent = caption;
   dialog.showModal();
@@ -90,12 +99,13 @@ dialog.addEventListener('click', event => {if (event.target===dialog) dialog.clo
 const gallerySelect = $('#ovCaseSelect');
 const filter = $('#ovFilter');
 let selectedCase = cases.has(params.get('ovcase')) ? params.get('ovcase') : ovarianCases[0].id;
+let selectedFrame=Math.max(0,Number(params.get('frame'))||0);
 
 function showCase(id, reveal = false, write = true) {
-  selectedCase = id;
+  selectedCase = id;selectedFrame=0;
   filter.value = '';
   renderGallery();
-  if (write) rememberView('real',{ovcase:id});
+  if (write) rememberView('real',{ovcase:id,frame:'0'});
   if (reveal) moveTo($('#real'));
 }
 
@@ -120,40 +130,60 @@ function renderGallery() {
   group.open = true;
   group.append(h('summary','Снимки · '+entry.panels.length+' кадров'));
   const worked = h('section',null,'ovWorked');
-  worked.append(h('h4','Описание по кадрам'),h('p',observedReports[entry.id]),h('h4','Что проверить'),h('p',entry.trap));
+  worked.append(h('h4','Описание по кадрам'),h('p',entry.report||observedReports[entry.id]),h('h4','Что проверить'),h('p',entry.trap));
   const links = h('div',null,'ovActions');
   links.append(action('Описание',()=>{group.open=true; moveTo(worked);}));
-  const relatedCriterion = criterionToGallery[criterion.value]===entry.id
+  const relatedCriterion = entry.id!=='pyosalpinx' && criterionToGallery[criterion.value]===entry.id
     ? [category.value,criterion.value] : galleryToCriterion[entry.id];
-  if (relatedCriterion) links.append(action('Связанный критерий',()=>showGuide(...relatedCriterion,true)));
+  if (relatedCriterion && entry.id!=='pyosalpinx') links.append(action('Связанный критерий',()=>showGuide(...relatedCriterion,true)));
   if (entry.id==='inclusion') links.append(action('Проверить происхождение',()=>{
     const origin = $('#ov-origin');
     moveTo(origin.closest('.ovField').hidden ? $('#ov-context') : origin);
   }));
   card.append(h('h3',entry.title),links,group);
-  for (const [index,panel] of entry.panels.entries()) {
-    const figure = h('figure');
-    const button = action(null,()=>zoom(panel.src,entry.title,panel.caption));
-    button.className = 'ovImage';
-    button.setAttribute('aria-label','Увеличить '+entry.title+', кадр '+panel.label);
-    const photo = h('img');
-    photo.src = panel.src;
-    photo.alt = panel.caption;
-    photo.loading = index===0 ? 'eager' : 'lazy';
-    button.append(photo);
-    figure.append(button,h('figcaption',panel.label+' · '+panel.caption));
-    group.append(figure);
+  // A fixed-height viewport avoids the screen moving with caption or aspect ratio.
+  const figure=h('figure',null,'ovStableFigure'), viewport=h('div',null,'ovStableStage');
+  const button=action(null,()=>{const p=entry.panels[selectedFrame];zoom(p.src,entry.title,p.caption,p);});
+  button.className='ovImage';const photo=h('img');photo.alt='';button.append(photo);viewport.append(button);
+  const pager=h('div',null,'ovActions ovPager'), prev=action('‹',()=>selectPanel(selectedFrame-1)), next=action('›',()=>selectPanel(selectedFrame+1)), count=h('output');
+  pager.append(prev,count,next);const caption=h('figcaption'),choices=h('div',null,'ovActions ovPanelChoices');
+  const normal=h('div',null,'ovActions');
+  let fullFrame=false;
+  const focusButton=action('Весь кадр',()=>{const p=entry.panels[selectedFrame];if(!p.focus){zoom(p.src,entry.title,p.caption,p);return;}fullFrame=!fullFrame;applyFocus(p);});
+  function applyFocus(p){
+    if(!p.focus||fullFrame){setPanelCrop(button,photo,p);focusButton.textContent='Весь кадр';if(p.focus&&fullFrame)focusButton.textContent='Прицельно';return;}
+    const [x,y,w,h]=p.crop,[a,b,c,d]=p.focus;
+    setPanelCrop(button,photo,{...p,crop:[x+a*w,y+b*h,w*c,h*d],aspect:p.aspect*c/d});
+    focusButton.textContent='Весь кадр';
   }
-  appendOvarianScheme(group,entry);
-  group.append(worked,h('p',entry.key,'ovKey'),action('Оригинальная иллюстрация',()=>
-    zoom(entry.original,'Рисунок '+entry.figure+' · оригинал','Mansour, Hamed, Kamal · BJR · doi:10.1259/bjr.20211325')),
-    h('p','Mansour et al. · BJR · рис. '+entry.figure+' · исходные панели и подписи по статье.','ovSource'));
+  const choiceButtons=entry.panels.map((p,i)=>action(p.label,()=>selectPanel(i)));choices.append(...choiceButtons);
+  function selectPanel(index,write=true){
+    selectedFrame=Math.max(0,Math.min(entry.panels.length-1,index));const p=entry.panels[selectedFrame];photo.src=p.src;photo.alt=p.caption;
+    fullFrame=false;applyFocus(p);button.setAttribute('aria-label','Увеличить '+entry.title+', кадр '+p.label);
+    caption.textContent=p.label+' · '+p.caption;count.textContent=(selectedFrame+1)+' / '+entry.panels.length;prev.disabled=selectedFrame===0;next.disabled=selectedFrame===entry.panels.length-1;
+    choiceButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selectedFrame)));
+    normal.replaceChildren();
+    for(let [title,series,frame,structure] of [['Норма · AX','629-contraste_',5,3410],['Норма · SAG','630-contraste_',29,3410],['Норма · COR','631-contraste_',55,3434]]){
+      const a=h('a',title);const tubular=['hydrosalpinx','hematosalpinx','pyosalpinx'].includes(entry.id);const targets=tubular?{'629-contraste_':[8,3434],'630-contraste_':[29,3434],'631-contraste_':[55,3434]}:{'629-contraste_':[5,3410],'630-contraste_':[29,3410],'631-contraste_':[59,3410]};[frame,structure]=targets[series];a.href='female-pelvis-mri.html?'+new URLSearchParams({series,frame,structure,profile:'adnexa',returnOvary:entry.id,returnFrame:selectedFrame,pelvisOrigin:'female'});normal.append(a);
+    }
+    if(write)rememberView('real',{ovcase:entry.id,frame:String(selectedFrame)});
+  }
+  figure.append(viewport,pager,caption,choices,focusButton);group.append(figure);selectPanel(selectedFrame,false);
+  if(entry.scheme){const graphic=h('div',null,'ovGuideFigure');graphic.dataset.caseScheme=entry.id;graphic.innerHTML=caseDiagram(entry.criterion?.[1]||'tube',entry.title);group.append(h('h4','Учебная схема · не реконструкция пациента'),graphic);}
+  else appendOvarianScheme(group,entry);
+  group.append(normal,worked,h('p',entry.key,'ovKey'));
+  const source=entry.source||{author:'Mansour et al. · BJR',url:'https://doi.org/10.1259/bjr.20211325'};
+  if(entry.original)group.append(action('Исходная композиция',()=>zoom(entry.original,'Рисунок '+entry.figure+' · исходная композиция','Полная опубликованная композиция; в некоторых рисунках показаны разные пациенты. '+source.author)));
+  const attribution=h('p',source.author+' · рис. '+entry.figure+(entry.source?' · панели выделены из исходной композиции.':' · исходные панели и подписи по статье.'),'ovSource');
+  if(source.url){const a=h('a','Публикация');a.href=source.url;attribution.append(' · ',a);}
+  if(source.license){const a=h('a','CC BY 4.0');a.href=source.license;attribution.append(' · ',a);}
+  group.append(attribution);
   gallery.append(card);
 }
 gallerySelect.onchange = () => {
-  selectedCase = gallerySelect.value;
+  selectedCase = gallerySelect.value;selectedFrame=0;
   renderGallery();
-  rememberView('real',{ovcase:selectedCase});
+  rememberView('real',{ovcase:selectedCase,frame:'0'});
 };
 filter.addEventListener('input',renderGallery);
 
@@ -243,7 +273,7 @@ function update() {
   const relevantOrigin = adequate && values.origin && values.origin !== 'other';
   const solid = relevantOrigin && values.pattern === 'solid';
   for (const [field,visible] of Object.entries({
-    adequate:routine, origin:adequate, implants:relevantOrigin, pattern:relevantOrigin,
+    adequate:routine, origin:adequate, implants:relevantOrigin, pattern:relevantOrigin, menopause:relevantOrigin&&values.pattern==='phys', size:relevantOrigin&&values.pattern==='phys',
   })) form.querySelector('[data-field='+field+']').hidden = !visible;
   form.querySelector('[data-field=kinetics]').hidden = !solid;
   const kinetics = form.elements.namedItem('kinetics');

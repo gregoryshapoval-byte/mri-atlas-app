@@ -33,7 +33,8 @@ for(const [label,ids,note] of Object.values(maleNodalProfiles)){
 for(const file of ['staging-15.png','staging-10.png','staging-16.png'])assert.ok(fs.existsSync(path.join(root,'rectal-cases',file)));
 for(const id of ['lateral','reactive','deposit'])assert.ok(fs.readFileSync(path.join(root,'rectal-cases-data.js'),'utf8').includes("id:'"+id+"'"));
 const hash=key=>createHash('sha256').update(JSON.stringify(allData[key])).digest('hex');
-assert.equal(hash('female-pelvis-mri'),'8fb4e62f496c692bf72ae081e6faa83e75a28aaa3328300b51b9b66722fa0fb4');
+const femaleTerritories=Object.fromEntries(Object.entries(allData['female-pelvis-mri']).map(([k,v])=>[k,v.filter(t=>t[3]!=='reference')]));
+assert.equal(createHash('sha256').update(JSON.stringify(femaleTerritories)).digest('hex'),'79ef50a15359d5503cb9c5126526dab1af7913102e598b81c2d7cf43867fe5dd');
 assert.equal(hash('abdomen-pelvis-ct'),'5b5633cc1bbb67105b5acaa6386bf771772b73fe8765a7ff6d7c5a83ff45fc4e');
 // Exercise actual controller without depending on Chromium installation.
 class El{
@@ -74,4 +75,4 @@ cor.listeners.click();assert.equal(jumps[0][0],series[2].id);
 assert.ok(nodalCoverage(data,series,new Set(['common']))[2].frames.includes(jumps[0][1]));
 controller.render();
 assert.ok(section.querySelectorAll('a').some(a=>a.href.includes('case252=lateral')));
-console.log('PASS stage 3: 16 groups, 1058 source-bound landmarks, 29 retained fields, coverage and jump/filter behavior, 3 real clinical comparisons, female and CT unchanged');
+console.log('PASS stage 3: 16 groups, 1058 source-bound landmarks, 29 retained fields, coverage and jump/filter behavior, 3 real clinical comparisons, female territories and CT checked');

@@ -27,7 +27,7 @@ for(const [id, example] of Object.entries(media)){
 const ovary={context:'routine',adequate:'yes',origin:'adnexal',implants:'yes'};
 assert.equal(assessOvary({...ovary,pattern:'phys'}).score,null);
 assert.equal(assessOvary({...ovary,pattern:'solid'}).score,5);
-assert.equal(assessOvary({...ovary,pattern:'phys',implants:'no'}).score,1);
+assert.equal(assessOvary({...ovary,pattern:'phys',implants:'no',menopause:'pre',size:'le3'}).score,1);
 assert.equal(assessOvary({...ovary,pattern:'simple',origin:'other'}).score,null);
 assert.equal(assessOvary({...ovary,pattern:'simple',adequate:'no'}).score,0);
 assert.equal(assessOvary({...ovary,pattern:'solid',implants:'no',kinetics:'earlyLow'}).score,4);

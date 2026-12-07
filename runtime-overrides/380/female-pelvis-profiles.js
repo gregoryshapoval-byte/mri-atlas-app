@@ -142,6 +142,8 @@ export function setupFemalePelvisProfiles(series, annotations, jumpTo, getPanels
   host.querySelector('.pelvisStructureOpen').onclick=()=>{host.close();renderGuide();guide.showModal();};
   document.querySelector('#pelvisProfileOpen').onclick=()=>{update();host.showModal();};
   const params=new URLSearchParams(location.search);
+  const returnOvary=params.get('returnOvary');
+  if(returnOvary&&/^[a-z0-9-]{1,60}$/.test(returnOvary)){const a=document.querySelector('.viewerTop .viewerBack');if(a){a.href='orads-mri.html?'+new URLSearchParams({ovcase:returnOvary,frame:/^\d{1,2}$/.test(params.get('returnFrame')||'')?params.get('returnFrame'):'0',pelvisOrigin:'female'})+'#real';a.textContent='‹ К МР-примеру';a.title='К тому же МР-примеру';}}
   if(buttons.has(params.get('profile'))){selected.add(params.get('profile'));modeReset=true;}
   update();
   return {refresh:()=>apply(),clear,allowFocus:structure=>{if(selected.size&&!scope().visible.has(structure))clear();}};

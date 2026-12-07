@@ -61,7 +61,7 @@ try{
    await page.locator('.stage').dispatchEvent('wheel',{ctrlKey:true,deltaY:-300});
    const after=await fields.first().getAttribute('d');
    assert.notEqual(before,after,'zoom must transform the overlay');
-   await page.getByRole('button',{name:'Только точки',exact:true}).click();
+   await page.getByRole('button',{name:sex==='female'?'Точки + поля':'Только точки',exact:true}).click();
    assert.deepEqual(await unique(),['internal','obturator']);
    await page.getByRole('button',{name:'Все группы',exact:true}).click();
    const groups=await unique();
@@ -76,7 +76,7 @@ try{
    await fields.first().waitFor();
    await slider.evaluate(input=>{input.value=input.max;input.dispatchEvent(new Event('input'));});
    await fields.first().waitFor({state:'detached'});
-   assert((await page.locator('.pelvicNodesStatus').textContent()).includes('нет контура'));
+   assert((await page.locator('.pelvicNodesStatus').textContent()).includes('нет разметки'));
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
   }
   await go('abdomen-pelvis-ct.html?nodes=all&series=2-contraste_&frame=47');

@@ -48,3 +48,5 @@
 .pelvicNodesCompare span { display:block; min-width:0; font-size:.83rem; }
 .pelvicNodesCompare strong { display:block; margin-bottom:3px; }
 .pelvicNodes select { max-width:100%; min-width:0; }
+
+.pelvicNodesOverlay path[data-kind="reference"]{stroke-dasharray:2 2;stroke-width:2px;fill:none}

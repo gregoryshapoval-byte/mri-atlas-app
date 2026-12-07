@@ -2995,7 +2995,17 @@
     "pelvis-stage12b/urinoma-d.jpg",
     "pelvis-stage12b/urinoma-e.jpg",
     "shoulder-focus.js",
-    "female-pelvis-profiles.js"
+    "female-pelvis-profiles.js",
+    "ovary-stage4-data.js",
+    "ovary-stage4/elged4.jpg",
+    "ovary-stage4/foti8.jpg",
+    "ovary-stage4/cabedo4.jpg",
+    "ovary-stage4/cabedo5.jpg",
+    "ovary-stage4/cabedo3.jpg",
+    "ovary-stage4/elged2.jpg",
+    "ovary-stage4/foti3.jpg",
+    "ovary-stage4/foti10.jpg",
+    "ovary-stage4/elged3.jpg"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

@@ -31,11 +31,20 @@ export const maleNodalProfiles = {
   anal: ['Анальный канал / промежность', ['mesorectal','internal','external','obturator','deepInguinal','superficialInguinal'], 'Проверить паховые и тазовые цепочки; принадлежность к регионарным станциям зависит от первичной опухоли и её локализации.'],
   testis: ['Яичко · верхние цепочки', ['common','interiliac','deepInguinal','superficialInguinal'], 'Основной забрюшинный уровень не входит в эту МР-серию; откройте обзорную КТ. Паховые зоны показаны как ориентир, не как типичный первичный путь оттока.'],
 };
+export const femaleNodalProfiles={
+ cervix:['Шейка матки',['parametrial','obturator','internal','external','presacral','common','paraaortic'],'Тазовые и парааортальные станции описывать отдельно. Отсутствие увеличенных узлов на МРТ не исключает микрометастазы.'],
+ endometrium:['Эндометрий',['obturator','internal','external','common','presacral','paraaortic'],'Проверить тазовые и верхние забрюшинные цепочки; окончательная оценка зависит от патологии и стадии.'],
+ ovary:['Яичники / трубы',['external','internal','obturator','common','paraaortic','interaortocaval','paracaval'],'Проверить верхние забрюшинные цепочки и брюшину/сальник; МРТ малого таза не охватывает все пути распространения.'],
+ vulva:['Вульва / влагалище',['deepInguinal','superficialInguinal','obturator','internal','external'],'Для вульвы особенно важны пахово-бедренные цепочки, для влагалища — локализация первичного очага (верхние/нижние отделы).'],
+ rectum:['Прямая кишка',['mesorectal','superiorRectal','presacral','lateralSacral','internal','obturator','external','common'],'Мезоректальные и латеральные станции описывать раздельно; не переносить пороги на другие опухоли.'],
+ bladder:['Мочевой пузырь',['perivesical','internal','external','obturator','presacral','common'],'Отдельно указывать станции истинного таза и общие подвздошные.']
+};
+const isLandmark=kind=>kind==='landmark'||kind==='reference';
 export function nodalCoverage(data, series, selected=null, laterality='both', style='all') {
   return series.map(s => {
     const entries=(data[s.id]||[]).filter(([id,side,keys,kind])=>
       (!selected||selected.has(id))&&(laterality==='both'||side==='M'||side===laterality)&&
-      (style==='all'||(style==='landmark')===(kind==='landmark')));
+      (style==='all'||(style==='landmark')===isLandmark(kind)));
     const frames=s.frames.filter(f=>entries.some(([, ,keys])=>keys[0][0]<=f.sourceFrame&&f.sourceFrame<=keys.at(-1)[0]));
     return {id:s.id,plane:s.plane,total:s.frames.length,frames:frames.map(f=>f.sourceFrame)};
   });
@@ -71,6 +80,7 @@ export function preparePelvicNodes(moduleName, getPanels, seriesManifest = [], j
   document.head.append(styles);
   const query = new URLSearchParams(location.search);
   const male = moduleName === 'male-pelvis-mri';
+  const female=moduleName==='female-pelvis-mri', detailed=male||female, clinicalProfiles=female?femaleNodalProfiles:maleNodalProfiles;
   const toggle = element('button','Зоны лимфоузлов');
   toggle.type = 'button';
   toolbar.append(toggle);
@@ -107,15 +117,15 @@ export function preparePelvicNodes(moduleName, getPanels, seriesManifest = [], j
   const profiles=element('div'); profiles.className='pelvicNodesControls';
   const profileNote=element('p');
   const style=element('select'); style.setAttribute('aria-label','Тип разметки лимфоузлов');
-  for(const [value,label] of [['all','Поля + ориентиры'],['territory','Только учебные поля'],['landmark','Только исходные ориентиры']]){
+  for(const [value,label] of [['all','Поля + ориентиры'],['territory','Только учебные поля'],['landmark',female?'Только анатомические ориентиры':'Только исходные ориентиры']]){
     const option=element('option',label);option.value=value;style.append(option);
   }
   const jumps=element('div');jumps.className='pelvicNodesControls';
   const coverage=element('p');coverage.className='pelvicNodesCoverage';
   const focus=element('select');focus.setAttribute('aria-label','Группа для перехода');
   const first=element('option','Выбранные группы');first.value='';focus.append(first);
-  if(male){
-    for(const [id,[label]] of Object.entries(maleNodalProfiles)){
+  if(detailed){
+    for(const [id,[label]] of Object.entries(clinicalProfiles)){
       const button=element('button',label);button.type='button';button.dataset.profile=id;
       button.addEventListener('click',()=>selectClinical(id));profiles.append(button);
     }
@@ -143,31 +153,38 @@ export function preparePelvicNodes(moduleName, getPanels, seriesManifest = [], j
   status.setAttribute('role','status');
   const help = element('p','Учебная топография. Контуры обозначают области поиска лимфоузлов. Пунктир показывает ориентировочную разметку.');
   section.append(controls);
-  if(male){
+  if(detailed){
     section.append(coverage,jumps);
     const stations=element('details');
     stations.append(element('summary','Выбор отдельных цветовых групп'),list);
     section.append(stations);
     help.textContent='Цветные пунктирные поля — условные области поиска; маленькие сплошные кольца — исходные точечные ориентиры, не контуры реальных узлов. Околопрямокишечные и аноректальные исходные метки не равнозначны границам мезоректума. Отсутствие разметки не означает отсутствия узлов. Срединные и не латерализованные ориентиры появляются при выборе любой стороны.';
   }
-  if(!male)section.append(list);
+  if(!detailed)section.append(list);
+  if(female)help.textContent='Пунктирные поля — условные территории поиска; ромбы без заливки — исходные сосудистые или топографические ориентиры, НЕ лимфоузлы. На SAG сторона не назначена. Неразмеченные территории и верхние цепочки проверяйте отдельно. Никакой автоматической N-категории.';
   section.append(help);
-  if(male){
+  if(detailed){
     const compare=element('details');compare.className='pelvicNodesCompare';
     compare.append(element('summary','Норма и патология · реальные МР-примеры'));
-    const intro=element('p','Норма — текущий атлас; ниже самостоятельные клинические наблюдения рака прямой кишки, не тот же пациент. Нажмите на изображение для полного разбора.');
+    const intro=element('p','Норма — текущий атлас; ниже самостоятельные клинические наблюдения опухолей, не тот же пациент. Нажмите на изображение для полного разбора.');
     compare.append(intro);
-    for(const [id,file,title,note] of [
+    const examples=[
       ['lateral','staging-15.png','Мезоректальный + правый обтураторный','Неровность и неоднородность, раздельное описание станций.'],
       ['reactive','staging-10.png','Крупный узел без подтверждённого метастаза','10 мм по короткой оси, после операции pN0. Размер сам по себе недостаточен.'],
       ['deposit','staging-16.png','Узел или опухолевый депозит?','Неровный очаг подозрителен на депозит; отдельная округлая структура — вероятный узел.']
-    ]){
-      const link=element('a');link.href='rectal-cancer.html?case252='+id+'&pelvisOrigin=male';
-      const img=element('img');img.src='rectal-cases/'+file;img.loading='lazy';img.alt=title;
+    ];
+    if(female)examples.unshift(
+      ['cc-9','uterine281/cc-9-a.jpg','Шейка · левый запирательный узел','Подозрительная станция, местное распространение отдельно.','cervical-cancer.html?ucase281=cc-9'],
+      ['cc-10','uterine281/cc-10-a.jpg','Шейка · верхние цепочки','Подозрительные парааортальные / преаортальные узлы.','cervical-cancer.html?ucase281=cc-10'],
+      ['ec-nodes','uterine281/ec-nodes-E.jpg','Эндометрий · тазовые узлы','Размер метастатического депозита определён патологически, не по диаметру узла.','endometrial-cancer.html?ucase281=ec-nodes']);
+    for(const [id,file,title,note,url] of examples){
+      const link=element('a');link.href=(url||'rectal-cancer.html?case252='+id)+'&pelvisOrigin='+(female?'female':'male');
+      const img=element('img');img.src=url?file:'rectal-cases/'+file;img.loading='lazy';img.alt=title;
       const body=element('span');body.append(element('strong',title),element('span',note));link.append(img,body);compare.append(link);
     }
     section.append(compare);
   }
+  if(female){overview.href+='&pelvisOrigin=female';const sources=element('details');sources.append(element('summary','Ограничения и источники'),element('p','Описывайте станцию, сторону, короткую ось, форму, границы, неоднородность и сравнение с предыдущими исследованиями. Нормальный размер не исключает поражение.'));for(const [label,url] of [['ESGO/ESTRO/ESP · шейка 2023','https://doi.org/10.1136/ijgc-2023-004429'],['ESGO/ESTRO/ESP · эндометрий 2025','https://doi.org/10.1016/S1470-2045(25)00167-6'],['ESGO · вульва 2023','https://doi.org/10.1136/ijgc-2023-004486'],['Европейский консенсус по стадированию','https://pmc.ncbi.nlm.nih.gov/articles/PMC10958454/']]){const a=element('a',label);a.href=url;a.target='_blank';a.rel='noopener';sources.append(a,element('br'));}section.append(sources);}
   if (!overviewOnly) section.append(overview);
   section.append(status);
   (toolbar.closest('.viewerTop') || toolbar).after(section);
@@ -225,7 +242,7 @@ export function preparePelvicNodes(moduleName, getPanels, seriesManifest = [], j
     const frame = viewer.ann?.displayedFrame;
     const series = viewer.ann?.displayedSeries;
     if(!frame || !series)return '';
-    const unavailable = series.plane + ': для выбранных зон нет контура на этом срезе';
+    const unavailable = series.plane + ': для выбранных зон нет разметки на этом срезе';
     if (state.frame === frame && state.revision === revision) return state.message;
     state.frame = frame;
     state.revision = revision;
@@ -234,7 +251,7 @@ export function preparePelvicNodes(moduleName, getPanels, seriesManifest = [], j
     const entries = data[series.id] || [];
     let count = 0; const visible = new Set();
     for (const [id, laterality, frames, kind] of entries) {
-      if(male && style.value!=='all' && (style.value==='landmark')!==(kind==='landmark'))continue;
+      if(detailed && style.value!=='all' && (style.value==='landmark')!==isLandmark(kind))continue;
       if (selection?.has(id) === false || (side.value !== 'both' && laterality !== 'M' && laterality !== side.value)) continue;
       const rings = interpolate(frames,frame.sourceFrame);
       if (!rings) continue;
@@ -246,6 +263,7 @@ export function preparePelvicNodes(moduleName, getPanels, seriesManifest = [], j
       shape.dataset.nodalGroup = id;
       shape.dataset.side = laterality;
       if(kind==='landmark'){shape.dataset.kind='landmark';shape.setAttribute('fill-opacity',String(Number(opacity.value)*0.0038));}
+      if(kind==='reference'){shape.dataset.kind='reference';shape.setAttribute('fill-opacity','0');}
       visible.add(id);
       state.svg.append(shape);
       state.shapes.push({rings,shape});
@@ -253,7 +271,7 @@ export function preparePelvicNodes(moduleName, getPanels, seriesManifest = [], j
     }
     state.present = count>0;
     transform(viewer);
-    state.message = count ? (male ? series.plane+': '+Array.from(visible,id=>male&&id==='mesorectal'?'Мезоректальные / околопрямокишечные':groups[id][0]).join(', ') : '') : unavailable;
+    state.message = count ? (detailed ? series.plane+': '+Array.from(visible,id=>male&&id==='mesorectal'?'Мезоректальные / околопрямокишечные':groups[id][0]).join(', ') : '') : unavailable;
     return state.message;
   }
 
@@ -264,7 +282,7 @@ export function preparePelvicNodes(moduleName, getPanels, seriesManifest = [], j
     return nodalCoverage(data,seriesManifest,chosen,side.value,style.value);
   }
   function updateCoverage(){
-    if(!male||!data)return;
+    if(!detailed||!data)return;
     const rows=coverageRows();
     coverage.textContent='Покрытие: '+rows.map(r=>r.plane+' '+r.frames.length+'/'+r.total).join(' · ')+'. Кнопка плоскости — следующий размеченный срез.';
     for(const button of jumps.querySelectorAll('button')){
@@ -273,7 +291,7 @@ export function preparePelvicNodes(moduleName, getPanels, seriesManifest = [], j
     }
   }
   function selectClinical(id){
-    clinical=id;esgar=false;selection=new Set(maleNodalProfiles[id][1]);focus.value='';updateButtons();
+    clinical=id;esgar=false;selection=new Set(clinicalProfiles[id][1]);focus.value='';updateButtons();
   }
   function updateButtons() {
     revision++;
@@ -282,9 +300,9 @@ export function preparePelvicNodes(moduleName, getPanels, seriesManifest = [], j
     }
     preset.setAttribute('aria-pressed',String(esgar));
     all.setAttribute('aria-pressed',String(selection === null));
-    if(male){
+    if(detailed){
       for(const button of profiles.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.profile===clinical));
-      profileNote.textContent=clinical?maleNodalProfiles[clinical][2]:'';profileNote.hidden=!clinical;
+      profileNote.textContent=clinical?clinicalProfiles[clinical][2]:'';profileNote.hidden=!clinical;
       updateCoverage();
     }
     statusForPanels();
@@ -298,7 +316,7 @@ export function preparePelvicNodes(moduleName, getPanels, seriesManifest = [], j
   if (esgar) selection = new Set(lateral);
   all.addEventListener('click',() => selectPreset(false));
   preset.addEventListener('click',() => selectPreset(true));
-  if(male){
+  if(detailed){
     style.addEventListener('change',()=>{revision++;updateCoverage();statusForPanels();});
     focus.addEventListener('change',()=>{
       if(focus.value){selection=new Set([focus.value]);clinical=null;esgar=false;}
@@ -336,7 +354,7 @@ export function preparePelvicNodes(moduleName, getPanels, seriesManifest = [], j
             updateButtons();
           });
           list.append(button);
-          if(male&&available.has(id)){const option=element('option',button.textContent);option.value=id;focus.append(option);}
+          if(detailed&&available.has(id)){const option=element('option',button.textContent);option.value=id;focus.append(option);}
         }
         updateButtons();
       } catch {
