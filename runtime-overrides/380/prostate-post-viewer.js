@@ -16,7 +16,7 @@ function remember(){try{sessionStorage.setItem(key,JSON.stringify({id:current.id
 const section=document.getElementById('real338');section.className='prostateReal338 primaryProstate4 post5';
 const groupBar=el('div',undefined,'primary4-groups'),choice=el('select');choice.setAttribute('aria-label','Клинический пример после лечения');
 const list=el('div',undefined,'primary4-cases'),heading=el('h3');
-const viewport=el('div',undefined,'primary4-viewport'),stage=btn('',()=>zoom(current.panels[frame]));stage.className='primary4-stage-button';stage.setAttribute('aria-label','Увеличить МР-панель');
+const viewport=el('div',undefined,'primary4-viewport'),stage=btn('',()=>zoom(current.panels[frame]));stage.className='primary4-stage-button';stage.setAttribute('aria-label','Увеличить клиническую панель');
 const img=el('img');stage.append(img);const empty=el('div','Подтверждённого клинического МР-примера пока нет. Ниже — условная схема и пример описания.','post5-empty');const paired=el('div',undefined,'post5-pair');viewport.append(stage,empty,paired);
 const prev=btn('‹',()=>move(-1)),next=btn('›',()=>move(1));prev.setAttribute('aria-label','Предыдущая панель');next.setAttribute('aria-label','Следующая панель');
 const indicator=el('span');indicator.setAttribute('aria-live','polite');const controls=el('div',undefined,'primary4-paging');controls.append(prev,indicator,next);
@@ -36,7 +36,7 @@ function move(d){if(!current.panels.length)return;pair=-1;frame=(frame+d+current
 function renderFrame(){
  const p=current.panels[frame],q=current.pairs[pair];stage.hidden=!p||!!q;empty.hidden=!!p;paired.hidden=!q;controls.hidden=!p;panels.hidden=!p;
  prev.disabled=next.disabled=current.panels.length<2;indicator.textContent=(frame+1)+' / '+current.panels.length;
- if(p){img.src=p.file;img.alt=p.label;caption.textContent=p.label}
+ if(p){img.src=p.file;img.alt=p.label;caption.textContent=p.label+(p.method==='КТ'?' · КТ, не МРТ':'')}
  else caption.textContent='Учебный паттерн, не снимок пациента.';
  paired.replaceChildren();
  if(q){

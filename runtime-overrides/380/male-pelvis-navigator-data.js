@@ -1,3 +1,4 @@
+import {extras12b} from './pelvis-stage12b-data.js';
 import {cases as original} from './prostate-real338-data.js';
 import {buildPrimaryCases} from './prostate-primary-stage4.js';
 import {postCases} from './prostate-post-stage5.js';
@@ -53,7 +54,7 @@ function post(id,pos,neg=''){
  const frames=c.panels.map((p,i)=>({...direct(p),index:i})).slice(start);
  cases.push(row('pp-'+id,c.title,context,'prostate',pos,neg,c.sign||c.tip,frames,i=>url(c.group==='adt'?'prostate-adt.html':'prostate-recurrence.html',{case338:id,frame:i},'#real338'),citation(c,c.figure?'рис. '+c.figure:'')));
 }
-for(const [id,p,n] of [['rp-scar','dark scar',''],['rp-anastomosis','mass enhance dwi-high',''],['pirr-6','enhance',''],['pirr-5','enhance restriction dwi-high',''],['rt-change','no-enhance','enhance'],['pirr-3','enhance restriction dwi-high',''],['adt-response','',''],['anastomotic-stenosis','scar stenosis',''],['lymphocele','',''],['hematoma','',''],['urinoma','',''],['abscess','','']])post(id,p,n);
+for(const [id,p,n] of [['rp-scar','dark scar',''],['rp-low-1','dark scar','enhance restriction'],['rp-low-2','dark scar','enhance restriction'],['rp-low-3','dark scar',''],['rp-anastomosis','mass enhance dwi-high',''],['pirr-6','enhance',''],['pirr-5','enhance restriction dwi-high',''],['rt-change','no-enhance','enhance'],['pirr-3','enhance restriction dwi-high',''],['adt-response','',''],['anastomotic-stenosis','scar stenosis',''],['lymphocele','',''],['hematoma','',''],['urinoma','',''],['abscess','','']])post(id,p,n);
 function rect(id,loc,pos,neg=''){
  const c=select(rectalCases,id),m=media(c);cases.push(row('r-'+id,c.title,'primary',loc,pos,neg,c.finding,m.panels.map(p=>panel(m.path,m.layout,p)),i=>url('rectal-cancer.html',{case252:id,tab252:'cases',frame:i},'#cases'),citation(c.sourceInfo||rectSources[c.source],c.figure?'рис. '+c.figure:'')));
 }
@@ -92,6 +93,10 @@ pres('tailgut','Tailgut-киста','cyst liquid','','Жидкостное об�
 pres('epidermoid','Ретроректальная эпидермоидная киста','cyst restriction dwi-high no-enhance','enhance','Тонкая стенка, рестрикция, нет усиления.',[frame('presacral-cases/epidermoid-t2.jpg','Аксиальная T2','МРТ',[800,395,0,0,429,395]),{...frame('presacral-cases/epidermoid-dwi-adc.jpg','DWI высокий сигнал','МРТ',[800,395,0,0,392,395]),index:2},{...frame('presacral-cases/epidermoid-dwi-adc.jpg','ADC снижен','МРТ',[800,395,392,0,408,395]),index:3}]);
 pres('meningocele','Переднее крестцовое менингоцеле','cyst liquid','','Сообщение ликворного мешка с позвоночным каналом через передний дефект крестца.',[frame('presacral-cases/meningocele.jpg','Сагиттальная T2 · сообщение с позвоночным каналом','МРТ',[600,3123,0,13,600,746]),frame('presacral-cases/meningocele.jpg','Сагиттальная T1','МРТ',[600,3123,0,787,600,752]),frame('presacral-cases/meningocele.jpg','Сагиттальная T1 после контраста','МРТ',[600,3123,0,1562,600,752]),frame('presacral-cases/meningocele.jpg','Корональная T2','МРТ',[600,3123,0,2340,600,783])]);
 pres('red-marrow','Красный костный мозг крестца','','','Снижение сигнала фокуса на opposed-phase; сопоставьте T1 in-phase и opposed-phase.',[frame('bone282/red-marrow-A.jpg','A · T1 GRE in-phase'),frame('bone282/red-marrow-B.jpg','B · T1 GRE opposed-phase')]);
+for(const [id,loc,ctx,tags] of [['seminoma','testis','other','mass dark'],['chordoma','presacral','other','mass invasion'],['fracture','presacral','rt','']]){
+ const c=extras12b[id],testis=id==='seminoma';
+ cases.push(row('ext-'+id,c.title,ctx,loc,tags,'',c.finding,c.panels.map(direct),i=>url(testis?'testis-benign.html':'presacral-masses.html',{topic10:id,frame:i},testis?'#stage10Topics':'#stage10PresacralTopics'),citation(c,c.figure?'рис. '+c.figure:'')));
+}
 // Stage 12: preserve published composites; crop windows are only for navigator viewing.
  // All derived views keep the index of the corresponding original clinical panel.
 const byCase=id=>select(cases,id);

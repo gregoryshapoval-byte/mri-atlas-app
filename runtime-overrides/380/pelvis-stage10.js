@@ -1,3 +1,4 @@
+import {extras12b} from './pelvis-stage12b-data.js';
 import {reports,scrotalTopics,presacralTopics,spaceMap,normalLink} from './pelvis-stage10-data.js';
 import {setMalePelvisBreadcrumbs} from './male-pelvis-navigation.js';
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
@@ -32,9 +33,22 @@ function schematic(host,family,kind,title){
  svg.innerHTML='<rect width="320" height="180" rx="8" fill="#102030"/>'+base+'<ellipse cx="'+x+'" cy="'+y+'" rx="18" ry="22" fill="#e5aa6c" fill-opacity=".85" stroke="#ffdfb1" stroke-width="2"/>';
  f.append(svg);add(f,'figcaption',(family==='testis'?'Яички и придатки; семенные канатики сверху. ':'Схема SAG: крестец слева (зад), прямая кишка справа (перед). ')+'Оранжевым — условный центр изменения; не МР-снимок и не сегментация.');
 }
-function topicCard(host,family,row){const [id,title,kind,why,description,conclusion]=row;host.replaceChildren();add(host,'h3',title);add(host,'p','Подтверждённый патологический МР-кадр отсутствует. Только условный учебный ориентир.','p10-note');schematic(host,family,kind,title);add(host,'h3','На что смотреть');add(host,'p',why);report(host,[description,conclusion]);add(host,'h3','Исходные анатомические ориентиры');normalLinks(host,family,family,'topic-'+id,0);if(family==='presacral'&&kind==='bone')host.append(boneLinks());}
+function topicCard(host,family,row){
+ const [id,title,kind,why,description,conclusion]=row;host.replaceChildren();add(host,'h3',title);
+ const extra=extras12b[id];let normal,viewer;
+ if(extra){
+  add(host,'h3',extra.title);add(host,'p','Опубликованные клинические МР-кадры; подписи и атрибуция ниже.','p10-note');
+  const dialog=add(host,'dialog',null,'p10-card'),big=el('img'),label=el('p');
+  big.style.maxWidth='100%';big.style.objectFit='contain';dialog.append(button('Закрыть',()=>dialog.close()),big,label);
+  const figures=extra.panels.map(p=>{const f=add(host,'figure'),b=button('',()=>{big.src=p.file;big.alt=p.label;label.textContent=p.label;dialog.showModal()});const im=el('img');im.src=p.file;im.alt=p.label;b.append(im);f.append(b,el('figcaption',p.label));return f});
+  viewer=slideFigures(host,figures,params().get('frame'),n=>{if(normal){normal.remove();normal=normalLinks(host,family,family,'topic-'+id,n)}putState('topic10',id,n,family==='testis'?'#stage10Topics':'#stage10PresacralTopics')});
+ }else add(host,'p','Подтверждённый патологический МР-кадр отсутствует. Только условный учебный ориентир.','p10-note');
+ schematic(host,family,kind,title);add(host,'h3','На что смотреть');if(extra)add(host,'p',extra.finding);add(host,'p',why);report(host,[description,conclusion]);
+ if(extra){const source=add(host,'details');add(source,'summary','Источник и лицензия');add(source,'p',extra.authors+' · рис. '+extra.figure+' · '+extra.license+' · отдельные панели без изменения диагностического контраста.');source.append(link('Публикация',extra.source));}
+ add(host,'h3','Исходные анатомические ориентиры');normal=normalLinks(host,family,family,'topic-'+id,viewer?.frame||0);if(family==='presacral'&&kind==='bone')host.append(boneLinks());
+}
 function boneLinks(){const box=el('div',null,'p10-links');box.append(link('Костные очаги · красный костный мозг крестца','bone-lesions.html?bcase282=red-marrow&pelvisOrigin=male'),link('Крестец и тазовое кольцо · переломы','pelvis-stress.html?pelvisOrigin=male'),link('Крестцово-подвздошные суставы','sacroiliitis.html?from=pelvis&pelvisOrigin=male'),link('Костный мозг','bone-marrow.html?from=pelvis&pelvisOrigin=male'));return box;}
-export function topicPicker(host,family,rows){const sel=add(host,'select',null,'p10-select');sel.setAttribute('aria-label','Выбрать учебную тему');for(const row of rows){const o=add(sel,'option',row[1]);o.value=row[0];}const card=add(host,'div',null,'p10-card');const render=()=>topicCard(card,family,rows.find(r=>r[0]===sel.value)||rows[0]);sel.onchange=()=>{render();const u=new URL(location.href);u.searchParams.set('topic10',sel.value);history.replaceState(null,'',u);};if(rows.some(r=>r[0]===params().get('topic10')))sel.value=params().get('topic10');render();}
+export function topicPicker(host,family,rows){const sel=add(host,'select',null,'p10-select');sel.setAttribute('aria-label','Выбрать учебную тему');for(const row of rows){const o=add(sel,'option',row[1]);o.value=row[0];}const card=add(host,'div',null,'p10-card');const render=()=>topicCard(card,family,rows.find(r=>r[0]===sel.value)||rows[0]);sel.onchange=()=>{const u=new URL(location.href);u.searchParams.set('topic10',sel.value);u.searchParams.set('frame','0');history.replaceState(null,'',u);render();};if(rows.some(r=>r[0]===params().get('topic10')))sel.value=params().get('topic10');render();}
 function bootTestis(){
  const root=document.getElementById('real305');if(!root)return;
  const cases=[...root.querySelectorAll('.case305')],pick=el('select',null,'p10-select');pick.setAttribute('aria-label','МР-сценарий мошонки');

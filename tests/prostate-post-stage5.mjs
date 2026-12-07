@@ -7,12 +7,12 @@ const root=path.resolve('build/runtime-assets'),url=n=>pathToFileURL(path.join(r
 const {postCases,groups,caseLink,assessmentExample}=await import(url('prostate-post-stage5.js'));
 const {assess}=await import(url('pirr258-core.js'));
 const {searchEntries}=await import(url('search252-data.js'));
-assert.equal(postCases.length,13);
-assert.equal(postCases.reduce((n,c)=>n+c.panels.length,0),47);
-assert.equal(postCases.filter(c=>!c.panels.length).length,4);
-assert.equal(postCases.reduce((n,c)=>n+c.pairs.length,0),15);
-assert.equal(new Set(postCases.map(c=>c.id)).size,13);
-assert.deepEqual(groups.map(([id])=>postCases.filter(c=>c.group===id).length),[4,3,5,1]);
+assert.equal(postCases.length,16);
+assert.equal(postCases.reduce((n,c)=>n+c.panels.length,0),69);
+assert.equal(postCases.filter(c=>!c.panels.length).length,0);
+assert.equal(postCases.reduce((n,c)=>n+c.pairs.length,0),17);
+assert.equal(new Set(postCases.map(c=>c.id)).size,16);
+assert.deepEqual(groups.map(([id])=>postCases.filter(c=>c.group===id).length),[7,3,5,1]);
 for(const c of postCases){
  assert.ok(c.scheme&&c.report&&c.sign&&c.tip&&c.source);
  for(const p of c.panels)assert.ok(fs.existsSync(path.join(root,p.file))&&p.label,p.file);
@@ -78,4 +78,4 @@ get=mount('prostate-adt.html','?case338=adt-response');
 await import(url('prostate-post-viewer.js')+'?test=3');
 assert.equal(get('real338').querySelectorAll('select')[0].value,'adt-response');
 assert.ok(get('real338').querySelectorAll('button').some(b=>b.textContent==='Ktrans · до / после'));
-console.log('PASS 13 cards, 47 media positions, 22 licensed crops and hashes, 15 paired views, 200 score/quality combinations, explicit different-focus gate, exact links, UI selection and return');
+console.log('PASS 16 cards, 69 media positions, 22 licensed crops and hashes, 17 paired views, 200 score/quality combinations, explicit different-focus gate, exact links, UI selection and return');

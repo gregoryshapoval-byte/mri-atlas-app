@@ -251,7 +251,7 @@ function setupMalePelvisProfiles(series, annotations, jumpTo, getPanels) {
       if(stage10==='spaces'){
         const row=spaceMap.find(([level,space])=>level+'-'+space===case10);
         if(row)back.href='peritoneum-spaces.html?'+new URLSearchParams({pelvisOrigin:'male',sex262:'male',level262:row[0],space262:row[1]})+'#atlas';
-      }else if(case10.startsWith('topic-'))back.href=(stage10==='testis'?'testis-benign.html':'presacral-masses.html')+'?'+new URLSearchParams({pelvisOrigin:'male',topic10:case10.slice(6)})+(stage10==='testis'?'#stage10Topics':'#stage10PresacralTopics');
+      }else if(case10.startsWith('topic-'))back.href=(stage10==='testis'?'testis-benign.html':'presacral-masses.html')+'?'+new URLSearchParams({pelvisOrigin:'male',topic10:case10.slice(6),frame})+(stage10==='testis'?'#stage10Topics':'#stage10PresacralTopics');
       else if(stage10==='testis')back.href='testis-benign.html?'+new URLSearchParams({pelvisOrigin:'male',testisCase:case10,frame})+'#case305-'+case10;
       else back.href='presacral-masses.html?'+new URLSearchParams({pelvisOrigin:'male',presacralCase:case10,frame})+'#presacralCases';
       if(back.hasAttribute('href'))document.querySelector('.intro')?.append(back);

@@ -26,6 +26,6 @@ assert.equal(classify(get('p-esur-pz2'),sel(['rp'],['pz'])),null);
 assert.equal(classify(get('p-esur-pz2'),sel(['primary'],['bladder'])),null);
 assert.equal(classify(get('p-esur-pz2'),sel(['rp','primary'],['bladder','pz'])).rank,0);
 assert.ok(get('u-trauma').frames.every(f=>f.method!=='МРТ'));
-assert.ok(get('pp-lymphocele').frames.length===0);
+assert.ok(get('pp-lymphocele').frames.length===4&&get('pp-lymphocele').frames.every(f=>f.method==='МРТ'));
 assert.ok(get('p-bph').frames.some(f=>f.method!=='МРТ'));
 console.log('PASS:',cases.length,'cases;',frames,'frames; all destinations, crop bounds, normal frames, methods and match classes verified');

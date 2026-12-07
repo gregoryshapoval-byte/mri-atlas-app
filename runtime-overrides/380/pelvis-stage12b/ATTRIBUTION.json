@@ -1,0 +1,440 @@
+[
+  {
+    "original": "pelvis-stage12b/chordoma.jpg",
+    "sha256": "eaa53c86fee1d8ea005d4b636a97725edbc9afff4f380a29235d58f9a5e6af5b",
+    "dimensions": [
+      783,
+      357
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10930783/",
+    "doi": "10.3390/cancers16050973",
+    "figure": "2",
+    "license": "CC BY 4.0",
+    "authors": "Goumenos et al. 2024",
+    "panels": [
+      {
+        "file": "pelvis-stage12b/chordoma-a.jpg",
+        "box": [
+          10,
+          10,
+          151,
+          188
+        ],
+        "sha256": "430354727407aece8fd50e090add7980b5e26059797d00bf1a0e5fb3279bba74"
+      },
+      {
+        "file": "pelvis-stage12b/chordoma-b.jpg",
+        "box": [
+          158,
+          10,
+          288,
+          188
+        ],
+        "sha256": "e86ab47ec0a3c41506214cd4a6b638f98bc010480bd422e5d11fcb169c6c9784"
+      },
+      {
+        "file": "pelvis-stage12b/chordoma-c.jpg",
+        "box": [
+          294,
+          10,
+          480,
+          188
+        ],
+        "sha256": "46aa33007646ede4dcd49ded9089b57fc2fefe2f10cd6c052b3ba6157c935be2"
+      },
+      {
+        "file": "pelvis-stage12b/chordoma-i.jpg",
+        "box": [
+          486,
+          194,
+          626,
+          345
+        ],
+        "sha256": "23f127bd3006a67c8bb683ddefca5d95f2fe3c529b1bff824c93aed50248d8d8"
+      },
+      {
+        "file": "pelvis-stage12b/chordoma-j.jpg",
+        "box": [
+          633,
+          194,
+          773,
+          345
+        ],
+        "sha256": "21595563545f07e7b2c4ceba1534ec6c0804838a009880deb7576129cbc16d4f"
+      }
+    ]
+  },
+  {
+    "original": "pelvis-stage12b/seminoma.jpg",
+    "sha256": "b8e2b08f25be5c0a9c09fe0f9465967c2114eb077b500e49fca68dd035b6cc99",
+    "dimensions": [
+      695,
+      335
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11737096/",
+    "doi": "10.1590/0100-3984.2024.0073-en",
+    "figure": "9",
+    "license": "CC BY (Creative Commons Attribution)",
+    "authors": "Caetano et al. 2024",
+    "panels": [
+      {
+        "file": "pelvis-stage12b/seminoma-a.jpg",
+        "box": [
+          0,
+          0,
+          293,
+          335
+        ],
+        "sha256": "fb4252c37b643e942f22f3cfaab6731e75e63079cbbb4aeb5659f49106efa289"
+      },
+      {
+        "file": "pelvis-stage12b/seminoma-b.jpg",
+        "box": [
+          300,
+          0,
+          695,
+          335
+        ],
+        "sha256": "39fb5943a4fd8cf174db2f8390801295f45017a255dc548fa6a03481eba19ef9"
+      }
+    ]
+  },
+  {
+    "original": "pelvis-stage12b/pirr.jpg",
+    "sha256": "f0791115d2c4a0fff76548d8408eefc9dd44e90731ba41e46a7f1db83abd9d1f",
+    "dimensions": [
+      780,
+      776
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9914595/",
+    "doi": "10.3390/diagnostics13030387",
+    "figure": "1",
+    "license": "CC BY 4.0",
+    "authors": "Bergaglio et al., Diagnostics 2023;13(3):387",
+    "panels": [
+      {
+        "file": "pelvis-stage12b/pirr-1-dce.jpg",
+        "box": [
+          186,
+          61,
+          373,
+          194
+        ],
+        "sha256": "6a2424a1a3d52b37d1f0afe913f6a90f1982ae971e3f794b9b87390df83638b1"
+      },
+      {
+        "file": "pelvis-stage12b/pirr-1-dwi.jpg",
+        "box": [
+          379,
+          61,
+          565,
+          194
+        ],
+        "sha256": "a58a83c6fd2c2d69aa6ed976e31ca58171e3d1776c521a54cf3450352e2fbc57"
+      },
+      {
+        "file": "pelvis-stage12b/pirr-1-t2.jpg",
+        "box": [
+          572,
+          61,
+          758,
+          194
+        ],
+        "sha256": "c984e0c039a6cbfff37108927bb1c8b6dcba3aebcf80d67a1c684bed1635587a"
+      },
+      {
+        "file": "pelvis-stage12b/pirr-2-dce.jpg",
+        "box": [
+          186,
+          200,
+          373,
+          333
+        ],
+        "sha256": "97d587ff22dc54f5f439a9998a0a27465d95e5db75948561d99c95318eb579cc"
+      },
+      {
+        "file": "pelvis-stage12b/pirr-2-dwi.jpg",
+        "box": [
+          379,
+          200,
+          565,
+          333
+        ],
+        "sha256": "b723fc3458e8409b2d502651ed007d4eb05abbed6a70d938e298b8196a38f127"
+      },
+      {
+        "file": "pelvis-stage12b/pirr-2-t2.jpg",
+        "box": [
+          572,
+          200,
+          758,
+          333
+        ],
+        "sha256": "f434c3c01241ab17c9853fc33aead29c793d0baa1381430f24f2fbb5447301b5"
+      },
+      {
+        "file": "pelvis-stage12b/pirr-3-dce.jpg",
+        "box": [
+          186,
+          340,
+          373,
+          472
+        ],
+        "sha256": "dca5b565346122d26dabc6a8bef4af5746b65522f8524e907e12d610b7fc59fb"
+      },
+      {
+        "file": "pelvis-stage12b/pirr-3-dwi.jpg",
+        "box": [
+          379,
+          340,
+          565,
+          472
+        ],
+        "sha256": "149644511ce10cdeea29c7ea5266935b9430f77fc00ef10398ee4bd594fa70f9"
+      },
+      {
+        "file": "pelvis-stage12b/pirr-3-t2.jpg",
+        "box": [
+          572,
+          340,
+          758,
+          472
+        ],
+        "sha256": "9e030882b5045c74f9834b92fbb82edd740acfe8c6b795fa48d8ca57d18ebcaf"
+      }
+    ]
+  },
+  {
+    "original": "pelvis-stage12b/comp13.jpg",
+    "sha256": "2734871ece0c3bdb5a45e0a95c27375a98713786623b4472c73fe0758fdb0e04",
+    "dimensions": [
+      520,
+      520
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3781251/",
+    "doi": "10.1007/s13244-013-0280-6",
+    "figure": "13",
+    "license": "CC BY (Creative Commons Attribution)",
+    "authors": "Tonolini et al. 2013",
+    "panels": [
+      {
+        "file": "pelvis-stage12b/abscess-a.jpg",
+        "box": [
+          0,
+          0,
+          257,
+          257
+        ],
+        "sha256": "a8c7cfaeecc1eeafc57d9f473d64ef2ed9244aae089840ea89c106af5811a211"
+      },
+      {
+        "file": "pelvis-stage12b/lymphocele-b.jpg",
+        "box": [
+          263,
+          0,
+          520,
+          257
+        ],
+        "sha256": "3fa585a9825de98d11181691c100414348c53487f771b5fa097b7c27f4aa75fe"
+      }
+    ]
+  },
+  {
+    "original": "pelvis-stage12b/comp10.jpg",
+    "sha256": "3e9a622ec4b8f76f1a4b3933bbdb2cabe8b30dd307a0fd6393b13d325417813e",
+    "dimensions": [
+      547,
+      364
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3781251/",
+    "doi": "10.1007/s13244-013-0280-6",
+    "figure": "10",
+    "license": "CC BY (Creative Commons Attribution)",
+    "authors": "Tonolini et al. 2013",
+    "panels": [
+      {
+        "file": "pelvis-stage12b/urinoma-a.jpg",
+        "box": [
+          0,
+          0,
+          180,
+          180
+        ],
+        "sha256": "c4ea497331d9a14af6a3f894e5c05abaa953388dcb7ecd5951bc74f69840edd3"
+      },
+      {
+        "file": "pelvis-stage12b/urinoma-b.jpg",
+        "box": [
+          184,
+          0,
+          363,
+          180
+        ],
+        "sha256": "d4747bb31e6f9b99ba4a50be3451f8058320d83cef1336bd6ed1f361b3790d03"
+      },
+      {
+        "file": "pelvis-stage12b/urinoma-c.jpg",
+        "box": [
+          367,
+          0,
+          547,
+          180
+        ],
+        "sha256": "08310d0de34c93a7b3ba0b3601053fab8d98586fff0d4f1c7ee4ebc31e6541ee"
+      },
+      {
+        "file": "pelvis-stage12b/urinoma-d.jpg",
+        "box": [
+          0,
+          184,
+          180,
+          364
+        ],
+        "sha256": "a952127b82273abe0c3b68cef3e7478965c7ff2ef162fe7d71dd72b15e4b1c1a"
+      },
+      {
+        "file": "pelvis-stage12b/urinoma-e.jpg",
+        "box": [
+          184,
+          184,
+          363,
+          364
+        ],
+        "sha256": "97874c07db77c85f9832d6dc723355f765ef85c695f8e8d6f4b99aa640c99f3e"
+      }
+    ]
+  },
+  {
+    "original": "pelvis-stage12b/comp3.jpg",
+    "sha256": "72fcfe74a59db491946821ef4709fff870e15402de84cfc35b1029266d6da951",
+    "dimensions": [
+      520,
+      257
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3781251/",
+    "doi": "10.1007/s13244-013-0280-6",
+    "figure": "3",
+    "license": "CC BY (Creative Commons Attribution)",
+    "authors": "Tonolini et al. 2013",
+    "panels": [
+      {
+        "file": "pelvis-stage12b/hematoma-a.jpg",
+        "box": [
+          0,
+          0,
+          257,
+          257
+        ],
+        "sha256": "d6eea619b2517c71e0de11827761c94f35dd931f913ebf923a5de9c32919f8e2"
+      },
+      {
+        "file": "pelvis-stage12b/hematoma-b.jpg",
+        "box": [
+          263,
+          0,
+          520,
+          257
+        ],
+        "sha256": "8c5fe78adaee05c76f63b955bb66407c84750a3b521f52be52c01f2ba049e4ab"
+      }
+    ]
+  },
+  {
+    "original": "pelvis-stage12b/fracture-ax.jpg",
+    "sha256": "d212f890c270e3fb3fabf72b920facb7cbd1327a58ac71ee741b60220ec28c8e",
+    "dimensions": [
+      647,
+      526
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11128954/",
+    "doi": "10.52312/jdrs.2024.1551",
+    "figure": "3",
+    "license": "CC BY-NC (non-commercial)",
+    "authors": "Güler et al. 2024",
+    "panels": []
+  },
+  {
+    "original": "pelvis-stage12b/fracture-cor.jpg",
+    "sha256": "3c92887a7bd87587534bec6eb2777ba6a3f891e7a20ba080d0e504a4a2f2b863",
+    "dimensions": [
+      646,
+      494
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11128954/",
+    "doi": "10.52312/jdrs.2024.1551",
+    "figure": "4",
+    "license": "CC BY-NC (non-commercial)",
+    "authors": "Güler et al. 2024",
+    "panels": []
+  },
+  {
+    "original": "pelvis-stage12b/lymph-mri-pre.jpg",
+    "sha256": "67b53a388b4ff91b7c09932c3f67381c67dc838fc8eded1e7d0505fc9f2ad0c5",
+    "dimensions": [
+      759,
+      262
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8556490/",
+    "doi": "10.1016/j.jvscit.2021.09.007",
+    "figure": "1",
+    "license": "CC BY 4.0",
+    "authors": "Verhaeghe et al., 2021",
+    "panels": [
+      {
+        "file": "pelvis-stage12b/lymph-mri-pre-1.jpg",
+        "box": [
+          0,
+          0,
+          362,
+          262
+        ],
+        "sha256": "ca6a70ac5ab370e664357fb58cb54f9742b8b4dc0fa89cb97578b75ed035ec36"
+      },
+      {
+        "file": "pelvis-stage12b/lymph-mri-pre-2.jpg",
+        "box": [
+          367,
+          0,
+          759,
+          262
+        ],
+        "sha256": "ba8ea83765b3066fa89302f8f3210bb70cbbd3ed93ef236dd358f20fd24d38b0"
+      }
+    ]
+  },
+  {
+    "original": "pelvis-stage12b/lymph-mri-post.jpg",
+    "sha256": "b989bec503acd3f1dd2670f9159503c46fd0f6b288a6496765b6fbd501731df7",
+    "dimensions": [
+      759,
+      246
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8556490/",
+    "doi": "10.1016/j.jvscit.2021.09.007",
+    "figure": "3",
+    "license": "CC BY 4.0",
+    "authors": "Verhaeghe et al., 2021",
+    "panels": [
+      {
+        "file": "pelvis-stage12b/lymph-mri-post-1.jpg",
+        "box": [
+          0,
+          0,
+          383,
+          246
+        ],
+        "sha256": "758314faa5649cb7034b0b4e6030bfb1f45c8cb684514f8a2bad4f1577b429f2"
+      },
+      {
+        "file": "pelvis-stage12b/lymph-mri-post-2.jpg",
+        "box": [
+          389,
+          0,
+          759,
+          246
+        ],
+        "sha256": "8f70aa64062e4d3b09f0dbc187c413155c213b166cb6b33d415f2d7459ab50dd"
+      }
+    ]
+  }
+]

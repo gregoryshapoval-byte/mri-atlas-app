@@ -39,6 +39,12 @@ for(const [id,length] of [['tailgut',2],['epidermoid',6],['meningocele',4],['com
  assert.ok(host.querySelector('.p10-report'));
 }
 const selector=topic.querySelector('select');for(const o of selector.children){selector.value=o.value;selector.onchange();assert.ok(topic.querySelector('.p10-report'));assert.ok(topic.querySelector('.p10-note'));}
+for(const [id,count] of [['chordoma',5],['fracture',2]]){
+ selector.value=id;selector.onchange();const stage=topic.querySelector('.p10-stage'),bar=topic.querySelector('.p10-controls');assert.ok(stage&&bar);
+ const [prev,counter,next]=bar.children;assert.equal(counter.textContent,'1 / '+count);
+ for(let i=0;i<count;i++){assert.equal(counter.textContent,(i+1)+' / '+count);assert.ok(stage.querySelector('img')?.src);const normal=topic.querySelectorAll('.p10-links').find(n=>n.children[0]?.href?.includes('return10Case=topic-'));assert.equal(new URL(normal.children[0].href,'https://atlas.invalid').searchParams.get('return10Frame'),String(i));if(i+1<count)next.onclick()}
+ assert.equal(location.searchParams.get('frame'),String(count-1));stage.querySelector('button').onclick();assert.ok(topic.querySelector('dialog').open);topic.querySelector('dialog').close();
+}
 const {boundedFrame,slideFigures}=await import(u('pelvis-stage10.js'));
 assert.equal(boundedFrame('bad',6),0);assert.equal(boundedFrame(500,6),5);assert.equal(boundedFrame(-10,6),0);
 const card=new Element('article');
