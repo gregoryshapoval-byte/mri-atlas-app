@@ -2,12 +2,17 @@ export const scenarios = {
   neoadjuvant: {
     description: 'Начните с Т2-взвешенных и диффузионно-взвешенных изображений с картой измеряемого коэффициента диффузии в исходном ложе опухоли. Сопоставьте фиброз и рестрикцию с исходной МРТ. Для клинической оценки полного ответа учитывают эндоскопию и пальцевое исследование.',
     anatomy:['Мезоректум и брюшинная складка','peritoneum-spaces.html?level262=reflection'],
-    ids: ['complete','residual-dwi','incomplete','fibrosis','mucin-post','growth-08','shine','dark','edema'],
+    ids: ['complete','residual-dwi','incomplete','fibrosis','mucin-post','growth-08','shine','dark','edema','ww-scar','ww-node'],
+  },
+  surveillance: {
+    description: 'Наблюдение при сохранённой прямой кишке: сопоставьте клинически установленный ответ, эндоскопию, пальцевое исследование, даты и предшествующие МРТ. При повторном росте оцените ложе, мезоректум и боковые узлы. Внепросветный рецидив после локального удаления и ХЛТ — отдельный паттерн; не приравнивать его автоматически к regrowth после cCR.',
+    anatomy:['Мезоректум и брюшинное отражение','peritoneum-spaces.html?level262=reflection'],
+    ids:['ww-scar','ww-node','ww-deposits','complete'],
   },
   postoperative: {
     description: 'Сначала определите тип операции и найдите анастомоз или ложе резекции. Сопоставьте новый солидный компонент, фиброз и коллекции с предыдущими МРТ. В зоне полости ищите дефект стенки и сообщение с просветом.',
     anatomy:['Сопоставить с пресакральной областью','presacral-masses.html#presacralCases'],
-    ids: ['rec-02','anatomy-14','anatomy-15','rec-03','rec-04','rec-05','rec-06','rec-07','rec-08','rec-09','rec-10','rec-11','rec-12','comp-04','comp-05'],
+    ids: ['rec-02','anatomy-14','anatomy-15','rec-03','rec-04','rec-05','rec-06','rec-07','rec-08','rec-09','rec-10','rec-11','rec-12','comp-04','comp-05','normal-local','normal-anastomosis','normal-flap','fat-necrosis','omental-flap'],
   },
 };
 

@@ -2903,7 +2903,16 @@
     "rectal-stage6.css",
     "rectal-stage6/deposit17.jpg",
     "rectal-stage6/ATTRIBUTION.json",
-    "rectal-stage6/emvi14.jpg"
+    "rectal-stage6/emvi14.jpg",
+    "rectal-post-stage7.css",
+    "rectal-post-stage7-data.js",
+    "rectal-post-stage7-media.js",
+    "rectal-post-stage7-rules.js",
+    "rectal-post-stage7-tools.js",
+    "rectal-stage7/ATTRIBUTION.json",
+    "rectal-stage7/ww-10.jpg",
+    "rectal-stage7/ww-6.jpg",
+    "rectal-stage7/ww-7.jpg"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

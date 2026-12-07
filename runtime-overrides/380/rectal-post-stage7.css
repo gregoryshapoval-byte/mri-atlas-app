@@ -1,0 +1,26 @@
+.post7-gallery{--post7-height:clamp(220px,48vh,420px);display:block!important;min-width:0}
+.post7-viewport{height:var(--post7-height);width:100%;background:#05090d;border:1px solid #425768;border-radius:10px;overflow:hidden}
+.post7-image{width:100%;height:100%;display:flex;justify-content:center;align-items:center;background:#05090d;padding:0;border:0;min-height:0;min-width:0;cursor:zoom-in}
+.post7-viewport .reviewFrame338{flex:none;max-width:100%}
+.post7-paging{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:6px;align-items:center;text-align:center;margin:5px 0}
+.post7-paging button{padding:0;min-height:44px;font-size:1.4rem}
+.post7-strip{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+.post7-strip button{white-space:normal;overflow-wrap:anywhere;flex:1 1 92px;min-width:0;font-size:.78rem;padding:6px;line-height:1.25}
+.post7-strip button[aria-pressed=true]{background:#214f51;border-color:#79d7cb}
+.post7-caption{height:4em;overflow:auto;font-size:.86rem;color:#c5d7e3;margin:5px 0}
+.post7-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:100%;gap:3px}
+.post7-pair figure{display:flex;flex-direction:column;min-height:0;min-width:0;margin:0!important}
+.post7-pair .post7-image{height:auto;flex:1;min-height:0}
+.post7-pair figcaption{padding:4px;font-size:.72rem;line-height:1.2}
+.post7-scheme{margin:12px 0;min-width:0}
+.post7-scheme svg{display:block;max-width:460px;width:100%;background:#101b24;border:1px solid #425768;border-radius:8px;margin:auto}
+.post7-scheme svg text{fill:#e3edf3;font-size:11px}
+.post7-normal{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.post7-normal a{padding:6px;border:1px solid #425768;border-radius:7px;font-size:.8rem}
+.post7-tool .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.post7-tool output{display:block;font-weight:600;color:#a7e0d7;overflow-wrap:anywhere;margin:8px 0}
+.post7-tool label{min-width:0}
+.post7-tool input[type=checkbox]{width:auto;margin:0 6px 0 0}
+.post7-tool [hidden]{display:none!important}
+.post7-tool select,.post7-tool input{min-width:0;max-width:100%}
+.post7-tool .report-actions{display:flex;flex-wrap:wrap;gap:8px}

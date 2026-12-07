@@ -241,6 +241,12 @@ function setupMalePelvisProfiles(series, annotations, jumpTo, getPanels) {
     if(buttons.has(requested)){selected.add(requested);modeReset=true;}
     const caseId=params.get('returnCase'),sector=params.get('returnSector');
     const rectal=params.get('returnRectal'),rectalFrame=params.get('returnFrame');
+    const postRectal=params.get('returnPostRectal'),postScenario=params.get('returnPostScenario');
+    if(postRectal&&/^[A-Za-z0-9-]{1,60}$/.test(postRectal)){
+      const back=make('a','‹ К тому же МР-примеру после лечения прямой кишки');
+      back.href='rectal-post-treatment.html?pelvisOrigin=male&postCase='+encodeURIComponent(postRectal)+(['neoadjuvant','postoperative','surveillance'].includes(postScenario)?'&scenario='+postScenario:'')+(rectalFrame&&/^\d{1,2}$/.test(rectalFrame)?'&frame='+rectalFrame:'')+'#cases';
+      document.querySelector('.intro')?.append(back);
+    }
     if(rectal&&/^[A-Za-z0-9-]{1,60}$/.test(rectal)){
       const back=make('a','‹ К тому же МР-примеру прямой кишки');
       back.href='rectal-cancer.html?pelvisOrigin=male&case252='+encodeURIComponent(rectal)+'&tab252=cases'+(rectalFrame&&/^\d{1,2}$/.test(rectalFrame)?'&frame='+rectalFrame:'')+'#cases';

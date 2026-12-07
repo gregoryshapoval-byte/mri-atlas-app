@@ -1,4 +1,5 @@
-import {mountReviewed,comparisonPanel} from './rectal-post-panels338.js';
+import {addedCases,splitCases,normalPostLink} from './rectal-post-stage7-data.js';
+import {mountReviewed,comparisonPanel,restoreZoomFocus} from './rectal-post-panels338.js';
 import {caseJumps,caseReport,rectalLink} from './rectal-console.js';
 import {scenarios,comparisons} from './rectal-post-scenarios.js';
 import {cases as oldCases,sources as oldSources} from './rectal-cases-data.js';
@@ -9,7 +10,14 @@ const compartments=[['Центральный / осевой','Анастомоз
 const table=(heads,rows)=>`<div class="tableWrap"><table><thead><tr>${heads.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(t=>`<td>${esc(t)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 $('#trgTable').innerHTML=table(['mrTRG','T2-картина'],trg);$('#compartmentTable').innerHTML=table(['Отдел','Что картировать'],compartments);
 const reused=oldCases.filter(c=>['fibrosis','complete','residual-dwi','incomplete','mucin-post','shine','dark','edema'].includes(c.id)).map(c=>({...c,file:'rectal-cases/'+c.file,group:['shine','dark','edema'].includes(c.id)?'Ловушки':'Ответ после ХЛТ',classification:c.id==='complete'?'МР-признаки полного ответа; клиническая полнота требует эндоскопии и пальцевого исследования.':c.id==='incomplete'?'Неполный ответ с остаточной опухолью. Категорию небольшого / значительного остатка устанавливают по всему исследованию.':'Категорию ответа нельзя надёжно назначить по одной композиции. Оценивайте весь T2 + DWI/ADC и клинические данные.',sourceInfo:{...oldSources[c.source],figure:c.figure}}));
-const cases=[...newCases.map(c=>({...c,file:'rectal-post-images/'+c.file,sourceInfo:attribution.find(a=>a.file===c.file)})),...reused];
+const originalCases=[...newCases.map(c=>({...c,file:'rectal-post-images/'+c.file,sourceInfo:attribution.find(a=>a.file===c.file)})),...reused];
+for(const c of originalCases){
+ if(c.id==='comp-04')c.series='A — T2 сагиттально; B — T1 сагиттально после контраста; C — DWI b800; D — ADC.';
+ if(c.id==='comp-05')c.series='A — T2 SAG; B — T2 AX, по исходной авторской подписи.';
+ if(['rec-08','rec-09'].includes(c.id))c.group='Имитаторы рецидива';
+ if(c.id.startsWith('anatomy-'))c.group='Послеоперационная анатомия';
+}
+const cases=[...originalCases,...splitCases(originalCases),...addedCases];
 const byId = new Map(cases.map(entry => [entry.id, entry]));
 const params = new URLSearchParams(location.search);
 const scenarioId = params.get('scenario');
@@ -17,17 +25,20 @@ const scenario = Object.hasOwn(scenarios,scenarioId) ? scenarios[scenarioId] : n
 const available = scenario ? scenario.ids.map(id=>byId.get(id)) : cases;
 const galleryRoot = $('#case');
 const picker = $(scenario ? '#postScenarioSelect' : '#caseSelect');
-const groups = ['Все',...new Set(cases.map(entry=>entry.group))];
+const groups = ['Все',...new Set(available.map(entry=>entry.group))];
 const filters = $('#filters');
 let group = 'Все';
 let filtered = available;
-let current = byId.get(params.get('postCase'));
-if (!available.includes(current)) current = available[0];
+let saved={};const storageKey='rectal-post-stage7-'+(scenarioId||'all');try{saved=JSON.parse(sessionStorage.getItem(storageKey)||'{}')||{}}catch{}
+let current = byId.get(params.get('postCase'))||byId.get(saved.id);
+let activeFrame=params.has('frame')&&/^\d+$/.test(params.get('frame'))?+params.get('frame'):(current?.id===saved.id?saved.frame:undefined);
+let activePair=params.has('frame')?(params.has('pair')&&/^\d+$/.test(params.get('pair'))?+params.get('pair'):undefined):(current?.id===saved.id?saved.pair:undefined);
+if (!available.includes(current)){current=available[0];activeFrame=activePair=undefined;}
 
 $('#postScenarioExamples').hidden = !scenario;
-$('#postAllFilters').hidden = Boolean(scenario);
+$('#postAllFilters').hidden = false;
 $('#postAllChoices').hidden = Boolean(scenario);
-$('#postPager').hidden = Boolean(scenario);
+$('#postPager').hidden = false;
 for (const link of $('#postScenarioNav').querySelectorAll('a')) {
   const href = link.getAttribute('href');
   const linkScenario = new URL(href,location.href).searchParams.get('scenario');
@@ -56,7 +67,7 @@ function caseUrl(id) {
 function comparisonFor(entry) {
   if (['comp-04','comp-05'].includes(entry.id)) return comparisons.complication;
   const entryScenario = Object.keys(scenarios).find(key=>scenarios[key].ids.includes(entry.id));
-  return entryScenario === 'neoadjuvant' ? comparisons.response : comparisons.postoperative;
+  return entryScenario === 'neoadjuvant' || entryScenario === 'surveillance' ? comparisons.response : comparisons.postoperative;
 }
 
 function buildComparison(entry) {
@@ -121,7 +132,7 @@ function render() {
   const authors = Array.isArray(source.authors) ? source.authors.join(', ') : source.authors;
   galleryRoot.innerHTML = `
     <h2>${esc(entry.title)}</h2>
-    <figure><figcaption>Оригинальные панели и стрелки сохранены. ${esc(source.short||source.authors?.[0]||'Клиническая публикация')}, рис. ${esc(source.figure)}.
+    <figure><figcaption>Оригинальные панели и стрелки сохранены. ${esc(source.short||authors||'Клиническая публикация')}, рис. ${esc(source.figure)}.
       <a href="${esc(source.url||source.source)}" target="_blank" rel="noopener">Источник</a> · CC BY 4.0
     </figcaption></figure>
     <p class="caseMeta">${esc(entry.series)}</p>
@@ -129,21 +140,30 @@ function render() {
     <p class="warning"><b>Ловушка.</b> ${esc(entry.trap)}</p>
     ${entry.group==='Ответ после ХЛТ'?'<details><summary>mrTRG 1–5 · справочная шкала</summary>'+table(['mrTRG','T2-картина'],trg)+'</details>':''}
     <details><summary>Авторство и оригинальная подпись</summary><p>${esc(authors)}</p><p>${esc(source.caption||entry.series)}</p>
-    <p><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Изображение без изменений.</p></details>`;
-  const {gallery,scheme} = mountReviewed(entry,galleryRoot.querySelector('figure'));
+    <p><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. ${entry.file.startsWith('rectal-stage7/')?'Полная композиция преобразована в JPEG без изменения масштаба и контраста.':'Исходное изображение без изменений.'}</p></details>`;
+  const normal=document.createElement('div');normal.className='post7-normal';
+  const normalLinks=[];
+  if(params.get('pelvisOrigin')==='female'){const female=document.createElement('a');female.href='female-pelvis-mri.html';female.textContent='Норма · женский таз';normal.append(female)}
+  for(const [plane,label] of [['ax','AX'],['sag','SAG'],['cor','COR']]){const a=document.createElement('a');a.textContent='Норма (муж.) · '+label;normalLinks.push([a,plane]);normal.append(a)}
+  const node=document.createElement('a');node.textContent='Тазовые лимфоузлы';node.href='male-pelvis-mri.html?nodes=esgar&series=312-contraste_&frame=10';normal.append(node);
+  const {gallery,scheme,original,frame,paired} = mountReviewed(entry,galleryRoot.querySelector('figure'),{frame:activeFrame,paired:activePair,onChange:(i,p)=>{activeFrame=i;activePair=p;for(const [a,plane] of normalLinks)a.href=normalPostLink(entry,i,plane,scenarioId);rememberCase(false)}});
+  activeFrame=frame;activePair=paired;for(const [a,plane] of normalLinks)a.href=normalPostLink(entry,frame,plane,scenarioId);
+  gallery.after(normal);
   gallery.querySelector('img').onerror = () => {
     gallery.append('Ошибка загрузки снимка. Проверьте целостность установленного приложения.');
   };
   const report = caseReport(entry);
   const comparison = buildComparison(entry);
-  (scheme ?? gallery).after(report,comparison);
+  galleryRoot.querySelector('.warning').after(report,comparison,original);
   gallery.before(caseJumps([['Снимки',gallery],['Схема',scheme],['Описание',report],['Сравнить',comparison]]));
 }
 
-function rememberCase() {
+function rememberCase(clearCompare = true) {
   if (!current) return;
   params.set('postCase',current.id);
-  params.delete('postCompare');
+  if(clearCompare)params.delete('postCompare');
+  params.set('frame',String(activeFrame??0));if(Number.isInteger(activePair)&&activePair>=0)params.set('pair',String(activePair));else params.delete('pair');
+  try{sessionStorage.setItem(storageKey,JSON.stringify({id:current.id,frame:activeFrame,pair:activePair}))}catch{}
   history.replaceState(history.state,'','?'+params+location.hash);
 }
 
@@ -153,7 +173,7 @@ function filter() {
     (group === 'Все' || entry.group === group) &&
     [entry.title,entry.finding,entry.trap,entry.check,entry.classification].join(' ').toLocaleLowerCase('ru').includes(query)
   );
-  if (!filtered.includes(current)) current = filtered[0];
+  if (!filtered.includes(current)){current=filtered[0];activeFrame=activePair=undefined;}
   for (const button of filters.children) button.setAttribute('aria-pressed',String(button.textContent===group));
   renderOptions();
   render();
@@ -168,17 +188,17 @@ for (const name of groups) {
   filters.append(button);
 }
 $('#caseSearch').oninput = filter;
-picker.onchange = () => {current=byId.get(picker.value);render();rememberCase();};
+picker.onchange = () => {current=byId.get(picker.value);activeFrame=activePair=undefined;render();rememberCase();};
 function step(direction) {
   const next = filtered[filtered.indexOf(current)+direction];
   if (!next) return;
-  current = next;
+  current = next;activeFrame=activePair=undefined;
   render();
   rememberCase();
 }
 $('#prev').onclick = () => step(-1);
 $('#next').onclick = () => step(1);
-$('#closeZoom').onclick=()=>$('#zoom').close();$('#scale').oninput=()=>{$('#zoomImage').style.width=100*Number($('#scale').value)+'%'};
+$('#closeZoom').onclick=()=>$('#zoom').close();$('#zoom').addEventListener('close',restoreZoomFocus);$('#scale').oninput=()=>{$('#zoomImage').style.width=100*Number($('#scale').value)+'%'};
 function openTab(id){if(!['cases','terms','criteria','classifications','protocol','report'].includes(id))id='cases';for(const b of document.querySelectorAll('[data-tab]')){const on=b.dataset.tab===id;b.setAttribute('aria-selected',String(on));$('#'+b.dataset.tab).hidden=!on}}
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{openTab(b.dataset.tab);history.replaceState(history.state,'','#'+b.dataset.tab)};openTab(location.hash.slice(1));
 const reports=[
@@ -191,7 +211,7 @@ const reports=[
 ['Полный / почти полный ответ','МР-признаки ___ ответа после неоадъювантного лечения: ___ в зоне исходной опухоли; убедительный остаточный солидный компонент ___. Узлы и другие внестеночные находки: ___. Окончательная клиническая категория ответа определяется совместно с эндоскопией и пальцевым ректальным исследованием.'],
 ['Контакт с мочевым пузырём','В зоне прилежания к ___ стенка мочевого пузыря ___, с ___. Убедительного непосредственного распространения солидной опухолевой ткани в стенку мочевого пузыря не выявлено. Постлечебные изменения и сомнительные признаки инвазии: ___.']];
 for(const [i,[title]]of reports.entries()){const o=document.createElement('option');o.value=i;o.textContent=title;$('#reportKind').append(o)}$('#reportKind').onchange=()=>$('#reportText').value=reports[+$('#reportKind').value][1];$('#reportKind').onchange();$('#copyReport').onclick=async()=>{try{await navigator.clipboard.writeText($('#reportText').value);$('#copyStatus').textContent=' Скопировано'}catch{$('#reportText').focus();$('#reportText').select();$('#copyStatus').textContent=document.execCommand('copy')?' Скопировано':' Выделите и скопируйте текст вручную'}};
-renderOptions();render();
+renderOptions();render();rememberCase(false);
 if (params.get('postCompare') === '1' && !$('#cases').hidden) {
   const comparison = galleryRoot.querySelector('.rectal-comparison');
   comparison.open = true;
