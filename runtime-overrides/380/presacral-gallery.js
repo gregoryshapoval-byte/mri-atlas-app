@@ -1,3 +1,7 @@
+import {slideFigures,normalLinks,report,putState} from './pelvis-stage10.js';
+import {reports} from './pelvis-stage10-data.js';
+import {setMalePelvisBreadcrumbs} from './male-pelvis-navigation.js';
+import {boneCases,boneSources} from './bone282-data.js';
 import {appendPelvicDiagram} from './pelvic-case-diagrams.js';
 import {createPanelGallery, initPanelZoom} from './case-panels.js';
 import {layouts as postoperativeLayouts} from './rectal-post-layouts338.js';
@@ -52,20 +56,34 @@ function postoperative(id,shortTitle,reading) {
   const entry = newCases.find(c=>c.id===id);
   const credit = attribution.find(c=>c.file===entry.file);
   const file = 'rectal-post-images/'+entry.file;
+  const layout=structuredClone(postoperativeLayouts[file]);
+  if(id==='comp-04')layout.panels[1].label='B · МРТ T1 после контраста · SAG';
+  if(id==='rec-07')layout.panels.push(layout.panels.splice(2,1)[0]);
   return {
     id,title:shortTitle,finding:entry.finding+' '+entry.check+' '+entry.trap,
     source:credit.authors[0]+(credit.authors.length>1?' et al.':''),
     doi:credit.source.split('doi.org/')[1],license:license4,reading,
-    figures:[{file,figure:credit.figure,layout:postoperativeLayouts[file]}],
+    figures:[{file,figure:credit.figure,layout}],
     scenario:id,
   };
 }
 
+const red=boneCases.find(c=>c.id==='red-marrow'),credit=boneSources[red.source];
+const marrow={
+ id:'red-marrow',title:'Костный дифференциальный пример · красный мозг крестца',
+ finding:red.key+' '+red.trap+' '+red.action,
+ source:credit.authors,doi:credit.doi,license:license4,reading:'sacral',bone:true,
+ figures:[
+  {file:'bone282/red-marrow-A.jpg',figure:'5',layout:{width:749,height:638,panels:[{box:[0,0,749,638],label:'A · Т1 GRE in-phase · фокус в правом крыле крестца'}]}},
+  {file:'bone282/red-marrow-B.jpg',figure:'5',layout:{width:749,height:638,panels:[{box:[0,0,749,638],label:'B · Т1 GRE opposed-phase · снижение сигнала'}]}},
+ ]
+};
 const cases = [
   ...developmental,
   postoperative('comp-04','Послеоперационная коллекция с рестрикцией','abscess'),
   postoperative('comp-05','Послеоперационный свищ в пресакральные ткани','abscess'),
   postoperative('rec-07','Пресакральный рецидив после экстирпации','sacral'),
+  marrow,
 ];
 const picker = document.querySelector('#presacralCaseSelect');
 const caseHost = document.querySelector('#presacralCase');
@@ -84,29 +102,47 @@ function addLink(title,url) {
   p.append(a);
   caseHost.append(p);
 }
-function render() {
+function render(start=0) {
   const selected = cases.find(c=>c.id===picker.value);
   caseHost.replaceChildren();
   addText('h3',selected.title);
-  addText('p',selected.finding);
+
   for (const {file,figure,layout} of selected.figures) {
     caseHost.append(createPanelGallery(file,selected.title,layout));
     addLink(selected.source+' · рис. '+figure,'https://doi.org/'+selected.doi);
   }
-  appendPelvicDiagram(caseHost,'presacral',selected.id);
+  let normal;
+  const gallery=slideFigures(caseHost,[...caseHost.querySelectorAll('.casePanel')],start,n=>{
+    putState('presacralCase',selected.id,n,'#presacralCases');
+    if(normal){const updated=normalLinks(caseHost,'presacral','presacral',selected.id,n);normal.replaceChildren(...updated.children);updated.remove();}
+  });
+  if(selected.bone){
+    addLink('Полный разбор костного очага · исходные панели и схема','bone-lesions.html?bcase282=red-marrow&pelvisOrigin=male');
+    appendPelvicDiagram(caseHost,'bone','red-marrow');
+  }else appendPelvicDiagram(caseHost,'presacral',selected.id);
+  addText('h3','На что смотреть');
+  addText('p',selected.finding);
+  addText('h3','Исходные анатомические ориентиры · три плоскости');
+  normal=normalLinks(caseHost,'presacral','presacral',selected.id,gallery?.frame||0);
+  report(caseHost,reports.presacral[selected.id]);
+  addLink('Карта пространств таза','peritoneum-spaces.html?level262=low-rectum&space262=retrorectal#atlas');
+  addLink('Крестец и недостаточностные переломы','pelvis-stress.html?pelvisOrigin=male');
+  addLink('Костные очаги крестца','bone-lesions.html?bcase282=red-marrow&pelvisOrigin=male');
+  addLink('КПС','sacroiliitis.html?from=pelvis');
+
   if (selected.license) addLink('Лицензия CC BY 4.0',selected.license);
   else addText('p','CC BY по лицензии публикации.');
   if (selected.scenario) addLink('Открыть полный разбор после операции →','rectal-post-treatment.html?scenario=postoperative&postCase='+selected.scenario+'#cases');
   addLink('Дифференциальная карточка →','presacral-masses.html?focus261='+selected.reading);
+  setMalePelvisBreadcrumbs();
 }
 const params = new URLSearchParams(location.search);
 const requested = params.get('presacralCase');
 if (cases.some(c=>c.id===requested)) picker.value = requested;
 initPanelZoom();
 picker.onchange = () => {
-  params.set('presacralCase',picker.value);
-  history.replaceState(null,'','?'+params+'#presacralCases');
+  putState('presacralCase',picker.value,0,'#presacralCases');
   render();
 };
-render();
+render(params.get('frame'));
 if (location.hash==='#presacralCases') document.querySelector('#presacralCases').scrollIntoView();

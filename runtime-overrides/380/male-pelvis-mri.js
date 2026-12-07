@@ -1,3 +1,4 @@
+import {spaceMap} from './pelvis-stage10-data.js';
 import {APP_VERSION} from './app-version-data.js';
 
 const AX = '312-contraste_';
@@ -242,6 +243,18 @@ function setupMalePelvisProfiles(series, annotations, jumpTo, getPanels) {
     const caseId=params.get('returnCase'),sector=params.get('returnSector');
     const rectal=params.get('returnRectal'),rectalFrame=params.get('returnFrame');
     const perianal=params.get('returnPerianal');
+    const stage10=params.get('returnStage10'),case10=params.get('return10Case'),frame10=params.get('return10Frame');
+    if(['testis','presacral','spaces'].includes(stage10)&&/^[a-z0-9-]{1,80}$/.test(case10||'')){
+      const back=make('a','‹ К той же карточке этапа 10');
+      const frame=/^[0-9]{1,2}$/.test(frame10||'')?frame10:'0';
+      if(stage10==='spaces'){
+        const row=spaceMap.find(([level,space])=>level+'-'+space===case10);
+        if(row)back.href='peritoneum-spaces.html?'+new URLSearchParams({pelvisOrigin:'male',sex262:'male',level262:row[0],space262:row[1]})+'#atlas';
+      }else if(case10.startsWith('topic-'))back.href=(stage10==='testis'?'testis-benign.html':'presacral-masses.html')+'?'+new URLSearchParams({pelvisOrigin:'male',topic10:case10.slice(6)})+(stage10==='testis'?'#stage10Topics':'#stage10PresacralTopics');
+      else if(stage10==='testis')back.href='testis-benign.html?'+new URLSearchParams({pelvisOrigin:'male',testisCase:case10,frame})+'#case305-'+case10;
+      else back.href='presacral-masses.html?'+new URLSearchParams({pelvisOrigin:'male',presacralCase:case10,frame})+'#presacralCases';
+      if(back.hasAttribute('href'))document.querySelector('.intro')?.append(back);
+    }
     const uPage=params.get('returnUrinary'),uCase=params.get('returnUC'),uFrame=params.get('returnUF');
     if(['bladder','urethra'].includes(uPage)&&/^[a-z0-9-]{1,60}$/.test(uCase||'')){
       const back=make('a','‹ К тому же урологическому примеру');

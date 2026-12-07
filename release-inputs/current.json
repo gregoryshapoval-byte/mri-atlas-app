@@ -1456,7 +1456,8 @@
     "rectal-cancer-data.js",
     "rectal-cancer.js",
     "pilonidal-sinus.html",
-    "virads.html"
+    "virads.html",
+    "peritoneum-spaces.html"
   ],
   "generated": [
     "app-version-data.js",
@@ -2942,7 +2943,10 @@
     "urinary-stage9/abscess-e.jpg",
     "urinary-stage9/abscess-f.jpg",
     "urinary-stage9/abscess-a.jpg",
-    "urinary-stage9-rules.js"
+    "urinary-stage9-rules.js",
+    "pelvis-stage10-data.js",
+    "pelvis-stage10.js",
+    "pelvis-stage10.css"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

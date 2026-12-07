@@ -1259,7 +1259,7 @@ export const regions=[
       },
       {
         "title": "Яички и мошонка · образования",
-        "description": "Яичко и придаток · доброкачественные образования, 12 карточек",
+        "description": "Яичко и придаток · реальные МР-кадры, опухоли и имитаторы",
         "url": "testis-benign.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "recovery305/testis-icon.jpg",
@@ -2071,7 +2071,7 @@ export const regions=[
       },
       {
         "title": "Образования яичка и придатка",
-        "description": "Доброкачественные образования · 12 карточек · МР-признаки и ловушки",
+        "description": "Мошонка · реальные МР-кадры, опухоли и имитаторы",
         "url": "testis-benign.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "recovery305/testis-icon.jpg",
