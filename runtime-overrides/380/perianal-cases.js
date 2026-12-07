@@ -1,3 +1,4 @@
+import {setMalePelvisBreadcrumbs} from './male-pelvis-navigation.js';
 import {parksTypes,jamesGrades,classificationSvg} from './perianal-classifications.js';
 import {stage8NormalLink,modelForCase} from './perianal-stage8-data.js';
 import {stablePerianalViewer} from './perianal-stage8-viewer.js';
@@ -88,3 +89,5 @@ initPanelZoom();
 el('caseSearch').oninput=e=>{query=e.target.value.trim().toLowerCase();refresh();};
 for(const source of Object.values(sources)){const li=make('li'),a=make('a',source.short+'. '+source.title);a.href=source.url;a.target='_blank';a.rel='noopener';li.append(a);el('caseSourceList').append(li);}
 refresh();
+
+if(new URLSearchParams(location.search).get('fromNavigator11')==='1')setMalePelvisBreadcrumbs();

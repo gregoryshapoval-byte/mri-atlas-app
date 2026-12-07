@@ -1250,6 +1250,14 @@ export const regions=[
     "homeThumb": "male-pelvis-mri-images/sag-001.jpg",
     "items": [
       {
+        "title": "Диагностический навигатор",
+        "description": "Подбор по контексту, локализации и МР-признакам · сравнение 2–3 случаев",
+        "url": "male-pelvis-navigator.html",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/male-pelvis-mri.webp",
+        "contentKind": "clinical"
+      },
+      {
         "title": "Нормальная МР-анатомия",
         "description": "220 кадров в трёх плоскостях · органы, мышцы, фасции и точки",
         "url": "male-pelvis-mri.html",

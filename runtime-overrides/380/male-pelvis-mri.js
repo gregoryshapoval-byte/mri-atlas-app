@@ -238,6 +238,7 @@ function setupMalePelvisProfiles(series, annotations, jumpTo, getPanels) {
   host.querySelector('.pelvisStructureOpen').onclick=()=>{renderGuide();guide.showModal();};
   if(typeof location!=='undefined'){
     const params=new URLSearchParams(location.search);
+    if(params.get('returnNavigator11')==='1'){const back=make('a','‹ К диагностическому навигатору');back.href='male-pelvis-navigator.html';document.querySelector('.intro')?.append(back);}
     const requested=params.get('profile');
     if(buttons.has(requested)){selected.add(requested);modeReset=true;}
     const caseId=params.get('returnCase'),sector=params.get('returnSector');

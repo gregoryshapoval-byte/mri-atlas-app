@@ -13,6 +13,7 @@ let saved={};
 try{saved=JSON.parse(sessionStorage.getItem(storageKey)||'{}')||{}}catch{}
 let selected=items.find(c=>c.id===params.get('case338'))||items.find(c=>c.id===saved.caseId)||items[0];
 let index=selected.id===saved.caseId&&Number.isInteger(saved.frame)?Math.max(0,Math.min(selected.panels.length-1,saved.frame)):0;
+if(params.has("frame")&&/^\d+$/.test(params.get("frame")))index=Math.min(selected.panels.length-1,+params.get("frame"));
 function remember(){try{sessionStorage.setItem(storageKey,JSON.stringify({caseId:selected.id,frame:index}))}catch{}}
 const section=el('section',undefined,'prostateReal338 primaryProstate4');section.id='real338';
 section.append(el('h2','МР-примеры · до лечения'));

@@ -2,6 +2,7 @@
 // The three frequent fistula entry points remain distinct clinical workflows.
 export const malePelvisNodesUrl = 'male-pelvis-mri.html?nodes=all&series=312-contraste_&frame=10';
 export const malePelvisGroups = [
+  {direct:true,icon:"navigator",urls:["male-pelvis-navigator.html"]},
   {direct:true,icon:'normal',urls:['male-pelvis-mri.html']},
   {direct:true,icon:'nodes',urls:[malePelvisNodesUrl]},
   {title:'Предстательная железа · простата',icon:'prostate-group',description:'Первичная диагностика, имитаторы, после операции, лучевой терапии и гормонотерапии',urls:[
@@ -36,6 +37,7 @@ const bladder='<path d="M11 9c-5 7-6 13-1 20s10 4 14 10c4-6 9-3 14-10s4-13-1-20C
 const fistula='<path d="M12 6v25q0 12 12 12t12-12V6M19 6v24q0 6 5 6t5-6V6"/>';
 export const malePelvisIcons = {
   'male-pelvis-header':['#85baff',pelvis+'<ellipse cx="24" cy="26" rx="5" ry="3"/>'],
+  navigator:['#82d4c7','<circle cx="22" cy="22" r="15"/><path d="m33 33 9 9M22 11v22M11 22h22"/><circle cx="22" cy="22" r="5"/>'],
   normal:['#8ccaff',pelvis+'<path d="M24 18v13m-6-6h12"/>'],
   nodes:['#78daa1','<path d="M24 5v10L13 25l-3 15m14-25 11 10 3 15"/><circle cx="24" cy="9" r="3"/><circle cx="15" cy="24" r="4"/><circle cx="33" cy="24" r="4"/><circle cx="10" cy="38" r="3"/><circle cx="38" cy="38" r="3"/>'],
   'prostate-group':['#f5ca78',prostate+'<path d="M12 22h24M16 16v10m16-10v10"/>'],
@@ -68,6 +70,7 @@ export const malePelvisIcons = {
 };
 
 export const malePelvisSectionIcons = new Map([
+ ['male-pelvis-navigator.html','navigator'],
  ['male-pelvis-mri.html','normal'],[malePelvisNodesUrl,'nodes'],
  ['prostate-cancer.html','pirads'],['prostate-comparisons.html','prostate-comparison'],['prostate-recurrence.html','pirr'],['prostate-adt.html','adt'],
  ['rectal-cancer.html','rectum-primary'],['rectal-post-treatment.html','rectum-followup'],
@@ -90,7 +93,13 @@ export function withMalePelvisOrigin(href) {
 }
 
 export function setMalePelvisBreadcrumbs() {
-  if (new URLSearchParams(location.search).get('pelvisOrigin') !== 'male') return;
+  const params=new URLSearchParams(location.search);
+  if (params.get('pelvisOrigin') !== 'male') return;
+  if(params.get('fromNavigator11')==='1'&&!document.getElementById('returnNavigator11')){
+    const host=document.querySelector('main')||document.body;
+    const back=document.createElement('a');back.id='returnNavigator11';back.href='male-pelvis-navigator.html';back.textContent='‹ К диагностическому навигатору';
+    host.prepend(back);
+  }
   for (const a of document.querySelectorAll('a[href]')) {
     const href = a.getAttribute('href');
     if (href === 'region.html?area=pelvis') {

@@ -1,3 +1,4 @@
+import {setMalePelvisBreadcrumbs} from './male-pelvis-navigation.js';
 import {addedCases,splitCases,normalPostLink} from './rectal-post-stage7-data.js';
 import {mountReviewed,comparisonPanel,restoreZoomFocus} from './rectal-post-panels338.js';
 import {caseJumps,caseReport,rectalLink} from './rectal-console.js';
@@ -217,3 +218,5 @@ if (params.get('postCompare') === '1' && !$('#cases').hidden) {
   comparison.open = true;
   requestAnimationFrame(() => comparison.scrollIntoView({block:'start'}));
 }
+
+if(new URLSearchParams(location.search).get('fromNavigator11')==='1')setMalePelvisBreadcrumbs();

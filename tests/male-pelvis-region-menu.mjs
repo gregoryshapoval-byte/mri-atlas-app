@@ -10,9 +10,9 @@ const male=regions.find(r=>r.id==='male-pelvis');
 const routes=male.items.map(i=>i.url);
 const grouped=malePelvisGroups.flatMap(g=>g.urls);
 const prior=['male-pelvis-mri.html','testis-benign.html','prostate-cancer.html','prostate-recurrence.html','perianal-mri.html','pilonidal-sinus.html?from=pelvis','sacroiliitis.html?from=pelvis','rectal-cancer.html','rectal-post-treatment.html','bladder-urethra.html','virads.html','male-urethra.html','presacral-masses.html','bone-marrow.html?from=pelvis','bone-lesions.html?from=pelvis','peritoneum-spaces.html','pelvis-stress.html','perianal-mri.html?fistula=parks-1','perianal-cases.html#cases','perianal-cases.html#followup'];
-assert.equal(malePelvisGroups.length,12);assert.equal(grouped.length,23);assert.equal(new Set(grouped).size,23);
+assert.equal(malePelvisGroups.length,13);assert.equal(grouped.length,24);assert.equal(new Set(grouped).size,24);
 assert.deepEqual([...grouped].sort(),[...routes].sort());
-assert.deepEqual([...grouped].sort(),[...prior,malePelvisNodesUrl,'prostate-comparisons.html','prostate-adt.html'].sort());
+assert.deepEqual([...grouped].sort(),[...prior,malePelvisNodesUrl,'prostate-comparisons.html','prostate-adt.html','male-pelvis-navigator.html'].sort());
 assert.deepEqual([...malePelvisSectionIcons.keys()].sort(),[...routes].sort());
 for(const g of malePelvisGroups){assert.ok(malePelvisIcons[g.icon]);assert.ok(g.direct ? g.urls.length===1 : g.urls.length>1)}
 for(const url of grouped)assert.ok(fs.existsSync(path.join(root,url.split(/[?#]/)[0])),url);
@@ -22,7 +22,7 @@ assert.equal(withMalePelvisOrigin('rectal-post-treatment.html?scenario=postopera
 assert.equal(withMalePelvisOrigin('https://example.test'),'https://example.test');
 assert.equal(withMalePelvisOrigin('prostate-adt.html?pelvisOrigin=male'),'prostate-adt.html?pelvisOrigin=male');
 const {searchEntries}=await imp('search252-data.js');
-for(const url of [malePelvisNodesUrl,'prostate-comparisons.html','prostate-adt.html'])assert.ok(searchEntries.some(row=>row.url===url),'indexed '+url);
+for(const url of [malePelvisNodesUrl,'prostate-comparisons.html','prostate-adt.html','male-pelvis-navigator.html'])assert.ok(searchEntries.some(row=>row.url===url),'indexed '+url);
 class Element{
  constructor(tag='div'){this.tagName=tag;this.children=[];this.listeners={};this.dataset={};this.attributes={};this.classes=new Set();this.classList={add:x=>this.classes.add(x),contains:x=>this.classes.has(x)};this.value='';this.isConnected=true;}
  append(...children){this.children.push(...children)}
@@ -42,20 +42,21 @@ const setup=area=>{
 };
 const el=setup('male-pelvis');await imp('regions.js','?male-menu');
 const host=el.get('#cards'),search=el.get('#moduleSearch');
-assert.equal(host.children.length,12);
+assert.equal(host.children.length,13);
 assert.ok(document.body.classes.has('brainAreaMenu'));
-assert.equal(host.children[0].href,withMalePelvisOrigin('male-pelvis-mri.html'));
-assert.equal(host.children[1].href,withMalePelvisOrigin(malePelvisNodesUrl));
+assert.equal(host.children[0].href,withMalePelvisOrigin('male-pelvis-navigator.html'));
+assert.equal(host.children[1].href,withMalePelvisOrigin("male-pelvis-mri.html"));
+assert.equal(host.children[2].href,withMalePelvisOrigin(malePelvisNodesUrl));
 const anchors=walk(host).filter(e=>e.tagName==='a');
 assert.deepEqual(anchors.map(e=>e.href),grouped.map(withMalePelvisOrigin));
 const pictures=[el.get('#regionImage'),...anchors.map(a=>a.children[0]),...host.children.filter(e=>e.tagName==='details').map(e=>e.children[0].children[0])];
-assert.equal(new Set(pictures.map(p=>p.src)).size,30);
+assert.equal(new Set(pictures.map(p=>p.src)).size,31);
 for(const p of pictures){assert.ok(p.src.startsWith('data:image/svg+xml,'));assert.ok(decodeURIComponent(p.src).includes('fill="#101d2b"'));}
 const groups=host.children.filter(e=>e.tagName==='details');assert.equal(groups.length,6);
 for(const g of groups.slice(0,2)){g.open=true;g.listeners.toggle();}
 assert.equal(JSON.parse(memory.get('mriatlas-male-pelvis-menu-v1')).groups.length,2);
 function searchFor(term){search.value=term;search.listeners.input();return walk(host).filter(e=>e.tagName==='a').map(e=>e.href)}
-assert.deepEqual(searchFor('Предстательная железа'),malePelvisGroups[2].urls.map(withMalePelvisOrigin));
+assert.deepEqual(searchFor('Предстательная железа'),malePelvisGroups[3].urls.map(withMalePelvisOrigin));
 for(const [term,url] of [['АДТ','prostate-adt.html'],['ДГПЖ','prostate-comparisons.html'],['лимфоузлы',malePelvisNodesUrl],['VI-RADS','virads.html'],['свищи','perianal-cases.html#cases'],['ЭКХ','pilonidal-sinus.html?from=pelvis']])assert.ok(searchFor(term).includes(withMalePelvisOrigin(url)),term);
 assert.equal(searchFor('неcуществующая тема').length,0);assert.equal(el.get('#noModules').hidden,false);
 searchFor('АДТ');
@@ -75,4 +76,4 @@ globalThis.document={querySelectorAll:()=>links};
 setMalePelvisBreadcrumbs();
 assert.equal(links[0].href,'region.html?area=male-pelvis');assert.equal(links[0].textContent,'‹ Мужской таз');
 assert.equal(links[1].href,'prostate-comparisons.html?pelvisOrigin=male#rp');
-console.log('PASS: 12 groups, all 20 prior routes + 3 surfaced routes, 30 different icons, local/global search, independent state, male context, female/brain/shoulder regression');
+console.log('PASS: 13 groups, all prior routes + navigator, 31 different icons, local/global search, independent state, male context, female/brain/shoulder regression');

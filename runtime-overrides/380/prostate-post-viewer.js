@@ -11,6 +11,7 @@ let current=items.find(c=>c.id===params.get('case338'))||items.find(c=>c.id===sa
 const initialFrame=c=>c.id.startsWith('pirr-')?5:c.id==='rt-change'?4:c.id==='adt-response'?3:0;
 let frame=current.id===saved.id&&Number.isInteger(saved.frame)?Math.max(0,Math.min(current.panels.length-1,saved.frame)):initialFrame(current);
 let pair=current.id===saved.id&&Number.isInteger(saved.pair)&&saved.pair>=0&&saved.pair<current.pairs.length?saved.pair:-1;
+if(params.has("frame")&&/^\d+$/.test(params.get("frame"))){frame=Math.max(0,Math.min(current.panels.length-1,+params.get("frame")));pair=-1;}
 function remember(){try{sessionStorage.setItem(key,JSON.stringify({id:current.id,frame,pair}))}catch{}}
 const section=document.getElementById('real338');section.className='prostateReal338 primaryProstate4 post5';
 const groupBar=el('div',undefined,'primary4-groups'),choice=el('select');choice.setAttribute('aria-label','Клинический пример после лечения');

@@ -2946,7 +2946,11 @@
     "urinary-stage9-rules.js",
     "pelvis-stage10-data.js",
     "pelvis-stage10.js",
-    "pelvis-stage10.css"
+    "pelvis-stage10.css",
+    "male-pelvis-navigator.html",
+    "male-pelvis-navigator.js",
+    "male-pelvis-navigator.css",
+    "male-pelvis-navigator-data.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
