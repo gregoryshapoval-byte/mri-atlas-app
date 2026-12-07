@@ -1,4 +1,20 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Мужской таз · МРТ Атлас</title><link rel="stylesheet" href="brain.css"><link rel="stylesheet" href="ui-theme.css"><link rel="stylesheet" href="search252.css"></head><body data-module="male-pelvis-mri" data-view-revision="v2" data-frame-links>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Мужской таз · МРТ Атлас</title><link rel="stylesheet" href="brain.css"><link rel="stylesheet" href="ui-theme.css"><link rel="stylesheet" href="search252.css"><style>
+#pelvisProfiles{margin:8px 0 12px;padding:10px;border:1px solid #3c5669;border-radius:12px;background:#14212d}
+#pelvisProfiles summary{cursor:pointer;font-weight:600;color:#e6eef5;overflow-wrap:anywhere}
+.pelvisProfileStatus{display:block;font-size:.78rem;font-weight:400;color:#bacbd8;margin:4px 0}
+.pelvisProfileButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+.pelvisProfileButtons button,.pelvisProfileTools button,.pelvisPlaneLinks button{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25;padding:8px;border:1px solid #526d80;border-radius:8px;background:#1b2e3d;color:#e5eef6;font-size:.86rem}
+.pelvisProfileButtons button[aria-pressed="true"]{border-color:#7bd4c4;background:#16483e;color:#ebfff9;box-shadow:inset 0 0 0 1px #7bd4c4}
+.pelvisProfileDetails{font-size:.8rem;color:#c0d0db;margin:6px 0;line-height:1.4}
+.pelvisProfileTools,.pelvisPlaneLinks{display:flex;gap:6px;flex-wrap:wrap}
+#pelvisStructureDialog{width:min(92vw,620px);max-height:85dvh;overflow:auto}
+#pelvisStructureDialog input{box-sizing:border-box;width:100%;padding:10px;background:#162633;color:#e5eef6;border:1px solid #526d80;border-radius:8px}
+.pelvisStructureCount{font-size:.82rem;color:#bacbd8;margin:8px 0}
+.pelvisStructureResults article{border-bottom:1px solid #344856;padding:10px 0}
+.pelvisStructureResults strong{display:block;margin-bottom:5px;overflow-wrap:anywhere}
+#pelvisStructureDialog form{margin-top:12px}
+@media(min-width:720px){.pelvisProfileButtons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head><body data-module="male-pelvis-mri" data-view-revision="v2" data-frame-links>
 <header><a href="region.html?area=male-pelvis">‹ Мужской таз</a><span>МРТ АТЛАС <b data-app-version></b></span></header><main>
 <div class="intro"><span class="eyebrow">МРТ · ОФЛАЙН</span><h1>Мужской таз</h1><p id="summary">Открываем серии…</p></div>
 <div class="toolbar"><label><input id="compare" type="checkbox"> Два окна</label><button id="landmarkButton" type="button">Ориентиры</button><button id="reset">Сброс вида</button></div>
@@ -7,6 +23,15 @@
 <div id="landmarks"></div>
 <form method="dialog"><button>Закрыть</button></form>
 </dialog>
+<details id="pelvisProfiles" aria-label="Профильные анатомические вкладки"><summary>Анатомические вкладки <span class="pelvisProfileStatus" aria-live="polite">Загрузка…</span></summary>
+<div class="pelvisProfileButtons" role="group" aria-label="Выбор одной или нескольких анатомических тем"></div>
+<p class="pelvisProfileDetails"></p>
+<div class="pelvisProfileTools"><button type="button" class="pelvisProfileClear">Вернуть прежний выбор</button><button type="button" class="pelvisStructureOpen">Структуры по плоскостям</button></div>
+</details>
+<dialog id="pelvisStructureDialog" class="viewerInfo" aria-labelledby="pelvisStructureTitle"><h2 id="pelvisStructureTitle">Структуры по плоскостям</h2>
+<label>Поиск структуры <input type="search" placeholder="Например: уретра" aria-label="Поиск анатомической структуры"></label>
+<p class="pelvisStructureCount" aria-live="polite"></p><div class="pelvisStructureResults"></div>
+<form method="dialog"><button>Закрыть</button></form></dialog>
 <div id="viewers"></div><p class="hint">Один палец: листание срезов, включая увеличенный вид. Два пальца: масштаб и перемещение. ⛶ — весь экран. «☰ Анатомия» — группы с изображениями, выбор отдельных структур и поиск.</p>
-<details><summary>Источник и особенности</summary><p>Покадровые МР-изображения и анатомические метки из архива IMAIOS e-Anatomy. В двух окнах можно независимо листать разные плоскости.</p><p>Пунктиром отмечены ориентировочные точки фасции Денонвилье и переднемедиального отдела тазового дна.</p></details>
+<details><summary>Источник и особенности</summary><p>Покадровые МР-изображения и анатомические метки из архива IMAIOS e-Anatomy. В двух окнах можно независимо листать разные плоскости.</p><p>Пунктиром отмечены ориентировочные точки фасции Денонвилье, переднемедиального отдела тазового дна и сосудисто-нервного пучка простаты. Исходные анатомические точки не являются сегментацией структуры. Мелкие ветви нервов и сосудов могут быть неразличимы на рутинных МР-сериях.</p></details>
 <p id="error" role="alert" hidden></p></main><script type="module" src="source-mri-viewer.js"></script><script type="module" src="personal252.js"></script><script type="module" src="deeplink252.js"></script></body></html>

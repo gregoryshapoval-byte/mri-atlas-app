@@ -6,7 +6,7 @@ setupViewerPage();
 const $=s=>document.querySelector(s), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const moduleName=document.body.dataset.module;
 let data,annotationData,group=['contrast','vascular'].includes(new URLSearchParams(location.search).get('set'))?new URLSearchParams(location.search).get('set'):'multiplanar',panels=[];
-let viewSaveTimer, nodalLayer;
+let viewSaveTimer, nodalLayer, malePelvisProfileController;
 const viewKey = moduleName+'-view-'+(document.body.dataset.viewRevision||'v1');
 const malePelvis = moduleName==='male-pelvis-mri';
 const femalePelvis = moduleName==='female-pelvis-mri';
@@ -36,6 +36,7 @@ function jumpToPelvisLandmark(seriesId,frame,structure){
  const series=data.series.find(s=>s.id===seriesId);
  const index=series?.frames.findIndex(f=>f.sourceFrame===frame);
  if(!viewer||index==null||index<0)return;
+ malePelvisProfileController?.allowFocus(structure);
  if(viewer.series!==series){
   viewer.select.value=seriesId;
   viewer.select.onchange();
@@ -140,6 +141,7 @@ function build(restore){
  }
  if($('#linkLabel'))$('#linkLabel').hidden=count!==2;
  updateViewerPair();
+ malePelvisProfileController?.refresh();
  nodalLayer?.render();
  $('#summary').textContent=ss.reduce((n,s)=>n+s.frames.length,0)+(group==='vascular'?' готовый 3D-ракурс · исходные покадровые метки':((data.modality==='CT'?' КТ-кадров':' МРТ-кадров')+' · '+(document.body.dataset.annotationDescription||'исходные покадровые метки')));save();
 }
@@ -166,7 +168,7 @@ try{
  if(malePelvis){
   const {startFrames,prepareMalePelvis}=await import('./male-pelvis-mri.js');
   pelvisStart=startFrames;
-  prepareMalePelvis(data.series,annotationData,jumpToPelvisLandmark);
+  malePelvisProfileController=prepareMalePelvis(data.series,annotationData,jumpToPelvisLandmark,()=>panels);
  }
  if(moduleName==='abdomen-ct')(await import('./abdomen-anatomy.js')).addAbdomenAnatomy(annotationData);if(femalePelvis){
   const {addFemalePelvisAnatomy}=await import('./female-pelvis-anatomy.js');

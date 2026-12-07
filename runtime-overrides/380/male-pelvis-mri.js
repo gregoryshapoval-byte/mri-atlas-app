@@ -4,7 +4,7 @@ const AX = '312-contraste_';
 const SAG = '313-contraste_';
 const COR = '314-contraste_';
 export const startFrames = {[AX]: 23, [SAG]: 73, [COR]: 183};
-const landmarks = [
+export const landmarks = [
   ["Мочевой пузырь", AX, 14, 3370],
   ["Шейка мочевого пузыря", AX, 19, 3374],
   ["Семенные пузырьки", AX, 12, 3609],
@@ -22,17 +22,24 @@ const landmarks = [
   ["Запирательные лимфоузлы", AX, 14, 5488],
 ];
 
-export function prepareMalePelvis(series, annotations, jumpTo) {
+export function prepareMalePelvis(series, annotations, jumpTo, getPanels) {
   document.querySelector('[data-app-version]').textContent = APP_VERSION;
   annotations.searchAliases = {
     2104: 'фасция денонвилье прямокишечно-простатическая фасция',
     3621: 'апекс простаты',
     9735: 'мужская уретра перепончатая уретра',
     5488: 'запирательные лимфоузлы запирательные узлы',
+    9660: 'нейроваскулярный сосудисто нервный пучок простаты',
+    2128: 'переднемедиальный отдел леватора ориентир тазового дна',
+    9733: 'интрамуральная препростатическая уретра',
+    9717: 'проксимальная простатическая уретра',
+    9719: 'дистальная простатическая уретра',
+    9737: 'губчатая уретра',
   };
   annotations.structureNotes = {
-    2104: 'Ориентир перед прямой кишкой. На уровне простаты отмечает ожидаемое положение фасции Денонвилье.',
+    2104: 'Ориентир перед прямой кишкой. В отдельных аксиальных и сагиттальных срезах на уровне простаты отмечает ожидаемое положение фасции Денонвилье. На остальных срезах это общий параректальный ориентир, не подтверждённая фасция.',
     2128: 'Ориентировочная точка переднемедиального отдела тазового дна.',
+    9660: 'Топографический ориентир сосудисто-нервного пучка около простаты; не сегментация отдельных нервов.',
   };
   for (const plane of series) {
     for (const frame of plane.frames) {
@@ -41,7 +48,11 @@ export function prepareMalePelvis(series, annotations, jumpTo) {
         (plane.id === SAG && level <= 73);
       for (const point of annotations.slices[frame.annotation]?.points ?? []) {
         if (point.structure === 2104) {
-          point.name = fascia ? 'Фасция Денонвилье' : 'Передний параректальный ориентир';
+          point.name = fascia ? 'Ориентир фасции Денонвилье' : 'Передний параректальный ориентир';
+          point.approximate = true;
+        }
+        if (point.structure === 9660) {
+          point.name = 'Ориентир сосудисто-нервного пучка простаты';
           point.approximate = true;
         }
         if (point.structure === 2128) {
@@ -68,4 +79,162 @@ export function prepareMalePelvis(series, annotations, jumpTo) {
   }
   document.querySelector('#landmarks').append(list);
   document.querySelector('#landmarkButton').addEventListener('click', () => dialog.showModal());
+  return setupMalePelvisProfiles(series, annotations, jumpTo, getPanels);
+}
+
+// Profiles reuse original point IDs, never create a contour from a point.
+const rectalIds = [2822,2829,2840,2838,2850,2823,2839,2827,2825,2826];
+const floorMuscles = [2124,2131,2125,2130,2134,2832,2115,2128,2129,2135,2848,3683,3713,3714,3719,3715,2270,2269];
+const perinealSpaces = [3722,3723,3724,2139,3716,2133,3718,3711,3707,3708,3710,3709];
+export const malePelvisProfiles = [
+  {id:'prostate',title:'Простата',description:'Зоны по Макнилу (McNeal), капсула, основание, верхушка, семенные пузырьки и прилежащие ориентиры.',groups:[579,580],structures:[3604,9731,3374,9733,9717,9719,3675,9735,3683,2104]},
+  {id:'urinary',title:'Мочевой пузырь и уретра',description:'Мочеточники, треугольник, шейка, все размеченные сегменты мужской уретры.',groups:[576,577],structures:[3683,3654,3655,3637]},
+  {id:'rectum',title:'Прямая кишка и мезоректум',description:'Прямая кишка, аноректальный переход, параректальная топография. Мезоректальная фасция отдельно не сегментирована.',groups:[],structures:[...rectalIds,3825,3826,2101,2120,2121,2104,2130,2848,2135,5501,5471]},
+  {id:'fascia',title:'Фасции и пространства',description:'Висцеральная, париетальная, предкрестцовая фасции и клетчаточные пространства; тонкие фасции — ориентиры, не заполненные маски.',groups:[571,575],structures:[110,2123]},
+  {id:'floor',title:'Мышцы тазового дна',description:'Леватор и его части, сфинктеры, промежностные мышцы и фасциальные ориентиры.',groups:[],structures:[...floorMuscles,...perinealSpaces,2123,2112,2122,2132,3717,3712]},
+  {id:'anal',title:'Анальный сфинктерный комплекс',description:'Внутренний и наружный сфинктеры, лобково-прямокишечная мышца, анальный канал и окружающая клетчатка.',groups:[],structures:[2135,2848,2130,2124,2838,2840,2850,3722,3723,2139,9199]},
+  {id:'vessels',title:'Артерии и вены',description:'Подвздошные, прямокишечные, половые, мочепузырные сосуды и венозные сплетения.',groups:[583,584],structures:[]},
+  {id:'nerves',title:'Нервы',description:'Крестцовое сплетение, запирательный, седалищный, половой и другие исходные точки; мелкие ветви могут быть лишь топографическими ориентирами.',groups:[585],structures:[9660]},
+  {id:'nodes',title:'Лимфоузлы',description:'Исходные точки групп узлов. Для цветовых территорий используйте отдельную кнопку «Зоны лимфоузлов».',groups:[582],structures:[]},
+  {id:'genital',title:'Половой член и мошонка',description:'Яички, придатки, семявыносящие протоки, пещеристые тела и ориентиры промежности.',groups:[578],structures:[9737,3697,3714,3715,2062]},
+  {id:'bones',title:'Кости и суставы',description:'Кости и сочленения таза, крестец, копчик и связки.',groups:[572,573],structures:[]},
+  {id:'overview',title:'Общая анатомия',description:'Тазовая полость и поверхностные области; исходные группы и поиск остаются в меню «Анатомия».',groups:[570],structures:[]},
+];
+
+const planeTitles = {[AX]:'Аксиально',[SAG]:'Сагиттально',[COR]:'Фронтально'};
+const preferredTargets = {2104:{[AX]:23,[SAG]:71},3616:{[AX]:23,[SAG]:71,[COR]:183},
+  3617:{[AX]:18,[SAG]:71,[COR]:183},3621:{[AX]:29,[SAG]:71},
+  9735:{[AX]:32,[SAG]:71,[COR]:185},2130:{[AX]:31,[SAG]:73,[COR]:195},
+  2848:{[AX]:36,[SAG]:71,[COR]:195},2135:{[AX]:36,[SAG]:73,[COR]:199},
+  9660:{[AX]:23,[SAG]:77,[COR]:189}};
+const displayNames = {2104:'Передний параректальный ориентир / фасция Денонвилье (условно)',
+  2128:'Переднемедиальный отдел тазового дна (ориентир)',
+  9660:'Сосудисто-нервный пучок простаты (ориентир)'};
+
+export function indexMalePelvisStructures(series, annotations) {
+  const index = new Map();
+  for (const plane of series) for (const frame of plane.frames) {
+    for (const p of annotations.slices[frame.annotation]?.points ?? []) {
+      if (!index.has(p.structure)) index.set(p.structure,{id:p.structure,filter:p.filter,name:displayNames[p.structure]??p.name,planes:new Map(),count:0});
+      const item = index.get(p.structure);
+      if (!item.planes.has(plane.id)) item.planes.set(plane.id,[]);
+      const frames = item.planes.get(plane.id);
+      if (frames.at(-1)!==frame.sourceFrame) frames.push(frame.sourceFrame);
+      item.count++;
+    }
+  }
+  for (const item of index.values()) for (const [id,frames] of item.planes) {
+    const preferred=preferredTargets[item.id]?.[id];
+    frames.sort((a,b)=>a-b);
+    // Use only frames where the original point exists. Never invent a coordinate.
+    if (preferred!==undefined && frames.includes(preferred)) item.planes.set(id,{frames,target:preferred});
+    else item.planes.set(id,{frames,target:frames[Math.floor((frames.length-1)/2)]});
+  }
+  return index;
+}
+
+export function resolveMalePelvisProfiles(selected,index) {
+  const profiles=malePelvisProfiles.filter(p=>selected.has(p.id));
+  const groups=new Set(profiles.flatMap(p=>p.groups));
+  const explicit=new Set(profiles.flatMap(p=>p.structures));
+  const visible=new Set(),filters=new Set(),hidden=new Set();
+  for (const item of index.values()) if (groups.has(item.filter)||explicit.has(item.id)) {
+    visible.add(item.id);filters.add(item.filter);
+  }
+  for (const item of index.values()) if (filters.has(item.filter)&&!visible.has(item.id)) hidden.add(item.id);
+  return {visible,filters,hidden};
+}
+
+function setOf(values) { return new Set(values); }
+function snapshot(ann) {
+  return {active:setOf(ann.active()),hidden:setOf(ann.hiddenStructures),on:ann.on,names:ann.names,masks:ann.masks,markers:ann.markers,regionOnly:ann.regionOnly,selected:ann.selected};
+}
+function restore(ann,saved) {
+  const active=ann.active();active.clear();for(const id of saved.active) active.add(id);
+  ann.hiddenStructures=setOf(saved.hidden);
+  Object.assign(ann,{on:saved.on,names:saved.names,masks:saved.masks,markers:saved.markers,regionOnly:saved.regionOnly,selected:saved.selected});
+  ann.fieldSelection=null;ann.syncSwitches();ann.filtersUI();ann.render();
+}
+
+export function applyMalePelvisProfile(ann,scope,resetMode=false) {
+  const active=ann.active();active.clear();for(const id of scope.filters) active.add(id);
+  ann.hiddenStructures=setOf(scope.hidden);
+  ann.selected=null;ann.fieldSelection=null;ann.regionOnly=false;
+  if (resetMode) {ann.on=true;ann.names=false;ann.markers=true;ann.masks=false;}
+  ann.syncSwitches();ann.filtersUI();ann.render();
+}
+
+function make(tag,text) {const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;}
+function setupMalePelvisProfiles(series, annotations, jumpTo, getPanels) {
+  const host=document.querySelector('#pelvisProfiles');
+  if(!host||!getPanels)return null;
+  const index=indexMalePelvisStructures(series,annotations);
+  const selected=new Set(),baseline=[];
+  let modeReset=false;
+  const controls=host.querySelector('.pelvisProfileButtons'),status=host.querySelector('.pelvisProfileStatus');
+  const details=host.querySelector('.pelvisProfileDetails');
+  const guide=document.querySelector('#pelvisStructureDialog'),structureSearch=guide.querySelector('input[type="search"]');
+  const results=guide.querySelector('.pelvisStructureResults'),count=guide.querySelector('.pelvisStructureCount');
+  const buttons=new Map(),scope=()=>resolveMalePelvisProfiles(selected,index);
+  let lastAppliedPanels=new WeakSet();
+  function apply({changed=false}={}) {
+    if(!selected.size)return;
+    const resolved=scope();
+    getPanels().forEach((panel,i)=>{
+      if(!panel.ann)return;
+      if(!baseline[i])baseline[i]=baseline[0]??snapshot(panel.ann);
+      if(changed||!lastAppliedPanels.has(panel)){
+        applyMalePelvisProfile(panel.ann,resolved,modeReset);
+        lastAppliedPanels.add(panel);
+      }
+    });
+    modeReset=false;
+  }
+  function update() {
+    for(const [id,b] of buttons)b.setAttribute('aria-pressed',String(selected.has(id)));
+    const resolved=scope();
+    const chosen=malePelvisProfiles.filter(p=>selected.has(p.id));
+    status.textContent=selected.size ? (selected.size<=2?chosen.map(p=>p.title).join(' · '):'Выбрано профилей: '+selected.size)+' — '+resolved.visible.size+' структур' : 'Свободный выбор в меню «Анатомия»';
+    details.textContent=selected.size ? malePelvisProfiles.filter(p=>selected.has(p.id)).map(p=>p.description).join(' ') : 'Выбирайте несколько тем одновременно. При первом включении профиль показывает точки; подписи включаются над снимком. При снятии всех профилей возвращается предыдущий выбор.';
+  }
+  function clear() {
+    selected.clear();
+    getPanels().forEach((panel,i)=>{if(panel.ann&&baseline[i])restore(panel.ann,baseline[i]);});
+    baseline.length=0;lastAppliedPanels=new WeakSet();modeReset=false;update();
+  }
+  for(const profile of malePelvisProfiles){
+    const b=make('button',profile.title);b.type='button';b.dataset.profile=profile.id;b.setAttribute('aria-pressed','false');
+    b.title=profile.description;
+    b.onclick=()=>{
+      if(!selected.size){getPanels().forEach((p,i)=>{if(p.ann)baseline[i]=snapshot(p.ann)});modeReset=true;}
+      if(selected.has(profile.id))selected.delete(profile.id);else selected.add(profile.id);
+      if(!selected.size)clear();else{apply({changed:true});update();}
+    };
+    controls.append(b);buttons.set(profile.id,b);
+  }
+  host.querySelector('.pelvisProfileClear').onclick=clear;
+  function renderGuide() {
+    const q=structureSearch.value.trim().toLocaleLowerCase('ru').replace(/ё/g,'е');
+    const chosen=selected.size?scope().visible:null;
+    const items=[...index.values()].filter(i=>(!chosen||chosen.has(i.id))&&(!q||(i.name+' '+(annotations.searchAliases?.[i.id]??'')).toLocaleLowerCase('ru').replace(/ё/g,'е').includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+    count.textContent=items.length+' структур · показаны только плоскости с исходными точками';
+    results.replaceChildren();
+    const fragment=document.createDocumentFragment();
+    for(const item of items) {
+      const row=make('article'),name=make('strong',item.name),links=make('div');
+      links.className='pelvisPlaneLinks';row.append(name,links);
+      for(const [id,plane] of item.planes) {
+        const b=make('button',planeTitles[id]+' · '+plane.frames.length);b.type='button';
+        b.setAttribute('aria-label',item.name+', '+planeTitles[id]+', '+plane.frames.length+' срезов');
+        b.onclick=()=>{jumpTo(id,plane.target,item.id);guide.close();};
+        links.append(b);
+      }
+      fragment.append(row);
+    }
+    results.append(fragment);
+  }
+  structureSearch.oninput=renderGuide;
+  host.querySelector('.pelvisStructureOpen').onclick=()=>{renderGuide();guide.showModal();};
+  update();
+  return {refresh:()=>apply(),clear,allowFocus:structure=>{if(selected.size&&!scope().visible.has(structure))clear();}};
 }
