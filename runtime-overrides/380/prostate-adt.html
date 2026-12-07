@@ -4,23 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Простата на фоне андрогенной депривации · MRI Atlas</title>
-  <link rel="stylesheet" href="pelvis-clinical.css">
+  <link rel="stylesheet" href="pelvis-clinical.css"><link rel="stylesheet" href="prostate-real338.css"><link rel="stylesheet" href="prostate-primary-stage4.css"><link rel="stylesheet" href="prostate-post-stage5.css">
 </head>
 <body data-pelvis-page="adt">
 <header><a href="prostate-comparisons.html">‹ Сравнения простаты</a></header>
 <main>
   <h1>Простата на фоне андрогенной депривации</h1>
-  <p>Описательная оценка при АДТ без простатэктомии или лучевой терапии.</p>
+  <p>Описательная оценка при АДТ без простатэктомии или лучевой терапии. <a href="prostate-recurrence.html?pelvisOrigin=male">После РПЭ / ЛТ · PI-RR</a></p><span id="before-after"></span><section id="real338"></section>
   <section class="practice"><h2>Что применимо после АДТ</h2><p>Для одной АДТ применяйте описательную оценку с сопоставлением исходной МРТ. PI-RADS v2.1 предназначен для оценки подозрения на клинически значимую опухоль в исходном диагностическом сценарии. PI-RR разработан для подозрения на местный рецидив после РПЭ или ЛТ. При сочетании АДТ с РПЭ или ЛТ отдельно укажите оба вида лечения и сроки.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov/33582104/">Исходный консенсус PI-RR</a></p></section>
-  <nav id="clinicalSections" aria-label="Темы"></nav>
-  <div id="clinicalCases"></div>
+  <section id="dynamics" class="practice"><h2>Сравнение в динамике</h2><p>Сопоставляйте одну и ту же локализацию на исходных и контрольных сериях, учитывайте различия поля обзора, толщины среза и b-факторов. При наличии исходного очага укажите изменение трёх размеров, сигнала на T2, high-b и ADC, характера усиления; отдельно оцените видимое распространение, узлы и кости. Не используйте исчезновение МР-признаков как доказательство полного морфологического ответа. При росте очага или появлении нового укажите подозрение на прогрессирование и необходимость клинического сопоставления; не присваивайте PI-RR или PI-RADS при одной АДТ.</p><p>На исходной иллюстрации Ktrans — количественная параметрическая карта, не обычная ранняя фаза DCE; прямое сравнение чисел с рутинной DCE на 1,5 Т некорректно.</p></section>
   <section class="practice"><h2>Что указать в описании</h2><p>Препарат и сроки АДТ, сравнение с датой исходной МРТ, динамика ПСА и тестостерона при наличии. Укажите размеры железы и визуализируемого очага, локализацию и изменение T2, DWI/ADC и усиления. Отдельно опишите видимое местное распространение и ограничения качества.</p><p>Пример формулировки. В сравнении с исследованием от [дата] очаг в [локализация] [изменение размеров]. На DWI/ADC [признаки], на DCE [признаки]. Уверенность оценки ограничена [причина].</p></section>
 </main>
-<dialog id="caseZoom" aria-label="Увеличенное изображение">
-  <form method="dialog"><button>Закрыть</button> <button type="button" id="zoomToggle" aria-pressed="false">Увеличить</button></form>
-  <p></p>
-  <img alt="">
-</dialog>
-<script type="module" src="pelvis-clinical.js"></script>
+<script type="module" src="prostate-post-viewer.js"></script>
 </body>
 </html>

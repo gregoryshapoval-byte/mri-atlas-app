@@ -1,0 +1,22 @@
+.post5 {min-width:0}
+.post5 .primary4-viewport {position:relative}
+.post5 .post5-empty{display:grid;place-items:center;height:100%;padding:16px;text-align:center;color:#cad5db}
+.post5 .post5-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;height:100%}
+.post5 .post5-pair figure{display:flex;flex-direction:column;min-height:0;min-width:0;margin:0}
+.post5 .post5-pair img{min-height:0;flex:1;width:100%;object-fit:contain}
+.post5 .post5-pair figcaption{color:#e4eef5;font-size:.72rem;padding:4px;text-align:center}
+.post5 .post5-scheme{width:100%;max-width:500px;display:block;margin:auto;background:#101c26;border:1px solid #466273;border-radius:10px}
+.post5 .post5-caption{height:4.5em;overflow:auto;font-size:.85rem}
+.post5 .post5-source{overflow-wrap:anywhere;font-size:.85rem}
+.post5 .post5-scheme text{fill:#e5edf3;font:11px sans-serif}
+.post5 .post5-scheme .target{fill:#e98889;stroke:#ffc1a5;stroke-width:1.5}
+.post5 .post5-scheme .fluid{fill:#63abe1;stroke:#a7dafa;stroke-width:1.4}
+.post5 .post5-scheme .scar{fill:none;stroke:#bdc7cf;stroke-width:6}
+.post5 .primary4-viewport button{min-width:0}
+.post5 [hidden]{display:none!important}
+.post5 .post5-pair .primary4-stage-button{height:auto;flex:1;min-height:0}
+.post5 .post5-pair figcaption{flex:none}
+.post5 .primary4-groups a{padding:12px 8px;border:1px solid #45606f;border-radius:8px;text-align:center;font-size:.88rem}
+.post5 .card{background:#172731;padding:12px;border:1px solid #32505b;border-radius:10px;margin:12px 0}
+.post5 button{cursor:pointer}
+.post5 .post5-source button,.post5 .card button{margin:6px 4px 6px 0;padding:8px;background:#192a37;color:#e5edf3;border:1px solid #45606f;border-radius:7px}

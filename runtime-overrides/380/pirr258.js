@@ -1,0 +1,5 @@
+import {assess,likelihood} from './pirr258-core.js';
+const el=id=>document.getElementById(id);
+function update(){const different=el('differentFocus')?.checked;const r=different?{score:null,reason:'Баллы разных очагов не объединяют. Выберите один очаг и повторите оценку.'}:assess({therapy:el('therapy').value,dwi:Number(el('dwi').value),dce:Number(el('dce').value),adequate:el('adequate').checked,sameFocus:el('sameFocus').checked});el('result').textContent=r.score===null?'Категория не рассчитана':'PI-RR '+r.score+' · '+likelihood[r.score]+' вероятность';el('reason').textContent=r.reason;}
+for(const id of ['therapy','dwi','dce','adequate','sameFocus','differentFocus'])el(id)?.addEventListener('change',update);update();
+el('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(el('draft').value);el('copyStatus').textContent='Заготовка скопирована. Проверьте и заполните её.';}catch{el('draft').focus();el('draft').select();el('copyStatus').textContent='Выделен текст: скопируйте вручную.';}});
