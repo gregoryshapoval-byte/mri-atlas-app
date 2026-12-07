@@ -39,3 +39,12 @@
 .pelvicNodesOverlay path[hidden] { display: none; }
 
 .pelvicNodes a { display: inline-block; margin-top: 7px; }
+.pelvicNodesOverlay path[data-kind="landmark"] { stroke-dasharray: none; }
+.pelvicNodesCoverage { color: #a9d9f5; }
+.pelvicNodesCompare { margin: 8px 0; }
+.pelvicNodesCompare summary { cursor:pointer; font-weight:600; }
+.pelvicNodesCompare a { display:flex; gap:8px; align-items:center; text-decoration:none; }
+.pelvicNodesCompare img { width:86px; height:86px; object-fit:contain; flex:none; background:#101820; }
+.pelvicNodesCompare span { display:block; min-width:0; font-size:.83rem; }
+.pelvicNodesCompare strong { display:block; margin-bottom:3px; }
+.pelvicNodes select { max-width:100%; min-width:0; }

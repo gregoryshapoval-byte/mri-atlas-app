@@ -163,7 +163,13 @@ try{
  ]);
  if(pelvicAtlas||nodalOverview){
   const {preparePelvicNodes}=await import('./pelvic-nodes.js');
-  nodalLayer=preparePelvicNodes(moduleName,()=>panels);
+  nodalLayer=preparePelvicNodes(moduleName,()=>panels,data.series,(seriesId,sourceFrame)=>{
+    const viewer=panels[0], series=data.series.find(s=>s.id===seriesId);
+    const index=series?.frames.findIndex(f=>f.sourceFrame===sourceFrame);
+    if(!viewer||index==null||index<0)return;
+    if(viewer.series!==series){viewer.select.value=seriesId;viewer.select.onchange();}
+    viewer.move(index);
+  });
  }
  if(malePelvis){
   const {startFrames,prepareMalePelvis}=await import('./male-pelvis-mri.js');
