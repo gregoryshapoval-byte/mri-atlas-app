@@ -1,0 +1,108 @@
+[
+  {
+    "file": "rectal-stage6/emvi14.jpg",
+    "figure": 14,
+    "source": "https://doi.org/10.1186/s13244-020-00890-7",
+    "authors": "Santiago, Figueiredo, Parés, Matos (2020)",
+    "license": "CC BY 4.0",
+    "source_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs13244-020-00890-7/MediaObjects/13244_2020_890_Fig14_HTML.png",
+    "source_sha256": "165367b8653633815323c26a46eedc0c10b626e217040a12d4dfd4ef2e29dd6f",
+    "change": "PNG converted to high quality JPEG; full extent, no resizing or contrast modification; virtual cropped panels",
+    "layout": {
+      "width": 1418,
+      "height": 1294,
+      "sha256": "1ae6acb46dd7628b9f23062f2ee7f2b7bcff0a95b920a79b44f9672190aa88be",
+      "panels": [
+        {
+          "label": "a · МРТ таза · неровная расширенная вена",
+          "box": [
+            0,
+            0,
+            709,
+            647
+          ]
+        },
+        {
+          "label": "b · МРТ таза · сосудистое распространение",
+          "box": [
+            709,
+            0,
+            709,
+            647
+          ]
+        },
+        {
+          "label": "c · Сагиттальная МРТ · сосудистое распространение",
+          "box": [
+            0,
+            647,
+            709,
+            647
+          ]
+        },
+        {
+          "label": "d · МРТ таза · расширенная вена",
+          "box": [
+            709,
+            647,
+            709,
+            647
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "rectal-stage6/deposit17.jpg",
+    "figure": 17,
+    "source": "https://doi.org/10.1186/s13244-020-00890-7",
+    "authors": "Santiago, Figueiredo, Parés, Matos (2020)",
+    "license": "CC BY 4.0",
+    "source_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs13244-020-00890-7/MediaObjects/13244_2020_890_Fig17_HTML.png",
+    "source_sha256": "643a936f76d901ba2752280c8fefa5f00ba4cf0a9d89ba64896db2c6a8dc25db",
+    "change": "PNG converted to high quality JPEG; full extent, no resizing or contrast modification; virtual cropped panels",
+    "layout": {
+      "width": 1418,
+      "height": 1296,
+      "sha256": "233eb304346403ba0c69bcdc2863a391ec7dacde85b181a9dcf2c6b752c13d13",
+      "panels": [
+        {
+          "label": "a · Сагиттальная МРТ · связь очага с веной",
+          "box": [
+            0,
+            0,
+            709,
+            648
+          ]
+        },
+        {
+          "label": "b · Корональная МРТ · депозит / EMVI / узел",
+          "box": [
+            709,
+            0,
+            709,
+            648
+          ]
+        },
+        {
+          "label": "c · Аксиальная МРТ · подозрительный узел",
+          "box": [
+            0,
+            648,
+            709,
+            648
+          ]
+        },
+        {
+          "label": "d · DWI b900 печени · отдалённые очаги (не таз)",
+          "box": [
+            709,
+            648,
+            709,
+            648
+          ]
+        }
+      ]
+    }
+  }
+]

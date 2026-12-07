@@ -240,6 +240,12 @@ function setupMalePelvisProfiles(series, annotations, jumpTo, getPanels) {
     const requested=params.get('profile');
     if(buttons.has(requested)){selected.add(requested);modeReset=true;}
     const caseId=params.get('returnCase'),sector=params.get('returnSector');
+    const rectal=params.get('returnRectal'),rectalFrame=params.get('returnFrame');
+    if(rectal&&/^[A-Za-z0-9-]{1,60}$/.test(rectal)){
+      const back=make('a','‹ К тому же МР-примеру прямой кишки');
+      back.href='rectal-cancer.html?pelvisOrigin=male&case252='+encodeURIComponent(rectal)+'&tab252=cases'+(rectalFrame&&/^\d{1,2}$/.test(rectalFrame)?'&frame='+rectalFrame:'')+'#cases';
+      document.querySelector('.intro')?.append(back);
+    }
     if((caseId&&/^[A-Za-z0-9-]{1,60}$/.test(caseId))||(sector&&/^[A-Za-z0-9-]{1,30}$/.test(sector))){
       const back=make('a',caseId?'‹ К тому же МР-примеру простаты':'‹ К выбранному сектору PI-RADS');
       back.href='prostate-cancer.html?pelvisOrigin=male&'+(caseId?'case338='+encodeURIComponent(caseId)+'#real338':'sector='+encodeURIComponent(sector)+'#zones');

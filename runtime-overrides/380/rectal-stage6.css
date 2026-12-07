@@ -1,0 +1,31 @@
+.rectal6-view{--stage-h:clamp(220px,48vh,420px);min-width:0}
+.rectal6-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0 10px}
+.rectal6-topics button{white-space:normal;text-align:left;min-width:0;padding:8px;font-size:.85rem;line-height:1.25}
+.rectal6-topics button[aria-pressed=true],.rectal6-strip button[aria-pressed=true]{background:#214f51;border-color:#79d7cb}
+.rectal6-stage{height:var(--stage-h);width:100%;display:flex;justify-content:center;align-items:center;background:#05090d;border:1px solid #425768;border-radius:10px;overflow:hidden;padding:0}
+.rectal6-frame{display:block;position:relative;overflow:hidden;flex:none}
+.rectal6-stage .rectal6-frame{max-width:100%}
+.rectal6-frame img{position:absolute;display:block;max-width:none!important;max-height:none!important;object-fit:fill;pointer-events:none}
+.rectal6-page{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:6px;align-items:center;text-align:center;margin:5px 0}
+.rectal6-page button{padding:0;font-size:1.35rem}
+.rectal6-strip{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+.rectal6-strip button{white-space:normal;overflow-wrap:anywhere;flex:1 1 90px;min-width:0;font-size:.78rem;line-height:1.25;padding:6px}
+.rectal6-label{height:5em;overflow:auto;font-size:.85rem;margin:5px 0;color:#bed3df}
+.rectal6-copy{white-space:normal;max-width:100%}
+.rectal6-jumps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.rectal6-jumps a{border:1px solid #425768;border-radius:7px;display:block;padding:6px;font-size:.82rem}
+.rectal6-example{margin:12px 0;padding:12px;border:1px solid #425768;border-radius:10px}
+.rectal6-example p{overflow-wrap:anywhere}
+.rectal6-tool label{min-width:0}
+.rectal6-tool output{font-size:1rem;line-height:1.4}
+.rectal6-tool .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.rectal6-tool input[type=checkbox]{width:auto;margin:0 6px 0 0}
+.rectal6-tool button{white-space:normal}
+.rectal6-stations table{min-width:480px}
+.rectal6-tool .rectal6-table{min-width:480px}
+@media(max-width:380px){.rectal6-topics button{font-size:.76rem}.rectal6-strip button{font-size:.73rem}}
+.rectal6-specific{margin:12px 0;min-width:0}
+.rectal6-specific svg{max-width:460px;background:#101b24;border:1px solid #425768;border-radius:8px;margin:auto}
+.rectal6-specific svg text{fill:#d7e5ef;font-size:11px}
+.rectal6-specific figcaption{font-size:.84rem;color:#abc1d2;margin:6px 0}
+.rectal6-tool [hidden]{display:none!important}

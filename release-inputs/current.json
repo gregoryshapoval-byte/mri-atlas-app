@@ -1452,7 +1452,9 @@
     "shoulder-menu.js",
     "shoulder-visibility-inline.js",
     "prostate-rules.js",
-    "pirr258.js"
+    "pirr258.js",
+    "rectal-cancer-data.js",
+    "rectal-cancer.js"
   ],
   "generated": [
     "app-version-data.js",
@@ -2892,7 +2894,16 @@
     "prostate-stage5/rt-before-1.jpg",
     "prostate-stage5/rt-before-2.jpg",
     "prostate-stage5/rt-before-3.jpg",
-    "prostate-stage5/rt-before-4.jpg"
+    "prostate-stage5/rt-before-4.jpg",
+    "rectal-stage6-data.js",
+    "rectal-stage6-media.js",
+    "rectal-stage6-rules.js",
+    "rectal-stage6-tools.js",
+    "rectal-stage6-schemes.js",
+    "rectal-stage6.css",
+    "rectal-stage6/deposit17.jpg",
+    "rectal-stage6/ATTRIBUTION.json",
+    "rectal-stage6/emvi14.jpg"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
