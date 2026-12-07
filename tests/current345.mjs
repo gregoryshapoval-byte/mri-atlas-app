@@ -55,7 +55,8 @@ for (const [query,target] of [
 for(const [query,target]of [['PI-RR','prostate-recurrence.html'],['pirr','prostate-recurrence.html'],['пи рр','prostate-recurrence.html'],['SMART','perianal-cases.html#smart2024'],['смарт','perianal-cases.html#smart2024'],['SMART 2024','perianal-cases.html#smart2024'],['RIFIL','perianal-cases.html#smart-rifil'],['рифил','perianal-cases.html#smart-rifil'],['HOPE','perianal-cases.html#smart-hope'],['хоуп','perianal-cases.html#smart-hope'],['высота пересечения наружного сфинктера','perianal-cases.html#smart-hope']]){
  assert.equal(search(indexed,query)[0]?.url,target,query);assert.equal(search(indexed,query,'module')[0]?.url,target,'Module filter '+query);
 }
-assert(search(indexed,'PI-RR').some(e=>e.url.includes('case338=')),'Published PI-RR examples remain searchable');assert(search(indexed,'PI-RR','case').every(e=>['Клинический пример','Учебная схема','Реальные МРТ','МР-сравнение'].includes(e.kind)));
+assert(search(indexed,'PI-RR').some(e=>e.url.includes('case338=')),'Published PI-RR examples remain searchable');assert(search(indexed,'PI-RR','case').every(e=>['Клинический пример','Учебная схема','Реальные МРТ','МР-сравнение','case','Клинический разбор','Клиническое сравнение','Реальные снимки','Реальные примеры / критерии'].includes(e.kind)));
+for(const n of [1,2,3])assert(search(indexed,'PI-RR '+n,'case','Малый таз').some(e=>e.url.includes('case338=rp-low-'+n)));
 for(const [q,target]of [['Patte','cuff.html'],['Bosniak','renal-bosniak.html'],['Fazekas','small-vessel.html'],['warthin','salivary-glands.html'],['MRF','rectal-cancer.html']])assert(search(indexed,q).slice(0,3).some(e=>e.url.startsWith(target)),q);
 for (const [query,target] of [
  ['Insall Salvati','patella-atlas.html#insall-salvati'],
