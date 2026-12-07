@@ -1,4 +1,4 @@
-import {femalePelvisGroups,withFemalePelvisOrigin} from './female-pelvis-navigation.js';
+import {femalePelvisGroups,withFemalePelvisOrigin,femalePelvisIcons,femalePelvisSectionIcons} from './female-pelvis-navigation.js';
 import {malePelvisGroups,withMalePelvisOrigin,malePelvisIcons,malePelvisSectionIcons} from './male-pelvis-navigation.js';
 import {shoulderGroups, shoulderIcons, shoulderSectionIcons} from './shoulder-menu.js';
 import {regions} from './anatomy-regions.js';
@@ -115,7 +115,7 @@ const sectionMenuIcons = new Map([
  ['brain-clinical299.html#tumor-other','tumor-other']
 ]);
 function brainIcon(key) {
-  const [color,drawing] = (area==='shoulder' ? shoulderIcons[key] : area==='male-pelvis' ? malePelvisIcons[key] : undefined) ?? brainIcons[key];
+  const [color,drawing] = (area==='shoulder' ? shoulderIcons[key] : area==='male-pelvis' ? malePelvisIcons[key] : area==='female-pelvis' ? femalePelvisIcons[key] : undefined) ?? brainIcons[key];
   return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="12" fill="#101d2b"/><g color="'+color+'" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</g></svg>');
 }
 const temporalBoneGroups = [
@@ -197,10 +197,10 @@ const kneeGroups = [
 ];
 const groupedMenu = area === 'brain' ? brainGroups : area === 'shoulder' ? shoulderGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : area === 'knee' ? kneeGroups : null;
 const groupedItems = r ? [...new Map([...r.items, ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()].filter(item => area!=='shoulder' || item.url!=='shoulder-visibility.html') : [];
-const illustratedMenu = ['brain','shoulder','male-pelvis'].includes(area);
+const illustratedMenu = ['brain','shoulder','male-pelvis','female-pelvis'].includes(area);
 const menuStateKey = 'mriatlas-'+area+'-menu-v1';
 const menuIcon = key => brainIcon(key);
-const menuSectionIcons = area==='shoulder' ? shoulderSectionIcons : area==='male-pelvis' ? malePelvisSectionIcons : sectionMenuIcons;
+const menuSectionIcons = area==='shoulder' ? shoulderSectionIcons : area==='male-pelvis' ? malePelvisSectionIcons : area==='female-pelvis' ? femalePelvisSectionIcons : sectionMenuIcons;
 const openGroups = new Set();
 if(illustratedMenu) try {
   const saved=JSON.parse(sessionStorage.getItem(menuStateKey)||'{}');
@@ -249,7 +249,7 @@ function renderGroupedMenu() {
   const groupMatches = new Set(matchingGroups.flatMap(g=>g.urls));
   const results = groupedItems.filter(item => matches(item, term) || groupMatches.has(item.url));
   const byUrl = new Map(results.map(item => [item.url, item]));
-  if (illustratedMenu) document.querySelector('#regionDescription').textContent = area==='male-pelvis' ? 'МР-анатомия, лимфоузлы и клиническая диагностика' : 'МР-анатомия, диагностический навигатор и клинические модули';
+  if (illustratedMenu) document.querySelector('#regionDescription').textContent = ['male-pelvis','female-pelvis'].includes(area) ? 'МР-анатомия, лимфоузлы и клиническая диагностика' : 'МР-анатомия, диагностический навигатор и клинические модули';
   document.querySelector('#crumb').hidden = true;
   search.placeholder = 'Найти тему в разделе';
   count.textContent = term ? String(results.length) : '';
@@ -271,6 +271,13 @@ function renderGroupedMenu() {
       saveBrainMenu();
     });
     const summary = brainRow('summary', { title, thumb: illustratedMenu && icon ? menuIcon(icon) : items[0].thumb, description });
+    // The native toggle event is asynchronous: persist the user's click before
+    // a quick search replaces this <details> node.
+    if(illustratedMenu)summary.addEventListener('click',()=>{
+      if(term)return;
+      if(details.open)openGroups.delete(title);else openGroups.add(title);
+      saveBrainMenu();
+    });
     const children = document.createElement('div');
     children.className = 'brainChildren';
     children.append(...items.map(item => brainRow('a', item)));

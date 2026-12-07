@@ -87,10 +87,11 @@ try {
     await open('region.html?area=female-pelvis');
     const menuLink=page.locator('a.brainRow');
     await menuLink.first().waitFor({state:'visible'});
-    assert.equal(await menuLink.count(),23);
-    assert.equal(await page.locator('a.brainRow[href="female-pelvis-clinical.html#cysts"]').count(),1);
-    await page.locator('summary').getByText('Тазовое дно и промежность',{exact:true}).click();
+    assert.equal(await menuLink.count(),27);
+    assert.equal(await page.locator('a.brainRow[href="female-pelvis-clinical.html?pelvisOrigin=female#cysts"]').count(),1);
+    await page.locator('summary').getByText('Влагалище, тазовое дно и промежность',{exact:true}).click();
     assert(await page.getByText('Перианальная анатомия · мужская серия для сравнения',{exact:true}).isVisible());
+    await page.locator("summary").getByText("Свищи",{exact:true}).click();
     await page.locator('a[href="perianal-mri.html?fistula=parks-1&pelvisOrigin=female"]').click();
     await page.locator('a[href="region.html?area=female-pelvis"]').first().waitFor();
     await open('perianal-cases.html?pelvisOrigin=female&case252=vo-low#cases');

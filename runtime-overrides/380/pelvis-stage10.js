@@ -77,7 +77,7 @@ function bootSpaces(){
   for(const [level,space,title,why,family] of spaceMap){
    const c=add(grid,'article'),female=sex==='female',actualSpace=female&&space==='rectovesical'?'douglas':space;
    add(c,'h3',female&&space==='rectovesical'?'Прямокишечно-маточное углубление':title);add(c,'p',why);
-   c.append(link('Карта пространства →','peritoneum-spaces.html?'+new URLSearchParams({level262:level,space262:actualSpace,sex262:sex,...(params().get('pelvisOrigin')==='male'&&!female?{pelvisOrigin:'male'}:{})})+'#atlas'));
+   c.append(link('Карта пространства →','peritoneum-spaces.html?'+new URLSearchParams({level262:level,space262:actualSpace,sex262:sex,...(params().get('pelvisOrigin')?{pelvisOrigin:params().get('pelvisOrigin')}:{})})+'#atlas'));
    normalLinks(c,family,'spaces',level+'-'+space,0);
   }
  }

@@ -1461,6 +1461,14 @@ export const regions=[
         "contentKind": "mri"
       },
       {
+        "title": "Лимфоузлы таза",
+        "description": "Исходные цветовые территории и ориентиры · МРТ",
+        "url": "female-pelvis-mri.html?nodes=all&series=629-contraste_&frame=9",
+        "type": "МРТ",
+        "thumb": "menu-thumbs/female-pelvis-mri.webp",
+        "contentKind": "mri"
+      },
+      {
         "title": "Образования придатков · O-RADS MRI",
         "description": "Категория риска · признаки · контрастирование · заключение",
         "url": "orads-mri.html",

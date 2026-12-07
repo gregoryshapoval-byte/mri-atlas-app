@@ -1,12 +1,37 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Женский таз · МРТ Атлас</title><link rel="stylesheet" href="brain.css"><link rel="stylesheet" href="ui-theme.css"><link rel="stylesheet" href="search252.css"></head><body data-module="female-pelvis-mri" data-default-series="630-contraste_" data-view-revision="v2" data-frame-links>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Женский таз · МРТ Атлас</title><link rel="stylesheet" href="brain.css"><link rel="stylesheet" href="ui-theme.css"><link rel="stylesheet" href="search252.css"><style>
+#pelvisProfiles{width:min(92vw,620px);max-height:85dvh;overflow:auto;margin:8px 0 12px;padding:10px;border:1px solid #3c5669;border-radius:12px;background:#14212d}
+#pelvisProfiles h2{cursor:pointer;font-weight:600;color:#e6eef5;overflow-wrap:anywhere}
+.pelvisProfileStatus{display:block;font-size:.78rem;font-weight:400;color:#bacbd8;margin:4px 0}
+.pelvisProfileButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+.pelvisProfileButtons button,.pelvisProfileTools button,.pelvisPlaneLinks button{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25;padding:8px;border:1px solid #526d80;border-radius:8px;background:#1b2e3d;color:#e5eef6;font-size:.86rem}
+.pelvisProfileButtons button[aria-pressed="true"]{border-color:#7bd4c4;background:#16483e;color:#ebfff9;box-shadow:inset 0 0 0 1px #7bd4c4}
+.pelvisProfileDetails{font-size:.8rem;color:#c0d0db;margin:6px 0;line-height:1.4}
+.pelvisProfileTools,.pelvisPlaneLinks{display:flex;gap:6px;flex-wrap:wrap}
+#pelvisStructureDialog{width:min(92vw,620px);max-height:85dvh;overflow:auto}
+#pelvisStructureDialog input{box-sizing:border-box;width:100%;padding:10px;background:#162633;color:#e5eef6;border:1px solid #526d80;border-radius:8px}
+.pelvisStructureCount{font-size:.82rem;color:#bacbd8;margin:8px 0}
+.pelvisStructureResults article{border-bottom:1px solid #344856;padding:10px 0}
+.pelvisStructureResults strong{display:block;margin-bottom:5px;overflow-wrap:anywhere}
+#pelvisStructureDialog form{margin-top:12px}
+@media(min-width:720px){.pelvisProfileButtons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head><body data-module="female-pelvis-mri" data-default-series="630-contraste_" data-view-revision="v2" data-frame-links>
 <header><a href="region.html?area=female-pelvis">‹ Женский таз</a><span>МРТ АТЛАС <b data-female-app-version></b></span></header><main>
 <div class="intro"><span class="eyebrow">МРТ · ОФЛАЙН</span><h1>Женский таз</h1><p id="summary">Открываем серии…</p></div>
-<div class="toolbar"><label><input id="compare" type="checkbox"> Два окна</label><label id="linkLabel" hidden><input id="link" type="checkbox"> Связать T1/T2 одной плоскости</label><button id="landmarkButton" type="button">Ориентиры</button><button id="reset">Сброс вида</button></div>
+<div class="toolbar"><label><input id="compare" type="checkbox"> Два окна</label><label id="linkLabel" hidden><input id="link" type="checkbox"> Связать T1/T2 одной плоскости</label><button id="pelvisProfileOpen" type="button">Анатомические вкладки</button><button id="landmarkButton" type="button">Ориентиры</button><button id="reset">Сброс вида</button></div>
 <p id="pairStatus" aria-live="polite" hidden></p>
 <dialog id="landmarkDialog" class="viewerInfo" aria-labelledby="landmarkTitle">
   <h2 id="landmarkTitle">Анатомические ориентиры</h2><div id="landmarks"></div>
   <form method="dialog"><button>Закрыть</button></form>
 </dialog>
+<dialog id="pelvisProfiles" aria-label="Профильные анатомические вкладки"><h2>Анатомические вкладки <span class="pelvisProfileStatus" aria-live="polite">Загрузка…</span></h2>
+<div class="pelvisProfileButtons" role="group" aria-label="Выбор одной или нескольких анатомических тем"></div>
+<p class="pelvisProfileDetails"></p>
+<div class="pelvisProfileTools"><button type="button" class="pelvisProfileClear">Вернуть прежний выбор</button><button type="button" class="pelvisStructureOpen">Структуры по плоскостям</button></div>
+<form method="dialog"><button>Закрыть</button></form></dialog>
+<dialog id="pelvisStructureDialog" class="viewerInfo" aria-labelledby="pelvisStructureTitle"><h2 id="pelvisStructureTitle">Структуры по плоскостям</h2>
+<label>Поиск структуры <input type="search" placeholder="Например: эндометрий" aria-label="Поиск анатомической структуры"></label>
+<p class="pelvisStructureCount" aria-live="polite"></p><div class="pelvisStructureResults"></div>
+<form method="dialog"><button>Закрыть</button></form></dialog>
 <div id="viewers"></div><p class="hint">Один палец: листание срезов, включая увеличенный вид. Два пальца: масштаб и перемещение. ⛶ — весь экран. «☰ Анатомия» — группы с изображениями, выбор отдельных структур и поиск.</p>
-<details><summary>Источник и особенности</summary><p>Связки матки и яичников собраны в отдельную янтарную группу в «Анатомии». Там же есть справочник с переходами к срезам. Дополнения 1.62 отмечены знаком ≈: только приблизительная топография на отдельных T2-кадрах, без переноса на T1 и без прослеживания волокон. Широкая связка — брюшинная складка, кардинальный комплекс — фасциально-сосудистая область.</p><p>Смешанная мужская подпись фасции исходника скрыта; вместо неё на контрольных T2-срезах добавлены отдельные ориентиры ректовагинальной перегородки и тела промежности.</p><p>Из пользовательского архива IMAIOS e-Anatomy перенесены оригинальные координаты каждой точки, русские названия, группы и доступные цветные слои. Доступные метки собраны в меню; это не независимая проверка каждой анатомической структуры.</p><p>Это JPEG, не DICOM. Доступны аксиальные T1 и T2, сагиттальные T1 и T2 и фронтальная T2. Два окна связываются только для T1/T2 одной исходной серии; разные плоскости не синхронизируются. Поиск работает в выбранной серии. При большом числе подписей используй кнопку «ещё» или выключи ненужные группы.</p></details>
+<details><summary>Источник и особенности</summary><p>Связки матки и яичников собраны в отдельную янтарную группу в «Анатомии». Там же есть справочник с переходами к срезам. Дополнения 1.62 отмечены знаком ≈: только приблизительная топография на отдельных T2-кадрах, без переноса на T1 и без прослеживания волокон. Широкая связка — брюшинная складка, кардинальный комплекс — фасциально-сосудистая область.</p><p>Смешанная мужская подпись фасции исходника скрыта; вместо неё на контрольных T2-срезах добавлены отдельные ориентиры ректовагинальной перегородки и тела промежности.</p><p>Из пользовательского архива IMAIOS e-Anatomy перенесены оригинальные координаты каждой точки, русские названия, группы и доступные цветные слои. Доступные метки собраны в меню; это не независимая проверка каждой анатомической структуры.</p><p>При обычном листании доступны обзорные кадры. При адресном выборе структуры используется прицельный масштаб по исходной точке; «Весь кадр» возвращает полный снимок. Поля анатомии не создаются из точек: исходный цветной слой размеров таза и отдельные зоны ЛУ сохранены. Это JPEG, не DICOM. Доступны аксиальные T1 и T2, сагиттальные T1 и T2 и фронтальная T2. Два окна связываются только для T1/T2 одной исходной серии; разные плоскости не синхронизируются. Поиск работает в выбранной серии. При большом числе подписей используй кнопку «ещё» или выключи ненужные группы.</p></details>
 <p id="error" role="alert" hidden></p></main><script type="module" src="source-mri-viewer.js"></script><script type="module" src="personal252.js"></script><script type="module" src="deeplink252.js"></script></body></html>
