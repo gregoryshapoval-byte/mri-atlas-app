@@ -235,6 +235,17 @@ function setupMalePelvisProfiles(series, annotations, jumpTo, getPanels) {
   }
   structureSearch.oninput=renderGuide;
   host.querySelector('.pelvisStructureOpen').onclick=()=>{renderGuide();guide.showModal();};
+  if(typeof location!=='undefined'){
+    const params=new URLSearchParams(location.search);
+    const requested=params.get('profile');
+    if(buttons.has(requested)){selected.add(requested);modeReset=true;}
+    const caseId=params.get('returnCase'),sector=params.get('returnSector');
+    if((caseId&&/^[A-Za-z0-9-]{1,60}$/.test(caseId))||(sector&&/^[A-Za-z0-9-]{1,30}$/.test(sector))){
+      const back=make('a',caseId?'‹ К тому же МР-примеру простаты':'‹ К выбранному сектору PI-RADS');
+      back.href='prostate-cancer.html?pelvisOrigin=male&'+(caseId?'case338='+encodeURIComponent(caseId)+'#real338':'sector='+encodeURIComponent(sector)+'#zones');
+      document.querySelector('.intro')?.append(back);
+    }
+  }
   update();
   return {refresh:()=>apply(),clear,allowFocus:structure=>{if(selected.size&&!scope().visible.has(structure))clear();}};
 }

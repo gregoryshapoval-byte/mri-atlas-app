@@ -6680,6 +6680,111 @@
       "aliases": [
         "Артефакт / изменения у фиксатора МРТ плечевого сустава"
       ]
+    },
+    {
+      "url": "prostate-cancer.html?case338=bph#real338",
+      "title": "Стромальный узел ДГПЖ",
+      "kind": "case",
+      "area": "pelvis",
+      "text": "Стромальный узел ДГПЖ · реальные МР-примеры первичной диагностики простаты"
+    },
+    {
+      "url": "prostate-cancer.html?case338=tz-cancer#real338",
+      "title": "Рак переходной зоны простаты",
+      "kind": "case",
+      "area": "pelvis",
+      "text": "Рак переходной зоны простаты · реальные МР-примеры первичной диагностики простаты"
+    },
+    {
+      "url": "prostate-cancer.html?case338=diffuse-prostatitis#real338",
+      "title": "Диффузный простатит",
+      "kind": "case",
+      "area": "pelvis",
+      "text": "Диффузный простатит · реальные МР-примеры первичной диагностики простаты"
+    },
+    {
+      "url": "prostate-cancer.html?case338=pz-cancer#real338",
+      "title": "Рак периферической зоны простаты",
+      "kind": "case",
+      "area": "pelvis",
+      "text": "Рак периферической зоны простаты · реальные МР-примеры первичной диагностики простаты"
+    },
+    {
+      "url": "prostate-cancer.html?case338=focal-prostatitis#real338",
+      "title": "Фокальный простатит — имитатор рака",
+      "kind": "case",
+      "area": "pelvis",
+      "text": "Фокальный простатит — имитатор рака · реальные МР-примеры первичной диагностики простаты"
+    },
+    {
+      "url": "prostate-cancer.html?case338=epe-contact#real338",
+      "title": "Простата — контакт с капсулой, подозрение на EPE",
+      "kind": "case",
+      "area": "pelvis",
+      "text": "Простата — контакт с капсулой, подозрение на EPE · реальные МР-примеры первичной диагностики простаты"
+    },
+    {
+      "url": "prostate-cancer.html?case338=epe-definite#real338",
+      "title": "Простата — экстрапростатическая инвазия",
+      "kind": "case",
+      "area": "pelvis",
+      "text": "Простата — экстрапростатическая инвазия · реальные МР-примеры первичной диагностики простаты"
+    },
+    {
+      "url": "prostate-cancer.html?case338=svi#real338",
+      "title": "Инвазия семенных пузырьков",
+      "kind": "case",
+      "area": "pelvis",
+      "text": "Инвазия семенных пузырьков · реальные МР-примеры первичной диагностики простаты"
+    },
+    {
+      "url": "prostate-cancer.html?case338=svi-hemorrhage#real338",
+      "title": "Кровоизлияние в семенные пузырьки",
+      "kind": "case",
+      "area": "pelvis",
+      "text": "Кровоизлияние в семенные пузырьки · реальные МР-примеры первичной диагностики простаты"
+    },
+    {
+      "url": "prostate-cancer.html?case338=esur-pz2#real338",
+      "title": "PI-RADS 2 клиновидное изменение DCE",
+      "kind": "case",
+      "area": "pelvis",
+      "text": "PI-RADS 2 клиновидное изменение DCE · реальные МР-примеры первичной диагностики простаты"
+    },
+    {
+      "url": "prostate-cancer.html?case338=esur-pz3#real338",
+      "title": "PI-RADS 3 DWI 3 DCE−",
+      "kind": "case",
+      "area": "pelvis",
+      "text": "PI-RADS 3 DWI 3 DCE− · реальные МР-примеры первичной диагностики простаты"
+    },
+    {
+      "url": "prostate-cancer.html?case338=esur-pz4#real338",
+      "title": "PI-RADS 4 DWI 4 DCE+",
+      "kind": "case",
+      "area": "pelvis",
+      "text": "PI-RADS 4 DWI 4 DCE+ · реальные МР-примеры первичной диагностики простаты"
+    },
+    {
+      "url": "prostate-cancer.html?case338=dce-upgrade#real338",
+      "title": "PI-RADS 3 → 4 по DCE+",
+      "kind": "case",
+      "area": "pelvis",
+      "text": "PI-RADS 3 → 4 по DCE+ · реальные МР-примеры первичной диагностики простаты"
+    },
+    {
+      "url": "prostate-cancer.html?tool=quality#primaryQuality",
+      "title": "PI-QUAL v2 · калькулятор качества МРТ простаты",
+      "kind": "case",
+      "area": "pelvis",
+      "text": "T2 DWI DCE · оценка качества 1–3, GE 1,5 Т"
+    },
+    {
+      "url": "prostate-cancer.html?tool=volume#primaryVolume",
+      "title": "Объём простаты и плотность ПСА · калькулятор",
+      "kind": "case",
+      "area": "pelvis",
+      "text": "Объём эллипсоида и PSA density"
     }
   ]
 }

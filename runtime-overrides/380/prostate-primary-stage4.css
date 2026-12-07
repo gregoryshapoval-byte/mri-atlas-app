@@ -1,0 +1,26 @@
+.primaryProstate4{padding:clamp(9px,2vw,16px);min-width:0}
+.primary4-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+.primary4-groups button{display:flex;align-items:center;gap:8px;text-align:left;min-width:0;font-size:.88rem;line-height:1.25;min-height:54px}
+.primary4-groups svg{width:28px;height:28px;display:block}
+.primary4-groups button,.primary4-cases button,.primary4-panels button,.primary4-paging button{color:#edf4fb;background:#192a37;border:1px solid #3e5a6c;border-radius:8px;padding:8px;overflow-wrap:anywhere}
+.primaryProstate4 button[aria-pressed=true]{background:#234c51;border-color:#76d5c3;color:#f4fff9}
+.primary4-cases,.primary4-panels,.primary4-jumps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.primary4-cases button{font-size:.82rem;min-height:36px}
+.primary4-panels button{font-size:.77rem;min-height:40px;flex:1 1 86px;max-width:100%}
+.primary4-viewport{height:clamp(220px,48vh,420px);background:#080d12;border:1px solid #45606f;border-radius:10px;overflow:hidden}
+.primary4-stage-button{width:100%;height:100%;border:0;padding:0;background:#080d12;cursor:zoom-in;display:flex;align-items:center;justify-content:center}
+.primary4-stage-button img{display:block;width:100%;height:100%;object-fit:contain}
+.primary4-paging{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;text-align:center;margin-top:6px;font-size:1rem}
+.primary4-paging button{font-size:1.4rem;padding:2px;min-height:44px}
+.primary4-caption{min-height:3em;font-size:.88rem;line-height:1.35;overflow-wrap:anywhere}
+.primary4-jumps a{padding:7px;border:1px solid #466273;border-radius:7px;text-decoration:none;font-size:.86rem}
+.primary4-review .card{margin-top:12px}
+.primary4-review .card textarea{width:100%;box-sizing:border-box}
+.primary4-review h4{margin:5px 0}
+.primary4-review .status{font-size:.8rem}
+#primaryQuality,#primaryVolume{margin:10px 0}
+#primaryQuality output,#primaryVolume output{display:block;margin:10px 0;font-weight:600;color:#9ce2d2}
+#primaryQuality label,#primaryVolume label{min-width:0}
+#primaryVolume input{width:100%;min-width:0;padding:8px;background:#172632;color:#edf4fb;border:1px solid #526d80;border-radius:7px;font:inherit}
+#primaryQuality img{max-width:100%;height:auto}
+@media(max-width:370px){.primary4-groups button{font-size:.76rem;padding:6px;gap:4px}.primary4-groups svg{width:23px;height:23px}}

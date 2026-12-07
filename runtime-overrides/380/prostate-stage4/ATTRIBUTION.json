@@ -1,0 +1,198 @@
+[
+  {
+    "authors": "Ponsiglione et al., European Radiology 2024",
+    "doi": "10.1007/s00330-024-10792-7",
+    "figure": "3",
+    "license": "CC BY 4.0",
+    "source_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs00330-024-10792-7/MediaObjects/330_2024_10792_Fig3_HTML.png",
+    "source_sha256": "76a882df6ae391af198b5eca005c0f9600f3a8d43bbf556d929d6a336d4da797",
+    "original": "esur-original.jpg",
+    "original_sha256": "acd4fa8efcd360f4fe1fa7a003b749cd089ef6adeeb6be4b365276814fa83541",
+    "changes": "Separate panels cropped at figure dividers; JPEG conversion without resizing or contrast alteration (ESUR); Hamm original bytes retained.",
+    "panels": [
+      {
+        "file": "esur-1.jpg",
+        "box": [
+          176,
+          4,
+          562,
+          391
+        ],
+        "sha256": "5cafb2d215beb143d8ea5c949634f3dfca592739bc60a29da3d751f156956d69"
+      },
+      {
+        "file": "esur-2.jpg",
+        "box": [
+          570,
+          4,
+          958,
+          391
+        ],
+        "sha256": "e62bc5c33bbc76e269ac164620fa6ae28cf676d6b15398c01f1ebbab442da794"
+      },
+      {
+        "file": "esur-3.jpg",
+        "box": [
+          965,
+          4,
+          1352,
+          391
+        ],
+        "sha256": "7f039e70daff147ae26c92f163f23239b4e4745619e543ac951478b9cde3a2ac"
+      },
+      {
+        "file": "esur-4.jpg",
+        "box": [
+          1360,
+          4,
+          1747,
+          391
+        ],
+        "sha256": "4e487d82594eda52eb7be90dfeeb5cd36169ab91dc640393726dc31a2eefc640"
+      },
+      {
+        "file": "esur-5.jpg",
+        "box": [
+          176,
+          396,
+          562,
+          784
+        ],
+        "sha256": "56e864f32ada0493af0938fe1cc36da2ccc23a64aeafa1d890a2cff9ea7dde3d"
+      },
+      {
+        "file": "esur-6.jpg",
+        "box": [
+          570,
+          396,
+          958,
+          784
+        ],
+        "sha256": "ea7067c0989e2125ef00b2c758e704e5f2109864f3400989ee716143ade41dbb"
+      },
+      {
+        "file": "esur-7.jpg",
+        "box": [
+          965,
+          396,
+          1352,
+          784
+        ],
+        "sha256": "d7dac1d363b18f413f8035d8bf65f089b3f63e6ad4ca522af8dc1c5be5046b11"
+      },
+      {
+        "file": "esur-8.jpg",
+        "box": [
+          1360,
+          396,
+          1747,
+          784
+        ],
+        "sha256": "7a4973c84a783897bf669075203ca5b86c483c88d4cbfacd7d5d1f8e52224046"
+      },
+      {
+        "file": "esur-9.jpg",
+        "box": [
+          176,
+          789,
+          562,
+          1178
+        ],
+        "sha256": "1be32f0b1cdd21cefe616bcab92ac0aa247284d4b99dfd0f87bee0450f6bcb46"
+      },
+      {
+        "file": "esur-10.jpg",
+        "box": [
+          570,
+          789,
+          958,
+          1178
+        ],
+        "sha256": "2d1a226807fc1550b94ea46cbf4ee2edb78bc7cdfd4488e4eb375e8665eb9e13"
+      },
+      {
+        "file": "esur-11.jpg",
+        "box": [
+          965,
+          789,
+          1352,
+          1178
+        ],
+        "sha256": "f88b5b201f839540706c8ce88e8228b033f41a897f2ee73d788fd1c639f22b1e"
+      },
+      {
+        "file": "esur-12.jpg",
+        "box": [
+          1360,
+          789,
+          1747,
+          1178
+        ],
+        "sha256": "bde333730b0d8c986e2a1394d1464d37f1cdd2214a17c77a1b12fdb966ac35d5"
+      }
+    ]
+  },
+  {
+    "authors": "Hamm B, Asbach P., IDKD 2018",
+    "doi": "10.1007/978-3-319-75019-4_11",
+    "figure": "11.8",
+    "license": "CC BY 4.0",
+    "source_url": "https://media.springernature.com/full/springer-static/image/chp%3A10.1007%2F978-3-319-75019-4_11/MediaObjects/455516_1_En_11_Fig8_HTML.jpg",
+    "source_sha256": "62cca09b83eda73e2a8f5100218330390a6c6e3dda4d82bd98834dc0a8c55953",
+    "original": "hamm-original.jpg",
+    "original_sha256": "62cca09b83eda73e2a8f5100218330390a6c6e3dda4d82bd98834dc0a8c55953",
+    "changes": "Separate panels cropped at figure dividers; JPEG conversion without resizing or contrast alteration (ESUR); Hamm original bytes retained.",
+    "panels": [
+      {
+        "file": "hamm-1.jpg",
+        "box": [
+          0,
+          0,
+          332,
+          348
+        ],
+        "sha256": "c273d3bb34422d8b47c6312d3ad77d00c13f47ba6c983ce203880dfc151a6bb8"
+      },
+      {
+        "file": "hamm-2.jpg",
+        "box": [
+          336,
+          0,
+          668,
+          348
+        ],
+        "sha256": "5e569d9eaeb21f8b3954e1b3669747e58de0eb85e660f49fcfb7c11a4185421e"
+      },
+      {
+        "file": "hamm-3.jpg",
+        "box": [
+          0,
+          352,
+          332,
+          685
+        ],
+        "sha256": "c75a1acb11c5dd76ab31952ceac8caf31a6adb3b8130eb98f6f9bf7064d85e1f"
+      },
+      {
+        "file": "hamm-4.jpg",
+        "box": [
+          336,
+          352,
+          668,
+          685
+        ],
+        "sha256": "b1b3b1980d34f3a1fbed8987722e8982cfea1a1a830f656bb9b3d73e7a3c8576"
+      },
+      {
+        "file": "hamm-5.jpg",
+        "box": [
+          0,
+          689,
+          332,
+          1020
+        ],
+        "sha256": "aa9fc7084018e836146f87d706dec064c031abbdab6894fc67f9e083c97040d3"
+      }
+    ]
+  }
+]

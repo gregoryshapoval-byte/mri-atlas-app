@@ -27,7 +27,7 @@ let level='mid',selectedSector='RM-PZpl',zoomMode='score';
 function sectorSelection(id){
  const item=sectorData.sectors.find(s=>s.id===id);if(!item)return;
  if(item.level!==level)renderSectorLevel(item.level,false);
- selectedSector=id;el('sectorCode').textContent=item.id;el('sectorName').textContent=item.name;el('sectorTip').textContent=item.tip;el('sectorLevel').textContent=sectorData.levels[item.level]+(item.side?' · '+(item.side==='R'?'справа':'слева'):'');el('sectorLocation').value=item.location;el('zoomSectorName').textContent=item.location;el('sectorCopyStatus').textContent='';
+ selectedSector=id;const normalFrame=item.level==='extra'?(item.code==='US'?32:12):({base:18,mid:23,apex:29})[item.level];const normalLink=el('sectorNormalLink');if(normalLink)normalLink.href='male-pelvis-mri.html?series=312-contraste_&frame='+normalFrame+'&profile=prostate&returnSector='+encodeURIComponent(id);el('sectorCode').textContent=item.id;el('sectorName').textContent=item.name;el('sectorTip').textContent=item.tip;el('sectorLevel').textContent=sectorData.levels[item.level]+(item.side?' · '+(item.side==='R'?'справа':'слева'):'');el('sectorLocation').value=item.location;el('zoomSectorName').textContent=item.location;el('sectorCopyStatus').textContent='';
  for(const host of [el('zoneFigure'),el('zoomFigure')])for(const part of host.querySelectorAll('[data-sector]')){const active=part.dataset.sector===id;part.classList.toggle('active',active);part.setAttribute('aria-pressed',String(active));}
  for(const b of el('allSectors').querySelectorAll('[data-sector]'))b.setAttribute('aria-pressed',String(b.dataset.sector===id));
 }
@@ -41,15 +41,18 @@ rows(el('scanRows'),data.scan);
 function calculate() {
  const zone = el('calcZone').value;
  const r = ProstateRules.assess({
-  zone, t2:Number(el('calcT2').value), dwi:Number(el('calcDwi').value),
+  zone, t2:Number(el('calcT2').value), dwi:el('calcDwi').value==='X'?'X':Number(el('calcDwi').value),
   dce:el('calcDce').value, adequate:el('adequate').checked,
  });
  el('calcResult').textContent = r.score===null ? 'Оценка ограничена' : 'PI-RADS '+r.score;
  el('calcReason').textContent = r.reason;
  const example = el('calcExample');
  example.hidden = r.score===null;
- example.dataset.case = r.score===null ? '' : zone+'-'+r.score;
- example.textContent = r.score===null ? '' : 'МР-пример '+zone+' · PI-RADS '+r.score;
+ const dwi=el('calcDwi').value,dce=el('calcDce').value;
+ const direct=zone==='PZ'&&dwi==='3'&&dce==='+'?'dce-upgrade':zone==='PZ'&&dwi==='3'&&dce==='-'?'esur-pz3':zone==='PZ'&&dwi==='4'&&dce==='+'?'esur-pz4':null;
+ example.dataset.case = r.score===null ? '' : direct||zone+'-'+r.score;
+ example.textContent = r.score===null ? '' : (direct?'МР-пример сочетания серий ':'Типичный МР-пример категории ')+zone+' · PI-RADS '+r.score;
+ example.title='Иллюстрация итоговой категории, не обязательно исходного сочетания баллов';
 }
 for(const id of ['calcZone','calcT2','calcDwi','calcDce','adequate'])el(id).addEventListener('change',calculate);calculate();
 el('calcShortcut').addEventListener('click',()=>{
@@ -58,3 +61,7 @@ el('calcShortcut').addEventListener('click',()=>{
 });
 const zoom=el('zoom');el('scoreFigure').addEventListener('click',()=>{zoomMode='score';el('zoomSectorName').hidden=true;el('zoomFigure').innerHTML=el('scoreFigure').innerHTML;zoom.showModal();});zoom.querySelector('.close').addEventListener('click',()=>zoom.close());
 for(const [title,body]of data.reports){const card=document.createElement('article');card.className='card';const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.className='reportText';p.textContent=body;const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Копировать';b.setAttribute('aria-label','Копировать: '+title);b.addEventListener('click',async()=>{const fallback=el('copyFallback');try{await navigator.clipboard.writeText(body);fallback.hidden=true;el('copyStatus').textContent='Скопировано. Заполните поля в скобках.';}catch{fallback.value=body;fallback.hidden=false;fallback.focus();fallback.select();el('copyStatus').textContent='Выделен текст для ручного копирования.';}});card.append(h,p,b);el('reportCards').append(card);}
+
+{const sector=new URLSearchParams(location.search).get('sector');if(sector&&sectorData.sectors.some(s=>s.id===sector)){activate(el('tab-zones'));sectorSelection(sector);}}
+
+{const tool=new URLSearchParams(location.search).get('tool');const target=tool==='quality'?['scanning','primaryQuality']:tool==='volume'?['report','primaryVolume']:null;if(target){activate(el('tab-'+target[0]));el(target[1]).open=true;requestAnimationFrame(()=>el(target[1]).scrollIntoView({block:'start'}));}}

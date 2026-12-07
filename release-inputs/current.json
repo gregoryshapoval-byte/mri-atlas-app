@@ -1450,7 +1450,8 @@
     "shoulder-stage11/tgct-3-b.jpg",
     "shoulder-stage11/tgct-3-c.jpg",
     "shoulder-menu.js",
-    "shoulder-visibility-inline.js"
+    "shoulder-visibility-inline.js",
+    "prostate-rules.js"
   ],
   "generated": [
     "app-version-data.js",
@@ -2840,7 +2841,30 @@
     "shoulder-stage11/tgct-3-b.jpg",
     "shoulder-stage11/tgct-3-c.jpg",
     "shoulder-menu.js",
-    "shoulder-visibility-inline.js"
+    "shoulder-visibility-inline.js",
+    "prostate-primary-stage4.js",
+    "prostate-primary-viewer.js",
+    "prostate-primary-stage4.css",
+    "prostate-stage4/ATTRIBUTION.json",
+    "prostate-stage4/esur-1.jpg",
+    "prostate-stage4/esur-10.jpg",
+    "prostate-stage4/esur-11.jpg",
+    "prostate-stage4/esur-12.jpg",
+    "prostate-stage4/esur-2.jpg",
+    "prostate-stage4/esur-3.jpg",
+    "prostate-stage4/esur-4.jpg",
+    "prostate-stage4/esur-5.jpg",
+    "prostate-stage4/esur-6.jpg",
+    "prostate-stage4/esur-7.jpg",
+    "prostate-stage4/esur-8.jpg",
+    "prostate-stage4/esur-9.jpg",
+    "prostate-stage4/esur-original.jpg",
+    "prostate-stage4/hamm-1.jpg",
+    "prostate-stage4/hamm-2.jpg",
+    "prostate-stage4/hamm-3.jpg",
+    "prostate-stage4/hamm-4.jpg",
+    "prostate-stage4/hamm-5.jpg",
+    "prostate-stage4/hamm-original.jpg"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
