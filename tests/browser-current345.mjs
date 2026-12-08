@@ -12,13 +12,20 @@ try{
   assert.equal(await page.locator('#ec-case-select').inputValue(),'ec-4');
   const endometrialCaseCount = await page.locator('#ec-case-select option').count();
   assert(endometrialCaseCount >= 16);
-  assert(await endometrialCase.locator('.ec-frames img').count()>0);
-  await endometrialCase.locator('.ec-frame-button').first().click();
+  const endometrialViewer=endometrialCase.locator('.ec8-viewer');
+  await endometrialViewer.locator('.ec8-stage img').evaluate(img=>img.decode());
+  assert(await endometrialViewer.locator('.ec8-choices button').count()>0);
+  await endometrialViewer.getByRole('button',{name:'Весь кадр',exact:true}).click();
+  assert.equal(await endometrialViewer.getAttribute('data-full'),'true');
+  await endometrialViewer.locator('.ec8-stage img').evaluate(img=>img.decode());
+  await endometrialViewer.getByRole('button',{name:'Прицельно',exact:true}).click();
+  assert.equal(await endometrialViewer.getAttribute('data-full'),'false');
+  await endometrialViewer.getByRole('button',{name:'Оригинал',exact:true}).click();
   await page.locator('#ec-zoom[open]').waitFor();
   await page.locator('#ec-zoom-image').evaluate(img=>img.decode());
   await page.locator('#ec-close').click();
   await endometrialCase.locator('.ec-worked summary').click();
-  assert.match(await endometrialCase.locator('.ec-worked').innerText(),/9 мм.*13 мм/s);
+  assert.match(await endometrialCase.locator('.ec-worked textarea').inputValue(),/9 мм.*13 мм/s);
   assert(await endometrialCase.locator('.ec-scheme svg').isVisible());
   await page.locator('#ec-case-query').fill('zzzz');
   await page.locator('#ec-case-select:disabled').waitFor();
@@ -88,7 +95,10 @@ try{
   await page.locator('#fistulaLesson[data-variant="pham-1"]').waitFor();
   assert.match(await page.locator('#fistulaExamples h3').textContent(),/Супрасфинктерный свищ/);
   await page.goto(origin+'/assets/region.html?area=female-pelvis');
-  await page.getByRole('link',{name:/Свищи во влагалище/}).click();
+  const vaginalMenuLink=page.locator('a[href*="perianal-cases.html"][href$="#vaginal"]');
+  await vaginalMenuLink.waitFor({state:'attached'});
+  if (await vaginalMenuLink.evaluate(a=>a.closest('details')?.open===false)) await page.locator('#cards details').filter({has:vaginalMenuLink}).locator('summary').click();
+  await vaginalMenuLink.click();
   const vaginal = page.locator('#vaginal:visible');
   await vaginal.waitFor();
   assert.equal(await vaginal.locator('.vaginalLandmark image').getAttribute('href'),
@@ -98,14 +108,14 @@ try{
   const femaleChoice = vaginal.getByLabel('Вариант свища');
   for(const [id,count,title] of [['anovaginal',2,'Ановагинальный'],['rectovaginal',3,'Ректовагинальный']]) {
    await femaleChoice.selectOption(id);
-   assert.match(await vaginal.locator('article h3').textContent(),new RegExp(title));
-   const photos = vaginal.locator('.casePanelGallery img');
+   assert.match(await vaginal.locator('#vaginalFistulaExample h3').textContent(),new RegExp(title));
+   const photos = vaginal.locator('#vaginalFistulaExample .casePanelGallery img');
    assert.equal(await photos.count(),count);
    await photos.evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
    assert(await vaginal.locator('.vaginalFistulaDiagram').isVisible());
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   }
-  await vaginal.getByRole('link',{name:'Пример описания и заключения →'}).click();
+  await vaginal.locator('#vaginalFistulaExample').getByRole('link',{name:'Пример описания и заключения →'}).click();
   assert.equal(await page.locator('#reportExample:visible').inputValue(),'rectovaginal');
 
   await page.goto(origin+'/assets/perianal-cases.html?followup=seton#followup');
@@ -140,7 +150,9 @@ try{
   for (const pelvis of ['male','female']) {
    await page.goto(origin+'/assets/region.html?area='+pelvis+'-pelvis');
    const direct = page.locator('a.brainRow[href="perianal-mri.html?fistula=parks-1&pelvisOrigin='+pelvis+'"]');
-   assert(await direct.isVisible(), 'Fistula lesson must be on the first menu level');
+   await direct.waitFor({state:'attached'});
+   if (await direct.evaluate(a=>a.closest('details')?.open===false)) await page.locator('#cards details').filter({has:direct}).locator('summary').click();
+   assert(await direct.isVisible(), 'Fistula lesson must be reachable from the pelvis menu');
    await direct.click();
    await page.locator('a.viewerBack[href="region.html?area='+pelvis+'-pelvis"]').waitFor();
    const selector = page.locator('.trainingSelect');
@@ -461,8 +473,8 @@ try{
   await ovGuide.getByText('Учебный пример описания и заключения',{exact:true}).click();
   assert.match(await ovGuide.locator('.ovWorked').innerText(),/O-RADS MRI 4/);
   await ovGuide.getByRole('button',{name:'Связанный МР-пример'}).click();
-  await page.locator('#ov-metastasis details[open] img').first().evaluate(image=>image.decode());
-  await page.locator('#ov-metastasis').getByRole('button',{name:'Связанный критерий'}).click();
+  await page.locator('#ov-clearcell-dce .ovStableStage img').first().evaluate(image=>image.decode());
+  await page.locator('#ov-clearcell-dce').getByRole('button',{name:'Связанный критерий'}).click();
   assert.equal(await page.locator('#ovCriterion').inputValue(),'solidIntermediate');
   assert.equal(await ovResult.getAttribute('data-score'),'4');
   await ovScore.locator('[name=kinetics]').selectOption('noUterus');
