@@ -1464,7 +1464,8 @@
     "endometriosis-data.js",
     "adenomyosis.html",
     "fibroids.html",
-    "cervical-cancer.html"
+    "cervical-cancer.html",
+    "mullerian-anomalies.html"
   ],
   "generated": [
     "app-version-data.js",
@@ -3091,7 +3092,24 @@
     "vaginal-stage10/hood3.jpg",
     "vaginal-stage10/hood5.jpg",
     "vaginal-stage10/hood7.jpg",
-    "vaginal-stage10/hood8.jpg"
+    "vaginal-stage10/hood8.jpg",
+    "anomaly-stage11.js",
+    "anomaly-stage11-data.js",
+    "anomaly-stage11.css",
+    "anomaly-stage11/ATTRIBUTION.json",
+    "anomaly-stage11/esur1.png",
+    "anomaly-stage11/esur3.png",
+    "anomaly-stage11/esur4.png",
+    "anomaly-stage11/esur6.png",
+    "anomaly-stage11/fig10.png",
+    "anomaly-stage11/fig11.png",
+    "anomaly-stage11/fig12.png",
+    "anomaly-stage11/fig4.png",
+    "anomaly-stage11/fig5.png",
+    "anomaly-stage11/fig6.png",
+    "anomaly-stage11/fig7.png",
+    "anomaly-stage11/fig8.png",
+    "anomaly-stage11/fig9.png"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
+const root=path.resolve('build/runtime-assets');
+const {topics,panelRect,assessGeometry}=await import(path.join(root,'anomaly-stage11.js'));
+const {dimensions}=await import(path.join(root,'anomaly-stage11-data.js'));
+assert.equal(topics.length,19);assert.equal(topics.reduce((n,t)=>n+t.panels.length,0),44);assert.equal(new Set(topics.map(t=>t.id)).size,19);
+for(const t of topics){assert(t.title&&t.signs&&t.trap&&t.report&&t.scheme);assert(topics.some(x=>x.id===t.compare));for(const p of t.panels){assert.equal(p.modality,'МРТ');assert(dimensions[p.src]);assert(fs.existsSync(path.join(root,p.src)));for(const full of [false,true]){const {x,y,w,h}=panelRect(p,full);assert(x>=0&&y>=0&&w>0&&h>0&&x+w<=1.00001&&y+h<=1.00001);}}}
+const a=JSON.parse(fs.readFileSync(path.join(root,'anomaly-stage11/ATTRIBUTION.json')));assert.equal(a.length,13);for(const row of a){assert.equal(row.license,'CC BY 4.0');assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,row.file))).digest('hex'),row.sha256);}
+const g=(internal,external,angle,wall,adequate=true)=>assessGeometry({adequate,internal,external,angle,wall});assert.match(g(15,2,65,20).asrm,/перегородки/);assert.match(g(15,2,65,20).eshre,/U2/);assert.match(g(8,15,100,20).asrm,/двурогой/);assert.match(g(8,15,100,20).eshre,/U3/);assert.match(g(10,2,65,20).asrm,/Пограничные/);assert.match(g(12,2,90,20).asrm,/Пограничные/);assert.match(g(7,0,125,20).asrm,/дугообразным/);assert.match(g(0,0,'',20).asrm,/дугообразным/);assert.match(g(12,2,'',20).asrm,/требуется угол/);assert.match(g(12,2,'',20).eshre,/U2/);assert.match(g(15,2,65,'').eshre,/Не оценено/);assert.match(g(15,2,65,20,false).asrm,/Не оценено/);assert.match(g(10,2,65,20).eshre,/Граница 50%/);assert.match(g(15,15,65,20).asrm,/комбинированная/);
+for(const i of ['',-1,NaN,Infinity])assert.match(g(i,2,65,20).asrm,/Не оценено/);
+const routes=JSON.parse(fs.readFileSync('release-inputs/search-routes.json')).additions;for(const t of topics)assert(routes.some(r=>r.url==='mullerian-anomalies.html?anomaly='+t.id));
+console.log('PASS stage 11: 19 topics / 44 MRI positions, 13 originals, geometry, routes, crops and hashes');

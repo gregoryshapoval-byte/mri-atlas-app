@@ -142,6 +142,8 @@ export function setupFemalePelvisProfiles(series, annotations, jumpTo, getPanels
   host.querySelector('.pelvisStructureOpen').onclick=()=>{host.close();renderGuide();guide.showModal();};
   document.querySelector('#pelvisProfileOpen').onclick=()=>{update();host.showModal();};
   const params=new URLSearchParams(location.search);
+  const returnAnomaly=params.get('returnAnomaly');
+  if(returnAnomaly&&/^[a-z0-9-]{1,60}$/.test(returnAnomaly)){const a=document.querySelector('.viewerTop .viewerBack');if(a){const f=/^\d{1,2}$/.test(params.get('returnFrame')||'')?params.get('returnFrame'):'0';a.href='mullerian-anomalies.html?'+new URLSearchParams({anomaly:returnAnomaly,frame:f,pelvisOrigin:'female'});a.textContent='‹ К МР-примеру';}}
   const returnVag=params.get('returnVag');
   if(returnVag&&/^[a-z0-9-]{1,60}$/.test(returnVag)){const a=document.querySelector('.viewerTop .viewerBack');if(a){const f=/^\d{1,2}$/.test(params.get('returnFrame')||'')?params.get('returnFrame'):'0';a.href='female-pelvis-clinical.html?'+new URLSearchParams({vagcase:returnVag,frame:f,pelvisOrigin:'female'})+'#cysts';a.textContent='‹ К МР-примеру';}}
   const returnCc=params.get('returnCc');

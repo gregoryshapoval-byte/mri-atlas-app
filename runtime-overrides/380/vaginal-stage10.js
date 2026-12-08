@@ -6,18 +6,18 @@ const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textCont
 const button=(text,fn)=>{const n=el('button',text);n.type='button';n.onclick=fn;return n;};
 const link=(text,url)=>{const n=el('a',text);n.href=url;return n;};
 
-export function cropRect(panel,full=false){
- const [width,height]=dimensions[panel.src]||[1,1];
+export function cropRect(panel,full=false,imageDimensions=dimensions){
+ const [width,height]=imageDimensions[panel.src]||[1,1];
  let [x,y,w,h]=panel.box||[0,0,1,1];
  if(!full&&(panel.focus)){const [cx,cy,f]=panel.focus;x+=Math.max(0,Math.min(w*(1-f),w*(cx-f/2)));y+=Math.max(0,Math.min(h*(1-f),h*(cy-f/2)));w*=f;h*=f;}
  return {x,y,w,h,width,height};
 }
-export function frameViewer(panels,{start=0,onFrame=()=>{},zoom,original}={}){
+export function frameViewer(panels,{start=0,onFrame=()=>{},zoom,original,imageDimensions=dimensions}={}){
  const host=el('div',null,'ec8-viewer'),stage=el('div',null,'ec8-stage'),nav=el('div',null,'ec8-controls'),caption=el('p',null,'ec8-caption'),choices=el('div',null,'ec8-choices');
  let index=Math.max(0,Math.min(panels.length-1,Number.isFinite(+start)?Math.trunc(+start):0)),full=false;
  if(!panels.length)return host;
  const render=()=>{
-  const p=panels[index],rect=cropRect(p,full),{x,y,w,h,width,height}=rect,box=el('div',null,'ec8-image-box'),im=el('img');
+  const p=panels[index],rect=cropRect(p,full,imageDimensions),{x,y,w,h,width,height}=rect,box=el('div',null,'ec8-image-box'),im=el('img');
   const label=[p.label,p.modality,p.clue].filter(Boolean).join(' · ');im.alt=label;im.src=p.src;
   box.style.setProperty('--ratio',String(width*w/(height*h)));
   Object.assign(im.style,{width:100/w+'%',height:100/h+'%',left:-100*x/w+'%',top:-100*y/h+'%'});

@@ -1,0 +1,12 @@
+#anomaly11{min-width:0;overflow-wrap:anywhere}
+#anomaly11 select,#anomaly11 input,#anomaly11 textarea{box-sizing:border-box;width:100%;min-width:0;max-width:100%;font:inherit;color:inherit;background:#13222f;border:1px solid #496474;border-radius:.4rem;padding:.48rem}
+#anomaly11 .a11-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.6rem}
+#anomaly11 .a11-grid label{min-width:0;display:grid;gap:.3rem}
+#anomaly11 .a11-scheme svg{display:block;width:min(100%,390px);margin:auto}
+#anomaly11 .a11-scheme{margin:.6rem 0;padding:.6rem;border:1px solid #435767;border-radius:.6rem}
+#anomaly11 .a11-scheme figcaption{font-size:.9rem;color:#c6d8e5}
+#anomaly11 details{margin-top:.8rem}
+#anomaly11 dialog{max-width:calc(100vw - 30px);width:800px;max-height:90vh;background:#11202c;color:#edf4fa;border:1px solid #597282}
+#anomaly11 dialog img{display:block;max-width:100%;max-height:75vh;object-fit:contain;margin:auto}
+#anomaly11 button{font:inherit}
+#anomaly11 output{display:block;padding:.4rem 0;color:#9edbe0}

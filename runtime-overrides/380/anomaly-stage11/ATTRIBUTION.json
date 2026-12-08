@@ -1,0 +1,119 @@
+[
+  {
+    "file": "anomaly-stage11/esur1.png",
+    "authors": "Maciel et al., ESUR 2020",
+    "doi": "10.1007/s00330-020-06750-8",
+    "figure": 1,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "accc1a79ee7e287438d90db7f61d7e26780ea63b8481332285a21ab9f77ad8ad"
+  },
+  {
+    "file": "anomaly-stage11/esur3.png",
+    "authors": "Maciel et al., ESUR 2020",
+    "doi": "10.1007/s00330-020-06750-8",
+    "figure": 3,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "a32fb021c30f728f9d4fcc1e4a2bff643720e12442a49da5f9859786447e1a99"
+  },
+  {
+    "file": "anomaly-stage11/esur4.png",
+    "authors": "Maciel et al., ESUR 2020",
+    "doi": "10.1007/s00330-020-06750-8",
+    "figure": 4,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "683c453ee4f24ab879676cb85d743b8efb6954d10d0ea5da8e69ef6907ce44d2"
+  },
+  {
+    "file": "anomaly-stage11/esur6.png",
+    "authors": "Maciel et al., ESUR 2020",
+    "doi": "10.1007/s00330-020-06750-8",
+    "figure": 6,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "523b178e2cf0d87096eb94fcc0c6d93897cf265ba965a08372afabd04dfde5e4"
+  },
+  {
+    "file": "anomaly-stage11/fig10.png",
+    "authors": "Dixit, Duggireddy, Pradhan, 2024",
+    "doi": "10.1186/s13244-024-01879-2",
+    "figure": 10,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "9898d4bac24a382c2da33412b7e6937061bc5bc85ee2a2664fb50d027ee5caff"
+  },
+  {
+    "file": "anomaly-stage11/fig11.png",
+    "authors": "Dixit, Duggireddy, Pradhan, 2024",
+    "doi": "10.1186/s13244-024-01879-2",
+    "figure": 11,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "d1c5fb2a6cbb4b3221c319757f8cf378e392e4ec39bfdd7e5ca5e2d00a53dec5"
+  },
+  {
+    "file": "anomaly-stage11/fig12.png",
+    "authors": "Dixit, Duggireddy, Pradhan, 2024",
+    "doi": "10.1186/s13244-024-01879-2",
+    "figure": 12,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "7b4f97d430abb4918b5571589a9464116aa12e88454f4b339b8d6fb8c4d24499"
+  },
+  {
+    "file": "anomaly-stage11/fig4.png",
+    "authors": "Dixit, Duggireddy, Pradhan, 2024",
+    "doi": "10.1186/s13244-024-01879-2",
+    "figure": 4,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "25860a8f1fba8901ebd26fa5296c507dc8fea16102224d1c7fb6053a45d246e2"
+  },
+  {
+    "file": "anomaly-stage11/fig5.png",
+    "authors": "Dixit, Duggireddy, Pradhan, 2024",
+    "doi": "10.1186/s13244-024-01879-2",
+    "figure": 5,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "650b57269deb0a3fac4a856443673265a26b815787e59d21128314e16220a277"
+  },
+  {
+    "file": "anomaly-stage11/fig6.png",
+    "authors": "Dixit, Duggireddy, Pradhan, 2024",
+    "doi": "10.1186/s13244-024-01879-2",
+    "figure": 6,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "e58efda622b4998c292e550fe7cbed13b7e8227f4863aa2a2d7f651070871b46"
+  },
+  {
+    "file": "anomaly-stage11/fig7.png",
+    "authors": "Dixit, Duggireddy, Pradhan, 2024",
+    "doi": "10.1186/s13244-024-01879-2",
+    "figure": 7,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "68e0e8293d1cb0deecd30ae35a1be5b860c74403b81c4141db322f6842614779"
+  },
+  {
+    "file": "anomaly-stage11/fig8.png",
+    "authors": "Dixit, Duggireddy, Pradhan, 2024",
+    "doi": "10.1186/s13244-024-01879-2",
+    "figure": 8,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "a59ddd9ccf770333c4e45cb6b188d71c80741414b989bd9ec46b19c11f1cf4cd"
+  },
+  {
+    "file": "anomaly-stage11/fig9.png",
+    "authors": "Dixit, Duggireddy, Pradhan, 2024",
+    "doi": "10.1186/s13244-024-01879-2",
+    "figure": 9,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "d01dcf4c9d261bb20f0de870682e31b888bb7ef9fe4e8efa10d1a05d2e101ddc"
+  }
+]
