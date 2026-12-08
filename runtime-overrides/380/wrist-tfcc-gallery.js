@@ -1,0 +1,46 @@
+import {tfccMethod,tfccCrop,tfccFocus} from './wrist-tfcc-injuries.js';
+const ns='http://www.w3.org/2000/svg';
+const el=(tag,text)=>{const v=document.createElement(tag);if(text)v.textContent=text;return v};
+export function mountTfccGallery(host,articles,photoIds,caseId,scope) {
+ host.classList.add('tfcc-gallery');
+ const items=articles.map((card,i)=>({card,id:photoIds[i],...tfccMethod(photoIds[i])}));
+ // Verified 1.5 T first in the dedicated clinical comparison, other published cases remain in order.
+ if(caseId==='peripheral-markers'||caseId==='ulnar-attachment') items.sort((a,b)=>Number(b.field===1.5)-Number(a.field===1.5));
+ const modes=[['native','Нативная МРТ'],['1.5','Подтверждённые 1,5 Т'],['all','Все МР-материалы (включая МРА)']];
+ const selector=el('select');selector.setAttribute('aria-label','Метод МР-визуализации');for(const [value,label] of modes)selector.add(new Option(label,value));
+ const previous=el('button','‹'),next=el('button','›'),fullBtn=el('button','Весь кадр'),counter=el('span'),status=el('p'),hint=el('p');
+ previous.type=next.type=fullBtn.type='button';previous.setAttribute('aria-label','Предыдущий кадр');next.setAttribute('aria-label','Следующий кадр');
+ counter.setAttribute('aria-live','polite');status.className='tfcc-method-note';hint.className='tfcc-scope';hint.textContent=scope||'';
+ const bar=el('div');bar.className='tfcc-gallery-bar';bar.append(previous,counter,next,fullBtn);
+ const empty=el('p','В этой подборке нет МР-примера с подтверждённым полем 1,5 Т/выбранным методом. Выберите другой фильтр.');empty.hidden=true;
+ host.append(selector,bar,status,empty,...items.map(x=>x.card),hint);
+ const key='tfccStage4:'+caseId;
+ let choice;try{choice=JSON.parse(sessionStorage.getItem(key)||'null')}catch{}
+ let mode=modes.some(x=>x[0]===choice?.mode)?choice.mode:'native';selector.value=mode;
+ let current=choice?.id||'',full=!!choice?.full;
+ const allowed=()=>items.filter(x=>mode==='all'||(x.kind==='native'&&(mode!=='1.5'||x.field===1.5)));
+ for(const item of items){
+  const image=item.card.querySelector('img'),button=image.closest('button');
+  const name=image.getAttribute('src').split('/').pop();item.focus=tfccFocus[name];
+  const w=Number(image.getAttribute('width')),h=Number(image.getAttribute('height'));
+  const svg=document.createElementNS(ns,'svg'),source=document.createElementNS(ns,'image');
+  svg.setAttribute('class','tfcc-frame');svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('role','img');svg.setAttribute('aria-label',image.alt);
+  source.setAttribute('href',image.getAttribute('src'));source.setAttribute('width',String(w));source.setAttribute('height',String(h));svg.append(source);
+  button.replaceChildren(svg);item.svg=svg;item.w=w;item.h=h;
+  // Existing zoom callback still references the unchanged original img.
+ }
+ function save(){try{sessionStorage.setItem(key,JSON.stringify({mode,id:current,full}))}catch{}}
+ function render(){
+   const enabled=allowed();let index=enabled.findIndex(x=>x.id===current);if(index<0)index=0;
+   const item=enabled[index];current=item?.id||'';
+   for(const x of items)x.card.hidden=x!==item;
+   empty.hidden=!!item;previous.disabled=!item||index===0;next.disabled=!item||index===enabled.length-1;
+   fullBtn.disabled=!item||!item.focus;fullBtn.textContent=item?.focus?(full?'Прицельно':'Весь кадр'):'Весь кадр';fullBtn.setAttribute('aria-pressed',String(full||!item?.focus));
+   counter.textContent=item?(index+1)+' / '+enabled.length:'0 / 0';
+   status.textContent=item?(item.kind==='native'?'Нативная МРТ':item.kind==='mixed'?'Сравнение МРТ и МР-артрографии':'МР-артрография · после внутрисуставного контраста')+' · '+(item.field===1.5?'1,5 Т (подтверждено)':item.field===3?'3 Т (пример морфологии)':'поле не указано')+(item.focus?'':' · полная композиция / непроверенный фокус'):'';
+   if(item)item.svg.setAttribute('viewBox',tfccCrop(item.w,item.h,full?null:item.focus).join(' '));save();
+ }
+ selector.onchange=()=>{mode=selector.value;current='';full=false;render()};
+ const step=delta=>{const a=allowed(),i=a.findIndex(x=>x.id===current);if(a[i+delta]){current=a[i+delta].id;full=false;render()}};
+ previous.onclick=()=>step(-1);next.onclick=()=>step(1);fullBtn.onclick=()=>{full=!full;render()};render();
+}

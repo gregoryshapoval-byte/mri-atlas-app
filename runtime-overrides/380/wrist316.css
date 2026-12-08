@@ -162,3 +162,18 @@
 }
 
 .scan-hint strong { color: #76dbc8; }
+
+/* Stage 4 TFCC: stable single-frame viewport, source image remains untouched. */
+#wrist-case-photos.tfcc-gallery { display:block; min-width:0; }
+.tfcc-gallery > select {width:100%;min-width:0;min-height:44px;font:inherit;background:#162633;color:inherit;border:1px solid #536a7c;border-radius:.5rem;padding:.45rem;}
+.tfcc-gallery-bar {display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.45rem 0;}
+.tfcc-gallery-bar button {min-height:44px;min-width:44px;}
+.tfcc-gallery-bar span {font-variant-numeric:tabular-nums;min-width:3.5em;text-align:center;}
+.tfcc-gallery-bar button:last-child {margin-left:auto;}
+.tfcc-gallery article {min-width:0;}
+.tfcc-gallery article > h3 {min-height:2.5em;line-height:1.25;}
+.tfcc-gallery .wrist-photo-button {max-width:none;display:block;min-width:0;}
+.tfcc-frame {display:block;width:100%;height:clamp(230px,72vw,450px);background:#080c10;border-radius:.5rem;}
+.tfcc-gallery figcaption {min-height:6em;}
+.tfcc-method-note {color:#9ed8f8;font-weight:700;margin:.4rem 0;}
+.tfcc-scope {color:#c0d0dd;font-size:.88rem;margin:.4rem 0;line-height:1.4;}

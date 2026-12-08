@@ -3185,7 +3185,21 @@
     "shoulder-ac-review/septic-1.webp",
     "shoulder-ac-review/septic-2.webp",
     "shoulder-ac-review/septic-3.webp",
-    "wrist-tfcc-normal.html"
+    "wrist-tfcc-normal.html",
+    "wrist-tfcc-injuries.js",
+    "wrist-tfcc-gallery.js",
+    "wrist-comparisons/borstel-fig13.jpg",
+    "wrist-comparisons/borstel-fig14.jpg",
+    "wrist-comparisons/borstel-fig11.jpg",
+    "wrist-comparisons/nevalainen-fig1a.jpg",
+    "wrist-comparisons/nevalainen-fig2a.jpg",
+    "wrist-comparisons/nevalainen-fig1b.jpg",
+    "wrist-comparisons/nevalainen-fig2b.jpg",
+    "wrist-comparisons/joseph-fig2a.jpg",
+    "wrist-comparisons/joseph-fig2b.jpg",
+    "wrist-comparisons/joseph-fig3a.jpg",
+    "wrist-comparisons/joseph-fig3b.jpg",
+    "wrist-comparisons/reghunath-fig6.jpg"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

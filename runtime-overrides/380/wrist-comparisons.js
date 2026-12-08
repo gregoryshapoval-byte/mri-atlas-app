@@ -2,6 +2,7 @@ import {boneJointPhotos,boneJointComparisons} from './wrist-bone-joint.js';
 import {softPhotos,softComparisons} from './wrist-soft-tissues.js';
 import {softTissueLegends} from './wrist-soft-tissue-diagrams.js';
 import {comparisonDiagram} from './wrist-comparison-diagrams.js';
+import {tfccStage4Photos,tfccStage4Patches,tfccAssessment} from './wrist-tfcc-injuries.js';
 
 const bour = 'https://doi.org/10.1007/s00256-026-05219-x';
 const cerezal = 'https://doi.org/10.1186/s13244-026-02356-8';
@@ -61,6 +62,7 @@ const highRes = 'Нативная МРТ 3 Т · трёхмерная серия
 const image = (name,title,method,sign,author,source,panel)=>({name,title,method,sign,author,source,panel});
 
 export const extraPhotos = {
+  ...tfccStage4Photos,
   ...softPhotos,
   ...boneJointPhotos,
   'lt-disruption':image('lt-disruption.jpeg','Разрыв полулунно-трёхгранной связки',
@@ -203,6 +205,8 @@ export const comparisons = {
     report:'Ладонный наклон полулунной кости и [указать состояние полулунно-трёхгранной связки и вторичных стабилизаторов].'}
 };
 
+for (const [id,patch] of Object.entries(tfccStage4Patches)) comparisons[id]={...comparisons[id],...patch};
+
 function textNode(tag,text) {
   const node = document.createElement(tag);
   node.textContent = text;
@@ -239,12 +243,15 @@ export function buildPhoto(entry) {
   const cite = entry.source.replace('https://doi.org/','DOI ');
   const license = entry.asset ? null : entry.licenseLabel ?? 'CC BY 4.0';
   caption.append(textNode('small',[entry.author,cite,license,entry.panel].filter(Boolean).join(' · ')));
+  if(entry.kind && entry.license){
+    const link=document.createElement('a');link.href=entry.license;link.textContent='Лицензия';link.target='_blank';link.rel='noopener noreferrer';caption.append(document.createTextNode(' · '),link);
+  }
   figure.append(wristPhotoButton(photo),caption);
   card.append(textNode('h3',entry.title),figure);
   return card;
 }
 
-export function renderComparison(item,diagram,notes) {
+export function renderComparison(item,diagram,notes,caseId) {
   diagram.replaceChildren();
   notes.replaceChildren();
   const [type,...variants] = item.diagram;
@@ -272,7 +279,11 @@ export function renderComparison(item,diagram,notes) {
   if (type==='ligaments') diagram.append(textNode('p','Пл — полулунная кость. Соседняя кость — ладьевидная или трёхгранная, в зависимости от выбранной связки.'));
   if (type==='alignment') diagram.append(textNode('p','На срединном сагиттальном срезе сопоставьте оси головчатой и полулунной костей. Пунктир показывает ориентир оси головчатой кости, оранжевая линия — ось полулунной. Ладьевидно-полулунный угол требует отдельного среза через продольную ось ладьевидной кости. Углы для оценки нестабильности измеряют на строго боковой рентгенограмме.'));
   if (softTissueLegends[type]) diagram.append(textNode('p',softTissueLegends[type]));
-  if (item.scope) notes.append(textNode('p',item.scope));
+  if (item.scope && !tfccAssessment[caseId]) notes.append(textNode('p',item.scope));
+  if(tfccAssessment[caseId]) {
+    const [direct,pitfall]=tfccAssessment[caseId];
+    notes.append(textNode('h3','МР-признаки на 1,5 Т'),textNode('p',direct),textNode('h3','Ловушки и ограничения'),textNode('p',pitfall));
+  }
   const report = textNode('h3','Вариант описания');
   report.id = 'wrist-case-report';
   notes.append(textNode('h3','На рутинной 1,5 Т'),textNode('p',item.visibility),report,textNode('p',item.report));

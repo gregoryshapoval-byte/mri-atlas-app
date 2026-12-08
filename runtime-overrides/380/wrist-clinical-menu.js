@@ -1,7 +1,9 @@
 import {wristAnatomyLink} from './wrist-landmarks.js';
+import {mountTfccGallery} from './wrist-tfcc-gallery.js';
 import {buildPhoto,comparisons,extraPhotos,renderComparison,wristPhotoButton} from './wrist-comparisons.js';
 
 const scanHints = {
+  "peripheral-markers": "Коронально: дефект у локтевого прикрепления и отёк шиловидного отростка. Аксиально: ECU и ДЛЛС.",
   "normal": "На корональных срезах проследите диск и оба его локтевых прикрепления.",
   "recess": "У шиловидного отростка ищите гладкий карман и непрерывные поверхностные волокна.",
   "central": "Ищите жидкостную щель через всю толщину диска на соседних корональных срезах.",
@@ -52,6 +54,7 @@ const groups = [
     {id:'recess', pattern:0, label:'Предшиловидный карман', photos:['recess']},
     {id:'central', pattern:1, label:'Palmer 1A · центральная перфорация', photos:['central']},
     {id:'ulnar-attachment', pattern:2, label:'Palmer 1B · сравнить два прикрепления', photos:['styloid','fovea']},
+    {id:'peripheral-markers', pattern:2, label:'1,5 Т · периферический разрыв, отёк и ECU'},
     {id:'styloid', pattern:2, label:'Поверхностный шиловидный отрыв', photos:['styloid']},
     {id:'fovea', pattern:2, label:'Глубокий фовеальный отрыв', photos:['fovea']},
     {id:'palmer-1c', pattern:3, label:'Palmer 1C · дистальное повреждение'},
@@ -240,7 +243,7 @@ function showCase(item) {
   description.hidden = item.pattern === undefined;
   clinicalNotes.replaceChildren();
   clinicalNotes.hidden = !comparison;
-  const caseReport = comparison && renderComparison(comparison,figure,clinicalNotes);
+  const caseReport = comparison && renderComparison(comparison,figure,clinicalNotes,item.id);
   figureJump.hidden = figure.hidden;
   reportJump.onclick = () => {
     if (caseReport) goTo(caseReport);
@@ -250,7 +253,9 @@ function showCase(item) {
     }
   };
   photos.replaceChildren();
-  const examples = (comparison?.photos ?? item.photos ?? []).map(id=>{
+  photos.classList.remove('tfcc-gallery');
+  const photoIds = comparison?.photos ?? item.photos ?? [];
+  const examples = photoIds.map(id=>{
     if (extraPhotos[id]) return buildPhoto(extraPhotos[id]);
     const card = photoCases.get(id).cloneNode(true);
     const photo = card.querySelector('img');
@@ -267,8 +272,13 @@ function showCase(item) {
       photoHeading.textContent = heading;
       photos.append(photoHeading);
     }
-    photos.append(...examples);
-    examples[0].append(scanHint);
+    if(item.group==='tfcc') {
+      mountTfccGallery(photos,examples,photoIds,item.id,comparison?.scope);
+      photos.after(scanHint);
+    } else {
+      photos.append(...examples);
+      examples[0].append(scanHint);
+    }
   } else photos.after(scanHint);
   let anatomyLabel = item.group === 'tfcc' && !['split','palmer-1c'].includes(item.id)
     ? 'Сравнить с корональным МР-срезом нормы →'
@@ -277,6 +287,12 @@ function showCase(item) {
   anatomy.textContent = 'Срез нормы';
   if (item.id === 'intersection-proximal') anatomyLabel = 'Открыть анатомию каналов разгибателей →';
   otherAnatomy.hidden = !distalNerve;
+  if (item.group === 'tfcc') {
+    otherAnatomy.hidden=false;
+    otherAnatomy.textContent='Норма TFCC · подробная';
+    otherAnatomy.href='wrist-tfcc-normal.html#'+({styloid:'styloid',fovea:'fovea','palmer-1c':'ut',split:'ut',recess:'recess','peripheral-markers':'ecu'}[item.id]||'disc');
+    otherAnatomy.title='Нормальная анатомия и ловушки';
+  }
   if (distalNerve) {
     anatomyLabel = 'Открыть вход канала с метками →';
     anatomy.textContent = 'Вход канала';
