@@ -1453,6 +1453,14 @@ export const regions=[
     "homeThumb": "female-pelvis-mri-images/630-contraste_-0036.jpg",
     "items": [
       {
+        "title": "Диагностический навигатор",
+        "description": "Локализация · контекст · МР-серии · признаки · сравнение",
+        "url": "female-pelvis-navigator.html",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/female-pelvis-mri.webp",
+        "contentKind": "clinical"
+      },
+      {
         "title": "МРТ женского таза · исходный атлас",
         "description": "Матка, придатки и структуры таза · T1 / T2",
         "url": "female-pelvis-mri.html",

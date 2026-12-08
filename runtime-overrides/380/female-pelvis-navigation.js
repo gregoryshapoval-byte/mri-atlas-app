@@ -1,6 +1,7 @@
 import {malePelvisIcons} from './male-pelvis-navigation.js';
 export const femalePelvisNodesUrl='female-pelvis-mri.html?nodes=all&series=629-contraste_&frame=9';
 export const femalePelvisGroups=[
+ {direct:true,icon:'navigator',urls:['female-pelvis-navigator.html']},
  {direct:true,icon:'normal',urls:['female-pelvis-mri.html']},
  {direct:true,icon:'nodes',urls:[femalePelvisNodesUrl]},
  {direct:true,icon:'ovary',urls:['orads-mri.html']},
@@ -32,6 +33,7 @@ export const femalePelvisIcons={...malePelvisIcons,
  vaginal:['#e9a5bf','<path d="M10 6v36m15-36v36m13-36v36M10 19q15-5 15 9" stroke-width="2.5"/>']
 };
 export const femalePelvisSectionIcons=new Map([
+ ['female-pelvis-navigator.html','navigator'],
  ['female-pelvis-mri.html','normal'],[femalePelvisNodesUrl,'nodes'],['orads-mri.html','ovary'],['endometriosis.html','endometriosis'],
  ['cervical-cancer.html','cervix'],['endometrial-cancer.html','endometrium'],['adenomyosis.html','adenomyosis'],['fibroids.html','fibroid'],['mullerian-anomalies.html','anomaly'],
  ['female-pelvis-clinical.html#cysts','cyst'],['pelvic-prolapse.html','floor'],['perianal-mri.html','perianal-anatomy'],['pilonidal-sinus.html?from=pelvis','pilonidal'],

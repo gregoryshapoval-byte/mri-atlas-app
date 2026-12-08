@@ -1,0 +1,74 @@
+import {cases,filters,classify,normalLinks,leadingFrame} from './female-pelvis-navigator-data.js';
+const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};
+const btn=(text,fn,cls)=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b};
+const link=(text,href)=>{const a=el('a',text);a.href=href;return a};
+const key='female-pelvis-navigator14',byId=new Map(cases.map(c=>[c.id,c])),labels=new Map(filters.flatMap(g=>g[1]));
+let saved={};try{saved=JSON.parse(sessionStorage.getItem(key)||'{}')||{}}catch{}
+let selection=filters.map((g,i)=>(Array.isArray(saved.selection?.[i])?saved.selection[i]:[]).filter(v=>g[1].some(x=>x[0]===v)));
+let selected=(Array.isArray(saved.selected)?saved.selected:[]).filter((id,i,a)=>byId.has(id)&&a.indexOf(id)===i).slice(0,3);
+let frames=saved.frames&&typeof saved.frames==='object'?saved.frames:{},opened=Array.isArray(saved.opened)?saved.opened:[0,1],scroll=Number.isFinite(saved.scroll)?saved.scroll:0;
+$('query').value=typeof saved.query==='string'?saved.query:'';$('picturesOnly').checked=saved.picturesOnly!==false;
+function remember(){try{sessionStorage.setItem(key,JSON.stringify({selection,selected,frames,opened,query:$('query').value,picturesOnly:$('picturesOnly').checked,scroll:window.scrollY}))}catch{}}
+const groups=[];for(const [i,[name,items]] of filters.entries()){
+ const d=el('details',undefined,'filter');d.open=opened.includes(i);const summary=el('summary',name),chips=el('div',undefined,'chips');d.append(summary,chips);groups.push([d,summary]);
+ d.ontoggle=()=>{opened=groups.flatMap(([n],j)=>n.open?[j]:[]);remember()};
+ for(const [id,title] of items){const b=btn(title,()=>{selection[i]=selection[i].includes(id)?selection[i].filter(x=>x!==id):[...selection[i],id];render()});b.dataset.filter=id;chips.append(b)}$('filters').append(d)
+}
+function frameIndex(c){const f=frames[c.id];return Number.isInteger(f)?Math.max(0,Math.min(c.frames.length-1,f)):0}
+function actualIndex(f,i){return f?.index??i}
+function renderImage(f,host,zoom=false,full=false){
+ const im=el('img');im.src=f.file;im.alt=f.label;im.loading=zoom?'eager':'lazy';im.decoding='async';
+ const rect=full?f.fullCrop:f.crop;
+ if(!rect){host.append(im);return}
+ const [w,h,x,y,cw,ch]=rect,crop=el('span',undefined,'crop');crop.style.aspectRatio=cw+' / '+ch;
+ if(!zoom){crop.style.maxWidth='calc(var(--image-height) * '+(cw/ch)+')'}
+ Object.assign(im.style,{width:w/cw*100+'%',height:h/ch*100+'%',left:-x/cw*100+'%',top:-y/ch*100+'%'});
+ crop.append(im);host.append(crop)
+}
+let opener;function showZoom(c,f,button){opener=button;let full=false;const update=()=>{$('zoomImage').replaceChildren();renderImage(f,$('zoomImage'),true,full);$('zoomFull').textContent=full?'Прицельно':'Весь кадр';};$('zoomFull').onclick=()=>{full=!full;update()};$('zoomOriginal').href=f.file;update();$('zoomCaption').textContent=c.title+' · '+f.label+' · '+f.method;$('zoom').showModal()}
+$('closeZoom').onclick=()=>$('zoom').close();$('zoom').addEventListener('close',()=>opener?.focus({preventScroll:true}));
+function normal(c,host){for(const [i,u] of normalLinks(c).entries())host.append(link(['Норма AX','Норма SAG','Норма COR'][i],u))}
+function compareToggle(c){if(selected.includes(c.id))selected=selected.filter(id=>id!==c.id);else if(selected.length<3)selected.push(c.id);render()}
+function comparison(){
+ $('compareCount').textContent=selected.length+' / 3';$('clearCompare').disabled=!selected.length;$('compare').replaceChildren();
+ if(!selected.length){$('compare').append(el('p','Карточки появятся здесь после выбора.', 'muted'));return}
+ const grid=el('div',undefined,'compare-grid');
+ for(const id of selected){const c=byId.get(id),box=el('article',undefined,'comparison-card'),i=frameIndex(c),f=c.frames[i];
+ box.append(el('h3',c.title),el('small',labels.get(c.context)));
+ if(f){
+ const stage=btn('',()=>showZoom(c,f,stage),'stage');renderImage(f,stage);box.append(stage);
+ const move=d=>{frames[id]=Math.max(0,Math.min(c.frames.length-1,i+d));comparison();remember()};
+ const pager=el('div',undefined,'pager'),prev=btn('‹',()=>move(-1)),next=btn('›',()=>move(1));prev.disabled=i===0;next.disabled=i===c.frames.length-1;pager.append(prev,el('span',(i+1)+' / '+c.frames.length),next);box.append(pager,el('p',f.label+' · '+f.method,'fixed-caption caption'));
+ }else box.append(el('p','Нет локального клинического кадра · учебная карточка','muted'));
+ box.append(el('p',c.description),el('p',c.source,'caption'),el('p',c.positive.map(v=>labels.get(v)).join(' · ')||'МР-признаки отдельно не индексированы','tag'));
+ const actions=el('div',undefined,'links');actions.append(link(f?.virtualPanel?'Оригинальная композиция →':'Случай →',c.dest(actualIndex(f,i))),btn('Убрать',()=>compareToggle(c)));normal(c,actions);box.append(actions);if(c.trap)box.append(el('p',c.trap,'caption'));grid.append(box)
+ }$('compare').append(grid)
+}
+const headings=['Все выбранные признаки / контекст','Часть признаков совпадает','Недостаточно документированных сведений','Документированы отличия'];
+function renderResults(){
+ const q=$('query').value.toLocaleLowerCase('ru').trim().split(/\s+/).filter(Boolean),matches=[];
+ for(const c of cases){
+ if($('picturesOnly').checked&&!c.frames.some(f=>f.method==='МРТ'))continue;
+ if(!q.every(t=>[c.title,c.description,labels.get(c.context),...c.location.map(x=>labels.get(x)),...c.positive.map(x=>labels.get(x)),c.trap,...c.frames.map(f=>f.label)].join(' ').toLocaleLowerCase('ru').includes(t)))continue;
+ const m=classify(c,selection);if(m)matches.push([c,m])
+ }
+ matches.sort((a,b)=>a[1].rank-b[1].rank||b[1].matched.length-a[1].matched.length);
+ $('resultCount').textContent=matches.length+' материалов';const host=$('results');host.replaceChildren();
+ for(let rank=0;rank<4;rank++){const bucket=matches.filter(([,m])=>m.rank===rank);if(!bucket.length)continue;host.append(el('h3',headings[rank]+' · '+bucket.length,'section-title'));
+ for(const [c,m] of bucket){const article=el('article',undefined,'card'),index=leadingFrame(c),f=c.frames[index],thumb=btn('',()=>f&&showZoom(c,f,thumb),'thumb');thumb.disabled=!f;
+ if(f){renderImage(f,thumb);thumb.setAttribute('aria-label','Увеличить: '+c.title)}else thumb.textContent='Нет клинического кадра';
+ const box=el('div');box.append(el('h3',c.title),el('p',labels.get(c.context)+' · '+c.location.map(l=>labels.get(l)).join(' / '),'caption'));
+ if(f)box.append(el('p',f.label+' · '+f.method,'caption'));
+ box.append(el('p',c.description,'result-description'));
+ if(m.matched.length)box.append(el('p','Совпало: '+m.matched.map(x=>labels.get(x)).join(' · '),'tag match'));
+ if(m.different.length)box.append(el('p','Отличие: '+m.different.map(x=>labels.get(x)).join(' · '),'tag diff'));
+ if(m.unknown.length)box.append(el('p','Нет сведений: '+m.unknown.map(x=>labels.get(x)).join(' · '),'tag unknown'));
+ const actions=el('div',undefined,'links'),toggle=btn(selected.includes(c.id)?'✓ В сравнении':'+ Сравнить',()=>{if(!selected.includes(c.id))frames[c.id]=index;compareToggle(c)});toggle.setAttribute('aria-pressed',String(selected.includes(c.id)));toggle.disabled=!selected.includes(c.id)&&selected.length>=3;
+ actions.append(link(f?.virtualPanel?'Открыть композицию →':'Открыть случай →',c.dest(actualIndex(f,index))),toggle,link('Норма AX',normalLinks(c)[0]),link('SAG',normalLinks(c)[1]),link('COR',normalLinks(c)[2]));
+ box.append(actions);article.append(thumb,box);host.append(article)
+ }}
+ if(!matches.length)host.append(el('p','Нет материалов для этого контекста. Измените локализацию или запрос.'));
+}
+function render(){let count=0;for(const [i,[d,s]] of groups.entries()){count+=selection[i].length;s.textContent=filters[i][0]+(selection[i].length?' · '+selection[i].length:'');for(const b of d.querySelectorAll('button'))b.setAttribute('aria-pressed',String(selection[i].includes(b.dataset.filter)))}$('selectedCount').textContent='Выбрано: '+count;comparison();renderResults();remember()}
+$('query').oninput=render;$('picturesOnly').onchange=render;$('clearCompare').onclick=()=>{selected=[];render()};$('reset').onclick=()=>{selection=filters.map(()=>[]);$('query').value='';$('picturesOnly').checked=true;render()};
+window.addEventListener('pagehide',remember);window.addEventListener('scroll',remember,{passive:true});render();window.scrollTo(0,scroll);requestAnimationFrame(()=>window.scrollTo(0,scroll));

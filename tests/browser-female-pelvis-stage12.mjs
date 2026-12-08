@@ -17,11 +17,11 @@ for(const width of [320,393,852]){
  const open=async u=>{await page.goto(base+'/'+u,{waitUntil:'load'})};
  await open('region.html?area=female-pelvis');
  const links=page.locator('a.brainRow');await links.first().waitFor();
- assert.equal(await links.count(),28);
+ assert.equal(await links.count(),29);
  const urls=await links.evaluateAll(a=>a.map(x=>x.getAttribute('href')));
  assert(urls.every(u=>u.includes('pelvisOrigin=female')));
  assert.equal(await page.locator('#cards > details').count(),8);
- assert.equal(await page.locator('#cards > a').count(),4);
+ assert.equal(await page.locator('#cards > a').count(),5);
  await page.locator('#cards > details > summary').nth(0).click();await page.locator('#cards > details > summary').nth(1).click();
  await page.waitForFunction(()=>document.querySelectorAll('#cards > details[open]').length===2);
  await page.locator('#moduleSearch').fill('эндометриоз');assert.equal(await links.count(),1);

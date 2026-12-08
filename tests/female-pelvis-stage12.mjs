@@ -8,7 +8,7 @@ const {regions}=await imp('anatomy-regions.js');
 const {femalePelvisGroups,femalePelvisSectionIcons,femalePelvisIcons,femalePelvisNodesUrl,withFemalePelvisOrigin}=await imp('female-pelvis-navigation.js');
 const routes=regions.find(r=>r.id==='female-pelvis').items.map(i=>i.url);
 const urls=femalePelvisGroups.flatMap(g=>g.urls);
-assert.equal(routes.length,28);assert.equal(new Set(urls).size,28);assert.deepEqual([...urls].sort(),[...routes].sort());
+assert.equal(routes.length,29);assert.equal(new Set(urls).size,29);assert.deepEqual([...urls].sort(),[...routes].sort());
 for(const g of femalePelvisGroups)assert(femalePelvisIcons[g.icon]);
 for(const u of urls){assert(femalePelvisIcons[femalePelvisSectionIcons.get(u)]);assert(fs.existsSync(path.join(root,u.split(/[?#]/)[0])));}
 assert.equal(withFemalePelvisOrigin('peritoneum-spaces.html'),'peritoneum-spaces.html?pelvisOrigin=female&sex262=female');
@@ -51,7 +51,7 @@ const setup=area=>{
 
 const el=setup('female-pelvis');await imp('regions.js');
 const host=el.get('#cards'),search=el.get('#moduleSearch');
-assert.equal(host.children.length,12);
+assert.equal(host.children.length,13);
 assert(document.body.classes.has('brainAreaMenu'));
 assert.deepEqual(walk(host).filter(e=>e.tagName==='a').map(a=>a.href),urls.map(withFemalePelvisOrigin));
 assert.equal(host.children.filter(e=>e.tagName==='details').length,8);

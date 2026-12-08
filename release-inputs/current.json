@@ -1466,7 +1466,8 @@
     "fibroids.html",
     "cervical-cancer.html",
     "mullerian-anomalies.html",
-    "pelvic-prolapse.html"
+    "pelvic-prolapse.html",
+    "pelvis-stress.html"
   ],
   "generated": [
     "app-version-data.js",
@@ -3153,7 +3154,13 @@
     "female-post-stage13/ton4.png",
     "female-post-stage13/ton6.png",
     "female-post-stage13/zh2.jpg",
-    "female-post-stage13/zh3.jpg"
+    "female-post-stage13/zh3.jpg",
+    "female-pelvis-navigator.html",
+    "female-pelvis-navigator.js",
+    "female-pelvis-navigator.css",
+    "female-pelvis-navigator-data.js",
+    "female-pelvis-navigator-dimensions.js",
+    "female-pelvis-navigator-return.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
