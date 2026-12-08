@@ -65,6 +65,7 @@ for(const [id,section] of Object.entries(tracks)){
   container.id=id;
   container.className='study';
   container.append(create('h2',section.title),create('p',section.intro));
+  if(id==='fibroids')container.append(link('Полный атлас миом · FIGO и атипичные узлы','fibroids.html'));
   if(id==='adenomyosis')container.append(link('Полный атлас аденомиоза · 19 клинических карточек','adenomyosis.html'));
   for(const [caseId,title,tip,href] of section.cases){
     const block=create('article');

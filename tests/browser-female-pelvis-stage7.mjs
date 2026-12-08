@@ -1,0 +1,17 @@
+import fs from 'node:fs';import path from 'node:path';import http from 'node:http';import assert from 'node:assert/strict';import {createRequire} from 'node:module';
+const {chromium}=createRequire(import.meta.url)('playwright');const root=path.resolve('build/runtime-assets');
+const mime={'.js':'text/javascript','.css':'text/css','.html':'text/html','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.json':'application/json'};
+const server=http.createServer((req,res)=>{try{const f=path.join(root,new URL(req.url,'http://local').pathname);res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.end(fs.readFileSync(f))}catch{res.statusCode=404;res.end()}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/chromium',args:['--no-sandbox','--disable-gpu']});
+const {cases}=await import(path.join(root,'myoma-stage7-data.js'));
+
+try{for(const width of [320,393,852]){const page=await browser.newPage({viewport:{width,height:852}});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(8000);
+const open=u=>page.goto(u.startsWith('http')?u:base+'/'+u,{waitUntil:'load'});
+await open('fibroids.html');await page.locator('#myomaCase').waitFor();let count=0;
+for(const c of cases){await page.locator('#myomaCase').selectOption(c.id);const stage=page.locator('#myomaStage');if(!c.panels.length){assert(await page.locator('#myomaMissing').isVisible());assert(!await stage.isVisible());}else{const h=await stage.evaluate(e=>e.clientHeight);assert(h>=250);
+for(let i=0;i<c.panels.length;i++){await page.locator('#myomaFrames button').nth(i).click();for(const mode of ['Весь кадр','Прицельно']){const im=stage.locator('img');const sizes=await im.evaluate(async e=>{await e.decode();return [e.naturalWidth,e.naturalHeight]});const [x,y,w,hh]=c.panels[i].box;assert(x+w<=sizes[0]&&y+hh<=sizes[1],c.id);await stage.locator('.myomaCrop').evaluate(e=>{if(!e.clientWidth||!e.clientHeight)throw Error('empty crop')});assert.equal(await stage.evaluate(e=>e.clientHeight),h,c.id);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width,c.id);await page.locator('#myomaPager button').filter({hasText:mode}).click();}count++;}}
+assert.equal(await page.locator('#myomaReport').inputValue(),c.report);assert(await page.locator(c.figo===null?'#myomaDetail svg':'#diagram svg').isVisible());}
+assert.equal(count,28);await page.locator('#myomaCase').selectOption('lms');await page.locator('#myomaFrames button').nth(2).click();await page.locator('#myomaCompareCellular').click();assert.equal(await page.locator('#myomaCase').inputValue(),'cellular');await page.locator('#myomaCompareBack').click();assert.equal(await page.locator('#myomaPager output').textContent(),'3 / 3');
+for(let i=0;i<3;i++){const href=await page.locator('#myomaNorm a').nth(i).getAttribute('href');await open(href);const back=page.locator('.viewerBack').filter({hasText:'К МР-примеру'});await back.waitFor();await open(await back.getAttribute('href'));assert.equal(await page.locator('#myomaCase').inputValue(),'lms');assert.equal(await page.locator('#myomaPager output').textContent(),'3 / 3');}
+assert.deepEqual(errors,[]);console.log('PASS',width,count,'panels, full frame, comparison, 3 planes');await page.close();}}finally{await browser.close();server.close();}

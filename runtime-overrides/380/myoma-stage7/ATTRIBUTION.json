@@ -1,0 +1,45 @@
+{
+  "changes": "Неизменённые исходные JPG; виртуальные окна и оригинальные русские подписи.",
+  "files": [
+    {
+      "file": "esur1.jpg",
+      "figure": 1,
+      "sha256": "9bff65ded739ffa6b7cffb89b84b78c37135b7ffd69585d16140a231f7025d05",
+      "doi": "10.1007/s00330-017-5157-5",
+      "license": "CC BY 4.0",
+      "credit": "Kubik-Huch et al., ESUR 2018"
+    },
+    {
+      "file": "esur3.jpg",
+      "figure": 3,
+      "sha256": "df6b42273819eda43bde8548fb99806e757732257cdf5e5c8c951a8e39fe666f",
+      "doi": "10.1007/s00330-017-5157-5",
+      "license": "CC BY 4.0",
+      "credit": "Kubik-Huch et al., ESUR 2018"
+    },
+    {
+      "file": "esur4.jpg",
+      "figure": 4,
+      "sha256": "45d23077df09ffaadab26cc7e1c61ab807b9a3686192d3a145c05a63e1f3b4a0",
+      "doi": "10.1007/s00330-017-5157-5",
+      "license": "CC BY 4.0",
+      "credit": "Kubik-Huch et al., ESUR 2018"
+    },
+    {
+      "file": "esur5.jpg",
+      "figure": 5,
+      "sha256": "988173ea60d8ca9619a471def71334c8b02b05ef32d36a2cd7177de313c18ca6",
+      "doi": "10.1007/s00330-017-5157-5",
+      "license": "CC BY 4.0",
+      "credit": "Kubik-Huch et al., ESUR 2018"
+    },
+    {
+      "file": "esur6.jpg",
+      "figure": 6,
+      "sha256": "54818d4b4be7940fc53a98c2986ea2b64d04a751a3a5bad56947a82f041463fc",
+      "doi": "10.1007/s00330-017-5157-5",
+      "license": "CC BY 4.0",
+      "credit": "Kubik-Huch et al., ESUR 2018"
+    }
+  ]
+}

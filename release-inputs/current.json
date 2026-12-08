@@ -1462,7 +1462,8 @@
     "peritoneum262.js",
     "endometriosis.html",
     "endometriosis-data.js",
-    "adenomyosis.html"
+    "adenomyosis.html",
+    "fibroids.html"
   ],
   "generated": [
     "app-version-data.js",
@@ -3041,7 +3042,16 @@
     "adeno-stage6/fig12.png",
     "adeno-stage6/fig13.png",
     "adeno-stage6/fig14.png",
-    "adeno-stage6/fig15.png"
+    "adeno-stage6/fig15.png",
+    "myoma-stage7-data.js",
+    "myoma-stage7.js",
+    "myoma-stage7.css",
+    "myoma-stage7/esur5.jpg",
+    "myoma-stage7/esur6.jpg",
+    "myoma-stage7/esur1.jpg",
+    "myoma-stage7/ATTRIBUTION.json",
+    "myoma-stage7/esur3.jpg",
+    "myoma-stage7/esur4.jpg"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
