@@ -212,7 +212,10 @@ const drujLink = document.createElement('a');
 drujLink.className = 'modelLink';
 drujLink.href = 'wrist-druj.html';
 drujLink.textContent = 'ДЛЛС · конгруэнтность, стабилизаторы и патология →';
-legacyPicker.after(tfccNormalLink,drujLink,chooser,jumps);
+const ligamentLinks=[['wrist-interosseous.html','Межкостные связки · подробная анатомия и повреждения'],['wrist-instability.html','Наружные связки и нестабильность']].map(([href,label])=>{
+ const a=document.createElement('a');a.className='modelLink';a.href=href;a.textContent=label+' →';return a;
+});
+legacyPicker.after(tfccNormalLink,drujLink,...ligamentLinks,chooser,jumps);
 const groupItems = new Map(groups.map(([id,,items]) => [id,items]));
 for (const [id,label] of groups) select.add(new Option(label,id));
 

@@ -1,8 +1,10 @@
+import {russianLigamentNames} from './wrist-ligament-names.js';
 import {addWristLigamentReview} from './wrist-ligament-review.js';
 import {wristLandmarks,wristShortNames} from './wrist-landmarks.js';
 
 export function configureWristViewer(data) {
   addWristLigamentReview(data);
+  russianLigamentNames(data);
   data.wristLandmarks = wristLandmarks;
   data.infoCategories = ['bones','cartilage','ligaments','nerves','arteries','veins','muscles','organs'];
   data.infoCategoryNames = {veins:'Вены',organs:'Мягкие ткани'};

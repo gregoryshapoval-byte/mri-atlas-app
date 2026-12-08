@@ -976,6 +976,22 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
+        "title": "Межкостные связки запястья",
+        "description": "Ладьевидно-полулунная и полулунно-трёхгранная: пучки, дефекты, дегенерация",
+        "url": "wrist-interosseous.html",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/wrist-mode-ligaments.webp",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Наружные связки и нестабильность запястья",
+        "description": "Ладонные, тыльные и среднезапястные связки; карпальные оси",
+        "url": "wrist-instability.html",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/wrist-mode-ligaments.webp",
+        "contentKind": "clinical"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк · реконверсия · перелом · замещение · CSI / DWI",
         "url": "bone-marrow.html?from=wrist",

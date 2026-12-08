@@ -24,3 +24,9 @@ if (tfccTopics.includes(tfccNormal)) {
   const back = document.querySelector('.viewerBack, header a[href="region.html?area=wrist"]');
   if (back) {back.href='wrist-tfcc-normal.html#'+tfccNormal;back.textContent='‹ К анатомии ТФХК';back.setAttribute('aria-label','Вернуться к выбранной структуре ТФХК');}
 }
+
+const params=new URLSearchParams(location.search),stage=params.get('ligamentStage'),topic=params.get('ligamentTopic'),frame=params.get('ligamentFrame');
+if(['6','7'].includes(stage)&&/^[a-z][a-z0-9-]*$/.test(topic??'')&&/^\d{1,2}$/.test(frame??'')){
+ const back=document.querySelector('.viewerBack, header a[href="region.html?area=wrist"]');
+ if(back){back.href=(stage==='6'?'wrist-interosseous.html':'wrist-instability.html')+'#'+topic+'/'+frame;back.textContent='‹ К выбранному примеру связок';back.setAttribute('aria-label','Вернуться к выбранному примеру и кадру');}
+}

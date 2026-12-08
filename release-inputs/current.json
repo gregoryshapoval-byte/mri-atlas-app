@@ -3200,7 +3200,13 @@
     "wrist-comparisons/joseph-fig3a.jpg",
     "wrist-comparisons/joseph-fig3b.jpg",
     "wrist-comparisons/reghunath-fig6.jpg",
-    "wrist-druj.html"
+    "wrist-druj.html",
+    "wrist-interosseous.html",
+    "wrist-instability.html",
+    "wrist-ligaments67-data.js",
+    "wrist-ligaments67.css",
+    "wrist-ligaments67.js",
+    "wrist-ligament-names.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
