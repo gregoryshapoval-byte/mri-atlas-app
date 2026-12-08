@@ -1016,9 +1016,9 @@ export const regions=[
         "contentKind": "reference"
       },
       {
-        "title": "Лучезапястный сустав и кисть · туннельные невропатии",
-        "description": "Срединный и локтевой нервы · признаки компрессии, денервация и примеры на МРТ.",
-        "url": "wrist-nerves.html",
+        "title": "Нервы и туннели запястья",
+        "description": "Срединный, локтевой и поверхностная ветвь лучевого нерва · зоны Гийона, денервация и послеоперационная оценка.",
+        "url": "wrist-nerve-atlas.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "module231/tunnel-neuropathies.svg",
         "contentKind": "clinical"

@@ -3210,7 +3210,10 @@
     "wrist-tendon-atlas.html",
     "wrist-tendon-atlas-data.js",
     "wrist-tendon-atlas.js",
-    "wrist-tendon-landmarks.js"
+    "wrist-tendon-landmarks.js",
+    "wrist-nerve-atlas.html",
+    "wrist-nerve-atlas-data.js",
+    "wrist-nerve-atlas.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
