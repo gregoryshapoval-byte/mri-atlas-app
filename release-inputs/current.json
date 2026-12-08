@@ -3206,7 +3206,11 @@
     "wrist-ligaments67-data.js",
     "wrist-ligaments67.css",
     "wrist-ligaments67.js",
-    "wrist-ligament-names.js"
+    "wrist-ligament-names.js",
+    "wrist-tendon-atlas.html",
+    "wrist-tendon-atlas-data.js",
+    "wrist-tendon-atlas.js",
+    "wrist-tendon-landmarks.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

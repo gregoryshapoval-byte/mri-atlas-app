@@ -30,3 +30,9 @@ if(['6','7'].includes(stage)&&/^[a-z][a-z0-9-]*$/.test(topic??'')&&/^\d{1,2}$/.t
  const back=document.querySelector('.viewerBack, header a[href="region.html?area=wrist"]');
  if(back){back.href=(stage==='6'?'wrist-interosseous.html':'wrist-instability.html')+'#'+topic+'/'+frame;back.textContent='‹ К выбранному примеру связок';back.setAttribute('aria-label','Вернуться к выбранному примеру и кадру');}
 }
+
+const tendonTopic=params.get('tendonTopic'),tendonFrame=params.get('tendonFrame');
+if(/^[a-z][a-z0-9-]*$/.test(tendonTopic??'')&&/^\d{1,2}$/.test(tendonFrame??'')){
+ const back=document.querySelector('.viewerBack, header a[href="region.html?area=wrist"]');
+ if(back){back.href='wrist-tendon-atlas.html#'+tendonTopic+'/'+tendonFrame;back.textContent='‹ К выбранному примеру сухожилий';back.setAttribute('aria-label','Вернуться к выбранному примеру и кадру');}
+}

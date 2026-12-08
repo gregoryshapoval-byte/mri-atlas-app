@@ -992,6 +992,14 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
+        "title": "Сухожилия запястья",
+        "description": "Шесть каналов разгибателей, сгибатели, влагалища, разрывы и синдромы перекрёста",
+        "url": "wrist-tendon-atlas.html",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/wrist-mode-tendons.webp",
+        "contentKind": "clinical"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк · реконверсия · перелом · замещение · CSI / DWI",
         "url": "bone-marrow.html?from=wrist",

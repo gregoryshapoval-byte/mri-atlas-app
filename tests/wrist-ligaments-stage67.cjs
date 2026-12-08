@@ -2,7 +2,8 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),asse
 const root=path.resolve(__dirname,'../runtime-overrides/380');
 const read=n=>fs.readFileSync(path.join(root,n),'utf8');
 const data=JSON.parse(vm.runInNewContext(read('wrist-ligaments67-data.js')+'; JSON.stringify(WRIST_LIGAMENTS)'));
-const landmarks=vm.runInNewContext(read('wrist-landmarks.js').replace(/export /g,'')+';wristLandmarks');
+const wristTendonLandmarks=vm.runInNewContext(read('wrist-tendon-landmarks.js').replace(/export /g,'')+';wristTendonLandmarks');
+const landmarks=vm.runInNewContext(read('wrist-landmarks.js').replace(/^import.*\n/,'').replace(/export /g,'')+';wristLandmarks',{wristTendonLandmarks});
 class Node{constructor(){this.attrs={};this.children=[]}add(o){this.children.push(o)}setAttribute(k,v){this.attrs[k]=String(v)}}
 let total=0;
 for(const stage of [6,7]){
