@@ -208,7 +208,11 @@ const tfccNormalLink = document.createElement('a');
 tfccNormalLink.className = 'modelLink';
 tfccNormalLink.href = 'wrist-tfcc-normal.html';
 tfccNormalLink.textContent = 'ТФХК · нормальная анатомия в трёх плоскостях →';
-legacyPicker.after(tfccNormalLink,chooser,jumps);
+const drujLink = document.createElement('a');
+drujLink.className = 'modelLink';
+drujLink.href = 'wrist-druj.html';
+drujLink.textContent = 'ДЛЛС · конгруэнтность, стабилизаторы и патология →';
+legacyPicker.after(tfccNormalLink,drujLink,chooser,jumps);
 const groupItems = new Map(groups.map(([id,,items]) => [id,items]));
 for (const [id,label] of groups) select.add(new Option(label,id));
 

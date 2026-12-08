@@ -968,6 +968,14 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
+        "title": "Дистальный лучелоктевой сустав (ДЛЛС)",
+        "description": "Конгруэнтность, TFCC, ECU, ротация, артроз и синовит",
+        "url": "wrist-druj.html",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/wrist-mode-ligaments.webp",
+        "contentKind": "clinical"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк · реконверсия · перелом · замещение · CSI / DWI",
         "url": "bone-marrow.html?from=wrist",

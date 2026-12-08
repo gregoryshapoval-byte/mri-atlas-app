@@ -3199,7 +3199,8 @@
     "wrist-comparisons/joseph-fig2b.jpg",
     "wrist-comparisons/joseph-fig3a.jpg",
     "wrist-comparisons/joseph-fig3b.jpg",
-    "wrist-comparisons/reghunath-fig6.jpg"
+    "wrist-comparisons/reghunath-fig6.jpg",
+    "wrist-druj.html"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
