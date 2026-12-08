@@ -201,7 +201,11 @@ const caseLabel = document.createElement('label');
 caseLabel.htmlFor = choices.id;
 caseLabel.textContent = 'Пример';
 chooser.append(groupLabel, select, caseLabel, choices);
-legacyPicker.after(chooser,jumps);
+const tfccNormalLink = document.createElement('a');
+tfccNormalLink.className = 'modelLink';
+tfccNormalLink.href = 'wrist-tfcc-normal.html';
+tfccNormalLink.textContent = 'ТФХК · нормальная анатомия в трёх плоскостях →';
+legacyPicker.after(tfccNormalLink,chooser,jumps);
 const groupItems = new Map(groups.map(([id,,items]) => [id,items]));
 for (const [id,label] of groups) select.add(new Option(label,id));
 

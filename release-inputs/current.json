@@ -3184,7 +3184,8 @@
     "shoulder-ac-review/oa-ax.webp",
     "shoulder-ac-review/septic-1.webp",
     "shoulder-ac-review/septic-2.webp",
-    "shoulder-ac-review/septic-3.webp"
+    "shoulder-ac-review/septic-3.webp",
+    "wrist-tfcc-normal.html"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
