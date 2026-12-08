@@ -1,0 +1,23 @@
+import fs from 'node:fs';import path from 'node:path';import http from 'node:http';import assert from 'node:assert/strict';import {createRequire} from 'node:module';
+const {chromium}=createRequire(import.meta.url)('playwright'),root=path.resolve('build/runtime-assets');
+const mime={'.js':'text/javascript','.css':'text/css','.html':'text/html','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.json':'application/json'};
+const server=http.createServer((req,res)=>{try{const f=path.join(root,new URL(req.url,'http://local').pathname);res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.end(fs.readFileSync(f))}catch{res.statusCode=404;res.end()}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/chromium',args:['--no-sandbox','--disable-gpu']});
+const {topics}=await import(path.join(root,'female-post-stage13.js'));
+try{for(const width of [320,393,852]){
+ const page=await browser.newPage({viewport:{width,height:852}}),errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(10000);
+ await page.goto(base+'/female-post-treatment.html',{waitUntil:'load'});
+ const host=page.locator('#post-gallery'),picker=host.getByLabel('Клинический пример',{exact:true});await picker.waitFor();let count=0;
+ for(const t of topics){await picker.selectOption(t.id);const view=host.locator('article > .ec8-viewer');if(!t.panels.length){assert.match(await host.locator('article').first().innerText(),/Отдельный подтверждённый/);continue;}
+ const stage=view.locator('.ec8-stage'),first=await stage.boundingBox();assert(first&&first.height>=200);
+ for(let i=0;i<t.panels.length;i++){await view.locator('.ec8-choices button').nth(i).click();const img=stage.locator('img');await img.evaluate(im=>im.decode());const b=await stage.boundingBox(),r=await stage.locator('.ec8-image-box').boundingBox();assert(Math.abs(b.height-first.height)<1);assert(r.x>=b.x-.6&&r.y>=b.y-.6&&r.x+r.width<=b.x+b.width+.6&&r.y+r.height<=b.y+b.height+.6);assert.equal(await view.getAttribute('data-frame'),String(i));await view.getByRole('button',{name:'Весь кадр',exact:true}).click();await img.evaluate(im=>im.decode());const whole=await stage.locator('.ec8-image-box').boundingBox();assert(whole.x>=b.x-.6&&whole.y>=b.y-.6&&whole.x+whole.width<=b.x+b.width+.6&&whole.y+whole.height<=b.y+b.height+.6);await view.getByRole('button',{name:'Прицельно',exact:true}).click();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);count++;}
+ }
+ await picker.selectOption('complete');await host.locator('article > .ec8-viewer .ec8-choices button').nth(2).click();
+ for(const plane of ['AX','SAG','COR']){await host.getByRole('link',{name:'Норма · '+plane,exact:true}).click();await page.waitForFunction(()=>document.querySelector('.viewerTop .viewerBack')?.textContent.includes('МР-примеру'));await page.locator('.viewerTop .viewerBack').click();await host.locator('article > .ec8-viewer[data-frame="2"]').waitFor();assert.equal(await picker.inputValue(),'complete');}
+ const compare=host.locator('.post-compare');await compare.locator('summary').click();assert.equal(await compare.locator('.ec8-stage img').count(),2);for(const im of await compare.locator('img').all())await im.evaluate(x=>x.decode());assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+ await host.locator('article > .ec8-viewer').getByRole('button',{name:'Оригинал',exact:true}).click();assert(await host.locator('dialog').evaluate(d=>d.open));await host.locator('dialog img').evaluate(im=>im.decode());await host.getByRole('button',{name:'Закрыть оригинал'}).click();
+ await host.getByLabel('Группа',{exact:true}).selectOption('Рецидив');assert.equal(await picker.locator('option').count(),6);await host.getByLabel('Группа',{exact:true}).selectOption('Все');await host.getByLabel('Поиск',{exact:true}).fill('проктит');assert.equal(await picker.inputValue(),'proctitis');
+ const map=page.locator('#post-map');await map.getByLabel('Клиническая задача',{exact:true}).selectOption('Оценка ответа после ХЛТ');await map.locator('select').nth(1).selectOption('Изменение');await map.getByRole('button',{name:'Сформировать черновик'}).click();assert.match(await map.getByLabel('Структурированный черновик').inputValue(),/Оценка ответа после ХЛТ[\s\S]*Изменение/);
+ assert.deepEqual(errors,[]);console.log('PASS',width,count,'positions, full-frame, return, comparison, search and note');await page.close();
+}}finally{await browser.close();server.close();}

@@ -1,0 +1,9 @@
+#post-gallery,#post-map{min-width:0;max-width:100%}
+#post-gallery input,#post-gallery select,#post-map input,#post-map select,#post-map textarea{font:inherit;color:inherit;background:#101b25;border:1px solid #456077;border-radius:.5rem;padding:.55rem;box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+#post-gallery label,#post-map label{display:grid;gap:.25rem}
+#post-gallery article{min-width:0;overflow-wrap:anywhere}
+.post-compare .ec8-stage{--stage-height:clamp(190px,48vw,330px)}
+.post-compare .ec8-caption{min-height:0}
+.post-compare .ec8-controls,.post-compare .ec8-choices{font-size:.85rem}
+#post-map textarea{margin:.6rem 0}
+#post-map output{display:block}

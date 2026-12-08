@@ -142,6 +142,8 @@ export function setupFemalePelvisProfiles(series, annotations, jumpTo, getPanels
   host.querySelector('.pelvisStructureOpen').onclick=()=>{host.close();renderGuide();guide.showModal();};
   document.querySelector('#pelvisProfileOpen').onclick=()=>{update();host.showModal();};
   const params=new URLSearchParams(location.search);
+  const returnPost=params.get('returnPost');
+  if(returnPost&&/^[a-z0-9-]{1,60}$/.test(returnPost)){const a=document.querySelector('.viewerTop .viewerBack');if(a){const f=/^\d{1,2}$/.test(params.get('returnFrame')||'')?params.get('returnFrame'):'0';a.href='female-post-treatment.html?'+new URLSearchParams({postCase:returnPost,frame:f,pelvisOrigin:'female'});a.textContent='‹ К МР-примеру';}}
   const returnFloorCase=params.get('returnFloorCase'),returnFloorKind=params.get('returnFloorKind');
   if(returnFloorCase&&/^[a-z0-9-]{1,60}$/.test(returnFloorCase)&&['floor','fist','anal'].includes(returnFloorKind)){
    const a=document.querySelector('.viewerTop .viewerBack'),f=/^\d{1,2}$/.test(params.get('returnFrame')||'')?params.get('returnFrame'):'0';

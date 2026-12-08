@@ -17,7 +17,7 @@ for(const width of [320,393,852]){
  const open=async u=>{await page.goto(base+'/'+u,{waitUntil:'load'})};
  await open('region.html?area=female-pelvis');
  const links=page.locator('a.brainRow');await links.first().waitFor();
- assert.equal(await links.count(),27);
+ assert.equal(await links.count(),28);
  const urls=await links.evaluateAll(a=>a.map(x=>x.getAttribute('href')));
  assert(urls.every(u=>u.includes('pelvisOrigin=female')));
  assert.equal(await page.locator('#cards > details').count(),8);
@@ -32,8 +32,8 @@ for(const width of [320,393,852]){
  await page.locator('header a[href="region.html?area=female-pelvis"]').waitFor();
  await open('female-pelvis-mri.html');await page.locator('.panel canvas.anatomyScene').waitFor({state:'attached'});
  await page.locator('#pelvisProfileOpen').click();await page.locator('#pelvisProfiles[open]').waitFor();
- assert.equal(await page.locator('[data-profile]').count(),14);
- await page.locator('[data-profile=uterus]').click();await page.locator('[data-profile=nerves]').click();assert.equal(await page.locator('[data-profile][aria-pressed=true]').count(),2);
+ assert.equal(await page.locator('#pelvisProfiles [data-profile]').count(),14);
+ await page.locator('#pelvisProfiles [data-profile=uterus]').click();await page.locator('#pelvisProfiles [data-profile=nerves]').click();assert.equal(await page.locator('#pelvisProfiles [data-profile][aria-pressed=true]').count(),2);
  await page.locator('.pelvisStructureOpen').click();await page.locator('#pelvisStructureDialog[open]').waitFor();
  await page.locator('#pelvisStructureDialog input').fill('эндометрий');
  const row=page.locator('.pelvisStructureResults article').first();await row.locator('button').filter({hasText:'T2 SAG'}).click();
@@ -41,7 +41,7 @@ for(const width of [320,393,852]){
  await page.locator('.zoomBar button').filter({hasText:'Весь кадр'}).click();
  await page.locator('.labelModes [data-mode=points]').click();assert.equal(await page.locator('.labelModes [data-mode=points]').getAttribute('aria-pressed'),'true');
  await page.locator('.labelModes [data-mode=pointsPlain]').click();assert.equal(await page.locator('.labelModes [data-mode=pointsPlain]').getAttribute('aria-pressed'),'true');
- await page.locator('#pelvisProfileOpen').click();await page.locator('.pelvisProfileClear').click();assert.equal(await page.locator('[data-profile][aria-pressed=true]').count(),0);
+ await page.locator('#pelvisProfileOpen').click();await page.locator('.pelvisProfileClear').click();assert.equal(await page.locator('#pelvisProfiles [data-profile][aria-pressed=true]').count(),0);
  await page.locator('#pelvisProfiles form button').click();
  let count=0;
  for(const s of series){await page.locator('.panel .panelHead select').selectOption(s.id);

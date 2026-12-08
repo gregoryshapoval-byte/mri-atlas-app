@@ -9,7 +9,7 @@ export const femalePelvisGroups=[
  {title:'Миометрий и аномалии развития',icon:'uterus',description:'Аденомиоз, миомы, аномалии матки и влагалища',urls:['adenomyosis.html','fibroids.html','mullerian-anomalies.html']},
  {title:'Влагалище, тазовое дно и промежность',icon:'floor',description:'Кисты, опухоли вульвы и влагалища, пролапс, сфинктеры и ЭКХ',urls:['female-pelvis-clinical.html#cysts','pelvic-prolapse.html','perianal-mri.html','pilonidal-sinus.html?from=pelvis']},
  {title:'Свищи',icon:'fistula-model',description:'Учебный ход, реальные МРТ и влагалищные свищи',urls:['perianal-mri.html?fistula=parks-1','perianal-cases.html#cases','perianal-cases.html#vaginal']},
- {title:'После лечения',icon:'fistula-followup',description:'Действующие разделы контроля свищей и прямой кишки',urls:['perianal-cases.html#followup','rectal-post-treatment.html']},
+ {title:'После лечения',icon:'fistula-followup',description:'Гинекология: ответ, рецидив и осложнения · общие разделы контроля',urls:['female-post-treatment.html','perianal-cases.html#followup','rectal-post-treatment.html']},
  {title:'Мочевой пузырь и уретра',icon:'urinary-group',description:'Анатомия и VI-RADS',urls:['bladder-urethra.html','virads.html']},
  {title:'Прямая кишка и пространства таза',icon:'spaces-group',description:'Стадирование, фасции и пресакральная область',urls:['rectal-cancer.html','peritoneum-spaces.html','presacral-masses.html']},
  {title:'Кости и крестцово-подвздошные суставы',icon:'bone-group',description:'Сакроилиит, костный мозг, очаги и переломы',urls:['sacroiliitis.html?from=pelvis','bone-marrow.html?from=pelvis','bone-lesions.html?from=pelvis','pelvis-stress.html']},
@@ -36,13 +36,13 @@ export const femalePelvisSectionIcons=new Map([
  ['cervical-cancer.html','cervix'],['endometrial-cancer.html','endometrium'],['adenomyosis.html','adenomyosis'],['fibroids.html','fibroid'],['mullerian-anomalies.html','anomaly'],
  ['female-pelvis-clinical.html#cysts','cyst'],['pelvic-prolapse.html','floor'],['perianal-mri.html','perianal-anatomy'],['pilonidal-sinus.html?from=pelvis','pilonidal'],
  ['perianal-mri.html?fistula=parks-1','fistula-model'],['perianal-cases.html#cases','fistula-cases'],['perianal-cases.html#vaginal','vaginal'],['perianal-cases.html#followup','fistula-followup'],
- ['rectal-post-treatment.html','rectum-followup'],['bladder-urethra.html','bladder'],['virads.html','virads'],['rectal-cancer.html','rectum-primary'],['peritoneum-spaces.html','fascia'],['presacral-masses.html','presacral'],
+ ['female-post-treatment.html','fistula-followup'],['rectal-post-treatment.html','rectum-followup'],['bladder-urethra.html','bladder'],['virads.html','virads'],['rectal-cancer.html','rectum-primary'],['peritoneum-spaces.html','fascia'],['presacral-masses.html','presacral'],
  ['sacroiliitis.html?from=pelvis','sacroiliitis'],['bone-marrow.html?from=pelvis','marrow'],['bone-lesions.html?from=pelvis','lesion'],['pelvis-stress.html','stress']
 ]);
 const femalePages = new Set([
   'female-pelvis-mri.html', 'orads-mri.html', 'endometriosis.html', 'adenomyosis.html',
   'fibroids.html', 'fibroids-model.html', 'mullerian-anomalies.html',
-  'cervical-cancer.html', 'endometrial-cancer.html', 'pelvic-prolapse.html', 'female-pelvis-clinical.html',
+  'cervical-cancer.html', 'endometrial-cancer.html', 'female-post-treatment.html', 'pelvic-prolapse.html', 'female-pelvis-clinical.html',
 ]);
 const sharedPages = new Set(femalePelvisGroups.flatMap(group => group.urls).map(url => url.split(/[?#]/)[0]));
 sharedPages.add('perianal-cases.html');

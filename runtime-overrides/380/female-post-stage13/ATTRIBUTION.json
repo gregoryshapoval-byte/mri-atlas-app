@@ -1,0 +1,122 @@
+[
+  {
+    "file": "female-post-stage13/mic1.png",
+    "authors": "Miccò et al., 2022",
+    "doi": "10.3390/jpm12050755",
+    "figure": 1,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "b6b1ab4d146aac5e3b5ef59b7197012de9ba1dd6d6739361e4333e8e0e971f34",
+    "note": ""
+  },
+  {
+    "file": "female-post-stage13/mic3.png",
+    "authors": "Miccò et al., 2022",
+    "doi": "10.3390/jpm12050755",
+    "figure": 3,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "bdc8bb834e1b71b41e68d6f211b9c784ac8a42f4d506f4d6552e6bcf48a45930",
+    "note": ""
+  },
+  {
+    "file": "female-post-stage13/mic4.png",
+    "authors": "Miccò et al., 2022",
+    "doi": "10.3390/jpm12050755",
+    "figure": 4,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "4bcbb49c2e2666bc7ff80a94677c69edfe02bf4c789c3e601181628d6f7c6f72",
+    "note": ""
+  },
+  {
+    "file": "female-post-stage13/mic5.png",
+    "authors": "Miccò et al., 2022",
+    "doi": "10.3390/jpm12050755",
+    "figure": 5,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "604e4974d4e03b181832e24a6c02cba28ba43f7471d69f62990b12b993d86fa2",
+    "note": ""
+  },
+  {
+    "file": "female-post-stage13/mic6.png",
+    "authors": "Miccò et al., 2022",
+    "doi": "10.3390/jpm12050755",
+    "figure": 6,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "15398f6b9308a63ae535adcc3d20e8f0fac59a37bfc8150c651b9c60a412c49e",
+    "note": ""
+  },
+  {
+    "file": "female-post-stage13/ton1.png",
+    "authors": "Tonolini, 2018",
+    "doi": "10.1007/s13244-018-0610-9",
+    "figure": 1,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "8d0e91311c3a70cf599b3433c5fb227c44cc8232a6056cf32f0eae6427845e38",
+    "note": "частично воспроизведено из EuroRAD 15268 (Tonolini)"
+  },
+  {
+    "file": "female-post-stage13/ton2.png",
+    "authors": "Tonolini, 2018",
+    "doi": "10.1007/s13244-018-0610-9",
+    "figure": 2,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "59791bc62174a01ada06a987a48ec99886180e965024533f30086833049789cc",
+    "note": "частично воспроизведено из EuroRAD 15268 (Tonolini)"
+  },
+  {
+    "file": "female-post-stage13/ton3.png",
+    "authors": "Tonolini, 2018",
+    "doi": "10.1007/s13244-018-0610-9",
+    "figure": 3,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "d106646321ba23214733aac5283332aa9dc02be8854aa4ae07a6212ef5bb807e",
+    "note": "частично воспроизведено из EuroRAD 15268 (Tonolini)"
+  },
+  {
+    "file": "female-post-stage13/ton4.png",
+    "authors": "Tonolini, 2018",
+    "doi": "10.1007/s13244-018-0610-9",
+    "figure": 4,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "df3bfb262fe510bdb5a9c41193e2599b08ad241afa7bfd985abd18d5eca3e166",
+    "note": ""
+  },
+  {
+    "file": "female-post-stage13/ton6.png",
+    "authors": "Tonolini, 2018",
+    "doi": "10.1007/s13244-018-0610-9",
+    "figure": 6,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "1d0afd00e6de88b3d50345d4543ffaccf15e4e4690f8cd1e1cfe1eae95e706b5",
+    "note": "частично воспроизведено из EuroRAD 15268 (Tonolini)"
+  },
+  {
+    "file": "female-post-stage13/zh2.jpg",
+    "authors": "Zhong et al., 2022",
+    "doi": "10.1186/s12905-022-01758-2",
+    "figure": 2,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "b8ae5dbcb53a758e892b20d62674897f4e29640f41ab05daa09f430cfbbcfdf1",
+    "note": ""
+  },
+  {
+    "file": "female-post-stage13/zh3.jpg",
+    "authors": "Zhong et al., 2022",
+    "doi": "10.1186/s12905-022-01758-2",
+    "figure": 3,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "371137114c07b85b884220a48a6ea4d0780cb4dda1481f22c8b3ee2b3793ce8b",
+    "note": ""
+  }
+]

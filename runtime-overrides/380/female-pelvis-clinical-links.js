@@ -14,11 +14,12 @@ const entry=sections[route];
 if(entry){
   const main=document.querySelector('main')||document.body;
   const anchor=document.createElement('a');
-  anchor.href='female-pelvis-clinical.html#'+entry[0];
+  anchor.href=route==='cervical-cancer.html'?'female-post-treatment.html': 'female-pelvis-clinical.html#'+entry[0];
   anchor.textContent=entry[1];
   const container=document.createElement('p');
   container.className='femalePelvisRelated';
   container.append(anchor);
+  if(route==='cervical-cancer.html'){const old=document.createElement('a');old.href='female-pelvis-clinical.html#cervix';old.textContent='Прежняя галерея после ХЛТ';container.append(' · ',old);}
   const first=main.querySelector('h1');
   if(first)first.after(container);
   else main.prepend(container);

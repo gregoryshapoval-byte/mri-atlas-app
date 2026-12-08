@@ -1573,6 +1573,14 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
+        "title": "Гинекология · после лечения и осложнения",
+        "description": "Культя · ХЛТ · рецидив · послеоперационные и лучевые осложнения",
+        "url": "female-post-treatment.html",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/female-pelvis-mri.webp",
+        "contentKind": "clinical"
+      },
+      {
         "title": "Прямая кишка · после лечения",
         "description": "Реальные МРТ · постлучевые и послеоперационные изменения · рецидив · mrTRG",
         "url": "rectal-post-treatment.html",
