@@ -3213,7 +3213,11 @@
     "wrist-tendon-landmarks.js",
     "wrist-nerve-atlas.html",
     "wrist-nerve-atlas-data.js",
-    "wrist-nerve-atlas.js"
+    "wrist-nerve-atlas.js",
+    "wrist-menu.js",
+    "wrist-navigation-data.js",
+    "wrist-navigator.html",
+    "wrist-navigator.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

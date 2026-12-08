@@ -5,7 +5,7 @@ document.querySelector('[data-app-version]').textContent = APP_VERSION;
 const selectedCase = new URLSearchParams(location.search).get('wristCase');
 if (/^[a-z][a-z0-9-]*$/.test(selectedCase ?? '')) {
   const back = document.querySelector('.viewerBack, header a[href="region.html?area=wrist"]');
-  const href = 'wrist-clinical.html#' + selectedCase;
+  const href = 'wrist-clinical.html' + (new URLSearchParams(location.search).has('fromWristNavigator')?'?fromWristNavigator=1':'') + '#' + selectedCase;
   back.href = href;
   const clinical = document.querySelector('.quickLinks a[href="wrist-clinical.html"]');
   if (clinical) {

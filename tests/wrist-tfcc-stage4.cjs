@@ -23,7 +23,7 @@ const url=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
   assert.ok(fs.existsSync(path.join(media,p.name)),p.name);
  }
  const menu=text('wrist-clinical-menu.js');assert.match(menu,/mountTfccGallery\(photos,examples,photoIds,item.id/);assert.match(menu,/photos.classList.remove\('tfcc-gallery'\)/);
- assert.match(menu,/id:'peripheral-markers'/);assert.match(text('wrist-comparisons.js'),/Object.entries\(tfccStage4Patches\)/);
+ assert.match(text('wrist-navigation-data.js'),/id:'peripheral-markers'/);assert.match(text('wrist-comparisons.js'),/Object.entries\(tfccStage4Patches\)/);
  class Node{
   constructor(tag){this.tag=tag;this.children=[];this.attrs={};this.classList={add:()=>{}};this.hidden=false;this.textContent='';this.disabled=false;}
   setAttribute(k,v){this.attrs[k]=String(v)}

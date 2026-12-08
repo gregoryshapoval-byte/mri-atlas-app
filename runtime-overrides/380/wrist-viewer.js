@@ -6,6 +6,8 @@ export function configureWristViewer(data) {
   addWristLigamentReview(data);
   russianLigamentNames(data);
   data.wristLandmarks = wristLandmarks;
+  data.wristProfileModes = true;
+  data.masksInPoints = true;
   data.infoCategories = ['bones','cartilage','ligaments','nerves','arteries','veins','muscles','organs'];
   data.infoCategoryNames = {veins:'Вены',organs:'Мягкие ткани'};
   data.displayNames = {...data.displayNames, 2404:'Влагалище сухожилия разгибателя мизинца'};
@@ -34,12 +36,13 @@ export function selectWristLandmark(layer, key) {
   if (!Object.hasOwn(wristLandmarks,key) || !layer.data.wristLandmarks || viewer.series.group!=='multiplanar') return;
   const landmark = wristLandmarks[key];
   const series = layer.data.seriesIndex.find(row=>row.id===landmark.series);
+  if (!series) return;
   const index = series.frames.findIndex(frame=>frame.sourceFrame===landmark.frame);
   if (index<0) return;
   layer.wristLandmark = key;
   layer.selected = null;
   layer.labelPage = 0;
-  layer.on = layer.names = layer.markers = true;
+  if (!layer.on) layer.on = layer.markers = true;
   if (viewer.series!==series) {
     viewer.select.value = series.id;
     viewer.select.onchange();
@@ -62,7 +65,7 @@ export function mountWristLandmarks(layer) {
   if (layer.v.series.group!=='multiplanar') return;
   const guide = document.createElement('label');
   guide.className = 'wrist-guide';
-  guide.append(document.createTextNode('Контрольный срез'));
+  guide.append(document.createTextNode('Контрольный срез · три плоскости'));
   const select = document.createElement('select');
   select.append(new Option('Выберите ориентир',''));
   const groups = new Map();

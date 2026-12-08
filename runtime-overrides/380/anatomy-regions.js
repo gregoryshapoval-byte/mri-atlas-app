@@ -944,19 +944,91 @@ export const regions=[
     "image": "menu-art/wrist.webp",
     "items": [
       {
-        "title": "МРТ кисти",
-        "description": "280 изображений · три плоскости",
-        "url": "hand-mri.html",
-        "type": "МРТ",
-        "thumb": "menu-thumbs/hand-mri.webp",
-        "contentKind": "mri"
-      },
-      {
         "title": "Нормальная МР-анатомия запястья",
         "description": "T1 и протонная плотность с подавлением жира · три плоскости и готовые 3D-ракурсы",
         "url": "wrist-mri.html",
         "type": "МРТ",
         "thumb": "menu-thumbs/wrist-mri.webp",
+        "contentKind": "mri"
+      },
+      {
+        "title": "Диагностический навигатор",
+        "description": "Поиск по существующим клиническим примерам и профильным модулям",
+        "url": "wrist-navigator.html",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/wrist-mode-ligaments.webp",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "ТФХК · нормальная анатомия",
+        "description": "Диск, прикрепления и связки",
+        "url": "wrist-tfcc-normal.html",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/wrist-mode-ligaments.webp",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "ТФХК · повреждения",
+        "description": "Классификация Palmer и МР-примеры",
+        "url": "wrist-clinical.html#central",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/wrist-mode-ligaments.webp",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Кости и травмы",
+        "description": "Переломы, несращение, остеонекроз",
+        "url": "wrist-clinical.html#scaphoid-occult",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/wrist-mode-ligaments.webp",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Хрящ и артроз",
+        "description": "Хондропатия, импакция, артроз",
+        "url": "wrist-clinical.html#wrist-cartilage",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/wrist-mode-ligaments.webp",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Образования",
+        "description": "Ганглии запястья",
+        "url": "wrist-clinical.html#dorsal-ganglion",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/wrist-mode-ligaments.webp",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Послеоперационные изменения",
+        "description": "Туннельные невропатии после лечения; другие примеры — этап 13",
+        "url": "wrist-navigator.html#postop",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/wrist-mode-ligaments.webp",
+        "contentKind": "reference"
+      },
+      {
+        "title": "Протокол и описание",
+        "description": "GE 1,5 Т, чек-лист и шаблоны",
+        "url": "wrist-clinical.html#report",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/wrist-mode-ligaments.webp",
+        "contentKind": "reference"
+      },
+      {
+        "title": "Нервы кисти · справочник",
+        "description": "Прежний раздел, сохранён для совместимости",
+        "url": "wrist-nerves.html",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "menu-thumbs/wrist-mode-ligaments.webp",
+        "contentKind": "reference"
+      },
+      {
+        "title": "МРТ кисти",
+        "description": "280 изображений · три плоскости",
+        "url": "hand-mri.html",
+        "type": "МРТ",
+        "thumb": "menu-thumbs/hand-mri.webp",
         "contentKind": "mri"
       },
       {
