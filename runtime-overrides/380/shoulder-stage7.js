@@ -12,8 +12,8 @@ let active=cases[0],index=0,compare=false, rockIndex=0;
 let hash=location.hash.slice(1);try{hash=decodeURIComponent(hash)}catch{}
 const params=new URLSearchParams(location.search);const requested=params.get('case')||aliases[hash]||hash;const initialGroup=params.get('group');
 let saved=null;try{saved=JSON.parse(sessionStorage.getItem('shoulder-stage7')||'null')}catch{}
-active=cases.find(c=>c.id===requested)||cases.find(c=>c.id===saved?.id&&(!initialGroup||c.group===initialGroup))||cases.find(c=>c.group===initialGroup)||active;index=active.id===saved?.id?Math.min(Math.max(0,Math.trunc(Number(saved.index)||0)),active.frames.length-1):0;compare=Boolean(saved?.compare);rockIndex=active.id===saved?.id?Math.min(5,Math.max(0,Number(saved.rockIndex)||0)):0;
-if(new URLSearchParams(location.search).has('frame'))index=Math.max(0,Math.min(active.frames.length-1,Math.trunc(Number(new URLSearchParams(location.search).get('frame'))||0)));
+active=cases.find(c=>c.id===requested)||cases.find(c=>c.id===saved?.id&&(!initialGroup||c.group===initialGroup))||cases.find(c=>c.group===initialGroup)||active;index=active.id===saved?.id?Math.min(Math.max(0,Math.trunc(Number(saved.index)||0)),Math.max(0,active.frames.length-1)):0;compare=Boolean(saved?.compare);rockIndex=active.id===saved?.id?Math.min(5,Math.max(0,Number(saved.rockIndex)||0)):0;
+if(new URLSearchParams(location.search).has('frame'))index=Math.max(0,Math.min(Math.max(0,active.frames.length-1),Math.trunc(Number(new URLSearchParams(location.search).get('frame'))||0)));
 function save(){try{sessionStorage.setItem('shoulder-stage7',JSON.stringify({id:active.id,index,compare,rockIndex}))}catch{}}
 function choose(c){active=c;index=0;rockIndex=0;render();save()}
 function photo(f,label){const fig=node('figure',null,'imagebox'), b=button('',()=>{const d=$('zoom');d.querySelector('img').src=f.src;d.querySelector('img').alt=label;d.showModal()});b.setAttribute('aria-label','Увеличить: '+label);const img=node('img');img.src=f.src;img.alt=label;if(f.structure&&label.includes("другой пациент"))img.dataset.focusStructure=String(f.structure);b.append(img);fig.append(b,node('figcaption',label));return fig}
@@ -22,6 +22,7 @@ function render(){
  $('choices').replaceChildren(...cases.filter(c=>c.group===active.group).map(c=>button(c.title,()=>choose(c),c===active)));
  const f=active.frames[index],v=$('viewer');v.replaceChildren(node('h2',active.title),node('p',active.visibility,'method'));
  v.append(node('p','Отдельные наблюдения, не динамика одного пациента, если не указано иное.','muted'));
+ if(f){
  const images=node('div',null,'images'+(compare&&f.normal&&f.normal.src!==f.src?' compare':''));
  images.append(photo(f,f.caption));if(compare&&f.normal&&f.normal.src!==f.src)images.append(photo(f.normal,'Норма · другой пациент, близкий уровень · '+f.normal.caption+' · '+f.normal.source));
  v.append(images);
@@ -30,6 +31,11 @@ function render(){
  const toggle=button(compare&&f.normal&&f.normal.src!==f.src?'Скрыть норму':'Сравнить с нормой',()=>{compare=!compare;render();save()},compare);toggle.disabled=!f.normal||f.normal.src===f.src;nav.append(toggle);v.append(nav);
  v.append(node('p',f.source,'muted'));if(f.url)v.append(link('Источник →',f.url));if(f.licenseUrl)v.append(link('Лицензия',f.licenseUrl));
  if(f.normal){const p=node('p');p.append(link('Открыть норму в той же плоскости с точками →',normalUrl(f.normal)));v.append(p)}
+ }else{
+  v.append(node('p','Подтверждённого патологического МР-кадра именно АКС в этой карточке пока нет. Ниже учебная схема и критерии; изображения нормы не являются примером артрита.','notice'));
+  if(active.reference)v.append(link('Клинический обзор и опубликованные изображения →',active.reference));
+ }
+ if(active.group==='ac')v.append(link('Дифференциальная диагностика: остеолиз / артроз / артрит →','shoulder-ac-joint.html#ac-differential'));
  if(active.normals.length){const controls=node('div',null,'controls');for(const n of active.normals){controls.append(link(n.caption+' →',normalUrl(n)))} v.append(node('h3','Контрольные срезы с точками'),controls)}
  const diagram=$('diagram');diagram.replaceChildren(node('h2','Учебная схема · локализация'));if(active.scheme==='rockwood'){
    const nav=node('div',null,'controls');

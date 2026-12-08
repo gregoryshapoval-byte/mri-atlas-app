@@ -42,9 +42,11 @@ export const patterns=[
  p('posterior-stability','Задняя нестабильность / обратный Bankart','posterior reverse glenoid','Проверить заднюю губу, переднемедиальную головку и задний костный край; не путать с нормальной бороздой.',[bone('reverse','Обратный Hill–Sachs','shoulder-followup-mri/posterior-1.png','Аксиальная МРТ · переднемедиальная импрессия','Источник и подпись в клиническом просмотре'),ref('labrum','reverse-bankart'),ref('labrum','polpsa-example')]),
  p('hagl','Отрыв нижней суставно-плечевой связки (HAGL/GAGL)','capsule anterior','Оценить непрерывность нижней капсулы и место прикрепления; J-образный заворот сам по себе неспецифичен.',[ref('labrum','hagl','МР-артрография',true,1),ref('labrum','gagl-example')]),
  p('ac-trauma','Травма акромиально-ключичного сочленения (АКС)','ac marrow','Проверить акромиально-ключичные и клювовидно-ключичные связки; степень Rockwood сопоставлять с рентгенографией и клинической стабильностью.',[ref('joint','ac-tear'),ref('joint','cc-tear')]),
- p('ac-osteo','Дистальный остеолиз ключицы или артроз АКС','ac marrow cartilage','При остеолизе ищите резорбцию дистального контура; при артрозе — остеофиты и сужение щели.',[ref('joint','osteo'),ref('joint','oa')]),
+ p('ac-osteo','Дистальный остеолиз ключицы или артроз АКС','ac marrow cartilage','При остеолизе резорбция и отёк несоразмерны остеофитам; при артрозе преобладают остеофиты и сужение щели. Вовлечение акромиона не исключает остеолиз.',[ref('joint','osteo'),ref('joint','oa')]),
  p('capsulitis','Адгезивный капсулит','thick interval capsule','Оценить аксиллярную капсулу и ротаторный интервал; диагноз сопоставить с ограничением пассивной наружной ротации.',[ref('joint','axillary'),ref('joint','interval')]),
  p('fracture','Перелом / скрытый перелом','marrow line glenoid','Искать низкосигнальную линию на T1 и кортикальный дефект; КТ уточняет геометрию, при острой травме учитывайте рентгенографию.',[ref('other','fracture'),ref('other','bony','МРТ · пример сопутствующего повреждения',false)]),
+ p('ac-inflammatory','Воспалительный артрит АКС','ac synovium effusion marrow','При утолщении синовии и эрозиях оценить системную артропатию; отёк обеих поверхностей возможен и при DCO. При подозрении на инфекцию нужна срочная оценка.',[ref('joint','ac-inflammatory','Схема, критерии · норма'),ref('joint','osteo')]),
+ p('ac-septic','Септический артрит АКС — исключить срочно','ac collection synovium effusion marrow','При коллекции, периартикулярном отёке, остеомиелите или соответствующей клинике — срочная оценка и пункция/посев по показаниям; МРТ не исключает инфекцию.',[ref('joint','ac-septic'),ref('joint','ac-inflammatory','Схема, критерии · норма')],true),
  p('on','Остеонекроз / субхондральный перелом','line collapse marrow','Оценить форму субхондральной границы на T1, стабильность поверхности и коллапс; не ставить остеонекроз по отёку.',[ref('other','on'),ref('other','osteochondral','Нативная МРТ · субхондральный перелом',true,1)]),
  p('cartilage','Хондральный дефект / артроз','cartilage loose collapse','Раздельно оценить хрящ обеих поверхностей, субхондральную кость и остеофиты.',[ref('other','cartilage'),ref('other','oa')]),
  p('bodies','Свободные тела / синовиальный хондроматоз','loose effusion calc','Проверить завороты, количество тел и минерализацию; рентгенография или КТ уточняет кальцификацию.',[ref('other','loose')]),
@@ -68,6 +70,7 @@ export function match(selected){
  if(!chosen.size)return [];
  return patterns.map(p=>({...p,matched:p.signs.filter(s=>chosen.has(s))}))
  .filter(p=>p.matched.length&&(!p.signs.includes('postop')||chosen.has('postop')||chosen.has('metal')))
+ .filter(p=>!['ac-inflammatory','ac-septic'].includes(p.id)||chosen.has('ac'))
  .filter(p=>!p.priority||chosen.has('collection')||(chosen.has('synovium')&&(chosen.has('effusion')||chosen.has('marrow'))))
  .sort((a,b)=>Number(b.priority)-Number(a.priority)||b.matched.length-a.matched.length);
 }

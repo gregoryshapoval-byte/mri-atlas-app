@@ -1468,7 +1468,17 @@
     "cervical-cancer.html",
     "mullerian-anomalies.html",
     "pelvic-prolapse.html",
-    "pelvis-stress.html"
+    "pelvis-stress.html",
+    "shoulder-ac-review/dco-t1.webp",
+    "shoulder-ac-review/dco-stir.webp",
+    "shoulder-ac-review/dco-ax.webp",
+    "shoulder-ac-review/dco-ax-isolated.webp",
+    "shoulder-ac-review/oa-t1.webp",
+    "shoulder-ac-review/oa-stir.webp",
+    "shoulder-ac-review/oa-ax.webp",
+    "shoulder-ac-review/septic-1.webp",
+    "shoulder-ac-review/septic-2.webp",
+    "shoulder-ac-review/septic-3.webp"
   ],
   "generated": [
     "app-version-data.js",
@@ -3164,7 +3174,17 @@
     "female-pelvis-navigator.css",
     "female-pelvis-navigator-data.js",
     "female-pelvis-navigator-dimensions.js",
-    "female-pelvis-navigator-return.js"
+    "female-pelvis-navigator-return.js",
+    "shoulder-ac-review/dco-t1.webp",
+    "shoulder-ac-review/dco-stir.webp",
+    "shoulder-ac-review/dco-ax.webp",
+    "shoulder-ac-review/dco-ax-isolated.webp",
+    "shoulder-ac-review/oa-t1.webp",
+    "shoulder-ac-review/oa-stir.webp",
+    "shoulder-ac-review/oa-ax.webp",
+    "shoulder-ac-review/septic-1.webp",
+    "shoulder-ac-review/septic-2.webp",
+    "shoulder-ac-review/septic-3.webp"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

@@ -18,6 +18,12 @@ function ac(kind){
  if(kind==='cc-partial')s+=line('M225 104 L229 119',red,10,'3 6');
  s+=text(26,132,'Трапециевидная')+line('M135 129 L216 116',teal,1.4)+text(334,130,'Коническая','end')+line('M292 134 L264 120',gold,1.4);
  if(kind==='osteo')s+=line('M184 53 L185 75',red,8,'3 5')+text(175,217,'Резорбция дистальной ключицы','middle');
+ else if(kind==='ac-inflammatory'||kind==='ac-septic'){
+  s+='<ellipse cx="173" cy="64" rx="26" ry="30" fill="'+red+'" opacity=".35"/>'+line('M160 54 L161 72 M184 54 L185 72',red,7,'3 5');
+  s+=line('M151 42 Q173 22 195 42',red,5)+text(173,120,'Синовит / эрозии','middle');
+  if(kind==='ac-septic')s+='<ellipse cx="118" cy="88" rx="27" ry="11" fill="'+blue+'" stroke="'+red+'" stroke-width="3"/>'+text(180,217,'Коллекция / распространение','middle');
+  else s+=text(180,217,'Паннус и краевые эрозии','middle');
+ }
  else if(kind==='oa')s+='<path d="M183 76 L166 102 L203 79Z" fill="'+red+'"/>'+text(180,217,'Остеофит / ремоделирование','middle');
  else s+=text(180,217,cc?'КК-связки: раздельная оценка':'Капсульно-связочный комплекс','middle');
  return s;

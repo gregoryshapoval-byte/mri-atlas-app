@@ -13,7 +13,7 @@ const exists=f=>assert(fs.existsSync(path.join(base,f)),f);
 const shoulder=regions.find(r=>r.id==='shoulder');
 assert.equal(shoulder.items[0].url,'shoulder-navigator.html');
 for(const item of shoulder.items){exists(item.url.split(/[?#]/)[0]);exists(item.thumb)}
-assert.equal(allSigns.size,33);assert.equal(patterns.length,32);
+assert.equal(allSigns.size,33);assert.equal(patterns.length,34);
 assert.equal(new Set(patterns.map(x=>x.id)).size,patterns.length);
 assert.deepEqual(match([]),[]);assert.deepEqual(match(['invalid']),[]);
 for(const id of allSigns){assert(match([id]).length,id);assert(search.additions.some(x=>x.url==='shoulder-navigator.html?sign='+id))}
@@ -23,6 +23,9 @@ assert.equal(match(['infra','cyst','posterior'])[0].id,'distal');
 assert.equal(match(['postop','full','retract','signal'])[0].id,'postop-cuff');
 assert.equal(match(['collection','effusion','synovium'])[0].id,'septic');
 assert(!match(['marrow']).some(x=>x.id==='septic'));
+assert.equal(match(['ac','collection','effusion','synovium','marrow'])[0].id,'ac-septic');
+assert(match(['ac','synovium']).some(x=>x.id==='ac-inflammatory'));
+assert(!match(['synovium','collection']).some(x=>x.id==='ac-septic'));
 assert(!match(['full']).some(x=>x.id.startsWith('postop-')));
 const all=match([...allSigns]);assert.equal(all.length,patterns.length);
 const files=new Set(),routes=new Set();
