@@ -22,6 +22,10 @@ export function stage8CaseDestination(id,frame,origin='male'){
  return 'perianal-cases.html?'+p+'#cases';
 }
 export function stage8NormalLink(id,frame,plane,origin){
+ if(origin==='female'){
+  const levels={ax:['629-contraste_',21],sag:['630-contraste_',36],cor:['631-contraste_',65]},[series,n]=levels[plane]||levels.ax;
+  return 'female-pelvis-mri.html?'+new URLSearchParams({series,frame:n,profile:'rectum',structure:'2135',returnFloorKind:'anal',returnFloorCase:id,returnFrame:String(frame),pelvisOrigin:'female'});
+ }
  const levels={ax:['312-contraste_',37],sag:['313-contraste_',74],cor:['314-contraste_',197]},[series,n]=levels[plane]||levels.ax;
  const p=new URLSearchParams({series,frame:String(n),profile:'anal',returnPerianal:id,returnFrame:String(frame),returnOrigin:origin==='female'?'female':'male'});
  return 'male-pelvis-mri.html?'+p;

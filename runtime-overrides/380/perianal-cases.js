@@ -53,8 +53,7 @@ function renderCase(){
  root.replaceChildren();
  if(!c){root.append(make('p','По этому запросу нет иллюстраций. Измените поиск или выберите «Все».'));return;}
  const jumps=make('div',null,'fistula8-jumps'),normal=[];
- if(origin==='female'){const a=make('a','Норма · женский таз');a.href='female-pelvis-mri.html';jumps.append(a)}
- for(const [plane,label] of [['ax','AX'],['sag','SAG'],['cor','COR']]){const a=make('a','Норма (муж.) · '+label);normal.push([a,plane]);jumps.append(a);}
+ for(const [plane,label] of [['ax','AX'],['sag','SAG'],['cor','COR']]){const a=make('a',(origin==='female'?'Норма (жен.) · ':'Норма (муж.) · ')+label);normal.push([a,plane]);jumps.append(a);}
  const v=stablePerianalViewer(c,perianalLayout(c),{frame,onChange:i=>{frame=i;for(const [a,p] of normal)a.href=stage8NormalLink(c.id,i,p,origin);remember()}});
  frame=v.index;for(const [a,p] of normal)a.href=stage8NormalLink(c.id,frame,p,origin);
  root.append(make('h3',c.title),v.root,jumps);
@@ -62,7 +61,7 @@ function renderCase(){
  root.append(make('p',c.series,'caseMeta'),clinicalFrameSummary(c.id,c.finding));
  const anatomy = clinicalFistulaLinks[c.id];
  if(anatomy){
-  const a = make('a','Открыть контрольный срез анатомии →','caseFeature');
+  const a = make('a',origin==='female'?'Учебный контрольный срез (мужская норма) →':'Открыть контрольный срез анатомии →','caseFeature');
   a.href = anatomyCaseUrl(c.id);
   root.append(a,make('p',anatomy.landmark,'caseMeta'));
  }
