@@ -1,0 +1,73 @@
+{
+  "article": "Agostinho L et al. MRI for adenomyosis: a pictorial review. Insights Imaging 2017;8:549–556.",
+  "doi": "10.1007/s13244-017-0576-z",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Оригинальные PNG сохранены без изменений; виртуальные окна панелей и русские учебные подписи.",
+  "files": [
+    {
+      "file": "fig01.png",
+      "sha256": "b096571d6327c1188c8aceb4c4d3a937176bf0c95a958fa499ee0faa4f42f69d",
+      "figure": 1
+    },
+    {
+      "file": "fig02.png",
+      "sha256": "aa78c4427518cd450475b49fc8be5d1679377c2486f5089f20e9381e7527da68",
+      "figure": 2
+    },
+    {
+      "file": "fig03.png",
+      "sha256": "23ef2c32cf84d57b15e6afe4ae2df7137814770161ac6c6fcf7c6f4a3abc7c9e",
+      "figure": 3
+    },
+    {
+      "file": "fig04.png",
+      "sha256": "fc9fe91d5ab7aef61161d9b5d123e70e3339a61764b8836dbc7a889b02403933",
+      "figure": 4
+    },
+    {
+      "file": "fig06.png",
+      "sha256": "1d200af87b0827bc2f687e16515401485a95ae105530033ebfff08d0c3cfd19d",
+      "figure": 6
+    },
+    {
+      "file": "fig08.png",
+      "sha256": "edf939c855a5eda440e7adbe93919712b041fc52abd9db760e08bd6b6a9447c9",
+      "figure": 8
+    },
+    {
+      "file": "fig09.png",
+      "sha256": "11a3737df842a0902e59423bcaf3fedf6d0c87cfc4e3258a13ae1f65e549dc00",
+      "figure": 9
+    },
+    {
+      "file": "fig10.png",
+      "sha256": "5a6199be7a82bbc8f3b003fef9a9a59f012aba6613fc9d05dd4e05ecaf5ca9ab",
+      "figure": 10
+    },
+    {
+      "file": "fig11.png",
+      "sha256": "67413d501a12bed813b2b2c3b64db3813c72dafeebd21864ded197e32b3a64a7",
+      "figure": 11
+    },
+    {
+      "file": "fig12.png",
+      "sha256": "27cb26515a6ce8be564248da2326bd7261b170182323850d70bd9d20a22da934",
+      "figure": 12
+    },
+    {
+      "file": "fig13.png",
+      "sha256": "cc97107367d4818a92b39281d10212ac830992fd5a9cde4cf239d2d4b80dd392",
+      "figure": 13
+    },
+    {
+      "file": "fig14.png",
+      "sha256": "57715b98242cb3e1251ad6e0adc8baa184c50c47978fa47081de8ef6e568d54a",
+      "figure": 14
+    },
+    {
+      "file": "fig15.png",
+      "sha256": "f1a89a603ab550d7dac58e6476f981c2d6e5c2e95e3480636c63fc54696c7399",
+      "figure": 15
+    }
+  ]
+}

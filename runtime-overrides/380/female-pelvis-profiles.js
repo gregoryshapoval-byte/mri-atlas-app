@@ -142,6 +142,8 @@ export function setupFemalePelvisProfiles(series, annotations, jumpTo, getPanels
   host.querySelector('.pelvisStructureOpen').onclick=()=>{host.close();renderGuide();guide.showModal();};
   document.querySelector('#pelvisProfileOpen').onclick=()=>{update();host.showModal();};
   const params=new URLSearchParams(location.search);
+  const returnAdeno=params.get('returnAdeno');
+  if(returnAdeno&&/^[a-z0-9-]{1,60}$/.test(returnAdeno)){const a=document.querySelector('.viewerTop .viewerBack');if(a){a.href='adenomyosis.html?'+new URLSearchParams({caseAdeno:returnAdeno,frame:/^\d{1,2}$/.test(params.get('returnFrame')||'')?params.get('returnFrame'):'0',pelvisOrigin:'female'});a.textContent='‹ К МР-примеру';}}
   const returnEndo=params.get('returnEndo');
   if(returnEndo&&/^[a-z0-9-]{1,60}$/.test(returnEndo)){const a=document.querySelector('.viewerTop .viewerBack');if(a){a.href='endometriosis.html?'+new URLSearchParams({tab:'cases',endocase:returnEndo,frame:/^\d{1,2}$/.test(params.get('returnFrame')||'')?params.get('returnFrame'):'0',pelvisOrigin:'female'});a.textContent='‹ К МР-примеру';}}
   const returnOvary=params.get('returnOvary');

@@ -1461,7 +1461,8 @@
     "shoulder-focus.js",
     "peritoneum262.js",
     "endometriosis.html",
-    "endometriosis-data.js"
+    "endometriosis-data.js",
+    "adenomyosis.html"
   ],
   "generated": [
     "app-version-data.js",
@@ -3023,7 +3024,24 @@
     "endo-stage5/nerve3.jpg",
     "endo-stage5/nerve5.jpg",
     "endo-stage5/nerve6.jpg",
-    "endo-stage5/nerve7.jpg"
+    "endo-stage5/nerve7.jpg",
+    "adeno-stage6.js",
+    "adeno-stage6.css",
+    "adeno-stage6-data.js",
+    "adeno-stage6/ATTRIBUTION.json",
+    "adeno-stage6/fig01.png",
+    "adeno-stage6/fig02.png",
+    "adeno-stage6/fig03.png",
+    "adeno-stage6/fig04.png",
+    "adeno-stage6/fig06.png",
+    "adeno-stage6/fig08.png",
+    "adeno-stage6/fig09.png",
+    "adeno-stage6/fig10.png",
+    "adeno-stage6/fig11.png",
+    "adeno-stage6/fig12.png",
+    "adeno-stage6/fig13.png",
+    "adeno-stage6/fig14.png",
+    "adeno-stage6/fig15.png"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
