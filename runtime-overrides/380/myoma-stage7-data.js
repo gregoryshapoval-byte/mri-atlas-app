@@ -4,14 +4,35 @@ export const cases=[
     "title": "FIGO 0 · Внутриполостной на ножке",
     "group": "FIGO",
     "figo": 0,
-    "panels": [],
+    "panels": [
+      {
+        "src": "myoma-stage7/umd-fig5.png",
+        "box": [
+          159,
+          2,
+          410,
+          365
+        ],
+        "focus": [
+          0.55,
+          0.52,
+          0.76
+        ],
+        "label": "SAG T2 · FIGO 0 · UMD, красный контур авторов",
+        "credit": "Pan et al., Scientific Data 2024 · UMD, рис. 5",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11035617/figure/Fig5/",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "doi": "10.1038/s41597-024-03170-x",
+        "figure": 5
+      }
+    ],
     "finding": "Ножка ≤10% среднего диаметра узла; интрамуральной части нет.",
     "trap": "Определять в нескольких плоскостях; при неопределённости описать отношения без принудительного присвоения типа.",
     "report": "Миоматозный узел … стенки/отдела матки, … × … × … мм, Ножка ≤10% среднего диаметра узла; интрамуральной части нет. FIGO 0.",
-    "figure": null,
+    "figure": 5,
     "kind": "",
-    "credit": "Учебная схема · подтверждённый МР-пример отсутствует",
-    "doi": null
+    "credit": "Pan et al., Scientific Data 2024 · UMD, рис. 5",
+    "doi": "10.1038/s41597-024-03170-x"
   },
   {
     "id": "figo-1",
@@ -33,6 +54,26 @@ export const cases=[
           0.86
         ],
         "label": "AX T2 · FIGO 1, стрелка"
+      },
+      {
+        "src": "myoma-stage7/umd-fig5.png",
+        "box": [
+          608,
+          2,
+          414,
+          365
+        ],
+        "focus": [
+          0.5,
+          0.45,
+          0.83
+        ],
+        "label": "SAG T2 · FIGO 1 · UMD, красный контур авторов",
+        "credit": "Pan et al., Scientific Data 2024 · UMD, рис. 5",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11035617/figure/Fig5/",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "doi": "10.1038/s41597-024-03170-x",
+        "figure": 5
       }
     ],
     "finding": "Выступает в полость, интрамуральная часть меньше половины.",
@@ -48,28 +89,70 @@ export const cases=[
     "title": "FIGO 2 · Субмукозный, ≥50% интрамурально",
     "group": "FIGO",
     "figo": 2,
-    "panels": [],
+    "panels": [
+      {
+        "src": "myoma-stage7/umd-fig5.png",
+        "box": [
+          1058,
+          2,
+          413,
+          365
+        ],
+        "focus": [
+          0.44,
+          0.5,
+          0.72
+        ],
+        "label": "SAG T2 · FIGO 2 · UMD, красный контур авторов",
+        "credit": "Pan et al., Scientific Data 2024 · UMD, рис. 5",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11035617/figure/Fig5/",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "doi": "10.1038/s41597-024-03170-x",
+        "figure": 5
+      }
+    ],
     "finding": "Выступает в полость, интрамуральная часть не менее половины.",
     "trap": "Определять в нескольких плоскостях; при неопределённости описать отношения без принудительного присвоения типа.",
     "report": "Миоматозный узел … стенки/отдела матки, … × … × … мм, Выступает в полость, интрамуральная часть не менее половины. FIGO 2.",
-    "figure": null,
+    "figure": 5,
     "kind": "",
-    "credit": "Учебная схема · подтверждённый МР-пример отсутствует",
-    "doi": null
+    "credit": "Pan et al., Scientific Data 2024 · UMD, рис. 5",
+    "doi": "10.1038/s41597-024-03170-x"
   },
   {
     "id": "figo-3",
     "title": "FIGO 3 · Контакт с эндометрием",
     "group": "FIGO",
     "figo": 3,
-    "panels": [],
+    "panels": [
+      {
+        "src": "myoma-stage7/umd-fig5.png",
+        "box": [
+          180,
+          452,
+          412,
+          366
+        ],
+        "focus": [
+          0.51,
+          0.4,
+          0.57
+        ],
+        "label": "SAG T2 · FIGO 3 · UMD, красный контур авторов",
+        "credit": "Pan et al., Scientific Data 2024 · UMD, рис. 5",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11035617/figure/Fig5/",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "doi": "10.1038/s41597-024-03170-x",
+        "figure": 5
+      }
+    ],
     "finding": "Полностью в стенке; без выступания в полость.",
     "trap": "Определять в нескольких плоскостях; при неопределённости описать отношения без принудительного присвоения типа.",
     "report": "Миоматозный узел … стенки/отдела матки, … × … × … мм, Полностью в стенке; без выступания в полость. FIGO 3.",
-    "figure": null,
+    "figure": 5,
     "kind": "",
-    "credit": "Учебная схема · подтверждённый МР-пример отсутствует",
-    "doi": null
+    "credit": "Pan et al., Scientific Data 2024 · UMD, рис. 5",
+    "doi": "10.1038/s41597-024-03170-x"
   },
   {
     "id": "figo-4",
@@ -91,6 +174,26 @@ export const cases=[
           0.85
         ],
         "label": "SAG T2 · FIGO 4, стрелка"
+      },
+      {
+        "src": "myoma-stage7/umd-fig5.png",
+        "box": [
+          631,
+          452,
+          411,
+          366
+        ],
+        "focus": [
+          0.52,
+          0.42,
+          0.6
+        ],
+        "label": "SAG T2 · FIGO 4 · UMD, красный контур авторов",
+        "credit": "Pan et al., Scientific Data 2024 · UMD, рис. 5",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11035617/figure/Fig5/",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "doi": "10.1038/s41597-024-03170-x",
+        "figure": 5
       }
     ],
     "finding": "Нет контакта с эндометрием и серозой.",
@@ -106,14 +209,35 @@ export const cases=[
     "title": "FIGO 5 · Субсерозный, ≥50% интрамурально",
     "group": "FIGO",
     "figo": 5,
-    "panels": [],
+    "panels": [
+      {
+        "src": "myoma-stage7/umd-fig5.png",
+        "box": [
+          1081,
+          452,
+          367,
+          366
+        ],
+        "focus": [
+          0.5,
+          0.59,
+          0.82
+        ],
+        "label": "SAG T2 · FIGO 5 · UMD, красный контур авторов",
+        "credit": "Pan et al., Scientific Data 2024 · UMD, рис. 5",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11035617/figure/Fig5/",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "doi": "10.1038/s41597-024-03170-x",
+        "figure": 5
+      }
+    ],
     "finding": "Выступает наружу; не менее половины узла в стенке.",
     "trap": "Определять в нескольких плоскостях; при неопределённости описать отношения без принудительного присвоения типа.",
     "report": "Миоматозный узел … стенки/отдела матки, … × … × … мм, Выступает наружу; не менее половины узла в стенке. FIGO 5.",
-    "figure": null,
+    "figure": 5,
     "kind": "",
-    "credit": "Учебная схема · подтверждённый МР-пример отсутствует",
-    "doi": null
+    "credit": "Pan et al., Scientific Data 2024 · UMD, рис. 5",
+    "doi": "10.1038/s41597-024-03170-x"
   },
   {
     "id": "figo-6",
@@ -135,6 +259,26 @@ export const cases=[
           0.83
         ],
         "label": "Косая AX T2 · FIGO 6; питающие сосуды"
+      },
+      {
+        "src": "myoma-stage7/umd-fig5.png",
+        "box": [
+          1,
+          900,
+          414,
+          367
+        ],
+        "focus": [
+          0.48,
+          0.48,
+          0.9
+        ],
+        "label": "SAG T2 · FIGO 6 · UMD, красный контур авторов",
+        "credit": "Pan et al., Scientific Data 2024 · UMD, рис. 5",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11035617/figure/Fig5/",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "doi": "10.1038/s41597-024-03170-x",
+        "figure": 5
       }
     ],
     "finding": "Наружная часть преобладает; сохраняется основание.",
@@ -180,6 +324,26 @@ export const cases=[
           0.94
         ],
         "label": "AX T2 · узел и bridging vessels"
+      },
+      {
+        "src": "myoma-stage7/umd-fig5.png",
+        "box": [
+          448,
+          900,
+          363,
+          366
+        ],
+        "focus": [
+          0.65,
+          0.51,
+          0.95
+        ],
+        "label": "SAG T2 · FIGO 7 · UMD, красный контур авторов",
+        "credit": "Pan et al., Scientific Data 2024 · UMD, рис. 5",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11035617/figure/Fig5/",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "doi": "10.1038/s41597-024-03170-x",
+        "figure": 5
       }
     ],
     "finding": "Тонкая ножка ≤10% среднего диаметра узла.",
@@ -195,28 +359,70 @@ export const cases=[
     "title": "FIGO 8 · Шеечный / другой",
     "group": "FIGO",
     "figo": 8,
-    "panels": [],
+    "panels": [
+      {
+        "src": "myoma-stage7/umd-fig5.png",
+        "box": [
+          845,
+          900,
+          365,
+          366
+        ],
+        "focus": [
+          0.57,
+          0.51,
+          1
+        ],
+        "label": "SAG T2 · FIGO 8 · UMD, красный контур авторов",
+        "credit": "Pan et al., Scientific Data 2024 · UMD, рис. 5",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11035617/figure/Fig5/",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "doi": "10.1038/s41597-024-03170-x",
+        "figure": 5
+      }
+    ],
     "finding": "Назвать конкретную локализацию, например шейка.",
     "trap": "Определять в нескольких плоскостях; при неопределённости описать отношения без принудительного присвоения типа.",
     "report": "Миоматозный узел … стенки/отдела матки, … × … × … мм, Назвать конкретную локализацию, например шейка. FIGO 8.",
-    "figure": null,
+    "figure": 5,
     "kind": "",
-    "credit": "Учебная схема · подтверждённый МР-пример отсутствует",
-    "doi": null
+    "credit": "Pan et al., Scientific Data 2024 · UMD, рис. 5",
+    "doi": "10.1038/s41597-024-03170-x"
   },
   {
     "id": "figo-2-5",
     "title": "FIGO 2-5 · Гибридный 2–5",
     "group": "FIGO",
     "figo": 9,
-    "panels": [],
+    "panels": [
+      {
+        "src": "myoma-stage7/umd-fig5.png",
+        "box": [
+          1243,
+          900,
+          411,
+          366
+        ],
+        "focus": [
+          0.5,
+          0.53,
+          0.7
+        ],
+        "label": "SAG T2 · FIGO 2–5 · UMD, красный контур авторов",
+        "credit": "Pan et al., Scientific Data 2024 · UMD, рис. 5",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11035617/figure/Fig5/",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "doi": "10.1038/s41597-024-03170-x",
+        "figure": 5
+      }
+    ],
     "finding": "Единый узел с отношением к обеим поверхностям; первое число эндометрий, второе сероза.",
     "trap": "Определять в нескольких плоскостях; при неопределённости описать отношения без принудительного присвоения типа.",
     "report": "Миоматозный узел … стенки/отдела матки, … × … × … мм, Единый узел с отношением к обеим поверхностям; первое число эндометрий, второе сероза. FIGO 2-5.",
-    "figure": null,
+    "figure": 5,
     "kind": "",
-    "credit": "Учебная схема · подтверждённый МР-пример отсутствует",
-    "doi": null
+    "credit": "Pan et al., Scientific Data 2024 · UMD, рис. 5",
+    "doi": "10.1038/s41597-024-03170-x"
   },
   {
     "id": "typical",

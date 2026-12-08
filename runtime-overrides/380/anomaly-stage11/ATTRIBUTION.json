@@ -115,5 +115,27 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "sha256": "d01dcf4c9d261bb20f0de870682e31b888bb7ef9fe4e8efa10d1a05d2e101ddc"
+  },
+  {
+    "file": "anomaly-stage11/kraiem-fig1.jpg",
+    "authors": "Kraiem et al., 2020",
+    "doi": "10.11604/pamj.2020.36.211.24408",
+    "figure": 1,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "639fb864bb709d3773d92a46b857b0d8ad498f4214b2ecee78ea452650245fda",
+    "url": "https://www.panafrican-med-journal.com/content/article/36/211/full/",
+    "change": "Извлечён оригинальный JPEG рис. 1 из PDF издателя без перекодирования."
+  },
+  {
+    "file": "anomaly-stage11/aboueddahab-fig3-deidentified.png",
+    "authors": "Aboueddahab et al., 2022",
+    "doi": "10.11604/pamj.2022.42.207.33418",
+    "figure": 3,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "4b260aabdaa2ef904b12597af41e188a4b9e37e5b902ff1f3ef867b9e68f1559",
+    "url": "https://www.panafrican-med-journal.com/content/article/42/207/full/",
+    "change": "Извлечён рис. 3 из PDF; удалены идентифицирующие данные на экранной накладке. Диагностическая область сохранена; исходный рисунок по ссылке, локально исходник с данными не хранится."
   }
 ]

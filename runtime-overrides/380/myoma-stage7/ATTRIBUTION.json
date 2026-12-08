@@ -40,6 +40,16 @@
       "doi": "10.1007/s00330-017-5157-5",
       "license": "CC BY 4.0",
       "credit": "Kubik-Huch et al., ESUR 2018"
+    },
+    {
+      "file": "umd-fig5.png",
+      "figure": 5,
+      "sha256": "c4fe3d71f7b8ac6ae9de8fd2d0fc9ec8d28cc05243ac50d8e2e33e2e143d77a3",
+      "doi": "10.1038/s41597-024-03170-x",
+      "license": "CC BY 4.0",
+      "credit": "Pan et al., Scientific Data 2024 · UMD dataset · Fig. 5",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11035617/figure/Fig5/",
+      "changes": "Неизменённая исходная композиция, виртуальные окна A–J."
     }
   ]
 }

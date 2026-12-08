@@ -16,17 +16,18 @@ const groups=[];for(const [i,[name,items]] of filters.entries()){
 }
 function frameIndex(c){const f=frames[c.id];return Number.isInteger(f)?Math.max(0,Math.min(c.frames.length-1,f)):0}
 function actualIndex(f,i){return f?.index??i}
-function renderImage(f,host,zoom=false,full=false){
+export function renderImage(f,host,zoom=false,full=false){
  const im=el('img');im.src=f.file;im.alt=f.label;im.loading=zoom?'eager':'lazy';im.decoding='async';
  const rect=full?f.fullCrop:f.crop;
  if(!rect){host.append(im);return}
  const [w,h,x,y,cw,ch]=rect,crop=el('span',undefined,'crop');crop.style.aspectRatio=cw+' / '+ch;
- if(!zoom){crop.style.maxWidth='calc(var(--image-height) * '+(cw/ch)+')'}
+ crop.style.maxWidth='calc(var(--image-height) * '+(cw/ch)+')';
  Object.assign(im.style,{width:w/cw*100+'%',height:h/ch*100+'%',left:-x/cw*100+'%',top:-y/ch*100+'%'});
  crop.append(im);host.append(crop)
 }
-let opener;function showZoom(c,f,button){opener=button;let full=false;const update=()=>{$('zoomImage').replaceChildren();renderImage(f,$('zoomImage'),true,full);$('zoomFull').textContent=full?'Прицельно':'Весь кадр';};$('zoomFull').onclick=()=>{full=!full;update()};$('zoomOriginal').href=f.file;update();$('zoomCaption').textContent=c.title+' · '+f.label+' · '+f.method;$('zoom').showModal()}
+let opener;function showZoom(c,f,button){opener=button;let full=false;const update=()=>{$('zoomImage').replaceChildren();renderImage(f,$('zoomImage'),true,full);$('zoomFull').textContent=full?'Прицельно':'Весь кадр';};$('zoomFull').onclick=()=>{full=!full;update()};$('zoomOriginal').href=f.file;update();$('zoomCaption').replaceChildren(el('span',c.title+' · '+f.label+' · '+f.method),provenance(f));$('zoom').showModal()}
 $('closeZoom').onclick=()=>$('zoom').close();$('zoom').addEventListener('close',()=>opener?.focus({preventScroll:true}));
+function provenance(f){const node=el('p',f.credit||'Атрибуция в профильной карточке','caption');if(f.source)node.append(' · ',link('Публикация',f.source));if(f.licenseUrl)node.append(' · ',link('Лицензия',f.licenseUrl));return node}
 function normal(c,host){for(const [i,u] of normalLinks(c).entries())host.append(link(['Норма AX','Норма SAG','Норма COR'][i],u))}
 function compareToggle(c){if(selected.includes(c.id))selected=selected.filter(id=>id!==c.id);else if(selected.length<3)selected.push(c.id);render()}
 function comparison(){
@@ -38,7 +39,7 @@ function comparison(){
  if(f){
  const stage=btn('',()=>showZoom(c,f,stage),'stage');renderImage(f,stage);box.append(stage);
  const move=d=>{frames[id]=Math.max(0,Math.min(c.frames.length-1,i+d));comparison();remember()};
- const pager=el('div',undefined,'pager'),prev=btn('‹',()=>move(-1)),next=btn('›',()=>move(1));prev.disabled=i===0;next.disabled=i===c.frames.length-1;pager.append(prev,el('span',(i+1)+' / '+c.frames.length),next);box.append(pager,el('p',f.label+' · '+f.method,'fixed-caption caption'));
+ const pager=el('div',undefined,'pager'),prev=btn('‹',()=>move(-1)),next=btn('›',()=>move(1));prev.disabled=i===0;next.disabled=i===c.frames.length-1;pager.append(prev,el('span',(i+1)+' / '+c.frames.length),next);box.append(pager,el('p',f.label+' · '+f.method,'fixed-caption caption'),provenance(f));
  }else box.append(el('p','Нет локального клинического кадра · учебная карточка','muted'));
  box.append(el('p',c.description),el('p',c.source,'caption'),el('p',c.positive.map(v=>labels.get(v)).join(' · ')||'МР-признаки отдельно не индексированы','tag'));
  const actions=el('div',undefined,'links');actions.append(link(f?.virtualPanel?'Оригинальная композиция →':'Случай →',c.dest(actualIndex(f,i))),btn('Убрать',()=>compareToggle(c)));normal(c,actions);box.append(actions);if(c.trap)box.append(el('p',c.trap,'caption'));grid.append(box)

@@ -1,4 +1,5 @@
 export const dimensions={
+  "anomaly-stage11/fig12.png": [1975,2037],
   "vaginal-stage10/hood5.jpg": [
     1498,
     776
@@ -558,6 +559,63 @@ export const topics=[
     "trap": "Оцените уровень препятствия, матку и почки; не путайте толстостенную кисту с расширенным просветом влагалища.",
     "report": "Расширен просвет влагалища геморрагическим содержимым до уровня препятствия. Оценить шейку, матку и почки. Заключение: гематокольпос; уточнить уровень и причину обструкции.",
     "panels": [
+      {
+        "src": "anomaly-stage11/fig12.png",
+        "label": "12.3a · COR T2, уровень перегородки",
+        "box": [
+          0.023,
+          0.64,
+          0.324,
+          0.33
+        ],
+        "focus": [
+          0.5,
+          0.5,
+          1
+        ],
+        "modality": "МРТ",
+        "credit": "Dixit, Duggireddy, Pradhan, 2024, рис. 12 · CC BY 4.0",
+        "url": "https://link.springer.com/article/10.1186/s13244-024-01879-2/figures/12",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "src": "anomaly-stage11/fig12.png",
+        "label": "12.3b · AX T1, гематокольпос",
+        "box": [
+          0.354,
+          0.665,
+          0.286,
+          0.226
+        ],
+        "focus": [
+          0.5,
+          0.5,
+          1
+        ],
+        "modality": "МРТ",
+        "credit": "Dixit, Duggireddy, Pradhan, 2024, рис. 12 · CC BY 4.0",
+        "url": "https://link.springer.com/article/10.1186/s13244-024-01879-2/figures/12",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "src": "anomaly-stage11/fig12.png",
+        "label": "12.3c · AX T1, кровь в полости матки",
+        "box": [
+          0.643,
+          0.665,
+          0.312,
+          0.226
+        ],
+        "focus": [
+          0.5,
+          0.5,
+          1
+        ],
+        "modality": "МРТ",
+        "credit": "Dixit, Duggireddy, Pradhan, 2024, рис. 12 · CC BY 4.0",
+        "url": "https://link.springer.com/article/10.1186/s13244-024-01879-2/figures/12",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
       {
         "src": "female-clinical/obstruction.webp",
         "label": "МРТ · панель 12.3: гематометрокольпос",

@@ -1,10 +1,10 @@
 import {ovarianCases} from './ovary280-data.js';
 import {stage4Cases} from './ovary-stage4-data.js';
-import {cases as legacyEndo} from './endometriosis-cases-data.js';
+import {cases as legacyEndo,source as legacyEndoSource} from './endometriosis-cases-data.js';
 import {esurCases,legacyPanels} from './endo-stage5-data.js';
 import {cases as adeno} from './adeno-stage6-data.js';
 import {cases as myoma} from './myoma-stage7-data.js';
-import {uterineCases} from './uterine281-data.js';
+import {uterineCases,uterineSources} from './uterine281-data.js';
 import {differential as ec,targets as ecTargets} from './endometrial-stage8-data.js';
 import {differential as cc,targets as ccTargets} from './cervical-stage9-data.js';
 import {catalog as vagina} from './vaginal-stage10.js';
@@ -12,6 +12,16 @@ import {topics as anomalies} from './anomaly-stage11-data.js';
 import {floorTopics,fistTopics} from './floor-stage12-data.js';
 import {topics as post} from './female-post-stage13-data.js';
 import {dimensions} from './female-pelvis-navigator-dimensions.js';
+import {media as legacyClinicalMedia} from './female-pelvis-clinical-media.js';
+const uterineMedia=new Map(uterineCases.flatMap(c=>c.panels.map(p=>[p.src,uterineSources[c.source]])));
+const clinicalMedia=new Map(Object.values(legacyClinicalMedia).map(p=>[p.image,p]));
+const publishedPrefixSources={
+ 'adeno-stage6':['Agostinho et al., 2017','10.1007/s13244-017-0576-z'],
+ 'myoma-stage7':['Kubik-Huch et al., ESUR 2018','10.1007/s00330-017-5157-5'],
+ 'endometrial-lessons':['Ninkova et al., ESR 2026','10.1007/s00330-026-12705-2'],
+ 'endometrial-stage8':['Abdel Latif et al., 2021','10.1186/s43055-021-00487-0'],
+ 'cervical-stage9':['Otero-García et al., 2019','10.1186/s13244-019-0696-8']
+};
 
 export const filters=[
  ['Контекст',[['normal','Норма / анатомия'],['adnexal','Придатки / O-RADS'],['endo','Эндометриоз'],['myometrium','Миометрий'],['primary','Первичная онкогинекология'],['differential','Доброкачественные и воспалительные имитаторы'],['vaginal','Вульва / влагалище / уретра'],['anomaly','Аномалии развития'],['functional','Тазовое дно / динамика'],['fistula','Свищ / воспаление'],['postop','После операции'],['rt','После ЛТ / ХЛТ'],['recurrence','Рецидив / остаточная опухоль']]],
@@ -27,14 +37,30 @@ function frame(p,units,targets={}){
  const [w,h]=dimensions[p.src]||[1,1];let [x,y,cw,ch]=p.crop||p.box||[0,0,1,1];
  if(units==='pixel'&&p.box&&!p.crop){x/=w;cw/=w;y/=h;ch/=h;}
  const fullCrop=[w,h,x*w,y*h,cw*w,ch*h],f=p.focus||targets[p.src];
- if(f){const [cx,cy,z]=f;x+=Math.max(0,Math.min(cw*(1-z),cw*(cx-z/2)));y+=Math.max(0,Math.min(ch*(1-z),ch*(cy-z/2)));cw*=z;ch*=z;}
- return {file:p.src,label:name(p)||'Клинический кадр',method:method(p),sequence:p.sequence||(/[TТ][12]|DWI|ADC|DCE|TIC|STIR/i.test(p.label||'')?p.label:(p.caption||'').split(':')[0]),crop:[w,h,x*w,y*h,cw*w,ch*h],fullCrop,credit:p.credit||'',source:p.url||''};
+ if(f?.length===4){const [a,b,c,d]=f;x+=a*cw;y+=b*ch;cw*=c;ch*=d;}
+ else if(f){const [cx,cy,z]=f;x+=Math.max(0,Math.min(cw*(1-z),cw*(cx-z/2)));y+=Math.max(0,Math.min(ch*(1-z),ch*(cy-z/2)));cw*=z;ch*=z;}
+ return {file:p.src,label:name(p)||'Клинический кадр',method:method(p),sequence:p.sequence||(/[TТ][12]|DWI|ADC|DCE|TIC|STIR/i.test(p.label||'')?p.label:(p.caption||'').split(':')[0]),crop:[w,h,x*w,y*h,cw*w,ch*h],fullCrop,credit:p.credit||'',source:p.url||'',licenseUrl:p.licenseUrl||''};
 }
 const url=(page,p,hash='')=>page+'?'+new URLSearchParams({pelvisOrigin:'female',fromNavigator14:'1',...p})+hash;
 const seriesTags=frames=>{const s=frames.filter(f=>(f.method==='МРТ'||f.method==='График DCE / TIC')).map(f=>f.sequence).join(' ');return [['t1',/[TТ]1\b/i],['t1fs',/[TТ]1\s*(?:FS|с подавлением жира)/i],['t2',/[TТ]2\b/i],['dwi',/\bDWI\b/i],['adc',/\bADC\b/i],['dce',/\b(?:DCE|TIC)\b/i],['postcontrast',/postcontrast|постконтраст|после контраст|T1\s*\+\s*C/i]].filter(([,re])=>re.test(s)).map(([k])=>k)};
 export const cases=[];
 function add(prefix,c,context,loc,route,{units='norm',targets={},signs='',negative='',title,source}={}){
- const frames=(c.panels||[]).map(p=>frame(p,units,targets));
+ const frames=(c.panels||[]).map(p=>{
+  const f=frame(p,units,targets);
+  let provenance=typeof c.source==='object'?c.source:null;
+  if(prefix==='stage')provenance=uterineSources[c.source];
+  if(prefix==='ov'&&!provenance&&c.original)provenance={author:'Mansour et al. · BJR',url:'https://doi.org/10.1259/bjr.20211325'};
+  if(p.src.startsWith('endometriosis-cases/'))provenance=legacyEndoSource;
+  if(p.src.startsWith('endo-stage5/esur'))provenance={author:'ESUR 2025',url:'https://doi.org/10.1007/s00330-025-11611-3',license:'https://creativecommons.org/licenses/by/4.0/'};
+  if(p.src.startsWith('endo-stage5/nerve'))provenance={author:'Bourg et al., 2025',url:'https://doi.org/10.1186/s13244-025-02005-6',license:'https://creativecommons.org/licenses/by/4.0/'};
+  if(uterineMedia.has(p.src))provenance=uterineMedia.get(p.src);
+  if(clinicalMedia.has(p.src)){const m=clinicalMedia.get(p.src);provenance={author:m.credit,url:m.url,license:m.licenseUrl};}
+  const published=publishedPrefixSources[p.src.split('/')[0]];
+  if(published)provenance={author:published[0],url:'https://doi.org/'+published[1],license:'https://creativecommons.org/licenses/by/4.0/'};
+  if(p.src.startsWith('female-pelvis-mri-images/'))f.credit='Исходная нормальная анатомия MRIAtlas';
+  if(provenance){f.credit ||= provenance.credit||provenance.author||provenance.authors||'';f.source ||= provenance.url||'';f.licenseUrl ||= provenance.license?.startsWith('http')?provenance.license:provenance.license==='CC BY 4.0'?'https://creativecommons.org/licenses/by/4.0/':'';}
+  return f;
+ });
  const verified=({ 'adeno-diffuse':'dark','adeno-external':'dark','endo-tube':'dark','endo-scar':'blood mass enhance','endo-nerve-femoral':'blood enhance','myoma-myxoid':'mass enhance','myoma-adenomyoma':'dark mass','vag-abscess-clitoris':'restriction enhance','vag-vulva-scc':'restriction enhance','vag-angiomyxoma':'mass enhance invasion','vag-angiomyofibroblastoma':'mass enhance','post-complete':'dark','post-radiation-edema':'restriction','fist-recto':'enhance'})[prefix+'-'+c.id]||'';
  if(prefix==='post'&&c.id==='complete')negative='restriction mass';
  if(!frames.some(f=>f.method==='МРТ')){signs=words(signs).filter(x=>['mass','cyst','tract','invasion','scar','stenosis','descent','anomalous'].includes(x)).join(' ');}
@@ -63,7 +89,7 @@ export function classify(c,selection){
  const wanted=groups.flat(),matched=wanted.filter(x=>c.positive.includes(x)),different=wanted.filter(x=>c.negative.includes(x)),unknown=wanted.filter(x=>!matched.includes(x)&&!different.includes(x));
  return {matched,different,unknown,rank:different.length?3:!wanted.length||matched.length===wanted.length?0:matched.length?1:2};
 }
-const lead={'ov-endo':2,'floor-cystocele':1,'floor-vault':1,'floor-rectocele':1,'floor-enterocele':1,'floor-descent':1,'floor-intussusception':3,'floor-dyssynergia':2,'post-complete':1,'post-residual':2};
+const lead={'ov-endo':2,'ov-inclusion':2,'stage-ec-nodes':4,'floor-multiphase':2,'floor-effort':1,'floor-late':1,'fist-progress':4,'vag-angiomyxoma':6,'floor-cystocele':1,'floor-vault':1,'floor-rectocele':1,'floor-enterocele':1,'floor-descent':1,'floor-intussusception':3,'floor-dyssynergia':2,'post-complete':1,'post-residual':2};
 export const leadingFrame=c=>Number.isInteger(lead[c.id])?lead[c.id]:Math.max(0,c.frames.findIndex(f=>f.method==='МРТ'));
 const targets={ovary:[3410,'adnexa',[5,29,59]],uterus:[8315,'uterus',[5,35,54]],endometrium:[3482,'uterus',[5,35,54]],cervix:[3466,'cervix',[7,34,58]],vagina:[3492,'vagina',[16,35,58]],urinary:[3545,'urinary',[21,36,56]],rectum:[2822,'rectum',[10,37,64]],floor:[9249,'rectum',[18,36,60]],bone:[957,'bones',[2,36,65]]};
 export function normalLinks(c){

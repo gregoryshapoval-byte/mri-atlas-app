@@ -1,4 +1,7 @@
 export const dimensions={
+  "anomaly-stage11/kraiem-fig1.jpg": [434, 446],
+  "anomaly-stage11/aboueddahab-fig3-deidentified.png": [482, 469],
+
   "anomaly-stage11/esur1.png": [
     2052,
     632
@@ -663,7 +666,27 @@ export const topics=[
     "signs": "Опишите наличие стромы и просвета, длину отсутствующего сегмента, гематометру и влагалище независимо.",
     "trap": "Отличайте агенезию шейки от истмического блока, при котором шейка сохранена.",
     "report": "Шейка не сформирована, тело матки с расширенной геморрагическим содержимым полостью; влагалище оценено отдельно. Заключение: подозрение на агенезию шейки.",
-    "panels": [],
+    "panels": [
+      {
+        "src": "anomaly-stage11/kraiem-fig1.jpg",
+        "label": "SAG МРТ · полная агенезия шейки: красная стрелка — влагалище, зелёная — перешеек, жёлтая — отсутствующая шейка",
+        "box": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "focus": [
+          0.47,
+          0.52,
+          1
+        ],
+        "modality": "МРТ",
+        "credit": "Kraiem et al., 2020, рис. 1 · CC BY 4.0",
+        "url": "https://www.panafrican-med-journal.com/content/article/36/211/full/",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
     "scheme": "cervix",
     "compare": "isthmus"
   },
@@ -881,7 +904,27 @@ export const topics=[
     "signs": "Определите нижний край растянутого влагалища, длину отсутствующего отдела и отношение к входу.",
     "trap": "Точный тип дистального блока требует клинического осмотра; не подменять снимком другого механизма.",
     "report": "Гематокольпос до дистального уровня. Дистальный просвет не определяется; корреляция с осмотром для различения атрезии и неперфорированной плевы.",
-    "panels": [],
+    "panels": [
+      {
+        "src": "anomaly-stage11/aboueddahab-fig3-deidentified.png",
+        "label": "SAG МРТ · гематометрокольпос при сочетании неперфорированной плевы и поперечной перегородки; не пример изолированной агенезии. Экранная накладка обезличена.",
+        "box": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "focus": [
+          0.51,
+          0.54,
+          0.9
+        ],
+        "modality": "МРТ",
+        "credit": "Aboueddahab et al., 2022, рис. 3 · CC BY 4.0",
+        "url": "https://www.panafrican-med-journal.com/content/article/42/207/full/",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
     "scheme": "distal",
     "compare": "transverse"
   },
