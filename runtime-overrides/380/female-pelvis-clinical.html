@@ -23,22 +23,26 @@
     .study article{scroll-margin-top:16px}
     .table{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:32rem}td,th{padding:.5em;text-align:left;vertical-align:top;border-bottom:1px solid #3d5a70}
     @media(max-width:600px){main,header{padding:12px}}
-  </style>
+  #vag10-select,#vag10-query,#vag10-group,#vag10-fields select{display:block;width:100%;min-width:0;box-sizing:border-box;background:#131e29;color:inherit;border:1px solid #456077;padding:.5rem;font:inherit;margin:.3rem 0 1rem;border-radius:6px}
+    #vag10-original{width:min(94vw,900px);max-height:90vh;box-sizing:border-box;background:#101b26;color:inherit;border:1px solid #456077}#vag10-original img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain}
+    #vag10-draft,#vag10-notes{display:block;width:100%;box-sizing:border-box;color:inherit;background:#131e29;border:1px solid #456077;border-radius:6px;padding:.5rem;font:inherit}
+    #cyst-image{min-width:0} #cyst-image .ec8-image-box{aspect-ratio:var(--ratio)} #cyst-image .ec8-choices button{min-width:2.3rem;text-align:center} #cyst-image .ec8-caption{min-height:6.4em} details{margin:.6rem 0}
+  </style><link rel="stylesheet" href="endometrial-cancer.css">
 </head>
 <body>
 <header><a href="region.html?area=female-pelvis">‹ Женский таз</a></header>
 <main>
   <h1>Женский таз · МР-разборы</h1>
   <nav aria-label="Разделы">
-    <a href="#cysts">Кисты влагалища и уретры</a><a href="#adenomyosis">Аденомиоз</a>
+    <a href="#cysts">Влагалище, вульва, уретра</a><a href="#vag10-map">Карта описания</a><a href="#adenomyosis">Аденомиоз</a>
     <a href="#fibroids">Миомы</a><a href="#anomalies">Аномалии</a><a href="#prolapse">Пролапс</a>
     <a href="#cervix">Шейка после лечения</a><a href="#anatomy">Ориентиры эндометриоза</a>
   </nav>
   <section id="cysts">
-    <h2>Кисты влагалища, преддверия и парауретральной области</h2>
+    <h2>Влагалище, вульва и парауретральная область</h2>
     <p>На сагиттальной и аксиальной T2 определите орган происхождения, уровень относительно промежностной мембраны и расстояние до меатуса. Затем проследите, есть ли шейка к просвету уретры. Сигнал содержимого помогает после локализации.</p>
     <div class="card">
-      <div id="cyst-buttons" class="chips" role="group" aria-label="Выбор образования"></div>
+      <label for="vag10-query">Поиск темы</label><input id="vag10-query" type="search" placeholder="Например: дивертикул, абсцесс"><label for="vag10-group">Группа</label><select id="vag10-group"><option value="">Все</option></select><label for="vag10-select">Клинический пример</label><select id="vag10-select"></select><button id="vag10-reset" type="button">Сбросить</button> <output id="vag10-count"></output><div id="cyst-buttons" class="chips" role="group" aria-label="Выбор образования"></div>
       <h3 id="cyst-name" aria-live="polite"></h3>
       <p id="cyst-where"></p><p id="cyst-check"></p>
       <div id="cyst-image"></div>
@@ -49,7 +53,11 @@
     <p>Если есть кровь, взвесь, утолщение стенки или диффузионные изменения, сопоставьте T1 FS, T2, ADC и усиление. В описании укажите сторону, размер, орган происхождения, сообщение с уретрой, влияние на просвет и наличие солидного компонента.</p>
     <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12170129/">Опубликованный МР-атлас парауретральных и паравагинальных образований</a></p>
   </section>
-  <div id="studies"></div>
+  <section id="vag10-map" class="card"><h2>Карта МР-описания</h2><p>Черновик врача: незаполненные поля не означают норму. Для кист сначала определите эпицентр относительно промежностной мембраны и уретрального просвета.</p><div class="ec8-measure"><label>AP, мм<input type="number" min="0" step="0.1" id="vag10-ap"></label><label>Поперечный, мм<input type="number" min="0" step="0.1" id="vag10-tr"></label><label>Краниокаудальный, мм<input type="number" min="0" step="0.1" id="vag10-cc"></label></div><div id="vag10-fields" class="ec8-fields"></div><label>Дополнения: часы, шейка дивертикула, расстояние до меатуса, короткая ось и морфология узлов<textarea id="vag10-notes" rows="3"></textarea></label><label>Редактируемый черновик<textarea id="vag10-draft" rows="16"></textarea></label><button type="button" id="vag10-copy">Копировать</button><output id="vag10-status" aria-live="polite"></output></section>
+<section class="card" id="vag10-staging"><h2>Стадирование и протокол МРТ</h2><h3>Рак вульвы · FIGO 2021</h3><ul><li>I — ограничен вульвой; IA ≤2 см и глубина стромальной инвазии ≤1 мм (морфология), IB — больший размер или глубина.</li><li>II — нижняя треть уретры, влагалища или ануса при отрицательных узлах.</li><li>IIIA — верхние 2/3 уретры/влагалища, слизистая пузыря/прямой кишки либо регионарный метастатический депозит ≤5 мм. IIIB — депозит >5 мм; IIIC — экстракапсулярное распространение.</li><li>IVA — фиксация к тазовой кости или фиксированные/изъязвлённые регионарные узлы; IVB — отдалённые метастазы, включая тазовые узлы.</li></ul><p>ESUR 2021 использует FIGO 2009: в исторических схемах верхняя уретра/влагалище отмечались IVA. Не переносить старую стадию в FIGO 2021. Диаметр узла не равен размеру метастатического депозита.</p><p><a href="https://doi.org/10.1186/s13244-021-01075-6">ESUR 2021</a> · <a href="https://doi.org/10.1136/ijgc-2023-004486">ESGO 2023</a></p>
+<h3>Первичный рак влагалища · FIGO / TNM</h3><p>I — стенка влагалища; II — паравагинальная ткань без стенки таза; III — стенка таза; IVA — слизистая мочевого пузыря/прямой кишки или выход за пределы истинного таза; IVB — отдалённые метастазы. Верхние отделы: тазовые ЛУ, нижние: пахово-бедренные; пути перекрываются. Клиническая FIGO и МР-протяжённость документируются отдельно. Исключить первичную шейку, вульву и вторичный процесс.</p><p><a href="https://doi.org/10.1002/ijgo.70325">FIGO · обновление 2025</a></p>
+<h3>GE Signa Voyager 1,5 Т</h3><p>Обзор таза и паховых областей. HR T2 SAG и AX/COR по оси уретры или влагалища (толщина около 2–3 мм, малое FOV), T1 Dixon до контраста, DWI b800–1000 и ADC, T1 FS после контраста при сложном кистозном или солидном очаге. Для парауретральных образований при необходимости прицельная постмикционная серия, оценка шейки дивертикула в двух плоскостях. Если содержимое T1-яркое, оценить истинное усиление по сопоставимым до/после сериям или субтракции при наличии. Следить за неполным покрытием вульвы, газом, EPI-дисторсией; микроскопическую инвазию МРТ не исключает.</p></section>
+<dialog id="vag10-original"><button type="button" id="vag10-close">Закрыть</button><img id="vag10-original-image" alt=""><p id="vag10-original-caption"></p></dialog><div id="studies"></div>
   <section id="anatomy">
     <h2>Карта эндометриоза · нормальные ориентиры</h2>
     <p>Открывайте срез с анатомическим ориентиром перед просмотром клинического примера. Точки торуса и ректовагинальной перегородки приблизительные.</p>

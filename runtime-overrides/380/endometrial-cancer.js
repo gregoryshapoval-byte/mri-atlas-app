@@ -1,3 +1,4 @@
+import {frameViewer,normalLinks,editableReport,mountDifferential,mountAssessment} from './endometrial-stage8.js';
 import {uterineCases, uterineSources} from './uterine281-data.js';
 import {APP_VERSION} from './app-version-data.js';
 import {comparisons, diagnosticFigures, lessons, protocol, reports, stages} from './endometrial-lessons.js';
@@ -10,7 +11,7 @@ const stagesByCode = new Map(stages.map(stage => [stage.code,stage]));
 const reportById = new Map(reports.map(item => [item[0],item]));
 const dialog = byId('ec-zoom');
 const zoomScale = byId('ec-zoom-scale');
-const topics = new Set(['real281','ec-comparisons','ec-reports','ec-protocol','ec-stages']);
+const topics = new Set(['real281','ec-comparisons','ec-reports','ec-protocol','ec-stages','ec8-differential','ec8-assessment']);
 byId('ec-version').textContent = 'MRIAtlas · ' + APP_VERSION;
 
 function el(tag, text, className) {
@@ -60,16 +61,8 @@ zoomScale.oninput = () => {
 };
 dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 
-function renderFrame(item, panel) {
-  const figure = el('figure',null,'ec-frame');
-  const caption = [panel.label, panel.sequence, panel.clue].filter(Boolean).join(' · ');
-  const zoom = el('button',null,'ec-frame-button');
-  zoom.type = 'button';
-  zoom.setAttribute('aria-label','Увеличить кадр: '+caption);
-  zoom.append(figureImage(panel.src,caption));
-  zoom.onclick = () => magnify(panel.src,item.stage,caption);
-  figure.append(zoom,el('figcaption',caption));
-  return figure;
+function renderFrame(item,panel) {
+  return frameViewer([panel],{zoom:magnify,original:item.original});
 }
 
 function renderCredit(item) {
@@ -93,6 +86,7 @@ function renderReport(id, target) {
 const clinicalSelect = byId('ec-case-select');
 const clinicalQuery = byId('ec-case-query');
 let selectedCase = clinical[0]?.id;
+let selectedFrame=0;
 
 function caseTitle(item) {
   const code = lessons[item.id]?.[0];
@@ -116,9 +110,14 @@ function renderClinical() {
   article.id = 'u281-'+item.id;
   article.append(el('h3',caseTitle(item)),el('p','Стадия случая по публикации: '+item.stage,'ec-note'));
   if (stage) article.append(sectionLink('Критерии FIGO '+stage.code,'#ec-stage-'+stage.code));
-  const frames = el('div',null,'ec-frames');
-  frames.append(...item.panels.map(panel => renderFrame(item,panel)));
-  article.append(frames,el('h4','Что видно на кадрах'),el('p',observation ?? item.why));
+  const normal = el('div',null,'ec8-controls');
+  const viewer=frameViewer(item.panels,{start:selectedFrame,zoom:magnify,original:item.original,onFrame:i=>{
+    selectedFrame=i;normal.replaceChildren(...normalLinks(item.id,i));
+    const u=new URL(location.href);u.searchParams.set('ucase281',item.id);u.searchParams.set('frame',i);history.replaceState(null,'',u);
+  }});
+  article.append(viewer,normal);
+  if (stage?.scheme) article.append(el('h4','Учебная схема'),stageScheme(stage.scheme));
+  article.append(el('h4','Что видно на кадрах'),el('p',observation ?? item.why));
   if (cue) article.append(el('h4','Что проверить в полной серии'),el('p',cue));
   const evidence = el('details',null,'ec-evidence');
   evidence.append(el('summary','Данные публикации и границы оценки'),el('p',item.basis),el('p',item.why),el('p',item.limit),renderCredit(item));
@@ -128,14 +127,13 @@ function renderClinical() {
     original.onclick = () => magnify(item.original,item.stage,'Оригинал рисунка из публикации');
     evidence.append(original);
   }
+  evidence.open=true;
   article.append(evidence);
-  if (stage?.scheme) article.append(el('h4','Учебная схема'),stageScheme(stage.scheme));
   if (stage?.report) {
     const worked = el('details',null,'ec-worked');
     worked.append(el('summary','Условный пример описания и заключения'));
-    const body = el('div');
-    renderReport(stage.report,body);
-    worked.append(body);
+    const report=reportById.get(stage.report);
+    if(report)worked.append(editableReport(report[2],report[3]));
     article.append(worked);
   }
   target.append(article);
@@ -149,7 +147,7 @@ function caseOptions() {
     const key = [caseTitle(item),item.stage,item.why,...note].join(' ');
     return query.split(/\s+/).every(word => mainTitle(key).includes(word));
   });
-  if (!list.some(item => item.id === selectedCase)) selectedCase = list[0]?.id;
+  if (!list.some(item => item.id === selectedCase)) {selectedCase = list[0]?.id;selectedFrame=0;}
   clinicalSelect.replaceChildren(...list.map(item => option(item.id,caseTitle(item))));
   clinicalSelect.disabled = !list.length;
   clinicalSelect.value = selectedCase ?? '';
@@ -158,7 +156,7 @@ function caseOptions() {
 }
 
 clinicalQuery.oninput = caseOptions;
-clinicalSelect.onchange = () => { selectedCase = clinicalSelect.value; renderClinical(); };
+clinicalSelect.onchange = () => { selectedCase = clinicalSelect.value; selectedFrame=0; renderClinical(); };
 byId('ec-case-reset').onclick = () => { clinicalQuery.value = ''; caseOptions(); };
 
 const comparisonSelect = byId('ec-comparison-select');
@@ -180,7 +178,7 @@ function renderComparison() {
     const source = el('p',null,'ec-note');
     source.append(sectionLink('Ninkova и соавт. · ESR Essentials, 2026 · рис. '+published.figure,'https://doi.org/10.1007/s00330-026-12705-2'),
       ' · ',sectionLink('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'));
-    card.append(source);
+    card.append(source,sectionLink('Отдельные прицельные панели','?ecdiff='+ (id==='hyperplasia'?'hyperplasia':'fibroid')+'#ec8-differential'));
     if (id === 'pitfalls') card.append(sectionLink('Как описать неуверенную глубину инвазии','#ec-report-indeterminate'));
     target.append(card);
     return;
@@ -216,6 +214,10 @@ function renderStage() {
   const card = el('article',null,'ec-card');
   card.append(el('h3',stage.code+' · '+stage.title),el('p',stage.criterion));
   if (stage.scheme) card.append(stageScheme(stage.scheme));
+  if (stage.code==='IIIC1'||stage.code==='IIIC2') card.append(el('p',stage.code+'i — микрометастазы; '+stage.code+'ii — макрометастазы. Суффикс определяется морфологией, не диаметром узла на МРТ.'));
+  if (stage.code==='IIB') card.append(el('p','Существенная LVSI устанавливается по опухолевой ткани; отдельного МР-признака стадии IIB нет.'));
+  if (!stage.example && stage.code!=='IIB') card.append(el('p','Отдельный подтверждённый МР-пример данной стадии отсутствует; показана только учебная схема.','ec-note'));
+
   if (stage.example && casesById.has(stage.example)) card.append(sectionLink('МР-снимки и разбор случая','?ucase281='+stage.example+'#real281'));
   const comparison = comparisons.find(([, ,ids])=>ids.includes(stage.example));
   if (comparison) card.append(sectionLink('Сравнить: '+comparison[1],'#ec-compare-'+comparison[0]));
@@ -263,6 +265,7 @@ function applyRoute(initial = false) {
 
   if (initial && casesById.has(parameters.get('ucase281'))) {
     selectedCase = parameters.get('ucase281');
+    selectedFrame=Number(parameters.get('frame')||0);
     caseOptions();
   }
   const oldLink = [...parameters.keys()].some(key => /^(focus252|tab252|compare256|tab|feature)$/.test(key));
@@ -275,7 +278,12 @@ function applyRoute(initial = false) {
   if (destination) requestAnimationFrame(() => byId(destination)?.scrollIntoView({block:'start'}));
 }
 
+const initialParams=new URLSearchParams(location.search);
+if(casesById.has(initialParams.get('ucase281')))selectedCase=initialParams.get('ucase281');
+selectedFrame=Number(initialParams.get('frame')||0);
 caseOptions();
+mountDifferential(magnify);
+mountAssessment();
 renderReport(reports[0][0],byId('ec-report'));
 renderStage();
 renderComparison();

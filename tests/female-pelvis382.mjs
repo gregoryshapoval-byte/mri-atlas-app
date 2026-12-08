@@ -167,7 +167,14 @@ try {
       const button=page.locator('[data-cyst="'+id+'"]');
       await button.click();
       assert.equal(await button.getAttribute('aria-pressed'),'true',id);
-      await verifyClinicalCard(page.locator('#cyst-image'),id);
+      const card=page.locator('#cyst-image'),viewer=card.locator('.ec8-viewer').first();
+      assert.equal(await card.locator('[data-case-scheme]').first().getAttribute('data-case-scheme'),id);
+      await viewer.locator('.ec8-choices button').last().click();
+      const image=viewer.locator('.ec8-stage img');
+      await image.evaluate(im=>im.decode());
+      assert.equal(await image.getAttribute('src'),media[id].image,id);
+      assert.deepEqual(await image.evaluate(im=>[im.naturalWidth,im.naturalHeight]),[media[id].width,media[id].height],id);
+      assert.equal(await viewer.locator('.ec8-caption a').first().getAttribute('href'),media[id].url,id);
     }
     for(const id of clinicalIds)await verifyClinicalCard(page.locator('#'+id),id);
 
@@ -180,9 +187,21 @@ try {
     for(const c of uterineCases){
       const name=c.organ==='cervical'?'cervical-cancer':'endometrial-cancer';
       await open(name+'.html?ucase281='+c.id);
-      const card=page.locator('#u281-'+c.id+' details[open]');
-      await card.waitFor();
-      await verifyCard(card,c.id);
+      if(c.organ==='endometrial'||c.organ==='cervical'){
+        const card=page.locator('#u281-'+c.id);
+        await card.locator('.ec8-viewer').first().waitFor();
+        assert(await card.locator('svg').count(),c.id);
+        for(let i=0;i<c.panels.length;i++){
+          await card.locator('.ec8-viewer').first().locator('.ec8-choices button').nth(i).click();
+          await card.locator('.ec8-viewer').first().locator('.ec8-stage img').evaluate(img=>img.decode());
+          assert.equal(await card.locator('.ec8-viewer').first().getAttribute('data-frame'),String(i));
+          assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width,c.id);
+        }
+      }else{
+        const card=page.locator('#u281-'+c.id+' details[open]');
+        await card.waitFor();
+        await verifyCard(card,c.id);
+      }
     }
     await open('endometriosis.html?case252=usl&tab252=cases');
     await page.locator('#realCase [data-case-scheme="usl"]').waitFor();

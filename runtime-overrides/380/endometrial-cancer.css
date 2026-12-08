@@ -43,3 +43,26 @@
 #ec-zoom-image.ec-magnified { max-width: none; max-height: none; }
 #u281reference { margin: 1.5rem 0; }
 body[data-module=endometrial] .reviewJump256 { display: none; }
+
+/* Stage 8: stable, centred clinical viewport; original raster is never altered. */
+.ec8-viewer{min-width:0;margin:.7rem 0;}
+.ec8-stage{--stage-height:clamp(220px,62vw,410px);height:var(--stage-height);background:#080c11;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:.65rem;min-width:0;}
+.ec8-image-box{position:relative;overflow:hidden;flex:none;width:min(100%,calc(var(--stage-height)*var(--ratio)));aspect-ratio:var(--ratio);max-height:var(--stage-height);}
+.ec8-image-box img{position:absolute;display:block;max-width:none!important;max-height:none!important;object-fit:fill;margin:0!important;}
+.ec8-controls,.ec8-choices{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.5rem 0;}
+.ec8-controls button,.ec8-choices button,.ec8-controls a{font:inherit;color:inherit;border:1px solid #456077;background:#182b39;border-radius:.5rem;padding:.4rem .6rem;}
+.ec8-choices button[aria-pressed=true]{border-color:#85c5d0;background:#204552;}
+.ec8-caption{min-height:4.4em;margin:.3rem 0;overflow-wrap:anywhere;}
+.ec8-report textarea,#ec8-draft{width:100%;box-sizing:border-box;color:inherit;background:#131e29;border:1px solid #456077;border-radius:.5rem;padding:.6rem;font:inherit;}
+.ec8-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.5rem;}
+.ec8-fields select{width:100%;max-width:100%;}
+.ec8-measure{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;}
+.ec8-measure input{width:100%;min-width:0;box-sizing:border-box;background:#131e29;border:1px solid #456077;padding:.45rem;color:inherit;font:inherit;}
+#ec8-ratio{display:block;padding:.6rem 0;color:#9edbe0;}
+.ec8-depth-scheme svg{width:min(100%,370px);display:block;margin:auto;}
+.ec8-report output{display:block;}
+
+/* Shared clinical viewport for cervical module. */
+body[data-module=cervical] #cc9-select,body[data-module=cervical] #cc9-diff-select{display:block;width:100%;min-width:0;max-width:100%;margin:.5rem 0;background:#131e29;color:inherit;border:1px solid #456077;padding:.5rem;}
+#cc9-map textarea{width:100%;box-sizing:border-box;color:inherit;background:#131e29;border:1px solid #456077;padding:.6rem;font:inherit;}
+#cc9-size{display:block;padding:.7rem 0;color:#9edbe0;}

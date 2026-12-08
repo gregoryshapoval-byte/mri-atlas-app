@@ -8,7 +8,7 @@ const sections = {
   'pelvic-prolapse.html':['prolapse','Открыть примеры динамической МРТ'],
   'cervical-cancer.html':['cervix','МРТ после химиолучевой терапии'],
   'endometriosis.html':['anatomy','Карта эндометриоза · нормальная анатомия'],
-  'bladder-urethra.html':['cysts','Кисты влагалища и парауретральной области'],
+  'bladder-urethra.html':['cysts','Влагалище, вульва и парауретральная область'],
 };
 const entry=sections[route];
 if(entry){

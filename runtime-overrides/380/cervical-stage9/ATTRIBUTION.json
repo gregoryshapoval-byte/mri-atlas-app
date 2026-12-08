@@ -1,0 +1,29 @@
+[
+  {
+    "file": "cervical-stage9/fig20.png",
+    "figure": 20,
+    "authors": "Otero-García et al.",
+    "doi": "10.1186/s13244-019-0696-8",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "0dfda04bf56b13bfdb963b7a19b91130ef9f7f466829b99b07bd7f949c9ac08b"
+  },
+  {
+    "file": "cervical-stage9/fig21.png",
+    "figure": 21,
+    "authors": "Otero-García et al.",
+    "doi": "10.1186/s13244-019-0696-8",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "7e5955c96848f06d9fde3c94c2e31a8d4c550aa01006af3e9d3214e10fdb4670"
+  },
+  {
+    "file": "cervical-stage9/fig22.png",
+    "figure": 22,
+    "authors": "Otero-García et al.",
+    "doi": "10.1186/s13244-019-0696-8",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "43ade3b7584877432fcb7c7bab95e04c980500a19e3f687e43857b075a09ae6a"
+  }
+]

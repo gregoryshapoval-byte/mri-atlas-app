@@ -7,7 +7,7 @@ export const femalePelvisGroups=[
  {direct:true,icon:'endometriosis',urls:['endometriosis.html']},
  {title:'Онкогинекология',icon:'oncology',description:'Шейка матки и эндометрий · МР-стадирование',urls:['cervical-cancer.html','endometrial-cancer.html']},
  {title:'Миометрий и аномалии развития',icon:'uterus',description:'Аденомиоз, миомы, аномалии матки и влагалища',urls:['adenomyosis.html','fibroids.html','mullerian-anomalies.html']},
- {title:'Влагалище, тазовое дно и промежность',icon:'floor',description:'Кисты, пролапс, сфинктеры и ЭКХ',urls:['female-pelvis-clinical.html#cysts','pelvic-prolapse.html','perianal-mri.html','pilonidal-sinus.html?from=pelvis']},
+ {title:'Влагалище, тазовое дно и промежность',icon:'floor',description:'Кисты, опухоли вульвы и влагалища, пролапс, сфинктеры и ЭКХ',urls:['female-pelvis-clinical.html#cysts','pelvic-prolapse.html','perianal-mri.html','pilonidal-sinus.html?from=pelvis']},
  {title:'Свищи',icon:'fistula-model',description:'Учебный ход, реальные МРТ и влагалищные свищи',urls:['perianal-mri.html?fistula=parks-1','perianal-cases.html#cases','perianal-cases.html#vaginal']},
  {title:'После лечения',icon:'fistula-followup',description:'Действующие разделы контроля свищей и прямой кишки',urls:['perianal-cases.html#followup','rectal-post-treatment.html']},
  {title:'Мочевой пузырь и уретра',icon:'urinary-group',description:'Анатомия и VI-RADS',urls:['bladder-urethra.html','virads.html']},

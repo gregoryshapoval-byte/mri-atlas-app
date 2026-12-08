@@ -1,5 +1,6 @@
 import {cysts, tracks, landmarks, landmarkUrl} from './female-pelvis-clinical-data.js';
 import {media} from './female-pelvis-clinical-media.js';
+import {mountVaginal,catalog} from './vaginal-stage10.js';
 import {drawScheme} from './female-pelvis-clinical-schemes.js';
 
 const byId = id => document.getElementById(id);
@@ -34,19 +35,8 @@ function showMedia(container, id) {
   if (example.related) container.append(link(example.related.title, example.related.url));
 }
 
-let selected;
-function showCyst(id) {
-  const row=cysts.find(entry=>entry.id===id);
-  if(!row)return;
-  selected=id;
-  byId('cyst-name').textContent=row.title;
-  byId('cyst-where').textContent=row.where;
-  byId('cyst-check').textContent=row.check;
-  const source=byId('cyst-image');
-  source.replaceChildren();
-  showMedia(source, id);
-  for(const button of byId('cyst-buttons').children)button.setAttribute('aria-pressed',String(button.dataset.cyst===id));
-}
+let vaginal;
+function showCyst(id){vaginal?.show(id);}
 for(const row of cysts){
   const button=create('button',row.title);
   button.type='button';
@@ -79,12 +69,13 @@ for(const [id,section] of Object.entries(tracks)){
 }
 
 for(const item of landmarks)byId('anatomy-links').append(link(item[0],landmarkUrl(item)));
+vaginal=mountVaginal();
 function openTarget(){
   const id=location.hash.slice(1);
-  const target=cysts.some(c=>c.id===id)?id:selected||'gartner';
-  showCyst(target);
-  if(id===target)byId('cysts').scrollIntoView();
+  const target=catalog.some(c=>c.id===id)?id:null;
+  if(target)showCyst(target);
+  if(target)byId('cysts').scrollIntoView();
   else if(id)byId(id)?.scrollIntoView();
 }
 window.addEventListener('hashchange',openTarget);
-openTarget();
+if(location.hash){const id=location.hash.slice(1);if(catalog.some(c=>c.id===id))byId('cysts').scrollIntoView();else byId(id)?.scrollIntoView();}

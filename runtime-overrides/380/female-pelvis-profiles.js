@@ -142,6 +142,12 @@ export function setupFemalePelvisProfiles(series, annotations, jumpTo, getPanels
   host.querySelector('.pelvisStructureOpen').onclick=()=>{host.close();renderGuide();guide.showModal();};
   document.querySelector('#pelvisProfileOpen').onclick=()=>{update();host.showModal();};
   const params=new URLSearchParams(location.search);
+  const returnVag=params.get('returnVag');
+  if(returnVag&&/^[a-z0-9-]{1,60}$/.test(returnVag)){const a=document.querySelector('.viewerTop .viewerBack');if(a){const f=/^\d{1,2}$/.test(params.get('returnFrame')||'')?params.get('returnFrame'):'0';a.href='female-pelvis-clinical.html?'+new URLSearchParams({vagcase:returnVag,frame:f,pelvisOrigin:'female'})+'#cysts';a.textContent='‹ К МР-примеру';}}
+  const returnCc=params.get('returnCc');
+  if(returnCc&&/^[a-z0-9-]{1,60}$/.test(returnCc)){const a=document.querySelector('.viewerTop .viewerBack');if(a){const f=/^\d{1,2}$/.test(params.get('returnFrame')||'')?params.get('returnFrame'):'0',diff=params.get('returnCcKind')==='diff';a.href='cervical-cancer.html?'+new URLSearchParams(diff?{ccdiff:returnCc,diffFrame:f,pelvisOrigin:'female'}:{ucase281:returnCc,frame:f,pelvisOrigin:'female'})+(diff?'#cc9-diff':'#real281');a.textContent='‹ К МР-примеру';}}
+  const returnEc=params.get('returnEc');
+  if(returnEc&&/^[a-z0-9-]{1,60}$/.test(returnEc)){const a=document.querySelector('.viewerTop .viewerBack');if(a){const f=/^\d{1,2}$/.test(params.get('returnFrame')||'')?params.get('returnFrame'):'0',diff=params.get('returnEcKind')==='diff';a.href='endometrial-cancer.html?'+new URLSearchParams(diff?{ecdiff:returnEc,diffFrame:f,pelvisOrigin:'female'}:{ucase281:returnEc,frame:f,pelvisOrigin:'female'})+(diff?'#ec8-differential':'#real281');a.textContent='‹ К МР-примеру';}}
   const returnAdeno=params.get('returnAdeno');
   if(returnAdeno&&/^[a-z0-9-]{1,60}$/.test(returnAdeno)){const a=document.querySelector('.viewerTop .viewerBack');if(a){a.href='adenomyosis.html?'+new URLSearchParams({caseAdeno:returnAdeno,frame:/^\d{1,2}$/.test(params.get('returnFrame')||'')?params.get('returnFrame'):'0',pelvisOrigin:'female'});a.textContent='‹ К МР-примеру';}}
   const returnMyoma=params.get('returnMyoma');

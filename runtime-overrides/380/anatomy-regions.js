@@ -1485,8 +1485,8 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
-        "title": "Кисты влагалища и парауретральной области",
-        "description": "Гартнер, Бартолини, Скин и дивертикул уретры",
+        "title": "Влагалище, вульва и парауретральная область",
+        "description": "Кисты · воспаление · опухоли · топография · МР-описание",
         "url": "female-pelvis-clinical.html#cysts",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "menu-thumbs/female-pelvis-mri.webp",

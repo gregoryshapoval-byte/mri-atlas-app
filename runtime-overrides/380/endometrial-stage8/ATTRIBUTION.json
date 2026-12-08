@@ -1,0 +1,46 @@
+[
+  {
+    "file": "endometrial-stage8/latif2021-fig1.png",
+    "sha256": "8075c823c64d2332b0db86664bff85cc98bbba062cc0dd2e852370fa3d6a377b",
+    "figure": 1,
+    "source": "https://doi.org/10.1186/s43055-021-00487-0",
+    "download": "https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs43055-021-00487-0/MediaObjects/43055_2021_487_Fig1_HTML.png",
+    "authors": "Mahmoud Abdel Latif, M. Salah Tantawy, Hebatullah Safwat Mosaad",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "None to original; virtual crop of A–D in viewer; E–F available in original."
+  },
+  {
+    "file": "endometrial-stage8/latif2021-fig2.png",
+    "sha256": "a7156608cb084c15f852c13fd057bbe1fd1614bb71e28f03022f149c5da19f09",
+    "figure": 2,
+    "source": "https://doi.org/10.1186/s43055-021-00487-0",
+    "download": "https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs43055-021-00487-0/MediaObjects/43055_2021_487_Fig2_HTML.png",
+    "authors": "Mahmoud Abdel Latif, M. Salah Tantawy, Hebatullah Safwat Mosaad",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "None to original; virtual crop of A–D in viewer; E–F available in original."
+  },
+  {
+    "file": "endometrial-stage8/latif2021-fig3.png",
+    "sha256": "d475dec8b054fe335e0cf207f32dcb278302ebbc0d5973ce78bcf9cce9d802c3",
+    "figure": 3,
+    "source": "https://doi.org/10.1186/s43055-021-00487-0",
+    "download": "https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs43055-021-00487-0/MediaObjects/43055_2021_487_Fig3_HTML.png",
+    "authors": "Mahmoud Abdel Latif, M. Salah Tantawy, Hebatullah Safwat Mosaad",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "None to original; virtual crop of A–D in viewer; E–F available in original."
+  },
+  {
+    "file": "endometrial-stage8/latif2021-fig4.png",
+    "sha256": "5faa29951831aefa16b4081f4827d94e965f265baaa263c6bc39145b7fbe1dea",
+    "figure": 4,
+    "source": "https://doi.org/10.1186/s43055-021-00487-0",
+    "download": "https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs43055-021-00487-0/MediaObjects/43055_2021_487_Fig4_HTML.png",
+    "authors": "Mahmoud Abdel Latif, M. Salah Tantawy, Hebatullah Safwat Mosaad",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "None to original; virtual crop of A–D in viewer; E–F available in original."
+  }
+]

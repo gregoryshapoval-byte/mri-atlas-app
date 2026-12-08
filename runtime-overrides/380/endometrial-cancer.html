@@ -1,9 +1,11 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10171f"><title>Рак эндометрия · MRIAtlas</title><link rel="stylesheet" href="multiple-sclerosis.css"><link rel="stylesheet" href="neuro205.css"><link rel="stylesheet" href="sacroiliitis.css"><link rel="stylesheet" href="uterine-cancer.css"><link rel="stylesheet" href="app-tools251.css"><link rel="stylesheet" href="search252.css"><link rel="stylesheet" href="review256.css"><link rel="stylesheet" href="protocol257.css"><link rel="stylesheet" href="essence260.css"><link rel="stylesheet" href="endometrial-cancer.css"></head><body data-report-tools data-module="endometrial"><header><a href="region.html?area=female-pelvis">‹ Женский таз</a><span id="ec-version">MRIAtlas</span></header>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10171f"><title>Эндометрий и рак эндометрия · MRIAtlas</title><link rel="stylesheet" href="multiple-sclerosis.css"><link rel="stylesheet" href="neuro205.css"><link rel="stylesheet" href="sacroiliitis.css"><link rel="stylesheet" href="uterine-cancer.css"><link rel="stylesheet" href="app-tools251.css"><link rel="stylesheet" href="search252.css"><link rel="stylesheet" href="review256.css"><link rel="stylesheet" href="protocol257.css"><link rel="stylesheet" href="essence260.css"><link rel="stylesheet" href="endometrial-cancer.css"></head><body data-report-tools data-module="endometrial"><header><a href="region.html?area=female-pelvis">‹ Женский таз</a><span id="ec-version">MRIAtlas</span></header>
 <main>
-<h1>Рак эндометрия</h1>
+<h1>Эндометрий и рак эндометрия</h1>
 <p class="lead">МРТ для оценки глубины инвазии и распространения опухоли</p>
 <nav class="ec-nav" aria-label="Рак эндометрия">
-  <a href="#real281" aria-current="location">МР-примеры</a>
+  <a href="#real281" aria-current="location">МР-примеры рака</a>
+  <a href="#ec8-differential">Норма и имитаторы</a>
+  <a href="#ec8-assessment">Карта стадирования</a>
   <a href="#ec-comparisons">Сравнения</a>
   <a href="#ec-stages">FIGO и схемы</a>
   <a href="#ec-reports">Примеры описаний</a>
@@ -18,6 +20,19 @@
   <button type="button" id="ec-case-reset">Сбросить поиск</button>
   <output id="u281count" aria-live="polite"></output>
   <div id="u281cases"></div>
+</section>
+<section id="ec8-differential" class="ec-section" hidden>
+<h2>Нормальный эндометрий и дифференциальный ряд</h2>
+<label for="ec8-diff-select">Клиническая задача</label><select id="ec8-diff-select"></select>
+<article id="ec8-diff-card" class="ec-card"></article></section>
+<section id="ec8-assessment" class="ec-section" hidden>
+<h2>Карта первичного МР-стадирования</h2>
+<p>Карта анатомического распространения, а не автоматическая стадия FIGO. Заполняйте по полному исследованию. Неизвестные поля не трактуются как норма.</p>
+<article class="ec-card"><h3>Инвазия миометрия</h3><p>Измерьте максимальную глубину от предполагаемой исходной эндомиометриальной границы и толщину стенки вдоль того же направления, исключив внутриполостную опухоль. При деформации или неопределённой границе не форсируйте числовую оценку.</p>
+<div class="ec8-measure"><label>Глубина, мм<input type="number" id="ec8-depth" min="0" step="0.1" inputmode="decimal"></label><label>Локальная толщина, мм<input type="number" id="ec8-wall" min="0.1" step="0.1" inputmode="decimal"></label></div><label><input type="checkbox" id="ec8-quality"> Глубина неопределённа</label><output id="ec8-ratio" aria-live="polite"></output>
+<div class="ec8-depth-scheme"><svg viewBox="0 0 260 110" role="img" aria-label="Схема отношения глубины инвазии к толщине стенки"><rect x="20" y="20" width="220" height="66" rx="8" fill="#687a8e"/><rect x="20" y="20" width="30" height="66" rx="5" fill="#64c7d2"/><path d="M50 36L125 46L107 62L50 63Z" fill="#ff9a6d"/><path d="M50 8V18M125 8V18M50 13H125M50 91V103M240 91V103M50 98H240" stroke="#b6c7d4" stroke-width="2"/><text x="87" y="10" fill="#e5e9ef" font-size="10" text-anchor="middle">Глубина</text><text x="145" y="109" fill="#e5e9ef" font-size="10" text-anchor="middle">Толщина миометрия</text></svg></div></article>
+<article class="ec-card"><h3>Распространение</h3><div id="ec8-fields" class="ec8-fields"></div><p><a href="female-pelvis-mri.html?nodes=all&amp;series=629-contraste_&amp;frame=9&amp;pelvisOrigin=female">Связанный раздел лимфоузлов</a></p><p>Размеры и станции подозрительных узлов, протяжённость очагов, сторона и степень уверенности добавляются вручную. МРТ не определяет LVSI, гистотип, молекулярный профиль или размер микрометастатического депозита.</p></article>
+<label for="ec8-draft">Редактируемый черновик</label><textarea id="ec8-draft" rows="14"></textarea><button type="button" id="ec8-copy">Копировать черновик</button><output id="ec8-status" aria-live="polite"></output>
 </section>
 <section id="ec-comparisons" class="ec-section" hidden>
   <h2>Похожие находки на МРТ</h2>
@@ -45,7 +60,7 @@
   <article id="ec-report" class="ec-card" aria-live="polite"></article>
 </section>
 <section id="ec-protocol" class="ec-section" hidden>
-  <h2>МР-протокол первичного стадирования</h2>
+  <h2>МР-протокол первичного стадирования</h2><p>GE Signa Voyager 1,5 Т: тазовая многоканальная катушка; Т2 FRFSE высокого разрешения без подавления жира, косоаксиально поперёк полости матки, срез около 3 мм. DWI/ADC с контролем деформации; многофазная Т1 FS (например LAVA), при возможности с совпадающей геометрией. Конкретные параметры адаптируйте к пациентке, SNR и артефактам.</p>
   <dl id="ec-protocol-steps" class="ec-steps"></dl>
   <details class="ec-evidence"><summary>Подозрение на местный рецидив после лечения</summary>
     <p>Уточните тип лечения, срок после него и доступные предыдущие исследования. Оцените купол влагалища, боковые стенки таза, смежные органы и лимфоузлы. Сопоставьте Т2, диффузию с ИКД и усиление. Новый узловой компонент и его динамика информативнее изолированного изменения сигнала в зоне рубца.</p>
