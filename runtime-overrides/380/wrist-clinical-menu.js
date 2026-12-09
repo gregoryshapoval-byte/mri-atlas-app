@@ -179,8 +179,8 @@ function showCase(item) {
       mountTfccGallery(photos,examples,photoIds,item.id,comparison?.scope);
       photos.after(scanHint);
     } else {
-      photos.append(...examples);
-      examples[0].append(scanHint);
+      mountTfccGallery(photos,examples,photoIds,item.id,comparison?.scope,true);
+      photos.after(scanHint);
     }
   } else photos.after(scanHint);
   let anatomyLabel = item.group === 'tfcc' && !['split','palmer-1c'].includes(item.id)

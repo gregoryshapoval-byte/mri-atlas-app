@@ -177,3 +177,11 @@
 .tfcc-gallery figcaption {min-height:6em;}
 .tfcc-method-note {color:#9ed8f8;font-weight:700;margin:.4rem 0;}
 .tfcc-scope {color:#c0d0dd;font-size:.88rem;margin:.4rem 0;line-height:1.4;}
+
+/* Stage 15: fixed image viewport independent of the frame title and caption. */
+.tfcc-gallery article:not([hidden]) {display:flex;flex-direction:column;}
+.tfcc-gallery article:not([hidden]) > figure {display:contents;}
+.tfcc-gallery article > h3 {order:2;min-height:0;margin:.55rem 0 .25rem;}
+.tfcc-gallery article .wrist-photo-button {order:1;}
+.tfcc-gallery article figcaption {order:3;min-height:0;}
+.tfcc-gallery [hidden] {display:none !important;}

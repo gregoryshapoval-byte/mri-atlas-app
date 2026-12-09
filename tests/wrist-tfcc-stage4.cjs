@@ -44,5 +44,15 @@ const url=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
  const svg=ui.cards[0].image.owner.children[0];assert.notEqual(svg.getAttribute('viewBox'),'0 0 742 742');ui.full.onclick();assert.equal(svg.getAttribute('viewBox'),'0 0 742 742');ui.next.onclick();assert.equal(ui.counter.textContent,'2 / 3');
  ui=mount();assert.equal(ui.counter.textContent,'2 / 3');ui.select.value='1.5';ui.select.onchange();assert.equal(ui.counter.textContent,'1 / 2');ui.next.onclick();assert.ok(ui.next.disabled);
  ui.select.value='all';ui.select.onchange();assert.equal(ui.counter.textContent,'1 / 4');ui.next.onclick();ui.next.onclick();ui.next.onclick();assert.match(ui.status.textContent,/МР-артрография/);
+ // Stage 15 legacy gallery preserves other modalities and uses the same fixed-frame controls.
+ const legacy=new Node('div'),legacyCards=ids.map(card);
+ g.mountTfccGallery(legacy,legacyCards,ids,'legacy-check','scope',true);
+ const [legacySelect,legacyBar,legacyStatus]=legacy.children;
+ assert(legacySelect.hidden);assert.equal(legacyBar.children[1].textContent,'1 / 4');
+ assert.equal(legacyCards.filter(c=>!c.hidden).length,1);
+ legacyBar.children[2].onclick();assert.equal(legacyBar.children[1].textContent,'2 / 4');
+ assert.match(legacyStatus.textContent,/Метод и источник/);
+ const legacy2=new Node('div');g.mountTfccGallery(legacy2,ids.map(card),ids,'legacy-check','scope',true);
+ assert.equal(legacy2.children[1].children[1].textContent,'2 / 4');
  console.log('Palmer 9 types, 15 TFCC cards, 12 assets, 4 confirmed 1.5 T panels; crop, method filter, full frame and session restore OK');
 })().catch(e=>{console.error(e);process.exit(1)})

@@ -60,9 +60,24 @@ export const tfccAssessment = {
  'palmer-2d':['Все признаки 2C + дефект полулунно-трёхгранной связки (ПТС, LTIL); отдельно проверить её мембранозную, ладонную и тыльную части.','Тонкая перфорация ПТС плохо различима на 1,5 Т; выраженный дефект виден лучше. Без подтверждения ПТС — не устанавливать 2D.'],
  'palmer-2e':['Признаки 2D + локтезапястный артроз: выраженная потеря хряща, субхондральные кисты, склероз/деформация, остеофиты.','ДЛЛС-артроз не заменяет локтезапястный артроз. Не присваивать 2E по кистам или по изображениям разных случаев.']
 };
-// Normalized center and retained width/height; unpublished base images are deliberately full frame.
+// Normalized center and retained width/height; reviewed base images include targeted views.
 // Full multi-panel figures must remain complete, including all annotations.
 export const tfccFocus = {
+ 'central.jpg':[.59,.62,.75,.65], 'styloid.jpg':[.34,.65,.66,.66],
+ 'fovea.webp':[.62,.43,.8,.73], 'split.webp':[.54,.57,.82,.73],
+ 'sl-normal.webp':[.53,.56,.88,.82], 'sl-tear.webp':[.51,.58,.82,.82],
+ 'normal.webp':[.53,.49,.91,.85], 'recess.webp':[.58,.36,.80,.70],
+ 'sl-dorsal-intact.webp':[.48,.39,.89,.78], 'sl-dorsal-subtle.webp':[.46,.35,.78,.75],
+ 'sl-dorsal-disrupted.webp':[.43,.45,.79,.88], 'secondary-stabilizer.jpg':[.66,.31,.66,.61],
+ 'lt-volar-normal.webp':[.47,.54,.88,.85],
+ 'de-quervain.jpg':[.24,.35,.55,.65], 'distal-intersection.jpg':[.37,.25,.72,.55],
+ 'epl-rupture.webp':[.53,.28,.58,.55], 'ecu-subsheath.webp':[.5,.50,.95,.95],
+ 'scaphoid-occult.webp':[.52,.45,.86,.79], 'ulnocarpal-cyst.webp':[.66,.65,.66,.67],
+ 'pd-ax-009.jpg':[.5,.52,.87,.75], 'pd-ax-006.jpg':[.50,.54,.84,.72],
+ 'pd-ax-011.jpg':[.50,.54,.88,.77], 'pd-ax-012.jpg':[.50,.54,.87,.77],
+ 'pd-ax-016.jpg':[.50,.54,.86,.78], 'pd-ax-037.jpg':[.51,.51,.86,.88],
+ 'pd-cor-006.jpg':[.54,.50,.69,.82],
+
  'complete-ulnar.webp':[.30,.57,.76,.76], 'deep-bursa.webp':[.55,.5,.78,.75],
  'dorsal-capsule.webp':[.73,.29,.64,.58], 'druj-axial.webp':[.75,.37,.68,.70],
  'impaction-wear.jpg':[.66,.65,.70,.72], 'mixed-disc.webp':[.38,.60,.75,.7],
