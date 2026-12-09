@@ -54,3 +54,18 @@ if(['cartilage','arthritis'].includes(jointPage)&&/^[a-z][a-z0-9-]*$/.test(joint
  const back=document.querySelector('.viewerBack, header a[href="region.html?area=wrist"]');
  if(back){back.href='wrist-'+jointPage+'-atlas.html#'+jointTopic+'/'+jointFrame;back.textContent='‹ К выбранному примеру';back.setAttribute('aria-label','Вернуться к выбранному примеру и кадру');}
 }
+
+const massTopic=params.get('massTopic'),massFrame=params.get('massFrame');
+if(/^[a-z][a-z0-9-]*$/.test(massTopic??'')&&/^\d{1,2}$/.test(massFrame??'')){
+ const back=document.querySelector('.viewerBack, header a[href="region.html?area=wrist"]');
+ if(back){back.href='wrist-mass-atlas.html#'+massTopic+'/'+massFrame;back.textContent='‹ К выбранному примеру';back.setAttribute('aria-label','Вернуться к примеру и кадру');}
+}
+
+// Retain navigator origin through a round-trip to the normal atlas.
+if(params.has('navEntry')){
+ const back=document.querySelector('.viewerBack, header a[href="region.html?area=wrist"]')||document.querySelector('header a');
+ if(back&&back.getAttribute('href')?.startsWith('wrist-')&&!back.getAttribute('href').startsWith('wrist-mri.html')){
+  const url=new URL(back.href,location.href);url.searchParams.set('navEntry',params.get('navEntry'));url.searchParams.set('fromWristNavigator','1');
+  back.href=url.pathname.split('/').pop()+url.search+url.hash;
+ }
+}

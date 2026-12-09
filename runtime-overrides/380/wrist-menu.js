@@ -10,8 +10,8 @@ export const wristGroups=[
  {title:'Кости и травмы',description:'Переломы, остеонекроз, костный мозг',icon:'bone',urls:['wrist-bone-atlas.html','bone-marrow.html?from=wrist','bone-lesions.html?from=wrist']},
  {direct:true,icon:'cartilage',urls:['wrist-cartilage-atlas.html']},
  {direct:true,icon:'arthritis',urls:['wrist-arthritis-atlas.html']},
- {direct:true,icon:'mass',urls:[c+'dorsal-ganglion']},
- {direct:true,icon:'postop',urls:['wrist-navigator.html#postop']},
+ {direct:true,icon:'mass',urls:['wrist-mass-atlas.html']},
+ {direct:true,icon:'postop',urls:['wrist-mass-atlas.html#post-tfcc']},
  {direct:true,icon:'protocol',urls:[c+'report']},
  {direct:true,icon:'hand',urls:['hand-mri.html']},
  {direct:true,icon:'all',urls:['wrist-clinical.html']}

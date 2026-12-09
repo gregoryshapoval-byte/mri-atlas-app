@@ -3224,7 +3224,13 @@
     "wrist-cartilage-atlas.html",
     "wrist-arthritis-atlas.html",
     "wrist-joint-atlas-data.js",
-    "wrist-joint-atlas.js"
+    "wrist-joint-atlas.js",
+    "wrist-mass-atlas.html",
+    "wrist-mass-atlas.js",
+    "wrist-mass-atlas-data.js",
+    "wrist-navigator.css",
+    "wrist-navigator-index.js",
+    "wrist-navigator-return.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

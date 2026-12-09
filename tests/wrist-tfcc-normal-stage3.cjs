@@ -1,7 +1,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm'),path=require('node:path');
 const root=process.env.ASSETS||path.resolve(__dirname,'../build/runtime-assets');
 const html=fs.readFileSync(path.join(root,'wrist-tfcc-normal.html'),'utf8');
-const script=html.match(/<script>([\s\S]+)<\/script>/)[1];
+const script=html.match(/<script>([\s\S]+?)<\/script>/)[1];
 const cut=script.indexOf('const select=$(');
 assert.ok(cut>0);
 const data=vm.runInNewContext(script.slice(0,cut)+'\n;JSON.stringify({frames,topics,schemas,entries})',{document:{}});

@@ -993,16 +993,16 @@ export const regions=[
       },
       {
         "title": "Образования",
-        "description": "Ганглии запястья",
-        "url": "wrist-clinical.html#dorsal-ganglion",
+        "description": "Ганглии, солидные и сосудистые образования",
+        "url": "wrist-mass-atlas.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "menu-thumbs/wrist-mode-ligaments.webp",
         "contentKind": "clinical"
       },
       {
         "title": "Послеоперационные изменения",
-        "description": "Туннельные невропатии после лечения; другие примеры — этап 13",
-        "url": "wrist-navigator.html#postop",
+        "description": "После шва ТФХК и межкостных связок, декомпрессия, осложнения",
+        "url": "wrist-mass-atlas.html#post-tfcc",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "menu-thumbs/wrist-mode-ligaments.webp",
         "contentKind": "reference"
