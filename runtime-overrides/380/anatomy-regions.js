@@ -540,6 +540,46 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
+        "title": "Слёзная железа · воспаление и опухоли",
+        "description": "Диффузное увеличение, IgG4, лимфома, аденома и карцинома",
+        "url": "orbit-lacrimal.html?topic=dacryoadenitis",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "orbit-inflammation-cases/dac-t2.jpg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Слёзный мешок и носослёзный проток",
+        "description": "Дакриоцистоцеле, дакриоцистит, обструкция",
+        "url": "orbit-lacrimal.html?topic=dacryocystocele",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "orbit-lacrimal-cases/dacryocystocele.png",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Ретинобластома и лейкокория",
+        "description": "Стадирование, Коатс, персистирующая фетальная сосудистая сеть",
+        "url": "orbit-globe.html?topic=retinoblastoma",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "orbit-globe-cases/rb-15t.png",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Меланома и другие заболевания глазного яблока",
+        "description": "Меланома, метастазы, отслойки и склерит",
+        "url": "orbit-globe.html?topic=melanoma",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "orbit-globe-cases/melanoma.png",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Детские аномалии и опухоли",
+        "description": "Колобома, микрофтальм, рабдомиосаркома",
+        "url": "orbit-globe.html?topic=coloboma",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "orbit-globe-cases/coloboma.png",
+        "contentKind": "clinical"
+      },
+      {
         "title": "Патология слёзной железы",
         "description": "Диффузное увеличение и узел",
         "url": "orbits-optic.html?focus254=lacrimal",

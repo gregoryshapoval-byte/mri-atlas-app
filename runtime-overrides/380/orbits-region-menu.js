@@ -65,10 +65,23 @@ export const orbitsGroups=[
     ]
   },
   {
-    "direct": true,
+    "title": "Слёзный аппарат",
+    "description": "Железа, мешок и носослёзный проток",
     "icon": "lacrimal",
     "urls": [
+      "orbit-lacrimal.html?topic=dacryoadenitis",
+      "orbit-lacrimal.html?topic=dacryocystocele",
       "orbits-optic.html?focus254=lacrimal"
+    ]
+  },
+  {
+    "title": "Глазное яблоко и детская патология",
+    "description": "Внутриглазные опухоли, отслойки, детская лейкокория и аномалии",
+    "icon": "orbit-normal",
+    "urls": [
+      "orbit-globe.html?topic=retinoblastoma",
+      "orbit-globe.html?topic=melanoma",
+      "orbit-globe.html?topic=coloboma"
     ]
   },
   {
@@ -158,6 +171,12 @@ export const orbitsIcons={
   ]
 };
 export const orbitsSectionIcons=new Map([
+  ["orbit-lacrimal.html?topic=dacryoadenitis", "lacrimal"],
+  ["orbit-lacrimal.html?topic=dacryocystocele", "lacrimal"],
+  ["orbit-globe.html?topic=retinoblastoma", "orbit-normal"],
+  ["orbit-globe.html?topic=melanoma", "orbit-normal"],
+  ["orbit-globe.html?topic=coloboma", "orbit-normal"],
+
   ["orbit-vascular.html?topic=cvm","cvm"],
   ["orbit-vascular.html?topic=avm","cvm"],
   ["orbit-vascular.html?topic=sov-thrombosis","cvm"],
