@@ -42,3 +42,9 @@ if(/^[a-z][a-z0-9-]*$/.test(nerveTopic??'')&&/^\d{1,2}$/.test(nerveFrame??'')){
  const back=document.querySelector('.viewerBack, header a[href="region.html?area=wrist"]');
  if(back){back.href='wrist-nerve-atlas.html#'+nerveTopic+'/'+nerveFrame;back.textContent='‹ К выбранному примеру нервов';back.setAttribute('aria-label','Вернуться к выбранному примеру и кадру');}
 }
+
+const boneTopic=params.get('boneTopic'),boneFrame=params.get('boneFrame');
+if(/^[a-z][a-z0-9-]*$/.test(boneTopic??'')&&/^\d{1,2}$/.test(boneFrame??'')){
+ const back=document.querySelector('.viewerBack, header a[href="region.html?area=wrist"]');
+ if(back){back.href='wrist-bone-atlas.html#'+boneTopic+'/'+boneFrame;back.textContent='‹ К выбранному примеру костей';back.setAttribute('aria-label','Вернуться к выбранному примеру и кадру');}
+}

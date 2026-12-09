@@ -3217,7 +3217,10 @@
     "wrist-menu.js",
     "wrist-navigation-data.js",
     "wrist-navigator.html",
-    "wrist-navigator.js"
+    "wrist-navigator.js",
+    "wrist-bone-atlas.html",
+    "wrist-bone-atlas-data.js",
+    "wrist-bone-atlas.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

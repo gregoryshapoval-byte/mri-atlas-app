@@ -7,7 +7,7 @@ export const wristGroups=[
  {title:'Связки и нестабильность',description:'Межкостные и наружные связки',icon:'ligaments',urls:['wrist-interosseous.html','wrist-instability.html']},
  {direct:true,icon:'tendons',urls:['wrist-tendon-atlas.html']},
  {title:'Нервы и туннели',description:'Срединный, локтевой и лучевой нервы',icon:'nerves',urls:['wrist-nerve-atlas.html','wrist-nerves.html']},
- {title:'Кости и травмы',description:'Переломы, остеонекроз, костный мозг',icon:'bone',urls:[c+'scaphoid-occult','bone-marrow.html?from=wrist','bone-lesions.html?from=wrist']},
+ {title:'Кости и травмы',description:'Переломы, остеонекроз, костный мозг',icon:'bone',urls:['wrist-bone-atlas.html','bone-marrow.html?from=wrist','bone-lesions.html?from=wrist']},
  {direct:true,icon:'cartilage',urls:[c+'wrist-cartilage']},
  {direct:true,icon:'arthritis',urls:['wrist-arthritis.html']},
  {direct:true,icon:'mass',urls:[c+'dorsal-ganglion']},

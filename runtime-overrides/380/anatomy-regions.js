@@ -978,7 +978,7 @@ export const regions=[
       {
         "title": "Кости и травмы",
         "description": "Переломы, несращение, остеонекроз",
-        "url": "wrist-clinical.html#scaphoid-occult",
+        "url": "wrist-bone-atlas.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "menu-thumbs/wrist-mode-ligaments.webp",
         "contentKind": "clinical"
