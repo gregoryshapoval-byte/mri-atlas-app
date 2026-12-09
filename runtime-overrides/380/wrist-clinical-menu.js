@@ -108,7 +108,7 @@ const drujLink = document.createElement('a');
 drujLink.className = 'modelLink';
 drujLink.href = 'wrist-druj.html';
 drujLink.textContent = 'ДЛЛС · конгруэнтность, стабилизаторы и патология →';
-const ligamentLinks=[['wrist-interosseous.html','Межкостные связки · подробная анатомия и повреждения'],['wrist-instability.html','Наружные связки и нестабильность'],['wrist-tendon-atlas.html','Сухожилия · шесть каналов и сгибатели'],['wrist-nerve-atlas.html','Нервы и туннели · подробная анатомия и патология'],['wrist-bone-atlas.html','Кости и травмы · переломы и остеонекроз']].map(([href,label])=>{
+const ligamentLinks=[['wrist-cartilage-atlas.html','Хрящ, артроз и импакция'],['wrist-arthritis-atlas.html','Артриты, синовиты и инфекции'],['wrist-interosseous.html','Межкостные связки · подробная анатомия и повреждения'],['wrist-instability.html','Наружные связки и нестабильность'],['wrist-tendon-atlas.html','Сухожилия · шесть каналов и сгибатели'],['wrist-nerve-atlas.html','Нервы и туннели · подробная анатомия и патология'],['wrist-bone-atlas.html','Кости и травмы · переломы и остеонекроз']].map(([href,label])=>{
  const a=document.createElement('a');a.className='modelLink';a.href=href;a.textContent=label+' →';return a;
 });
 legacyPicker.after(tfccNormalLink,drujLink,...ligamentLinks,chooser,jumps);

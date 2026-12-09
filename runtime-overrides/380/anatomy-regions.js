@@ -986,7 +986,7 @@ export const regions=[
       {
         "title": "Хрящ и артроз",
         "description": "Хондропатия, импакция, артроз",
-        "url": "wrist-clinical.html#wrist-cartilage",
+        "url": "wrist-cartilage-atlas.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "menu-thumbs/wrist-mode-ligaments.webp",
         "contentKind": "clinical"
@@ -1098,7 +1098,7 @@ export const regions=[
       {
         "title": "Лучезапястный сустав и кисть · воспалительные изменения",
         "description": "Лучезапястный, среднезапястный и дистальный лучелоктевой суставы; сгибательные и разгибательные влагалища; доступные суставы пальцев.",
-        "url": "wrist-arthritis.html",
+        "url": "wrist-arthritis-atlas.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "menu-thumbs/sacroiliitis.svg",
         "contentKind": "clinical"

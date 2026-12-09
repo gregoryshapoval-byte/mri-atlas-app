@@ -48,3 +48,9 @@ if(/^[a-z][a-z0-9-]*$/.test(boneTopic??'')&&/^\d{1,2}$/.test(boneFrame??'')){
  const back=document.querySelector('.viewerBack, header a[href="region.html?area=wrist"]');
  if(back){back.href='wrist-bone-atlas.html#'+boneTopic+'/'+boneFrame;back.textContent='‹ К выбранному примеру костей';back.setAttribute('aria-label','Вернуться к выбранному примеру и кадру');}
 }
+
+const jointPage=params.get('jointPage'),jointTopic=params.get('jointTopic'),jointFrame=params.get('jointFrame');
+if(['cartilage','arthritis'].includes(jointPage)&&/^[a-z][a-z0-9-]*$/.test(jointTopic??'')&&/^\d{1,2}$/.test(jointFrame??'')){
+ const back=document.querySelector('.viewerBack, header a[href="region.html?area=wrist"]');
+ if(back){back.href='wrist-'+jointPage+'-atlas.html#'+jointTopic+'/'+jointFrame;back.textContent='‹ К выбранному примеру';back.setAttribute('aria-label','Вернуться к выбранному примеру и кадру');}
+}
