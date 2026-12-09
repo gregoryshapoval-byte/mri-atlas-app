@@ -3248,7 +3248,20 @@
     "optic-cases/ms.jpg",
     "optic-cases/neuritis.png",
     "optic-cases/peri-ax.jpg",
-    "optic-cases/peri-cor.jpg"
+    "optic-cases/peri-cor.jpg",
+    "orbit-muscles.html",
+    "orbit-muscles.js",
+    "orbit-muscles-data.js",
+    "orbit-muscle-cases/apex-ax-normal.png",
+    "orbit-muscle-cases/apex-ax.png",
+    "orbit-muscle-cases/apex-cor-normal.png",
+    "orbit-muscle-cases/apex-cor.jpg",
+    "orbit-muscle-cases/myositis-15t.png",
+    "orbit-muscle-cases/ted-15t.png",
+    "orbit-muscle-cases/ted-cor.jpg",
+    "orbit-muscle-cases/ted-fat.jpg",
+    "orbit-muscle-cases/ted-medial.jpg",
+    "orbit-muscle-cases/ted-stir-followup.jpg"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

@@ -32,6 +32,8 @@ export const orbitsGroups=[
     "description": "Тиреоидная офтальмопатия, миозит, IgG4 и инфекция",
     "icon": "infl-group",
     "urls": [
+      "orbit-muscles.html?topic=normal",
+      "orbit-muscles.html?topic=ted",
       "orbits-optic.html?focus254=ted",
       "orbits-optic.html?focus254=myositis",
       "orbits-optic.html?focus254=igg4",
@@ -141,6 +143,8 @@ export const orbitsIcons={
   ]
 };
 export const orbitsSectionIcons=new Map([
+  ["orbit-muscles.html?topic=normal","orbit-normal"],
+  ["orbit-muscles.html?topic=ted","ted"],
   ["optic-pathway.html?topic=nerve","nerve-group"],
   ["optic-pathway.html?topic=optic-neuritis","optic"],
   [

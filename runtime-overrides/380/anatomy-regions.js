@@ -420,6 +420,22 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
+        "title": "Глазодвигательные мышцы · три плоскости",
+        "description": "Четыре прямые, две косые мышцы и леватор; прицельная норма",
+        "url": "orbit-muscles.html?topic=normal",
+        "type": "МР-АНАТОМИЯ",
+        "thumb": "brain-images/cor-025.jpg",
+        "contentKind": "mri"
+      },
+      {
+        "title": "Эндокринная офтальмопатия · реальные МР-примеры",
+        "description": "1,5 Т, сухожилия, активность, жировой компонент, верхушка и миозит",
+        "url": "orbit-muscles.html?topic=ted",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "orbit-muscle-cases/ted-15t.png",
+        "contentKind": "clinical"
+      },
+      {
         "title": "Тиреоидная офтальмопатия",
         "description": "Мышцы, клетчатка, верхушка",
         "url": "orbits-optic.html?focus254=ted",
