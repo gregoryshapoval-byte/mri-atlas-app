@@ -436,6 +436,22 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
+        "title": "Инфекция орбиты · целлюлит и абсцессы",
+        "description": "МРТ 1,5 Т, Chandler I–V, пазухи и осложнения",
+        "url": "orbit-inflammation.html?topic=cellulitis",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "orbit-inflammation-cases/cell-stir.jpg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Идиопатическое и системное воспаление орбит",
+        "description": "Псевдотумор, миозит, IgG4, склерозирующее воспаление",
+        "url": "orbit-inflammation.html?topic=idiopathic",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "orbit-inflammation-cases/ioi-cor.jpg",
+        "contentKind": "clinical"
+      },
+      {
         "title": "Тиреоидная офтальмопатия",
         "description": "Мышцы, клетчатка, верхушка",
         "url": "orbits-optic.html?focus254=ted",

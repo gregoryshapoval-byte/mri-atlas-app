@@ -7,7 +7,7 @@ const {regions}=await imp('anatomy-regions.js'),{orbitsGroups,orbitsIcons,orbits
 const {groups}=await imp('navigation238.js');
 const orbit=regions.find(r=>r.id==='orbits');assert.ok(orbit&&!orbit.hiddenFromHome);assert.equal(regions.filter(r=>r.id==='orbits').length,1);assert.ok(fs.existsSync(path.join(root,orbit.homeThumb)));
 const urls=orbitsGroups.flatMap(g=>g.urls);
-assert.equal(urls.length,19);assert.equal(new Set(urls).size,19);assert.deepEqual([...urls].sort(),orbit.items.map(x=>x.url).sort());
+assert.equal(urls.length,21);assert.equal(new Set(urls).size,21);assert.deepEqual([...urls].sort(),orbit.items.map(x=>x.url).sort());
 for(const r of ['brain','face-neck'])assert.ok(regions.find(x=>x.id===r).items.some(i=>i.url==='region.html?area=orbits'&&i.contentKind==='reference'));
 for(const i of orbit.items){assert.ok(groups.some(g=>g.id===i.contentKind));assert.ok(fs.existsSync(path.join(root,i.url.split('?')[0])));assert.ok(orbitsIcons[orbitsSectionIcons.get(i.url)]);}
 const {modules}=await imp('clinical254-data.js'),features=modules['orbits-optic'].features;
@@ -37,4 +37,4 @@ search.value='слезной железы';search.listeners.input();assert.ok(wa
 search.value='';search.listeners.input();assert.equal(host.children.filter(x=>x.tagName==='details'&&x.open).length,2);
 const f=setup('face-neck');await imp('regions.js','?orbits-face');assert.ok(walk(f.get('#cards')).some(e=>e.href==='region.html?area=orbits'));assert.ok(walk(f.get('#cards')).some(e=>e.href==='orbits-optic.html'));
 delete globalThis.document;
-console.log('PASS orbit menu: 7 rows, 19 unique routes, 12 prior clinical topics, 44 anatomy profiles, '+links+' actual source-plane links, '+total+' source markers; '+duplicates+' redundant markers hidden only in group view');
+console.log('PASS orbit menu: 7 rows, 21 unique routes, 12 prior clinical topics, 44 anatomy profiles, '+links+' actual source-plane links, '+total+' source markers; '+duplicates+' redundant markers hidden only in group view');

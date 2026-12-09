@@ -34,6 +34,8 @@ export const orbitsGroups=[
     "urls": [
       "orbit-muscles.html?topic=normal",
       "orbit-muscles.html?topic=ted",
+      "orbit-inflammation.html?topic=cellulitis",
+      "orbit-inflammation.html?topic=idiopathic",
       "orbits-optic.html?focus254=ted",
       "orbits-optic.html?focus254=myositis",
       "orbits-optic.html?focus254=igg4",
@@ -145,6 +147,8 @@ export const orbitsIcons={
 export const orbitsSectionIcons=new Map([
   ["orbit-muscles.html?topic=normal","orbit-normal"],
   ["orbit-muscles.html?topic=ted","ted"],
+  ["orbit-inflammation.html?topic=cellulitis","cellulitis"],
+  ["orbit-inflammation.html?topic=idiopathic","igg4"],
   ["optic-pathway.html?topic=nerve","nerve-group"],
   ["optic-pathway.html?topic=optic-neuritis","optic"],
   [
