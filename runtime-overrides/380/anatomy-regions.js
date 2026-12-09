@@ -476,6 +476,30 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
+        "title": "Опухоли орбиты · лимфомы и злокачественные образования",
+        "description": "МР-примеры, DWI/ADC, метастазы, рабдомиосаркома",
+        "url": "orbit-tumors.html?topic=lymphoma",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "orbit-tumor-cases/malt.png",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Опухоли зрительного нерва и оболочки",
+        "description": "Глиома 1,5 Т, менингиома и дифференциация",
+        "url": "orbit-tumors.html?topic=glioma",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "orbit-tumor-cases/glioma-15t.jpg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Доброкачественные опухоли и кисты орбиты",
+        "description": "Шваннома, нейрофиброма, дермоид и эпидермоид",
+        "url": "orbit-tumors.html?topic=schwannoma",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "orbit-tumor-cases/schwannoma.jpg",
+        "contentKind": "clinical"
+      },
+      {
         "title": "Лимфома орбиты",
         "description": "Инфильтрация, диффузия",
         "url": "orbits-optic.html?focus254=lymphoma",

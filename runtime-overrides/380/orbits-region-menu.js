@@ -44,9 +44,12 @@ export const orbitsGroups=[
   },
   {
     "title": "Объёмные образования",
-    "description": "Лимфома, венозная мальформация и шваннома",
+    "description": "Опухоли, опухолеподобные образования и венозные мальформации",
     "icon": "mass-group",
     "urls": [
+      "orbit-tumors.html?topic=lymphoma",
+      "orbit-tumors.html?topic=glioma",
+      "orbit-tumors.html?topic=schwannoma",
       "orbits-optic.html?focus254=lymphoma",
       "orbits-optic.html?focus254=cvm"
     ]
@@ -145,6 +148,9 @@ export const orbitsIcons={
   ]
 };
 export const orbitsSectionIcons=new Map([
+  ["orbit-tumors.html?topic=lymphoma","lymphoma"],
+  ["orbit-tumors.html?topic=glioma","optic"],
+  ["orbit-tumors.html?topic=schwannoma","mass-group"],
   ["orbit-muscles.html?topic=normal","orbit-normal"],
   ["orbit-muscles.html?topic=ted","ted"],
   ["orbit-inflammation.html?topic=cellulitis","cellulitis"],
