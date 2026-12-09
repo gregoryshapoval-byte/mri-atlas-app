@@ -364,6 +364,22 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
+        "title": "Зрительные нервы, хиазма и зрительный путь",
+        "description": "Четыре сегмента, три плоскости, хиазма, тракты и лучистость",
+        "url": "optic-pathway.html?topic=nerve",
+        "type": "МР-АНАТОМИЯ",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "mri"
+      },
+      {
+        "title": "Невриты · прицельные МР-примеры",
+        "description": "Рассеянный склероз, MOGAD, AQP4-NMOSD, периневрит, имитаторы",
+        "url": "optic-pathway.html?topic=optic-neuritis",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "optic-cases/neuritis.png",
+        "contentKind": "clinical"
+      },
+      {
         "title": "Неврит зрительного нерва",
         "description": "Нерв, сегменты, протяжённость",
         "url": "orbits-optic.html?focus254=optic-neuritis",

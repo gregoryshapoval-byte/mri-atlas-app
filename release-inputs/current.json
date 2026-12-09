@@ -3238,7 +3238,17 @@
     "orbits-anatomy.html",
     "orbits-anatomy.js",
     "orbits-anatomy-profiles.js",
-    "orbits-home.webp"
+    "orbits-home.webp",
+    "optic-pathway.html",
+    "optic-pathway.css",
+    "optic-pathway.js",
+    "optic-pathway-data.js",
+    "optic-cases/aqp.jpg",
+    "optic-cases/mog.jpg",
+    "optic-cases/ms.jpg",
+    "optic-cases/neuritis.png",
+    "optic-cases/peri-ax.jpg",
+    "optic-cases/peri-cor.jpg"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

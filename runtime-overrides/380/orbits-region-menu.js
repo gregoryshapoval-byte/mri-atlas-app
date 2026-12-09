@@ -15,9 +15,11 @@ export const orbitsGroups=[
   },
   {
     "title": "Зрительные нервы и оболочки",
-    "description": "Невриты, демиелинизация, периневрит и менингиома",
+    "description": "Зрительный путь, невриты, демиелинизация, периневрит и менингиома",
     "icon": "nerve-group",
     "urls": [
+      "optic-pathway.html?topic=nerve",
+      "optic-pathway.html?topic=optic-neuritis",
       "orbits-optic.html?focus254=optic-neuritis",
       "orbits-optic.html?focus254=ms-pattern",
       "orbits-optic.html?focus254=mog-pattern",
@@ -139,6 +141,8 @@ export const orbitsIcons={
   ]
 };
 export const orbitsSectionIcons=new Map([
+  ["optic-pathway.html?topic=nerve","nerve-group"],
+  ["optic-pathway.html?topic=optic-neuritis","optic"],
   [
     "orbits-anatomy.html",
     "orbit-normal"
