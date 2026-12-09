@@ -527,18 +527,37 @@ try{
   assert(await wristGroup.evaluate(select=>select===document.activeElement));
 
   await page.goto(origin+'/assets/wrist-clinical.html?pattern252=2');
-  const wristPhotos = page.locator('#wrist-case-photos img');
-  assert.equal(await wristPhotos.count(),3);
-  await wristPhotos.evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+  const wristPhotos = page.locator('#wrist-case-photos .tfcc-frame image');
+  const visibleWrist = page.locator('#wrist-case-photos .tfcc-frame:visible');
+  const decodeWrist = () => wristPhotos.evaluateAll(images=>Promise.all(images.map(image=>{
+   const source=new Image();source.src=image.getAttribute('href');return source.decode();
+  })));
+  const safeWristLinks=()=>page.locator('#app a[href^="http:"] , #app a[href^="https:"]').evaluateAll(links=>links.every(a=>a.href.startsWith('https://creativecommons.org/licenses/')));
+  const allWristMethods=async()=>{const selector=page.locator('#wrist-case-photos > select:visible');if(await selector.count())await selector.selectOption('all');};
+  const checkWristViewport=async()=>{
+   assert.equal(await visibleWrist.count(),1);
+   const frame=await visibleWrist.boundingBox();assert(frame.x>=0&&frame.x+frame.width<=wristViewport.width+1);
+   const toggle=page.locator('.tfcc-gallery-bar button:last-child');
+   if(await toggle.isEnabled()){
+    const before=await visibleWrist.getAttribute('viewBox');
+    await toggle.click();assert.notEqual(await visibleWrist.getAttribute('viewBox'),before);
+    assert.deepEqual(await visibleWrist.boundingBox(),frame);
+    await toggle.click();
+   }
+  };
+  await allWristMethods();
+  assert.equal(await wristPhotos.count(),7);
+  await decodeWrist();await checkWristViewport();
   assert(await page.locator('#patternFigure svg').first().isVisible());
   assert(await page.locator('#wrist-case-photos').evaluate(photos=>Boolean(
    photos.compareDocumentPosition(document.getElementById('patternFigure')) & Node.DOCUMENT_POSITION_FOLLOWING
   )));
   await page.goto(origin+'/assets/wrist-ligament-injuries.html#fovea');
   await page.waitForURL('**/wrist-clinical.html#fovea');
-  assert.equal(await wristPhotos.count(),3);
-  assert.equal(await wristPhotos.first().getAttribute('src'),'wrist316/fovea.webp');
-  assert.equal(await wristPhotos.nth(1).getAttribute('src'),'wrist-comparisons/druj-axial.webp');
+  await allWristMethods();
+  assert.equal(await wristPhotos.count(),7);
+  assert((await wristPhotos.evaluateAll(images=>images.map(i=>i.getAttribute('href')))).includes('wrist316/fovea.webp'));
+  assert((await wristPhotos.evaluateAll(images=>images.map(i=>i.getAttribute('href')))).includes('wrist-comparisons/druj-axial.webp'));
   await page.getByRole('link',{name:'Сравнить с корональным МР-срезом нормы →'}).click();
   await page.getByText('Кадр 12 / 20',{exact:true}).waitFor();
   const wristFirst = page.locator('#viewers').first();
@@ -616,22 +635,23 @@ try{
   await page.getByRole('heading',{name:'Глубокий фовеальный отрыв',exact:true}).waitFor();
   if (viewport.width===393) {
    for (const [name,photos,schemes] of [
-    ['normal',3,3], ['recess',2,2], ['central',2,2], ['ulnar-attachment',3,3],
-    ['palmer-1c',2,2], ['palmer-1d',2,2], ['split',2,2],
-    ['palmer-2a',2,2], ['palmer-2b',1,2], ['palmer-2c',2,2], ['palmer-2d',2,2], ['palmer-2e',2,2],
+    ['normal',3,3], ['recess',2,2], ['central',4,2], ['ulnar-attachment',7,3],
+    ['palmer-1c',3,2], ['palmer-1d',2,2], ['split',2,2],
+    ['palmer-2a',3,2], ['palmer-2b',2,2], ['palmer-2c',4,2], ['palmer-2d',3,2], ['palmer-2e',6,2],
     ['sl-dorsal',3,3], ['sl-disi',2,2], ['lt-visi',2,2]
    ]) {
     await page.goto(origin+'/assets/wrist-clinical.html#'+name);
     assert.equal(await page.locator('#wrist-case').inputValue(),name);
+    await allWristMethods();
     assert.equal(await wristPhotos.count(),photos,name);
-    assert.equal(await page.locator('#app a[href^="https:"]').count(),0,name);
-    await wristPhotos.evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+    assert(await safeWristLinks(),name);
+    await decodeWrist();await checkWristViewport();
     assert.equal(await page.locator('#patternFigure svg').count(),schemes,name);
     assert(await page.getByRole('heading',{name:'На рутинной 1,5 Т'}).isVisible());
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,name);
    }
-   assert.equal(await wristPhotos.first().getAttribute('src'),'wrist-comparisons/volar-tilt-radiographs.jpeg');
-   const imageButton = page.getByRole('button',{name:/Увеличить изображение/}).first();
+   assert.equal(await wristPhotos.first().getAttribute('href'),'wrist-comparisons/volar-tilt-radiographs.jpeg');
+   const imageButton = page.locator('#wrist-case-photos .wrist-photo-button:visible').first();
    await imageButton.click();
    const imageDialog = page.locator('#wrist-image-zoom[open]');
    await imageDialog.locator('img').evaluate(image=>image.decode());
@@ -649,9 +669,9 @@ try{
     await page.goto(origin+'/assets/wrist-clinical.html#'+id);
     assert.equal(await wristGroup.inputValue(),group,id);
     assert.equal(await wristPhotos.count(),photos,id);
-    await wristPhotos.evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+    await decodeWrist();await checkWristViewport();
     assert.equal(await page.locator('#patternFigure svg').count(),schemes,id);
-    assert.equal(await page.locator('#app a[href^="http:"] , #app a[href^="https:"]').count(),0,id);
+    assert(await safeWristLinks(),id);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,id);
    }
    for (const [pattern,id] of [[12,'de-quervain'],[13,'ecu'],[14,'tendon-tear']]) {
@@ -672,13 +692,13 @@ try{
    await page.waitForURL('**/wrist-clinical.html#dorsal-ganglion');
    await page.goto(origin+'/assets/wrist-clinical.html#sources');
    assert(await page.locator('#sources').isVisible());
-   assert.equal(await page.locator('#app a[href^="https:"]').count(),0);
+   assert(await safeWristLinks());
   }
   await page.goto(origin+'/assets/wrist-clinical.html#scaphoid-occult');
-  const wristHint = page.locator('#wrist-case-photos article:first-of-type .scan-hint');
+  const wristHint = page.locator('#wrist-case-photos + .scan-hint');
   await wristHint.getByText('Что искать на 1,5 Т',{exact:true}).waitFor();
   assert.match(await wristHint.innerText(),/линию перелома на Т1/);
-  assert(await wristHint.evaluate(hint=>hint.previousElementSibling.tagName==='FIGURE'));
+  assert(await wristHint.evaluate(hint=>hint.previousElementSibling.id==='wrist-case-photos'));
   const wristBoneCases = [
    ['scaphoid-occult',2],['scaphoid-nonunion',2],['triquetral-fracture',2],['hamate-hook-fracture',2],
    ['kienbock',2],['ulnocarpal-impaction',3],['wrist-cartilage',1],['wrist-slac',2],['wrist-snac',2]
@@ -692,12 +712,12 @@ try{
     await page.waitForURL('**/wrist-clinical.html#'+id);
     assert.doesNotMatch(await wristHint.innerText(),/undefined/);
     assert.equal(await wristPhotos.count(),count,id);
-    await wristPhotos.evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+    await decodeWrist();await checkWristViewport();
     assert.equal(await page.locator('#patternFigure svg').count(),2,id);
     assert(await page.locator('#wrist-case-photos').evaluate(photos=>
      Boolean(photos.compareDocumentPosition(document.getElementById('patternFigure')) & Node.DOCUMENT_POSITION_FOLLOWING)));
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,id);
-    assert.equal(await page.locator('#app a[href^="http:"] , #app a[href^="https:"]').count(),0,id);
+    assert(await safeWristLinks(),id);
     await page.getByRole('button',{name:'К выбору примера ↑'}).click();
    }
   }

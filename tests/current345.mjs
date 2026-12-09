@@ -18,12 +18,13 @@ for (const old of base) {
 }
 
 const indexed=prepare(searchEntries);
+assert(search(indexed,'SLIL').some(e=>e.url==='wrist-clinical.html#sl-tear'),'Legacy SLIL tear remains searchable');
 for (const [query,target] of [
  ['ТФХК','wrist-clinical.html'],
  ['TFCC','wrist-clinical.html'],
  ['Palmer 1B','wrist-clinical.html#ulnar-attachment'],
  ['фовеальное прикрепление','wrist-clinical.html#fovea'],
- ['SLIL','wrist-clinical.html#sl-tear'],
+ ['SLIL','wrist-interosseous.html#sl-normal'],
  ['тыльный пучок ладьевидно-полулунной связки','wrist-clinical.html#sl-dorsal'],
  ['Палмер 2С','wrist-clinical.html?pattern252=7'],
  ['Geissler','wrist-clinical.html#geissler'],
