@@ -37,6 +37,10 @@ function draw(k){
    else if(k==='ulno'){s+=band('M225 78 L150 88',true)+band('M230 78 L230 88',true)+band('M212 78 L163 141',true);legend='Локтево-полулунная, локтево-трёхгранная и локтево-головчатая; условные линии хода от локтевого комплекса.';}
    else{s+=band('M45 78 L55 89 L132 141',true)+band('M88 78 L131 89',true)+band('M120 78 L153 89',true);legend='Лучеладьевидно-головчатая, длинная и короткая лучеполулунные связки. Условная схема направлений, не анатомический масштаб.';}
  }
+ if(stage===7&&!['disi','visi','angles','peri'].includes(k)){
+   const heading=s.match(/^<text[^>]*>.*?<\/text>/)[0];
+   s=heading+'<g class="wrist-distal-up" transform="translate(0 214) scale(1 -1)">'+s.slice(heading.length)+'</g>';
+ }
  $('scheme').innerHTML=s;$('legend').textContent=legend;
 }
 function render(){

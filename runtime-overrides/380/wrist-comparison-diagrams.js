@@ -48,12 +48,12 @@ function attachmentPanel(variant) {
 function ligamentsPanel(variant) {
   const titles = {intact:'Три компонента',membrane:'Дефект мембранозной части',partial:'Частичный дефект',dorsal:'Разрыв тыльного пучка',volar:'Разрыв ладонного пучка'};
   const band = (y,broken) => broken ? path(`M80 ${y} H91 M120 ${y} H131`) + path(`M100 ${y-4} L112 ${y+4}`,defect,3) : path(`M80 ${y} H131`);
-  return `${label(105,28,titles[variant])}${label(105,51,'Тыл')}
+  return `${label(105,28,titles[variant])}${label(105,51,'Ладонь')}
     <rect x="26" y="62" width="53" height="70" rx="17" fill="${bone}" stroke="${edge}"/>
     <rect x="132" y="62" width="53" height="70" rx="17" fill="${bone}" stroke="${edge}"/>
     ${label(52,101,'Соседняя')}${label(160,101,'Пл')}
-    ${band(70,variant==='dorsal')}${band(96,variant==='membrane')}${band(123,variant==='volar')}
-    ${variant==='partial'?path('M98 67 L108 69',defect,3):''}${label(105,158,'Ладонь')}`;
+    ${band(70,variant==='volar')}${band(96,variant==='membrane')}${band(123,variant==='dorsal')}
+    ${variant==='partial'?path('M98 120 L108 122',defect,3):''}${label(105,158,'Тыл')}`;
 }
 
 function alignmentPanel(variant) {

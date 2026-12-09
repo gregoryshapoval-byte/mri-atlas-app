@@ -108,7 +108,7 @@ class Viewer{
  distance(){const [a,b]=[...this.points.values()];return Math.hypot(a.x-b.x,a.y-b.y)}
  transform(){this.stage.style.touchAction='none';const maxX=this.stage.clientWidth*(this.zoom-1)/2,maxY=this.stage.clientHeight*(this.zoom-1)/2;this.x=clamp(this.x,-maxX,maxX);this.y=clamp(this.y,-maxY,maxY);this.img.style.transform=`translate(${this.x}px,${this.y}px) scale(${this.zoom}) rotate(${this.rotation}deg) scale(${this.flipX},${this.flipY})`;this.el.querySelector('.fit').textContent='↺ '+Math.round(this.zoom/fitZoom(this)*100)+'%';this.el.querySelector('.fit').setAttribute('aria-label','Сбросить масштаб');this.ann?.transform();nodalLayer?.transform(this)}
  scale(z){this.zoom=clamp(z,1,5);this.transform()}
- applyDefaultView(){const frontal=moduleName==='wrist-mri'&&this.series.sourceSeries===668;this.rotation=0;this.flipX=1;this.flipY=frontal?-1:1;this.x=this.y=0;if(this.stage)fitViewer(this);else this.zoom=frontal?2.14:1}
+ applyDefaultView(){const frontal=moduleName==='wrist-mri'&&this.series.sourceSeries===668;this.rotation=0;this.flipX=1;this.flipY=wrist&&[668,669].includes(this.series.sourceSeries)?-1:1;this.x=this.y=0;if(this.stage)fitViewer(this);else this.zoom=frontal?2.14:1}
  focusAnatomyPoint(){
   const f=this.series.frames[this.index],point=this.ann?.slice(f)?.points.find(p=>p.structure===this.focusedStructure),w=this.stage.clientWidth,h=this.stage.clientHeight;
   if(!point){this.reset();return;}
@@ -116,7 +116,7 @@ class Viewer{
  }
  reset(){this.focusedStructure=null;if(this.gestures)this.gestures.lastTap=0;this.applyDefaultView();this.el.querySelector('.bright').value=this.el.querySelector('.ct').value=100;this.img.style.filter='none';this.transform();this.syncFitBaseline?.()}
  applyFrame(target){
-  if(target.series!==this.series){const ratio=this.zoom/fitZoom(this);this.series=target.series;this.index=target.index;this.select.value=this.series.id;fitViewer(this);const fitted=this.zoom;this.zoom=clamp(fitted*ratio,1,5);const r=this.zoom/fitted;this.x*=r;this.y*=r;this.syncFitBaseline?.();if(this.ann){this.ann.selected=null;this.ann.labelPage=0}}
+  if(target.series!==this.series){const ratio=this.zoom/fitZoom(this);this.series=target.series;this.index=target.index;this.select.value=this.series.id;if(wrist){this.rotation=0;this.flipX=1;this.flipY=[668,669].includes(this.series.sourceSeries)?-1:1;}fitViewer(this);const fitted=this.zoom;this.zoom=clamp(fitted*ratio,1,5);const r=this.zoom/fitted;this.x*=r;this.y*=r;this.syncFitBaseline?.();if(this.ann){this.ann.selected=null;this.ann.labelPage=0}}
   else this.index=target.index;
  }
  neighborFrame(delta){const t=resolveSeriesFrame(data,moduleName,this.series,this.index+delta);return t.series.frames[t.index]}

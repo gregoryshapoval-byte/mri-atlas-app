@@ -28,6 +28,7 @@ function draw(k){
  s=text(160,15,'Проксимально')+text(160,194,'Дистально')+'<ellipse class="bone" cx="66" cy="61" rx="35" ry="23"/><ellipse class="bone" cx="75" cy="124" rx="30" ry="20"/>'+text(66,63,'Гороховидная')+text(75,126,'Крючок')+path('M154 28 V88',k==='zone1'?'#ff9b67':'#ffcf64',8)+path('M154 88 Q115 111 122 165',k==='zone2'?'#ff9b67':'#ffcf64',7)+path('M154 88 Q221 115 234 166',k==='zone3'?'#ff9b67':'#ffcf64',7)+path('M175 28 V86 Q204 107 253 159','#ff7474',4)+text(205,44,'Зона 1')+text(98,181,'Зона 2 · моторная')+text(239,181,'Зона 3 · чувствительная');
  legend='Условная карта деления локтевого нерва (жёлтый); артерия красным. '+(zone?'Оранжевым выделена выбранная зона.':'Три зоны: общий ствол, глубокая и поверхностная ветви.')+' Не масштабный МР-срез.';
  }
+ if(rad||(!med&&!['thenar-edema','thenar-fat','ulnar-denervation'].includes(k)))s='<g class="wrist-distal-up" transform="translate(0 200) scale(1 -1)">'+s+'</g>';
  $('scheme').innerHTML=s;$('legend').textContent=legend;
 }
 function updateOptions(){

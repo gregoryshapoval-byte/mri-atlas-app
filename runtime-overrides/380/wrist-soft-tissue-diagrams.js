@@ -23,9 +23,9 @@ export function tendonPanel(variant) {
     const proximal = variant === 'proximal';
     return text(105,24,proximal?'Проксимальный перекрёст':'Дистальный перекрёст') +
       text(105,45,proximal?'Тыльная поверхность предплечья':'Тыльная поверхность запястья')+
-      line('M70 160 L96 55 M85 161 L111 55',tendon) +
+      '<g class="wrist-distal-up" transform="translate(0 215) scale(1 -1)">' + line('M70 160 L96 55 M85 161 L111 55',tendon) +
       oval(96,102,19,17,fluid) + line('M157 71 L54 144',lesion) +
-      text(67,156,'II')+text(166,88,proximal?'I':'III')+text(105,176,'К кисти ↓');
+      text(67,156,'II')+text(166,88,proximal?'I':'III')+'</g>'+text(105,176,'К кисти ↑');
   }
   if (variant === 'ecu-normal' || variant === 'ecu-split' || variant === 'ecu-unstable') {
     const split = variant === 'ecu-split';
@@ -42,10 +42,10 @@ export function tendonPanel(variant) {
   const rupture = variant === 'epl-rupture';
   return text(105,23,rupture?'Разрыв в области канала III':'Длинный разгибатель большого пальца')+
     text(105,46,'Вид с тыла')+
-    box(57,78,100,51)+oval(107,90,8,7,'#a8b7c5')+text(105,115,'Лучевая кость')+
+    '<g class="wrist-distal-up" transform="translate(0 215) scale(1 -1)">'+box(57,78,100,51)+oval(107,90,8,7,'#a8b7c5')+text(105,115,'Лучевая кость')+
     (rupture ? line('M139 55 L139 78 M128 104 Q102 146 49 156',tendon)+line('M139 84 L133 97',lesion,3)
       : line('M139 55 Q145 112 106 133 Q83 151 49 156',tendon))+
-    text(105,176,'К большому пальцу ↙');
+    '</g>'+text(105,176,'К большому пальцу ↖');
 }
 
 export function nervePanel(variant) {

@@ -32,7 +32,7 @@ const panels = {
   'scaphoid-gap':['Щель несращения','Оценить проксимальный фрагмент',scaphoid+line(fracture,'#15222d',9)+line(fracture,orange,2)],
   'triquetral-normal':['Трёхгранная кость','Сагиттально · тыл справа',triquetral],
   'triquetral-fracture':['Тыльный отрыв','Малый кортикальный фрагмент',triquetral+outline('M156 79 L175 81 L170 94 L155 90Z')+line('M154 94 L157 85',orange)],
-  'hamate-normal':['Целый крючок','Аксиально · ладонь внизу',hamate],
+  'hamate-normal':['Целый крючок','Аксиально · ладонь сверху',hamate],
   'hamate-fracture':['Перелом крючка','Линия у основания крючка',hamate+line('M110 109 L129 112',orange,3)],
   kienbock:['Болезнь Кинбека','Изменён весь костный мозг',lunate+radius+'<path d="M75 73 Q102 80 129 72 L135 102 Q107 128 70 102Z" fill="#ad725c"/>'],
   impaction:['Локтезапястная импакция','Изменения на контактном крае',lunate+radius+ulna+dot(129,105,6,orange)+line('M133 120 L158 113 L175 117',blue,3)],
@@ -48,5 +48,5 @@ const panels = {
 
 export function boneJointPanel(variant) {
   const [title,caption,art] = panels[variant];
-  return text(27,title)+art+text(166,caption);
+  return text(27,title)+(variant.startsWith('hamate')?'<g transform="translate(0 200) scale(1 -1)">'+art+'</g>':art)+text(166,caption);
 }

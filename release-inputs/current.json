@@ -1488,6 +1488,7 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "wrist-orientation.css",
     "labrum-stage4.js",
     "labrum-stage4.css",
     "cuff-stage3.js",
