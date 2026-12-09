@@ -508,6 +508,30 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
+        "title": "Венозные и лимфатические мальформации",
+        "description": "Кавернозная, варикс, лимфатическая и смешанная; динамика",
+        "url": "orbit-vascular.html?topic=cvm",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "orbit-vascular-cases/cvm.jpg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Быстрый кровоток и каротидно-кавернозное соустье",
+        "description": "Артериовенозная мальформация, фистула",
+        "url": "orbit-vascular.html?topic=avm",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "orbit-vascular-cases/low-flow.png",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Тромбозы орбитальных вен и кавернозного синуса",
+        "description": "Тромбоз, кровоизлияние, срочные признаки",
+        "url": "orbit-vascular.html?topic=sov-thrombosis",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "orbit-vascular-cases/ct.jpg",
+        "contentKind": "clinical"
+      },
+      {
         "title": "Кавернозная венозная мальформация и шваннома",
         "description": "Компартмент и динамика контраста",
         "url": "orbits-optic.html?focus254=cvm",
