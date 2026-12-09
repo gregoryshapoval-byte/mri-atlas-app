@@ -102,6 +102,16 @@ export function orbitPointVisible(p,frame,active){
  if(parent===5801&&[5821,5822].includes(p.filter)&&active.has(5801)&&frame.orbitFatSides?.includes('R'))return false;
  return true;
 }
+// In group overview retain different contours, but avoid superimposed marker
+// targets where the source cannot separate nearby points. Individual filters
+// still expose every original marker, and fields remain independent.
+export function orbitMarkerVisible(p,frame,active,points,hidden){
+ if(!orbitPointVisible(p,frame,active))return false;
+ if(!p.orbital||!active.has(5800))return true;
+ const preferred={5810:5811,5813:5815}[p.filter];
+ if(!preferred||!active.has(preferred))return true;
+ return !points.some(q=>q.orbital&&!hidden?.has(q.structure)&&q.filter===preferred&&q.orbitalSide===p.orbitalSide&&orbitPointVisible(q,frame,active)&&Math.hypot(q.x-p.x,q.y-p.y)<5);
+}
 export function withOrbits(data){
  const slices={...data.slices},structureNotes={...data.structureNotes},searchAliases={...data.searchAliases},structureLinks={...data.structureLinks},orbitalFields={};
  const filters=[...data.filters.brain3dmri];
@@ -136,6 +146,23 @@ export function withOrbits(data){
   if(points.length!==old.points.length)slices[f.annotation]={...old,points};
  }
  return {...data,slices,structureNotes,searchAliases,structureLinks,orbitalFields,orbitalIds:[...orbitalIds],filters:{...data.filters,brain3dmri:filters}};
+}
+// Direct-entry profiles use only real source points on the requested plane.
+export function orbitSelection(value){
+ if(value==='all')return [...orbitalIds];
+ if(!/^\d+$/.test(String(value??'')))return null;
+ const id=Number(value),group=orbitalGroupFor(id);
+ return orbitalIds.has(id)?group?[id,...group[3]]:[id]:null;
+}
+export const orbitalReferenceFrames={ax:80,cor:24,sag:28};
+export function orbitalPlaneFrame(data,series,ids,index=orbitalReferenceFrames[series.id]){
+ const matches=series.frames.flatMap((f,i)=>{
+  if(!isOrbitalFrame(series,i))return [];
+  const points=data.slices[f.annotation]?.points??[];
+  const count=new Set(points.filter(p=>ids.includes(p.filter)).map(p=>p.filter)).size;
+  return count?[{series,index:i,count}]:[];
+ });
+ return matches.sort((a,b)=>b.count-a.count||Math.abs(a.index-index)-Math.abs(b.index-index))[0]??null;
 }
 export function orbitFrame(data,series,index,ids){
  const has=(s,f,i)=>isOrbitalFrame(s,i)&&data.slices[f.annotation]?.points.some(p=>ids.includes(p.filter));

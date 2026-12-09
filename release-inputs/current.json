@@ -1478,7 +1478,9 @@
     "shoulder-ac-review/oa-ax.webp",
     "shoulder-ac-review/septic-1.webp",
     "shoulder-ac-review/septic-2.webp",
-    "shoulder-ac-review/septic-3.webp"
+    "shoulder-ac-review/septic-3.webp",
+    "clinical254.js",
+    "orbits-optic.html"
   ],
   "generated": [
     "app-version-data.js",
@@ -3230,7 +3232,12 @@
     "wrist-mass-atlas-data.js",
     "wrist-navigator.css",
     "wrist-navigator-index.js",
-    "wrist-navigator-return.js"
+    "wrist-navigator-return.js",
+    "orbits-region-menu.js",
+    "orbits-anatomy.html",
+    "orbits-anatomy.js",
+    "orbits-anatomy-profiles.js",
+    "orbits-home.webp"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

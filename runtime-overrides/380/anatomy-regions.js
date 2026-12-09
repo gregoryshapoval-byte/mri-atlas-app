@@ -324,11 +324,150 @@ export const regions=[
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "davf/brain-a.webp",
         "contentKind": "clinical"
+      },
+      {
+        "title": "Орбиты · отдельный атлас",
+        "description": "Нормальная анатомия и клинические разделы",
+        "url": "region.html?area=orbits",
+        "type": "ОБЩИЙ СПРАВОЧНИК",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "reference"
       }
     ],
     "homeThumb": "brain-images/ax-045.jpg",
     "homeFit": "contain",
     "homeModality": "МРТ"
+  },
+  {
+    "id": "orbits",
+    "name": "Орбиты",
+    "description": "МР-анатомия · зрительные нервы · патология",
+    "image": "orbits-home.webp",
+    "homeThumb": "orbits-home.webp",
+    "homeFit": "contain",
+    "homeModality": "МРТ",
+    "items": [
+      {
+        "title": "Нормальная анатомия орбит",
+        "description": "Глазное яблоко, мышцы, нервы, слёзный аппарат и стенки · три плоскости",
+        "url": "orbits-anatomy.html",
+        "type": "МР-АНАТОМИЯ",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "mri"
+      },
+      {
+        "title": "Диагностический навигатор",
+        "description": "Пять клинических сценариев по ведущему признаку",
+        "url": "orbits-optic.html?tab254=navigator",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Неврит зрительного нерва",
+        "description": "Нерв, сегменты, протяжённость",
+        "url": "orbits-optic.html?focus254=optic-neuritis",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Рассеянный склероз (РС)",
+        "description": "Короткий односторонний паттерн",
+        "url": "orbits-optic.html?focus254=ms-pattern",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "MOG-ассоциированное заболевание (MOGAD)",
+        "description": "Антитела к гликопротеину миелина олигодендроцитов",
+        "url": "orbits-optic.html?focus254=mog-pattern",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Заболевания спектра оптиконейромиелита (NMOSD)",
+        "description": "Антитела к аквапорину-4 (AQP4)",
+        "url": "orbits-optic.html?focus254=aqp4-pattern",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Периневрит и менингиома оболочки нерва",
+        "description": "Периневральное усиление",
+        "url": "orbits-optic.html?focus254=sheath",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Тиреоидная офтальмопатия",
+        "description": "Мышцы, клетчатка, верхушка",
+        "url": "orbits-optic.html?focus254=ted",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Орбитальный миозит",
+        "description": "Идиопатическое воспаление",
+        "url": "orbits-optic.html?focus254=myositis",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "IgG4-ассоциированное заболевание",
+        "description": "Слёзные железы, мышцы, нервы",
+        "url": "orbits-optic.html?focus254=igg4",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Лимфома орбиты",
+        "description": "Инфильтрация, диффузия",
+        "url": "orbits-optic.html?focus254=lymphoma",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Кавернозная венозная мальформация и шваннома",
+        "description": "Компартмент и динамика контраста",
+        "url": "orbits-optic.html?focus254=cvm",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Патология слёзной железы",
+        "description": "Диффузное увеличение и узел",
+        "url": "orbits-optic.html?focus254=lacrimal",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Целлюлит и абсцесс орбиты",
+        "description": "Инфекция и осложнения",
+        "url": "orbits-optic.html?focus254=cellulitis",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "КТ орбит · стенки и каналы",
+        "description": "Сопоставление с костным окном",
+        "url": "head-ct.html?series=cor-bone",
+        "type": "КТ-АНАТОМИЯ",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "ct"
+      }
+    ]
   },
   {
     "id": "temporal-bone",
@@ -693,6 +832,14 @@ export const regions=[
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "menu-thumbs/face-neck-mri.webp",
         "contentKind": "clinical"
+      },
+      {
+        "title": "Орбиты · отдельный атлас",
+        "description": "Нормальная анатомия и клинические разделы",
+        "url": "region.html?area=orbits",
+        "type": "ОБЩИЙ СПРАВОЧНИК",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "reference"
       }
     ],
     "homeThumb": "face-neck-mri-source/8ebe958fb974d8352700ca6aa61495562da3bc2a3fc30d5de95fbd482d288c5b.jpg",
