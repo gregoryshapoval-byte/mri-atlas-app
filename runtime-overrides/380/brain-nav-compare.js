@@ -1,3 +1,4 @@
+import {createComparisonViewer,normalizeComparisonFrame,pairChoices} from './navigator-compare.js';
 import {sequenceLabels,compareCases} from './brain-nav-compare-data.js';
 import {featureDefinitions,caseEvidence} from './brain-nav-features-data.js';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
@@ -75,7 +76,9 @@ async function appendExistingScheme(root,c){
  return false;
 }
 export function installComparison({getRegion,getFeatures,getPatterns=()=>new Set(),matchCase,onChange}){
- let keys=[],currentSeq='',currentPlane='any',panelIndexes=new Map(),generation=0;
+ let keys=[],currentSeq='',currentPlane='any',panelIndexes=new Map(),pairKeys=new Map(),generation=0;
+ try{const state=JSON.parse(sessionStorage.getItem('brain-nav-compare-v5')||'{}');currentSeq=state.seq||'';currentPlane=state.plane||'any';panelIndexes=new Map(state.frames||[]);pairKeys=new Map(state.pairs||[]);}catch{}
+ const rememberViewer=()=>{try{sessionStorage.setItem('brain-nav-compare-v5',JSON.stringify({seq:currentSeq,plane:currentPlane,frames:[...panelIndexes].slice(-200),pairs:[...pairKeys].slice(-100)}));}catch{}};
  const dialog=$('compare-dialog'),zoom=$('compare-zoom'),tray=$('compare-tray');
  function restore(raw){keys=readCompare(raw,getRegion());}
  function clear(){keys=[];refresh();}
@@ -111,19 +114,14 @@ export function installComparison({getRegion,getFeatures,getPatterns=()=>new Set
   if(currentPlane!=='any'&&!available.some(x=>x.plane===currentPlane))currentPlane='any';plane.value=currentPlane;
   const common=cases.filter(c=>panelsFor(c,currentSeq,currentPlane).length).length;
   $('compare-series-status').textContent=common===cases.length?'Последовательность представлена у всех выбранных примеров. Срезы не зарегистрированы.':'Выбранная серия / плоскость доступна у '+common+' из '+cases.length+' примеров; отсутствующие кадры не заменяются.';
-  const grid=$('compare-images');grid.style.setProperty('--compare-cols',cases.length);
-  grid.replaceChildren(...cases.map((c,i)=>{
-   const row=rowFor(keys[i]);const container=el('article',null,'compare-column');container.append(el('h3',(i+1)+'. '+c.title));
-   const panels=panelsFor(c,currentSeq,currentPlane);const viewport=el('div',null,'compare-frame');
-   if(!panels.length){viewport.append(el('p','Нет отдельно подписанной панели этой серии / плоскости.','muted'));container.append(viewport);return container;}
-   const key=keys[i]+'|'+currentSeq+'|'+currentPlane;let index=Math.min(panelIndexes.get(key)||0,panels.length-1);const p=panels[index];
-   const b=el('button',null,'compare-image-button');b.type='button';b.setAttribute('aria-label','Увеличить: '+p.label);const image=el('img');image.decoding='async';image.src=p.file;image.alt=p.label;image.onerror=()=>{b.disabled=true;viewport.replaceChildren(el('p','Не удалось открыть исходную панель.','muted'));};b.append(image);b.onclick=()=>openZoom(p,c);viewport.append(b);container.append(viewport,el('p',p.label,'compare-panel-label'));
-   if(panels.length>1){const controls=el('div',null,'compare-controls');const prev=el('button','‹'),next=el('button','›');prev.type=next.type='button';prev.disabled=index===0;next.disabled=index===panels.length-1;prev.setAttribute('aria-label','Предыдущая панель');next.setAttribute('aria-label','Следующая панель');prev.onclick=()=>{panelIndexes.set(key,index-1);renderSequence();};next.onclick=()=>{panelIndexes.set(key,index+1);renderSequence();};controls.append(prev,el('small',(index+1)+'/'+panels.length),next);container.append(controls);}
-   if(p.note)container.append(el('p',p.note,'compare-panel-note'));
-   if(c.phase)container.append(el('small',c.phase,'compare-panel-note'));
-   if(row){const a=el('a','Открыть кадр ↗');a.href=panelURL(row,p);container.append(a);}
-   container.append(sourceLine(c));return container;
-  }));
+  const grid=$('compare-images');
+  const materials=cases.map((c,i)=>{const row=rowFor(keys[i]),k=keys[i]+'|'+currentSeq+'|'+currentPlane;
+   return {id:keys[i],title:c.title,indexKey:k,frames:panelsFor(c,currentSeq,currentPlane).map(p=>({file:p.file,label:p.label,note:p.note,seq:p.seq,plane:p.plane,method:'МРТ · поле по источнику',native:true,route:row?panelURL(row,p):'',source:[c.authors,c.license].filter(Boolean).join(' · '),sourceUrl:c.source,licenseUrl:c.licenseURL})),phase:c.phase};});
+  const normalized=materials.map(c=>({...c,frames:c.frames.map(normalizeComparisonFrame)}));
+  const filterKey=keys.join(',')+'|'+currentSeq+'|'+currentPlane;
+  const commonPair=pairKeys.has(filterKey)?pairKeys.get(filterKey):pairChoices(normalized).find(p=>p.count===cases.length)?.key||'';
+  const viewer=createComparisonViewer(grid,{initialKey:commonPair,getIndex:c=>panelIndexes.get(c.indexKey)||0,onFrame:(c,index)=>{panelIndexes.set(c.indexKey,index);rememberViewer();},onKey:value=>{pairKeys.set(filterKey,value);rememberViewer();},renderExtra:(host,c)=>{if(c.phase)host.append(el('small',c.phase,'compare-panel-note'));}});
+  viewer.update(materials);rememberViewer();
  }
  function renderDifferences(){
   const cases=selectedCases(),grid=$('compare-differences');grid.replaceChildren();
@@ -153,8 +151,7 @@ export function installComparison({getRegion,getFeatures,getPatterns=()=>new Set
   await Promise.all(cases.map(async(c,i)=>{const host=el('div',null,'compare-scheme');const ok=await appendExistingScheme(host,c);if(token!==generation)return;if(ok)cells[i].append(host);else cells[i].append(el('p','Встроенная схема не найдена. Откройте профильный разбор.','muted'));const row=rowFor(keys[i]);if(row){const a=el('a','Профильная схема / разбор →');a.href=row.url;cells[i].append(a);}}));
  }
  function open(){
-  if(keys.length<2)return;currentSeq=sequenceChoices(selectedCases(),preferredSequenceOrder(getPatterns(),getFeatures()))[0]?.seq||'';currentPlane='any';
-  panelIndexes.clear();const known=planeChoices(selectedCases(),currentSeq).find(p=>p.plane!=='unknown'&&p.count===keys.length);if(known)currentPlane=known.plane;
+  if(keys.length<2)return;const seqs=sequenceChoices(selectedCases(),preferredSequenceOrder(getPatterns(),getFeatures()));if(!seqs.some(x=>x.seq===currentSeq)){currentSeq=seqs[0]?.seq||'';currentPlane='any';const known=planeChoices(selectedCases(),currentSeq).find(p=>p.plane!=='unknown'&&p.count===keys.length);if(known)currentPlane=known.plane;}
   $('compare-schemes').open=false;$('compare-scheme-grid').replaceChildren();renderSequence();renderDifferences();renderProfiles();if(!dialog.open)dialog.showModal();
  }
  $('compare-open').onclick=open;$('compare-clear').onclick=()=>{clear();onChange();};

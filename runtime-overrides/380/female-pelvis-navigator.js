@@ -1,3 +1,4 @@
+import {createComparisonViewer} from './navigator-compare.js';
 import {observationSelect,installNavigatorMode,rankQuestions,binaryEvidence,questionPanel,evidencePanel,guidancePanel,evidenceGroup,resultGroups,limitResultGroups} from './navigator-common.js';
 import {cases,filters,classify,normalLinks,leadingFrame} from './female-pelvis-navigator-data.js';
 const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};
@@ -32,20 +33,14 @@ $('closeZoom').onclick=()=>$('zoom').close();$('zoom').addEventListener('close',
 function provenance(f){const node=el('p',f.credit||'Атрибуция в профильной карточке','caption');if(f.source)node.append(' · ',link('Публикация',f.source));if(f.licenseUrl)node.append(' · ',link('Лицензия',f.licenseUrl));return node}
 function normal(c,host){for(const [i,u] of normalLinks(c).entries())host.append(link(['Норма AX','Норма SAG','Норма COR'][i],u))}
 function compareToggle(c){if(selected.includes(c.id))selected=selected.filter(id=>id!==c.id);else if(selected.length<3)selected.push(c.id);render()}
+const compareViewer=createComparisonViewer($('compare'),{
+ getIndex:c=>frameIndex(byId.get(c.id)),onFrame:(c,index)=>{frames[c.id]=index;remember()},
+ onRemove:c=>compareToggle(byId.get(c.id)),
+ renderExtra:(host,entry,f)=>{const c=byId.get(entry.id);host.append(el('p',c.description),el('p',c.source,'caption'),el('p',c.positive.map(v=>labels.get(v)).join(' · ')||'МР-признаки отдельно не индексированы','tag'));const actions=el('div',undefined,'links');normal(c,actions);if(!f)actions.append(link('Открыть материал →',c.dest(frameIndex(c))));host.append(actions);if(c.trap)host.append(el('p',c.trap,'caption'));}
+});
 function comparison(){
- $('compareCount').textContent=selected.length+' / 3';$('clearCompare').disabled=!selected.length;$('compare').replaceChildren();
- if(!selected.length){$('compare').append(el('p','Карточки появятся здесь после выбора.', 'muted'));return}
- const grid=el('div',undefined,'compare-grid');
- for(const id of selected){const c=byId.get(id),box=el('article',undefined,'comparison-card'),i=frameIndex(c),f=c.frames[i];
- box.append(el('h3',c.title),el('small',labels.get(c.context)));
- if(f){
- const stage=btn('',()=>showZoom(c,f,stage),'stage');renderImage(f,stage);box.append(stage);
- const move=d=>{frames[id]=Math.max(0,Math.min(c.frames.length-1,i+d));comparison();remember()};
- const pager=el('div',undefined,'pager'),prev=btn('‹',()=>move(-1)),next=btn('›',()=>move(1));prev.disabled=i===0;next.disabled=i===c.frames.length-1;pager.append(prev,el('span',(i+1)+' / '+c.frames.length),next);box.append(pager,el('p',f.label+' · '+f.method,'fixed-caption caption'),provenance(f));
- }else box.append(el('p','Нет локального клинического кадра · учебная карточка','muted'));
- box.append(el('p',c.description),el('p',c.source,'caption'),el('p',c.positive.map(v=>labels.get(v)).join(' · ')||'МР-признаки отдельно не индексированы','tag'));
- const actions=el('div',undefined,'links');actions.append(link(f?.virtualPanel?'Оригинальная композиция →':'Случай →',c.dest(actualIndex(f,i))),btn('Убрать',()=>compareToggle(c)));normal(c,actions);box.append(actions);if(c.trap)box.append(el('p',c.trap,'caption'));grid.append(box)
- }$('compare').append(grid)
+ $('compareCount').textContent=selected.length+' / 3';$('clearCompare').disabled=!selected.length;
+ compareViewer.update(selected.map(id=>{const c=byId.get(id);return {id,title:c.title,frames:c.frames.map((f,i)=>({...f,route:c.dest(actualIndex(f,i)),source:f.credit||c.source,sourceUrl:f.source,licenseUrl:f.licenseUrl}))}}));
 }
 const mode=installNavigatorMode($('filters'),{key:'female-pelvis-navigator',onChange:()=>{render()}});
 const questions=el('section');groups[1][0].after(questions);

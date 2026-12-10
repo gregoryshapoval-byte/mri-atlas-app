@@ -3344,7 +3344,9 @@
     "orbit-navigator.js",
     "orbit-protocol.html",
     "navigator-common.js",
-    "navigator-common.css"
+    "navigator-common.css",
+    "navigator-compare.js",
+    "navigator-compare.css"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
