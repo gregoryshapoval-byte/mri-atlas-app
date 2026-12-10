@@ -10,3 +10,5 @@
 #zoomImage{--image-height:clamp(220px,52vh,520px);height:var(--image-height);min-height:0;grid-template:minmax(0,1fr)/minmax(0,1fr);overflow:hidden}
 #zoomImage .crop{max-height:100%}
 #zoomImage>img{width:100%;height:100%;object-fit:contain}
+
+.pconsole-presets{margin:10px 0;border:1px solid var(--line);border-radius:9px;padding:8px}.pconsole-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pconsole-grid button{min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:13px;text-align:left;min-height:44px}.pconsole-active{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.pconsole-active button{max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:12px}.pconsole-active[hidden],.pconsole-presets[hidden]{display:none!important}
