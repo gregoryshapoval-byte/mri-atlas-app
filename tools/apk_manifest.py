@@ -1,4 +1,4 @@
-"""Read binary Android manifest values and patch only equal-length version fields."""
+"""Read binary Android manifest values and patch version fields without relocating the pinned string pool."""
 import struct
 
 def parse(raw):
@@ -34,8 +34,11 @@ def patch(raw,config):
     if info(raw)!=expected:raise ValueError('Unexpected base manifest metadata')
     data=bytearray(raw);struct.pack_into('<I',data,attrs['versionCode']['offset'],config['versionCode'])
     loc,length=locations[attrs['versionName']['stringIndex']];replacement=config['version'].encode('utf-16le')
-    if len(replacement)!=length:raise ValueError('Version length changed; a new manifest encoding step is required')
-    data[loc:loc+length]=replacement
+    if len(replacement)>length:raise ValueError('Version string exceeds pinned string pool allocation')
+    # Shorter UTF-16 strings fit in the existing slot: update its length prefix,
+    # write a terminator and clear the spare bytes, preserving every pool offset.
+    struct.pack_into('<H',data,loc-2,len(replacement)//2)
+    data[loc:loc+length+2]=replacement+b'\x00'*(length+2-len(replacement))
     result=bytes(data)
     if info(result)!={'package':config['package'],'versionCode':config['versionCode'],'versionName':config['version']}:raise ValueError('Patched manifest mismatch')
     return result
