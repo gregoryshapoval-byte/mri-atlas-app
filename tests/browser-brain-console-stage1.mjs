@@ -12,9 +12,9 @@ try {
  const urls=await page.locator('#cards a.brainRow').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
  assert.equal(new Set(urls).size,urls.length);assert.ok(urls.includes('neurofibromatosis.html'));
  const rows=await page.locator('#cards > a.brainRow, #cards > details > summary').count();
- assert.equal(rows,11);
+ assert.equal(rows,12);assert.ok(direct.includes('region.html?area=orbits'));
  const icons=await page.locator('#cards > a.brainRow img, #cards > details > summary img').evaluateAll(a=>a.map(x=>x.src));
- assert.equal(new Set(icons).size,11);assert.ok(icons.every(x=>x.startsWith('data:image/svg+xml,')));
+ assert.equal(new Set(icons).size,12);assert.ok(icons.every(x=>x.startsWith('data:image/svg+xml,')));
  await page.locator('#moduleSearch').fill('Опухоли');
  assert.ok(await page.locator('#cards a[href="brain-mimics331.html"]').isVisible());
  await page.locator('#moduleSearch').fill('');await page.locator('#cards > a').first().click();
@@ -49,5 +49,5 @@ try {
  await page.locator('#compare327').waitFor({state:'hidden'});
  assert.equal(await page.locator('#field327-enhance').inputValue(),'ring');
  assert.deepEqual(errors,[]);
- console.log('PASS: menu, 11 unique icons, search, 7 presets, direct link, comparison and return; '+urls.length+' menu routes');
+ console.log('PASS: menu, 12 unique icons, search, 7 presets, direct link, comparison and return; '+urls.length+' menu routes');
 } finally{await browser.close();}
