@@ -1,5 +1,5 @@
 import {orbitProfiles} from './orbits-anatomy-profiles.js';
-const group=location.pathname.endsWith('/orbit-lacrimal.html')?'lacrimal':'globe';
+const group=location.pathname.endsWith('/orbit-apex.html')?'apex':location.pathname.endsWith('/orbit-lacrimal.html')?'lacrimal':'globe';
 const {topics,credits,references,comparison}=await import('./orbit-'+group+'-data.js');
 const $=id=>document.getElementById(id), el=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
 const params=new URLSearchParams(location.search), byId=new Map(topics.map(t=>[t.id,t]));
@@ -13,7 +13,7 @@ function renderFrame(){
  const [w,h]=f.size,box=mode==='original'?[0,0,1,1]:mode==='panel'?f.panel:f.focus;
  svg.setAttribute('viewBox',box.map((v,i)=>+(v*(i%2?h:w)).toFixed(2)).join(' '));im.setAttribute('href',f.src);im.setAttribute('width',w);im.setAttribute('height',h);
  $('count').textContent=(idx+1)+' / '+t.frames.length;$('prev').disabled=idx===0;$('next').disabled=idx===t.frames.length-1;
- $('frameTitle').textContent=(f.caption.includes('Сравнительный нормальный')?'Нормальный сравнительный кадр · '+f.method:'Реальный пример · '+f.method)+' · '+(f.unspecified?'плоскость в источнике не уточнена':f.projection?'ангиографическая проекция':{ax:'аксиальная',cor:'корональная',sag:'сагиттальная'}[f.plane]);
+ $('frameTitle').textContent=((f.comparator||f.caption.includes('Сравнительный нормальный'))?'Нормальный сравнительный кадр · '+f.method:'Реальный пример · '+f.method)+' · '+(f.unspecified?'плоскость в источнике не уточнена':f.projection?'ангиографическая проекция':{ax:'аксиальная',cor:'корональная',sag:'сагиттальная'}[f.plane]);
  $('caption').textContent=f.caption;const c=credits[f.credit],p=$('credit');p.replaceChildren();
  if(c.url)p.append(external(c.title,c.url),document.createTextNode(' · '),external(c.license,c.licenseUrl),document.createTextNode(' · Ориентация сохранена; отображается выбранное окно. '));
  else p.append(document.createTextNode(c.title+' · '));p.append(document.createTextNode(c.detail));
@@ -28,7 +28,11 @@ function renderScheme(kind){
  const e=(cx,cy,rx,ry,c)=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'" stroke="#e3edf6" stroke-width="1.5"/>';
  const l=(d,c,w=5)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
  const pink='#d77c88',blue='#4c9ec5',gold='#ffde72',purple='#a88be4';
- if(group==='lacrimal'){
+ if(group==='apex'){
+ const mark={apex:e(153,116,22,22,pink),sinus:e(254,116,30,27,purple),spread:l('M142 172L153 116L254 116',pink,9)}[kind];
+ $('scheme').innerHTML=text(170,16,'Условная аксиальная схема · переднее слева')+e(60,116,38,35,'#526f85')+l('M97 116L199 116',gold,7)+l('M106 71L153 103L197 87','#a3b8c5',3)+l('M106 161L153 129L197 145','#a3b8c5',3)+e(254,116,35,34,'#385e88')+e(254,116,13,13,'#a3b8c5')+mark+text(60,170,'Глазное яблоко')+text(153,194,'Верхушка')+text(254,170,'Кавернозный синус')+text(170,222,'Жёлтый — зрительный нерв')+text(170,244,'Синий — венозный синус; серый — ВСА');
+ $('schemeLegend').textContent='Схема локализации, не МР-срез. Розовый/фиолетовый обозначает выбранную зону, не границу поражения. ВСА — внутренняя сонная артерия.';
+ }else if(group==='lacrimal'){
  const gland=e(58,53,28,15,blue),sac=e(194,101,9,18,blue),duct=l('M194 114L202 188',blue,8);
  const shape={
  gland:e(58,53,39,25,pink),bilateral:e(58,53,39,25,pink)+e(282,53,39,25,pink),
@@ -54,7 +58,7 @@ function renderScheme(kind){
  $('schemeLegend').textContent='Схема топографии, не МР-срез и не сегментация. Жёлтый — зрительный нерв; розовый — воспаление/инвазия, фиолетовый — патологическая ткань, синий — жидкость/мембрана.';
  }
 }
-function render(){$('topicTitle').textContent=t.title;for(const k of ['signs','diff','limit','report','conclusion'])$(k).textContent=t[k];renderScheme(t.scheme);renderFrame();persist();}
+function render(){$('topicTitle').textContent=t.title;for(const k of ['signs','diff','limit','report','conclusion'])$(k).textContent=t[k];renderScheme(t.scheme);if(group==='apex'){const links=$('topicLinks');links.replaceChildren();for(const [title,url] of t.links){const a=el('a',title);a.href=url;links.append(el('p'));links.lastChild.append(a);}}renderFrame();persist();}
 select.addEventListener('change',()=>{t=byId.get(select.value);idx=0;mode='focus';render();});
 $('prev').onclick=()=>{if(idx>0){idx--;mode='focus';renderFrame();persist();}};$('next').onclick=()=>{if(idx<t.frames.length-1){idx++;mode='focus';renderFrame();persist();}};
 $('full').onclick=()=>{mode=mode==='panel'?'focus':'panel';renderFrame();};$('original').onclick=()=>{mode=mode==='original'?'focus':'original';renderFrame();};

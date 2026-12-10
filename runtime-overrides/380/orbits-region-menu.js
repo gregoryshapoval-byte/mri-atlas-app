@@ -1,4 +1,5 @@
 export const orbitsGroups=[
+  {"direct":true,"icon":"orbit-nav","urls":["orbit-navigator.html"]},
   {
     "direct": true,
     "icon": "orbit-nav",
@@ -84,6 +85,8 @@ export const orbitsGroups=[
       "orbit-globe.html?topic=coloboma"
     ]
   },
+  {"direct":true,"icon":"nerve-group","urls":["orbit-apex.html?topic=localization"]},
+  {"direct":true,"icon":"orbit-normal","urls":["orbit-protocol.html"]},
   {
     "direct": true,
     "icon": "orbit-ct",
@@ -171,6 +174,7 @@ export const orbitsIcons={
   ]
 };
 export const orbitsSectionIcons=new Map([
+  ["orbit-navigator.html","orbit-nav"],["orbit-apex.html?topic=localization","nerve-group"],["orbit-protocol.html","orbit-normal"],
   ["orbit-lacrimal.html?topic=dacryoadenitis", "lacrimal"],
   ["orbit-lacrimal.html?topic=dacryocystocele", "lacrimal"],
   ["orbit-globe.html?topic=retinoblastoma", "orbit-normal"],

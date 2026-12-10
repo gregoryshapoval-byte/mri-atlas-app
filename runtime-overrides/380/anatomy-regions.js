@@ -596,6 +596,30 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
+        "title": "Диагностический навигатор · все отделы",
+        "description": "Интерактивный дифференциальный ряд по компартменту и МР-паттерну",
+        "url": "orbit-navigator.html",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Верхушка орбиты и кавернозный синус",
+        "description": "Локализация по черепным нервам, воспаление, опухоли, сосуды",
+        "url": "orbit-apex.html?topic=localization",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "orbit-muscle-cases/apex-cor-normal.png",
+        "contentKind": "clinical"
+      },
+      {
+        "title": "Протокол МРТ орбит · GE Signa Voyager 1,5 Т",
+        "description": "Геометрия, базовые серии, дополнения, контроль качества",
+        "url": "orbit-protocol.html",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "brain-images/ax-081.jpg",
+        "contentKind": "clinical"
+      },
+      {
         "title": "КТ орбит · стенки и каналы",
         "description": "Сопоставление с костным окном",
         "url": "head-ct.html?series=cor-bone",

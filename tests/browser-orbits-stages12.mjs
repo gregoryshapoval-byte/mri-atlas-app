@@ -11,7 +11,7 @@ try{
   await ctx.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin!==origin)return route.abort();const f=path.resolve(root,'.'+decodeURIComponent(u.pathname).replace(/^\/assets/,''));if(!f.startsWith(root+path.sep)||!fs.existsSync(f))return route.fulfill({status:404,body:''});await route.fulfill({status:200,contentType:mime[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)});});
   const go=url=>page.goto(origin+'/assets/'+url),fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
   await go('index.html');const tile=page.locator('.areaCard[data-area="orbits"]');await tile.waitFor();assert.equal(await tile.count(),1);assert.ok(await tile.locator('img').evaluate(i=>i.decode().then(()=>i.naturalWidth>0)));assert(await fit());
-  await tile.click();await page.waitForSelector('.brainRow');assert.equal(await page.locator('#heading').innerText(),'Орбиты');assert.equal(await page.locator('#cards > *').count(),9);
+  await tile.click();await page.waitForSelector('.brainRow');assert.equal(await page.locator('#heading').innerText(),'Орбиты');assert.equal(await page.locator('#cards > *').count(),12);
   await page.locator('#moduleSearch').fill('слезной железы');assert.equal(await page.locator('#cards a[href*="focus254=lacrimal"]').count(),1);await page.locator('#moduleSearch').fill('');
   await page.locator('a.brainRow[href="orbits-anatomy.html"]').click();
   await page.locator('.orbitOverview a').first().waitFor();assert.equal(await page.locator('.orbitOverview a').count(),3);assert(await fit());await page.locator('.orbitOverview a').first().click();

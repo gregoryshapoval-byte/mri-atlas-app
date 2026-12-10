@@ -3337,7 +3337,12 @@
     "orbit-globe-cases/coats-cyst.png",
     "orbit-globe-cases/pfv-enhancement.png",
     "orbit-globe-cases/coats-nodule.png",
-    "orbit-globe-cases/leukocoria-diff.png"
+    "orbit-globe-cases/leukocoria-diff.png",
+    "orbit-apex.html",
+    "orbit-apex-data.js",
+    "orbit-navigator.html",
+    "orbit-navigator.js",
+    "orbit-protocol.html"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
