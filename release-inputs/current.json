@@ -3346,7 +3346,8 @@
     "navigator-common.js",
     "navigator-common.css",
     "navigator-compare.js",
-    "navigator-compare.css"
+    "navigator-compare.css",
+    "brain-nav-console-data.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

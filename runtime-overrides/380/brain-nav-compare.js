@@ -1,6 +1,6 @@
 import {createComparisonViewer,normalizeComparisonFrame,pairChoices} from './navigator-compare.js';
 import {sequenceLabels,compareCases} from './brain-nav-compare-data.js';
-import {featureDefinitions,caseEvidence} from './brain-nav-features-data.js';
+import {consoleFeatures as featureDefinitions,evidenceFor} from './brain-nav-console-data.js';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
 const $=id=>document.getElementById(id);
 export function caseKey(row){
@@ -126,10 +126,10 @@ export function installComparison({getRegion,getFeatures,getPatterns=()=>new Set
  function renderDifferences(){
   const cases=selectedCases(),grid=$('compare-differences');grid.replaceChildren();
   for(const f of featureDefinitions){
-   if(!cases.some((c,i)=>caseEvidence[keys[i]]?.[f.id]?.length))continue;
+   if(!cases.some((c,i)=>evidenceFor(keys[i])[f.id]?.length))continue;
    const section=el('section',null,'compare-diff-row');section.append(el('h4',f.label));
    const cols=el('div',null,'comparison-grid');cols.style.setProperty('--compare-cols',cases.length);
-   cases.forEach((c,i)=>{const records=caseEvidence[keys[i]]?.[f.id]||[];const box=el('div',null,'compare-diff-cell');
+   cases.forEach((c,i)=>{const records=evidenceFor(keys[i])[f.id]||[];const box=el('div',null,'compare-diff-cell');
     box.append(el('small','Пример '+(i+1)));
     if(!records.length)box.append(el('p','Не уточнено','muted'));else{
      box.append(el('p',[...new Set(records.map(r=>f.options.find(o=>o[0]===r.value)?.[1]||r.value))].join(' · ')));

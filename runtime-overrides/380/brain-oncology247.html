@@ -16,7 +16,7 @@
 #quick332 .navStartChoices button,#quick332 .navStartChoices a,#quick332 .navStartSecondary a{display:flex;align-items:center;justify-content:space-between;min-height:42px;padding:8px 10px;box-sizing:border-box;text-align:left;white-space:normal;border:1px solid #3a5267;border-radius:8px;background:#1c3041;color:#edf5fc;text-decoration:none;font-size:14px;line-height:1.35;width:100%;overflow-wrap:anywhere}
 #quick332 .navStartChoices button[aria-pressed="true"]{border-color:#8ecbff;background:#244964}
 #quick332 .navStartLabel{font-size:12px;color:#afc3d6;margin:5px 0 0}
-#quick332 .navStartSecondary{display:grid;gap:6px;margin-top:10px}
+#quick332 .navStartSecondary{display:grid;gap:6px;margin-top:10px}#quick332 .navConsoleEntry{margin:8px 0}#quick332 .navConsoleEntry a{border-color:#7db8e2;background:#22465f}
 #quick332 summary:focus-visible,#quick332 a:focus-visible,#quick332 button:focus-visible{outline:2px solid #8ecbff;outline-offset:-2px}
 @media(max-width:350px){#quick332 .navStartCard summary{gap:5px;padding:7px}#quick332 .navStartCard summary svg{width:24px;height:24px;flex-basis:24px}#quick332 .navStartCard small{font-size:10px}}
 @media(min-width:700px){#quick332 .navStartGrid{grid-template-columns:repeat(3,minmax(0,1fr))}#quick332 .navStartCard strong{font-size:15px}#quick332 .navStartCard small{font-size:12px}}
@@ -24,6 +24,7 @@
 <h1>МР-навигатор мозга</h1><p class="muted">Выберите ведущий МР-паттерн. Для объёмных образований и имитаторов доступен подбор по признакам; остальные направления открывают профильные клинические разборы.</p>
 <section id="quick332" aria-labelledby="quickTitle332">
 <h2 id="quickTitle332" tabindex="-1">Что вы видите на МРТ?</h2>
+<nav class="navStartSecondary navConsoleEntry" aria-label="Быстрый подбор по локализации"><a href="brain-nav-anatomy.html">По анатомической локализации <span aria-hidden="true">›</span></a></nav>
 <div class="navStartGrid" aria-label="Ведущий МР-паттерн"><details class="navStartCard" data-nav-group="mass"><summary><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" style="color:#f5b57a" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="24" rx="17" ry="20"/><path d="M24 4v40"/><circle cx="32" cy="25" r="7" fill="currentColor" fill-opacity=".26"/></svg><span><strong>Объёмное образование</strong><small>Узел, масса, локализация</small></span><span class="navStartChevron" aria-hidden="true">›</span></summary><div class="navStartChoices"><p class="navStartLabel">Уточнить в навигаторе</p><button type="button" data-start="posterior">Задняя черепная ямка</button>
 <button type="button" data-start="ventricle">Желудочки</button>
 <button type="button" data-start="sellar">Гипофиз / супраселлярно</button>
@@ -61,7 +62,6 @@
 <a href="neurofibromatosis.html">Нейрофиброматоз и шванноматоз <span aria-hidden="true">›</span></a>
 <a href="brain.html?set=multiplanar">Нормальная анатомия 3D T1 <span aria-hidden="true">›</span></a></div></details></div>
 <nav class="navStartSecondary" aria-label="Другие способы поиска">
-<a href="brain-nav-anatomy.html">По анатомической локализации <span aria-hidden="true">›</span></a>
 <a href="index.html#globalSearch252">По названию заболевания <span aria-hidden="true">›</span></a>
 </nav>
 </section>
