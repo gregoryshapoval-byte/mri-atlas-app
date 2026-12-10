@@ -1,3 +1,4 @@
+import {compareObservations} from './navigator-common.js';
 import {ovarianCases} from './ovary280-data.js';
 import {stage4Cases} from './ovary-stage4-data.js';
 import {cases as legacyEndo,source as legacyEndoSource} from './endometriosis-cases-data.js';
@@ -83,11 +84,10 @@ for(const c of anomalies)add('anomaly',c,c.id==='plane'?'normal':'anomaly',/long
 for(const c of floorTopics)add('floor',c,c.id==='normal'||c.id==='levator'?'normal':'functional','floor'+(c.id==='cystocele'?' urinary':/rectocele|intussusception|dyssynergia/.test(c.id)?' rectum':c.id==='vault'?' vagina':c.id==='uterine'?' uterus':''),direct('pelvic-prolapse.html','floorCase',c),{signs:curated[c.id]});
 for(const c of fistTopics)add('fist',c,'fistula','vagina '+(/urethra|vesico|ureter|bladder/.test(c.id)?'urinary':'rectum'),direct('perianal-cases.html','fistCase',c,'#vaginal',{},'fistFrame'),{signs:c.id==='sinus'?'':'tract'});
 for(const c of post){const loc={vagina:'vagina',urinary:'urinary',rectum:'rectum',cervix:'cervix',anal:'rectum',floor:'floor'}[c.target]||'cervix';add('post',c,c.group==='Рецидив'||c.id==='residual'?'recurrence':c.group==='Ответ на ХЛТ'||/radiation|cystitis|proctitis|fracture/.test(c.id)?'rt':'postop',/fracture/.test(c.id)?'bone':c.id==='sidewall'?'nodes nerves':loc,direct('female-post-treatment.html','postCase',c),{signs:curated[c.id]});}
-export function classify(c,selection){
+export function classify(c,selection,absent=[]){
  const [ctx,loc,...groups]=selection;
  if(ctx.length&&!ctx.includes(c.context)||loc.length&&!loc.some(l=>c.location.includes(l)))return null;
- const wanted=groups.flat(),matched=wanted.filter(x=>c.positive.includes(x)),different=wanted.filter(x=>c.negative.includes(x)),unknown=wanted.filter(x=>!matched.includes(x)&&!different.includes(x));
- return {matched,different,unknown,rank:different.length?3:!wanted.length||matched.length===wanted.length?0:matched.length?1:2};
+ return compareObservations(c.positive,c.negative,groups.flat(),absent);
 }
 const lead={'ov-endo':2,'ov-inclusion':2,'stage-ec-nodes':4,'floor-multiphase':2,'floor-effort':1,'floor-late':1,'fist-progress':4,'vag-angiomyxoma':6,'floor-cystocele':1,'floor-vault':1,'floor-rectocele':1,'floor-enterocele':1,'floor-descent':1,'floor-intussusception':3,'floor-dyssynergia':2,'post-complete':1,'post-residual':2};
 export const leadingFrame=c=>Number.isInteger(lead[c.id])?lead[c.id]:Math.max(0,c.frames.findIndex(f=>f.method==='МРТ'));

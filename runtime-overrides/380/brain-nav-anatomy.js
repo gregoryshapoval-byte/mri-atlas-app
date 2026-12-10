@@ -1,3 +1,4 @@
+import {installNavigatorMode} from './navigator-common.js';
 import {catalog} from './brain-nav-anatomy-data.js';
 import {featureDefinitions,caseEvidence} from './brain-nav-features-data.js';
 import {caseKey,canCompare,installComparison} from './brain-nav-compare.js';
@@ -79,6 +80,9 @@ function install(){
  $('material-search').oninput=e=>{query=e.target.value;renderResults();};
  $('material-filter').onchange=e=>{view=e.target.value;renderResults();};
  $('jump-results').onclick=()=>{$('result-title').scrollIntoView({block:'start'});};
+ const controls=$('material-search').closest('.material-controls');controls.classList.add('navigator-catalog');
+ const mode=installNavigatorMode($('region-title'),{key:'brain-nav-anatomy',onChange:value=>{controls.hidden=!value&&!(query||view!=='all');if(value&&region)$('features').open=true;}});
+ controls.hidden=!mode.catalog;
  const selects=new Map();
  for(const f of featureDefinitions){const box=el('div'),label=el('label',f.label),select=el('select');select.id='feature-'+f.id;label.htmlFor=select.id;
   select.append(new Option('Не оценено',''));for(const [value,title] of f.options)select.append(new Option(title,value));

@@ -1,3 +1,4 @@
+import {installNavigatorMode} from './navigator-common.js';
 export const branches=[
 ['nerve','Зрительный нерв / оболочки',[
  ['intraneural','Внутриневральный T2-сигнал или усиление','Неврит, демиелинизация, ишемические и инфильтративные имитаторы; оценить длину, хиазму и головной мозг.', [['Неврит','optic-pathway.html?topic=optic-neuritis'],['Заболевание, ассоциированное с антителами к MOG (MOGAD)','optic-pathway.html?topic=mog-pattern'],['Спектр оптиконейромиелита с антителами к аквапорину-4 (AQP4-NMOSD)','optic-pathway.html?topic=aqp4-pattern']]],
@@ -29,9 +30,14 @@ export const branches=[
 ];
 if(typeof document!=='undefined'){
  const c=document.getElementById('compartment'),p=document.getElementById('pattern'),out=document.getElementById('result'),q=new URLSearchParams(location.search);
+ const panel=c.closest('section'),catalog=document.createElement('section');catalog.className='panel navigator-catalog';panel.after(catalog);
+ const title=document.createElement('h2');title.textContent='Все профильные материалы';catalog.append(title);
+ for(const [id,name,rows] of branches){const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent=name;details.append(summary);const seen=new Set();for(const row of rows)for(const [label,url] of row[3]){if(seen.has(url))continue;seen.add(url);const a=document.createElement('a'),line=document.createElement('p');a.href=url;a.textContent=label+' →';line.append(a);details.append(line)}catalog.append(details)}
+ const mode=installNavigatorMode(panel,{key:'orbit-navigator',onChange:value=>catalog.hidden=!value});catalog.hidden=!mode.catalog;
+ c.add(new Option('— Не выбрано —',''));
  for(const [id,title] of branches)c.add(new Option(title,id));
- c.value=branches.some(x=>x[0]===q.get('compartment'))?q.get('compartment'):branches[0][0];
- function render(){const branch=branches.find(x=>x[0]===c.value)[2],row=branch.find(x=>x[0]===p.value)||branch[0];out.replaceChildren();const h=document.createElement('h2');h.textContent='Дифференциальный ряд';const t=document.createElement('p');t.textContent=row[2];out.append(h,t);for(const [label,url] of row[3]){const a=document.createElement('a'),line=document.createElement('p');a.href=url;a.textContent=label+' →';line.append(a);out.append(line);}history.replaceState(null,'','?'+new URLSearchParams({compartment:c.value,pattern:row[0]}));}
- function patterns(preferred){const list=branches.find(x=>x[0]===c.value)[2];p.replaceChildren(...list.map(x=>new Option(x[1],x[0])));if(list.some(x=>x[0]===preferred))p.value=preferred;render();}
+ c.value=branches.some(x=>x[0]===q.get('compartment'))?q.get('compartment'):'';
+ function render(){const branch=branches.find(x=>x[0]===c.value)?.[2],row=branch?.find(x=>x[0]===p.value);out.replaceChildren();if(!row){out.textContent=c.value?'Выберите ведущий паттерн.':'Выберите локализацию.';const params=new URLSearchParams();if(c.value)params.set('compartment',c.value);history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));return;}const h=document.createElement('h2');h.textContent='Дифференциальный ряд';const t=document.createElement('p');t.textContent=row[2];out.append(h,t);for(const [label,url] of row[3]){const a=document.createElement('a'),line=document.createElement('p');a.href=url;a.textContent=label+' →';line.append(a);out.append(line);}history.replaceState(null,'','?'+new URLSearchParams({compartment:c.value,pattern:row[0]}));}
+ function patterns(preferred){const list=branches.find(x=>x[0]===c.value)?.[2]||[];p.disabled=!list.length;p.replaceChildren(new Option('— Не оценено —',''),...list.map(x=>new Option(x[1],x[0])));if(list.some(x=>x[0]===preferred))p.value=preferred;render();}
  c.addEventListener('change',()=>patterns());p.addEventListener('change',render);patterns(q.get('pattern'));
 }

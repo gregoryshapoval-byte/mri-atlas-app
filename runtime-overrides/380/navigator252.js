@@ -1,3 +1,4 @@
+import {installNavigatorMode} from './navigator-common.js';
 import {guides} from './navigator252-data.js';
 
 const key = location.pathname.split('/').pop().replace('.html','');
@@ -68,6 +69,15 @@ if (data) {
   if (slot) slot.append(root);
   else (main.querySelector('.lead,.intro') || main.querySelector('h1')).after(root);
 
+  const catalog=node('div',null,'navigator-catalog');
+  catalog.append(node('h3','Все паттерны и уточнения'));
+  for(const p of data.patterns){
+    const section=node('details'),summary=node('summary',p.title);section.append(summary);
+    p.branches.forEach((b,i)=>{const button=node('button',b.label);button.type='button';button.onclick=()=>{pattern.value=p.id;choose();clue.value=String(i);render();save();result.scrollIntoView({block:'start'});};section.append(button);});
+    catalog.append(section);
+  }
+  root.append(catalog);
+  const mode=installNavigatorMode(root.querySelector('label'),{key:'embedded:'+key,onChange:value=>catalog.hidden=!value});catalog.hidden=!mode.catalog;
   function choose() {
     const selected = data.patterns.find(p => p.id === pattern.value);
     clue.replaceChildren(new Option('— Выберите признак —',''));

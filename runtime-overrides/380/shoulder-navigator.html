@@ -1,9 +1,9 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>МР-навигатор плеча</title><link rel="stylesheet" href="shoulder-navigator.css"></head>
 <body><main>
-<header><a href="region.html?area=shoulder">← Плечо</a><h1>Диагностический навигатор</h1><p>Выберите <strong>все наблюдаемые МР-признаки</strong>. Сопоставьте варианты с полными сериями и клиническим контекстом.</p></header>
+<header><a href="region.html?area=shoulder">← Плечо</a><h1>Диагностический навигатор</h1><p>Выберите <strong>все оценённые МР-признаки</strong> (есть / нет / не оценено). Сопоставьте варианты с полными сериями и клиническим контекстом.</p></header>
 <section aria-label="Выбор признаков" id="features"></section>
 <div class="toolbar"><output id="selectedCount" aria-live="polite">Выбрано: 0</output><button id="reset" type="button">Сбросить</button></div>
-<section class="panel" aria-labelledby="result-title"><h2 id="result-title">Варианты для проверки</h2><p class="muted">Порядок по числу общих признаков, не вероятность и не автоматический диагноз. Невыбранный признак не считается отсутствующим. Сочетания могут отражать несколько патологий.</p>
+<section class="panel" aria-labelledby="result-title"><h2 id="result-title">Варианты для проверки</h2><p class="muted">Порядок по числу общих признаков, не вероятность и не автоматический диагноз. Неоценённый признак не считается отсутствующим. Отрицательные наблюдения не исключают варианты: их доказательная разметка ещё не выполнена. Сочетания могут отражать несколько патологий.</p>
 <label class="filter"><input id="allMethods" type="checkbox"> Показать также артрографию, КТ и смешанные фигуры</label>
 <div id="results" aria-live="polite"></div></section>
 <section class="panel"><h2>Всегда сверить</h2><p>Плоскость, последовательность, соседние срезы, анамнез, операции и осмотр. При подозрении на инфекцию или острое повреждение не откладывать клиническую оценку. МРТ 1,5 Т не исключает малые разрывы губы и тонкие связочные повреждения.</p><p><a href="shoulder-mri.html">Нормальная анатомия</a> · <a href="shoulder-visibility.html">Видимость на 1,5 Т</a> · <a href="shoulder-instability.html">Нестабильность и glenoid track</a></p>

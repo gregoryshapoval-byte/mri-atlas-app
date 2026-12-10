@@ -1,0 +1,10 @@
+.navigator-mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0;max-width:100%}
+.navigator-mode button,.navigator-observation select{min-width:0;min-height:44px;font:inherit;color:#edf5ff;background:#1a3042;border:1px solid #4e6b82;border-radius:8px;padding:7px;white-space:normal;overflow-wrap:anywhere}
+.navigator-mode button[aria-pressed=true]{background:#285777;border-color:#a0d6ff;font-weight:650}
+.navigator-mode button:focus-visible,.navigator-observation select:focus-visible{outline:2px solid #a0d6ff;outline-offset:2px}
+.chips .navigator-observation{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,42%);gap:8px;align-items:center;min-width:0;padding:4px 0}
+.navigator-observation span{overflow-wrap:anywhere;min-width:0}.navigator-observation select{width:100%;font-size:13px}
+.navigator-observation select[data-state=present]{border-color:#8bd8ae}.navigator-observation select[data-state=absent]{border-color:#f2bc97}
+.chips.navigator-observation-list{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.navigator-catalog[hidden]{display:none!important}
+@media(max-width:350px){.navigator-mode button{font-size:13px}.chips .navigator-observation{grid-template-columns:minmax(0,1fr) minmax(90px,42%)}}

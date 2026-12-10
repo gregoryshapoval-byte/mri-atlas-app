@@ -1,3 +1,4 @@
+import {compareObservations} from './navigator-common.js';
 import {extras12b} from './pelvis-stage12b-data.js';
 import {cases as original} from './prostate-real338-data.js';
 import {buildPrimaryCases} from './prostate-primary-stage4.js';
@@ -181,9 +182,8 @@ export function normalLinks(c){
  const n=loc.includes('prostate')||loc.includes('pz')||loc.includes('tz')?{profile:'prostate',frames:[['312-contraste_',23],['313-contraste_',71],['314-contraste_',183]]}:loc.includes('nodes')?{profile:'nodes',frames:[['312-contraste_',10],['313-contraste_',73],['314-contraste_',175]]}:family==='urethra'?{profile:'urinary',frames:[['312-contraste_',33],['313-contraste_',70],['314-contraste_',185]]}:normalLevels[family];
  return n.frames.map(([series,f])=>'male-pelvis-mri.html?'+new URLSearchParams({series,frame:f,profile:n.profile,returnNavigator11:'1'}));
 }
-export function classify(c,selection){
+export function classify(c,selection,absent=[]){
  const [ctx,loc,...groups]=selection;
  if(ctx.length&&!ctx.includes(c.context)||loc.length&&!loc.some(l=>c.location.includes(l)))return null;
- const wanted=groups.flat(),matched=wanted.filter(x=>c.positive.includes(x)),different=wanted.filter(x=>c.negative.includes(x)),unknown=wanted.filter(x=>!matched.includes(x)&&!different.includes(x));
- return {matched,different,unknown,rank:different.length?3:!wanted.length||matched.length===wanted.length?0:matched.length?1:2};
+ return compareObservations(c.positive,c.negative,groups.flat(),absent);
 }

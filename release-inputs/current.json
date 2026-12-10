@@ -3342,7 +3342,9 @@
     "orbit-apex-data.js",
     "orbit-navigator.html",
     "orbit-navigator.js",
-    "orbit-protocol.html"
+    "orbit-protocol.html",
+    "navigator-common.js",
+    "navigator-common.css"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
