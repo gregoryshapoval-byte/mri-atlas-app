@@ -1480,7 +1480,11 @@
     "shoulder-ac-review/septic-2.webp",
     "shoulder-ac-review/septic-3.webp",
     "clinical254.js",
-    "orbits-optic.html"
+    "orbits-optic.html",
+    "navigator250.js",
+    "clinical255.js",
+    "head-neck251.js",
+    "pelvic261.js"
   ],
   "generated": [
     "app-version-data.js",
@@ -3349,7 +3353,8 @@
     "navigator-compare.css",
     "brain-nav-console-data.js",
     "pelvis-navigator-console.js",
-    "msk-navigator-console.js"
+    "msk-navigator-console.js",
+    "orbit-navigator-materials.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

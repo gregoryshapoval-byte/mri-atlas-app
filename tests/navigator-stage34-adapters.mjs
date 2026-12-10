@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 const root='../build/runtime-assets/';
 class E{
- constructor(tag){this.tag=tag;this.children=[];this.events={};this.dataset={};this.attrs={};this.style={};this.className='';this.textContent='';this.value='';this.checked=false;this.hidden=false;this.classList={add:x=>{this.className+=' '+x}};}
+ constructor(tag){this.tag=tag;this.children=[];this.events={};this.dataset={};this.attrs={};this.style={setProperty:(k,v)=>this.style[k]=v};this.className='';this.textContent='';this.value='';this.checked=false;this.hidden=false;this.classList={add:x=>{this.className+=' '+x}};}
  get parentElement(){return this.parent||null}
  append(...xs){for(const x of xs){x.parent=this;this.children.push(x)}}
  add(x){this.append(x)}
@@ -18,7 +18,7 @@ class E{
  querySelector(s){return this.querySelectorAll(s)[0]||null}
  closest(s){for(let n=this;n;n=n.parent)if(n.tag===s||s.startsWith('.')&&n.className.split(' ').includes(s.slice(1)))return n;return null}
  focus(){this.focused=true} showModal(){this.open=true} close(){this.open=false;this.events.close?.()}
- scrollIntoView(){} get lastChild(){return this.children.at(-1)}
+ scrollIntoView(){} get options(){return this.children} get lastChild(){return this.children.at(-1)}
 }
 function fixture(ids,pathname,search=''){
  const map=new Map(),body=new E('main'),head=new E('head');
@@ -40,16 +40,16 @@ const has=(node,text)=>[node,...node.descendant()].some(n=>n.textContent.include
  assert.ok(f.body.querySelector('.navigator-question-panel'));assert.ok(f.get('results').querySelector('.navigator-urgent'));
  const control=f.get('features').querySelectorAll('select').find(n=>n.attrs['aria-label']==='Утолщение синовии / эрозии');
  assert(control);control.value='absent';control.onchange();assert.equal(f.get('selectedCount').textContent,'Есть: 1 · Нет: 1');
- assert.ok(has(f.get('results'),'не индексированы'));f.get('reset').events.click();assert.equal(f.get('selectedCount').textContent,'Есть: 0 · Нет: 0');
+ assert.ok(has(f.get('results'),'подписанными отдельными панелями'));f.get('reset').events.click();assert.equal(f.get('selectedCount').textContent,'Есть: 0 · Нет: 0');
 }
 {
  const f=fixture(['nav-location','nav-feature','nav-section','nav-method','nav-search','nav-count','nav-list','nav-more','nav-clear','nav-reset','nav-compare','compare-panel'],'/wrist-navigator.html');
  await import(root+'wrist-navigator.js?stage34dom');
- assert.equal(f.get('nav-list').children.length,20);assert.ok(has(f.body,'Сначала выберите локализацию'));
+ assert.equal(f.get('nav-list').children.length,12);assert.ok(has(f.body,'Сначала выберите локализацию'));
  const select=f.get('nav-location');select.value='Локтевая сторона';select.onchange();
  const panel=f.body.querySelector('.navigator-question-panel'),b=panel.querySelector('button');assert(b);b.onclick();
  assert.ok(f.get('nav-feature').value);assert.ok(f.get('nav-list').children.length>0);
- assert.ok(f.get('nav-list').querySelector('.navigator-guidance'));f.get('nav-reset').onclick();assert.equal(f.get('nav-list').children.length,20);
+ assert.ok(f.get('nav-list').querySelector('.navigator-guidance'));f.get('nav-reset').onclick();assert.equal(f.get('nav-list').children.length,12);
 }
 {
  const f=fixture(['compartment','pattern','result'],'/orbit-navigator.html','?compartment=apex&pattern=pain');
@@ -59,7 +59,7 @@ const has=(node,text)=>[node,...node.descendant()].some(n=>n.textContent.include
   f.get('compartment').value=id;f.get('compartment').events.change();
   for(const [pid,,description,links] of rows){
    f.get('pattern').value=pid;f.get('pattern').events.change();const result=f.get('result');
-   assert.ok(has(result,description));assert.deepEqual(result.querySelectorAll('a').map(n=>n.href),links.map(x=>x[1]));
+   assert.ok(has(result,description));for(const [,url]of links)assert.ok(result.querySelectorAll('a').some(a=>a.href===url));
    assert.ok(f.lastURL().includes('pattern='+pid));checked++;
   }
  }
@@ -93,3 +93,4 @@ if(!process.argv.includes('--available-only')){
  }
 }else console.log('Pelvic adapters skipped explicitly: pinned APK dependencies unavailable.');
 console.log('Stage 3–4 adapter DOM smoke checks passed (not browser rendering)');
+

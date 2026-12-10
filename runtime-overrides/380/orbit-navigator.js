@@ -1,3 +1,5 @@
+import {createComparisonViewer} from './navigator-compare.js';
+import {material} from './orbit-navigator-materials.js';
 import {installNavigatorMode,guidancePanel} from './navigator-common.js';
 export const branches=[
 ['nerve','Зрительный нерв / оболочки',[
@@ -37,7 +39,19 @@ if(typeof document!=='undefined'){
  c.add(new Option('— Не выбрано —',''));
  for(const [id,title] of branches)c.add(new Option(title,id));
  c.value=branches.some(x=>x[0]===q.get('compartment'))?q.get('compartment'):'';
- function render(){const branch=branches.find(x=>x[0]===c.value)?.[2],row=branch?.find(x=>x[0]===p.value);out.replaceChildren();if(!row){out.textContent=c.value?'Выберите ведущий паттерн.':'Выберите локализацию.';const params=new URLSearchParams();if(c.value)params.set('compartment',c.value);history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));return;}const h=document.createElement('h2');h.textContent='Дифференциальный ряд';const t=document.createElement('p');t.textContent=row[2];out.append(h,t,guidancePanel({check:row[1],scope:'Ветвь по выбранному паттерну; совпадения и документированные отличия отдельных примеров не индексированы. Детальные ограничения — в профильных карточках.',urgent:/срочн[а-яё]* оценк/i.test(row[2])?row[2]:'',open:false}));for(const [label,url] of row[3]){const a=document.createElement('a'),line=document.createElement('p');a.href=url;a.textContent=label+' →';line.append(a);out.append(line);}history.replaceState(null,'','?'+new URLSearchParams({compartment:c.value,pattern:row[0]}));}
+ const make=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;return n};
+ const pins=new Map();for(const [, ,rows]of branches)for(const row of rows)for(const [label,url]of row[3]){const m=material(url,label);if(m?.frames.length)pins.set(url,m);}
+ let selected=[],indexes={};try{const saved=JSON.parse(sessionStorage.getItem('orbit-nav-compare-v1')||'{}');selected=(saved.selected||[]).filter((id,i,a)=>pins.has(id)&&a.indexOf(id)===i).slice(0,3);indexes=saved.indexes||{};}catch{}
+ const save=()=>{try{sessionStorage.setItem('orbit-nav-compare-v1',JSON.stringify({selected,indexes}));}catch{}};
+ const comparison=make('section');comparison.className='panel';const count=make('h2'),host=make('div');comparison.append(count,host);panel.after(comparison);
+ const viewer=createComparisonViewer(host,{getIndex:m=>Number.isInteger(indexes[m.id])?indexes[m.id]:m.leading,onFrame:(m,i)=>{indexes[m.id]=i;save()},onRemove:m=>{selected=selected.filter(id=>id!==m.id);save();render();}});
+ let signature=null;function compare(){comparison.hidden=!selected.length;count.textContent='Сравнение · '+selected.length+'/3';const key=selected.join('|');if(key!==signature){signature=key;viewer.update(selected.map(id=>pins.get(id)));}}
+ function render(){const branch=branches.find(x=>x[0]===c.value)?.[2],row=branch?.find(x=>x[0]===p.value);out.replaceChildren();compare();if(!row){out.textContent=c.value?'Выберите ведущий паттерн.':'Выберите локализацию.';const params=new URLSearchParams();if(c.value)params.set('compartment',c.value);history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));return;}
+ out.append(make('h2','Дифференциальный ряд'),make('p',row[2]),guidancePanel({check:row[1],scope:'Ветвь по выбранному паттерну; признаки иллюстраций не переносятся на другие случаи.',urgent:/срочн[а-яё]* оценк/i.test(row[2])?row[2]:'',open:false}));
+ for(const [label,url]of row[3]){const m=material(url,label),card=make('article');card.className='panel';const a=make('a',label+' →');a.href=url;
+ if(m?.frames.length){const f=m.frames[m.leading],ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),im=document.createElementNS(ns,'image');const [w,h,x,y,cw,ch]=f.crop;svg.setAttribute('viewBox',[x,y,cw,ch].join(' '));svg.setAttribute('preserveAspectRatio','xMidYMid meet');svg.setAttribute('role','img');svg.setAttribute('aria-label',f.label);svg.style.width='100%';svg.style.height='150px';svg.style.background='#080c12';im.setAttribute('href',f.file);im.setAttribute('width',w);im.setAttribute('height',h);svg.append(im);card.append(svg,make('small',f.label+' · '+f.method));const exact=make('a','Открыть выбранный кадр →');exact.href=f.route;card.append(exact);}else card.append(make('p','Нет отдельного подтверждённого кадра; профильный разбор доступен.'));
+ card.append(a);if(m){card.append(guidancePanel({check:m.check,trap:m.trap,scope:m.scope}));if(m.frames.length){const on=selected.includes(url),b=make('button',on?'Убрать из сравнения':'К сравнению');b.type='button';b.disabled=!on&&selected.length>=3;b.onclick=()=>{if(on)selected=selected.filter(id=>id!==url);else if(selected.length<3)selected.push(url);save();render()};card.append(b);}}out.append(card);}
+ history.replaceState(null,'','?'+new URLSearchParams({compartment:c.value,pattern:row[0]}));}
  function patterns(preferred){const list=branches.find(x=>x[0]===c.value)?.[2]||[];p.disabled=!list.length;p.replaceChildren(new Option('— Не оценено —',''),...list.map(x=>new Option(x[1],x[0])));if(list.some(x=>x[0]===preferred))p.value=preferred;render();}
  c.addEventListener('change',()=>patterns());p.addEventListener('change',render);patterns(q.get('pattern'));
 }

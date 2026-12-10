@@ -118,7 +118,6 @@ if (data) {
   }
 
   function save() {
-    if (!routes) return;
     const url = new URL(location.href);
     for (const [name,value] of [['lead252',pattern.value],['clue252',clue.value]]) {
       if (value) url.searchParams.set(name,value);
@@ -136,9 +135,9 @@ if (data) {
     pattern.focus();
   };
   const params = new URLSearchParams(location.search);
-  if (routes && data.patterns.some(p => p.id === params.get('lead252'))) pattern.value = params.get('lead252');
+  if (data.patterns.some(p => p.id === params.get('lead252'))) pattern.value = params.get('lead252');
   choose();
-  if (routes && [...clue.options].some(option => option.value === params.get('clue252'))) {
+  if ([...clue.options].some(option => option.value === params.get('clue252'))) {
     clue.value = params.get('clue252');
     render();
   }
