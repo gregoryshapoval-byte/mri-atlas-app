@@ -1,4 +1,4 @@
-import {observationSelect,installNavigatorMode} from './navigator-common.js';
+import {observationSelect,installNavigatorMode,rankQuestions,binaryEvidence,questionPanel,evidencePanel,guidancePanel,evidenceGroup,resultGroups,limitResultGroups} from './navigator-common.js';
 import {cases,filters,classify,normalLinks,leadingFrame} from './male-pelvis-navigator-data.js';
 const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};
 const btn=(text,fn,cls)=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b};
@@ -11,10 +11,10 @@ let selected=(Array.isArray(saved.selected)?saved.selected:[]).filter((id,i,a)=>
 let frames=saved.frames&&typeof saved.frames==='object'?saved.frames:{},opened=Array.isArray(saved.opened)?saved.opened:[0,1],scroll=Number.isFinite(saved.scroll)?saved.scroll:0;
 $('query').value=typeof saved.query==='string'?saved.query:'';$('picturesOnly').checked=saved.picturesOnly===true;
 function remember(){try{sessionStorage.setItem(key,JSON.stringify({selection,absent:[...absent],selected,frames,opened,query:$('query').value,picturesOnly:$('picturesOnly').checked,scroll:window.scrollY}))}catch{}}
-const tri=new Map();const groups=[];for(const [i,[name,items]] of filters.entries()){
+const skipped=new Set(),tri=new Map();const groups=[];for(const [i,[name,items]] of filters.entries()){
  const d=el('details',undefined,'filter');d.open=opened.includes(i)||items.some(([id])=>absent.has(id)||selection[i].includes(id));const summary=el('summary',name),chips=el('div',undefined,'chips');d.append(summary,chips);groups.push([d,summary]);
  d.ontoggle=()=>{opened=groups.flatMap(([n],j)=>n.open?[j]:[]);remember()};
- if(i>=2){chips.classList.add('navigator-observation-list');for(const [id,title] of items){const {wrap,select}=observationSelect((id==='dwi-low'||id==='no-enhance')?'Утверждение: «'+title+'»':title,'unknown',value=>{selection[i]=selection[i].filter(x=>x!==id);absent.delete(id);if(value==='present')selection[i].push(id);if(value==='absent')absent.add(id);render()});tri.set(id,select);chips.append(wrap)}}else for(const [id,title] of items){const b=btn(title,()=>{selection[i]=selection[i].includes(id)?selection[i].filter(x=>x!==id):[...selection[i],id];render()});b.dataset.filter=id;chips.append(b)}$('filters').append(d)
+ if(i>=2){chips.classList.add('navigator-observation-list');for(const [id,title] of items){const {wrap,select}=observationSelect((id==='dwi-low'||id==='no-enhance')?'Утверждение: «'+title+'»':title,'unknown',value=>{skipped.delete(id);selection[i]=selection[i].filter(x=>x!==id);absent.delete(id);if(value==='present')selection[i].push(id);if(value==='absent')absent.add(id);render()});tri.set(id,select);chips.append(wrap)}}else for(const [id,title] of items){const b=btn(title,()=>{selection[i]=selection[i].includes(id)?selection[i].filter(x=>x!==id):[...selection[i],id];if(i<2)skipped.clear();render()});b.dataset.filter=id;chips.append(b)}$('filters').append(d)
 }
 function frameIndex(c){const f=frames[c.id];return Number.isInteger(f)?Math.max(0,Math.min(c.frames.length-1,f)):0}
 function actualIndex(f,i){return f?.index??i}
@@ -46,9 +46,11 @@ function comparison(){
  }$('compare').append(grid)
 }
 const mode=installNavigatorMode($('filters'),{key:'male-pelvis-navigator',onChange:()=>{render()}});
-const showAll=btn('Открыть расширенный каталог',()=>mode.set(true));
+const questions=el('section');groups[1][0].after(questions);
+ const questionDefs=filters.slice(2).flatMap(([,items])=>items.map(([id,label])=>({id,label:(id==='dwi-low'||id==='no-enhance')?'Утверждение: «'+label+'»':label})));
+ const answer=(id,value)=>{if(value==='unknown'){skipped.add(id);render();return;}const control=tri.get(id);if(!control)return;control.value=value;control.onchange();};
+ const showAll=btn('Открыть расширенный каталог',()=>mode.set(true));
 const evidenceLabel=id=>tri.has(id)?(absent.has(id)?'Не наблюдается: ':'Наблюдается: ')+labels.get(id):labels.get(id);
-const headings=['Совпадение с выбранными критериями / каталог','Часть признаков совпадает','Недостаточно документированных сведений','Документированы отличия'];
 function renderResults(){
  const q=$('query').value.toLocaleLowerCase('ru').trim().split(/\s+/).filter(Boolean),matches=[];
  for(const c of cases){
@@ -57,16 +59,21 @@ function renderResults(){
  const m=classify(c,selection,[...absent]);if(m)matches.push([c,m])
  }
  matches.sort((a,b)=>a[1].rank-b[1].rank||b[1].matched.length-a[1].matched.length);
+ const scoped=selection[0].length||selection[1].length;const compatible=matches.filter(([,m])=>!m.different.length).map(([c])=>c);
+ questions.hidden=mode.catalog;questionPanel(questions,{questions:scoped?rankQuestions(compatible,questionDefs,{answered:[...selection.flat(),...absent,...skipped],status:binaryEvidence,allowLimited:true}):[],prompt:!scoped?'Сначала выберите контекст или локализацию.':!compatible.length?'Все найденные материалы имеют документированные отличия либо подборка пуста. Проверьте выбор; альтернативы остаются в списке.':'',onAnswer:answer});
  $('resultCount').textContent=matches.length+' материалов';const host=$('results');host.replaceChildren();
- let remaining=mode.catalog?Infinity:12;
- for(let rank=0;rank<4;rank++){const all=matches.filter(([,m])=>m.rank===rank),bucket=all.slice(0,remaining);remaining-=bucket.length;if(!bucket.length)continue;host.append(el('h3',headings[rank]+' · '+bucket.length+' / '+all.length,'section-title'));
+ const hasObservations=selection.slice(2).some(g=>g.length)||absent.size>0;
+ const buckets=Object.fromEntries(resultGroups.map(([id])=>[id,[]]));
+ for(const pair of matches)buckets[hasObservations?evidenceGroup(pair[1]):'all'].push(pair);
+ const limited=limitResultGroups(buckets,mode.catalog?Infinity:12);
+ for(const [id,title] of resultGroups){const all=buckets[id],bucket=limited[id];if(!bucket.length)continue;host.append(el('h3',(hasObservations?title:'Материалы выбранного контекста')+' · '+bucket.length+' / '+all.length,'section-title'));
  for(const [c,m] of bucket){const article=el('article',undefined,'card'),index=leadingFrame(c),f=c.frames[index],thumb=btn('',()=>f&&showZoom(c,f,thumb),'thumb');thumb.disabled=!f;
  if(f){renderImage(f,thumb);thumb.setAttribute('aria-label','Увеличить: '+c.title)}else thumb.textContent='Нет МР-кадра';
  const box=el('div');box.append(el('h3',c.title),el('p',labels.get(c.context)+' · '+c.location.map(l=>labels.get(l)).join(' / '),'caption'));
  if(f)box.append(el('p',f.label+' · '+f.method,'caption'));
- if(m.matched.length)box.append(el('p','Совпало: '+m.matched.map(evidenceLabel).join(' · '),'tag match'));
- if(m.different.length)box.append(el('p','Отличие: '+m.different.map(evidenceLabel).join(' · '),'tag diff'));
- if(m.unknown.length)box.append(el('p','Нет сведений: '+m.unknown.map(evidenceLabel).join(' · '),'tag unknown'));
+ box.append(evidencePanel({...m,label:evidenceLabel,empty:'МР-признаки пока не оценены.'}));
+ box.append(el('p',c.description,'result-description'));
+ box.append(guidancePanel({check:'Сопоставьте признаки примера с полными сериями и контекстом исследования.',description:c.description,trap:c.trap,scope:'Учебный материал; метод и поле — по исходной подписи. Не заменяет оценку полных серий.',source:c.source}));
  const actions=el('div',undefined,'links'),toggle=btn(selected.includes(c.id)?'✓ В сравнении':'+ Сравнить',()=>{if(!selected.includes(c.id))frames[c.id]=index;compareToggle(c)});toggle.setAttribute('aria-pressed',String(selected.includes(c.id)));toggle.disabled=!selected.includes(c.id)&&selected.length>=3;
  actions.append(link(f?.virtualPanel?'Открыть композицию →':'Открыть случай →',c.dest(actualIndex(f,index))),toggle,link('Норма AX',normalLinks(c)[0]));
  box.append(actions);article.append(thumb,box);host.append(article)
@@ -75,5 +82,5 @@ function renderResults(){
  if(!matches.length)host.append(el('p','Нет материалов для этого контекста. Измените локализацию или запрос.'));
 }
 function render(){let count=0;for(const [i,[d,s]] of groups.entries()){const n=selection[i].length+filters[i][1].filter(([id])=>absent.has(id)).length;count+=n;s.textContent=filters[i][0]+(n?' · '+n:'');for(const b of d.querySelectorAll('button'))b.setAttribute('aria-pressed',String(selection[i].includes(b.dataset.filter)))}for(const [id,select] of tri){select.value=absent.has(id)?'absent':selection.flat().includes(id)?'present':'unknown';select.dataset.state=select.value;}$('selectedCount').textContent='Выбрано: '+count;comparison();renderResults();remember()}
-$('query').oninput=render;$('picturesOnly').onchange=render;$('clearCompare').onclick=()=>{selected=[];render()};$('reset').onclick=()=>{selection=filters.map(()=>[]);absent.clear();$('query').value='';$('picturesOnly').checked=false;render()};
+$('query').oninput=render;$('picturesOnly').onchange=render;$('clearCompare').onclick=()=>{selected=[];render()};$('reset').onclick=()=>{selection=filters.map(()=>[]);absent.clear();skipped.clear();$('query').value='';$('picturesOnly').checked=false;render()};
 window.addEventListener('pagehide',remember);window.addEventListener('scroll',remember,{passive:true});render();window.scrollTo(0,scroll);

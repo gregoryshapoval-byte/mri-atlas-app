@@ -1,4 +1,4 @@
-import {installNavigatorMode,observationSelect} from './navigator-common.js';
+import {installNavigatorMode,observationSelect,rankTopicTags,topicPanel,evidencePanel,guidancePanel} from './navigator-common.js';
 import {groups,allSigns,match} from './shoulder-navigator-data.js';
 const $=id=>document.getElementById(id),key='shoulder-navigation-10',names=new Map(groups.flatMap(x=>x[1]));
 const selected=new Set(),absent=new Set(),controls=new Map(),summaries=new Map();
@@ -29,18 +29,20 @@ function example(r){
  return a;
 }
 const mode=installNavigatorMode($('features'),{key:'shoulder-navigator',onChange:()=>render()});
+const topics=el('section');$('features').after(topics);
+ const topicDefinitions=[...names].map(([id,label])=>({id,label}));
 function render(){
  save();for(const [id,select] of controls){select.value=selected.has(id)?'present':absent.has(id)?'absent':'unknown';select.dataset.state=select.value;}$('selectedCount').textContent='Есть: '+selected.size+' · Нет: '+absent.size;
  for(const [summary,{title,items}] of summaries){const n=items.filter(([id])=>selected.has(id)||absent.has(id)).length;summary.textContent=title+(n?' · '+n:'')}
- const results=$('results');results.replaceChildren();
+ const results=$('results');results.replaceChildren();topics.hidden=mode.catalog;
+ const ranked=match(selected);topicPanel(topics,{tags:rankTopicTags(ranked,topicDefinitions,{used:[...selected,...absent],getTags:r=>r.signs}),prompt:!selected.size?'Сначала выберите ведущий признак соответствующей анатомической группы.':'Связанные признаки из описаний текущих паттернов. Метки не означают документированное наличие или отсутствие признака в отдельном случае.',onSelect:id=>{const control=controls.get(id);if(!control)return;control.closest('details').open=true;control.focus();}});
  if(absent.size)results.append(el('p','Отрицательные признаки сохранены: '+[...absent].map(id=>names.get(id)).join(' · ')+'. Для эталонных паттернов они пока не индексированы; не используются для исключения вариантов.','muted'));
  if(!selected.size){results.append(el('p','Отметьте хотя бы один присутствующий признак.','muted'));return}
- const ranked=match(selected);
  if(!ranked.length){results.append(el('p','Нет прямого соответствия. Проверьте полные серии и клинические модули.','muted'));return}
  results.append(el('p','Вариантов для проверки: '+ranked.length,'muted'));
  for(const r of ranked.slice(0,mode.catalog?ranked.length:8)){
   const card=el('article',null,'result'+(r.priority?' urgent':''));
-  card.append(el('h3',r.title),el('p','Совпали: '+r.matched.map(id=>names.get(id)).join(' · '),'match'),el('p',r.check));
+  card.append(el('h3',r.title),evidencePanel({matched:r.matched,unknown:[...selected].filter(id=>!r.matched.includes(id)).concat([...absent]),label:id=>(absent.has(id)?'Не наблюдается: ':'')+names.get(id),scope:'Совпадения с тематикой паттерна, а не доказательство диагноза. Отрицательные эталоны не размечены.'}),guidancePanel({check:r.check,trap:[...new Set(r.refs.filter(x=>x.trap).map(x=>x.trap))].join(' · '),scope:'Нативная МРТ: оценивать полные серии и ограничения метода; примеры других методов маркированы.',urgent:r.priority?r.check:'',open:true}));
   const examples=el('div',null,'examples');
   const visible=r.refs.filter(x=>allMethods||!(/артрография|КТ|Составная|контрастированием/.test(x.method)));
   for(const ref of visible)examples.append(example(ref));

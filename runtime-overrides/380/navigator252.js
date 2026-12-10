@@ -1,4 +1,4 @@
-import {installNavigatorMode} from './navigator-common.js';
+import {installNavigatorMode,guidancePanel} from './navigator-common.js';
 import {guides} from './navigator252-data.js';
 
 const key = location.pathname.split('/').pop().replace('.html','');
@@ -104,37 +104,17 @@ if (data) {
     button.type = 'button';
     button.onclick = () => openBranch(branch);
 
-    const cards = [
-      ['Срочность',branch.urgent,'navigatorUrgent'],
-      ['Дифференциальный ориентир',branch.lead,''],
-      ['Что проверить',branch.check,''],
-      ['Диагностическая ловушка',branch.trap,'navigatorTrap']
-    ].filter(([,body]) => body).map(([caption,body,className]) => {
-      const article = node('article',null,className);
-      article.append(node('h3',caption),node('p',body));
-      return article;
-    });
-    if (!routes) {
-      result.append(...cards,button);
-      return;
-    }
-
-    const actions = node('div',null,'liver-navigator-actions');
-    const [comparison, comparisonUrl, criteria, criteriaUrl] = routes[branch.target] || [];
-    const link = (text,url) => {
-      const anchor = node('a',text+' →');
-      anchor.href = url;
-      return anchor;
-    };
-    if (comparison) actions.append(link(comparison,comparisonUrl));
-    if (criteria) actions.append(link(criteria,criteriaUrl));
-    actions.append(button);
-    if (branch.urgent) result.append(cards.shift());
-    const orient = cards.shift();
-    result.append(node('p',orient.lastElementChild.textContent),actions);
-    const support = node('details',null,'navigator-support');
-    support.append(node('summary','Что проверить и диагностическая ловушка'),...cards);
-    result.append(support);
+    const orient=node('div',null,'navigatorOrient');
+    orient.append(node('h3','Дифференциальный ориентир'),node('p',branch.lead));
+    const guidance=guidancePanel({check:branch.check,trap:branch.trap,urgent:branch.urgent,scope:'Ветвь по выбранному паттерну и уточнению; совпадения и отличия отдельных примеров не индексированы. Учитывайте серии и клинический контекст.',open:!routes});
+    result.append(orient);
+    if(!routes){result.append(guidance,button);return;}
+    const actions=node('div',null,'liver-navigator-actions');
+    const [comparison,comparisonUrl,criteria,criteriaUrl]=routes[branch.target]||[];
+    const link=(text,url)=>{const a=node('a',text+' →');a.href=url;return a;};
+    if(comparison)actions.append(link(comparison,comparisonUrl));
+    if(criteria)actions.append(link(criteria,criteriaUrl));
+    actions.append(button);result.append(guidance,actions);
   }
 
   function save() {
