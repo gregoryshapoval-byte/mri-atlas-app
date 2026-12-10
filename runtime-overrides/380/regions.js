@@ -14,7 +14,7 @@ function card(item){const a=document.createElement('a');a.className='sectionCard
 const brainGroups = [
   {direct:true, icon:'navigator', urls:['brain-oncology247.html']},
   {direct:true, icon:'anatomy', title:'3D T1 · нормальная анатомия', description:'353 МР-кадра, точки и цветовые поля в трёх плоскостях', urls:['brain.html?set=multiplanar']},
-  {direct:true, icon:'reference', urls:['region.html?area=orbits']},
+  {direct:true, icon:'orbits-entry', urls:['region.html?area=orbits']},
   {title:'Опухоли', icon:'tumor', description:'Первичные, метастазы, имитаторы и после лечения', urls:[
     'brain-tumors.html','brain-metastases-module.html','after-treatment.html','brain-mimics331.html',
     'brain-tumor-cases.html','brain-clinical299.html#tumor-adult','brain-clinical299.html#tumor-other'
@@ -40,6 +40,7 @@ const brainGroups = [
   ]}
 ];
 const brainIcons = {
+ 'orbits-entry':['#71c9ed','<path d="M4 24Q24 3 44 24Q24 45 4 24Z"/><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="3"/>'],
  'stroke':['#ff9c8a','<path d="M24 7v34M20 10C8 6 4 18 8 25s4 14 12 13M28 10c12-4 16 8 12 15s-4 14-12 13"/><path d="m28 14-8 11h9l-5 10" stroke-width="3"/>'],
  'small-vessel':['#89bdff','<path d="M24 8v32M8 17l16 9 16-9M11 35l13-9 13 9"/><circle cx="9" cy="17" r="3"/><circle cx="40" cy="17" r="3"/><circle cx="11" cy="35" r="3"/><circle cx="37" cy="35" r="3"/>'],
  'venous':['#a8b7ff','<path d="M8 12h32M24 12v28M11 33l13-12 13 12"/><circle cx="24" cy="12" r="4"/><circle cx="24" cy="27" r="3" fill="currentColor"/>'],
