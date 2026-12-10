@@ -3,7 +3,7 @@ const root='../build/runtime-assets/';
 class E{
  constructor(tag){this.tag=tag;this.children=[];this.events={};this.dataset={};this.attrs={};this.style={setProperty:(k,v)=>this.style[k]=v};this.className='';this.textContent='';this.value='';this.checked=false;this.hidden=false;this.classList={add:x=>{this.className+=' '+x}};}
  get parentElement(){return this.parent||null}
- append(...xs){for(const x of xs){x.parent=this;this.children.push(x)}}
+ append(...xs){for(const x of xs){const node=typeof x==='string'?Object.assign(new E('#text'),{textContent:x}):x;node.parent=this;this.children.push(node)}}
  add(x){this.append(x)}
  replaceChildren(...xs){this.children=[];this.append(...xs)}
  insert(offset,node){assert(this.parent);const i=this.parent.children.indexOf(this);node.parent=this.parent;this.parent.children.splice(i+offset,0,node)}
