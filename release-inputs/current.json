@@ -3348,7 +3348,8 @@
     "navigator-compare.js",
     "navigator-compare.css",
     "brain-nav-console-data.js",
-    "pelvis-navigator-console.js"
+    "pelvis-navigator-console.js",
+    "msk-navigator-console.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
