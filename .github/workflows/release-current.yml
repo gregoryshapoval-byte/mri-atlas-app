@@ -1,6 +1,9 @@
 name: Publish current signed MRIAtlas
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['release-inputs/trigger-atlas-4.3-direct']
 permissions:
   contents: write
 concurrency:
