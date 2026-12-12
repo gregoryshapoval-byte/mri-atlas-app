@@ -52,5 +52,6 @@ if(location.pathname.endsWith('/'+page+'.html'))ready(()=>{
   if(selected!==c.space)document.querySelector('#list [data-id="'+c.space+'"]')?.click();
   selected=c.space;
  });
+ if(index>=0 && location.hash==='#clinicalPair') requestAnimationFrame(()=>root.scrollIntoView());
  root.querySelector('.clinicalCases').insertAdjacentHTML('beforebegin','<a href="#viewport">↑ 3D · область выбранного примера</a>');
 });
