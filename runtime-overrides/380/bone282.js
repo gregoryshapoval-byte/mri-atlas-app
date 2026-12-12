@@ -111,9 +111,19 @@ function figure(item, panel, compact = false) {
  return frame;
 }
 
+// Count displayed panels, not patients or the source compositions.
+function panelSummary(panels) {
+ const counts = new Map();
+ for (const {modality} of panels) {
+  const name = modality || 'Без метки';
+  counts.set(name, (counts.get(name) || 0) + 1);
+ }
+ return [...counts].map(([name, count]) => name + ' × ' + count).join(' · ');
+}
+
 function fullCase(item, featured = []) {
  const details = h('details');
- details.append(h('summary', featured.length ? 'Снимки и разбор' : 'Реальные снимки · ' + item.panels.length));
+ details.append(h('summary', featured.length ? 'Снимки и разбор' : 'Снимки · ' + panelSummary(item.panels)));
  for (const panel of item.panels) {
   if (!featured.includes(panel)) details.append(figure(item, panel));
  }
@@ -210,8 +220,9 @@ function renderGallery() {
  const rows = boneCases.filter(item => (!group.value || item.group === group.value) && (!query || [
   item.title, item.classification, item.key, item.trap, ...item.panels.flatMap(panel => [panel.sequence, panel.clue]),
  ].join(' ').toLocaleLowerCase('ru').includes(query)));
+ const panels = rows.flatMap(item => item.panels);
  $('#b282count').textContent = 'Разборов ' + rows.length + ' из ' + boneCases.length
-  + ' · кадров ' + rows.reduce((count, item) => count + item.panels.length, 0);
+  + ' · кадров ' + panels.length + (panels.length ? ' · ' + panelSummary(panels) : '');
  const list = $('#b282cases');
  list.replaceChildren(...rows.map(item => {
   const article = h('article', null, 'b282case');
