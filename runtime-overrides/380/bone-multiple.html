@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10171f">
+<title>Метастазы, миелома и лимфома · MRIAtlas</title>
+<link rel="stylesheet" href="bone-normal.css">
+<style>
+#choices{display:grid;gap:6px;margin:10px 0}
+#choices button{text-align:left;height:auto;white-space:normal;min-height:44px}
+#choices button[aria-pressed=true]{border-color:#82ddcd;background:#244752}
+#feedback{margin-top:10px}
+#practice footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#progress{margin-right:auto}
+</style></head>
+<body>
+<header><a id="origin" href="region.html?area=bones">‹ Кости и костный мозг</a><a href="index.html">Главная</a></header>
+<main>
+<h1>Метастазы, миелома и лимфома</h1>
+<label for="topic">Выберите наблюдение</label>
+<select id="topic"></select>
+<div class="steps">
+<button id="prev" aria-label="Предыдущий кадр">‹</button>
+<select id="frame" aria-label="Выбрать кадр"></select>
+<button id="next" aria-label="Следующий кадр">›</button>
+</div>
+<section aria-label="МРТ и КТ">
+<div id="screen"><div id="crop"><img id="scan" alt=""></div><span id="error" hidden>Снимок недоступен</span></div>
+<div class="controls">
+<button id="fit">Весь кадр</button>
+<button id="minus" aria-label="Уменьшить">−</button>
+<button id="plus" aria-label="Увеличить">+</button>
+<button id="compare" aria-pressed="false">Сравнить</button>
+</div>
+<p class="meta" id="series" aria-live="polite"></p>
+<p id="note"></p>
+<aside id="pair" hidden>
+<label for="other">Второй кадр</label><select id="other"></select>
+<div id="second"><div id="crop2"><img id="scan2" alt=""></div></div>
+<button id="fit2">Весь кадр</button>
+<p id="note2"></p>
+</aside>
+<p id="context" class="context"></p>
+<details><summary>Обозначения серий</summary>
+<p>FS — подавление сигнала жира. STIR — подавление жира с помощью короткого времени инверсии. КУ — контрастное усиление. DWI — диффузионно-взвешенные изображения. ADC — измеряемый коэффициент диффузии. IP и OP — изображения в фазе и противофазе. ROI — область измерения.</p>
+</details>
+<details id="original" hidden><summary>Оригинал публикации</summary>
+<img alt="Все панели публикации" style="position:static;width:100%;margin-top:8px"></details>
+</section>
+<section class="box">
+<h2>Как читать снимки</h2>
+<div id="diagram"></div>
+<p id="legend"></p>
+</section>
+<section class="box">
+<h2>Что внести в описание</h2>
+<p id="pattern"></p>
+<h3>Что может изменить вывод</h3><p id="pitfall"></p>
+</section>
+<section class="box" id="practice">
+<h2>Самопроверка</h2>
+<p id="question"></p>
+<div id="choices" role="group" aria-labelledby="question"></div>
+<p id="feedback" role="status"></p>
+<footer><small id="progress"></small><button id="reviewStep">Дальше</button><button id="resetQuiz">Сбросить</button></footer>
+</section>
+<details class="box"><summary>Что проверить перед заключением</summary>
+<ol>
+<li>Укажите охват исследования. Опишите число, распределение и размеры очагов. При множественном поражении выберите воспроизводимые ориентиры для сравнения и отдельно отметьте опасные локализации.</li>
+<li>Сопоставьте Т1, серию с подавлением жира, DWI и карту ADC на одном уровне. Проверьте долю жира, кортикальный слой, перелом и распространение за пределы кости. Сравните с КТ и предыдущими исследованиями с учётом сроков лечения.</li>
+<li>При подозрении на компрессию спинного мозга или конского хвоста немедленно сообщите лечащей команде. Нужна экстренная оценка, включая МРТ всего позвоночника как можно скорее, в пределах 24 часов.</li>
+<li>Сопоставьте картину с опухолевым анамнезом, общим анализом крови и данными об обмене кальция. При подозрении на миелому важны моноклональный белок, свободные лёгкие цепи и результаты исследования костного мозга.</li>
+</ol></details>
+<details class="box" id="imwg"><summary>Критерий IMWG · три учебных ситуации</summary>
+<p>Применяется при установленном клональном плазмоклеточном процессе. Для диагноза миеломы нужны ≥10% клональных плазматических клеток в костном мозге или подтверждённая биопсией плазмоцитома и хотя бы одно миеломоопределяющее событие. Ниже проверяется только один МР-критерий.</p>
+<ol>
+<li><b>Два достоверных очага 5 и 8 мм.</b> Критерий выполнен, если оба очага относятся к миеломе. Учитывают разные очаги, а не срезы одного узла.</li>
+<li><b>Один очаг 12 мм, второй 4 мм.</b> МР-критерий не выполнен. Размеры не суммируют. Отдельно оцените остеолиз на КТ и другие критерии.</li>
+<li><b>Диффузное снижение Т1 и два сомнительных фокуса.</b> Не засчитывайте их автоматически. При тлеющей миеломе и сомнительных мелких очагах IMWG рекомендует повторную МРТ через 3–6 месяцев, если нет иных оснований для срочного обследования.</li>
+</ol>
+<p>Отсутствие этого критерия не исключает активную миелому. Заключение гематолога учитывает и другие биомаркеры, и поражение органов.</p>
+</details>
+<section class="box">
+<h2>Условный пример протокола</h2>
+<small>Учебная формулировка для полной серии. К показанному пациенту не относится.</small>
+<h3>Описание</h3><p id="description"></p>
+<h3>Заключение</h3><p id="conclusion"></p>
+</section>
+<section class="box">
+<h2>GE SIGNA Voyager · 1,5 Т</h2>
+<p id="limit"></p>
+<p>Проверьте нативную Т1, серию с подавлением жира и вторую плоскость. Отметьте неоднородное жироподавление, движение или ограниченный охват. Печатные панели не калиброваны для измерений.</p>
+<small>Ориентиры для адаптации протокола. Параметры публикаций могут отличаться. На данном аппарате примеры не проверялись.</small>
+</section>
+<details class="box"><summary>Источники и права на снимки</summary>
+<p id="credit"></p>
+<p>«Весь кадр» показывает выбранную панель. Под снимками доступна исходная иллюстрация или отдельная панель публикации. Авторские метки сохранены. Изменены отображение и масштаб, добавлены русские пояснения и схемы. Снимки опубликованы под CC BY 4.0.</p>
+<ul>
+<li><a href="https://www.myeloma.org/international-myeloma-working-group-imwg-criteria-diagnosis-multiple-myeloma">Диагностические критерии IMWG</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11404783/">Rajkumar · диагностические критерии, таблица 1</a></li>
+<li><a href="https://www.nice.org.uk/guidance/ng234/chapter/Recommendations">NICE NG234 · компрессия спинного мозга</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/22366187/">Lecouvet и соавт. · МРТ всего тела при раке простаты</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/34693502/">Nakanishi и соавт. · метастазы в костях</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/16244268/">Zajick и соавт. · химический сдвиг</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/41663831/">ESR · МРТ костного мозга в онкологии</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/20177023/">Hillengass и соавт. · очаги при бессимптомной миеломе</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/25605835/">IMWG · роль МРТ и повторные исследования</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/27164915/">Dutoit и Verstraete · миелома и лечение</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/17558503/">Heyning и соавт. · лимфома кости</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/33304011/">Stefanini и соавт. · МР-примеры лимфомы</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/22623553/">Moore и соавт. · саркоидоз и метастазы</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/37509505/">Błasińska и соавт. · саркоидоз костей</a></li>
+</ul>
+</details>
+</main>
+<script type="module" src="bone-multiple.js"></script>
+</body></html>

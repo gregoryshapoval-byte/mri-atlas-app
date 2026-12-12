@@ -2522,6 +2522,15 @@ export const regions=[
         "contentKind": "reference"
       },
       {
+        "title": "Метастазы, миелома и лимфома",
+        "description": "Множественные очаги, имитаторы и изменения после лечения",
+        "url": "bone-multiple.html",
+        "icon": "multipleMarrow",
+        "thumb": "menu-thumbs/bone-marrow.svg",
+        "type": "метастазы миелома лимфома костного мозга МРТ всего тела",
+        "contentKind": "reference"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк, реконверсия и замещение",
         "url": "bone-marrow.html?from=bones",
