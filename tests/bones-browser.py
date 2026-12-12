@@ -33,6 +33,7 @@ def visit_routes(page, base):
             if name == 'lesions':
                 assert page.locator('#marrowLink').get_attribute('href') == 'bone-marrow.html?' + origin
             else:
+                assert page.locator('#patternsMarrow').get_attribute('href') == 'bone-patterns.html?from=' + area
                 assert page.locator('#subchondralMarrow').get_attribute('href') == 'bone-subchondral.html?from=' + area
                 assert page.locator('#fracturesMarrow').get_attribute('href') == 'bone-fractures.html?from=' + area
                 assert page.locator('#edemaMarrow').get_attribute('href') == 'bone-edema.html?from=' + area
@@ -95,7 +96,7 @@ def visit_bones(page, base):
     assert page.locator('#heading').inner_text() == area
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     targets = page.locator('#cards a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
-    assert len(set(targets)) == len(targets) == 47
+    assert len(set(targets)) == len(targets) == 48
     assert targets.pop(0) == 'bone-normal.html'
     page.locator('#cards a[href="bone-normal.html"]').click()
     page.wait_for_url(base + 'bone-normal.html**')
@@ -124,6 +125,11 @@ def visit_bones(page, base):
     assert targets.pop(0) == 'bone-subchondral.html'
     page.locator('#cards a[href="bone-subchondral.html"]').click()
     page.wait_for_url(base + 'bone-subchondral.html#sifk/12b')
+    page.locator('#origin').click()
+    page.wait_for_url(base + menu)
+    assert targets.pop(0) == 'bone-patterns.html'
+    page.locator('#cards a[href="bone-patterns.html"]').click()
+    page.wait_for_url(base + 'bone-patterns.html#oa/28b')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
     for target, selector in zip(targets[:4], ['#featureTitle', '#b282quick', '#b282photos', '#management']):
@@ -187,7 +193,7 @@ def visit_bones(page, base):
         page.locator('#marrowLink').click()
         page.locator('#backRegion').click()
         page.wait_for_url(base + 'region.html?area=male-pelvis')
-    print(page.viewport_size, 'PASS: 47 menu links, search state, presacral return')
+    print(page.viewport_size, 'PASS: 48 menu links, search state, presacral return')
 
 
 def check_panels(page, sizes):
@@ -232,6 +238,58 @@ def check_panels(page, sizes):
     }""", sizes)
     page.locator('#compare').click()
     assert page.locator('#pair').is_hidden()
+
+
+def visit_patterns(page, base):
+    page.goto(base + 'index.html')
+    page.locator('#areaSearch').fill('костный мозг после облучения')
+    page.locator('#searchArea252').select_option('Кости и костный мозг')
+    page.locator('.searchCard252 a[href*="bone-patterns.html#radiation"]').first.click()
+    page.wait_for_url(base + 'bone-patterns.html#radiation/1a')
+    page.locator('#next').click()
+    page.locator('#scan').evaluate('img=>img.decode()')
+    page.reload()
+    assert page.locator('#frame').input_value() == '1b'
+    sizes = {'oa':3, 'modic':3, 'active':4, 'postpartum':4, 'osteomalacia':4,
+             'brown':3, 'radiation':12, 'response':8}
+    check_panels(page, sizes)
+    page.locator('#compare').click()
+    for topic, figure, order in [('radiation','1','defabcdefghi'), ('response','3','efghabcd')]:
+        page.locator('#topic').select_option(topic)
+        assert len(order) == sizes[topic]
+        for letter, partner in zip('abcdefghijkl',order):
+            page.locator('#frame').select_option(figure+letter)
+            assert page.locator('#other').input_value() == figure+partner
+    page.locator('#compare').click()
+    for topic in sizes:
+        page.locator('#topic').select_option(topic)
+        assert page.locator('#credit a').last.get_attribute('href') == 'https://creativecommons.org/licenses/by/4.0/'
+        for frame in (['6a', '7'] if topic == 'brown' else [None]):
+            if frame:
+                page.locator('#frame').select_option(frame)
+            original = page.locator('#original')
+            assert not original.evaluate('d=>d.open')
+            original.locator('summary').click()
+            original.locator('img').evaluate('img=>img.decode()')
+            url = original.locator('img').get_attribute('src')
+            assert url == page.locator('#scan').get_attribute('src')
+            if frame:
+                assert url == 'marrow-patterns/xie-' + frame[0] + '.jpg'
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    for area in regions:
+        page.goto(base + 'bone-patterns.html?from=' + area + '#active/1-stir')
+        assert page.locator('#frame').input_value() == '1-stir'
+        page.locator('#scan').evaluate('img=>img.decode()')
+        page.locator('#origin').click()
+        page.wait_for_url(base + 'region.html?area=' + area)
+    for focus in ['degenerative','inflammatory','treatment']:
+        page.goto(base + 'bone-marrow.html?focus252='+focus+'&tab252=features&from=spine')
+        assert page.locator('[data-feature="'+focus+'"]').get_attribute('aria-pressed') == 'true'
+        page.locator('#patternsMarrow').click()
+        page.locator('#scan').evaluate('img=>img.decode()')
+        page.locator('#origin').click()
+        page.wait_for_url(base + 'region.html?area=spine')
+    print(page.viewport_size, 'PASS: 8 patterns, 37 MRI + 2 CT + 2 radiographs, follow-up, originals, search, return')
 
 
 def visit_subchondral(page, base):
@@ -481,6 +539,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(root))
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
+        visit_patterns(page, base)
         visit_subchondral(page, base)
         visit_fractures(page, base)
         visit_edema(page, base)

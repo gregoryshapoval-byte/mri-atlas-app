@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10171f">
+<title>Изменения костного мозга и их причины · MRIAtlas</title>
+<link rel="stylesheet" href="bone-normal.css">
+</head>
+<body>
+<header><a id="origin" href="region.html?area=bones">‹ Кости и костный мозг</a><a href="index.html">Главная</a></header>
+<main>
+<h1>Изменения костного мозга и их причины</h1>
+<label for="topic">Артроз, воспаление, обмен и лечение</label>
+<select id="topic"></select>
+<div class="steps">
+<button id="prev" aria-label="Предыдущий кадр">‹</button>
+<select id="frame" aria-label="Выбрать кадр"></select>
+<button id="next" aria-label="Следующий кадр">›</button>
+</div>
+<section aria-label="МРТ, КТ и рентгенограммы">
+<div id="screen"><div id="crop"><img id="scan" alt=""></div><span id="error" hidden>Снимок недоступен</span></div>
+<div class="controls">
+<button id="fit">Весь кадр</button>
+<button id="minus" aria-label="Уменьшить">−</button>
+<button id="plus" aria-label="Увеличить">+</button>
+<button id="compare" aria-pressed="false">Сравнить</button>
+</div>
+<p class="meta" id="series" aria-live="polite"></p>
+<p id="note"></p>
+<aside id="pair" hidden>
+<label for="other">Второй кадр</label><select id="other"></select>
+<div id="second"><div id="crop2"><img id="scan2" alt=""></div></div>
+<button id="fit2">Весь кадр</button>
+<p id="note2"></p>
+</aside>
+<p id="context" class="context"></p>
+<details id="original" hidden><summary>Рисунок целиком с исходными метками</summary>
+<img alt="Все панели публикации" style="position:static;width:100%;margin-top:8px"></details>
+</section>
+<section class="box">
+<h2>Как читать снимки</h2>
+<div id="diagram"></div>
+<p id="legend"></p>
+</section>
+<section class="box">
+<h2>Что сопоставить</h2>
+<p id="pattern"></p>
+<h3>Что может изменить вывод</h3><p id="pitfall"></p>
+</section>
+<details class="box"><summary>Какие данные запросить перед заключением</summary>
+<h3>Изменения у сустава или диска</h3>
+<p>Сопоставьте зону сигнала с потерей хряща и состоянием обеих костных поверхностей. Проверьте начало боли, характер нагрузки и недавние роды. При подозрении на воспаление уточните клинические признаки и уровень С-реактивного белка.</p>
+<h3>Поражение нескольких костей</h3>
+<p>При переломах без значительной травмы или подозрении на нарушение минерализации важны фосфат, кальций, щелочная фосфатаза, паратгормон, 25(OH)D и функция почек. Уточните, какие участки скелета остались вне исследования.</p>
+<h3>После лечения</h3>
+<p>Запросите исходное исследование, даты системной терапии, введения стимуляторов кроветворения и план облучения. Опишите отдельно исходный очаг, окружающий костный мозг и новые изменения за пределами поля.</p>
+</details>
+<section class="box">
+<h2>Условный пример протокола</h2>
+<small>Учебная формулировка для полной серии. К показанному пациенту не относится.</small>
+<h3>Описание</h3><p id="description"></p>
+<h3>Заключение</h3><p id="conclusion"></p>
+</section>
+<section class="box">
+<h2>GE SIGNA Voyager · 1,5 Т</h2>
+<p id="limit"></p>
+<p>Сопоставьте Т1 без подавления жира с серией, чувствительной к жидкости. Проверьте однородность подавления жира. В динамике повторяйте плоскость, толщину среза и тип последовательности.</p>
+<small>Ориентиры для адаптации протокола. Поле и параметры публикаций могут отличаться. На данном аппарате примеры не проверялись.</small>
+</section>
+<details class="box"><summary>Источники и права на снимки</summary>
+<p id="credit"></p>
+<p>«Весь кадр» показывает полную панель. Прицельный режим меняет только масштаб и положение на экране. Авторские метки сохранены. Русские пояснения и схемы подготовлены для атласа.</p>
+<h3>Исследования и наблюдения</h3>
+<ul>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/10831707/">Zanetti и соавт. · гистология при гонартрозе</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/32197459/">Schwarz-Nemec и соавт. · контуры пластинок</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/29513924/">de Winter и соавт. · изменения КПС вне спондилоартрита</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/38943255/">Kiil и соавт. · локализация отёка после родов</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/38689735/">Zhang и соавт. · остеомаляция и переломы</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/36926540/">Tapadia и соавт. · бурая опухоль</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/3873791/">Динамика костного мозга после облучения</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/35380497/">Миелома · жировая фракция и ADC в динамике</a></li>
+</ul>
+</details>
+</main>
+<script type="module" src="bone-patterns.js"></script>
+</body></html>

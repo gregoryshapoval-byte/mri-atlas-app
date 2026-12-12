@@ -2459,6 +2459,15 @@ export const regions=[
         "contentKind": "reference"
       },
       {
+        "title": "Изменения костного мозга и их причины",
+        "description": "Артроз, воспаление, обменные нарушения и последствия лечения",
+        "url": "bone-patterns.html",
+        "icon": "patternsMarrow",
+        "thumb": "menu-thumbs/bone-marrow.svg",
+        "type": "Modic сакроилиит остеомаляция гиперпаратиреоз лучевая терапия",
+        "contentKind": "reference"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк, реконверсия и замещение",
         "url": "bone-marrow.html?from=bones",
