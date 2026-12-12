@@ -1,6 +1,6 @@
 {
-  "version": "4.3",
-  "versionCode": 303,
+  "version": "4.4",
+  "versionCode": 304,
   "package": "ru.grigory.shoulderatlas.restored",
   "base": {
     "version": "3.80",
