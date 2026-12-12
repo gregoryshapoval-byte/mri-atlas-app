@@ -22,6 +22,9 @@ for(const [, ,key,crop,point] of topics){
  const flipped=selected.has('wrist-images/'+f.src);const dy=flipped?2*y+h-py:py;
  assert(px>=x&&px<=x+w&&dy>=y&&dy<=y+h);
 }
-assert.match(read('source-mri-viewer.js'),/this\.flipY=wrist&&\[668,669\]\.includes\(this\.series\.sourceSeries\)\?-1:1/);
+const viewer=read('source-mri-viewer.js');
+const flip=vm.runInNewContext('('+viewer.match(/function defaultFlipY[^}]+}/)[0]+')',{wrist:true,hand:false});
+for(const s of source.series)assert.equal(flip(s),[668,669].includes(s.sourceSeries)?-1:1);
+assert.equal(viewer.split('this.flipY=defaultFlipY(this.series)').length-1,2);
 assert(JSON.parse(fs.readFileSync(path.resolve(__dirname,'../release-inputs/current.json'),'utf8')).additions.includes('wrist-orientation.css'));
 console.log('100 longitudinal source frames, unchanged axial/3D, all clinical viewers, TFCC crop/point orientation, readable diagram labels and manifest passed');
