@@ -30,6 +30,7 @@ def visit_routes(page, base):
             page.wait_for_url(base + url)
             assert page.locator(back).get_attribute('href') == menu, area
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), url
+            assert page.locator('#cystsMarrow').get_attribute('href') == 'bone-cysts.html?from=' + area
             assert page.locator('#mimicsMarrow').get_attribute('href') == 'bone-mimics.html?from=' + area
             assert page.locator('#descriptionMarrow').get_attribute('href') == 'bone-description.html?from=' + area
             suffix = '#brodie' if name == 'lesions' else ''
@@ -100,7 +101,7 @@ def visit_bones(page, base):
     assert page.locator('#heading').inner_text() == area
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     targets = page.locator('#cards a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
-    assert len(set(targets)) == len(targets) == 51
+    assert len(set(targets)) == len(targets) == 52
     assert targets.pop(0) == 'bone-normal.html'
     page.locator('#cards a[href="bone-normal.html"]').click()
     page.wait_for_url(base + 'bone-normal.html**')
@@ -149,6 +150,11 @@ def visit_bones(page, base):
     assert targets.pop(0) == 'bone-mimics.html'
     page.locator('#cards a[href="bone-mimics.html"]').click()
     page.wait_for_url(base + 'bone-mimics.html#shoulder/2b')
+    page.locator('#origin').click()
+    page.wait_for_url(base + menu)
+    assert targets.pop(0) == 'bone-cysts.html'
+    page.locator('#cards a[href="bone-cysts.html"]').click()
+    page.wait_for_url(base + 'bone-cysts.html#levels/2a')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
     for target, selector in zip(targets[:4], ['#featureTitle', '#b282quick', '#b282photos', '#management']):
@@ -212,7 +218,7 @@ def visit_bones(page, base):
         page.locator('#marrowLink').click()
         page.locator('#backRegion').click()
         page.wait_for_url(base + 'region.html?area=male-pelvis')
-    print(page.viewport_size, 'PASS: 51 menu links, search state, presacral return')
+    print(page.viewport_size, 'PASS: 52 menu links, search state, presacral return')
 
 
 def check_panels(page, sizes):
@@ -257,6 +263,63 @@ def check_panels(page, sizes):
     }""", sizes)
     page.locator('#compare').click()
     assert page.locator('#pair').is_hidden()
+
+
+def visit_cysts(page, base):
+    page.goto(base + 'index.html')
+    page.locator('#areaSearch').fill('уровни жидкости в костных кистах')
+    page.locator('#searchArea252').select_option('Кости и костный мозг')
+    page.locator('.searchCard252 a[href*="bone-cysts.html#levels"]').first.click()
+    page.wait_for_url(base + 'bone-cysts.html#levels/2a')
+    page.locator('#next').click()
+    page.reload()
+    assert page.locator('#frame').input_value() == '2b'
+    pairs = dict(levels=[2,3,0,1], simple=[1,2,1], abc=[1,0,0], danger=[1,2,1],
+                 knee=[1,0], elbow=[1,0,3,2,5,4,7,6], defect=[1,0,1], nof=[1,0], fd=[1,2,1])
+    sizes = {k: len(v) for k,v in pairs.items()}
+    check_panels(page, sizes)
+    page.locator('#topic').select_option('levels')
+    page.locator('#compare').click()
+    figures = set()
+    for i, (topic, answer) in enumerate(zip(sizes, [1,2,0,1,2,0,1,2,0])):
+        assert page.locator('#topic').input_value() == topic
+        license = 'by-nc/4.0' if topic == 'levels' else 'by/4.0'
+        assert page.locator('#credit a').last.get_attribute('href') == 'https://creativecommons.org/licenses/'+license+'/'
+        for j in range(sizes[topic]):
+            page.locator('#frame').select_option(index=j)
+            assert page.locator('#other').evaluate('e=>e.selectedIndex') == pairs[topic][j]
+            url = page.locator('#scan').get_attribute('src')
+            if url not in figures:
+                figures.add(url)
+                original = page.locator('#original')
+                assert not original.evaluate('d=>d.open')
+                original.locator('summary').click()
+                original.locator('img').evaluate('img=>img.decode()')
+                assert original.locator('img').get_attribute('src') == url
+        choices = page.locator('#choices button')
+        assert choices.count() == 3
+        choices.nth((answer+1)%3).click()
+        assert page.locator('#feedback').text_content().startswith('Проверьте')
+        choices.nth(answer).click()
+        assert page.locator('#progress').text_content() == f'Верно {i+1} из 9'
+        if i < 8:
+            page.locator('#reviewStep').click()
+    assert len(figures) == 12 and page.locator('#reviewStep').is_hidden()
+    page.locator('#resetQuiz').click()
+    assert page.locator('#progress').text_content() == 'Верно 0 из 9'
+    for area in regions:
+        page.goto(base + 'bone-cysts.html?from=' + area + '#elbow/5a')
+        assert page.locator('#frame').input_value() == '5a'
+        page.locator('#origin').click()
+        page.wait_for_url(base + 'region.html?area=' + area)
+    for url, area in [('bone-marrow.html?from=shoulder','shoulder'),
+                      ('bone-lesions.html?from=pelvis&pelvisOrigin=male','male-pelvis')]:
+        page.goto(base + url)
+        page.locator('#cystsMarrow').click()
+        page.locator('#scan').evaluate('img=>img.decode()')
+        page.locator('#origin').click()
+        page.wait_for_url(base + 'region.html?area=' + area)
+    print(page.viewport_size, 'PASS: 9 cyst topics, 31 panels, 12 figures, pairs, self-test, licenses, search, return')
 
 
 def visit_mimics(page, base):
@@ -746,6 +809,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(root))
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
+        visit_cysts(page, base)
         visit_mimics(page, base)
         visit_description(page, base)
         visit_infection(page, base)

@@ -2495,6 +2495,15 @@ export const regions=[
         "contentKind": "reference"
       },
       {
+        "title": "Кисты, внутрикостные ганглии и фиброзные поражения",
+        "description": "Уровни жидкости, перегородки, кортикальный слой и матрикс",
+        "url": "bone-cysts.html",
+        "icon": "cystsMarrow",
+        "thumb": "menu-thumbs/bone-marrow.svg",
+        "type": "простая аневризмальная костная киста ганглий фиброма фиброзная дисплазия",
+        "contentKind": "reference"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк, реконверсия и замещение",
         "url": "bone-marrow.html?from=bones",
