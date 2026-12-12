@@ -2486,6 +2486,15 @@ export const regions=[
         "contentKind": "reference"
       },
       {
+        "title": "Псевдоочаги, эностозы, гемангиомы и липомы",
+        "description": "Жир, склероз и трабекулы на МРТ, КТ и рентгенограммах",
+        "url": "bone-mimics.html",
+        "icon": "mimicsMarrow",
+        "thumb": "menu-thumbs/bone-marrow.svg",
+        "type": "псевдокиста костный островок гемангиома жировые образования",
+        "contentKind": "reference"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк, реконверсия и замещение",
         "url": "bone-marrow.html?from=bones",

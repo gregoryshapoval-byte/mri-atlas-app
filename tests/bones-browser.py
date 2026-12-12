@@ -30,6 +30,7 @@ def visit_routes(page, base):
             page.wait_for_url(base + url)
             assert page.locator(back).get_attribute('href') == menu, area
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), url
+            assert page.locator('#mimicsMarrow').get_attribute('href') == 'bone-mimics.html?from=' + area
             assert page.locator('#descriptionMarrow').get_attribute('href') == 'bone-description.html?from=' + area
             suffix = '#brodie' if name == 'lesions' else ''
             assert page.locator('#infectionMarrow').get_attribute('href') == 'bone-infection.html?from=' + area + suffix
@@ -99,7 +100,7 @@ def visit_bones(page, base):
     assert page.locator('#heading').inner_text() == area
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     targets = page.locator('#cards a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
-    assert len(set(targets)) == len(targets) == 50
+    assert len(set(targets)) == len(targets) == 51
     assert targets.pop(0) == 'bone-normal.html'
     page.locator('#cards a[href="bone-normal.html"]').click()
     page.wait_for_url(base + 'bone-normal.html**')
@@ -143,6 +144,11 @@ def visit_bones(page, base):
     assert targets.pop(0) == 'bone-description.html'
     page.locator('#cards a[href="bone-description.html"]').click()
     page.wait_for_url(base + 'bone-description.html#age/4b')
+    page.locator('#origin').click()
+    page.wait_for_url(base + menu)
+    assert targets.pop(0) == 'bone-mimics.html'
+    page.locator('#cards a[href="bone-mimics.html"]').click()
+    page.wait_for_url(base + 'bone-mimics.html#shoulder/2b')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
     for target, selector in zip(targets[:4], ['#featureTitle', '#b282quick', '#b282photos', '#management']):
@@ -206,7 +212,7 @@ def visit_bones(page, base):
         page.locator('#marrowLink').click()
         page.locator('#backRegion').click()
         page.wait_for_url(base + 'region.html?area=male-pelvis')
-    print(page.viewport_size, 'PASS: 50 menu links, search state, presacral return')
+    print(page.viewport_size, 'PASS: 51 menu links, search state, presacral return')
 
 
 def check_panels(page, sizes):
@@ -251,6 +257,63 @@ def check_panels(page, sizes):
     }""", sizes)
     page.locator('#compare').click()
     assert page.locator('#pair').is_hidden()
+
+
+def visit_mimics(page, base):
+    page.goto(base + 'index.html')
+    page.locator('#areaSearch').fill('псевдокиста большого бугорка')
+    page.locator('#searchArea252').select_option('Кости и костный мозг')
+    page.locator('.searchCard252 a[href*="bone-mimics.html#shoulder"]').first.click()
+    page.wait_for_url(base + 'bone-mimics.html#shoulder/2b')
+    page.locator('#next').click()
+    page.reload()
+    assert page.locator('#frame').input_value() == '2c'
+    sizes = dict(shoulder=3, triangle=2, island=5, typical=6, atypical=4, extension=4, fat=3, heel=5)
+    check_panels(page, sizes)
+    page.locator('#topic').select_option('shoulder')
+    page.locator('#compare').click()
+    figures = set()
+    for i, (topic, answer) in enumerate(zip(sizes, [1,2,0,1,2,0,1,2])):
+        assert page.locator('#topic').input_value() == topic
+        license = 'by-nc-sa/3.0' if i < 2 else 'by/3.0' if topic == 'heel' else 'by/4.0'
+        assert page.locator('#credit a').last.get_attribute('href') == 'https://creativecommons.org/licenses/'+license+'/'
+        for j in range(sizes[topic]):
+            page.locator('#frame').select_option(index=j)
+            if topic in ('typical','atypical','extension','triangle','heel'):
+                expected = j ^ 1 if j < 4 or topic == 'typical' else 2
+                assert page.locator('#other').evaluate('e=>e.selectedIndex') == expected
+            url = page.locator('#scan').get_attribute('src')
+            if url not in figures:
+                figures.add(url)
+                original = page.locator('#original')
+                assert not original.evaluate('d=>d.open')
+                original.locator('summary').click()
+                original.locator('img').evaluate('img=>img.decode()')
+                assert original.locator('img').get_attribute('src') == url
+        choices = page.locator('#choices button')
+        assert choices.count() == 3
+        choices.nth((answer+1)%3).click()
+        assert page.locator('#feedback').text_content().startswith('Проверьте')
+        choices.nth(answer).click()
+        assert page.locator('#progress').text_content() == f'Верно {i+1} из 8'
+        if i < 7:
+            page.locator('#reviewStep').click()
+    assert len(figures) == 10 and page.locator('#reviewStep').is_hidden()
+    page.locator('#resetQuiz').click()
+    assert page.locator('#progress').text_content() == 'Верно 0 из 8'
+    for area in regions:
+        page.goto(base + 'bone-mimics.html?from=' + area + '#heel/3b')
+        assert page.locator('#frame').input_value() == '3b'
+        page.locator('#origin').click()
+        page.wait_for_url(base + 'region.html?area=' + area)
+    for url, area in [('bone-marrow.html?from=shoulder','shoulder'),
+                      ('bone-lesions.html?from=pelvis&pelvisOrigin=male','male-pelvis')]:
+        page.goto(base + url)
+        page.locator('#mimicsMarrow').click()
+        page.locator('#scan').evaluate('img=>img.decode()')
+        page.locator('#origin').click()
+        page.wait_for_url(base + 'region.html?area=' + area)
+    print(page.viewport_size, 'PASS: 8 mimics, 32 panels, 10 figures, pairs, self-test, licenses, search, return')
 
 
 def visit_description(page, base):
@@ -683,6 +746,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(root))
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
+        visit_mimics(page, base)
         visit_description(page, base)
         visit_infection(page, base)
         visit_patterns(page, base)
