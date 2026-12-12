@@ -32,7 +32,7 @@ await page.route('**/*', async route => {
 const go = path => page.goto(web + path);
  for(const width of [320,390]){
  await page.setViewportSize({width,height:820});
- for(const [name,count,total] of [['cruciate',9,14]]){
+ for(const [name,count,total] of [['cruciate',9,14],['collateral',15,25]]){
  await go(name+'-ligaments.html');
  const root=page.locator('#ligGuide');
  await root.locator('#lgNorm').waitFor();

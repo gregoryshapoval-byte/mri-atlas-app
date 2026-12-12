@@ -28,7 +28,7 @@ function bundles(acl){
  const teal='#83ead5',gold='#ffd084';
  const [x,y,u,v]=acl?[195,64,126,171]:[114,82,185,173];
  return `<small>Пучки в норме · условный вид сбоку, спереди слева. Верхние точки на бедре, нижние на большеберцовой кости.</small>`+
- plate(`<path d="M119 39 H215 Q263 119 196 119 L116 108 Q79 102 119 39Z"/><path d="M87 161 Q164 151 244 166 L232 202 H109Z"/>
+ plate(`<path d="M119 49 H215 Q263 119 196 119 L116 108 Q79 102 119 39Z"/><path d="M87 161 Q164 151 244 166 L232 202 H109Z"/>
  <path d="M${x} ${y} Q158 110 ${u} ${v}" stroke="${teal}" fill="none" stroke-width="12"/>
  <path d="M${x+24} ${acl?83:62} Q190 109 ${u+28} ${acl?177:190}" stroke="${gold}" fill="none" stroke-width="12"/>`,
  [[a,x,y,8,28,teal],[b,x+24,acl?83:62,332,47,gold],[a,u,v,8,207,teal],[b,u+28,acl?177:190,332,227,gold]])+

@@ -1549,6 +1549,7 @@
     "knee-ligament-guide.js",
     "knee-ligament-guide.css",
     "knee-cruciate-guide.js",
+    "knee-collateral-guide.js",
     "knee-attachments.js",
     "knee-ramp/normal-taneja-1c.webp",
     "knee-ramp/tear-taneja-13a.webp",
