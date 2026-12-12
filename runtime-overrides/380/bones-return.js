@@ -23,7 +23,7 @@ if (params.get('tab252') === 'management' && document.getElementById('b282refere
 
 if (from || sex) {
   const area = new URL(back.href).searchParams.get('area');
-  for (const link of document.querySelectorAll('#infectionMarrow, #descriptionMarrow, #mimicsMarrow, #cystsMarrow, #cartilageMarrow')) {
+  for (const link of document.querySelectorAll('#infectionMarrow, #descriptionMarrow, #mimicsMarrow, #cystsMarrow, #cartilageMarrow, #primaryMarrow')) {
     const url = new URL(link.href);
     url.searchParams.set('from', area);
     link.setAttribute('href', url.pathname.split('/').pop()+url.search+url.hash);

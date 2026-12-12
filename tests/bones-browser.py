@@ -32,6 +32,7 @@ def visit_routes(page, base):
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), url
             assert page.locator('#cystsMarrow').get_attribute('href') == 'bone-cysts.html?from=' + area
             assert page.locator('#cartilageMarrow').get_attribute('href') == 'bone-cartilage.html?from=' + area
+            assert page.locator('#primaryMarrow').get_attribute('href') == 'bone-primary.html?from=' + area
             assert page.locator('#mimicsMarrow').get_attribute('href') == 'bone-mimics.html?from=' + area
             assert page.locator('#descriptionMarrow').get_attribute('href') == 'bone-description.html?from=' + area
             suffix = '#brodie' if name == 'lesions' else ''
@@ -102,7 +103,7 @@ def visit_bones(page, base):
     assert page.locator('#heading').inner_text() == area
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     targets = page.locator('#cards a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
-    assert len(set(targets)) == len(targets) == 53
+    assert len(set(targets)) == len(targets) == 54
     assert targets.pop(0) == 'bone-normal.html'
     page.locator('#cards a[href="bone-normal.html"]').click()
     page.wait_for_url(base + 'bone-normal.html**')
@@ -161,6 +162,11 @@ def visit_bones(page, base):
     assert targets.pop(0) == 'bone-cartilage.html'
     page.locator('#cards a[href="bone-cartilage.html"]').click()
     page.wait_for_url(base + 'bone-cartilage.html#matrix/3b')
+    page.locator('#origin').click()
+    page.wait_for_url(base + menu)
+    assert targets.pop(0) == 'bone-primary.html'
+    page.locator('#cards a[href="bone-primary.html"]').click()
+    page.wait_for_url(base + 'bone-primary.html#nidus/6-stir')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
     for target, selector in zip(targets[:4], ['#featureTitle', '#b282quick', '#b282photos', '#management']):
@@ -224,7 +230,7 @@ def visit_bones(page, base):
         page.locator('#marrowLink').click()
         page.locator('#backRegion').click()
         page.wait_for_url(base + 'region.html?area=male-pelvis')
-    print(page.viewport_size, 'PASS: 53 menu links, search state, presacral return')
+    print(page.viewport_size, 'PASS: 54 menu links, search state, presacral return')
 
 
 def check_panels(page, sizes):
@@ -271,25 +277,41 @@ def check_panels(page, sizes):
     assert page.locator('#pair').is_hidden()
 
 
+def visit_primary(page, base):
+    pairs = dict(nidus=[2,2,1], blastoma=[1,0,3,2], central=[1,0], surface=[1,0,1],
+                 telangiectatic=[1,0,3,2], giant=[1,0], patella=[1,0,3,2], ankle=[1,0],
+                 ewing=[1,0,3,2,5,4], tibia=[1,0,1])
+    check_tumor_cases(page, base, 'primary', 'остеоид-остеома мыщелка', pairs,
+                      frames=('6-stir', '6-pd', '6-ct'), figure_count=13, answers=[1,2,0,1,2,0,1,2,0,1])
+
+
 def visit_cartilage(page, base):
-    page.goto(base + 'index.html')
-    page.locator('#areaSearch').fill('энхондрома и остеохондрома')
-    page.locator('#searchArea252').select_option('Кости и костный мозг')
-    page.locator('.searchCard252 a[href*="bone-cartilage.html#matrix"]').first.click()
-    page.wait_for_url(base + 'bone-cartilage.html#matrix/3b')
-    page.locator('#scan').evaluate('img=>img.decode()')
-    page.locator('#next').click()
-    page.reload()
-    assert page.locator('#frame').input_value() == '3a'
     pairs = dict(matrix=[1,0,3,2], act=[1,0,3,2], grade=[1,0,3,2], follow=[1,0,3,2],
                  cap=[1,0,3,2,5,4,5], rib=[1,0,1], pelvis=[1,0,3,2], surface=[1,0,0],
                  epiphysis=[1,0,0], cmf=[1,0,0])
+    check_tumor_cases(page, base, 'cartilage', 'энхондрома и остеохондрома', pairs,
+                      frames=('3b', '3a', '3d'), figure_count=15, answers=[1,2,0,1,2,0,1,2,0,1])
+
+
+def check_tumor_cases(page, base, module, query, pairs, *, frames, figure_count, answers):
+    module_url = f'bone-{module}.html'
+    first = next(iter(pairs))
+    initial, following, regional = frames
+    page.goto(base + 'index.html')
+    page.locator('#areaSearch').fill(query)
+    page.locator('#searchArea252').select_option('Кости и костный мозг')
+    page.locator(f'.searchCard252 a[href="{module_url}#{first}"]').first.click()
+    page.wait_for_url(base + f'{module_url}#{first}/{initial}')
+    page.locator('#scan').evaluate('img=>img.decode()')
+    page.locator('#next').click()
+    page.reload()
+    assert page.locator('#frame').input_value() == following
     sizes = {k: len(v) for k,v in pairs.items()}
     check_panels(page, sizes)
-    page.locator('#topic').select_option('matrix')
+    page.locator('#topic').select_option(first)
     page.locator('#compare').click()
     figures = set()
-    for i, (topic, answer) in enumerate(zip(sizes, [1,2,0,1,2,0,1,2,0,1])):
+    for i, (topic, answer) in enumerate(zip(sizes, answers, strict=True)):
         assert page.locator('#topic').input_value() == topic
         assert page.locator('#credit a').last.get_attribute('href') == 'https://creativecommons.org/licenses/by/4.0/'
         for j in range(sizes[topic]):
@@ -309,31 +331,31 @@ def visit_cartilage(page, base):
         choices.nth((answer+1)%3).click()
         assert page.locator('#feedback').text_content().startswith('Проверьте')
         choices.nth(answer).click()
-        assert page.locator('#progress').text_content() == f'Верно {i+1} из 10'
-        if i < 9:
+        assert page.locator('#progress').text_content() == f'Верно {i+1} из {len(sizes)}'
+        if i+1 < len(sizes):
             page.locator('#reviewStep').click()
-    assert len(figures) == 15 and page.locator('#reviewStep').is_hidden()
+    assert len(figures) == figure_count and page.locator('#reviewStep').is_hidden()
     page.locator('#resetQuiz').click()
-    assert page.locator('#progress').text_content() == 'Верно 0 из 10'
+    assert page.locator('#progress').text_content() == f'Верно 0 из {len(sizes)}'
     for topic in sizes:
-        page.goto(base + 'bone-cartilage.html#' + topic)
+        page.goto(base + f'{module_url}#{topic}')
         page.reload()
         assert page.locator('#topic').input_value() == topic
         page.locator('#scan').evaluate('img=>img.decode()')
     for area in regions:
-        page.goto(base + 'bone-cartilage.html?from=' + area + '#matrix/3d')
+        page.goto(base + f'{module_url}?from={area}#{first}/{regional}')
         page.locator('#scan').evaluate('img=>img.decode()')
-        assert page.locator('#frame').input_value() == '3d'
+        assert page.locator('#frame').input_value() == regional
         page.locator('#origin').click()
         page.wait_for_url(base + 'region.html?area=' + area)
-    for url, area in [('bone-marrow.html?from=shoulder','shoulder'),
+    for entry, area in [('bone-marrow.html?from=shoulder','shoulder'),
                       ('bone-lesions.html?from=pelvis&pelvisOrigin=male','male-pelvis')]:
-        page.goto(base + url)
-        page.locator('#cartilageMarrow').click()
+        page.goto(base + entry)
+        page.locator(f'#{module}Marrow').click()
         page.locator('#scan').evaluate('img=>img.decode()')
         page.locator('#origin').click()
         page.wait_for_url(base + 'region.html?area=' + area)
-    print(page.viewport_size, 'PASS: 10 cartilage topics, 39 panels, 15 figures, pairs, self-test, licenses, search, return')
+    print(page.viewport_size, f'PASS: {len(sizes)} {module} topics, {sum(sizes.values())} panels, {len(figures)} figures, pairs, self-test, licenses, search, return')
 
 
 def visit_cysts(page, base):
@@ -880,6 +902,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(root))
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
+        visit_primary(page, base)
         visit_cartilage(page, base)
         visit_cysts(page, base)
         visit_mimics(page, base)

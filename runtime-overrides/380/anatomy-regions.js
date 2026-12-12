@@ -2513,6 +2513,15 @@ export const regions=[
         "contentKind": "reference"
       },
       {
+        "title": "Первичные опухоли костей",
+        "description": "Остеоид-остеома, остеобластома, остеосаркома, гигантоклеточная опухоль и саркома Юинга",
+        "url": "bone-primary.html",
+        "icon": "primaryMarrow",
+        "thumb": "menu-thumbs/bone-marrow.svg",
+        "type": "костеобразующие опухоли кости ГКО",
+        "contentKind": "reference"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк, реконверсия и замещение",
         "url": "bone-marrow.html?from=bones",
