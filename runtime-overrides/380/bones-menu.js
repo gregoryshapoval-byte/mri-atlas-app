@@ -11,6 +11,7 @@ export const boneIcons = {
   diffuseMarrow:['#d4b8ff',shaft+'<path d="M21 17h3m0 4h3m-6 4h3m0 4h3m-6 4h3"/>'],
   edemaMarrow:['#81d8ff',shaft+'<path d="M24 17q-5 7-5 10a5 5 0 0 0 10 0q0-3-5-10Z"/>'],
   fracturesMarrow:['#ffd290',shaft+'<path d="M17 25l6-5-1 7 9-5"/>'],
+  subchondralMarrow:['#c9b0ff',shaft+'<path d="M15 12Q24 6 33 12M18 15Q24 12 30 15"/>'],
   marrow:['#ffab98',shaft+marrow],
   lesion:['#ffce87',shaft+lesion],
   gallery:['#8bcaff','<rect x="6" y="6" width="36" height="36" rx="5"/><path d="M6 24h36M24 6v36"/><circle cx="15" cy="15" r="4"/><circle cx="33" cy="33" r="4"/>'],

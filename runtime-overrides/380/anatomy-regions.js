@@ -2450,6 +2450,15 @@ export const regions=[
         "contentKind": "reference"
       },
       {
+        "title": "Субхондральные изменения и остеонекроз",
+        "description": "SIFK, SIF-ON, остеонекроз головки бедра и инфаркт кости",
+        "url": "bone-subchondral.html",
+        "icon": "subchondralMarrow",
+        "thumb": "menu-thumbs/bone-marrow.svg",
+        "type": "субхондральный перелом колено мениск мыщелок некроз инфаркт кости SIFK SIF-ON SONK AVN",
+        "contentKind": "reference"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк, реконверсия и замещение",
         "url": "bone-marrow.html?from=bones",

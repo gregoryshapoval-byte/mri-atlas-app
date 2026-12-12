@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10171f">
+<title>Субхондральная кость и остеонекроз · MRIAtlas</title>
+<link rel="stylesheet" href="bone-normal.css">
+</head>
+<body>
+<header><a id="origin" href="region.html?area=bones">‹ Кости и костный мозг</a><a href="index.html">Главная</a></header>
+<main>
+<h1>Субхондральная кость и остеонекроз</h1>
+<label for="topic">Колено, головка бедра и инфаркт кости</label>
+<select id="topic"></select>
+<div class="steps">
+<button id="prev" aria-label="Предыдущий кадр">‹</button>
+<select id="frame" aria-label="Выбрать кадр"></select>
+<button id="next" aria-label="Следующий кадр">›</button>
+</div>
+<section aria-label="МРТ и рентгенограмма">
+<div id="screen"><div id="crop"><img id="scan" alt=""></div><span id="error" hidden>Снимок недоступен</span></div>
+<div class="controls">
+<button id="fit">Весь кадр</button>
+<button id="minus" aria-label="Уменьшить">−</button>
+<button id="plus" aria-label="Увеличить">+</button>
+<button id="compare" aria-pressed="false">Сравнить</button>
+</div>
+<p class="meta" id="series" aria-live="polite"></p>
+<p id="note"></p>
+<aside id="pair" hidden>
+<label for="other">Второй кадр</label><select id="other"></select>
+<div id="second"><div id="crop2"><img id="scan2" alt=""></div></div>
+<button id="fit2">Весь кадр</button>
+<p id="note2"></p>
+</aside>
+<p id="context" class="context"></p>
+<details id="original" hidden><summary>Рисунок целиком с исходными метками</summary>
+<img alt="Все панели публикации" style="position:static;width:100%;margin-top:8px"></details>
+</section>
+<section class="box">
+<h2>Как читать снимки</h2>
+<div id="diagram"></div>
+<p id="legend"></p>
+</section>
+<section class="box">
+<h2>Что сопоставить</h2>
+<p id="pattern"></p>
+<h3>Что может изменить вывод</h3><p id="pitfall"></p>
+</section>
+<details class="box"><summary>Что измерять при SIFK</summary>
+<h3>Сначала определите структуру</h3>
+<p>SIFK — субхондральный недостаточностный перелом коленного сустава. При SIF-ON между переломом и суставной поверхностью формируется зона остеонекроза. Исторический термин SONK объединял разные стадии этого процесса. Остеонекроз системного происхождения рассматривайте отдельно.</p>
+<h3>Два размера на Т2</h3>
+<svg viewBox="0 0 320 136" width="100%" role="img" aria-label="Длина вдоль пластинки и толщина перпендикулярно ей">
+<path d="M15 14H305V96H15Z" fill="#ae9176"/><path d="M68 96Q127 41 187 74L245 96Z" fill="#302936"/>
+<path d="M15 98H305" stroke="#f8dca0" stroke-width="5"/>
+<path d="M68 107V115M68 111H245M245 107V115M129 65H139M134 65V95M129 95H139" fill="none" stroke="#78f8e1" stroke-width="2"/>
+<g fill="white" text-anchor="middle" font-size="14"><text x="134" y="46" stroke="#34303a" stroke-width="3" paint-order="stroke">Толщина</text><text x="156" y="131">Длина</text></g></svg>
+<p>На исходных DICOM найдите наиболее протяжённую тёмную зону костного мозга, прилежащую к пластинке. Укажите её длину вдоль поверхности и максимальную толщину перпендикулярно ей. Исключите саму пластинку, хрящ, тонкую линию перелома и окружающий отёк. Если граница неразличима, укажите ограничение. Панели атласа не калиброваны.</p>
+<h3>Как трактовать размеры</h3>
+<p>В исследовании Lecouvet и соавт. у пациентов с поражением мыщелков бедренной кости толщина более 4 мм или длина более 14 мм на Т2 ассоциировались с неблагоприятным исходом. Это факторы риска, а не самостоятельные критерии некроза. При толщине 2–4 мм прогноз неопределён. Меньшие размеры не гарантируют восстановления.</p>
+<p>Укажите деформацию контура, жидкостную щель и состояние хряща, мениска и его корня. При коллапсе опишите его локализацию и глубину. Не переносите пороги автоматически на плато большеберцовой кости, головку бедренной кости или медуллярный инфаркт.</p>
+</details>
+<section class="box">
+<h2>Условный пример протокола</h2>
+<small>Учебная формулировка для полной серии. К показанному пациенту не относится.</small>
+<h3>Описание</h3><p id="description"></p>
+<h3>Заключение</h3><p id="conclusion"></p>
+</section>
+<section class="box">
+<h2>GE SIGNA Voyager · 1,5 Т</h2>
+<p id="limit"></p>
+<p>Сопоставьте Т1 без подавления жира и чувствительные к жидкости серии в двух плоскостях. Проверяйте однородность жироподавления. При оценке динамики сверяйте плоскость, толщину среза и тип последовательности.</p>
+<small>Ориентиры для адаптации протокола. Поле и параметры в публикациях могут отличаться. На данном аппарате примеры не проверялись.</small>
+</section>
+<details class="box"><summary>Источники и права на снимки</summary>
+<p id="credit"></p>
+<p>Для некоммерческого использования. Кнопка «Весь кадр» возвращает полную опубликованную панель. Прицельный режим меняет показ на экране. Авторские метки сохранены. Схемы и подписи на русском созданы отдельно.</p>
+<h3>Исследования и обзоры</h3>
+<ul>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/10859106/">Yamamoto и Bullough · морфология перелома и некроза</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/9423603/">Lecouvet и соавт. · размеры на Т2 и прогноз</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/31250037/">Sayyid и соавт. · мениск, хрящ и исход SIFK</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/37782395/">Malghem и соавт. · различия SIF и SIF-ON</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/20566783/">Ikemura и соавт. · форма полосы в головке бедра</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/39284391/">Размер очага и коллапс головки бедра</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/30944730/">Barakat и соавт. · появление инфаркта на последовательных МРТ</a></li>
+</ul>
+</details>
+</main>
+<script type="module" src="bone-subchondral.js"></script>
+</body></html>
