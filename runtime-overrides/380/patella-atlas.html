@@ -7,11 +7,55 @@
 <title>Надколенник и пателлофеморальный сустав · MRIAtlas</title>
 <link rel="stylesheet" href="clinical239.css">
 <link rel="stylesheet" href="patella-atlas.css">
+<link rel="stylesheet" href="knee-pair.css">
 <link rel="stylesheet" href="knee-reference-pd.css"></head>
 <body>
 <header><b>MRI <span>Atlas</span></b><a href="region.html?area=knee">← Коленный сустав</a></header>
 <main>
 <h1>Надколенник и пателлофеморальный сустав</h1>
+<div class="kp">
+<div class="kpRow"><b>3D · надколенник и блок</b><a id="pfFull" href="patellofemoral-model.html">Развернуть</a></div>
+<select id="pfType" aria-label="Состояние на модели"></select>
+<div id="pfPreview"></div>
+<small>Учебная модель положения надколенника. Связку и отрыв оценивайте по МРТ.</small>
+<div class="kpRow"><a href="#pfMeasures">Измерения</a><a href="#insall-salvati">Insall–Salvati</a><a href="knee-tissues.html">Сухожилия</a></div>
+<section id="pfExample" aria-label="Вывих и норма"></section>
+<details><summary>Что проверить после вправления</summary>
+<p>Даже при центральном положении надколенника ищите сочетание ушибов нижнемедиальной фасетки и переднелатеральной поверхности латерального мыщелка бедра.</p>
+<p>Осмотрите хрящ, донорский дефект и завороты сустава. Для свободного фрагмента укажите размеры, локализацию и наличие костного компонента. Проверьте выпот и уровень жир–жидкость.</p></details>
+<section id="pfMeasures"><h2>Измерения по МРТ</h2>
+<small>Используйте размеры с рабочей станции в миллиметрах. Масштаб снимков в атласе не калиброван.</small>
+<h3>Высота по Caton–Deschamps</h3>
+<svg viewBox="0 0 320 210" role="img" aria-label="А — от края хряща до плато, Б — длина суставной поверхности">
+<path fill="#49647b" d="M92 15Q43 50 99 118L109 90L107 18ZM147 156H265L254 190H169Z"/>
+<path d="M108 20L110 90" stroke="#7ee9d5" stroke-width="6"/><path d="M110 90L147 156" stroke="#ffc18a" stroke-width="4"/>
+<g fill="#e1efff" font-size="13"><text x="121" y="46">Б · суставная поверхность</text><text x="139" y="117">А · до края плато</text><text x="175" y="176">Голень</text><text x="9" y="133">Спереди</text></g></svg>
+<p>На сагиттальном срезе измерьте расстояние от нижнего края суставной поверхности надколенника до передневерхнего края большеберцового плато. Делите на длину суставной поверхности надколенника. Костная верхушка ниже хряща в расчёт не входит.</p>
+<form id="pfCD"><label>А · до плато, мм<input inputmode="decimal"></label><label>Б · суставная поверхность, мм<input inputmode="decimal"></label><output aria-live="polite"></output></form>
+<h3>Глубина блока бедра</h3>
+<svg viewBox="0 0 320 205" role="img" aria-label="А и Б до вершин фасеток, В до дна борозды от линии задних мыщелков">
+<path d="M40 118Q30 11 72 36L159 83L249 47Q292 43 280 140Q247 181 204 148L159 121L113 145Q64 180 40 118" fill="#466179"/>
+<path d="M16 160H304" stroke="#fff" stroke-dasharray="4 3"/>
+<path d="M72 36V160M249 47V160" stroke="#81ead6" stroke-width="3"/><path d="M159 83V160" stroke="#ffc18a" stroke-width="3"/>
+<g fill="#eff9ff" font-size="14"><text x="67" y="24">А</text><text x="244" y="37">Б</text><text x="153" y="70">В</text><text x="38" y="184">Касательная к задним мыщелкам</text></g></svg>
+<p>Проксимальный аксиальный срез с видимым хрящом блока. Все три расстояния измеряйте перпендикулярно одной задней касательной. Глубина = (А + Б) / 2 − В. Значение менее 3 мм поддерживает дисплазию при таком методе. Учитывайте уровень среза и форму фасеток.</p>
+<form id="pfDepth"><label>А · латеральная вершина, мм<input inputmode="decimal"></label><label>Б · медиальная вершина, мм<input inputmode="decimal"></label><label>В · дно борозды, мм<input inputmode="decimal"></label><output aria-live="polite"></output></form>
+<h3>TT–TG · бугристость и борозда блока</h3>
+<svg viewBox="0 0 320 212" role="img" aria-label="Проекция двух аксиальных уровней на общую ось">
+<path fill="#405e73" d="M27 117Q17 36 80 46L177 83L250 48Q293 36 289 133Q258 180 194 147L161 130L117 147Q54 185 27 117"/>
+<path d="M26 162H298M177 83V162" stroke="#96ead6" stroke-width="2"/>
+<path d="M56 96Q83 27 111 33Q140 41 218 75Q260 116 214 136L84 133Z" fill="none" stroke="#ffc18a" stroke-dasharray="5 4"/>
+<path d="M111 33V162" stroke="#ffc18a" stroke-width="2"/>
+<path d="M111 115H177M118 109L111 115L118 121M170 109L177 115L170 121" fill="none" stroke="white" stroke-width="2"/>
+<g fill="white" font-size="13"><text x="57" y="21">Бугристость</text><text x="157" y="67">Борозда</text><text x="122" y="104">TT–TG</text><text x="25" y="188">Латерально</text><text x="217" y="188">Медиально</text></g></svg>
+<p>1. Проведите касательную к задним контурам мыщелков бедра. Через наиболее глубокую точку борозды опустите перпендикуляр.</p>
+<p>2. Перенесите линии без поворота на срез через бугристость. Проведите параллельный перпендикуляр через наиболее выступающую точку костной бугристости. Измерьте расстояние между перпендикулярами в мм.</p>
+<p>Укажите костные ориентиры, метод и положение колена. Не смешивайте с измерением по центру связки. Сгибание и ротация меняют результат. Порог КТ нельзя автоматически переносить на МРТ. При плоском блоке отметьте неопределённость дна борозды.</p>
+<details><summary>Наклон и смещение</summary><p>Для угла наклона надколенника сравните его поперечную ось на максимальной ширине с линией задних мыщелков. Укажите направление. Латеральное смещение оценивайте отдельно по положению гребня относительно борозды. Статическое исследование не показывает всю траекторию движения.</p></details>
+<details><summary>Пример структурированного описания</summary><p>Надколенник [положение], наклон [ ]°. Индекс Caton–Deschamps [ ], Insall–Salvati [ ]. Блок [форма], глубина [ ] мм. TT–TG по костным ориентирам [ ] мм. Медиальная пателлофеморальная связка [уровень, непрерывность]. Хрящ [ ], ушибы [ ], свободные тела [ ].</p></details>
+<small><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6570735/">Методика измерений</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8142007/">Систематический обзор</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7571514/">МР-анатомия и травма</a></small>
+</section></div>
+<script type="module" src="knee-patella-guide.js"></script>
 <details id="knee-reference-pd" class="knee-reference" data-knee-reference="patella-atlas"><summary>МР-снимки · сравнение с нормой</summary></details>
 
 <nav class="patella-nav" aria-label="Подразделы">

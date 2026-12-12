@@ -15,3 +15,6 @@
 .kp .kpCase{color:#ffc08d}
 .kp h2{font-size:20px;margin-top:16px}
 .kp button:disabled{opacity:.5}
+.kp output:not(:empty){display:block;font-weight:bold;color:#8ce5d2;padding:10px 0}
+.patella-grid .kp .kpPhoto img{border-radius:0;max-height:none}
+.patella-grid .kp .kpPhoto{height:clamp(170px,62vw,265px)}

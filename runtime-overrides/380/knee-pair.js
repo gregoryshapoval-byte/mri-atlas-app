@@ -6,6 +6,7 @@ export async function pairs(root,items){
  items.forEach(item=>select.add(new Option(item.title)));
  const content=document.createElement('div');
  root.replaceChildren(select,content);
+ if(items.length===1)select.style.display="none";
  const q=s=>content.querySelector(s);
  let clear=[],offset=0;
  function render(){
@@ -20,7 +21,7 @@ export async function pairs(root,items){
   ${c.file?slot('kpCase',c.label||'Повреждение · PD FS')+'<small>'+c.note+' '+c.source+' · Другое исследование, масштаб и сторона могут отличаться.</small>':'<p>Показана область поиска в норме. Отдельного снимка патологии нет.</p>'}
   ${c.diagram||''}
   <p>${c.diff}</p><div class="kpNote"><b>1,5 Т · PD FS, 3 мм</b><p>${c.tip}</p></div>
-  ${c.report?'<details><summary>Пример описания</summary><p>'+c.report+'</p></details>':''}`;
+  ${c.report?'<details><summary>Описание и заключение</summary><small>Учебный пример. Размеры и сопутствующие признаки уточните по своей серии.</small><p><b>Описание.</b> '+c.report+'</p><p><b>Заключение.</b> '+c.conclusion+'</p></details>':''}`;
   clear=[photo(q('#kpNorm'),{file:frame.src,note:c.normal},c.focus,q('#kpNormFit'))];
   if(c.file)clear.push(photo(q('#kpCase'),c,c.zoom,q('#kpCaseFit')));
   for(const d of [-1,1]){
