@@ -189,6 +189,7 @@ const kneeGroups = [
   ...['knee-3d.html?set=vascular','knee-mri.html','knee.html','knee.html#rampClassification335','knee.html#zipKnee'].map(url=>({direct:true,urls:[url]})),
   {icon:'lig',title:'Связки колена',description:'Крестообразные, коллатеральные, норма и пластика',urls:[
     'cruciate-ligaments.html','collateral-ligaments.html','ligaments.html','acl-postop.html']},
+  {direct:true,urls:['knee-tissues.html']},
   {direct:true,urls:['patella-atlas.html']},
   {icon:'joint',title:'Хрящ и субхондральная кость',description:'Дефекты хряща и субхондральные переломы',urls:['cartilage.html','knee-sif.html']},
   {direct:true,urls:['knee-bursae.html']},
@@ -210,6 +211,7 @@ const kneePaths = {
  'collateral-ligaments.html':'M10 9v30M38 9v30M16 13v8h16v-8M16 35v-8h16v8',
  'ligaments.html':'M11 37L24 9l13 28M17 37L30 9',
  'acl-postop.html':'M11 37L36 10M8 31l9 9M30 7l10 9M16 25l7 7M24 17l7 7',
+ 'knee-tissues.html':'M17 5Q3 19 18 29L22 43M31 5Q45 19 30 29L26 43M21 7L22 25M27 7L26 25',
  'patella-atlas.html':'M13 15Q24 4 35 15Q37 33 24 40Q11 33 13 15ZM24 15v17',
  'cartilage.html':'M8 17Q24 26 40 17M8 23l10 3 4 8 5-7 13-4',
  'knee-sif.html':'M8 14h32M11 23q13-8 26 0M14 29l8-2 4 6 8-4',

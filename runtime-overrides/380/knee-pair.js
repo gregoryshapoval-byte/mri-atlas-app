@@ -1,0 +1,34 @@
+import {photo} from './knee-ligament-guide.js';
+export async function pairs(root,items){
+ const {series}=await fetch('knee-mri-data.json').then(r=>r.json());
+ const select=document.createElement('select');
+ select.setAttribute('aria-label','Выбор примера');
+ items.forEach(item=>select.add(new Option(item.title)));
+ const content=document.createElement('div');
+ root.replaceChildren(select,content);
+ const q=s=>content.querySelector(s);
+ let clear=[],offset=0;
+ function render(){
+  clear.forEach(fn=>fn());
+  const c=items[select.selectedIndex],num=c.n+offset;
+  const s=series.find(t=>t.id.endsWith('_dp')&&t.frames.some(f=>f.sourceFrame===c.n));
+  const frame=s.frames.find(f=>f.sourceFrame===num);
+  const slot=(id,title)=>`<div class="kpRow"><b class="${id}">${title}</b><button id="${id}Fit">Весь кадр</button></div><button class="kpPhoto" id="${id}"><span><img></span></button>`;
+  content.innerHTML=`<h2>${c.title}</h2>${slot('kpNorm','Норма · '+s.plane.toLowerCase()+' срез')}
+  <div class="kpRow"><button id="kpPrev" aria-label="Предыдущий срез">−</button><a href="knee-mri.html?series=${s.id}&frame=${num}">PD-SPIR · № ${num}</a><button id="kpNext" aria-label="Следующий срез">+</button></div>
+  <small>${c.normal}</small>
+  ${c.file?slot('kpCase',c.label||'Повреждение · PD FS')+'<small>'+c.note+' '+c.source+' · Другое исследование, масштаб и сторона могут отличаться.</small>':'<p>Показана область поиска в норме. Отдельного снимка патологии нет.</p>'}
+  ${c.diagram||''}
+  <p>${c.diff}</p><div class="kpNote"><b>1,5 Т · PD FS, 3 мм</b><p>${c.tip}</p></div>
+  ${c.report?'<details><summary>Пример описания</summary><p>'+c.report+'</p></details>':''}`;
+  clear=[photo(q('#kpNorm'),{file:frame.src,note:c.normal},c.focus,q('#kpNormFit'))];
+  if(c.file)clear.push(photo(q('#kpCase'),c,c.zoom,q('#kpCaseFit')));
+  for(const d of [-1,1]){
+   const btn=q(d<0?'#kpPrev':'#kpNext');
+   btn.disabled=Math.abs(offset+d)>3||!s.frames.some(f=>f.sourceFrame===num+d);
+   btn.onclick=()=>{offset+=d;render()};
+  }
+ }
+ select.onchange=()=>{offset=0;render()};
+ render();
+}

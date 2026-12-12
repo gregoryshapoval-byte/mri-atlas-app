@@ -1,5 +1,5 @@
 // Coordinates within a published panel are fractions of its own width/height.
-function photo(button,frame,[cx,cy,zoom],toggle){
+export function photo(button,frame,[cx,cy,zoom],toggle){
  const panel=button.firstElementChild,img=panel.firstElementChild;
  let full=false;
  function fit(){

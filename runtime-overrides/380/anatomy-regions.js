@@ -1486,6 +1486,14 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
+        "title": "Мышцы и сухожилия",
+        "description": "Разрывы, энтезопатии, импинджмент и прикрепления",
+        "url": "knee-tissues.html",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
+        "thumb": "knee272/chien-fig31.jpeg",
+        "contentKind": "clinical"
+      },
+      {
         "title": "Надколенник и пателлофеморальный сустав",
         "description": "Insall–Salvati, Wiberg, Saupe · МРТ-примеры, нестабильность и хрящ",
         "url": "patella-atlas.html",
