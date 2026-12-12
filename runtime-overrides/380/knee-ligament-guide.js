@@ -21,12 +21,33 @@ export function plate(paths,labels){
  <g fill="#425e70" stroke="#829aaa" stroke-width="1.5">${paths}</g>
  ${labels.map(([label,x,y,a,b,color])=>`<path d="M${x} ${y} L${a} ${b}" stroke="${color}" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="3" fill="${color}" stroke="#0f2432"/><text x="${a}" y="${b<115?b-6:b+16}" font-size="13" text-anchor="${a<170?'start':'end'}" fill="${color}" font-weight="600">${label}</text>`).join('')}</svg>`;
 }
-export async function guide(data,number,entries,describe){
+export async function guide(data,number,entries,describe,options={}){
  const root=document.querySelector('#ligGuide'),q=s=>root.querySelector(s);
  const items=entries.map(([key,profiles])=>({...data.cases.find(c=>c.id===key),profiles}));
  root.innerHTML='<label>Сравнить с нормой<select></select></label><div class="lgRow"><button id="lgPrev">‹ Назад</button><span aria-live="polite"></span><button id="lgNext">Далее ›</button></div><div id="lgModel"></div><div id="lgPair"></div>';
  const select=q('select');
  items.forEach(c=>select.add(new Option(c.title,c.id)));
+ if(options.profiles){
+  for(const c of items){
+   if(c.frames.length!==c.profiles.length)throw Error('Missing focus: '+c.id);
+   const card=document.getElementById('case'+number+'-'+c.id);
+   card?.querySelectorAll('figure[data-frame]').forEach(fig=>{
+    const i=Number(fig.dataset.frame),btn=fig.querySelector('.imageButton');
+    const [,x,y,z]=c.profiles[i];
+    const panel=btn.firstElementChild;
+    panel.style.transformOrigin=(x*100)+'% '+(y*100)+'%';
+    btn.style.overflow='hidden';
+    const toggle=document.createElement('button');
+    toggle.type='button';
+    function zoom(active){
+     panel.style.transform=active?'scale('+z+')':'none';
+     toggle.textContent=active?'Весь кадр':'Приблизить';
+    }
+    toggle.onclick=()=>zoom(toggle.textContent==='Приблизить');
+    zoom(true);btn.after(toggle);
+   });
+  }
+ }
  const {series}=await fetch('knee-mri-data.json').then(r=>r.json());
  const canvas=document.createElement('canvas'),gl=canvas.getContext('webgl2');
  gl?.getExtension('WEBGL_lose_context')?.loseContext();
@@ -35,6 +56,7 @@ export async function guide(data,number,entries,describe){
   const c=items[select.selectedIndex],info=describe(c);
   index=offset=0;
   q('.lgRow span').textContent=(select.selectedIndex+1)+' / '+items.length;
+  if(options.model){options.model(q('#lgModel'),c,!!gl);draw();return}
   const href='ligaments-model.html?ligament='+info.model+'&state='+(info.state||'normal')+'&view='+info.view+(info.proximal?'&level=proximal':'');
   q('#lgModel').innerHTML=info.model?`<div class="lgRow"><b>3D · ${info.state==='partial'?'частичный разрыв':info.state==='complete'?'полный разрыв':'норма'}</b><a href="${href}">Развернуть</a></div>
   ${gl?`<iframe title="Объёмная схема связки" src="${href}&preview=1"></iframe>`:'Для вращения модели нужен WebGL 2.'}<small>${info.name} · условная схема, уровень дефекта может отличаться от снимка.</small>`:'';
@@ -44,26 +66,27 @@ export async function guide(data,number,entries,describe){
   clear.forEach(fn=>fn());
   const c=items[select.selectedIndex],info=describe(c),f=c.frames[index];
   const [n,x,y,z]=c.profiles[index],num=n+offset;
-  const s=series.find(t=>t.id.endsWith('_dp')&&t.frames.some(a=>a.sourceFrame===n));
+  const t1=options.profiles&&/T1/.test(f.label);
+  const s=series.find(t=>t.id.endsWith(t1?'_':'_dp')&&t.frames.some(a=>a.sourceFrame===n));
   const normal=s.frames.find(a=>a.sourceFrame===num);
   const block=(cls,title)=>`<div class="lgRow"><b class="${cls}">${title}</b><button id="${cls}Fit">Весь кадр</button></div><button class="lgPhoto" id="${cls}"><span><img></span></button>`;
   const report=data.reports[c.report];
   q('#lgPair').innerHTML=`${block('lgNorm','Норма · '+s.plane.toLowerCase()+' срез')}
-  <div class="lgRow"><button id="lgMinus" aria-label="Предыдущий срез нормы">−</button><a href="knee-mri.html?series=${s.id}&frame=${num}">PD-SPIR · № ${num}</a><button id="lgPlus" aria-label="Следующий срез нормы">+</button></div>
+  <div class="lgRow"><button id="lgMinus" aria-label="Предыдущий срез нормы">−</button><a href="knee-mri.html?series=${s.id}&frame=${num}">${t1?'T1':'PD-SPIR'} · № ${num}</a><button id="lgPlus" aria-label="Следующий срез нормы">+</button></div>
   <small>${info.normal}</small>
   ${block('lgCase',c.id==='arcuate-uncertain'?'Зона оценки':'Пример · '+(index+1)+' из '+c.frames.length)}
   <small>${f.label} · ${f.note} ${f.context||''}</small>
-  ${c.frames.length>1?`<div class="lgRow" role="group" aria-label="Панели примера">${c.frames.map((_,i)=>`<button data-panel="${i}" aria-pressed="${index===i}">${i+1}</button>`).join('')}</div>`:''}
+  ${c.frames.length>1?`<div class="lgRow" style="flex-wrap:wrap" role="group" aria-label="Панели примера">${c.frames.map((_,i)=>`<button data-panel="${i}" aria-pressed="${index===i}">${i+1}</button>`).join('')}</div>`:''}
   <small>Разные исследования. Сторона, масштаб и контраст могут различаться. Пример не привязан к 1,5 Т. ${c.context}</small>
   <h3>${c.title}</h3>${info.scheme}
   <p><b>Отличие от нормы.</b> ${c.sign} ${info.diff}</p>
   <div class="lgTip"><b>1,5 Т · PD FS, 3 мм</b><p>${info.tip}</p>Ловушка — ${c.trap}</div>
   ${info.extra}
-  ${report?`<details><summary>Пример описания</summary><p>${report[1]}</p></details>`:''}
+  ${report?`<details><summary>${info.conclusion?'Описание и заключение':'Пример описания'}</summary><p>${info.report||report[1]}</p>${info.conclusion?'<p><b>Пример заключения.</b> '+info.conclusion+'</p><small>Учебная формулировка для соответствующей картины. Размеры уточните по своей серии.</small>':''}</details>`:''}
   <div class="lgRow"><a id="lgOriginal" href="#case${number}-${c.id}">Исходная карточка</a><a href="#reports${number}">Шаблоны</a></div>
   <small><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7571514/">Chien и соавт. · МРТ колена</a> · ${info.source}</small>`;
   q('#lgOriginal').onclick=()=>document.querySelector('#reset'+number).click();
-  const focus=n<51?[info.medial ? .71 : .29,.53,1.9]:n<83?[n<60 ? .59 : .51,.58,2]:[number===323 ? .5 : info.medial ? .70 : .30,.58,1.95];
+  const focus=options.focus?options.focus(n,c,index):n<51?[info.medial ? .71 : .29,.53,1.9]:n<83?[n<60 ? .59 : .51,.58,2]:[number===323 ? .5 : info.medial ? .70 : .30,.58,1.95];
   clear=[photo(q('#lgNorm'),{file:normal.src,note:info.normal},focus,q('#lgNormFit')),photo(q('#lgCase'),f,[x,y,z],q('#lgCaseFit'))];
   for(const d of [-1,1]){
    const btn=q(d<0?'#lgMinus':'#lgPlus');
@@ -71,6 +94,10 @@ export async function guide(data,number,entries,describe){
    btn.onclick=()=>{offset+=d;draw()};
   }
   root.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>{index=Number(b.dataset.panel);offset=0;draw()});
+ }
+ if(options.profiles){
+  const key=new URLSearchParams(location.search).get('guide');
+  if(items.some(c=>c.id===key))select.value=key;
  }
  select.onchange=load;
  for(const d of [-1,1])q(d<0?'#lgPrev':'#lgNext').onclick=()=>{select.selectedIndex=(select.selectedIndex+d+items.length)%items.length;load()};
