@@ -44,6 +44,25 @@ const go = path => page.goto(web + path);
  assert.ok(await page.locator('#cards details[open]').count());
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  }
+ await go('knee-3d.html?set=vascular');
+ await page.waitForSelector('#viewers canvas');
+ await go('knee-mri.html');
+ await page.waitForSelector('#knee-landmark option',{state:'attached'});
+ await page.click('#knee-jump');
+ assert.equal(await page.locator('#knee-landmark option').count(),19);
+ const targets=await page.evaluate(()=>{
+ const sel=document.querySelector('#knee-landmark');
+ return [...sel.options].flatMap(o=>{sel.value=o.value;sel.onchange();return [...document.querySelectorAll('#knee-planes a')].map(a=>a.href)});
+ });
+ const data=require('../build/runtime-assets/knee-mri-data.json'),labels=require('../build/runtime-assets/knee-mri-labels.json');
+ for(const url of targets){
+ const q=new URL(url).searchParams;
+ const f=data.series.find(s=>s.id===q.get('series')).frames.find(f=>f.sourceFrame===Number(q.get('frame')));
+ assert.ok(labels.slices[f.annotation].points.some(p=>p.structure===Number(q.get('structure'))));
+ }
+ console.log(targets.length,'landmarks');
+ await page.goto(targets[0]);
+ await page.waitForSelector('#viewers canvas');
  assert.deepEqual(errors,[]);
  console.log('OK');
  }finally{await browser.close()}

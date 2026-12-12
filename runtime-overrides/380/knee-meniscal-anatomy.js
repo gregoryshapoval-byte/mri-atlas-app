@@ -45,6 +45,7 @@ export function addKneeMeniscalAnatomy(data, allSeries) {
   data.shortNames ??= {};
   data.displayNames ??= {};
   const guide = data.shoulderGuide;
+  installKneeMap(data, allSeries);
   guide.guideChapters.push(['Связки менисков · контроль на PD', meniscalLandmarks.map(item => item.id)]);
   let markerId = 39410000;
   for (const {id, name, short, note, original, expected} of meniscalLandmarks) {
@@ -102,4 +103,48 @@ export function renderMeniscalGuide() {
     dialog.showModal();
     box.scrollIntoView({block: 'nearest'});
   }
+}
+
+// Only navigate to source-labelled slices. Do not copy a point between planes.
+function installKneeMap(data, seriesList) {
+  const box=document.querySelector('#knee-map'), select=document.querySelector('#knee-landmark');
+  if(!box || !select) return;
+  const names={1715:'Медиопателлярная синовиальная складка',1716:'Наднадколенниковая синовиальная складка'};
+  Object.assign(data.displayNames,names);
+  Object.assign(data.shoulderGuide.catalogNames,names);
+  const links=document.querySelector('#knee-planes');
+  const index=new Map();
+  for(const s of seriesList) for(const f of s.frames) {
+    for(const p of data.slices[f.annotation]?.points??[]){
+      if(![1703,1704,1705,1708,1709,1710,1712,1713,1718,1719,1722,1286,1283,9473,9470,9850,1715,1716,1725].includes(p.structure))continue;
+      if(!index.has(p.structure))index.set(p.structure,{name:data.displayNames[p.structure]||p.name,bySeries:new Map()});
+      const {bySeries}=index.get(p.structure);
+      if(!bySeries.has(s))bySeries.set(s,[]);
+      bySeries.get(s).push(f.sourceFrame);
+    }
+  }
+  for(const [id,item] of [...index].sort((a,b)=>a[1].name.localeCompare(b[1].name,'ru')))select.add(new Option(item.name,id));
+  function refresh(){
+    links.replaceChildren();
+    const id=Number(select.value);
+    for(const [s,numbers] of index.get(id)?.bySeries??[]){
+      const frame=numbers[Math.floor(numbers.length/2)];
+      const a=document.createElement('a');
+      a.href='knee-mri.html?'+new URLSearchParams({series:s.id,frame,structure:id});
+      a.textContent=s.title+' · '+frame;
+      a.style.cssText='display:block;padding:11px 0;color:#9bded5;border-bottom:1px solid #345';
+      links.append(a);
+    }
+  }
+  const current=Number(new URLSearchParams(location.search).get('structure'));
+  if(index.has(current))select.value=String(current);
+  else if(index.has(1710))select.value='1710';
+  select.onchange=refresh;
+  refresh();
+  document.querySelector('#knee-jump').onclick=()=>{
+    box.open=true;
+    const dialog=box.closest('dialog');
+    if(!dialog.open)dialog.showModal();
+    box.scrollIntoView({block:'start'});
+  };
 }
