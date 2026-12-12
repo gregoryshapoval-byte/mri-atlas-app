@@ -8,10 +8,11 @@ const synonyms = [
   ['уортин', 'уортина', 'warthin'], ['фнг', 'fnh', 'фокальная нодулярная гиперплазия'],
   ['гцр', 'hcc', 'гепатоцеллюлярный рак'], ['bme', 'отек костного мозга'],
   ['пкс', 'acl', 'передняя крестообразная'], ['tfcc', 'треугольный фиброзно хрящевой'],
-  ['лзс', 'запястье'], ['пвп', 'периваскулярные пространства'], ['si', 'кпс', 'сакроилиит'], ['si', 'кпс', 'сакроилиит'],
+  ['лзс', 'запястье'], ['пвп', 'периваскулярные пространства'], ['si', 'кпс', 'сакроилиит'],
   ['li rads', 'ли радс', 'lirads', 'лирадс'], ['o rads', 'о радс', 'orads', 'орадс'],
   ['pi rads', 'pirads', 'пи радс', 'пирадс'], ['pi qual', 'piqual', 'пи квал', 'пиквал'],
-  ['emvi', 'эмви', 'экстрамуральная венозная инвазия'], ['bankart', 'банкарт'],
+  ['schizas', 'шизас', 'шизасу', 'шизаса'], ['modic', 'модик', 'модику', 'модика'],
+  ['emvi', 'mremvi', 'mr emvi', 'эмви', 'экстрамуральная венозная инвазия'], ['bankart', 'банкарт'],
   ['bosniak', 'босняк', 'босниак'], ['zabramski', 'забрамски', 'забрамский', 'забрамскому'],
   ['sifk', 'сифк'], ['sif on', 'сиф он'],
   ['bpe', 'бпе'], ['nme', 'нме'], ['ciss', 'цисс'], ['fiesta', 'фиеста'],
@@ -75,7 +76,7 @@ export function search(entries, query, kind = 'all', area = '') {
   const normalized = searchText(query);
   if (!normalized) return [];
   const terms = normalized.split(' ');
-  return entries.flatMap(entry => {
+  const ranked = entries.flatMap(entry => {
     if (kind !== 'all' && !resultKinds[kind]?.includes(entry.kind)) return [];
     if (area && !entry.scopes.includes(area)) return [];
     const exactAlias = entry.nAliases.includes(normalized);
@@ -85,4 +86,11 @@ export function search(entries, query, kind = 'all', area = '') {
       + (exactAlias ? 400 : 0) + (entry.kind === 'Паттерн' ? 2 : 0);
     return [{...entry, score}];
   }).sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, 'ru'));
+  // Keep both legacy IDs for saved items. Only collapse identical destinations after ranking.
+  const seen = new Set();
+  return ranked.filter(entry => {
+    if (seen.has(entry.url)) return false;
+    seen.add(entry.url);
+    return true;
+  });
 }
