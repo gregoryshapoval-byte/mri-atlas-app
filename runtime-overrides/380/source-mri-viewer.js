@@ -228,6 +228,7 @@ try{
  if(moduleName==='knee-mri'){
   const {addKneeMeniscalAnatomy,renderMeniscalGuide}=await import('./knee-meniscal-anatomy.js');
   addKneeMeniscalAnatomy(annotationData,data.series);
+  (await import('./knee-nerve-levels.js')).installNerves(annotationData,data.series);
   renderMeniscalGuide();
  }
  if(moduleName==='hip-mri')(await import('./hip-bursae.js')).addHipBursae(annotationData);

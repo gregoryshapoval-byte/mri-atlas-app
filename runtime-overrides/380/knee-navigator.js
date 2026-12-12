@@ -53,7 +53,7 @@ for(const [zone,items,url] of [
  ['nerves',nerves,'knee-nerves.html'],['focal',focal,'bone-lesions.html?from=knee'],['post',topics,'acl-postop.html']
 ]){
  for(const [key,[title,frames,, ,sign,trap,report,conclusion]] of Object.entries(items)){
-  const route=zone==='post'?url+'?topic='+key:zone==='spaces'&&frames[0].space?url+'?space='+frames[0].space:url;
+  const route=zone==='nerves'?url+'?nerve='+key:zone==='post'?url+'?topic='+key:zone==='spaces'&&frames[0].space?url+'?space='+frames[0].space:url;
   add(zone,key,title,route,frames,sign,trap,report,conclusion);
  }
 }

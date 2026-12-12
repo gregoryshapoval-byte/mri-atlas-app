@@ -160,7 +160,7 @@ export class AnnotationLayer{
  }
  setupModes(){
   this.modeBar=document.createElement('div');this.modeBar.className='labelModes';this.modeBar.setAttribute('role','group');this.modeBar.setAttribute('aria-label','Режим меток');
-  for(const [mode,title,fields]of ((this.data.shoulderStage2||this.data.pelvicProfileModes||this.data.wristProfileModes)?[['labels','Подписи'],['points','Точки + поля',true],['pointsPlain',this.data.wristProfileModes?'Только точки':'Точки без полей',false],['off','Без меток']]:[['labels','Подписи'],['points','Только точки'],['off','Без меток']])){const b=document.createElement('button');b.textContent=title;b.dataset.mode=mode;b.onclick=()=>this.setMode(mode==='pointsPlain'?'points':mode,fields);this.modeBar.append(b)}
+  for(const [mode,title,fields]of ((this.data.shoulderStage2||this.data.pelvicProfileModes||this.data.wristProfileModes||this.data.kneeNerveModes)?[['labels','Подписи'],['points','Точки + поля',true],['pointsPlain',this.data.wristProfileModes?'Только точки':'Точки без полей',false],['off','Без меток']]:[['labels','Подписи'],['points','Только точки'],['off','Без меток']])){const b=document.createElement('button');b.textContent=title;b.dataset.mode=mode;b.onclick=()=>this.setMode(mode==='pointsPlain'?'points':mode,fields);this.modeBar.append(b)}
   this.v.el.querySelector('.panelHead').after(this.modeBar);
   if(this.data.segmentControls){const b=document.createElement('button');b.className='segmentToggle';b.textContent='Сегменты печени';b.onclick=()=>{const enabled=this.masks&&this.active().has(4);this.masks=!enabled;this.active().add(4);if(!enabled)this.on=true;this.syncSwitches();this.render()};this.v.el.querySelector('.controls').append(b);this.segmentToggle=b;}
 
@@ -180,7 +180,7 @@ export class AnnotationLayer{
   }
  }
  setMode(mode,showMasks){this.fieldSelection=null;this.on=mode!=='off';this.names=mode==='labels';this.markers=mode!=='off';if(this.data.masksInPoints&&this.on)this.masks=showMasks??true;this.selected=null;this.syncSwitches();this.render()}
- updateModeButtons(){if(this.segmentToggle)this.segmentToggle.setAttribute('aria-pressed',String(this.on&&this.masks&&this.active().has(4)));const mode=!this.on?'off':this.names?'labels':(this.data.shoulderStage2||this.data.pelvicProfileModes||this.data.wristProfileModes)&&!this.masks?'pointsPlain':'points';for(const b of this.modeBar?.children||[])b.setAttribute('aria-pressed',String(b.dataset.mode===mode));this.v.el.dataset.labelMode=mode}
+ updateModeButtons(){if(this.segmentToggle)this.segmentToggle.setAttribute('aria-pressed',String(this.on&&this.masks&&this.active().has(4)));const mode=!this.on?'off':this.names?'labels':(this.data.shoulderStage2||this.data.pelvicProfileModes||this.data.wristProfileModes||this.data.kneeNerveModes)&&!this.masks?'pointsPlain':'points';for(const b of this.modeBar?.children||[])b.setAttribute('aria-pressed',String(b.dataset.mode===mode));this.v.el.dataset.labelMode=mode}
  slice(frame,series=this.v.series){return annotationSlice(this.data,series,frame)}
  filters(){return this.data.filters[this.v.series.module]||[]}
  active(){const mod=this.v.series.module;if(!this.enabled.has(mod)){const fs=this.filters();this.enabled.set(mod,new Set(fs.filter(f=>(this.data.useSourceDefaults||mod==='cerveau'||mod.startsWith('vascular'))?f.default:(!f.parent && (f.id===1001 || f.id!==4490 && /Желудочки|Доли/.test(f.name)))).map(f=>f.id)));if(mod==='brain3dmri')for(const id of this.data.atlasDefaultFilters??[])this.enabled.get(mod).add(id)}return this.enabled.get(mod)}

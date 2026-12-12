@@ -35,7 +35,7 @@ const go = path => page.goto(web + path);
  await page.setViewportSize({width,height:820});
  await go('knee-navigator.html');
  assert.deepEqual(errors,[]);
- assert.equal(await page.innerText('#status'),'Найдено 128');
+ assert.equal(await page.innerText('#status'),'Найдено 132');
  if(width===320){
  const audit=await page.evaluate(async()=>{
   const issues=[],frames=testMaterials.flatMap(c=>c.frames);

@@ -28,9 +28,9 @@ export async function pairs(root,items,onChange){
   <p>${c.diff}</p><div class="kpNote"><b>1,5 Т · PD FS, 3 мм</b><p>${c.tip}</p></div>
   ${c.report?'<details><summary>Описание и заключение</summary><small>Учебный пример. Размеры и сопутствующие признаки уточните по своей серии.</small><p><b>Описание.</b> '+c.report+'</p><p><b>Заключение.</b> '+c.conclusion+'</p></details>':''}`;
   content.querySelectorAll('[data-kp]').forEach(b=>b.onclick=()=>{index=+b.dataset.kp;offset=0;render()});
-  clear=[photo(q('#kpNorm'),ref||{file:frame.src,note:c.normal},ref?.zoom||c.focus,q('#kpNormFit'))];
+  clear=c.nerveGuide?[c.nerveGuide(q,series,c)]:[photo(q('#kpNorm'),ref||{file:frame.src,note:c.normal},ref?.zoom||c.focus,q('#kpNormFit'))];
   if(c.file)clear.push(photo(q('#kpCase'),c,c.zoom,q('#kpCaseFit')));
-  if(ref)return;
+  if(ref||c.nerveGuide)return;
   for(const d of [-1,1]){
    const btn=q(d<0?'#kpPrev':'#kpNext');
    btn.disabled=Math.abs(offset+d)>3||!s.frames.some(f=>f.sourceFrame===num+d);
