@@ -22,3 +22,16 @@ summary{color:#9fe0d5}
 #results details p{white-space:pre-wrap}
 #fields textarea{min-height:60px}
 #viewer .ncv-column{max-width:100%}
+#scan{scroll-margin:75px;max-width:760px;margin:10px auto}
+#scanForm{background:#112232;padding:12px;border-radius:0 0 14px 14px}
+#scan .ge,#scan h3,#scan output{color:#8ce5d2}
+#scan h2{margin:4px 0}
+#scan .taskNote,#scan output{display:block;background:#193348;border-left:3px solid #6ad8c4;padding:10px;margin:10px 0 18px}
+#scan .taskNote p{margin-top:0;color:#e3eff7}
+#scan .step{padding:10px 0;border-bottom:1px solid #344d63}
+#scan .step label{display:flex;align-items:center;gap:10px;font-weight:600;margin:0;min-height:44px}
+#scan input[type=checkbox]{width:21px;height:21px;min-height:0;flex-shrink:0;accent-color:#82dfcf}
+#scan .grid{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;font-size:.9rem}
+#scan details{margin-top:14px}
+#scan ul{padding-left:20px}#scan li{margin:10px 0}
+#sendTech:enabled{color:#07272a;background:#84e3d3}

@@ -1486,6 +1486,14 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
+        "title": "Протокол сканирования · 1,5 Т",
+        "description": "GE Signa Voyager · серии и укладки · размер пикселя · контроль качества",
+        "url": "knee-navigator.html#scan",
+        "type": "ПРОТОКОЛ",
+        "thumb": "knee272/chien-fig21.jpeg",
+        "contentKind": "clinical"
+      },
+      {
         "title": "Навигатор колена",
         "description": "Признаки · сравнение до 3 материалов · описание и заключение",
         "url": "knee-navigator.html",

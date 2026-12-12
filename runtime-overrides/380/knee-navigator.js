@@ -170,11 +170,12 @@ function appendExample(c){
 }
 $('build').onclick=()=>{
  const lines=Object.entries(fields).filter(([id])=>$(id).value.trim()).map(([id,title])=>title+'. '+$(id).value.trim());
+ const findings=Object.keys(fields).some(id=>!['tech','context'].includes(id)&&$(id).value.trim());
  const conclusion=$('conclusion').value.trim();
  $('output').value=[$('side').value?$('side').value+' коленный сустав':'Коленный сустав',...lines,conclusion?'Заключение. '+conclusion:''].filter(Boolean).join('\n\n');
  $('draft').hidden=false;
- $('notice').textContent=[!$('side').value?'Укажите сторону.':'',!lines.length?'Нет описания.':'',!conclusion?'Нет заключения.':'',/\[|\]/.test($('output').value)?'Остались поля шаблона.':''].join(' ');
- $('copy').disabled=!lines.length||!conclusion||!$('side').value||/\[|\]/.test($('output').value);
+ $('notice').textContent=[!$('side').value?'Укажите сторону.':'',!findings?'Нет описания.':'',!conclusion?'Нет заключения.':'',/\[|\]/.test($('output').value)?'Остались поля шаблона.':''].join(' ');
+ $('copy').disabled=!findings||!conclusion||!$('side').value||/\[|\]/.test($('output').value);
 };
 $('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText($('output').value);$('notice').textContent='Скопировано'}
@@ -183,6 +184,7 @@ $('copy').onclick=async()=>{
 $('reset').onclick=()=>{
  if([...document.querySelectorAll('#report textarea')].some(a=>a.value)&&!confirm('Очистить черновик и сравнение?'))return;
  for(const a of document.querySelectorAll('#report textarea'))a.value='';
+ document.getElementById('scanForm').reset();
  chosen=[];zone.value=query.value=$('side').value='';limit=6;invalidate();controls();render();show();
 };
 controls();render();show();

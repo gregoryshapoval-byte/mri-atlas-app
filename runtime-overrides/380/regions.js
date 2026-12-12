@@ -186,7 +186,7 @@ const footGroups = [
   ]},
 ];
 const kneeGroups = [
-  ...['knee-3d.html?set=vascular','knee-navigator.html','knee-mri.html','knee.html','knee.html#rampClassification335','knee.html#zipKnee'].map(url=>({direct:true,urls:[url]})),
+  ...['knee-3d.html?set=vascular','knee-navigator.html','knee-mri.html','knee-navigator.html#scan','knee.html','knee.html#rampClassification335','knee.html#zipKnee'].map(url=>({direct:true,urls:[url]})),
   {icon:'lig',title:'Связки колена',description:'Крестообразные, коллатеральные и норма',urls:[
     'cruciate-ligaments.html','collateral-ligaments.html','ligaments.html']},
   {direct:true,urls:['acl-postop.html']},
@@ -204,6 +204,7 @@ const kneePaths = {
  joint:'M12 10q-4 17 12 12q16 5 12-12M10 28q14-4 28 0M11 33h26',
  bone:'M12 8a5 5 0 1 0-4 9l22 21a5 5 0 1 0 9-5a5 5 0 0 0-6-8L19 11a5 5 0 0 0-7-3Z',
  'knee-3d.html?set=vascular':'M24 7L7 16v16l17 9 17-9V16ZM7 16l17 9 17-9M24 25v16',
+ 'knee-navigator.html#scan':'M8 5h32v38H8ZM13 15h22M13 24h22M13 33h22M19 11v8M29 20v8M22 29v8',
  'knee-navigator.html':'M24 4a20 20 0 1 1-.1 0ZM32 15l-5 12-12 5 5-12Z',
  'knee-mri.html':'M8 16V8h8M32 8h8v8M40 32v8h-8M16 40H8v-8M14 24a10 10 0 1 0 20 0a10 10 0 1 0-20 0',
  'knee.html':'M20 9C-1 9 1 40 20 39Q8 24 20 9ZM28 9C49 9 47 40 28 39Q40 24 28 9Z',

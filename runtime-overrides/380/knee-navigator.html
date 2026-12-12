@@ -4,7 +4,47 @@
 <body><main>
 <nav><a href="region.html?area=knee">‹ Колено</a><a href="knee-3d.html?set=vascular">3D</a><a href="knee-mri.html">Норма МРТ</a><button id="reset">Сбросить</button></nav>
 <h1>Навигатор колена</h1>
-<nav class="jump"><a href="#search">Материалы</a><a href="#compare" id="counter">Сравнение 0/3</a><a href="#report">Протокол</a></nav>
+<nav class="jump"><a href="#search">Материалы</a><a href="#compare" id="counter">Сравнение 0/3</a><a href="#report">Описание</a></nav>
+<details id="scan">
+<summary>Протокол сканирования · 1,5 Т</summary>
+<form id="scanForm" autocomplete="off">
+<p class="ge">GE SIGNA Voyager · коленный сустав</p>
+<h2>Срез 3 мм · зазор 0,5 мм</h2>
+<p>Стартовый вариант для нативной МРТ взрослого. Сверьте с локальным протоколом и возможностями катушки. Используйте специализированную катушку, расположите сустав в изоцентре, зафиксируйте ногу без ротации. Сначала получите локализатор в трёх плоскостях.</p>
+<label>Клиническая задача<select id="task"></select></label>
+<div class="taskNote"><p id="adjust" aria-live="polite"></p><a id="related"></a></div>
+<h3>Серии и границы сканирования</h3>
+<p>PD FS — изображения, взвешенные по протонной плотности, с подавлением жира. Три PD FS и корональная T1 — рабочая основа. ESSR рекомендует включать и T2. Короткая эхо-задержка PD не даёт эквивалентного T2-контраста.</p>
+<p>Отметьте только фактически выполненные серии для переноса в описание.</p>
+<div id="acquired"></div>
+<p id="coverage" role="status"></p>
+<button type="button" id="sendTech" disabled>Добавить в методику</button>
+<p id="scanStatus" role="status"></p>
+<details open><summary>Геометрия одной серии</summary>
+<p>Стартовый пример. Введите фактическое поле обзора по каждой оси и матрицу сбора до интерполяции. Для прямоугольного поля укажите уменьшенный размер по фазе.</p>
+<div class="grid">
+<label>Частота · см<input id="freqFov" inputmode="decimal" value="16"></label>
+<label>Фаза · см<input id="phaseFov" inputmode="decimal" value="16"></label>
+<label>Матрица · частота<input id="freqN" inputmode="numeric" value="320"></label>
+<label>Матрица · фаза<input id="phaseN" inputmode="numeric" value="256"></label>
+<label>Срез · мм<input id="sliceMm" inputmode="decimal" value="3"></label>
+<label>Зазор · мм<input id="gapMm" inputmode="decimal" value="0,5"></label>
+</div>
+<output id="pixel" aria-live="polite"></output><p id="quality"></p>
+<p>Ориентиры ACR для стандартных серий колена — площадь пикселя до 0,6 мм², срез до 4 мм, зазор до 1 мм. Это верхние пределы аккредитационного модуля. Оцените резкость, контраст и охват отдельно.</p>
+</details>
+<details><summary>Перед завершением исследования</summary>
+<ul>
+<li>Сверьте сторону. Проверьте охват обоих корней менисков, задних отделов сустава, всего надколенника, бугристости и дистального прикрепления медиальной коллатеральной связки.</li>
+<li>Если периферия яркая на всех сериях с жироподавлением, проверьте центрирование и локальную настройку однородности поля (shim). При стойком дефекте рассмотрите STIR для оценки отёка до контрастирования.</li>
+<li>При смазывании проверьте фиксацию и повторите ключевую плоскость. При низком отношении сигнал/шум проверьте катушку и ускорение ARC или ASSET, прежде чем увеличивать матрицу. Оцените выигрыш по времени на консоли.</li>
+<li>При подозрении на инфекцию или опухоль согласуйте специализированный протокол, охват и показания к контрастированию. Рутинный набор для внутренних повреждений может быть недостаточен.</li>
+</ul>
+</details>
+<p>TR, TE, длину эхо-поезда, число накоплений и ускорение проверьте на станции. Настройки здесь не загружаются в томограф.</p>
+<nav><a href="https://doi.org/10.1007/s00330-024-10706-7">ESSR · МРТ колена</a><a href="https://accreditationsupport.acr.org/support/solutions/articles/11000061021-mri-exam-specific-parameters-msk-module-revised-10-18-2021-">ACR · параметры МРТ</a></nav>
+</form>
+</details>
 <section id="search">
 <label>Раздел<select id="zone"></select></label>
 <input id="query" type="search" aria-label="Поиск" placeholder="Задний корень, ПКС, SIFK">
@@ -20,4 +60,4 @@
 <button id="build">Собрать текст</button>
 <div id="draft" hidden><label>Итоговый текст<textarea id="output" readonly rows="10"></textarea></label>
 <button id="copy">Копировать</button><p role="status" id="notice"></p></div>
-</section></main><script type="module" src="knee-navigator.js"></script></body></html>
+</section></main><script type="module" src="knee-navigator.js"></script><script type="module" src="knee-scan.js"></script></body></html>
