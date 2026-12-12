@@ -66,13 +66,28 @@ export function mountMarrow({groups,sources,src,schematic}) {
   let group;
   function showPair() {
     const f=group.frames[$('other').selectedIndex];
-    pair.load(group,f);$('note2').textContent=f[1]+' · '+f[0].toUpperCase()+'. '+f[5];
+    pair.load(group,f);$('note2').textContent=f[1]+' · '+f[0].split('-')[0].toUpperCase()+'. '+f[5];
+  }
+  // A comparison can contain panels from different published figures.
+  const original=$('original');
+  function syncOriginal(frame) {
+    if (!original) return;
+    const url=group.composite ? (group.original || src(group,frame[0])) : '';
+    if (url===original.dataset.figure && group.id===original.dataset.topic) return;
+    original.dataset.topic=group.id;
+    original.open=false;
+    original.hidden=!url;
+    original.dataset.figure=url;
+    const image=original.querySelector('img');
+    image.removeAttribute('src');
+    original.ontoggle=()=>{ if(original.open && url) image.src=url; };
   }
   function draw() {
     const i=$('frame').selectedIndex, f=group.frames[i];
     $('error').hidden=true;
     main.load(group,f);
-    $('series').textContent=(i+1)+' / '+group.frames.length+' · '+group.series+' · рис. '+f[0].toUpperCase();
+    syncOriginal(f);
+    $('series').textContent=(i+1)+' / '+group.frames.length+' · '+group.series+' · рис. '+f[0].split('-')[0].toUpperCase();
     $('note').textContent=f[5];
     schematic(group.id,i,$);
     $('other').selectedIndex=group.pairs?.[i] ?? (i===0?1:0);
@@ -94,15 +109,6 @@ export function mountMarrow({groups,sources,src,schematic}) {
     rights.href='https://creativecommons.org/licenses/'+license+'/4.0/';
     rights.textContent='CC '+license.toUpperCase()+' 4.0';
     $('credit').replaceChildren(paper,' · ',rights);
-    const original=$('original');
-    if (original) {
-      original.open=false;
-      original.hidden=!group.composite;
-      original.querySelector('img').removeAttribute('src');
-      original.ontoggle=()=>{
-        if(original.open)original.querySelector('img').src=src(group,group.frames[0][0]);
-      };
-    }
     draw();
   }
   $('compare').onclick=()=>{

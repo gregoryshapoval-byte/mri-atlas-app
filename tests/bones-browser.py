@@ -33,6 +33,7 @@ def visit_routes(page, base):
             if name == 'lesions':
                 assert page.locator('#marrowLink').get_attribute('href') == 'bone-marrow.html?' + origin
             else:
+                assert page.locator('#edemaMarrow').get_attribute('href') == 'bone-edema.html?from=' + area
                 assert page.locator('#diffuseMarrow').get_attribute('href') == 'bone-diffuse.html?from=' + area
                 assert page.locator('#redMarrow').get_attribute('href') == 'bone-red.html?from=' + area
                 assert page.locator('#normalMarrow').get_attribute('href') == 'bone-normal.html?from=' + area
@@ -92,7 +93,7 @@ def visit_bones(page, base):
     assert page.locator('#heading').inner_text() == area
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     targets = page.locator('#cards a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
-    assert len(set(targets)) == len(targets) == 44
+    assert len(set(targets)) == len(targets) == 45
     assert targets.pop(0) == 'bone-normal.html'
     page.locator('#cards a[href="bone-normal.html"]').click()
     page.wait_for_url(base + 'bone-normal.html**')
@@ -106,6 +107,11 @@ def visit_bones(page, base):
     assert targets.pop(0) == 'bone-diffuse.html'
     page.locator('#cards a[href="bone-diffuse.html"]').click()
     page.wait_for_url(base + 'bone-diffuse.html#patterns/1a')
+    page.locator('#origin').click()
+    page.wait_for_url(base + menu)
+    assert targets.pop(0) == 'bone-edema.html'
+    page.locator('#cards a[href="bone-edema.html"]').click()
+    page.wait_for_url(base + 'bone-edema.html#hip/8a')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
     for target, selector in zip(targets[:4], ['#featureTitle', '#b282quick', '#b282photos', '#management']):
@@ -169,7 +175,7 @@ def visit_bones(page, base):
         page.locator('#marrowLink').click()
         page.locator('#backRegion').click()
         page.wait_for_url(base + 'region.html?area=male-pelvis')
-    print(page.viewport_size, 'PASS: 44 menu links, search state, presacral return')
+    print(page.viewport_size, 'PASS: 45 menu links, search state, presacral return')
 
 
 def check_panels(page, sizes):
@@ -214,6 +220,48 @@ def check_panels(page, sizes):
     }""", sizes)
     page.locator('#compare').click()
     assert page.locator('#pair').is_hidden()
+
+
+def visit_edema(page, base):
+    page.goto(base + 'index.html')
+    page.locator('#areaSearch').fill('STIR после контраста')
+    page.locator('#searchArea252').select_option('Кости и костный мозг')
+    page.locator('.searchCard252 a[href*="bone-edema.html#stir"]').first.click()
+    page.wait_for_url(base + 'bone-edema.html#stir/1a-pre')
+    page.locator('#next').click()
+    page.reload()
+    assert page.locator('#frame').input_value() == '1a-post'
+    sizes = {'hip':4, 'knee':2, 'talus':4, 'heel':2, 'disuse':3, 'child':2,
+             'vessel':2, 'artifact':3, 'stir':8}
+    check_panels(page, sizes)
+    for topic in sizes:
+        page.locator('#topic').select_option(topic)
+        original = page.locator('#original')
+        if topic == 'child':
+            assert original.is_hidden()
+            continue
+        for index in ([0,1] if topic == 'artifact' else [0]):
+            page.locator('#frame').select_option(index=index)
+            assert not original.evaluate('d=>d.open')
+            original.locator('summary').click()
+            page.wait_for_function("document.querySelector('#original img').naturalWidth>0")
+            expected = ('stress269/knee-fig8.jpg' if topic == 'hip'
+                        else page.locator('#scan').get_attribute('src'))
+            assert original.locator('img').get_attribute('src') == expected
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    for letter in 'abcd':
+        panel = '1' + letter
+        page.locator('#frame').select_option(panel + '-pre')
+        assert page.locator('#other').input_value() == panel + '-post'
+    for area in regions:
+        page.goto(base + 'bone-edema.html?from=' + area + '#talus/17c')
+        assert page.locator('#origin').get_attribute('href') == 'region.html?area=' + area, area
+        assert page.locator('#frame').input_value() == '17c'
+    page.goto(base + 'bone-marrow.html?focus252=edema&tab252=features&from=knee')
+    page.locator('#edemaMarrow').click()
+    page.locator('#origin').click()
+    page.wait_for_url(base + 'region.html?area=knee')
+    print(page.viewport_size, 'PASS: 9 edema groups, 30 panels, originals, STIR pairs, search, return')
 
 
 def visit_diffuse(page, base):
@@ -316,6 +364,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(root))
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
+        visit_edema(page, base)
         visit_diffuse(page, base)
         visit_red(page, base)
         visit_normal(page, base)

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10171f">
+<title>Отёк костного мозга · MRIAtlas</title>
+<link rel="stylesheet" href="bone-normal.css">
+</head>
+<body>
+<header><a id="origin" href="region.html?area=bones">‹ Кости и костный мозг</a><a href="index.html">Главная</a></header>
+<main>
+<h1>Отёк костного мозга</h1>
+<label for="topic">Распределение и имитаторы</label>
+<select id="topic"></select>
+<div class="steps">
+<button id="prev" aria-label="Предыдущий кадр">‹</button>
+<select id="frame" aria-label="Выбрать кадр"></select>
+<button id="next" aria-label="Следующий кадр">›</button>
+</div>
+<section aria-label="Просмотр МРТ">
+<div id="screen"><div id="crop"><img id="scan" alt=""></div><span id="error" hidden>Снимок недоступен</span></div>
+<div class="controls">
+<button id="fit">Весь кадр</button>
+<button id="minus" aria-label="Уменьшить">−</button>
+<button id="plus" aria-label="Увеличить">+</button>
+<button id="compare" aria-pressed="false">Сравнить</button>
+</div>
+<p class="meta" id="series" aria-live="polite"></p>
+<p id="note"></p>
+<aside id="pair" hidden>
+<label for="other">Второй кадр</label><select id="other"></select>
+<div id="second"><div id="crop2"><img id="scan2" alt=""></div></div>
+<button id="fit2">Весь кадр</button>
+<p id="note2"></p>
+</aside>
+<p id="context" class="context"></p>
+<details id="original" hidden><summary>Рисунок целиком с исходными метками</summary>
+<img alt="Все панели публикации" style="position:static;width:100%;margin-top:8px"></details>
+</section>
+<section class="box">
+<h2>Как читать снимки</h2>
+<div id="diagram"></div>
+<p id="legend"></p>
+</section>
+<section class="box">
+<h2>Что сопоставить</h2>
+<p id="pattern"></p>
+<h3>Что может изменить вывод</h3><p id="pitfall"></p>
+</section>
+<details class="box"><summary>Как проверить отёкоподобный сигнал</summary>
+<h3>1. Сопоставьте серии</h3>
+<p>Найдите участок высокого сигнала на STIR, Т2 или ПД с подавлением жира (FS). На Т1 без подавления жира сигнал часто снижен с размытыми границами. Изменения на Т1 могут быть малозаметны. Проверьте соседние срезы и вторую плоскость.</p>
+<p>Отёкоподобный сигнал описывает МР-картину. В исследовании Zanetti и соавт. при артрозе колена таким зонам соответствовали разные изменения ткани, в том числе фиброз и перестройка трабекул. По яркости нельзя установить причину или выраженность боли.</p>
+<h3>2. Определите центр и границы</h3>
+<p>Укажите кость, отдел, протяжённость и отношение к суставной поверхности. Под хрящом проверьте его целостность и костную пластинку. У места прикрепления проследите сухожилие или фасцию. При пятнистом рисунке в нескольких костях уточните срок разгрузки и возобновления опоры.</p>
+<h3>3. Проверьте альтернативы</h3>
+<p>Оцените подавление подкожного жира, симметрию, возраст и расположение сосудистых структур. Сверьте дату травмы и лечения. Убедитесь, что STIR выполнена до введения контраста.</p>
+<h3>4. Что вынести в заключение</h3>
+<p>Опишите связанную структурную находку. Линия перелома, деформация поверхности, нарушение коркового слоя, объёмный мягкотканный компонент или скопление жидкости требуют отдельной оценки. При неясной причине укажите ограничение и данные, которые нужны для уточнения.</p>
+</details>
+<section class="box">
+<h2>Условный пример протокола</h2>
+<small>Учебная формулировка для полной серии. К показанному пациенту не относится.</small>
+<h3>Описание</h3><p id="description"></p>
+<h3>Заключение</h3><p id="conclusion"></p>
+</section>
+<section class="box">
+<h2>GE SIGNA Voyager · 1,5 Т</h2>
+<p id="limit"></p>
+<p>Начните с Т1 без подавления жира. Сопоставьте с STIR или Т2 с подавлением жира на том же уровне. Сравнивайте ткани в пределах одной серии. Яркость разных снимков зависит от окна и катушки.</p>
+<small>Практические ориентиры для чтения. Аппарат и поле опубликованных примеров могут отличаться. На конкретном томографе раздел не испытывался.</small>
+</section>
+<details class="box"><summary>Источники и права на снимки</summary>
+<p id="credit"></p>
+<p>Масштаб и границы панелей изменяются при показе. Исходные метки сохранены. Для рисунков без букв в статье буквы обозначают порядок панелей слева направо. В паре STIR буква обозначает пациента, подпись уточняет время получения серии. Русские схемы условны. Снимки детской стопы Yeom предназначены только для некоммерческого использования.</p>
+<h3>Исследования</h3>
+<ul>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/10831707/">Zanetti и соавт. · сопоставление МРТ и гистологии</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/37932432/">Субхондральные изменения при распространённом отёке бедра</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/18829615/">Исследование MOST · хрящ и субхондральный сигнал</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/10071643/">Подошвенная фасция и пяточная кость</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/17475141/">Elias и соавт. · после иммобилизации</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/16770670/">Варианты сигнала в стопе у детей</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/34255126/">Fischer и соавт. · влияние контраста на STIR</a></li>
+</ul>
+</details>
+</main>
+<script type="module" src="bone-edema.js"></script>
+</body></html>

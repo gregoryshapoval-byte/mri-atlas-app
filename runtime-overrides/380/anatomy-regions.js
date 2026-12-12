@@ -2432,6 +2432,15 @@ export const regions=[
         "contentKind": "reference"
       },
       {
+        "title": "Отёк костного мозга",
+        "description": "Распределение, имитаторы и ошибки жироподавления",
+        "url": "bone-edema.html",
+        "icon": "edemaMarrow",
+        "thumb": "menu-thumbs/bone-marrow.svg",
+        "type": "отек отёкоподобный сигнал BME STIR стопа колено бедро голеностоп артефакты",
+        "contentKind": "reference"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк, реконверсия и замещение",
         "url": "bone-marrow.html?from=bones",
