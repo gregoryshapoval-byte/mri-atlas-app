@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Навигатор колена · MRIAtlas</title><link rel="stylesheet" href="knee-navigator.css"></head>
+<body><main>
+<nav><a href="region.html?area=knee">‹ Колено</a><a href="knee-3d.html?set=vascular">3D</a><a href="knee-mri.html">Норма МРТ</a><button id="reset">Сбросить</button></nav>
+<h1>Навигатор колена</h1>
+<nav class="jump"><a href="#search">Материалы</a><a href="#compare" id="counter">Сравнение 0/3</a><a href="#report">Протокол</a></nav>
+<section id="search">
+<label>Раздел<select id="zone"></select></label>
+<input id="query" type="search" aria-label="Поиск" placeholder="Задний корень, ПКС, SIFK">
+<details id="features"><summary>Уточнить признаки</summary><p>Совпадения помогают выбрать пример. Это не оценка вероятности диагноза.</p><div id="observations"></div></details>
+<p id="status" role="status"></p><div id="results"></div><button id="more">Показать ещё</button>
+</section>
+<section id="compare"><h2>Сравнение</h2><p>Разные исследования и масштабы. Синхронное листание доступно для совпадающих серий и плоскостей без совмещения анатомии.</p><div id="viewer"></div></section>
+<section id="report"><h2>Черновик протокола</h2>
+<p>Примеры учебные. Замените размеры, сторону и признаки по своей серии. Текст не сохраняется при перезагрузке.</p>
+<label>Сторона<select id="side"><option value="">Не выбрана</option><option>Правый</option><option>Левый</option></select></label>
+<div id="fields"></div>
+<label>Заключение<textarea rows="4" id="conclusion"></textarea></label>
+<button id="build">Собрать текст</button>
+<div id="draft" hidden><label>Итоговый текст<textarea id="output" readonly rows="10"></textarea></label>
+<button id="copy">Копировать</button><p role="status" id="notice"></p></div>
+</section></main><script type="module" src="knee-navigator.js"></script></body></html>

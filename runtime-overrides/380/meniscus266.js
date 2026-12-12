@@ -56,31 +56,7 @@ function preview(id){
  document.getElementById('case266-'+id).querySelector('.frames266').before(modelBox);
 }
 // Normalized centre and magnification on the original, uncropped MRI panel.
-const focus={
- 'ssr-fig5-a':[.73,.46,1.48],'ssr-fig5-b':[.76,.49,1.56],'ssr-fig5-c':[.34,.69,1.46],
- 'fig3-a':[.62,.56,1.91],'fig3-b':[.26,.69,1.72],
- 'fig5-a':[.66,.56,2.01],'fig5-b':[.69,.55,2.1],'fig5-c':[.69,.52,1.93],
- 'fig7-a':[.70,.57,2.25],'fig7-b':[.72,.59,2.05],
- 'fig9-a':[.65,.55,1.75],'fig9-b':[.33,.65,1.61],
- 'fig11-a':[.67,.55,2.18],'fig11-b':[.32,.68,1.84],
- 'fig13-a':[.65,.57,1.94],'fig13-b':[.31,.69,1.65],
- 'fig15-a':[.50,.54,1.35],'fig15-b':[.66,.57,2.15],
- 'fig18-a':[.68,.51,1.62],'fig18-b':[.33,.66,1.66],
- 'pitfalls-fig20-a':[.15,.57,1.9],
- 'ssr-fig10-a':[.78,.48,1.55],'ssr-fig10-b':[.22,.47,1.55],
- 'ssr-fig14-a':[.68,.52,1.38],'ssr-fig14-b':[.69,.51,1.38],
- 'ssr-fig15-a':[.55,.47,1.6],'ssr-fig15-b':[.63,.43,1.5],
- 'ssr-fig3-a':[.41,.48,1.5],'ssr-fig3-b':[.44,.55,1.48],
- 'ssr-fig18-a':[.36,.51,1.16],
- 'ssr-fig11-a':[.69,.54,1.55],'ssr-fig11-b':[.66,.53,1.48],
- 'ssr-fig12-a':[.55,.59,1.43],'ssr-fig12-b':[.21,.63,1.53],'ssr-fig12-c':[.23,.54,1.45],
- 'ssr-fig16-a':[.48,.57,1.47],'ssr-fig16-b':[.55,.46,1.3],'ssr-fig16-c':[.67,.47,1.36],
- 'ssr-fig19-a':[.76,.55,1.66],'ssr-fig19-b':[.76,.55,1.66],'ssr-fig20-a':[.72,.59,1.72],'ssr-fig20-b':[.69,.61,1.7],
- 'fig17-a':[.69,.56,1.59],'fig17-b':[.67,.54,1.62],
- 'pitfalls-fig13-a':[.42,.51,1.53],'pitfalls-fig19-a':[.64,.6,1.5],'pitfalls-fig19-b':[.63,.56,1.51],
- 'fig19-a':[.5,.57,1.55],'fig19-b':[.65,.53,1.5],
- 'fig20-a':[.64,.57,1.5],'fig20-b':[.63,.53,1.6],'fig20-c':[.65,.63,1.55]
-};
+import {meniscus as focus} from './knee-profiles.js';
 function applyFocus(figure,button,img,file){
  const profile=focus[file.replace(/\.jpg$/,'')];
  if(!profile)return;

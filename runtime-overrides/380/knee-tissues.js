@@ -3,12 +3,14 @@ import {plate} from './knee-ligament-guide.js';
 import {kneeTendons} from './knee-tendons264-data.js';
 import {cases} from './collateral324-data.js';
 const picker=document.querySelector('#insertions select');
+if(picker){
 kneeTendons.forEach(t=>picker.add(new Option(t.title,t.id)));
 picker.onchange=()=>{
  const t=kneeTendons[picker.selectedIndex];
  picker.nextElementSibling.innerHTML=`<p><b>Начало.</b> ${t.origin}</p><p><b>Ход.</b> ${t.course}</p><p><b>Прикрепление.</b> ${t.insertion}</p><p>${t.pitfall} ${t.coverage}</p><a href="knee-mri.html?tendon264=${t.id}">Метки и источники в атласе</a>`;
 };
 picker.onchange();
+}
 const ext=plate(`<path d="M170 66Q127 57 133 102L148 122Q175 104 170 66M174 151H266L245 206H190Z"/>
 <path d="M157 39L146 69M145 119L185 188" fill="none" stroke="#81ead6" stroke-width="10"/>
 <path d="M159 124L190 142L177 152Z" fill="#ecac71"/>`,[
@@ -23,7 +25,7 @@ const lateral=plate(`<path d="M124 38H192Q226 112 186 118H132Q88 114 124 38ZM106
 <path d="M243 49L227 163" stroke="#bca5ff" stroke-width="7"/>`,[
  ['Тракт',105,99,7,34,'#81ead6'],['Двуглавая мышца',240,76,333,28,'#cebcff'],
  ['Подколенная',168,81,8,78,'#ffcb82'],['Бугорок Жерди',127,151,7,211,'#81ead6'],['Головка малоберцовой',227,163,333,226,'#cebcff']]);
-pairs(document.querySelector('#examples'),[
+export const examples=[
  {title:'Разрыв сухожилия четырёхглавой мышцы',n:64,focus:[.19,.34,2],normal:'Тёмные волокна доходят до верхнего полюса надколенника. Видимые прослойки между ними допустимы.',
  file:'knee272/chien-fig31.jpeg',zoom:[.26,.39,1.52],note:'Стрелка у ретрагированной культи.',source:source+31,diagram:ext,
  diff:'На месте непрерывной ленты виден заполненный жидкостью промежуток. Проксимальная культя смещена вверх, надколенник расположен низко.',
@@ -46,4 +48,5 @@ pairs(document.querySelector('#examples'),[
  {title:'Трение подвздошно-большеберцового тракта',n:99,focus:[.26,.48,2.2],normal:'Тракт проходит поверх латерального надмыщелка бедра к бугорку Жерди.',diagram:lateral,
  diff:'Ищите отёк глубже тракта на уровне надмыщелка. Сравните с жидкостью латерального заворота, проследив её сообщение с суставом.',
  tip:'Сопоставьте корональные и аксиальные срезы с локализацией боли при нагрузке. После травмы ищите разрыв волокон и повреждения соседних стабилизаторов.', report:'Между подвздошно-большеберцовым трактом и латеральным надмыщелком бедра определяется локальный отёк мягких тканей. Волокна тракта до бугорка Жерди непрерывны.',conclusion:'Отёк тканей под подвздошно-большеберцовым трактом. При характерной нагрузочной боли изменения могут соответствовать синдрому трения тракта.'},
-]);
+];
+if(picker)pairs(document.querySelector('#examples'),examples);

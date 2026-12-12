@@ -19,14 +19,18 @@ const men=(id,x,y,z)=>menisci.find(c=>c.id===id).frames.map((f,i)=>({
 }));
 const repair=men('repair',.76,.55,1.66),repeat=men('retear',.71,.6,1.7),ramp=men('ramp-repair-followup',.68,.56,1.6);
 repeat[1].reference={...repair[1],caption:'Репарация · 13 месяцев · T2 FS'};
-ramp[1].model='<iframe title="Зона ramp до шва · 3D" src="knee-model.html?tear=ramp&side=medial&preview=1"></iframe><small>3D · область исходного повреждения до шва</small>';
+if(location.pathname.endsWith('/acl-postop.html')){
+ const gl=document.createElement('canvas').getContext('webgl2');
+ gl?.getExtension('WEBGL_lose_context')?.loseContext();
+ ramp[0].model=ramp[1].model=gl?'<iframe title="Зона ramp до шва · 3D" src="knee-model.html?tear=ramp&side=medial&preview=1"></iframe><small>3D · область исходного повреждения до шва</small>':'<small>Для модели требуется WebGL 2. МРТ и схема доступны ниже.</small>';
+}
 const horn=plate('<path d="M66 70Q145 148 228 68L228 36H66Z M47 150H265V182H47Z M106 143L223 97V143Z"/><path stroke="#68e0cf" stroke-width="5" d="M234 76V150"/><path stroke="#ffd28c" stroke-width="4" d="M185 116L198 142"/>',
  [['Задний рог',154,132,14,62,'#d7eaff'],['Капсула',234,103,322,59,'#68e0cf'],['Зона шва',190,127,320,199,'#ffd28c'],['Плато большеберцовой кости',93,160,14,212,'#d7eaff']]);
 const surface=plate('<path d="M35 64H299V130H35Z"/><path fill="#65c7bb" d="M35 130H299V149H35Z"/><path fill="#e1a75b" d="M140 85H197V149H140Z"/>',
  [['Костное ложе',92,99,16,40,'#d7eaff'],['Трансплантат',167,119,321,42,'#ffcb83'],['Хрящ',81,139,14,192,'#82ebdf'],['Край контакта',197,139,321,199,'#ffcb83']]);
 const ch=(id,profiles)=>cartilage.find(c=>c.id===id).frames.map((f,i)=>{
  const [n,...zoom]=profiles[i];
- return {...f,n,zoom,focus:n===100?[.65,.6,2]:n===34?[.47,.43,1.63]:[.44,.61,1.9],source:id==='mosaic'?'Chien и соавт., рис. 36.':'Mansour и соавт., рис. 2–3.'};
+ return {...f,n,zoom,focus:n===100?[.65,.6,2]:n===34?[.47,.43,1.63]:[.44,.61,1.9],source:id==='mosaic'?'Chien и соавт., рис. 36.':'Mansour и соавт., рис. 2 и 4.'};
 });
 const flap=ch('delamination',[[71,.5,.61,1.76],[71,.49,.62,1.83],[100,.69,.62,1.86],[100,.68,.62,1.9],[71,.54,.58,1.73],[71,.48,.54,1.85],[100,.69,.6,1.82],[100,.66,.54,1.81]]);
 const plugs=ch('mosaic',[[71,.5,.52,1.62],[34,.58,.52,1.53]]);

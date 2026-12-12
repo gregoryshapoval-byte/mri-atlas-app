@@ -1486,6 +1486,14 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
+        "title": "Навигатор колена",
+        "description": "Признаки · сравнение до 3 материалов · описание и заключение",
+        "url": "knee-navigator.html",
+        "type": "НАВИГАТОР",
+        "thumb": "knee272/chien-fig21.jpeg",
+        "contentKind": "clinical"
+      },
+      {
         "title": "Мышцы и сухожилия",
         "description": "Разрывы, энтезопатии, импинджмент и прикрепления",
         "url": "knee-tissues.html",
