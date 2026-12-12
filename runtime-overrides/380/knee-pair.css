@@ -18,3 +18,16 @@
 .kp output:not(:empty){display:block;font-weight:bold;color:#8ce5d2;padding:10px 0}
 .patella-grid .kp .kpPhoto img{border-radius:0;max-height:none}
 .patella-grid .kp .kpPhoto{height:clamp(170px,62vw,265px)}
+.kp .kpRow[aria-label]{flex-wrap:wrap}
+.kp [data-kp][aria-pressed=true]{color:#102431;background:#82dfcc}
+.kp a{color:#93e5d7}
+.kp .kpLinks{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.kp .kpLinks a{padding:7px;border:1px solid #496777;border-radius:8px}
+body.spaceCompact>main#reference272{display:block;min-height:0}
+body.spaceCompact #viewport{position:relative;min-height:0;height:clamp(280px,48vh,420px)}
+body.spaceCompact :is(main>aside,#leaders,#labels,.scene-title p,.scene-foot,.viewbar,.zoom277,.scene-title .eyebrow){display:none}
+body.spaceCompact .scene-title h1{font-size:16px;margin:0}
+body.spaceCompact #viewport:has(#failure:not([hidden])){height:100px}
+.kp .spaceControls{display:flex;gap:8px;align-items:center;margin:10px 0;justify-content:space-between}
+body.spaceCompact #failure{inset:0;padding:16px;background:#162e40;color:#eff8ff}
+body.spaceCompact #viewport:has(#failure:not([hidden])) .scene-title{display:none}

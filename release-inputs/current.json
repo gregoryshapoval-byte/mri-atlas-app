@@ -1558,6 +1558,8 @@
     "knee-patella-guide.js",
     "knee-cartilage-guide.js",
     "knee-subchondral.js",
+    "knee-clinical.js",
+    "knee-spaces.js",
     "knee-marrow-guide.js",
     "knee-pair.css",
     "knee-attachments.js",
