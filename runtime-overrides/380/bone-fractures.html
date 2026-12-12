@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10171f">
+<title>Ушиб и переломы · MRIAtlas</title>
+<link rel="stylesheet" href="bone-normal.css">
+</head>
+<body>
+<header><a id="origin" href="region.html?area=bones">‹ Кости и костный мозг</a><a href="index.html">Главная</a></header>
+<main>
+<h1>Ушиб и переломы</h1>
+<label for="topic">Механизм и локализация</label>
+<select id="topic"></select>
+<div class="steps">
+<button id="prev" aria-label="Предыдущий кадр">‹</button>
+<select id="frame" aria-label="Выбрать кадр"></select>
+<button id="next" aria-label="Следующий кадр">›</button>
+</div>
+<section aria-label="Просмотр МРТ и КТ">
+<div id="screen"><div id="crop"><img id="scan" alt=""></div><span id="error" hidden>Снимок недоступен</span></div>
+<div class="controls">
+<button id="fit">Весь кадр</button>
+<button id="minus" aria-label="Уменьшить">−</button>
+<button id="plus" aria-label="Увеличить">+</button>
+<button id="compare" aria-pressed="false">Сравнить</button>
+</div>
+<p class="meta" id="series" aria-live="polite"></p>
+<p id="note"></p>
+<aside id="pair" hidden>
+<label for="other">Второй кадр</label><select id="other"></select>
+<div id="second"><div id="crop2"><img id="scan2" alt=""></div></div>
+<button id="fit2">Весь кадр</button>
+<p id="note2"></p>
+</aside>
+<p id="context" class="context"></p>
+<details id="original" hidden><summary>Рисунок целиком с исходными метками</summary>
+<img alt="Все панели публикации" style="position:static;width:100%;margin-top:8px"></details>
+</section>
+<section class="box">
+<h2>Как читать снимки</h2>
+<div id="diagram"></div>
+<p id="legend"></p>
+</section>
+<section class="box">
+<h2>Что сопоставить</h2>
+<p id="pattern"></p>
+<h3>Что может изменить вывод</h3><p id="pitfall"></p>
+</section>
+<details class="box"><summary>Как отличить ушиб от перелома</summary>
+<h3>Механизм</h3>
+<p>После однократной травмы ищите зоны соударения, повреждение связок и вдавление поверхности. При повторной нагрузке уточните её изменение и состояние кости. Стрессовый перелом бывает усталостным при перегрузке обычной кости и недостаточностным при привычной нагрузке на ослабленную кость. Механизмы могут сочетаться.</p>
+<h3>Линия и устойчивость</h3>
+<p>Проследите корковый слой и трабекулы на Т1 и чувствительных к жидкости сериях в двух плоскостях. Отметьте направление и протяжённость линии, выход к суставу, смещение и вколачивание. Невидимая линия не исключает скрытый перелом. При сохраняющемся подозрении укажите, где требуется уточнение. Для оценки коркового слоя полезна КТ.</p>
+<p>Особое внимание уделите шейке бедра и переднему корковому слою большеберцовой кости. При подозрении на перелом шейки бедра оперативно сообщите результат направившему врачу. Укажите сторону, верхнюю или нижнюю поверхность шейки, долю поперечника с линией перелома и наличие выпота.</p>
+<h3>Есть ли самостоятельный очаг?</h3>
+<p>Здесь термин «патологический перелом» используется для перелома через очаговое поражение кости. Ищите замещение жирового мозга на Т1 за пределами линии, фестончатость эндоста, деструкцию и объёмный мягкотканный компонент. Сравните с предыдущими изображениями до травмы. Реактивный отёк и гематома могут скрывать очаг или имитировать его.</p>
+</details>
+<section class="box">
+<h2>Условный пример протокола</h2>
+<small>Учебная формулировка для полной серии. К показанному пациенту не относится.</small>
+<h3>Описание</h3><p id="description"></p>
+<h3>Заключение</h3><p id="conclusion"></p>
+</section>
+<section class="box">
+<h2>GE SIGNA Voyager · 1,5 Т</h2>
+<p id="limit"></p>
+<p>Для первичной оценки стрессовой травмы обычно достаточно Т1 без подавления жира и ПД или Т2 с подавлением жира либо STIR без контраста. При неоднородном жироподавлении проверьте укладку и настройку поля. Не сужайте поле обзора ценой потери края повреждения.</p>
+<small>Ориентиры для адаптации протокола. Аппараты и параметры в публикациях отличаются. На данном томографе примеры не проверялись.</small>
+</section>
+<details class="box"><summary>Источники и права на снимки</summary>
+<p id="credit"></p>
+<p>Для некоммерческого использования. Прицельный режим меняет показ на экране. Кнопка «Весь кадр» возвращает полную опубликованную панель. Буквы у рисунков без букв обозначают порядок панелей в атласе. Схемы и русские подписи подготовлены отдельно.</p>
+<h3>Исследования и рекомендации</h3>
+<ul>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/9801079/">Ушибы при травмах голеностопного сустава</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/30655927/">Стрессовые повреждения голени</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/35562706/">Переломы крестца после лучевой терапии</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/30180058/">Прогрессирование стрессовых переломов шейки бедра</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/36720584/">Локализация и риск осложнений при перегрузке</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/16177409/">Стрессовый и патологический переломы длинных костей</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/30993932/">Патологические и травматические переломы на МРТ с ДВИ</a></li>
+<li><a href="https://acsearch.acr.org/docs/69435/narrative/">ACR · выбор метода при стрессовой травме</a></li>
+</ul>
+</details>
+</main>
+<script type="module" src="bone-fractures.js"></script>
+</body></html>

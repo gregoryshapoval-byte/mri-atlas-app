@@ -2441,6 +2441,15 @@ export const regions=[
         "contentKind": "reference"
       },
       {
+        "title": "Ушиб и переломы",
+        "description": "Стрессовая реакция, линия перелома и перелом через очаг",
+        "url": "bone-fractures.html",
+        "icon": "fracturesMarrow",
+        "thumb": "menu-thumbs/bone-marrow.svg",
+        "type": "ушиб кости утомление стрессовый усталостный недостаточностный патологический перелом голень крестец шейка бедра",
+        "contentKind": "reference"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк, реконверсия и замещение",
         "url": "bone-marrow.html?from=bones",
