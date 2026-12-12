@@ -1,0 +1,18 @@
+#ligGuide{max-width:620px;margin:12px auto 28px;line-height:1.42;overflow-wrap:anywhere}
+#ligGuide :is(select,iframe,svg){display:block;width:100%;min-width:0}
+#ligGuide iframe{height:clamp(170px,54vw,295px);border:none;border-radius:12px;background:#dcedea}
+#ligGuide .lgRow{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 0;font-size:14px}
+#ligGuide button{padding:5px 10px;font-size:14px}
+#ligGuide .lgPhoto{display:block;width:100%;background:#030609;padding:0;overflow:hidden;border:0;border-radius:12px;position:relative;height:clamp(192px,62vw,365px)}
+#ligGuide .lgPhoto span{position:absolute;overflow:hidden}
+#ligGuide .lgPhoto img{position:absolute;max-width:none;max-height:none;display:block}
+#ligGuide p{margin:6px 0 12px}
+#ligGuide small{color:#bed0df;display:block;margin:6px 0}
+#ligGuide .lgTip,#ligGuide details{padding:12px;border-radius:12px;background:#193040;margin:12px 0}
+#ligGuide summary{cursor:pointer;font-weight:600}
+#ligGuide .lgTip b,#ligGuide .lgNorm{color:#86e2cf}
+#ligGuide .lgCase{color:#ffbf88}
+#ligGuide h3{margin-top:18px;font-size:18px}
+#ligGuide svg{background:#132836;border-radius:14px}
+#ligGuide li{margin:6px 0}
+#ligGuide ol{padding-left:24px}

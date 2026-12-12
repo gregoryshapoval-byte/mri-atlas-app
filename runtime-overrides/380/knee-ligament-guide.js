@@ -1,0 +1,78 @@
+// Coordinates within a published panel are fractions of its own width/height.
+function photo(button,frame,[cx,cy,zoom],toggle){
+ const panel=button.firstElementChild,img=panel.firstElementChild;
+ let full=false;
+ function fit(){
+  if(!img.naturalWidth)return;
+  const [x,y,w,h]=frame.box||[0,0,img.naturalWidth,img.naturalHeight];
+  const W=button.clientWidth,H=button.clientHeight;
+  const k=Math.min(W/w,H/h)*(full?1:zoom);
+  const position=(size,span,focus)=>span<size?(size-span)/2:Math.min(0,Math.max(size-span,size/2-focus*span));
+  Object.assign(panel.style,{width:w*k+'px',height:h*k+'px',left:position(W,w*k,cx)+'px',top:position(H,h*k,cy)+'px'});
+  Object.assign(img.style,{width:img.naturalWidth*k+'px',height:img.naturalHeight*k+'px',left:-x*k+'px',top:-y*k+'px'});
+ }
+ button.onclick=toggle.onclick=()=>{full=!full;toggle.textContent=full?'Приблизить':'Весь кадр';fit()};
+ img.onload=fit;img.src=frame.file;img.alt=frame.note;
+ const observer=new ResizeObserver(fit);observer.observe(button);
+ return ()=>observer.disconnect();
+}
+export function plate(paths,labels){
+ return `<svg viewBox="0 0 340 248" role="img" aria-label="${labels.map(l=>l[0]).join(', ')}">
+ <g fill="#425e70" stroke="#829aaa" stroke-width="1.5">${paths}</g>
+ ${labels.map(([label,x,y,a,b,color])=>`<path d="M${x} ${y} L${a} ${b}" stroke="${color}" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="3" fill="${color}" stroke="#0f2432"/><text x="${a}" y="${b<115?b-6:b+16}" font-size="13" text-anchor="${a<170?'start':'end'}" fill="${color}" font-weight="600">${label}</text>`).join('')}</svg>`;
+}
+export async function guide(data,number,entries,describe){
+ const root=document.querySelector('#ligGuide'),q=s=>root.querySelector(s);
+ const items=entries.map(([key,profiles])=>({...data.cases.find(c=>c.id===key),profiles}));
+ root.innerHTML='<label>Сравнить с нормой<select></select></label><div class="lgRow"><button id="lgPrev">‹ Назад</button><span aria-live="polite"></span><button id="lgNext">Далее ›</button></div><div id="lgModel"></div><div id="lgPair"></div>';
+ const select=q('select');
+ items.forEach(c=>select.add(new Option(c.title,c.id)));
+ const {series}=await fetch('knee-mri-data.json').then(r=>r.json());
+ const canvas=document.createElement('canvas'),gl=canvas.getContext('webgl2');
+ gl?.getExtension('WEBGL_lose_context')?.loseContext();
+ let clear=[],index=0,offset=0;
+ function load(){
+  const c=items[select.selectedIndex],info=describe(c);
+  index=offset=0;
+  q('.lgRow span').textContent=(select.selectedIndex+1)+' / '+items.length;
+  const href='ligaments-model.html?ligament='+info.model+'&state='+(info.state||'normal')+'&view='+info.view+(info.proximal?'&level=proximal':'');
+  q('#lgModel').innerHTML=info.model?`<div class="lgRow"><b>3D · ${info.state==='partial'?'частичный разрыв':info.state==='complete'?'полный разрыв':'норма'}</b><a href="${href}">Развернуть</a></div>
+  ${gl?`<iframe title="Объёмная схема связки" src="${href}&preview=1"></iframe>`:'Для вращения модели нужен WebGL 2.'}<small>${info.name} · условная схема, уровень дефекта может отличаться от снимка.</small>`:'';
+  draw();
+ }
+ function draw(){
+  clear.forEach(fn=>fn());
+  const c=items[select.selectedIndex],info=describe(c),f=c.frames[index];
+  const [n,x,y,z]=c.profiles[index],num=n+offset;
+  const s=series.find(t=>t.id.endsWith('_dp')&&t.frames.some(a=>a.sourceFrame===n));
+  const normal=s.frames.find(a=>a.sourceFrame===num);
+  const block=(cls,title)=>`<div class="lgRow"><b class="${cls}">${title}</b><button id="${cls}Fit">Весь кадр</button></div><button class="lgPhoto" id="${cls}"><span><img></span></button>`;
+  const report=data.reports[c.report];
+  q('#lgPair').innerHTML=`${block('lgNorm','Норма · '+s.plane.toLowerCase()+' срез')}
+  <div class="lgRow"><button id="lgMinus" aria-label="Предыдущий срез нормы">−</button><a href="knee-mri.html?series=${s.id}&frame=${num}">PD-SPIR · № ${num}</a><button id="lgPlus" aria-label="Следующий срез нормы">+</button></div>
+  <small>${info.normal}</small>
+  ${block('lgCase',c.id==='arcuate-uncertain'?'Зона оценки':'Пример · '+(index+1)+' из '+c.frames.length)}
+  <small>${f.label} · ${f.note} ${f.context||''}</small>
+  ${c.frames.length>1?`<div class="lgRow" role="group" aria-label="Панели примера">${c.frames.map((_,i)=>`<button data-panel="${i}" aria-pressed="${index===i}">${i+1}</button>`).join('')}</div>`:''}
+  <small>Разные исследования. Сторона, масштаб и контраст могут различаться. Пример не привязан к 1,5 Т. ${c.context}</small>
+  <h3>${c.title}</h3>${info.scheme}
+  <p><b>Отличие от нормы.</b> ${c.sign} ${info.diff}</p>
+  <div class="lgTip"><b>1,5 Т · PD FS, 3 мм</b><p>${info.tip}</p>Ловушка — ${c.trap}</div>
+  ${info.extra}
+  ${report?`<details><summary>Пример описания</summary><p>${report[1]}</p></details>`:''}
+  <div class="lgRow"><a id="lgOriginal" href="#case${number}-${c.id}">Исходная карточка</a><a href="#reports${number}">Шаблоны</a></div>
+  <small><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7571514/">Chien и соавт. · МРТ колена</a> · ${info.source}</small>`;
+  q('#lgOriginal').onclick=()=>document.querySelector('#reset'+number).click();
+  const focus=n<51?[info.medial ? .71 : .29,.53,1.9]:n<83?[n<60 ? .59 : .51,.58,2]:[number===323 ? .5 : info.medial ? .70 : .30,.58,1.95];
+  clear=[photo(q('#lgNorm'),{file:normal.src,note:info.normal},focus,q('#lgNormFit')),photo(q('#lgCase'),f,[x,y,z],q('#lgCaseFit'))];
+  for(const d of [-1,1]){
+   const btn=q(d<0?'#lgMinus':'#lgPlus');
+   btn.disabled=!s.frames.some(a=>a.sourceFrame===num+d)||Math.abs(offset+d)>3;
+   btn.onclick=()=>{offset+=d;draw()};
+  }
+  root.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>{index=Number(b.dataset.panel);offset=0;draw()});
+ }
+ select.onchange=load;
+ for(const d of [-1,1])q(d<0?'#lgPrev':'#lgNext').onclick=()=>{select.selectedIndex=(select.selectedIndex+d+items.length)%items.length;load()};
+ load();
+}
