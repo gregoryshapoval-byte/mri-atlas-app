@@ -1,4 +1,5 @@
 import {wristLandmarks} from './wrist-landmarks.js';
+import {levels,sites} from './wrist-nerve-levels.js';
 const {imgs,topics}=WRIST_NERVE_ATLAS, $=id=>document.getElementById(id), select=$('topic'),group=$('group');
 for(const g of ['Все темы',...new Set(topics.map(t=>t.group))])group.add(new Option(g,g));
 let topic=topics[0],index=0,full=false;
@@ -35,6 +36,67 @@ function updateOptions(){
  const g=group.value;select.replaceChildren();
  for(const t of topics.filter(t=>g==='Все темы'||t.group===g))select.add(new Option(t.title,t.id));
 }
+const patterns={
+ median:'Киста под удерживателем сгибателей может сдавить срединный нерв. Сравните его калибр у входа и у крючка. На кисти проверьте короткую мышцу, отводящую большой палец, и мышцу, противопоставляющую большой палец. Межкостные обычно сохранны.',
+ trunk:'Киста у гороховидной кости до деления нерва может затронуть обе ветви. Ищите изменения гипотенара, межкостных и приводящей мышцы большого пальца. Возможны парестезии мизинца и локтевой половины IV пальца со стороны ладони.',
+ deep:'Киста у крючка, вдоль глубокой ветви, может вызвать денервацию межкостных и приводящей мышцы большого пальца при сохранной чувствительности. Дистальнее отхождения ветвей к гипотенару его мышцы могут быть сохранны.',
+ surface:'Киста в поверхностной части канала после деления может затронуть чувствительную ветвь. Ожидаются ладонные парестезии V и локтевой половины IV пальца. Денервация межкостных и приводящей мышцы большого пальца требует поиска другого уровня.',
+ radial:'Проследите подкожную клетчатку у лучевого края над I каналом разгибателей. Парестезии на тыльно-лучевой поверхности кисти без мышечной денервации соответствуют чувствительной ветви. Саму ветвь здесь уверенно не выделить.'
+};
+const bone={11:[271,367,'Ладьевидная кость',477,302,'Гороховидная кость'],12:[256,355,'Ладьевидная кость',473,293,'Гороховидная кость'],16:[215,300,'Кость-трапеция',427,281,'Крючок крючковидной кости']};
+const names={4:'Предплечье',9:'Запястье',11:'Вход',12:'Гороховидная',16:'Крючок'};
+const landmarks={4:'nerve-radial-4',9:'nerve-radial-9',11:'median-inlet',12:'nerves',16:'guyon-outlet'};
+let current,n,masked=true,t1=false,expanded=false;
+function reference(){
+ const k=topic.kind,rad=k==='radial',med=k.startsWith('median')||k.startsWith('thenar');
+ const site=rad?'radial':med?'median':k==='zone3'?'surface':k==='zone1'||k==='guyon'?'trunk':'deep';
+ const frames=rad?[4,9]:[11,12,16];
+ if(current!==topic.id){current=topic.id;n=rad?4:med?11:site==='trunk'?12:16;expanded=false;masked=true}
+ $('levels').innerHTML=frames.map(i=>'<button data-n="'+i+'" aria-pressed="'+(i===n)+'">'+names[i]+'</button>').join('');
+ $('levels').onclick=e=>{if(e.target.dataset.n){n=Number(e.target.dataset.n);reference()}};
+ const v=$('reference'),box=expanded?'0 0 640 670':rad?(n===4?'60 228 252 189':'50 210 244 183'):n===16?'173 142 336 252':'195 158 340 255';
+ v.setAttribute('viewBox',box);
+ const src='wrist-images/'+(t1?'t1':'pd')+'-ax-'+String(n).padStart(3,'0')+'.jpg';
+ let svg='<image href="'+src+'" width="640" height="670"/>',legend='';
+ function mark(x,y,a,b,num,color,label){
+  svg+=path('M'+x+' '+y+' L'+a+' '+b,color,1.8)+circle(a,b,11,color,'#071d25')+'<text x="'+a+'" y="'+(b+5)+'" text-anchor="middle" style="fill:#071d25;font:bold 14px sans-serif">'+num+'</text>';
+  legend+='<div><b style="background:'+color+'">'+num+'</b> '+label+'</div>';
+ }
+ if(masked){
+  levels[n].forEach(([key,id,x,y,shape],i)=>{
+   const [c,title,note]=sites[key];
+   svg+='<polygon points="'+shape+'" fill="'+c+'" fill-opacity=".22" stroke="'+c+'" stroke-width="'+(site===key?3:1.6)+'"/>';
+   const [a,b]=rad?[x+56,y-48]:key==='median'?[x-26,y-52]:key==='deep'?[484,288]:[x+20,y-52];
+   mark(x,y,a,b,i+1,c,title+' · '+note);
+   svg+=circle(x,y,6,'none','#ffe35b');
+  });
+  if(rad){
+   mark(n===4?184:179,n===4?348:311,265,330,2,'#e1ebff','Сухожилие длинной мышцы, отводящей большой палец');
+   mark(n===4?184:169,n===4?371:327,245,371,3,'#e1ebff','Сухожилие короткого разгибателя большого пальца');
+  }
+  if(bone[n]){
+   const [x,y,l,u,w,r]=bone[n],i=levels[n].length;
+   mark(x,y,x-13,y+24,i+1,'#e1ebff',l);mark(u,w,u-4,w+51,i+2,'#e1ebff',r);
+  }
+ }
+ v.innerHTML=svg;$('key').innerHTML=legend;
+ $('sliceName').textContent=(t1?'T1':'PD с подавлением жира')+' · срез '+n+' · '+names[n];
+ $('sequence').textContent=t1?'К PD FS':'К T1';$('mask').textContent=masked?'Без меток':'С метками';$('expand').textContent=expanded?'Прицельно':'Весь кадр';
+ const landmark=med&&n===16?'median-outlet':landmarks[n];
+ $('atlas').href='wrist-mri.html?'+new URLSearchParams({series:'667-contraste_'+(t1?'':'dpfs'),frame:n,landmark:landmark+(t1?'-t1':''),nerveTopic:topic.id,nerveFrame:index});
+ $('atlas').textContent='Открыть срез '+n+' в анатомии →';
+ const active=med||rad?site:n===16?(site==='surface'?'surface':'deep'):'trunk';
+ $('decision').textContent=sites[active][1]+'. '+patterns[active]+(active===site?'':' Для выбранной темы вернитесь к уровню «'+names[site==='trunk'?12:16]+'».');
+ const dest=med?'carpal-tunnel':site==='deep'?'guyon-zone3':'guyon-zone2';
+ $('zones').hidden=rad||med;
+ $('compare').hidden=rad||topic.id===dest;
+ $('compare').href='#'+dest;
+ $('compare').textContent=med?'Сравнить с компрессией срединного нерва →':site==='deep'?'Сравнить с чувствительной зоной 3 →':'Сравнить с реальным ганглием зоны 2 →';
+}
+$('sequence').onclick=()=>{t1=!t1;reference()};
+$('mask').onclick=()=>{masked=!masked;reference()};
+$('expand').onclick=()=>{expanded=!expanded;reference()};
+
 function render(){
  const f=imgs[topic.frames[index]],whole=[0,0,f.w,f.h].join(' ');
  select.value=topic.id;$('title').textContent=topic.title;$('count').textContent=(index+1)+' / '+topic.frames.length;
@@ -49,6 +111,12 @@ function render(){
  $('normal').href='wrist-mri.html?'+new URLSearchParams({series,frame,landmark:comparison.landmark,nerveTopic:topic.id,nerveFrame:String(index)});
  $('normal').textContent=f.normal?'Этот срез нормы с метками →':'Сравнить с нужным срезом нормы →';
  $('legacy').hidden=!topic.legacy;if(topic.legacy)$('legacy').href='wrist-clinical.html#'+topic.legacy;
+ reference();
+ const example=topic.frames.some(id=>!imgs[id].normal);
+ $('cases').hidden=!example;
+ $('missing').hidden=example;
+ $('missing').textContent=topic.scope;
+ $('caseName').textContent=f.normal?'2 · Срез нормы для сравнения':'2 · Клинический пример';
  draw(topic.kind);
 }
 function route(){const [id,i]=location.hash.slice(1).split('/');topic=topics.find(t=>t.id===id)||topics[0];index=Math.max(0,Math.min(topic.frames.length-1,Number.isInteger(Number(i))?Number(i):0));full=false;group.value='Все темы';updateOptions();render();}

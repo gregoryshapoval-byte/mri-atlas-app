@@ -7,7 +7,7 @@ class Node{constructor(){this.attrs={};this.children=[];this.value=''}add(o){thi
 const html=read('wrist-nerve-atlas.html'),nodes=new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>[m[1],new Node()]));
 const $=id=>nodes.get(id);const location={hash:''},history={replaceState(a,b,h){location.hash=h}};let route;
 const ctx=vm.createContext({WRIST_NERVE_ATLAS:data,wristLandmarks:all,document:{getElementById:$},location,history,window:{addEventListener:(e,f)=>{if(e==='hashchange')route=f}},Option:class{constructor(label,value){this.label=label;this.value=value}},URLSearchParams});
-vm.runInContext(read('wrist-nerve-atlas.js').replace(/^import.*\n/,''),ctx);
+vm.runInContext(read('wrist-nerve-levels.js').replace(/export /g,'')+';'+read('wrist-nerve-atlas.js').replace(/^import.*\n/gm,''),ctx);
 assert.equal(data.topics.length,16);assert.equal(Object.keys(data.imgs).length,12);
 assert.equal($('topic').children.length,16);
 let n=0;

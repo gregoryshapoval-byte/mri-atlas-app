@@ -184,13 +184,15 @@ export const wristLandmarks = {
     title:'Срединный нерв и локтевой пучок · аксиально',
     series:axial, frame:12, structures:[7334,7343,4571,2247,1150]
   },
+  'nerve-radial-4': {title:'Поверхностная ветвь лучевого нерва · предплечье',series:axial,frame:4,structures:[9302,9392,9393],group:'Нервы'},
+  'nerve-radial-9': {title:'Поверхностная ветвь лучевого нерва · запястье',series:axial,frame:9,structures:[9302,9392,9393],group:'Нервы'},
   'median-inlet': {
     title:'Карпальный канал · вход',
     series:axial, frame:11, structures:[7334,2247,1146,1150]
   },
   'median-outlet': {
     title:'Карпальный канал · выход',
-    series:axial, frame:16, structures:[7334,2247,1152,1156]
+    series:axial, frame:16, structures:[7334,2247,1151,1156]
   },
   'guyon-outlet': {
     title:'Канал Гийона · выход и ветви',
@@ -276,4 +278,9 @@ const caseLandmarks = {
 export function wristAnatomyLink(id, landmark = caseLandmarks[id] ?? 'tfcc') {
   const {series,frame} = wristLandmarks[landmark];
   return 'wrist-mri.html?'+new URLSearchParams({series,frame,landmark,wristCase:id});
+}
+
+for(const key of ['nerve-radial-4','nerve-radial-9','median-inlet','median-outlet','guyon-outlet','nerves']){
+ const preset=wristLandmarks[key];
+ wristLandmarks[key+'-t1']={...preset,series:'667-contraste_',group:'Нервы · T1',title:preset.title+' · T1'};
 }

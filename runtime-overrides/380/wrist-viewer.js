@@ -1,9 +1,11 @@
+import {addNerveLevels} from './wrist-nerve-levels.js';
 import {russianLigamentNames} from './wrist-ligament-names.js';
 import {addWristLigamentReview} from './wrist-ligament-review.js';
 import {wristLandmarks,wristShortNames} from './wrist-landmarks.js';
 
 export function configureWristViewer(data) {
   addWristLigamentReview(data);
+  addNerveLevels(data);
   russianLigamentNames(data);
   data.wristLandmarks = wristLandmarks;
   data.wristProfileModes = true;
