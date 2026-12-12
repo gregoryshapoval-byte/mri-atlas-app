@@ -17,6 +17,7 @@ export const boneIcons = {
   descriptionMarrow:['#81dacf',shaft+'<path d="M21 19h6m-6 5h6m-6 5h4M36 15v18m-2-18h4m-4 18h4"/>'],
   mimicsMarrow:['#ffcf89',shaft+'<circle cx="24" cy="21" r="4"/><path d="M21 32l5-4m-3 6 4-3"/>'],
   cystsMarrow:['#9fd8fa',shaft+'<ellipse cx="24" cy="24" rx="5" ry="8"/><path d="M19 23h10m-5 0v9"/>'],
+  cartilageMarrow:['#9fe7c5',shaft+'<path d="M22 18a3 3 0 1 1 4 4m-4 3a3 3 0 1 0 4 4"/><circle cx="23" cy="23" r="1"/>'],
   marrow:['#ffab98',shaft+marrow],
   lesion:['#ffce87',shaft+lesion],
   gallery:['#8bcaff','<rect x="6" y="6" width="36" height="36" rx="5"/><path d="M6 24h36M24 6v36"/><circle cx="15" cy="15" r="4"/><circle cx="33" cy="33" r="4"/>'],

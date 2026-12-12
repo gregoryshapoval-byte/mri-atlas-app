@@ -2504,6 +2504,15 @@ export const regions=[
         "contentKind": "reference"
       },
       {
+        "title": "Хрящевые образования костей",
+        "description": "Энхондрома, АХО, остеохондрома и хондросаркома в сравнении",
+        "url": "bone-cartilage.html",
+        "icon": "cartilageMarrow",
+        "thumb": "menu-thumbs/bone-marrow.svg",
+        "type": "хрящевые опухоли костей хондробластома хондромиксоидная фиброма",
+        "contentKind": "reference"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк, реконверсия и замещение",
         "url": "bone-marrow.html?from=bones",
