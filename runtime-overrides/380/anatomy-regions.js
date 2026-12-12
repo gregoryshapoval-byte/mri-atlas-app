@@ -2397,6 +2397,52 @@ export const regions=[
     "homeModality": "МРТ"
   },
   {
+    "id": "bones",
+    "name": "Кости и костный мозг",
+    "description": "МР-сигнал, очаговые изменения и Bone-RADS",
+    "image": "knee-mri-source/1eb6da243da55e7491022608ab52540b78b16665f598d50a6d63eb6f3e540f09.jpg",
+    "homeThumb": "knee-mri-source/1eb6da243da55e7491022608ab52540b78b16665f598d50a6d63eb6f3e540f09.jpg",
+    "homeModality": "МРТ",
+    "items": [
+      {
+        "title": "Костный мозг",
+        "description": "Отёк, реконверсия и замещение",
+        "url": "bone-marrow.html?from=bones",
+        "icon": "marrow",
+        "thumb": "menu-thumbs/bone-marrow.svg",
+        "type": "костный мозг bone marrow",
+        "contentKind": "reference"
+      },
+      {
+        "title": "Очаговые образования костей",
+        "description": "Паттерны, сравнения и примеры описания",
+        "url": "bone-lesions.html?from=bones",
+        "icon": "lesion",
+        "thumb": "menu-thumbs/bone-lesions.svg",
+        "type": "костные очаги опухоли костей",
+        "contentKind": "reference"
+      },
+      {
+        "title": "Галерея МРТ и КТ",
+        "description": "Снимки, исходные рисунки и разборы",
+        "url": "bone-lesions.html?from=bones#b282photos",
+        "icon": "gallery",
+        "thumb": "menu-thumbs/bone-lesions.svg",
+        "type": "галерея снимки",
+        "contentKind": "reference"
+      },
+      {
+        "title": "SSR Bone-RADS",
+        "description": "Категории и тактика при случайной находке",
+        "url": "bone-lesions.html?from=bones&tab252=management#management",
+        "icon": "ssr",
+        "thumb": "menu-thumbs/bone-lesions.svg",
+        "type": "bone rads bonerads бон радс бон-радс бонрадс",
+        "contentKind": "reference"
+      }
+    ]
+  },
+  {
     "id": "upper-limb",
     "name": "Верхняя конечность",
     "description": "Плечевой пояс, плечо, предплечье и кисть",

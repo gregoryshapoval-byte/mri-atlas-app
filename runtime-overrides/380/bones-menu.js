@@ -1,0 +1,40 @@
+// Reuse the published topics and their deep links. No duplicate clinical data.
+import {catalog} from './search252-catalog.js';
+
+const shaft = '<path d="M17 16a6 6 0 1 1 7-9 6 6 0 1 1 7 9v16a6 6 0 1 1-7 9 6 6 0 1 1-7-9Z"/>';
+const marrow = '<path d="M22 16v16m5-16v16"/>';
+const lesion = '<circle cx="24" cy="27" r="4"/>';
+export const boneIcons = {
+  'bones-header':['#88dccc',shaft+marrow],
+  marrow:['#ffab98',shaft+marrow],
+  lesion:['#ffce87',shaft+lesion],
+  gallery:['#8bcaff','<rect x="6" y="6" width="36" height="36" rx="5"/><path d="M6 24h36M24 6v36"/><circle cx="15" cy="15" r="4"/><circle cx="33" cy="33" r="4"/>'],
+  ssr:['#b8b2ff','<rect x="10" y="6" width="28" height="36" rx="4"/><path d="M17 16h14M17 23h14M17 31l4 4 9-9"/>'],
+  features:['#81cbef','<circle cx="20" cy="20" r="13"/><path d="M30 30l11 11M14 20h12M20 14v12"/>'],
+  danger:['#ff9b82','<path d="M24 6 44 41H4Z M24 18v10m0 5v1"/>'],
+};
+
+export function boneMenu(items) {
+  const groups = items.map(({url,icon}) => ({urls:[url], direct:true, icon}));
+  const topics = [];
+  const icons = new Map(items.map(item => [item.url,item.icon]));
+  for (const [page,tab,icon,title,description] of [
+    ['marrow','features','marrow','Изменения сигнала','Отёк, реконверсия, замещение и другие паттерны'],
+    ['lesions','features','features','Оценка очага','Локализация, границы, матрикс и признаки риска'],
+    ['lesions','patterns','lesion','Типичные образования','От эностоза до остеохондромы'],
+    ['lesions','danger','danger','Опухоли и имитаторы','Метастазы, миелома, саркомы, кисты и инфекция'],
+  ]) {
+    const urls = [];
+    for (const entry of catalog) {
+      if (!entry.url.startsWith('bone-'+page+'.html?')) continue;
+      const params = new URLSearchParams(entry.url.split('?')[1]);
+      if (!params.has('focus252') || params.get('tab252') !== tab) continue;
+      const url = entry.url+'&from=bones';
+      urls.push(url);
+      icons.set(url,icon);
+      topics.push({url,title:entry.title,description:'',type:(entry.aliases || []).join(' ')});
+    }
+    groups.push({title,description,icon,urls});
+  }
+  return {groups,topics,icons};
+}

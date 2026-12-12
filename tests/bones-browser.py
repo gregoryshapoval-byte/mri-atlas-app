@@ -76,6 +76,84 @@ def gallery(page, base):
     assert 'Разборов 14 из 31 · кадров 37' in status.inner_text()
 
 
+def visit_bones(page, base):
+    menu = 'region.html?area=bones'
+    area = 'Кости и костный мозг'
+    page.goto(base + 'index.html')
+    card = page.locator('#areas a[data-area="bones"]')
+    card.locator('img').evaluate('img=>img.decode()')
+    assert card.locator('h3').inner_text() == area
+    card.click()
+    page.wait_for_url(base + menu)
+    assert page.locator('#heading').inner_text() == area
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    targets = page.locator('#cards a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
+    assert len(set(targets)) == len(targets) == 41
+    for target, selector in zip(targets[:4], ['#featureTitle', '#b282quick', '#b282photos', '#management']):
+        page.locator(f'#cards a[href="{target}"]').click()
+        page.wait_for_url(base + target)
+        page.locator(selector).wait_for(state='attached')
+        if '#' in target:
+            assert page.locator(selector).is_visible(), target
+        if selector == '#b282quick':
+            page.locator('#marrowLink').click()
+            page.wait_for_url(base + 'bone-marrow.html?from=bones')
+        page.locator('#originBack, #backRegion').click()
+        page.wait_for_url(base + menu)
+    page.locator('#cards summary').first.click()
+    query = page.locator('#moduleSearch')
+    query.fill('реконверсия')
+    page.locator('#cards a[href*="focus252=red"]').click()
+    page.locator('#featureTitle:visible').wait_for()
+    assert 'реконверсия' in page.locator('#featureTitle').inner_text().lower()
+    page.locator('#backRegion').click()
+    page.wait_for_url(base + menu)
+    assert query.input_value() == 'реконверсия'
+    query.fill('')
+    assert page.locator('#cards details').first.evaluate('d=>d.open')
+
+    # Check every topic, including nested legacy sections.
+    for target in targets[4:]:
+        page.goto(base + target)
+        page.wait_for_function("""() => {
+          const params = new URLSearchParams(location.search);
+          const btn = document.querySelector('[data-feature="'+params.get('focus252')+'"]');
+          return btn?.getAttribute('aria-pressed')==='true' && btn.getClientRects().length &&
+            document.getElementById(params.get('tab252')).hidden===false;
+        }""")
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), target
+        assert page.locator('#originBack, #backRegion').get_attribute('href') == menu
+
+    page.goto(base + 'index.html')
+    search = page.locator('#areaSearch')
+    scope = page.locator('#searchArea252')
+    first = page.locator('.searchCard252 a').first
+    for q, region, expected in [('кости', '', menu), ('отек костного мозга', area, 'focus252=edema'),
+                                ('бон-радс', area, 'tab252=management'), ('эностоз', area, 'focus252=enostosis'),
+                                ('костный мозг', 'Позвоночник', 'from=spine')]:
+        search.fill(q)
+        scope.select_option(region)
+        href = first.get_attribute('href')
+        assert expected in href, (q, href)
+        first.click()
+        page.wait_for_url(base + href)
+        if region:
+            back = page.locator('#originBack, #backRegion')
+            assert back.get_attribute('href') == (menu if region == area else 'region.html?area=spine')
+        page.go_back()
+        first.wait_for()
+        assert search.input_value() == q and scope.input_value() == region
+    for prefix in ['', 'from=pelvis&']:
+        page.goto(base + 'bone-lesions.html?' + prefix + 'bcase282=red-marrow&pelvisOrigin=male')
+        page.locator('#b282-red-marrow details[open]').wait_for()
+        assert page.locator('#originBack').get_attribute('href') == 'region.html?area=male-pelvis'
+        page.locator('#marrowLink').click()
+        page.locator('#backRegion').click()
+        page.wait_for_url(base + 'region.html?area=male-pelvis')
+    print(page.viewport_size, 'PASS: 41 menu links, search state, presacral return')
+
+
+ThreadingHTTPServer.request_queue_size = 64
 with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(root))) as server, sync_playwright() as pw:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{server.server_port}/'
@@ -86,6 +164,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(root))
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
+        visit_bones(page, base)
         visit_routes(page, base)
         gallery(page, base)
         assert not errors, errors

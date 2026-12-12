@@ -57,15 +57,19 @@ const legacyAreas = new Map([
   ].map(name => [name+'.html', 'Головной мозг']),
 ]);
 
+export const bonesArea = 'Кости и костный мозг';
+export const isBonePage = url => /^bone-(marrow|lesions)\.html(?:[?#]|$)/.test(url);
+
 export function prepare(entries) {
   return entries.map(entry => {
-    const area = entry.area || legacyAreas.get(entry.url?.split(/[?#]/)[0]) || '';
+    const area = isBonePage(entry.url) ? bonesArea : entry.area || legacyAreas.get(entry.url?.split(/[?#]/)[0]) || '';
     return {
       ...entry, area,
       nTitle: searchText(entry.title),
       nAliases: (entry.aliases ?? []).map(searchText),
       nText: searchText([entry.title, area, entry.text, ...(entry.aliases ?? [])].join(' ')),
-      scopes: searchAreas(area),
+      // Many old pattern rows were filed under the lower limb only.
+      scopes: isBonePage(entry.url) ? [...new Set([bonesArea,...searchAreas(entry.area)])] : searchAreas(area),
     };
   });
 }

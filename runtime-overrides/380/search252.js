@@ -1,5 +1,5 @@
 import {searchEntries} from './search252-data.js';
-import {prepare, search, normalize} from './search252-core.js';
+import {prepare, search, normalize, isBonePage} from './search252-core.js';
 import {getItems, favoriteButton, clearRecent, storageAvailable} from './personal252.js';
 
 const entries = prepare(searchEntries);
@@ -31,11 +31,25 @@ const initialArea = new URLSearchParams(location.search).get('searchArea');
 let view = 'all';
 let limit = 40;
 
+// Preserve canonical search and favorite IDs. Only the outgoing link needs context.
+const boneOrigins = new Map([
+  ['Позвоночник','spine'], ['Плечо','shoulder'], ['Локтевой сустав','elbow'],
+  ['Кисть и запястье','wrist'], ['Коленный сустав','knee'], ['Тазобедренный сустав','hip'],
+  ['Малый таз','pelvis'], ['Голеностоп и стопа','foot'],
+  ['Верхняя конечность','upper-limb'], ['Нижняя конечность','lower-limb'],
+]);
+function destination(url) {
+  if (!isBonePage(url)) return url;
+  const target = new URL(url, location.href);
+  if (!target.searchParams.has('from')) target.searchParams.set('from', boneOrigins.get(area.value) || 'bones');
+  return target.pathname.split('/').pop() + target.search + target.hash;
+}
+
 function searchCard(entry, query) {
   const card = document.createElement('article');
   card.className = 'searchCard252';
   const link = document.createElement('a');
-  link.href = entry.url;
+  link.href = destination(entry.url);
   link.dataset.searchEntry = entry.id;
   const title = document.createElement('h3');
   title.textContent = entry.title;

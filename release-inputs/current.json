@@ -1498,6 +1498,8 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "bones-menu.js",
+    "bones-return.js",
     "shoulder-corridors.js",
     "shoulder-nerve-guide.js",
     "shoulder-nerve-guide.css",

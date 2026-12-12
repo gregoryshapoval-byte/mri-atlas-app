@@ -1,3 +1,4 @@
+import {boneMenu,boneIcons} from './bones-menu.js';
 import {orbitsGroups,orbitsIcons,orbitsSectionIcons} from './orbits-region-menu.js';
 import {wristGroups,wristIcons,wristSectionIcons} from './wrist-menu.js';
 import {femalePelvisGroups,withFemalePelvisOrigin,femalePelvisIcons,femalePelvisSectionIcons} from './female-pelvis-navigation.js';
@@ -119,7 +120,7 @@ const sectionMenuIcons = new Map([
  ['brain-clinical299.html#tumor-other','tumor-other']
 ]);
 function brainIcon(key) {
-  const [color,drawing] = (area==='knee' ? kneeIcons[key] : area==='orbits' ? orbitsIcons[key] : area==='wrist' ? wristIcons[key] : area==='shoulder' ? shoulderIcons[key] : area==='male-pelvis' ? malePelvisIcons[key] : area==='female-pelvis' ? femalePelvisIcons[key] : undefined) ?? brainIcons[key];
+  const [color,drawing] = (area==='bones' ? boneIcons[key] : area==='knee' ? kneeIcons[key] : area==='orbits' ? orbitsIcons[key] : area==='wrist' ? wristIcons[key] : area==='shoulder' ? shoulderIcons[key] : area==='male-pelvis' ? malePelvisIcons[key] : area==='female-pelvis' ? femalePelvisIcons[key] : undefined) ?? brainIcons[key];
   return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="12" fill="#101d2b"/><g color="'+color+'" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</g></svg>');
 }
 const temporalBoneGroups = [
@@ -226,12 +227,13 @@ const kneePaths = {
 };
 const kneeIcons=Object.fromEntries(Object.entries(kneePaths).map(([key,path],i)=>[key,[key==='knee-nerves.html'?'#ffda72':['#70d6ca','#92bcff','#f4ac87','#c6abff'][i%4],'<path d="'+path+'"/>']]));
 const kneeSectionIcons=new Map(kneeGroups.flatMap(g=>g.urls.map(url=>[url,url])));
-const groupedMenu = area === 'orbits' ? orbitsGroups : area === 'brain' ? brainGroups : area === 'wrist' ? wristGroups : area === 'shoulder' ? shoulderGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : area === 'knee' ? kneeGroups : null;
-const groupedItems = r ? [...new Map([...r.items, ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()].filter(item => area!=='shoulder' || item.url!=='shoulder-visibility.html') : [];
-const illustratedMenu = ['brain','shoulder','male-pelvis','female-pelvis','wrist','orbits','knee'].includes(area);
+const bones = area === 'bones' && r ? boneMenu(r.items) : null;
+const groupedMenu = bones ? bones.groups : area === 'orbits' ? orbitsGroups : area === 'brain' ? brainGroups : area === 'wrist' ? wristGroups : area === 'shoulder' ? shoulderGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : area === 'knee' ? kneeGroups : null;
+const groupedItems = r ? [...new Map([...r.items, ...(bones?.topics || []), ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()].filter(item => area!=='shoulder' || item.url!=='shoulder-visibility.html') : [];
+const illustratedMenu = ['brain','shoulder','male-pelvis','female-pelvis','wrist','orbits','knee','bones'].includes(area);
 const menuStateKey = 'mriatlas-'+area+'-menu-v1';
 const menuIcon = key => brainIcon(key);
-const menuSectionIcons = area==='knee' ? kneeSectionIcons : area==='orbits' ? orbitsSectionIcons : area==='wrist' ? wristSectionIcons : area==='shoulder' ? shoulderSectionIcons : area==='male-pelvis' ? malePelvisSectionIcons : area==='female-pelvis' ? femalePelvisSectionIcons : sectionMenuIcons;
+const menuSectionIcons = bones ? bones.icons : area==='knee' ? kneeSectionIcons : area==='orbits' ? orbitsSectionIcons : area==='wrist' ? wristSectionIcons : area==='shoulder' ? shoulderSectionIcons : area==='male-pelvis' ? malePelvisSectionIcons : area==='female-pelvis' ? femalePelvisSectionIcons : sectionMenuIcons;
 const openGroups = new Set();
 if(illustratedMenu) try {
   const saved=JSON.parse(sessionStorage.getItem(menuStateKey)||'{}');
@@ -280,7 +282,7 @@ function renderGroupedMenu() {
   const groupMatches = new Set(matchingGroups.flatMap(g=>g.urls));
   const results = groupedItems.filter(item => matches(item, term) || groupMatches.has(item.url));
   const byUrl = new Map(results.map(item => [item.url, item]));
-  if (illustratedMenu) document.querySelector('#regionDescription').textContent = area==='knee' ? '3D-ракурсы, МР-анатомия и клинические разборы' : ['male-pelvis','female-pelvis'].includes(area) ? 'МР-анатомия, лимфоузлы и клиническая диагностика' : 'МР-анатомия, диагностический навигатор и клинические модули';
+  if (illustratedMenu && !bones) document.querySelector('#regionDescription').textContent = area==='knee' ? '3D-ракурсы, МР-анатомия и клинические разборы' : ['male-pelvis','female-pelvis'].includes(area) ? 'МР-анатомия, лимфоузлы и клиническая диагностика' : 'МР-анатомия, диагностический навигатор и клинические модули';
   document.querySelector('#crumb').hidden = true;
   search.placeholder = 'Найти тему в разделе';
   count.textContent = term ? String(results.length) : '';

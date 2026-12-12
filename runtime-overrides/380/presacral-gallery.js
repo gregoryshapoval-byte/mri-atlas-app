@@ -117,7 +117,7 @@ function render(start=0) {
     if(normal){const updated=normalLinks(caseHost,'presacral','presacral',selected.id,n);normal.replaceChildren(...updated.children);updated.remove();}
   });
   if(selected.bone){
-    addLink('Полный разбор костного очага · исходные панели и схема','bone-lesions.html?bcase282=red-marrow&pelvisOrigin=male');
+    addLink('Полный разбор костного очага · исходные панели и схема','bone-lesions.html?from=pelvis&bcase282=red-marrow&pelvisOrigin=male');
     appendPelvicDiagram(caseHost,'bone','red-marrow');
   }else appendPelvicDiagram(caseHost,'presacral',selected.id);
   addText('h3','На что смотреть');
@@ -127,7 +127,7 @@ function render(start=0) {
   report(caseHost,reports.presacral[selected.id]);
   addLink('Карта пространств таза','peritoneum-spaces.html?level262=low-rectum&space262=retrorectal#atlas');
   addLink('Крестец и недостаточностные переломы','pelvis-stress.html?pelvisOrigin=male');
-  addLink('Костные очаги крестца','bone-lesions.html?bcase282=red-marrow&pelvisOrigin=male');
+  addLink('Костные очаги крестца','bone-lesions.html?from=pelvis&bcase282=red-marrow&pelvisOrigin=male');
   addLink('КПС','sacroiliitis.html?from=pelvis');
 
   if (selected.license) addLink('Лицензия CC BY 4.0',selected.license);

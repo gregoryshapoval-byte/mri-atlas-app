@@ -1,5 +1,11 @@
 {
   "existing": [
+    {"url": "bone-marrow.html", "aliases": ["костный мозг", "bone marrow"]},
+    {"url": "bone-lesions.html", "aliases": ["костные очаги", "очаговые образования костей", "опухоли костей", "bone lesions"]},
+    {"url": "bone-marrow.html?focus252=edema&tab252=features", "aliases": ["отёк костного мозга", "BME", "костномозговой отёк"]},
+    {"url": "bone-marrow.html?focus252=red&tab252=features", "aliases": ["реконверсия", "реконверсия костного мозга", "красный костный мозг"]},
+    {"url": "bone-lesions.html?focus252=enostosis&tab252=patterns", "aliases": ["эностоз", "костный островок"]},
+    {"url": "bone-lesions.html?focus252=enchondroma&tab252=patterns", "aliases": ["энхондрома"]},
     {
       "url": "schizas.html",
       "aliases": [
@@ -448,6 +454,9 @@
     }
   ],
   "additions": [
+    {"url": "region.html?area=bones", "title": "Кости и костный мозг", "kind": "Область", "area": "Кости и костный мозг", "text": "Изменения сигнала и очаговые образования костей", "aliases": ["Кости и костный мозг", "кости", "кости костный мозг", "bones"]},
+    {"url": "bone-lesions.html?tab252=management#management", "title": "SSR Bone-RADS", "kind": "Тема", "area": "Кости и костный мозг", "text": "Категории Bone-RADS и тактика при случайной находке", "aliases": ["bone rads", "bonerads", "бон радс", "бонрадс", "SSR Bone-RADS"]},
+    {"url": "bone-lesions.html#b282photos", "title": "Костные очаги · галерея МРТ и КТ", "kind": "Реальные снимки", "area": "Кости и костный мозг", "text": "Снимки и разборы очаговых образований костей", "aliases": ["галерея костей", "снимки костей"]},
     {
       "url": "foot-nerves.html#topic271-tarsal",
       "title": "Тарзальный канал",

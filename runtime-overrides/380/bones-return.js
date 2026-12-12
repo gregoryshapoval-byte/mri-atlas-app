@@ -1,0 +1,22 @@
+// The two legacy pages already handle ordinary ?from=region links.
+// Older presacral links only supplied pelvisOrigin and otherwise fell back to knee.
+const params = new URLSearchParams(location.search);
+const from = params.get('from');
+const sex = params.get('pelvisOrigin');
+const back = document.querySelector('#originBack, #backRegion');
+const marrow = document.getElementById('marrowLink');
+if (from === 'bones') {
+  back.href = 'region.html?area=bones';
+  back.textContent = '‹ Кости и костный мозг';
+  if (marrow) marrow.href = 'bone-marrow.html?from=bones';
+} else if ((!from || from === 'pelvis') && (sex === 'male' || sex === 'female')) {
+  back.href = 'region.html?area='+sex+'-pelvis';
+  back.textContent = sex === 'male' ? '‹ Мужской таз' : '‹ Женский таз';
+  if (marrow) marrow.href = 'bone-marrow.html?from=pelvis&pelvisOrigin='+sex;
+}
+
+if (params.get('tab252') === 'management' && document.getElementById('b282reference')) {
+  document.getElementById('b282reference').open = true;
+  document.getElementById('tab-management').click();
+  document.getElementById('management').scrollIntoView();
+}
