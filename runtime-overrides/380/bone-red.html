@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10171f">
+<title>Красный костный мозг · MRIAtlas</title>
+<link rel="stylesheet" href="bone-normal.css">
+</head>
+<body>
+<header><a id="origin" href="region.html?area=bones">‹ Кости и костный мозг</a><a href="index.html">Главная</a></header>
+<main>
+<h1>Красный костный мозг</h1>
+<label for="topic">Распределение и клинический контекст</label>
+<select id="topic"></select>
+<div class="steps">
+<button id="prev" aria-label="Предыдущий кадр">‹</button>
+<select id="frame" aria-label="Выбрать кадр"></select>
+<button id="next" aria-label="Следующий кадр">›</button>
+</div>
+<section aria-label="Просмотр МРТ">
+<div id="screen"><div id="crop"><img id="scan" alt=""></div><span id="error" hidden>Снимок недоступен</span></div>
+<div class="controls">
+<button id="fit">Весь кадр</button>
+<button id="minus" aria-label="Уменьшить">−</button>
+<button id="plus" aria-label="Увеличить">+</button>
+<button id="compare" aria-pressed="false">Сравнить</button>
+</div>
+<p class="meta" id="series" aria-live="polite"></p>
+<p id="note"></p>
+<aside id="pair" hidden>
+<label for="other">Второй кадр</label><select id="other"></select>
+<div id="second"><div id="crop2"><img id="scan2" alt=""></div></div>
+<button id="fit2">Весь кадр</button>
+<p id="note2"></p>
+</aside>
+<p id="context" class="context"></p>
+<details id="original" hidden><summary>Рисунок целиком с исходными метками</summary>
+<img alt="Все панели публикации" style="position:static;width:100%;margin-top:8px"></details>
+</section>
+<section class="box">
+<h2>Как читать снимки</h2>
+<div id="diagram"></div>
+<p id="legend"></p>
+</section>
+<section class="box">
+<h2>Что сопоставить</h2>
+<p id="pattern"></p>
+<h3>Что может изменить вывод</h3><p id="pitfall"></p>
+</section>
+<details class="box"><summary>Остаточный мозг, реконверсия или очаг?</summary>
+<h3>Остаточный красный мозг</h3>
+<p>Кроветворная ткань сохраняется в ходе возрастной жировой конверсии. Проверьте ожидаемые для возраста отделы, симметрию и наличие жира на Т1 без подавления.</p>
+<h3>Реконверсия</h3>
+<p>При возросшей потребности в кроветворении красный мозг вновь занимает участки жирового. Распространение обычно идёт в обратном порядке относительно созревания. В конечностях чаще виден двусторонний рисунок, в позвоночнике возможна неоднородность.</p>
+<p>Уточните гемоглобин и динамику анализа крови, хроническую анемию, интенсивное курение, тренировки на выносливость, применение факторов роста. Эти обстоятельства поддерживают гипотезу, но не исключают инфильтрацию.</p>
+<h3>Очаговая узловая гиперплазия (FNMH)</h3>
+<p>Локальное скопление кроветворной ткани может выглядеть как узел. Сравните Т1 с мышцей или сохранным диском, Т2 с окружающим жиром, проверьте STIR, парные серии химического сдвига и предыдущие исследования.</p>
+<p>Если находка не укладывается в ожидаемое распределение, есть рост, нарушение коркового слоя или мягкотканное распространение, требуется отдельная оценка. На одной серии механизм изменения сигнала установить нельзя.</p>
+</details>
+<section class="box">
+<h2>Условный пример протокола</h2>
+<small>Учебная формулировка для полной серии. К показанному пациенту не относится.</small>
+<h3>Описание</h3><p id="description"></p>
+<h3>Заключение</h3><p id="conclusion"></p>
+</section>
+<section class="box">
+<h2>GE SIGNA Voyager · 1,5 Т</h2>
+<p id="limit"></p>
+<p>Начните с Т1 без подавления жира. Сопоставьте с STIR или Т2 с подавлением жира на том же уровне. Сравнивайте ткани в пределах одной серии. Яркость разных снимков зависит от окна и катушки.</p>
+<small>Практические ориентиры для чтения. Аппарат и поле опубликованных примеров могут отличаться. На конкретном томографе раздел не испытывался.</small>
+</section>
+<details class="box"><summary>Источники и права на снимки</summary>
+<p id="credit"></p>
+<p>Показаны исходные опубликованные изображения. Масштаб и границы панели меняются при просмотре. Русские схемы и пояснения даны отдельно. Снимки Naples и соавт. можно распространять только без изменений и в некоммерческих целях с сохранением авторства.</p>
+<h3>Исследования и обзор</h3>
+<ul>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/34573874/">Vo и соавт. · распределение в колене</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/8249729/">Курение и реконверсия · исследование колена</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/27303451/">Naples и соавт. · динамика после стимуляции</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/32463293/">Rajakulasingam и Saifuddin · 53 случая FNMH</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/41737269/">Pearce и соавт. · сопоставление МРТ и ПЭТ</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/16244268/">Zajick и соавт. · химический сдвиг на 1,5 Т</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/35522786/">Обзор вариантов сигнала и имитаторов</a></li>
+</ul>
+</details>
+</main>
+<script type="module" src="bone-red.js"></script>
+</body></html>

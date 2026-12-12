@@ -2414,6 +2414,15 @@ export const regions=[
         "contentKind": "reference"
       },
       {
+        "title": "Красный костный мозг",
+        "description": "Остаточный мозг, реконверсия и очаговая гиперплазия",
+        "url": "bone-red.html",
+        "icon": "redMarrow",
+        "thumb": "menu-thumbs/bone-marrow.svg",
+        "type": "Г-КСФ стимуляция кроветворения FNMH узловая гиперплазия Dixon колено позвонок химический сдвиг",
+        "contentKind": "reference"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк, реконверсия и замещение",
         "url": "bone-marrow.html?from=bones",
