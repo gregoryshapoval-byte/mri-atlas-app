@@ -119,7 +119,7 @@ const sectionMenuIcons = new Map([
  ['brain-clinical299.html#tumor-other','tumor-other']
 ]);
 function brainIcon(key) {
-  const [color,drawing] = (area==='orbits' ? orbitsIcons[key] : area==='wrist' ? wristIcons[key] : area==='shoulder' ? shoulderIcons[key] : area==='male-pelvis' ? malePelvisIcons[key] : area==='female-pelvis' ? femalePelvisIcons[key] : undefined) ?? brainIcons[key];
+  const [color,drawing] = (area==='knee' ? kneeIcons[key] : area==='orbits' ? orbitsIcons[key] : area==='wrist' ? wristIcons[key] : area==='shoulder' ? shoulderIcons[key] : area==='male-pelvis' ? malePelvisIcons[key] : area==='female-pelvis' ? femalePelvisIcons[key] : undefined) ?? brainIcons[key];
   return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="12" fill="#101d2b"/><g color="'+color+'" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</g></svg>');
 }
 const temporalBoneGroups = [
@@ -186,25 +186,47 @@ const footGroups = [
   ]},
 ];
 const kneeGroups = [
-  ...['knee-mri.html', 'knee.html', 'knee.html#rampClassification335', 'knee.html#zipKnee'].map(url => ({direct: true, urls: [url]})),
-  {title: 'Связки колена', description: 'Крестообразные и коллатеральные связки, норма и после пластики', urls: [
-    'cruciate-ligaments.html', 'collateral-ligaments.html', 'ligaments.html', 'acl-postop.html',
-  ]},
-  {direct: true, urls: ['patella-atlas.html']},
-  {title: 'Хрящ и субхондральная кость', description: 'Хрящевые дефекты и субхондральные переломы', urls: [
-    'cartilage.html', 'knee-sif.html',
-  ]},
-  {title: 'Другие задачи', description: 'Сумки, нервы, кости и воспаление', urls: [
-    'knee-bursae.html', 'knee-3d.html?set=vascular', 'bone-marrow.html?from=knee',
-    'bone-lesions.html?from=knee', 'knee-nerves.html', 'knee-arthritis.html',
-  ]},
+  ...['knee-3d.html?set=vascular','knee-mri.html','knee.html','knee.html#rampClassification335','knee.html#zipKnee'].map(url=>({direct:true,urls:[url]})),
+  {icon:'lig',title:'Связки колена',description:'Крестообразные, коллатеральные, норма и пластика',urls:[
+    'cruciate-ligaments.html','collateral-ligaments.html','ligaments.html','acl-postop.html']},
+  {direct:true,urls:['patella-atlas.html']},
+  {icon:'joint',title:'Хрящ и субхондральная кость',description:'Дефекты хряща и субхондральные переломы',urls:['cartilage.html','knee-sif.html']},
+  {direct:true,urls:['knee-bursae.html']},
+  {icon:'bone',title:'Костный мозг и очаги',description:'Изменения сигнала и образования костей',urls:['bone-marrow.html?from=knee','bone-lesions.html?from=knee']},
+  {direct:true,urls:['knee-nerves.html']},
+  {direct:true,urls:['knee-arthritis.html']},
 ];
+const kneePaths = {
+ 'knee-header':'M18 7v9q-12 14 4 9q16 5 6-10V7M13 30h20l-5 5v6M19 41v-6z',
+ lig:'M12 9l21 30M19 9l20 28M35 9L12 39M29 9L7 37',
+ joint:'M12 10q-4 17 12 12q16 5 12-12M10 28q14-4 28 0M11 33h26',
+ bone:'M12 8a5 5 0 1 0-4 9l22 21a5 5 0 1 0 9-5a5 5 0 0 0-6-8L19 11a5 5 0 0 0-7-3Z',
+ 'knee-3d.html?set=vascular':'M24 7L7 16v16l17 9 17-9V16ZM7 16l17 9 17-9M24 25v16',
+ 'knee-mri.html':'M8 16V8h8M32 8h8v8M40 32v8h-8M16 40H8v-8M14 24a10 10 0 1 0 20 0a10 10 0 1 0-20 0',
+ 'knee.html':'M20 9C-1 9 1 40 20 39Q8 24 20 9ZM28 9C49 9 47 40 28 39Q40 24 28 9Z',
+ 'knee.html#rampClassification335':'M8 31L31 17v14ZM37 10v28M21 11l9 1-3-5',
+ 'knee.html#zipKnee':'M8 30L36 12v18ZM14 26l17-4M36 17l6-8',
+ 'cruciate-ligaments.html':'M12 10l24 28M36 10L12 38M8 9h32M8 39h32',
+ 'collateral-ligaments.html':'M10 9v30M38 9v30M16 13v8h16v-8M16 35v-8h16v8',
+ 'ligaments.html':'M11 37L24 9l13 28M17 37L30 9',
+ 'acl-postop.html':'M11 37L36 10M8 31l9 9M30 7l10 9M16 25l7 7M24 17l7 7',
+ 'patella-atlas.html':'M13 15Q24 4 35 15Q37 33 24 40Q11 33 13 15ZM24 15v17',
+ 'cartilage.html':'M8 17Q24 26 40 17M8 23l10 3 4 8 5-7 13-4',
+ 'knee-sif.html':'M8 14h32M11 23q13-8 26 0M14 29l8-2 4 6 8-4',
+ 'knee-bursae.html':'M24 7Q0 37 24 40Q48 37 24 7ZM17 28q0 6 6 6',
+ 'bone-marrow.html?from=knee':'M15 8v32M33 8v32M20 12l8 8-8 8 8 8M28 12l-8 8 8 8-8 8',
+ 'bone-lesions.html?from=knee':'M14 8v32M34 8v32M19 24a5 6 0 1 0 10 0a5 6 0 1 0-10 0',
+ 'knee-nerves.html':'M22 7v17l-9 13M27 7v19l9 11M24 30v11M27 20l10-8',
+ 'knee-arthritis.html':'M9 19h30M9 29h30M20 9l4 4 4-4M20 39l4-4 4 4M8 24h6M34 24h6'
+};
+const kneeIcons=Object.fromEntries(Object.entries(kneePaths).map(([key,path],i)=>[key,[key==='knee-nerves.html'?'#ffda72':['#70d6ca','#92bcff','#f4ac87','#c6abff'][i%4],'<path d="'+path+'"/>']]));
+const kneeSectionIcons=new Map(kneeGroups.flatMap(g=>g.urls.map(url=>[url,url])));
 const groupedMenu = area === 'orbits' ? orbitsGroups : area === 'brain' ? brainGroups : area === 'wrist' ? wristGroups : area === 'shoulder' ? shoulderGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : area === 'knee' ? kneeGroups : null;
 const groupedItems = r ? [...new Map([...r.items, ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()].filter(item => area!=='shoulder' || item.url!=='shoulder-visibility.html') : [];
-const illustratedMenu = ['brain','shoulder','male-pelvis','female-pelvis','wrist','orbits'].includes(area);
+const illustratedMenu = ['brain','shoulder','male-pelvis','female-pelvis','wrist','orbits','knee'].includes(area);
 const menuStateKey = 'mriatlas-'+area+'-menu-v1';
 const menuIcon = key => brainIcon(key);
-const menuSectionIcons = area==='orbits' ? orbitsSectionIcons : area==='wrist' ? wristSectionIcons : area==='shoulder' ? shoulderSectionIcons : area==='male-pelvis' ? malePelvisSectionIcons : area==='female-pelvis' ? femalePelvisSectionIcons : sectionMenuIcons;
+const menuSectionIcons = area==='knee' ? kneeSectionIcons : area==='orbits' ? orbitsSectionIcons : area==='wrist' ? wristSectionIcons : area==='shoulder' ? shoulderSectionIcons : area==='male-pelvis' ? malePelvisSectionIcons : area==='female-pelvis' ? femalePelvisSectionIcons : sectionMenuIcons;
 const openGroups = new Set();
 if(illustratedMenu) try {
   const saved=JSON.parse(sessionStorage.getItem(menuStateKey)||'{}');
@@ -253,7 +275,7 @@ function renderGroupedMenu() {
   const groupMatches = new Set(matchingGroups.flatMap(g=>g.urls));
   const results = groupedItems.filter(item => matches(item, term) || groupMatches.has(item.url));
   const byUrl = new Map(results.map(item => [item.url, item]));
-  if (illustratedMenu) document.querySelector('#regionDescription').textContent = ['male-pelvis','female-pelvis'].includes(area) ? 'МР-анатомия, лимфоузлы и клиническая диагностика' : 'МР-анатомия, диагностический навигатор и клинические модули';
+  if (illustratedMenu) document.querySelector('#regionDescription').textContent = area==='knee' ? '3D-ракурсы, МР-анатомия и клинические разборы' : ['male-pelvis','female-pelvis'].includes(area) ? 'МР-анатомия, лимфоузлы и клиническая диагностика' : 'МР-анатомия, диагностический навигатор и клинические модули';
   document.querySelector('#crumb').hidden = true;
   search.placeholder = 'Найти тему в разделе';
   count.textContent = term ? String(results.length) : '';
