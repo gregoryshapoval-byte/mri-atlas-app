@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+html{color-scheme:dark;background:#10171f;color:#e5edf5;font:16px/1.48 system-ui,sans-serif}
+body{max-width:680px;margin:auto;padding:env(safe-area-inset-top) 12px 40px}
+a,summary,h3,.meta{color:#82ddcd}
+header,.steps,.controls{display:flex;align-items:center;gap:6px}
+header{justify-content:space-between;font-size:14px;min-height:44px}
+header a{text-decoration:none;padding:10px 0}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font-size:clamp(18px,5.3vw,24px)}
+h2{font-size:18px}
+h3{font-size:15px;margin-top:14px}
+label,small,.context{font-size:13px;color:#b1c6d6}
+button,select{font:inherit;font-size:14px;cursor:pointer;background:#1a2937;color:inherit;border:1px solid #365064;border-radius:10px;min-width:44px;min-height:44px;padding:4px 8px}
+select{display:block;width:100%;font-size:15px;min-width:0}
+.steps{margin:6px 0}
+.steps button,#plus,#minus{font-size:21px}
+.controls{margin:6px 0}
+#fit,#compare{flex:1;padding:3px}
+#fit,#fit2,button[aria-pressed=true]{color:#87ead6;background:#153439;border-color:#32665f}
+#screen,#second{background:#020405;position:relative;overflow:hidden;height:clamp(230px,42svh,440px);border-radius:12px;touch-action:pan-y pinch-zoom}
+#screen.zoom,#second.zoom{touch-action:pinch-zoom;cursor:grab}
+#crop,#crop2{position:absolute;overflow:hidden}
+img{position:absolute;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#error{position:absolute;inset:40% 0;text-align:center}
+.meta{font-size:13px;font-weight:600}
+#pair{border-left:2px solid #6db8cd;padding-left:9px}
+#second,#fit2{margin:6px 0}
+.box{padding:14px;margin-top:10px;border:1px solid #304352;background:#17232e;border-radius:14px}
+.box p:last-child{margin-bottom:0}
+#diagram svg{width:100%;max-height:160px;display:block;margin-bottom:8px}
+#legend{color:#c3d6e0;font-size:14px}
+summary{cursor:pointer}
+li{margin:9px 0}
+ul{padding-left:18px}
+@media(max-width:350px){.controls{gap:4px}.controls button{font-size:13px}select{font-size:14px}}
+@media(orientation:landscape) and (max-height:540px){#screen,#second{height:65svh}}

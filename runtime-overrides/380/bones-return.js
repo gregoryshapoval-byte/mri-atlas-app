@@ -20,3 +20,9 @@ if (params.get('tab252') === 'management' && document.getElementById('b282refere
   document.getElementById('tab-management').click();
   document.getElementById('management').scrollIntoView();
 }
+
+const normal = document.getElementById('normalMarrow');
+if (normal && (from || sex)) {
+  const area = new URL(back.href).searchParams.get('area');
+  normal.href = 'bone-normal.html?from='+encodeURIComponent(area);
+}

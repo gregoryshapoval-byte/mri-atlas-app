@@ -2405,6 +2405,15 @@ export const regions=[
     "homeModality": "МРТ",
     "items": [
       {
+        "title": "Нормальный костный мозг",
+        "description": "Возраст, локализация и варианты нормы",
+        "url": "bone-normal.html",
+        "icon": "normal",
+        "thumb": "menu-thumbs/bone-marrow.svg",
+        "type": "норма возрастная конверсия бедро таз стопа позвонки позвоночник дети взрослые",
+        "contentKind": "reference"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк, реконверсия и замещение",
         "url": "bone-marrow.html?from=bones",

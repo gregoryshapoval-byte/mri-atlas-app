@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10171f">
+<title>Нормальный костный мозг · MRIAtlas</title>
+<link rel="stylesheet" href="bone-normal.css">
+</head>
+<body>
+<header><a id="origin" href="region.html?area=bones">‹ Кости и костный мозг</a><a href="index.html">Главная</a></header>
+<main>
+<h1>Нормальный костный мозг</h1>
+<label for="topic">Возраст и локализация</label>
+<select id="topic"></select>
+<div class="steps">
+<button id="prev" aria-label="Предыдущий кадр">‹</button>
+<select id="frame" aria-label="Выбрать кадр"></select>
+<button id="next" aria-label="Следующий кадр">›</button>
+</div>
+<section aria-label="Просмотр МРТ">
+<div id="screen"><div id="crop"><img id="scan" alt=""></div><span id="error" hidden>Снимок недоступен</span></div>
+<div class="controls">
+<button id="fit">Весь кадр</button>
+<button id="minus" aria-label="Уменьшить">−</button>
+<button id="plus" aria-label="Увеличить">+</button>
+<button id="compare" aria-pressed="false">Сравнить</button>
+</div>
+<p class="meta" id="series" aria-live="polite"></p>
+<p id="note"></p>
+<aside id="pair" hidden>
+<label for="other">Второй кадр</label><select id="other"></select>
+<div id="second"><div id="crop2"><img id="scan2" alt=""></div></div>
+<button id="fit2">Весь кадр</button>
+<p id="note2"></p>
+</aside>
+<p id="context" class="context"></p>
+</section>
+<section class="box">
+<h2>Схема распределения</h2>
+<div id="diagram"></div>
+<p id="legend"></p>
+</section>
+<section class="box">
+<h2>Что сопоставить</h2>
+<p id="pattern"></p>
+<h3>Когда усомниться в норме</h3><p id="pitfall"></p>
+</section>
+<section class="box">
+<h2>Условный пример протокола</h2>
+<small>Учебная формулировка для полной серии. К показанному пациенту не относится.</small>
+<h3>Описание</h3><p id="description"></p>
+<h3>Заключение</h3><p id="conclusion"></p>
+</section>
+<section class="box">
+<h2>GE SIGNA Voyager · 1,5 Т</h2>
+<p id="limit"></p>
+<p>Начните с Т1 без подавления жира. Сопоставьте с STIR или Т2 с подавлением жира на том же уровне. Сравнивайте ткани в пределах одной серии. Яркость разных снимков зависит от окна и катушки.</p>
+<small>Практические ориентиры для чтения. Аппарат и поле опубликованных примеров могут отличаться. На конкретном томографе раздел не испытывался.</small>
+</section>
+<details class="box"><summary>Источники и права на снимки</summary>
+<p id="credit"></p>
+<p>Авторы исходных рисунков сохранили свои права. Панели показаны отдельно, с русскими пояснениями и программным увеличением. Масштаб не меняет исходные данные. Оригинальные метки принадлежат авторам.</p>
+<p>В разделе есть изображения только для некоммерческого использования. Права на изображения не распространяются автоматически на другие материалы атласа.</p>
+<h3>Исследования</h3>
+<ul>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/8192007/">Waitches и соавт. · бедро у 81 ребёнка</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/27349473/">Kapoor и соавт. · Т1 поясничных позвонков и дисков, 297 исследований</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/2399343/">Ricci и соавт. · возраст и распределение, 420 исследований</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/10424334/">Pal и соавт. · стопы у детей с болью и без боли</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/16770670/">Локализация участков высокого Т2-сигнала в стопе у детей</a></li>
+<li><a href="https://doi.org/10.1148/radiol.242371">МР-последовательности для оценки костного мозга</a></li>
+</ul>
+</details>
+</main>
+<script type="module" src="bone-normal.js"></script>
+</body></html>

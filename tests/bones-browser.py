@@ -32,6 +32,8 @@ def visit_routes(page, base):
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), url
             if name == 'lesions':
                 assert page.locator('#marrowLink').get_attribute('href') == 'bone-marrow.html?' + origin
+            else:
+                assert page.locator('#normalMarrow').get_attribute('href') == 'bone-normal.html?from=' + area
             if area == 'knee':
                 assert page.locator('#photos272').count() == 1
             page.locator(back).click()
@@ -88,7 +90,12 @@ def visit_bones(page, base):
     assert page.locator('#heading').inner_text() == area
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     targets = page.locator('#cards a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
-    assert len(set(targets)) == len(targets) == 41
+    assert len(set(targets)) == len(targets) == 42
+    assert targets.pop(0) == 'bone-normal.html'
+    page.locator('#cards a[href="bone-normal.html"]').click()
+    page.wait_for_url(base + 'bone-normal.html**')
+    page.locator('#origin').click()
+    page.wait_for_url(base + menu)
     for target, selector in zip(targets[:4], ['#featureTitle', '#b282quick', '#b282photos', '#management']):
         page.locator(f'#cards a[href="{target}"]').click()
         page.wait_for_url(base + target)
@@ -150,7 +157,68 @@ def visit_bones(page, base):
         page.locator('#marrowLink').click()
         page.locator('#backRegion').click()
         page.wait_for_url(base + 'region.html?area=male-pelvis')
-    print(page.viewport_size, 'PASS: 41 menu links, search state, presacral return')
+    print(page.viewport_size, 'PASS: 42 menu links, search state, presacral return')
+
+
+def visit_normal(page, base):
+    page.goto(base + 'index.html')
+    page.locator('#areaSearch').fill('костный мозг стопы у детей')
+    page.locator('#searchArea252').select_option('Кости и костный мозг')
+    page.locator('.searchCard252 a[href*="bone-normal.html#foot"]').first.click()
+    page.wait_for_url(base + 'bone-normal.html#foot/16a')
+    page.locator('#prev').click()
+    page.reload()
+    assert page.locator('#frame').input_value() == '16b'
+    page.locator('#next').click()
+    page.wait_for_url(base + 'bone-normal.html#foot/16a')
+    page.locator('#compare').click()
+    page.evaluate("""async () => {
+      const byId = id => document.getElementById(id);
+      const choose = (id, value) => {
+        byId(id).value=value;
+        byId(id).dispatchEvent(new Event('change'));
+      };
+      const sizes = {femur:4, 'child-spine':4, pelvis:2, foot:2, hip:2, spine:4};
+      for (const [topic,n] of Object.entries(sizes)) {
+        choose('topic',topic);
+        if (byId('frame').length!==n || !byId('diagram').querySelector('svg') ||
+            byId('credit').querySelectorAll('a[href^="https://"]').length!==2) throw Error(topic);
+        for (const id of ['legend','pattern','pitfall','description','conclusion','limit']) {
+          if (!byId(id).textContent.trim()) throw Error(topic+' '+id);
+        }
+        for (const option of byId('frame').options) {
+          choose('frame',option.value);
+          await Promise.all(['scan','scan2'].map(id=>byId(id).decode()));
+          if (byId('other').value===option.value || location.hash!=='#'+topic+'/'+option.value ||
+              !byId('note').textContent || !byId('note2').textContent) throw Error(location.hash);
+          for (const [host,crop,fit] of [['screen','crop','fit'],['second','crop2','fit2']]) {
+            const box = byId(host).getBoundingClientRect();
+            const w = byId(crop).getBoundingClientRect().width;
+            byId(fit).click();
+            const panel = byId(crop).getBoundingClientRect();
+            if (!(panel.width>0 && panel.width<w && panel.left>=box.left-1 &&
+                  panel.top>=box.top-1 && panel.bottom<=box.bottom+1 && panel.right<=box.right+1))
+              throw Error(location.hash+' '+crop);
+            byId(fit).click();
+          }
+          if (document.documentElement.scrollWidth>innerWidth) throw Error(location.hash);
+        }
+      }
+      const w=byId('crop').offsetWidth;
+      byId('plus').click();
+      if (byId('crop').offsetWidth<=w) throw Error('zoom');
+      byId('minus').click();
+      if (byId('crop').offsetWidth!==w) throw Error('reset');
+    }""")
+    page.locator('#compare').click()
+    assert page.locator('#pair').is_hidden()
+    for area in regions:
+        page.goto(base + 'bone-normal.html?from=' + area + '#spine')
+        assert page.locator('#origin').get_attribute('href') == 'region.html?area=' + area, area
+        if area == 'female-pelvis':
+            page.locator('#origin').click()
+            page.wait_for_url(base + 'region.html?area=' + area)
+    print(page.viewport_size, 'PASS: 6 normal groups, 18 panels, fit, compare, search, return')
 
 
 ThreadingHTTPServer.request_queue_size = 64
@@ -164,6 +232,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(root))
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
+        visit_normal(page, base)
         visit_bones(page, base)
         visit_routes(page, base)
         gallery(page, base)
