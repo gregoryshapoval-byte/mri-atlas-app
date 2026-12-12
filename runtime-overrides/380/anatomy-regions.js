@@ -2468,6 +2468,15 @@ export const regions=[
         "contentKind": "reference"
       },
       {
+        "title": "Остеомиелит и его имитаторы",
+        "description": "Путь инфекции, абсцесс Броди, остеоид-остеома и саркома Юинга",
+        "url": "bone-infection.html",
+        "icon": "infectionMarrow",
+        "thumb": "menu-thumbs/bone-marrow.svg",
+        "type": "остеомиелит свищ секвестр язва абсцесс Броди полутень остеоид-остеома саркома Юинга",
+        "contentKind": "reference"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк, реконверсия и замещение",
         "url": "bone-marrow.html?from=bones",

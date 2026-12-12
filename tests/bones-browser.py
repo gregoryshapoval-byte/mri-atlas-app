@@ -30,6 +30,8 @@ def visit_routes(page, base):
             page.wait_for_url(base + url)
             assert page.locator(back).get_attribute('href') == menu, area
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), url
+            suffix = '#brodie' if name == 'lesions' else ''
+            assert page.locator('#infectionMarrow').get_attribute('href') == 'bone-infection.html?from=' + area + suffix
             if name == 'lesions':
                 assert page.locator('#marrowLink').get_attribute('href') == 'bone-marrow.html?' + origin
             else:
@@ -96,7 +98,7 @@ def visit_bones(page, base):
     assert page.locator('#heading').inner_text() == area
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     targets = page.locator('#cards a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
-    assert len(set(targets)) == len(targets) == 48
+    assert len(set(targets)) == len(targets) == 49
     assert targets.pop(0) == 'bone-normal.html'
     page.locator('#cards a[href="bone-normal.html"]').click()
     page.wait_for_url(base + 'bone-normal.html**')
@@ -130,6 +132,11 @@ def visit_bones(page, base):
     assert targets.pop(0) == 'bone-patterns.html'
     page.locator('#cards a[href="bone-patterns.html"]').click()
     page.wait_for_url(base + 'bone-patterns.html#oa/28b')
+    page.locator('#origin').click()
+    page.wait_for_url(base + menu)
+    assert targets.pop(0) == 'bone-infection.html'
+    page.locator('#cards a[href="bone-infection.html"]').click()
+    page.wait_for_url(base + 'bone-infection.html#acute/4a')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
     for target, selector in zip(targets[:4], ['#featureTitle', '#b282quick', '#b282photos', '#management']):
@@ -193,7 +200,7 @@ def visit_bones(page, base):
         page.locator('#marrowLink').click()
         page.locator('#backRegion').click()
         page.wait_for_url(base + 'region.html?area=male-pelvis')
-    print(page.viewport_size, 'PASS: 48 menu links, search state, presacral return')
+    print(page.viewport_size, 'PASS: 49 menu links, search state, presacral return')
 
 
 def check_panels(page, sizes):
@@ -238,6 +245,70 @@ def check_panels(page, sizes):
     }""", sizes)
     page.locator('#compare').click()
     assert page.locator('#pair').is_hidden()
+
+
+def visit_infection(page, base):
+    page.goto(base + 'index.html')
+    page.locator('#areaSearch').fill('абсцесс броди и признак полутени')
+    page.locator('#searchArea252').select_option('Кости и костный мозг')
+    page.locator('.searchCard252 a[href*="bone-infection.html#brodie"]').first.click()
+    page.wait_for_url(base + 'bone-infection.html#brodie/3a')
+    page.locator('#next').click()
+    page.reload()
+    assert page.locator('#frame').input_value() == '3b'
+    sizes = {'acute':4, 'heel':2, 'early':2, 'tract':3, 'sequestrum':3,
+             'cavity':3, 'brodie':3, 'nidus':8, 'ewing':9}
+    check_panels(page, sizes)
+    page.locator('#compare').click()
+    for topic, pairs in {
+        'acute': [('4a','4b'), ('4c','4d')],
+        'nidus': [('8f','8b'), ('8e','8a'), ('8g','8c'), ('8h','8d')],
+        'ewing': [('4a','1a'), ('4b','1b'), ('4c','1c'), ('4e','1d')]
+    }.items():
+        page.locator('#topic').select_option(topic)
+        for left, right in pairs:
+            for a,b in [(left,right),(right,left)]:
+                page.locator('#frame').select_option(a)
+                assert page.locator('#other').input_value() == b, (topic,a,b)
+                if topic != 'acute':
+                    expected = {'nidus': ('абсцесс','остеоид-остеом'), 'ewing': ('остеомиелит','сарком')}
+                    assert expected[topic][a == right] in page.locator('#conclusion').text_content()
+    page.locator('#compare').click()
+    for topic in sizes:
+        page.locator('#topic').select_option(topic)
+        version = '2.5' if topic == 'brodie' else '4.0'
+        assert page.locator('#credit a').last.get_attribute('href') == 'https://creativecommons.org/licenses/by/'+version+'/'
+        for frame in (['4e','1d'] if topic == 'ewing' else [None]):
+            if frame:
+                page.locator('#frame').select_option(frame)
+            original = page.locator('#original')
+            assert not original.evaluate('d=>d.open')
+            original.locator('summary').click()
+            original.locator('img').evaluate('img=>img.decode()')
+            url = original.locator('img').get_attribute('src')
+            assert url == page.locator('#scan').get_attribute('src')
+            if frame:
+                assert url == 'marrow-infection/kasalak-' + frame[0] + '.jpg'
+            if topic == 'brodie':
+                assert url == 'bone282/brodie-fig3-original.jpg'
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    for area in regions:
+        page.goto(base + 'bone-infection.html?from=' + area + '#nidus/8g')
+        assert page.locator('#frame').input_value() == '8g'
+        page.locator('#scan').evaluate('img=>img.decode()')
+        page.locator('#origin').click()
+        page.wait_for_url(base + 'region.html?area=' + area)
+    for url, area, topic in [('bone-marrow.html?focus252=infection&tab252=features&from=foot','foot','acute'),
+                             ('bone-lesions.html?from=pelvis&pelvisOrigin=female','female-pelvis','brodie')]:
+        page.goto(base + url)
+        if topic == 'acute':
+            assert page.locator('[data-feature="infection"]').get_attribute('aria-pressed') == 'true'
+        page.locator('#infectionMarrow').click()
+        page.locator('#scan').evaluate('img=>img.decode()')
+        assert page.locator('#topic').input_value() == topic
+        page.locator('#origin').click()
+        page.wait_for_url(base + 'region.html?area=' + area)
+    print(page.viewport_size, 'PASS: 9 infection groups, 35 MRI + 2 CT, paired mimics, originals, licenses, search, return')
 
 
 def visit_patterns(page, base):
@@ -539,6 +610,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(root))
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
+        visit_infection(page, base)
         visit_patterns(page, base)
         visit_subchondral(page, base)
         visit_fractures(page, base)

@@ -103,11 +103,11 @@ export function mountMarrow({groups,sources,src,schematic}) {
     }
     if(group.frames.some(f=>f[0]===start))$('frame').value=start;
     for(const key of ['pattern','pitfall','description','conclusion','legend','context','limit'])$(key).textContent=group[key];
-    const [authors,doi,license]=sources[group.source];
+    const [authors,doi,license,version='4.0']=sources[group.source];
     const paper=document.createElement('a'), rights=document.createElement('a');
     paper.textContent=authors;paper.href='https://doi.org/'+doi;
-    rights.href='https://creativecommons.org/licenses/'+license+'/4.0/';
-    rights.textContent='CC '+license.toUpperCase()+' 4.0';
+    rights.href='https://creativecommons.org/licenses/'+license+'/'+version+'/';
+    rights.textContent='CC '+license.toUpperCase()+' '+version;
     $('credit').replaceChildren(paper,' · ',rights);
     draw();
   }

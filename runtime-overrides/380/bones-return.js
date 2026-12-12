@@ -21,6 +21,13 @@ if (params.get('tab252') === 'management' && document.getElementById('b282refere
   document.getElementById('management').scrollIntoView();
 }
 
+const infection = document.getElementById('infectionMarrow');
+if (infection && (from || sex)) {
+  const url = new URL(infection.href);
+  url.searchParams.set('from', new URL(back.href).searchParams.get('area'));
+  infection.href = 'bone-infection.html'+url.search+url.hash;
+}
+
 const normal = document.getElementById('normalMarrow');
 if (normal && (from || sex)) {
   const area = new URL(back.href).searchParams.get('area');

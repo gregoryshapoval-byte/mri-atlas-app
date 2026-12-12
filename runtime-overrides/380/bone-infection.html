@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10171f">
+<title>Остеомиелит и его имитаторы · MRIAtlas</title>
+<link rel="stylesheet" href="bone-normal.css">
+</head>
+<body>
+<header><a id="origin" href="region.html?area=bones">‹ Кости и костный мозг</a><a href="index.html">Главная</a></header>
+<main>
+<h1>Остеомиелит и его имитаторы</h1>
+<label for="topic">Инфекция, осложнения и сходные опухоли</label>
+<select id="topic"></select>
+<div class="steps">
+<button id="prev" aria-label="Предыдущий кадр">‹</button>
+<select id="frame" aria-label="Выбрать кадр"></select>
+<button id="next" aria-label="Следующий кадр">›</button>
+</div>
+<section aria-label="МРТ и КТ">
+<div id="screen"><div id="crop"><img id="scan" alt=""></div><span id="error" hidden>Снимок недоступен</span></div>
+<div class="controls">
+<button id="fit">Весь кадр</button>
+<button id="minus" aria-label="Уменьшить">−</button>
+<button id="plus" aria-label="Увеличить">+</button>
+<button id="compare" aria-pressed="false">Сравнить</button>
+</div>
+<p class="meta" id="series" aria-live="polite"></p>
+<p id="note"></p>
+<aside id="pair" hidden>
+<label for="other">Второй кадр</label><select id="other"></select>
+<div id="second"><div id="crop2"><img id="scan2" alt=""></div></div>
+<button id="fit2">Весь кадр</button>
+<p id="note2"></p>
+</aside>
+<p id="context" class="context"></p>
+<details id="original" hidden><summary>Рисунок целиком с исходными метками</summary>
+<img alt="Все панели публикации" style="position:static;width:100%;margin-top:8px"></details>
+</section>
+<section class="box">
+<h2>Как читать снимки</h2>
+<div id="diagram"></div>
+<p id="legend"></p>
+</section>
+<section class="box">
+<h2>Что сопоставить</h2>
+<p id="pattern"></p>
+<h3>Что может изменить вывод</h3><p id="pitfall"></p>
+</section>
+<details class="box"><summary>Что указать при подозрении на инфекцию</summary>
+<h3>Откуда и куда распространяется процесс</h3>
+<p>Назовите кость, отдел и протяжённость изменений по длинной оси. Отдельно укажите границы замещения жира на Т1 и более распространённого отёка. Проследите путь от язвы или свища. У ребёнка оцените зону роста, эпифиз и соседний сустав.</p>
+<h3>Есть ли полость или нежизнеспособные ткани</h3>
+<p>Укажите три размера полости по исходным снимкам, её отношение к кортикальному слою, фасциям, суставу и сосудисто-нервным структурам. Отметьте участки без усиления и ограничения исследования. По одному размеру нельзя решить вопрос о дренировании.</p>
+<h3>Когда сообщить сразу</h3>
+<p>При глубоком абсцессе, подозрении на вовлечение сустава или быстро распространяющуюся инфекцию оперативно свяжитесь с лечащей командой. При вероятной саркоме направьте пациента в профильный центр до биопсии. Если возможны обе причины, обсудите с командой и морфологическое, и микробиологическое исследование.</p>
+</details>
+<section class="box">
+<h2>Условный пример протокола</h2>
+<small>Учебная формулировка для полной серии. К показанному пациенту не относится.</small>
+<h3>Описание</h3><p id="description"></p>
+<h3>Заключение</h3><p id="conclusion"></p>
+</section>
+<section class="box">
+<h2>GE SIGNA Voyager · 1,5 Т</h2>
+<p id="limit"></p>
+<p>Сопоставьте Т1 без подавления жира с серией, чувствительной к жидкости. Проверьте однородность подавления жира. Оцените очаг в двух плоскостях. Если контрастирование показано, сопоставьте Т1 с подавлением жира до и после введения препарата в одинаковой геометрии.</p>
+<small>Ориентиры для адаптации протокола. Поле и параметры публикаций могут отличаться. На данном аппарате примеры не проверялись.</small>
+</section>
+<details class="box"><summary>Источники и права на снимки</summary>
+<p id="credit"></p>
+<p>«Весь кадр» показывает полную панель. Прицельный режим меняет только масштаб и положение на экране. Авторские метки сохранены. Русские пояснения и схемы подготовлены для атласа.</p>
+<h3>Исследования и рекомендации</h3>
+<ul>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/34145466/">SSR · терминология инфекций на МРТ</a></li>
+<li><a href="https://www.idsociety.org/practice-guideline/bone-and-joint-infections---osteomyelitis/">PIDS/IDSA · острый гематогенный остеомиелит у детей</a></li>
+<li><a href="https://www.idsociety.org/practice-guideline/diabetic-foot-infections/">IWGDF/IDSA · инфекция диабетической стопы</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/37123500/">Tiegs-Heiden и соавт. · тип сигнала Т1 и исходы</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/9744584/">Морфологическая основа полутени</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/17340164/">McGuinness и соавт. · точность признака полутени</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/8134575/">Assoun и соавт. · выявление нидуса на КТ и МРТ</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/26295653/">McCarville и соавт. · саркома Юинга и инфекция</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/29742917/">Kasalak и соавт. · расхождения между наблюдателями</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11723950/">Саркомы костей · направление и планирование биопсии</a></li>
+</ul>
+</details>
+</main>
+<script type="module" src="bone-infection.js"></script>
+</body></html>
