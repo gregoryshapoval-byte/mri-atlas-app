@@ -32,7 +32,7 @@ await page.route('**/*', async route => {
 const go = path => page.goto(web + path);
  for(const width of [320,390]){
  await page.setViewportSize({width,height:820});
- for(const [path,count,total,archive] of [['knee-bursae.html',9,14,12]]){
+ for(const [path,count,total,archive] of [['knee-bursae.html',9,14,12],['knee-arthritis.html',6,5,5],['knee-nerves.html',5,6,6],['bone-lesions.html?from=knee',7,17,5]]){
  await go(path);
  const root=page.locator('#clinicalPair');
  await root.locator('#kpNorm').waitFor();
@@ -63,6 +63,7 @@ const go = path => page.goto(web + path);
  if(width===320)await root.screenshot({path:'/tmp/'+path.split('.')[0]+'11.png'});
  console.log('PASS',width,path,panels);
  }}
+ await go("bone-lesions.html?from=foot");assert.equal(await page.locator("#clinicalPair").count(),0);
  assert.deepEqual(errors,[]);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
