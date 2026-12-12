@@ -2423,6 +2423,15 @@ export const regions=[
         "contentKind": "reference"
       },
       {
+        "title": "Диффузные изменения костного мозга",
+        "description": "Фоновый сигнал, неоднородность и признаки замещения",
+        "url": "bone-diffuse.html",
+        "icon": "diffuseMarrow",
+        "thumb": "menu-thumbs/bone-marrow.svg",
+        "type": "диффузное изменение сигнала неоднородный костный мозг соль и перец инфильтрация анемия химический сдвиг",
+        "contentKind": "reference"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк, реконверсия и замещение",
         "url": "bone-marrow.html?from=bones",

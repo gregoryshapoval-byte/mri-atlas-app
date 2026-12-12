@@ -33,6 +33,7 @@ def visit_routes(page, base):
             if name == 'lesions':
                 assert page.locator('#marrowLink').get_attribute('href') == 'bone-marrow.html?' + origin
             else:
+                assert page.locator('#diffuseMarrow').get_attribute('href') == 'bone-diffuse.html?from=' + area
                 assert page.locator('#redMarrow').get_attribute('href') == 'bone-red.html?from=' + area
                 assert page.locator('#normalMarrow').get_attribute('href') == 'bone-normal.html?from=' + area
             if area == 'knee':
@@ -91,7 +92,7 @@ def visit_bones(page, base):
     assert page.locator('#heading').inner_text() == area
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     targets = page.locator('#cards a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
-    assert len(set(targets)) == len(targets) == 43
+    assert len(set(targets)) == len(targets) == 44
     assert targets.pop(0) == 'bone-normal.html'
     page.locator('#cards a[href="bone-normal.html"]').click()
     page.wait_for_url(base + 'bone-normal.html**')
@@ -100,6 +101,11 @@ def visit_bones(page, base):
     assert targets.pop(0) == 'bone-red.html'
     page.locator('#cards a[href="bone-red.html"]').click()
     page.wait_for_url(base + 'bone-red.html#residual/1a')
+    page.locator('#origin').click()
+    page.wait_for_url(base + menu)
+    assert targets.pop(0) == 'bone-diffuse.html'
+    page.locator('#cards a[href="bone-diffuse.html"]').click()
+    page.wait_for_url(base + 'bone-diffuse.html#patterns/1a')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
     for target, selector in zip(targets[:4], ['#featureTitle', '#b282quick', '#b282photos', '#management']):
@@ -163,7 +169,7 @@ def visit_bones(page, base):
         page.locator('#marrowLink').click()
         page.locator('#backRegion').click()
         page.wait_for_url(base + 'region.html?area=male-pelvis')
-    print(page.viewport_size, 'PASS: 43 menu links, search state, presacral return')
+    print(page.viewport_size, 'PASS: 44 menu links, search state, presacral return')
 
 
 def check_panels(page, sizes):
@@ -208,6 +214,42 @@ def check_panels(page, sizes):
     }""", sizes)
     page.locator('#compare').click()
     assert page.locator('#pair').is_hidden()
+
+
+def visit_diffuse(page, base):
+    page.goto(base + 'index.html')
+    page.locator('#areaSearch').fill('соль и перец')
+    page.locator('#searchArea252').select_option('Кости и костный мозг')
+    page.locator('.searchCard252 a[href*="bone-diffuse.html#patterns"]').first.click()
+    page.wait_for_url(base + 'bone-diffuse.html#patterns/1a')
+    page.locator('#prev').click()
+    page.reload()
+    assert page.locator('#frame').input_value() == '1h'
+    sizes = {'patterns':8, 'fat':2, 'baseline':4, 'anemia':3, 'replacement':4, 'dark':4, 'limits':4}
+    check_panels(page, sizes)
+    for topic in sizes:
+        page.locator('#topic').select_option(topic)
+        original = page.locator('#original')
+        original.locator('summary').click()
+        page.wait_for_function("document.querySelector('#original img').naturalWidth>0")
+        assert original.locator('img').get_attribute('src') == page.locator('#scan').get_attribute('src')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    for topic, ip, op in [('baseline','4d','4c'), ('anemia','3c','3b'), ('replacement','2d','2c')]:
+        page.locator('#topic').select_option(topic)
+        page.locator('#frame').select_option(ip)
+        assert page.locator('#other').input_value() == op
+        page.locator('#frame').select_option(op)
+        assert page.locator('#other').input_value() == ip
+    for area in regions:
+        page.goto(base + 'bone-diffuse.html?from=' + area + '#replacement/2b')
+        assert page.locator('#origin').get_attribute('href') == 'region.html?area=' + area, area
+        assert page.locator('#frame').input_value() == '2b'
+    page.goto(base + 'bone-marrow.html?focus252=diffuse&tab252=features&from=pelvis&pelvisOrigin=female')
+    assert 'Диффузная' in page.locator('#featureTitle').inner_text()
+    page.locator('#diffuseMarrow').click()
+    page.locator('#origin').click()
+    page.wait_for_url(base + 'region.html?area=female-pelvis')
+    print(page.viewport_size, 'PASS: 7 diffuse groups, 29 panels, phase pairs, search, return')
 
 
 def visit_red(page, base):
@@ -274,6 +316,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(root))
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
+        visit_diffuse(page, base)
         visit_red(page, base)
         visit_normal(page, base)
         visit_bones(page, base)

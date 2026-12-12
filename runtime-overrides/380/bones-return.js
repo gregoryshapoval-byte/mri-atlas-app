@@ -25,5 +25,6 @@ const normal = document.getElementById('normalMarrow');
 if (normal && (from || sex)) {
   const area = new URL(back.href).searchParams.get('area');
   normal.href = 'bone-normal.html?from='+encodeURIComponent(area);
+  document.getElementById('diffuseMarrow').href = 'bone-diffuse.html?from='+encodeURIComponent(area);
   document.getElementById('redMarrow').href = 'bone-red.html?from='+encodeURIComponent(area);
 }

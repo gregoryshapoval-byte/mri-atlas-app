@@ -8,6 +8,7 @@ export const boneIcons = {
   'bones-header':['#88dccc',shaft+marrow],
   normal:['#a4d8ff',shaft+'<path d="M20 24l3 3 6-7"/>'],
   redMarrow:['#ff939d',shaft+'<circle cx="24" cy="21" r="3"/><circle cx="24" cy="30" r="2"/>'],
+  diffuseMarrow:['#d4b8ff',shaft+'<path d="M21 17h3m0 4h3m-6 4h3m0 4h3m-6 4h3"/>'],
   marrow:['#ffab98',shaft+marrow],
   lesion:['#ffce87',shaft+lesion],
   gallery:['#8bcaff','<rect x="6" y="6" width="36" height="36" rx="5"/><path d="M6 24h36M24 6v36"/><circle cx="15" cy="15" r="4"/><circle cx="33" cy="33" r="4"/>'],
