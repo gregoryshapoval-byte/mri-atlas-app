@@ -1563,6 +1563,7 @@
     "knee-inflammation.js",
     "knee-neurovascular.js",
     "knee-focal.js",
+    "knee-postop.js",
     "knee-marrow-guide.js",
     "knee-pair.css",
     "knee-attachments.js",

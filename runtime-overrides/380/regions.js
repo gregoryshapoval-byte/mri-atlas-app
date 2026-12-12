@@ -187,8 +187,9 @@ const footGroups = [
 ];
 const kneeGroups = [
   ...['knee-3d.html?set=vascular','knee-mri.html','knee.html','knee.html#rampClassification335','knee.html#zipKnee'].map(url=>({direct:true,urls:[url]})),
-  {icon:'lig',title:'Связки колена',description:'Крестообразные, коллатеральные, норма и пластика',urls:[
-    'cruciate-ligaments.html','collateral-ligaments.html','ligaments.html','acl-postop.html']},
+  {icon:'lig',title:'Связки колена',description:'Крестообразные, коллатеральные и норма',urls:[
+    'cruciate-ligaments.html','collateral-ligaments.html','ligaments.html']},
+  {direct:true,urls:['acl-postop.html']},
   {direct:true,urls:['knee-tissues.html']},
   {direct:true,urls:['patella-atlas.html']},
   {icon:'joint',title:'Хрящ и субхондральная кость',description:'Дефекты хряща и субхондральные переломы',urls:['cartilage.html','knee-sif.html']},

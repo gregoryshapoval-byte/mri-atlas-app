@@ -1502,8 +1502,8 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
-        "title": "ПКС после пластики",
-        "description": "Реальные МРТ · PD FS как основа · краткие признаки по подкатегориям",
+        "title": "После операций · ПКС, мениски и хрящ",
+        "description": "Трансплантат, шов, повторный разрыв, пластика хряща",
         "url": "acl-postop.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "knee272/chien-fig21.jpeg",
