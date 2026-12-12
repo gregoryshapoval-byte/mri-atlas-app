@@ -1,3 +1,4 @@
+import {technicalBrowser} from './technical-browser.mjs';
 import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 const {chromium}=await import(process.env.PLAYWRIGHT_IMPORT);const repo=path.dirname(path.dirname(fileURLToPath(import.meta.url))),root=path.join(repo,'build/runtime-assets');
 const origin='https://appassets.androidplatform.net',mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
@@ -233,7 +234,12 @@ try{
    assert.match(await page.locator('#fistulaExamples .perianalScanHint').innerText(),/верхнее пересечение/);
    await variant.selectOption('khanduri-5');
    assert.equal(await diagram.locator('.schematicAbscess').getAttribute('data-compartment'),'ischioanal');
-   await page.locator('#fistulaExamples img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+   // The original composition is lazy inside collapsed details. Request it explicitly
+   // before checking all images so decode() cannot wait forever for a scroll.
+   await page.locator('#fistulaExamples img').evaluateAll(images=>Promise.all(images.map(img=>{
+    if (img.loading==='lazy') img.loading='eager';
+    return img.decode();
+   })));
    await variant.selectOption('maps-26');
    assert.match(await diagram.locator('svg').getAttribute('aria-label'),/аксиальная/);
    assert.equal(await diagram.locator('.secondaryTract').count(),1);
@@ -836,6 +842,7 @@ try{
   await page.locator('a[href="hip-impingement.html"]').first().click();
   await page.locator('#extra-articular h2').waitFor();
   assert.equal(await page.locator('#extra-articular .a274-case').count(),3);
+  if (viewport.width===360) await technicalBrowser(page,origin+'/assets/');
   assert.deepEqual(errors,[]);results.push({viewport,searchAndDeepLinks:true,nvcComparison:true,diffusionComparison:true,updatedModules:true,noOverflow:true});await context.close();
  }
  fs.writeFileSync(path.join(repo,'build/browser-current345.json'),JSON.stringify({pass:true,results},null,2));console.log('PASS current browser navigation, clinical comparisons and updates at four viewport sizes.');

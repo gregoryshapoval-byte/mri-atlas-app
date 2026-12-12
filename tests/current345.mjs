@@ -100,3 +100,5 @@ assert.equal(search(indexed,'___несуществующийтермин9876').l
 for(const e of catalog){assert.equal(typeof e.id,'string');assert(e.id);assert(!/^(?:https?:|\/)/.test(e.url));assert(fs.existsSync(path.join(root,e.url.split(/[?#]/)[0])),e.url);}
 for(const id of ['smart2024','smart-rifil','smart-hope'])assert(fs.readFileSync(path.join(root,'perianal-cases.html'),'utf8').includes('id="'+id+'"'));
 console.log('PASS current search: published destinations preserved, exact primary routes/aliases, filters, empty states and existing clinical queries.');
+
+await import('./technical-search.mjs');

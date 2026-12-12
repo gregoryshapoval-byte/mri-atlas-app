@@ -45,14 +45,29 @@ export function searchAreas(value = '') {
     .flatMap(area => (areaNames.get(area) ?? area).split(' · '));
 }
 
+// Only fill reviewed legacy routes. Keep published records and explicit scopes intact.
+const legacyAreas = new Map([
+  ['cuff-model.html', 'Плечо'],
+  ['perianal-cases.html', 'Малый таз'],
+  ...[
+    'brain-metastases-followup', 'brain-metastases', 'brain-oncology247', 'brain-tumor-cases',
+    'cns-lymphoma', 'craniopharyngioma', 'diffuse-gliomas', 'ependymal', 'glioblastoma',
+    'glioneuronal', 'hemangioblastoma', 'meningioma', 'multiple-sclerosis', 'neurocytoma',
+    'pilocytic', 'sellar', 'vestibular',
+  ].map(name => [name+'.html', 'Головной мозг']),
+]);
+
 export function prepare(entries) {
-  return entries.map(entry => ({
-    ...entry,
-    nTitle: searchText(entry.title),
-    nAliases: (entry.aliases ?? []).map(searchText),
-    nText: searchText([entry.title, entry.area, entry.text, ...(entry.aliases ?? [])].join(' ')),
-    scopes: searchAreas(entry.area),
-  }));
+  return entries.map(entry => {
+    const area = entry.area || legacyAreas.get(entry.url?.split(/[?#]/)[0]) || '';
+    return {
+      ...entry, area,
+      nTitle: searchText(entry.title),
+      nAliases: (entry.aliases ?? []).map(searchText),
+      nText: searchText([entry.title, area, entry.text, ...(entry.aliases ?? [])].join(' ')),
+      scopes: searchAreas(area),
+    };
+  });
 }
 
 const resultKinds = {
