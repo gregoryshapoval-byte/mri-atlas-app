@@ -2477,6 +2477,15 @@ export const regions=[
         "contentKind": "reference"
       },
       {
+        "title": "Как описать очаг кости",
+        "description": "Шесть шагов от возраста и локализации до мягких тканей",
+        "url": "bone-description.html",
+        "icon": "descriptionMarrow",
+        "thumb": "menu-thumbs/bone-marrow.svg",
+        "type": "описание костного очага зона перехода матрикс кортикальный слой мягкотканный компонент",
+        "contentKind": "reference"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк, реконверсия и замещение",
         "url": "bone-marrow.html?from=bones",
