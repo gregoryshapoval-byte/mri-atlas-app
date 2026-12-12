@@ -147,4 +147,5 @@ function installKneeMap(data, seriesList) {
     if(!dialog.open)dialog.showModal();
     box.scrollIntoView({block:'start'});
   };
+  if(new URLSearchParams(location.search).get('map')==='1')document.querySelector('#knee-jump').click();
 }

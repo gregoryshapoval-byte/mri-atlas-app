@@ -20,7 +20,112 @@ chooser.id = 'knee-meniscus-case';
 chooserLabel.append(chooser);
 gallery.before(chooserLabel);
 
+import {data as guideData} from './meniscus-data.js';
+const models={
+ horizontal:['horizontal','lateral'],longitudinal:['long','medial'],radial:['radial','lateral'],
+ 'vertical-flap':['flap','lateral'],'horizontal-flap':['flap','medial'],
+ 'bucket-handle':['bucket','lateral'],'posterior-root-three-planes':['root','medial'],
+ ramp:['ramp','medial']
+};
+const modelBox=make('div',null,'knee-demo');
+let supportsPreview;
+function preview(id){
+ if(modelBox.isConnected && modelBox.dataset.caseId===id)return;
+ modelBox.dataset.caseId=id;
+
+ const pair=models[id];
+ modelBox.replaceChildren();
+ modelBox.remove();
+ if(!pair)return;
+ const [tear,side]=pair;
+ const href='knee-model.html?tear='+tear+'&side='+side;
+ const a=make('a','3D · '+(side==='lateral'?'латеральный':'медиальный')+' мениск · открыть');
+ a.href=href;
+ const frame=make('iframe');
+ frame.title='Учебная модель · '+cases.find(c=>c.id===id).title;
+ if(supportsPreview===undefined){
+  const gl=document.createElement('canvas').getContext('webgl2');
+  supportsPreview=Boolean(gl);
+  gl?.getExtension('WEBGL_lose_context')?.loseContext();
+ }
+ frame.loading='lazy';
+ if(supportsPreview)frame.src=href+'&preview=1';
+ const note=make('small',tear==='flap'?'Общая модель косого лоскута. Направление смещения сверяйте по МРТ.':'Учебная модель формы повреждения. Положение и размер условны.');
+ modelBox.append(a,supportsPreview?frame:make('small','Для вращения модели требуется WebGL 2. МР-срезы доступны ниже.'),note);
+ document.getElementById('case266-'+id).querySelector('.frames266').before(modelBox);
+}
+// Normalized centre and magnification on the original, uncropped MRI panel.
+const focus={
+ 'pitfalls-fig20-a':[.15,.57,1.9],
+ 'ssr-fig10-a':[.78,.48,1.55],'ssr-fig10-b':[.22,.47,1.55],
+ 'ssr-fig14-a':[.68,.52,1.38],'ssr-fig14-b':[.69,.51,1.38],
+ 'ssr-fig15-a':[.55,.47,1.6],'ssr-fig15-b':[.63,.43,1.5],
+ 'ssr-fig3-a':[.41,.48,1.5],'ssr-fig3-b':[.44,.55,1.48],
+ 'ssr-fig18-a':[.36,.51,1.16],
+ 'ssr-fig11-a':[.69,.54,1.55],'ssr-fig11-b':[.66,.53,1.48],
+ 'ssr-fig12-a':[.55,.59,1.43],'ssr-fig12-b':[.21,.63,1.53],'ssr-fig12-c':[.23,.54,1.45],
+ 'ssr-fig16-a':[.48,.57,1.47],'ssr-fig16-b':[.55,.46,1.3],'ssr-fig16-c':[.67,.47,1.36],
+ 'pitfalls-fig13-a':[.42,.51,1.53],'pitfalls-fig19-a':[.64,.6,1.5],'pitfalls-fig19-b':[.63,.56,1.51],
+ 'fig19-a':[.5,.57,1.55],'fig19-b':[.65,.53,1.5],
+ 'fig20-a':[.64,.57,1.5],'fig20-b':[.63,.53,1.6],'fig20-c':[.65,.63,1.55]
+};
+function applyFocus(figure,button,img,file){
+ const profile=focus[file.replace(/\.jpg$/,'')];
+ if(!profile)return;
+ const [x,y,z]=profile;
+ button.classList.add('knee-focus');
+ const toggle=make('button','Весь кадр','knee-fit');
+ toggle.type='button';
+ let full=false;
+ function render(){
+  const w=button.clientWidth,h=button.clientHeight;
+  if(!w||!h||!img.naturalWidth)return;
+  const scale=Math.min(w/img.naturalWidth,h/img.naturalHeight)*z;
+  const shift=(size,span,centre)=>Math.max(-Math.max(0,span-size)/2,Math.min(Math.max(0,span-size)/2,(.5-centre)*span));
+  img.style.transform=full?'none':'translate('+shift(w,img.naturalWidth*scale,x)+'px,'+shift(h,img.naturalHeight*scale,y)+'px) scale('+z+')';
+  toggle.textContent=full?'Приблизить область':'Весь кадр';
+ }
+ toggle.onclick=()=>{full=!full;render()};
+ button.after(toggle);
+ img.addEventListener('load',render);
+ new ResizeObserver(render).observe(button);
+}
+const reports={
+ horizontal:'Горизонтальный разрыв латерального мениска. Уточните отдел, поверхность выхода и наличие параменисковой кисты.',
+ longitudinal:'Продольный разрыв заднего рога медиального мениска. Проверьте периферические прикрепления и положение фрагмента.',
+ radial:'Радиальный разрыв латерального мениска на границе переднего рога и тела. Укажите глубину дефекта от свободного края.',
+ 'partial-thickness':'Укажите поверхность выхода линии и сохранённую часть мениска. При сомнении опишите сигнал и контур без категоричного вывода о разрыве.',
+ 'root-avulsion':'Отрыв корня медиального мениска у тибиального прикрепления. Уточните, есть ли костный фрагмент и смещение.',
+ 'posterior-root-three-planes':'Разрыв заднего корня медиального мениска. Отдельно оцените экструзию и субхондральную кость.',
+ extrusion:'Тело медиального мениска смещено за край плато на … мм. Измерьте на корональном срезе по краю плато без остеофитов.',
+ 'vertical-flap':'Лоскутный разрыв латерального мениска. Проследите фрагмент от тела к переднему рогу и уточните положение свободного края.',
+ 'horizontal-flap':'Разрыв тела медиального мениска со смещением нижнего лоскута в менискотибиальный карман.',
+ 'bucket-handle':'Продольный разрыв латерального мениска со смещением фрагмента в межмыщелковую вырезку по типу «ручки лейки».',
+ 'transverse-ligament':'У переднего рога прослеживается поперечная связка колена. Псевдощель у её прикрепления оцените на соседних срезах.',
+ meniscofemoral:'Проследите менискобедренную связку до заднего рога латерального мениска. Уточните, продолжается ли линия в ткань мениска.',
+ 'flipped-posterior-horn':'Задний рог латерального мениска смещён кпереди. Сопоставьте его положение с объёмом ткани в заднем отделе.'
+};
+function addGuide(section,c){
+ if(!reports[c.id])return;
+ const feature=caseLinks[c.id]?.[1]??(c.id==='posterior-root-three-planes'?'root':null);
+ if(feature && feature!=='signal'){
+  const pic=make('img',null,'knee-diagram');
+  pic.src='meniscus/'+feature+'.svg';pic.loading='lazy';
+  pic.alt='Условная схема · '+feature;
+  const topic=[...guideData.features,...guideData.roots,...guideData.mimics].find(t=>t.id===feature);
+  const caption=make('p',topic?.legend.map((t,i)=>(i+1)+'. '+t).join(' '),'context266');
+  section.querySelector('.frames266').after(pic,caption);
+ }
+ const box=make('div',null,'knee-report');
+ box.append(make('strong','Пример формулировки и проверка'),make('p',reports[c.id]));
+ const a=make('a','Норма · выбрать структуру и плоскость');
+ a.href='knee-mri.html?map=1&structure='+({'horizontal-flap':1708,longitudinal:1710,'partial-thickness':1708,'posterior-root-three-planes':1710,'root-avulsion':1708,extrusion:1708,radial:1704,'transverse-ligament':1704,meniscofemoral:1705,'flipped-posterior-horn':1705}[c.id]||1703);
+ box.append(a);
+ section.querySelector('.signs266').after(box);
+}
+
 function showCase() {
+ preview(selectedCase);
  for (const c of galleryCases) document.getElementById('case266-'+c.id).hidden = c.id !== selectedCase;
 }
 chooser.onchange = () => {
@@ -36,7 +141,7 @@ for(const c of galleryCases){
  const section=make('article',null,'case266');section.id='case266-'+c.id;section.dataset.group266=c.group;if(c.source==='taneja2021')section.classList.add('case335');
  section.append(make('h3',c.title),make('p',c.context,'context266'));
  const grid=make('div',null,'frames266');
- for(const f of c.frames){const figure=make('figure'),button=make('button');figure.dataset.frameFile=f.file;button.type='button';button.className='image266';button.setAttribute('aria-label','Увеличить: '+c.title+' · '+f.label);const img=make('img');img.src=f.path||'meniscus266/'+f.file;img.alt=c.title+' · '+f.label;img.loading='lazy';button.append(img);button.onclick=()=>open(c.id,f.file,button);const caption=make('figcaption');caption.append(make('b',f.label),make('p',frameNotes[f.file]));figure.append(button,caption);grid.append(figure);}
+ for(const f of c.frames){const figure=make('figure'),button=make('button');figure.dataset.frameFile=f.file;button.type='button';button.className='image266';button.setAttribute('aria-label','Увеличить: '+c.title+' · '+f.label);const img=make('img');img.src=f.path||'meniscus266/'+f.file;img.alt=c.title+' · '+f.label;img.loading='lazy';button.append(img);button.onclick=()=>open(c.id,f.file,button);const caption=make('figcaption');caption.append(make('b',f.label),make('p',frameNotes[f.file]));figure.append(button,caption);applyFocus(figure,button,img,f.file);grid.append(figure);}
  const signs=make('div',null,'signs266');for(const [label,value]of [['Искать',c.sign],['Ловушка',c.trap]]){const p=make('p');p.append(make('b',label+': '),document.createTextNode(value));signs.append(p);}
  const source=make('small',c.credit||((c.source==='ssr'?'Nguyen et al., 2026 · SSR':'Bolog, Andreisek, 2016')+' · CC BY 4.0'),'credit266');
  const actions=make('div',null,'caseActions266');
@@ -54,7 +159,7 @@ for(const c of galleryCases){
  }
  if(c.id==='zip-lateral') {const link=make('a','Норма и варианты ZIP →');link.href='#zipKnee';actions.append(link);}
  if(c.ramp335||c.id==='ramp'){const link=make('a','Ramp на 3D-модели →');link.href='knee-model.html?tear=ramp';actions.append(link);}
- section.append(grid,signs,actions,source);gallery.append(section);
+ section.append(grid,signs,actions,source);addGuide(section,c);gallery.append(section);
 }
 function openRamp() {
  rampReference.open = true;

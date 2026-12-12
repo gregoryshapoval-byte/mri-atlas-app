@@ -63,6 +63,25 @@ const go = path => page.goto(web + path);
  console.log(targets.length,'landmarks');
  await page.goto(targets[0]);
  await page.waitForSelector('#viewers canvas');
+ await go('knee.html?meniscus266=horizontal');
+ const choice=page.locator('#knee-meniscus-case');
+ await page.waitForSelector('.knee-demo iframe');
+ await page.locator('.knee-demo iframe').scrollIntoViewIfNeeded();
+ await page.frameLocator('.knee-demo iframe').locator('#canvas canvas').waitFor();
+ for(const width of [320,390]){
+ await page.setViewportSize({width,height:800});
+ for(const id of ['horizontal','radial','longitudinal','bucket-handle','posterior-root-three-planes','horizontal-flap','vertical-flap','extrusion','meniscofemoral']){
+ await choice.selectOption(id);
+ const article=page.locator('#case266-'+id);
+ assert.ok(await article.isVisible());
+ const fit=article.locator('.knee-fit').first();
+ await fit.click();assert.equal(await fit.innerText(),'Приблизить область');await fit.click();
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id);
+ }
+ }
+ await page.click('#case266-meniscofemoral .knee-report a');
+ await page.waitForSelector('#knee-map[open]');
+ assert.equal(await page.inputValue('#knee-landmark'),'1705');
  assert.deepEqual(errors,[]);
  console.log('OK');
  }finally{await browser.close()}
