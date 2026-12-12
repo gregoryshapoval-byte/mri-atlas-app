@@ -1,0 +1,19 @@
+.nerveWindow svg,.nerveTree{display:block;width:100%;max-width:550px;margin:auto;background:#09121a;border-radius:12px}
+.nerveWindow svg{height:clamp(222px,68vw,390px)}
+.nerveWindow text{font:bold 12px system-ui;text-anchor:middle}
+.nerveTabs,.nerveKey{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.nerveTabs button{flex:1 0 auto;font-size:13px;padding:7px;min-height:44px}
+.nerveKey{font-size:13px;gap:6px 12px}
+.nerveKey b{color:#8edcff}
+.nerveWindow .muted{font-size:13px}
+.nerveTree{font-size:15px}
+.nerveWindow~.images .imagebox figcaption{min-height:0;height:auto}
+.nerveWindow~.controls{margin:5px 0}
+
+body[data-scope271="shoulder-nerves"] #groups{display:none}
+#viewer .nerveWindow~.images{grid-template-columns:minmax(0,1fr)}
+.nerveWindow{min-width:0}
+.nerveWindow .nerveTabs{justify-content:flex-start}
+.nerveWindow .nerveTabs button{flex:1 0 auto}
+.nerveWindow .nerveKey span{white-space:nowrap}
+#choices button{overflow-wrap:anywhere;max-width:100%}

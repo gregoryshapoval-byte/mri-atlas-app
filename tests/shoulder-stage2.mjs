@@ -10,7 +10,7 @@ const labels=json(base+'/shoulder-mri-labels.json');
 const extra=json(runtime+'/shoulder-mri-anatomy146.json');
 const source=read(runtime+'/shoulder-anatomy.js');
 // Only the unused knee guide dependency is replaced; execute actual shoulder functions.
-const code=source.replace(/^import .*knee-tendon-guide264\.js';/m,'const renderKneeTendonGuide=()=>{};');
+const code=source.replace('./shoulder-corridors.js','data:text/javascript;base64,'+Buffer.from(read(runtime+'/shoulder-corridors.js')).toString('base64')).replace(/^import .*knee-tendon-guide264\.js';/m,'const renderKneeTendonGuide=()=>{};');
 const {configureShoulderStage2,shoulderLandmarkTargets,showShoulderLandmark}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 const before=structuredClone(labels.slices);
 Object.assign(labels,{seriesIndex:data.series,shoulderGuide:extra,seriesSlices:extra.seriesSlices,displayNames:extra.displayNames,shortNames:extra.shortNames,pointPresentation:extra.pointPresentation,structureNotes:extra.structureNotes});
@@ -55,7 +55,7 @@ Object.assign(layer,{v:{series:t.view,move(i){moved=i}},hiddenStructures:new Set
 showShoulderLandmark(layer,t.view,t.index,146201);
 assert.equal(moved,t.index);assert(enabled.has(1227)&&enabled.has(1230)&&enabled.has(14602));assert(!layer.names&&!layer.masks);
 const shared=read(runtime+'/brain-labels.js');
-assert(shared.includes("['pointsPlain','Точки без полей',false]"));
-assert(shared.includes("this.data.shoulderStage2&&!this.masks?'pointsPlain'"));
+assert(shared.includes("['pointsPlain',this.data.wristProfileModes?'Только точки':'Точки без полей',false]"));
+assert(shared.includes("(this.data.shoulderStage2||this.data.pelvicProfileModes||this.data.wristProfileModes)&&!this.masks?'pointsPlain'"));
 assert(labels.masksInPoints&&labels.shoulderStage2);
 console.log('PASS 230 image hashes; source coordinates preserved; '+markers+' new points, '+regions+' new regions; '+guideIds.length+' guide entries, '+targets+' valid series transitions; multi-selection and mode preservation.');

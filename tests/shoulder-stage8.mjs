@@ -39,7 +39,7 @@ if(process.env.SHOULDER_FIXTURES){
  }
 }
 class Element{
- constructor(tag){this.tag=tag;this.children=[];this.attributes={};this.textContent=''}
+ constructor(tag){this.tag=tag;this.dataset={};this.children=[];this.attributes={};this.textContent=''}
  append(...children){this.children.push(...children)}
  replaceChildren(...children){this.children=children}
  setAttribute(k,v){this.attributes[k]=v}
@@ -61,8 +61,9 @@ for(const g of [...E.groups.children]){
   if(!c.frames.length)assert(E.viewer.children.some(e=>e.className==='notice'&&e.textContent.includes('не изображение патологии')));
   for(let i=0;i<frames.length;i++){
    assert.equal(nav().children[1].textContent,(i+1)+' / '+frames.length);
-   assert.equal(nav().children[3].disabled,!frames[i].normal);
-   if(frames[i].normal){nav().children[3].onclick();assert(E.viewer.children.some(e=>e.className==='images compare'));nav().children[3].onclick();}
+   if(c.group==='nerve'){assert.equal(E.viewer.children[2].className,'nerveWindow');assert.equal(nav().children.length,3)}
+   else assert.equal(nav().children[3].disabled,!frames[i].normal);
+   if(c.group!=='nerve'&&frames[i].normal){nav().children[3].onclick();assert(E.viewer.children.some(e=>e.className==='images compare'));nav().children[3].onclick();}
    if(i<frames.length-1)nav().children[2].onclick();
   }
   assert(nav().children[2].disabled);

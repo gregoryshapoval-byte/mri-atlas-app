@@ -11,6 +11,7 @@
   },
   "certificate_sha256": "cb7d43e1eb8ff4c1eee663e918b5413b70fb9d6f8221790075f83c7e153624fe",
   "overrides": [
+    "shoulder-nerves.html",
     "after-treatment.html",
     "glioma-followup.html",
     "brain-metastases-followup.html",
@@ -1496,6 +1497,9 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "shoulder-corridors.js",
+    "shoulder-nerve-guide.js",
+    "shoulder-nerve-guide.css",
     "wrist-orientation.css",
     "labrum-stage4.js",
     "labrum-stage4.css",

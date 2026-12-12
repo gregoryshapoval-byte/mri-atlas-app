@@ -1,3 +1,4 @@
+import {addCorridors} from './shoulder-corridors.js';
 import {renderKneeTendonGuide} from './knee-tendon-guide264.js';
 // Separate augmentation: original shoulder JSON, images and coordinates stay intact.
 export async function addShoulderAnatomy(data){
@@ -37,6 +38,7 @@ export function showShoulderLandmark(layer, series, index, id) {
   viewer.select.onchange();
  }
  layer.active().add(marker.filter);
+ if([146501,146502,146503].includes(id))layer.masks=true;
  layer.hiddenStructures.delete(id);
  if(!layer.on){layer.on=true;layer.names=true;layer.masks=true;}
  layer.markers=true;
@@ -55,6 +57,7 @@ function make(tag, label) {
 
 // Shoulder-only presentation. The underlying source coordinates and identifiers are retained.
 export function configureShoulderStage2(data,extra){
+ addCorridors(data,extra);
  const approximate=new Set(extra.approximateSourceIds||[]);
  data.masksInPoints=true;
  data.shoulderStage2=true;
@@ -73,6 +76,7 @@ export function configureShoulderStage2(data,extra){
  for(const ss of Object.values(extra.seriesSlices||{}))for(const slice of Object.values(ss)){
   slice.points??=[];
   for(const r of slice.regions||[]){
+   if(r.nervePath)continue;
    if(!r.vertices?.length)continue;
    if(slice.points.some(p=>p.structure===r.structure)){r.labelAnchor=false;continue;}
    const [x,y]=r.vertices[Math.floor(r.vertices.length/2)];
