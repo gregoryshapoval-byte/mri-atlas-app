@@ -6,6 +6,7 @@ const cases=sourceCases.map(c=>({...c,frames:[...c.frames].sort((a,b)=>priority(
 const $=s=>document.querySelector(s),gallery=$('#gallery266');
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
 let visible=cases,frames=[],index=0,lastFocus;
+document.addEventListener('knee-zoom-origin',event=>{lastFocus=event.target});
 const params = new URLSearchParams(location.search);
 const target = params.get('meniscus266') ?? location.hash.replace(/^#case266-/, '');
 const rampReference = $('#rampClassification335');
@@ -56,6 +57,15 @@ function preview(id){
 }
 // Normalized centre and magnification on the original, uncropped MRI panel.
 const focus={
+ 'ssr-fig5-a':[.73,.46,1.48],'ssr-fig5-b':[.76,.49,1.56],'ssr-fig5-c':[.34,.69,1.46],
+ 'fig3-a':[.62,.56,1.91],'fig3-b':[.26,.69,1.72],
+ 'fig5-a':[.66,.56,2.01],'fig5-b':[.69,.55,2.1],'fig5-c':[.69,.52,1.93],
+ 'fig7-a':[.70,.57,2.25],'fig7-b':[.72,.59,2.05],
+ 'fig9-a':[.65,.55,1.75],'fig9-b':[.33,.65,1.61],
+ 'fig11-a':[.67,.55,2.18],'fig11-b':[.32,.68,1.84],
+ 'fig13-a':[.65,.57,1.94],'fig13-b':[.31,.69,1.65],
+ 'fig15-a':[.50,.54,1.35],'fig15-b':[.66,.57,2.15],
+ 'fig18-a':[.68,.51,1.62],'fig18-b':[.33,.66,1.66],
  'pitfalls-fig20-a':[.15,.57,1.9],
  'ssr-fig10-a':[.78,.48,1.55],'ssr-fig10-b':[.22,.47,1.55],
  'ssr-fig14-a':[.68,.52,1.38],'ssr-fig14-b':[.69,.51,1.38],
@@ -158,7 +168,12 @@ for(const c of galleryCases){
   };actions.append(b);
  }
  if(c.id==='zip-lateral') {const link=make('a','Норма и варианты ZIP →');link.href='#zipKnee';actions.append(link);}
- if(c.ramp335||c.id==='ramp'){const link=make('a','Ramp на 3D-модели →');link.href='knee-model.html?tear=ramp';actions.append(link);}
+ if(c.ramp335||c.id==='ramp'){
+  const n={'ramp-type2':1,'ramp-type3a':2,'ramp-type3b':3,'ramp-type4a':4,'ramp-type4b':0,'ramp-type5':5}[c.id];
+  const pair=make('a',n===undefined?'Норма и примеры RAMP →':'Сравнить с нормой →');
+  pair.href='knee.html?attachment=0&example='+(n??0)+'#rampClassification335';
+  actions.append(pair);
+  const link=make('a','Ramp на 3D-модели →');link.href='knee-model.html?tear=ramp';actions.append(link);}
  section.append(grid,signs,actions,source);addGuide(section,c);gallery.append(section);
 }
 function openRamp() {

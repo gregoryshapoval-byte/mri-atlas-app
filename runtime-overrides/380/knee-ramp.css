@@ -35,3 +35,43 @@
 
 .zip-normal-key li.knee-slice-inactive { opacity: .48; }
 .zip-normal [hidden] { display: none !important; }
+
+/* Comparison pairs keep the reference above the injury, even on wide screens. */
+.knee-ramp .ka-pair{grid-template-columns:minmax(0,1fr);gap:10px}
+.ka-pair,.ka-example,.ka-field,.ka-credit,.ka-atlas{max-width:520px;margin:10px auto}
+.ka-pair figure{--accent:#78e1cc;background:#0c1924;border:1px solid #314550;border-radius:12px;overflow:hidden}
+.ka-pair figure+figure{--accent:#ffba87}
+.ka-head{display:flex;align-items:center;gap:8px;padding:4px 9px;color:var(--accent);font-size:14px}
+.ka-head span{font-size:12px;color:#c1d3df}
+.ka-head button{margin-left:auto;background:#1a303d;color:#d7e8f4;border:1px solid #365566;border-radius:8px;font-size:12px;min-height:32px;padding:4px 7px}
+.ka-pair .image266{height:clamp(144px,24svh,260px);height:clamp(144px,24dvh,260px);width:100%;aspect-ratio:auto;overflow:hidden;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.ka-pair .image266 img{object-fit:contain;min-width:0;min-height:0;max-height:100%}
+.ka-pair figure figcaption{margin:0;padding:7px 10px;font-size:13px;line-height:1.35;color:#e3edf2}
+.ka-example,.ka-atlas select{display:block;width:100%;min-width:0;max-width:min(100%,520px);border:1px solid #426476;background:#132a39;color:#edfaff;font:600 14px system-ui;border-radius:9px;padding:10px 6px}
+.ka-credit,.ka-atlas small{color:#abc3d4;font-size:12px;line-height:1.45}
+.ka-field,.ka-atlas{padding:12px;background:#102332;border:1px solid #294658;border-radius:14px;line-height:1.45;font-size:14px}
+.ka-field p,.ka-atlas p{margin:7px 0}
+.ka-field strong,.ka-note strong{color:#82e2d2}
+.ka-field p:last-of-type strong{color:#ffc677}
+.ka-atlas h3{margin:0 0 10px;font-size:18px}
+.ka-atlas>p:first-of-type{font-size:12px;color:#bbd1df}
+.ka-art{background:radial-gradient(ellipse at 42% 60%,#203e53,#091723);border-radius:11px}
+.ka-art svg{display:block;width:100%}
+.ka-rows{display:grid;gap:5px;margin:10px 0;grid-template-columns:minmax(0,1fr)}
+.ka-rows>button{display:flex;align-items:center;gap:9px;border:1px solid transparent;text-align:left;color:#eef6fa;background:#1a3344;padding:8px;border-radius:9px;font:500 14px/1.35 system-ui;min-height:44px;overflow-wrap:anywhere}
+.ka-rows>button[aria-pressed=true]{border-color:var(--key)}
+.ka-rows b{background:var(--key);color:#0a1e2d;border-radius:50%;flex:none;width:24px;line-height:24px;text-align:center}
+.ka-note{padding:8px}
+.ka-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ka-links a{padding:9px;background:#204055;border-radius:8px;font-size:13px}
+.ka-atlas summary{cursor:pointer;color:#aec4d4}
+.ka-pair,.ka-atlas,.ka-field,.ka-example{box-sizing:border-box}
+.knee-ramp [hidden]{display:none!important}
+.ka-mode{display:flex;gap:4px;padding:4px;border-radius:10px;background:#081621;margin:8px 0}
+.ka-mode button,.ka-axial{background:#193448;color:#dbedf6;padding:10px 6px;border:0;border-radius:7px;min-height:40px;font:600 14px system-ui}
+.ka-mode button{flex:1;background:transparent}
+.ka-mode button[aria-pressed=true]{background:#28524f;color:#a6f6db}
+.ka-mode button+button[aria-pressed=true]{background:#64373b;color:#ffcdc6}
+.ka-axial{display:block;width:100%;margin:6px auto;max-width:520px}
+.ka-finding{color:#ffb5a8}
+.ka-brief{color:#90e2d5;font-size:14px;line-height:1.45;margin:10px auto;max-width:520px}

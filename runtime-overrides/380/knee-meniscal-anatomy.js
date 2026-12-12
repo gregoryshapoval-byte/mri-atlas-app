@@ -75,6 +75,7 @@ export function renderMeniscalGuide() {
   if (!box || !dialog) return;
   const params = new URLSearchParams(location.search);
   const fromZip = params.has('zipReturn');
+  attachmentReturn();
   for (const {id, name, original, expected} of meniscalLandmarks) {
     const row = document.createElement('p');
     const label = document.createElement('strong');
@@ -148,4 +149,16 @@ function installKneeMap(data, seriesList) {
     box.scrollIntoView({block:'start'});
   };
   if(new URLSearchParams(location.search).get('map')==='1')document.querySelector('#knee-jump').click();
+}
+
+// Return only to known comparison panels, preserving the selected anatomical row.
+function attachmentReturn(){
+ const q=new URLSearchParams(location.search),key=q.get('attachment');
+ if(!['0','1'].includes(key))return;
+ const back=document.querySelector('.viewerBack');
+ if(!back)return;
+ const path=new URLSearchParams({attachment:key});
+ for(const name of ['plate','pin','example'])if(/^\d{1,2}$/.test(q.get(name)))path.set(name,q.get(name));
+ back.href='knee.html?'+path+(key==='1'?'#zipKnee':'#rampClassification335');
+ back.textContent='‹ '+(key==='1'?'ZIP':'RAMP');
 }
