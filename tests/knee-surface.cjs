@@ -32,7 +32,27 @@ await page.route('**/*', async route => {
 const go = path => page.goto(web + path);
  for(const width of [320,390]){
  await page.setViewportSize({width,height:820});
- for(const [name,count,total,id] of [['cartilage',15,27,326]]){
+ await go('bone-marrow.html?from=knee');
+ await page.waitForSelector('.kpExamples #kpNorm');
+ assert.equal(await page.locator('#photos272 .k272-image + button').count(),3);
+ for(let i=0;i<3;i++){
+  await page.locator('.kpExamples select').selectOption({index:i});
+  await page.locator('.kpExamples img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
+  assert.equal(await page.locator('.kpExamples details b').count(),2);
+  assert(await page.locator('.kpExamples').evaluate(r=>r.scrollWidth<=r.clientWidth+1));
+  if(width===320)await page.locator('.kpExamples').screenshot({path:'/tmp/marrow'+i+'.png'});
+ }
+ await go('bone-marrow.html?from=hip');
+ assert.equal(await page.locator('.kpExamples').count(),0);
+ await go('knee-sif.html?guide=avn');
+ await page.waitForSelector('#lgCase');
+ assert.equal(await page.inputValue('#ligGuide select'),'avn');
+ await page.getByText('Зона и коллапс',{exact:true}).click();
+ assert.equal(await page.inputValue('#ligGuide select'),'sif-on');
+ await page.locator('#ligGuide [data-panel="4"]').click();
+ assert.equal(await page.locator('#ligGuide [aria-pressed=true]').innerText(),'5');
+ console.log('PASS',width,'marrow and SIF navigation');
+ for(const [name,count,total,id] of [['cartilage',15,27,326],['knee-sif',20,58,325]]){
  await go(name+'.html');
  const root=page.locator('#ligGuide');
  await root.locator('#lgNorm').waitFor();

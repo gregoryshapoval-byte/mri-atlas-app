@@ -1557,6 +1557,8 @@
     "knee-pair.js",
     "knee-patella-guide.js",
     "knee-cartilage-guide.js",
+    "knee-subchondral.js",
+    "knee-marrow-guide.js",
     "knee-pair.css",
     "knee-attachments.js",
     "knee-ramp/normal-taneja-1c.webp",
