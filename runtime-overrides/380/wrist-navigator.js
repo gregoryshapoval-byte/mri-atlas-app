@@ -53,13 +53,23 @@ const controls=new Map(),skipped=new Set();
 function observations(){return {present:Object.keys(state.observations).filter(id=>state.observations[id]==='present'),absent:Object.keys(state.observations).filter(id=>state.observations[id]==='absent')}}
 function setObservation(id,value){skipped.delete(id);if(value==='unknown')delete state.observations[id];else state.observations[id]=value;state.limit=12;render();}
 for(const f of wristFields){const {wrap,select}=observationSelect(f.label,state.observations[f.id]||'unknown',value=>setObservation(f.id,value));controls.set(f.id,select);allFindings.append(wrap);}
+const ulnar=el('nav');
+ulnar.className='panel';
+ulnar.append(el('strong','Локтевая сторона · что изменено?'));
+for(const [title,route] of [['Диск','clinical.html#central'],['Фовеа','clinical.html#fovea'],['Сухожилие локтевого разгибателя','tendon-atlas.html#ecu-subsheath'],['Сустав','druj.html#position'],['Кость и хрящ','cartilage-atlas.html#ulnar-impaction']]){
+ const a=el('a',title);a.href='wrist-'+route.replace('.html#','.html?fromWristNavigator=1#');
+ a.style.cssText='display:inline-block;margin:4px;padding:8px;color:#8ce5d2;border:1px solid #42626c;border-radius:8px';
+ ulnar.append(a)
+}
+$('nav-search').closest('section').after(ulnar);
 function render(){
+ ulnar.hidden=state.location!=='Локтевая сторона'||!!state.q||!!state.method||!!state.feature||!!state.section||!!Object.keys(state.observations).length;
  topics.hidden=mode.catalog;topicPanel(topics,{tags:state.location?rankTopicTags(entries.filter(t=>match(t,true)),features.map(id=>({id,label:id})),{used:state.feature?[state.feature]:[],getTags:t=>t.features}):[],prompt:!state.location?'Сначала выберите локализацию боли / находки.':'Каталожные метки помогают выбрать тему, но не являются доказательством МР-признака.',onSelect:id=>{state.feature=id;$('nav-feature').value=id;state.limit=12;render();}});
  for(const [id,value] of [['nav-section',state.section],['nav-method',state.method],['nav-feature',state.feature]]){const wrapper=$(id).parentElement;wrapper.classList.add('navigator-catalog');wrapper.hidden=!mode.catalog&&!value;}
  const {present,absent}=observations(),has=present.length+absent.length>0;
  for(const [id,select]of controls)select.value=state.observations[id]||'unknown';
  activeChips.replaceChildren(...wristFields.filter(f=>state.observations[f.id]).map(f=>button((state.observations[f.id]==='absent'?'Нет: ':'Есть: ')+f.label+' ×',()=>setObservation(f.id,'unknown'))));
- const rows=entries.filter(match),panels=rows.flatMap(t=>t.frames.map((f,index)=>({t,f,index,...evidence(f)})).filter(x=>methodMatches(x.f))),unique=uniquePanels(panels);
+ const rows=entries.filter(t=>match(t)),panels=rows.flatMap(t=>t.frames.map((f,index)=>({t,f,index,...evidence(f)})).filter(x=>methodMatches(x.f))),unique=uniquePanels(panels);
  const compatible=unique.filter(x=>!panelMatches(x,present,absent).different.length);
  questionPanel(questionHost,{questions:(state.location||state.section)?rankQuestions(compatible,wristFields,{answered:[...present,...absent,...skipped],status:binaryEvidence,allowLimited:true}):[],prompt:!state.location&&!state.section?'Сначала выберите локализацию или раздел.':!compatible.length?'Нет панелей без документированных отличий; проверьте наблюдения.':'',onAnswer:(id,value)=>{if(value==='unknown'){skipped.add(id);render();}else setObservation(id,value);}});
  findingPanel.hidden=mode.catalog&&!has;
@@ -72,9 +82,19 @@ function render(){
  for(const [id,label]of resultGroups){if(!limited[id].length)continue;host.append(el('h2',label+' · '+limited[id].length+' / '+grouped[id].length));for(const row of limited[id])host.append(result(row.t,row.index,row.alternatives));}
  $('nav-more').hidden=unique.length<=state.limit;
  }
+ if(!host.children.length){
+  const msg=el('p','Нет материалов по выбранным условиям. Измените область, метод или признаки.');
+  host.append(msg,button('Сбросить условия',()=>$('nav-reset').click()));
+ }
  compare();save()
 }
 $('nav-more').onclick=()=>{state.limit+=12;render()};$('nav-clear').onclick=()=>{state.compare=[];state.compareFrames={};render()};$('nav-reset').onclick=()=>{for(const [id,prop] of filters){state[prop]='';$(id).value=''}state.q='';state.method='';state.observations={};skipped.clear();state.limit=12;$('nav-search').value='';$('nav-method').value='';render()};
+if(location.hash==='#ulnar'){
+ state.location='Локтевая сторона';state.section=state.feature=state.method='';state.observations={};state.limit=12;
+ for(const [id,prop] of filters)$(id).value=state[prop];
+ $('nav-method').value='';
+ history.replaceState(history.state,'',location.pathname+location.search);
+}
 if(location.hash==='#postop'&&!saved.feature){state.feature='После операции';$('nav-feature').value=state.feature;}
 render();
 

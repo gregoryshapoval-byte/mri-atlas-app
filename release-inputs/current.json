@@ -1788,6 +1788,8 @@
     "knee-navigator.js",
     "knee-findings.js",
     "knee-quick.js",
+    "wrist-quick.js",
+    "wrist-console.js",
     "shoulder-quick.js",
     "shoulder-console.js",
     "knee-reader.js",

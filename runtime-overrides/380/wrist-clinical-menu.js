@@ -1,3 +1,4 @@
+import {clinicalCase} from './wrist-console.js';
 import {wristAnatomyLink} from './wrist-landmarks.js';
 import {mountTfccGallery} from './wrist-tfcc-gallery.js';
 import {buildPhoto,comparisons,extraPhotos,renderComparison,wristPhotoButton} from './wrist-comparisons.js';
@@ -111,7 +112,9 @@ drujLink.textContent = 'ДЛЛС · конгруэнтность, стабили
 const ligamentLinks=[['wrist-mass-atlas.html','Образования и послеоперационные изменения'],['wrist-cartilage-atlas.html','Хрящ, артроз и импакция'],['wrist-arthritis-atlas.html','Артриты, синовиты и инфекции'],['wrist-interosseous.html','Межкостные связки · подробная анатомия и повреждения'],['wrist-instability.html','Наружные связки и нестабильность'],['wrist-tendon-atlas.html','Сухожилия · шесть каналов и сгибатели'],['wrist-nerve-atlas.html','Нервы и туннели · подробная анатомия и патология'],['wrist-bone-atlas.html','Кости и травмы · переломы и остеонекроз']].map(([href,label])=>{
  const a=document.createElement('a');a.className='modelLink';a.href=href;a.textContent=label+' →';return a;
 });
-legacyPicker.after(tfccNormalLink,drujLink,...ligamentLinks,chooser,jumps);
+const directory=document.createElement('details'),label=document.createElement('summary');
+label.textContent='Связанные разделы';directory.append(label,tfccNormalLink,drujLink,...ligamentLinks);
+legacyPicker.after(chooser,jumps);caseView.after(directory);
 const groupItems = new Map(groups.map(([id,,items]) => [id,items]));
 for (const [id,label] of groups) select.add(new Option(label,id));
 
@@ -207,6 +210,7 @@ function showCase(item) {
   if(new URLSearchParams(location.search).has('fromWristNavigator')){for(const link of [anatomy,otherAnatomy]){if(!link.href.includes('wrist-mri.html?'))continue;const u=new URL(link.href);u.searchParams.set('fromWristNavigator','1');link.href=u.pathname.split('/').pop()+u.search;}}
   anatomy.setAttribute('aria-label',anatomyLabel);
   anatomy.title = anatomyLabel;
+  clinicalCase(item,cases,comparisons,scanHints,chooser,photos,jumps,figure,anatomy,otherAnatomy);
   for (const id of comparison?.related ?? []) {
     const link = document.createElement('a');
     link.className = 'modelLink';
@@ -224,7 +228,7 @@ function selectCase(item) {
 select.onchange = () => selectCase(cases.get(groupItems.get(select.value)[0].id));
 choices.onchange = () => selectCase(cases.get(choices.value));
 returnButton.onclick = () => {
-  select.focus({preventScroll:true});
+  chooser.closest("details").open=true;select.focus({preventScroll:true});
   chooser.scrollIntoView({block:'start'});
 };
 
@@ -244,7 +248,7 @@ function openRoute() {
     requestAnimationFrame(() => section.scrollIntoView({block:'start'}));
   } else if (item || legacy || hash === 'cases') {
     document.getElementById('tab0').click();
-    requestAnimationFrame(() => chooser.scrollIntoView({block:'start'}));
+    requestAnimationFrame(()=>window.scrollTo(0,0));
   }
 }
 openRoute();

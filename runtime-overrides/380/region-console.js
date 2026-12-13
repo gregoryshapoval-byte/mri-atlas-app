@@ -1,3 +1,4 @@
+import {wristHits} from './wrist-quick.js';
 import {shoulderHits} from './shoulder-quick.js';
 import {kneeHits} from './knee-quick.js';
 import {catalog} from './search252-catalog.js';
@@ -69,6 +70,7 @@ export function regionalSearch(region,items,input,host){
    }else{
      index??=prepare(entries.map(e=>({...e,text:canonical([e.title,...(e.aliases||[])].join(' '))})));
      results=search(index,query);
+     if(region.id==="wrist")results=[...wristHits(input.value),...results];
      if(region.id==="shoulder")results=[...shoulderHits(input.value),...results];
      if(region.id==="knee")results=[...kneeHits(input.value),...results];
    }
