@@ -6,6 +6,7 @@ const marrow = '<path d="M22 16v16m5-16v16"/>';
 const lesion = '<circle cx="24" cy="27" r="4"/>';
 export const boneIcons = {
   'bones-header':['#88dccc',shaft+marrow],
+  guideMarrow:['#87ead6','<circle cx="24" cy="24" r="18"/><path d="M32 13l-4 14-12 8 4-14zM20 21l8 6"/>'],
   normal:['#a4d8ff',shaft+'<path d="M20 24l3 3 6-7"/>'],
   redMarrow:['#ff939d',shaft+'<circle cx="24" cy="21" r="3"/><circle cx="24" cy="30" r="2"/>'],
   diffuseMarrow:['#d4b8ff',shaft+'<path d="M21 17h3m0 4h3m-6 4h3m0 4h3m-6 4h3"/>'],

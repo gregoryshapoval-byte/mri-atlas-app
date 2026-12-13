@@ -1,5 +1,55 @@
 import {regions} from './anatomy-regions.js';
 
+// Clip only at the boundaries between published panels. Full view fits the entire selected panel.
+export function marrowViewer(host, crop, img, fit, src, error) {
+  let frame, full=false, zoom=1, dx=0, dy=0, width=0, height=0;
+  function paint() {
+    if (!frame || !img.naturalWidth) return;
+    const [left,right,top=0,bottom=img.naturalHeight] = frame[6] || [0,img.naturalWidth];
+    const w=right-left, h=bottom-top;
+    const scale=Math.min(host.clientWidth/w,host.clientHeight/h)*(full ? 1 : zoom);
+    width=w*scale;
+    height=h*scale;
+    const offset=(length,size,focus,delta) => length<=size ? (size-length)/2
+      : Math.max(size-length,Math.min(0,size/2-length*focus+delta));
+    const x=offset(width,host.clientWidth,frame[2],dx);
+    const y=offset(height,host.clientHeight,frame[3],dy);
+    Object.assign(crop.style,{width:width+'px',height:height+'px',left:x+'px',top:y+'px'});
+    Object.assign(img.style,{left:-left*scale+'px',top:-top*scale+'px',
+      width:img.naturalWidth*scale+'px',height:img.naturalHeight*scale+'px'});
+    host.classList.toggle('zoom',!full && (width>host.clientWidth+1 || height>host.clientHeight+1));
+    fit.textContent=full?'Прицельно':'Весь кадр';
+  }
+  function reset() { dx=dy=0; zoom=frame[4]; paint(); }
+  fit.onclick=()=>{full=!full;reset();};
+  img.onload=paint;
+  img.onerror=()=>{ error.hidden=false; };
+  new ResizeObserver(paint).observe(host);
+  let start;
+  host.onpointerdown=e=>{
+    if (!e.isPrimary || full) return;
+    host.setPointerCapture(e.pointerId);
+    start=[e.clientX-dx,e.clientY-dy];
+  };
+  host.onpointermove=e=>{
+    if(!start || !host.hasPointerCapture(e.pointerId))return;
+    dx=e.clientX-start[0];dy=e.clientY-start[1];paint();
+  };
+  host.onlostpointercapture=()=>{start=null;};
+  return {
+    load(group,f) {
+      frame=f;full=false;
+      img.alt=group.title+' · '+frame[1];
+      img.src=src(group,f[0]);
+      reset();
+    },
+    change(factor) {
+      zoom=Math.max(1,Math.min(5,(full?1:zoom)*factor));
+      full=zoom===1;dx=dy=0;paint();
+    }
+  };
+}
+
 export function mountMarrow({groups,sources,src,schematic}) {
   const $ = id => document.getElementById(id);
   const origin = new URLSearchParams(location.search).get('from');
@@ -9,57 +59,8 @@ export function mountMarrow({groups,sources,src,schematic}) {
     $('origin').textContent = '‹ '+region.name;
   }
 
-  // Clip only at the boundaries between published panels. Full view fits the entire selected panel.
-  function viewer(host, crop, img, fit) {
-    let frame, full=false, zoom=1, dx=0, dy=0, width=0, height=0;
-    function paint() {
-      if (!frame || !img.naturalWidth) return;
-      const [left,right,top=0,bottom=img.naturalHeight] = frame[6] || [0,img.naturalWidth];
-      const w=right-left, h=bottom-top;
-      const scale=Math.min(host.clientWidth/w,host.clientHeight/h)*(full ? 1 : zoom);
-      width=w*scale;
-      height=h*scale;
-      const offset=(length,size,focus,delta) => length<=size ? (size-length)/2
-        : Math.max(size-length,Math.min(0,size/2-length*focus+delta));
-      const x=offset(width,host.clientWidth,frame[2],dx);
-      const y=offset(height,host.clientHeight,frame[3],dy);
-      Object.assign(crop.style,{width:width+'px',height:height+'px',left:x+'px',top:y+'px'});
-      Object.assign(img.style,{left:-left*scale+'px',top:-top*scale+'px',
-        width:img.naturalWidth*scale+'px',height:img.naturalHeight*scale+'px'});
-      host.classList.toggle('zoom',!full && (width>host.clientWidth+1 || height>host.clientHeight+1));
-      fit.textContent=full?'Прицельно':'Весь кадр';
-    }
-    function reset() { dx=dy=0; zoom=frame[4]; paint(); }
-    fit.onclick=()=>{full=!full;reset();};
-    img.onload=paint;
-    img.onerror=()=>{ $('error').hidden=false; };
-    new ResizeObserver(paint).observe(host);
-    let start;
-    host.onpointerdown=e=>{
-      if (!e.isPrimary || full) return;
-      host.setPointerCapture(e.pointerId);
-      start=[e.clientX-dx,e.clientY-dy];
-    };
-    host.onpointermove=e=>{
-      if(!start || !host.hasPointerCapture(e.pointerId))return;
-      dx=e.clientX-start[0];dy=e.clientY-start[1];paint();
-    };
-    host.onlostpointercapture=()=>{start=null;};
-    return {
-      load(group,f) {
-        frame=f;full=false;
-        img.alt=group.title+' · '+frame[1];
-        img.src=src(group,f[0]);
-        reset();
-      },
-      change(factor) {
-        zoom=Math.max(1,Math.min(5,(full?1:zoom)*factor));
-        full=zoom===1;dx=dy=0;paint();
-      }
-    };
-  }
-  const main=viewer($('screen'),$('crop'),$('scan'),$('fit'));
-  const pair=viewer($('second'),$('crop2'),$('scan2'),$('fit2'));
+  const main=marrowViewer($('screen'),$('crop'),$('scan'),$('fit'),src,$('error'));
+  const pair=marrowViewer($('second'),$('crop2'),$('scan2'),$('fit2'),src,$('error'));
   $('minus').onclick=()=>main.change(1/1.3);
   $('plus').onclick=()=>main.change(1.3);
 

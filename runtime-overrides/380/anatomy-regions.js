@@ -2405,6 +2405,15 @@ export const regions=[
     "homeModality": "МРТ",
     "items": [
       {
+        "title": "Навигатор по изменениям костного мозга",
+        "description": "Тип изменения, локализация, МР-сигнал и парные сравнения",
+        "url": "bone-guide.html",
+        "icon": "guideMarrow",
+        "thumb": "menu-thumbs/bone-marrow.svg",
+        "type": "сравнить очаги костей по сигналу заключения",
+        "contentKind": "reference"
+      },
+      {
         "title": "Нормальный костный мозг",
         "description": "Возраст, локализация и варианты нормы",
         "url": "bone-normal.html",

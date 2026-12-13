@@ -185,4 +185,7 @@ function schematic(id,index,$) {
   $('diagram').innerHTML='<svg viewBox="0 0 336 145" role="img" aria-labelledby="legend" fill="#e1edf4" text-anchor="middle" font-size="12">'+svg+'</svg>';
 }
 
-mountMarrow({groups,sources,src,schematic});
+export const cases = {groups,sources,src,schematic};
+if (document.getElementById('topic')) {
+  mountMarrow(cases);
+}

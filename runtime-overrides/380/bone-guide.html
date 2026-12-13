@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10171f">
+<title>Навигатор по изменениям костного мозга · MRIAtlas</title>
+<link rel="stylesheet" href="bone-normal.css">
+<style>
+body{max-width:980px}
+main{max-width:800px;margin:auto}
+#filters,.panels,.switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#filters label:last-child{grid-column:1/-1}
+.steps span,#matches{flex:1}
+.steps #reset{font-size:14px}
+.steps select{flex:1}
+.switch button{line-height:1.2;height:52px;padding:3px}
+.switch{margin-bottom:6px}
+.screen{background:#020405;position:relative;overflow:hidden;height:clamp(225px,39svh,392px);border-radius:12px;touch-action:pan-y pinch-zoom}
+.screen.zoom{touch-action:pinch-zoom;cursor:grab}
+.crop{position:absolute;overflow:hidden}
+.error{position:absolute;inset:40% 0;text-align:center}
+.fit{flex:1;color:#87ead6}
+article{min-width:0}
+article.active .screen{outline:2px solid #82ddcd;outline-offset:-2px}
+.figure{font-size:14px;margin:2px 0 6px}
+.source{display:block;margin:10px 0;overflow-wrap:anywhere}
+.full{display:block;padding:10px 0}
+#diagram{max-width:420px;margin:auto}
+#key{color:#a5ecde}
+#tags{font-size:13px;color:#b1c6d6}
+summary{padding:9px 0}
+@media(max-width:639px){article:not(.active){display:none}.panels{display:block}}
+@media(orientation:landscape) and (max-height:540px){.screen{height:60svh}.switch button{height:44px}}
+</style>
+</head>
+<body>
+<header><a id="origin" href="region.html?area=bones">‹ Кости и костный мозг</a><a href="index.html">Главная</a></header>
+<main>
+<h1>Навигатор по изменениям костного мозга</h1>
+<div id="filters">
+<label>Тип изменения<select id="kind"></select></label>
+<label>Локализация<select id="site"></select></label>
+<label>МР-сигнал в серии<select id="signal"></select></label>
+</div>
+<div class="steps"><span class="meta" role="status" id="matches"></span><button id="reset">Сбросить</button></div>
+<small>Выбор по опубликованным сериям. Все признаки должны встретиться в одном примере. Второй дан для сравнения. Это учебная подборка, диагноз по фильтрам определить нельзя.</small>
+<p id="empty" class="box" hidden>Такого сочетания в подборке нет. Снимите один из фильтров или сбросьте все условия.</p>
+<section id="results" hidden>
+<div class="steps">
+<button id="prev" aria-label="Предыдущая пара">‹</button>
+<select id="comparison" aria-label="Парное сравнение"></select>
+<button id="next" aria-label="Следующая пара">›</button>
+</div>
+<div class="switch" role="group" aria-label="Выберите пример для разбора">
+<button id="left"></button><button id="right"></button>
+</div>
+<div class="panels"></div>
+<p id="tags"></p>
+<p id="key"></p>
+<h2 id="heading"></h2>
+<p id="note"></p>
+<div id="diagram"></div>
+<p id="legend"></p>
+<p class="context" id="context"></p>
+<a class="full" id="more">Все серии и полный разбор →</a>
+<div class="box">
+<h2>Дифференциальные признаки</h2>
+<p id="pattern"></p><p id="pitfall"></p>
+</div>
+<details class="box" id="report">
+<summary>Пример описания и заключения</summary>
+<p class="context">Условный пример по теме. Уровни, размеры, сроки и дополнительные находки могут отличаться от снимка. Не переносите их в протокол пациента.</p>
+<h3>Описание</h3><p id="description"></p>
+<h3>Заключение</h3><p id="conclusion"></p>
+</details>
+<div class="box">
+<h2>GE SIGNA Voyager 1,5 Т</h2>
+<p id="limit"></p>
+<small>Панели из разных исследований. Масштаб, поле и контрастность различаются. Сравнивайте сигнал с ориентирами внутри каждой серии. По иллюстрациям нельзя проводить измерения.</small>
+</div>
+<details><summary>Источники снимков и лицензии</summary>
+<small class="source" id="credit0"></small><small class="source" id="credit1"></small>
+</details>
+</section>
+</main>
+<template id="panel">
+<article>
+<div class="screen"><div class="crop"><img alt="" draggable="false"></div><span class="error" role="alert" hidden>Кадр не загружен</span></div>
+<div class="controls"><button class="minus" aria-label="Уменьшить">−</button><button class="fit">Весь кадр</button><button class="plus" aria-label="Увеличить">+</button></div>
+<p class="figure"></p>
+</article>
+</template>
+<script type="module" src="bone-guide.js"></script>
+</body>
+</html>

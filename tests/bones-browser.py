@@ -35,6 +35,7 @@ def visit_routes(page, base):
             assert page.locator('#primaryMarrow').get_attribute('href') == 'bone-primary.html?from=' + area
             assert page.locator('#multipleMarrow').get_attribute('href') == 'bone-multiple.html?from=' + area
             assert page.locator('#spreadMarrow').get_attribute('href') == 'bone-spread.html?from=' + area
+            assert page.locator('#guideMarrow').get_attribute('href') == 'bone-guide.html?from=' + area
             assert page.locator('#ssrMarrow').get_attribute('href') == 'bone-ssr.html?from=' + area
             assert page.locator('#mimicsMarrow').get_attribute('href') == 'bone-mimics.html?from=' + area
             assert page.locator('#descriptionMarrow').get_attribute('href') == 'bone-description.html?from=' + area
@@ -53,6 +54,13 @@ def visit_routes(page, base):
             if area == 'knee':
                 assert page.locator('#photos272').count() == 1
             page.locator(back).click()
+            page.wait_for_url(base + menu)
+            page.goto(base + url)
+            if area == 'knee':
+                page.locator('#reference272 > summary').click()
+            page.locator('#guideMarrow').click()
+            page.wait_for_url(base + 'bone-guide.html?from=' + area + '#plate')
+            page.locator('#origin').click()
             page.wait_for_url(base + menu)
 
 
@@ -106,7 +114,12 @@ def visit_bones(page, base):
     assert page.locator('#heading').inner_text() == area
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     targets = page.locator('#cards a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
-    assert len(set(targets)) == len(targets) == 57
+    assert len(set(targets)) == len(targets) == 58
+    assert targets.pop(0) == 'bone-guide.html'
+    page.locator('#cards a[href="bone-guide.html"]').click()
+    page.wait_for_url(base + 'bone-guide.html#plate')
+    page.locator('#origin').click()
+    page.wait_for_url(base + menu)
     assert targets.pop(0) == 'bone-normal.html'
     page.locator('#cards a[href="bone-normal.html"]').click()
     page.wait_for_url(base + 'bone-normal.html**')
@@ -248,7 +261,7 @@ def visit_bones(page, base):
         page.locator('#marrowLink').click()
         page.locator('#backRegion').click()
         page.wait_for_url(base + 'region.html?area=male-pelvis')
-    print(page.viewport_size, 'PASS: 57 menu links, search state, presacral return')
+    print(page.viewport_size, 'PASS: 58 menu links, search state, presacral return')
 
 
 def check_panels(page, sizes):
@@ -293,6 +306,78 @@ def check_panels(page, sizes):
     }""", sizes)
     page.locator('#compare').click()
     assert page.locator('#pair').is_hidden()
+
+
+def visit_guide(page, base):
+    page.goto(base + 'bone-guide.html?from=spine')
+    page.wait_for_url(base + 'bone-guide.html?from=spine#plate')
+    assert page.locator('#comparison option').count() == 12
+    assert page.locator('#origin').get_attribute('href') == 'region.html?area=spine'
+    links = set()
+    for pos in range(12):
+        page.select_option('#comparison', index=pos)
+        for side in ['#left', '#right']:
+            page.locator(side).click()
+            assert page.locator(side).get_attribute('aria-pressed') == 'true'
+            active = page.locator('article.active')
+            active.locator('img').evaluate('img=>img.decode()')
+            assert page.locator('#diagram svg').count() == 1
+            assert page.locator('#credit0 a,#credit1 a').count() == 4
+            assert page.locator('.source a[href^="https://creativecommons.org/licenses/by/"]').count() == 2
+            page.locator('#report').evaluate('e=>e.open=true')
+            for selector in ['#note', '#description', '#conclusion', '#limit', '#key', '#context']:
+                assert len(page.locator(selector).inner_text()) > 20, (pos, side, selector)
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            more = page.locator('#more').get_attribute('href')
+            assert '?from=spine#' in more
+            links.add(more)
+            active.locator('.fit').click()
+            assert active.locator('.fit').inner_text() == 'Прицельно'
+            assert active.locator('.screen').evaluate("""s=>{
+              const a=s.getBoundingClientRect(),b=s.firstElementChild.getBoundingClientRect();
+              return b.width>0 && b.height>0 && b.left>=a.left-1 && b.right<=a.right+1 &&
+                     b.top>=a.top-1 && b.bottom<=a.bottom+1;
+            }""")
+            active.locator('.plus').click()
+            assert active.locator('.fit').inner_text() == 'Весь кадр'
+    assert len(links) == 24
+    page.locator('#next').click()
+    assert page.locator('#comparison').input_value() == 'plate'
+    page.locator('#prev').click()
+    assert page.locator('#comparison').input_value() == 'many'
+    # The two tags occur in the same pair but never in the same example.
+    page.select_option('#kind', 'focus')
+    page.select_option('#site', 'spine')
+    page.select_option('#signal', 'fat')
+    assert page.locator('#empty').is_visible() and page.locator('#results').is_hidden()
+    page.select_option('#signal', 'above')
+    assert page.locator('#comparison option').count() == 1
+    assert page.url.endswith('#fat/b')
+    page.locator('#left').click()
+    assert 'Для сравнения' in page.locator('#tags').inner_text()
+    page.reload()
+    page.wait_for_selector('#left[aria-pressed="true"]')
+    assert page.locator('#signal').input_value() == 'above'
+    page.locator('#right').click()
+    remembered = page.url
+    page.locator('#more').click()
+    page.wait_for_url(base + 'bone-red.html?from=spine#focal/5a')
+    assert page.locator('#origin').get_attribute('href') == 'region.html?area=spine'
+    page.go_back()
+    page.wait_for_url(remembered)
+    page.wait_for_selector('#right[aria-pressed="true"]')
+    page.locator('#reset').click()
+    assert page.locator('#comparison option').count() == 12
+    assert page.url.endswith('?from=spine#plate')
+    for href in sorted(links):
+        page.goto(base + href)
+        topic, frame = href.split('#')[1].split('/')
+        page.wait_for_function("f=>document.querySelector('#frame')?.value===f", arg=frame)
+        assert page.locator('#topic').input_value() == topic
+        page.locator('#scan').evaluate('i=>i.decode()')
+        assert page.locator('#origin').get_attribute('href') == 'region.html?area=spine'
+        page.goto('about:blank')
+    print(page.viewport_size, 'PASS: 12 comparisons, 24 scans and case links, filters, state, reports')
 
 
 def visit_ssr(page, base):
@@ -990,6 +1075,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(root))
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
+        visit_guide(page, base)
         visit_ssr(page, base)
         visit_spread(page, base)
         visit_multiple(page, base)
