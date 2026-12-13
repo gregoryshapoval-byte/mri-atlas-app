@@ -1,3 +1,4 @@
+import {tools,essentials} from './bone-tools.js';
 import {regions} from './anatomy-regions.js';
 import {marrowViewer} from './marrow-viewer.js';
 import {cases as diffuse} from './bone-diffuse.js';
@@ -101,6 +102,8 @@ function makePanel(button,i){
   }};
 }
 const views=controls.map(makePanel);
+const remember=tools('guide');
+const updateTop=essentials(document.querySelector('.switch'));
 let visible=[],pair;
 function select(i){
   const item=pair.items[i];
@@ -115,6 +118,8 @@ function select(i){
   for(const key of ['pattern','pitfall','description','conclusion','legend','context','limit'])$(key).textContent=group[key];
   data.schematic(group.id,index,$);
   $('more').href='bone-'+module+'.html'+(region?'?from='+region.id:'')+'#'+group.id+'/'+frame[0];
+  updateTop({pattern:pair.key,pitfall:marks[i]+' · '+group.pitfall});
+  remember(pair.id);
   save(i);
 }
 function credit({data,group,frame},i){
@@ -153,6 +158,9 @@ function filter(target,side){
   const found=visible.some(p=>p.id===target);
   if(found)list.value=target;
   show(found?side:undefined);
+  $('empty').replaceChildren('Такой пары пока нет. Снимите условие или откройте ');
+  const link=document.createElement('a');link.href='region.html?area=bones#signs';link.textContent='подбор по признакам';
+  $('empty').append(link);
 }
 function restore(){
   const url=new URL(location.href);

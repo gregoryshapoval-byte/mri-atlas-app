@@ -1,3 +1,4 @@
+import {tools,essentials} from './bone-tools.js';
 import {regions} from './anatomy-regions.js';
 
 // Clip only at the boundaries between published panels. Full view fits the entire selected panel.
@@ -64,6 +65,9 @@ export function mountMarrow({groups,sources,src,schematic,topicId='topic'}) {
   $('minus').onclick=()=>main.change(1/1.3);
   $('plus').onclick=()=>main.change(1.3);
 
+  const page=location.pathname.split('/').pop().slice(5,-5);
+  const remember=topicId==='topic' && !['ssr','protocol'].includes(page) ? tools(page) : null;
+  const updateTop=essentials($(topicId));
   let group;
   function showPair() {
     const f=group.frames[$('other').selectedIndex];
@@ -99,6 +103,8 @@ export function mountMarrow({groups,sources,src,schematic,topicId='topic'}) {
   }
   function selectGroup(start) {
     group=groups[$(topicId).selectedIndex];
+    remember?.(group.id);
+    updateTop(group);
     for(const id of ['frame','other']) {
       $(id).replaceChildren(...group.frames.map(f=>new Option(f[1],f[0])));
     }

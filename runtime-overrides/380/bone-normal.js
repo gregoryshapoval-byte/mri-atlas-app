@@ -47,4 +47,7 @@ function schematic(id,index,$) {
   $('diagram').innerHTML='<svg viewBox="0 0 336 156" role="img" aria-label="Условная схема, не разметка снимка" text-anchor="middle" fill="#e1edf4" font-size="11">'+drawing+'</svg>';
 }
 
-mountMarrow({groups,sources,src,schematic});
+export const cases = {groups,sources,src,schematic};
+if (document.getElementById('topic')) {
+  mountMarrow(cases);
+}

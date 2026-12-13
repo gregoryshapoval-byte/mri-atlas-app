@@ -122,6 +122,14 @@ def visit_bones(page, base):
     page.wait_for_url(base + menu)
     assert page.locator('#heading').inner_text() == area
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert page.locator('#cards [data-task]').count() == 8
+    page.locator('[data-task=signs]').click()
+    page.locator('[aria-label="Область"]').select_option(label='Колено')
+    page.get_by_text('Тёмная линия', exact=True).click()
+    page.get_by_text('Отёк', exact=True).click()
+    assert page.locator('.cases .case a').first.get_attribute('href') == 'bone-subchondral.html#sifk'
+    page.get_by_text('‹ Задачи', exact=True).click()
+    page.locator('[data-task=catalog]').click()
     assert page.locator('#cards > a, #cards > details').count() == 8
     assert page.locator('#cards .boneShortcuts a').count() == 2
     targets = page.locator('#cards a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
@@ -594,6 +602,7 @@ def check_tumor_cases(page, base, module, query, pairs, *, frames, figure_count,
                 original.locator('summary').click()
                 original.locator('img').evaluate('img=>img.decode()')
                 assert original.locator('img').get_attribute('src') == url
+        page.locator('#practice').evaluate('e=>e.closest("details").open=true')
         choices = page.locator('#choices button')
         assert choices.count() == 3
         choices.nth((answer+1)%3).click()
@@ -657,6 +666,7 @@ def visit_cysts(page, base):
                 original.locator('summary').click()
                 original.locator('img').evaluate('img=>img.decode()')
                 assert original.locator('img').get_attribute('src') == url
+        page.locator('#practice').evaluate('e=>e.closest("details").open=true')
         choices = page.locator('#choices button')
         assert choices.count() == 3
         choices.nth((answer+1)%3).click()
@@ -714,6 +724,7 @@ def visit_mimics(page, base):
                 original.locator('summary').click()
                 original.locator('img').evaluate('img=>img.decode()')
                 assert original.locator('img').get_attribute('src') == url
+        page.locator('#practice').evaluate('e=>e.closest("details").open=true')
         choices = page.locator('#choices button')
         assert choices.count() == 3
         choices.nth((answer+1)%3).click()
@@ -763,6 +774,7 @@ def visit_description(page, base):
                 assert page.locator('#other').input_value() == b, (topic,a,b)
     page.locator('#compare').click()
     page.locator('#topic').select_option('age')
+    page.locator('#practice').evaluate('e=>e.closest("details").open=true')
     choices = page.locator('#choices button')
     choices.first.click()
     assert page.locator('#feedback').text_content().startswith('Проверьте')

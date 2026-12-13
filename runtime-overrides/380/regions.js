@@ -1,3 +1,4 @@
+import {work} from './bones-work.js';
 import {boneMenu,boneIcons} from './bones-menu.js';
 import {orbitsGroups,orbitsIcons,orbitsSectionIcons} from './orbits-region-menu.js';
 import {wristGroups,wristIcons,wristSectionIcons} from './wrist-menu.js';
@@ -303,6 +304,8 @@ function renderGroupedMenu() {
       host.append(...hits.map(item=>brainRow('a',item)));
       return;
     }
+    count.textContent='';empty.hidden=true;
+    if(work(host,brainRow,menuIcon,render))return;
     const bar = document.createElement('div');
     bar.className = 'boneShortcuts';
     bar.append(...bones.shortcuts.map(item=>brainRow('a',item)));

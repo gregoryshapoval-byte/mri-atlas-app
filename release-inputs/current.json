@@ -1703,6 +1703,8 @@
     "marrow-normal/yeom-4a.png",
     "marrow-normal/yeom-5a.png",
     "bones-menu.js",
+    "bones-work.js",
+    "bone-tools.js",
     "bones-return.js",
     "shoulder-corridors.js",
     "shoulder-nerve-guide.js",
