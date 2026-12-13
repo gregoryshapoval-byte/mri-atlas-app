@@ -1,3 +1,4 @@
+import {kneeHome} from './knee-quick.js';
 import {regionalSearch} from './region-console.js';
 import {work} from './bones-work.js';
 import {boneMenu,boneIcons} from './bones-menu.js';
@@ -360,6 +361,7 @@ function renderGroupedMenu() {
     return;
   }
   host.append(...results.filter(item => !groupedUrls.has(item.url)).map(item => brainRow('a', item)));
+  if(area==='knee'&&!term){search.placeholder='Корень, ПКС, отёк, SIFK…';kneeHome(host)}
 }
 const directSearch=r&&!bones?regionalSearch(r,groupedItems,search,host):null;
 function render(){renderArea();directSearch?.()}

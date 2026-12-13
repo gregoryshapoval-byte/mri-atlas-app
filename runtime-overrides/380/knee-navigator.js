@@ -1,3 +1,5 @@
+import {installReader,caseDetails} from './knee-reader.js';
+import {quick,normalizeKnee,caseLink} from './knee-quick.js';
 import {createComparisonViewer} from './navigator-compare.js';
 import {compareObservations,observationSelect} from './navigator-common.js';
 import * as profiles from './knee-profiles.js';
@@ -47,19 +49,34 @@ for(const [zone,data,url] of [
   add(zone,c.id,c.title,url+c.id,frames,c.sign,c.trap,report,conclusion);
  }
 }
-for(const [i,c] of [...tissues,...patella].entries())add('motion',i,c.title,i<tissues.length?'knee-tissues.html':'patella-atlas.html',[c],c.diff,c.tip,c.report,c.conclusion);
+for(const [i,c] of [...tissues,...patella].entries())add('motion',i,c.title,i<tissues.length?'knee-tissues.html?kneePick='+i:'patella-atlas.html?kneePick='+(i-tissues.length),[c],c.diff,c.tip,c.report,c.conclusion);
 for(const [zone,items,url] of [
  ['spaces',spaces,'knee-bursae.html'],['inflammation',inflammation,'knee-arthritis.html'],
  ['nerves',nerves,'knee-nerves.html'],['focal',focal,'bone-lesions.html?from=knee'],['post',topics,'acl-postop.html']
 ]){
  for(const [key,[title,frames,, ,sign,trap,report,conclusion]] of Object.entries(items)){
-  const route=zone==='nerves'?url+'?nerve='+key:zone==='post'?url+'?topic='+key:zone==='spaces'&&frames[0].space?url+'?space='+frames[0].space:url;
+  const route=zone==='nerves'?url+'?nerve='+key:zone==='post'?url+'?topic='+key:zone==='spaces'&&frames[0].space?url+'?space='+frames[0].space:url+(url.includes('?')?'&':'?')+'kneePick='+key;
   add(zone,key,title,route,frames,sign,trap,report,conclusion);
  }
 }
+for(const c of library)Object.assign(c,caseDetails(c));
 // Only observations explicitly represented in a teaching example participate in sorting.
 const labels={complete:'Полный перерыв волокон',partial:'Частичный дефект с сохранными волокнами',bone:'Отрыв костного фрагмента',root:'Дефект корня',ramp:'Дефект заднемедиального прикрепления',shift:'Смещённый фрагмент мениска',gap:'Жидкостная щель в зоне шва',node:'Узел впереди трансплантата',canal:'Киста канала',deep:'Дефект на всю толщину хряща',flap:'Жидкость под хрящевым лоскутом'};
+Object.assign(labels,{
+ line:'Субхондральная линия',dark:'Тёмная зона под пластинкой',collapse:'Деформация поверхности',
+ tendon:'Дефект сухожилия четырёхглавой мышцы',patella:'Признаки перенесённого вывиха надколенника',
+ back:'Жидкость в подколенной ямке',anterior:'Жидкость перед надколенником',infra:'Жидкость под связкой надколенника',
+ fluid:'Жидкость в суставе',enhance:'Оценка усиления синовии',
+ inside:'Жидкость по ходу нерва',outside:'Нерв отдельно от кисты',
+ rim:'Внутрикостная полость',osteo:'Остеохондральный дефект'
+});
 const rules={
+ subchondral:{sifk:[['line']],'sifk-root':[['line','root']],'sif-plateau2025':[['line']],'sif-on':[['dark','collapse']],'pd-zone':[['dark']],'early-on':[['dark']]},
+ motion:{0:[['tendon']],6:[['patella']]},
+ spaces:{0:[['back']],1:[['anterior']],2:[['infra']]},
+ inflammation:{0:[['fluid']],1:[['enhance']]},
+ nerves:{0:[['inside']],1:[['outside']]},
+ focal:{5:[['rim']],6:[['osteo']]},
  cruciate:{'acl-normal':[[],['partial','complete']],'pcl-normal':[[],['partial','complete']]},
  collateral:{'mcl-edema':[[],['complete','partial']],'mcl-full':[['complete']],'mcl-partial':[['partial'],['complete']],'lcl-partial':[['partial'],['complete']]},
  meniscus:{'root-avulsion':[['root']],'posterior-root-three-planes':[['root']],ramp:[['ramp']],'bucket-handle':[['shift']],'flipped-posterior-horn':[['shift']]},
@@ -70,6 +87,10 @@ for(const prefix of ['acl','pcl']){
  rules.cruciate[prefix+'-partial']=[['partial'],['complete']];
  rules.cruciate[prefix+'-complete']=[['complete'],['partial']];
  rules.cruciate[prefix+'-avulsion']=[['bone']];
+}
+for(const c of library){
+ if(c.zone==='meniscus'&&c.key.startsWith('ramp-type'))rules.meniscus[c.key]=[['ramp']];
+ if(c.zone==='cruciate')c.alias=(c.key.startsWith('acl')?'передняя крестообразная связка acl':'задняя крестообразная связка pcl');
 }
 const storage='knee-nav-14';
 let saved={};
@@ -101,19 +122,47 @@ function match(c){
  if(!yes.length&&!no.length||!Object.values(observations).some(v=>v!=='unknown'))result.rank=2;
  return result;
 }
-const fold=t=>t.toLowerCase().replaceAll('ё','е');
+const fold=normalizeKnee;
+const aliases=new Map(quick.map(([id,label,words])=>[id,label+' '+words]));
+function score(c,words){
+ const primary=fold([c.title,c.key,c.alias,aliases.get(c.id)||''].join(' '));
+ const secondary=fold([zones[c.zone],c.sign,c.trap,c.diff,...c.frames.map(f=>f.label)].join(' '));
+ const weights=words.map(w=>primary.includes(w)?2:secondary.includes(w)?1:0);
+ return weights.includes(0)?-1:weights.reduce((a,b)=>a+b,0);
+}
 function render(){
  save();
- const words=fold(query.value.trim()).split(/\s+/);
- const list=library.filter(c=>(!zone.value||c.zone===zone.value)&&words.every(w=>fold([zones[c.zone],c.key,c.title,c.sign,c.trap].join(' ')).includes(w)))
- .map(c=>[c,match(c)]).sort((a,b)=>a[1].rank-b[1].rank);
+ const words=fold(query.value).split(/\s+/).filter(Boolean);
+ const list=library.filter(c=>!zone.value||c.zone===zone.value)
+ .map(c=>[c,match(c),score(c,words)]).filter(row=>row[2]>=0)
+ .sort((a,b)=>a[1].rank-b[1].rank||b[2]-a[2]);
+ const filtering=Object.values(observations).some(v=>v!=='unknown');
  $('counter').textContent='Сравнение '+chosen.length+'/3';
  $('status').textContent='Найдено '+list.length+(chosen.length===3?' · Для замены уберите один материал.':'');
  $('more').hidden=list.length<=limit;
  $('results').replaceChildren();
+ let previous=-1;
+ if(!list.length||filtering&&list[0][1].rank>0){
+   const help=el('div','');
+   help.className='kRank';
+   help.append(el('p',!list.length?'Нет примеров. Уберите часть запроса или смените раздел.':'Точных совпадений нет. Можно снять одно условие.'));
+   if(query.value){
+    const clear=el('button','Убрать запрос');clear.onclick=()=>{query.value='';query.oninput()};help.append(clear);
+   }
+   for(const [key,value] of Object.entries(observations))if(value!=='unknown'){
+    const remove=el('button','Снять · '+labels[key]);
+    remove.onclick=()=>{const field=[...$('observations').querySelectorAll('select')].find(s=>s.getAttribute('aria-label')===labels[key]);field.value='unknown';field.dispatchEvent(new Event('change',{bubbles:true}))};
+    help.append(remove);
+   }
+   $('results').append(help);
+ }
  for(const [c,m] of list.slice(0,limit)){
+  if(filtering&&previous!==m.rank){
+    const h=el('h2',['Совпадают все выбранные признаки','Частичное совпадение','Недостаточно данных','Есть расхождения'][m.rank]);
+    h.className='kRank';$('results').append(h);previous=m.rank;
+  }
   const card=el('article',''),actions=el('div',''),link=el('a','Разбор');
-  link.href=c.route;actions.className='actions';
+  link.href=caseLink(c.id);link.textContent=c.frames.length?'Снимки и разбор':'Ориентиры';actions.className='actions';
   card.append(el('small',zones[c.zone]+' · '+(c.frames.length?'МР-кадры · '+c.frames.length:'Только ориентиры')),el('h3',c.title));
   if(Object.values(observations).some(v=>v!=='unknown')){
    for(const [keys,caption] of [[m.matched,'Совпадает'],[m.different,'Расходится'],[m.unknown,'Не сопоставлено']]){
@@ -132,7 +181,7 @@ function render(){
   button.setAttribute('aria-pressed',String(picked));
   button.disabled=!picked&&chosen.length>=3;button.onclick=()=>toggle(c);
   if(c.frames.length)actions.append(button);
-  actions.append(link);card.append(info,actions);$('results').append(card);
+  actions.prepend(link);card.append(info,actions);$('results').append(card);
  }
 }
 zone.onchange=()=>{limit=6;query.value='';controls();render()};
@@ -194,3 +243,5 @@ $('reset').onclick=()=>{
  chosen=[];zone.value=query.value=$('side').value='';limit=6;invalidate();controls();render();show();
 };
 controls();render();show();
+
+installReader(library);

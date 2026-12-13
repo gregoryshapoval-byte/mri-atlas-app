@@ -33,7 +33,8 @@ const go = path => page.goto(web + path);
  for(const width of [320,390]){
  await page.setViewportSize({width,height:800});
  await go('region.html?area=knee');
- const links=page.locator('#cards a');
+ assert.equal(await page.locator('.kQuick a').count(),23);
+ const links=page.locator('#cards .brainRow[href]');
  assert.equal(await links.count(),20);
  assert.equal(await links.first().getAttribute('href'),'knee-3d.html?set=vascular');
  assert.equal(await links.evaluateAll(a=>new Set(a.map(x=>x.querySelector('img').src)).size),20);
@@ -86,3 +87,4 @@ const go = path => page.goto(web + path);
  console.log('OK');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
+

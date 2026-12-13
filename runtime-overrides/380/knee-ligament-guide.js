@@ -95,8 +95,9 @@ export async function guide(data,number,entries,describe,options={}){
   }
   root.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>{index=Number(b.dataset.panel);offset=0;draw()});
  }
- if(options.profiles){
-  const key=new URLSearchParams(location.search).get('guide');
+ {
+  const params=new URLSearchParams(location.search);
+  const key=params.get('guide')||params.get('case'+number);
   if(items.some(c=>c.id===key))select.value=key;
  }
  select.onchange=load;

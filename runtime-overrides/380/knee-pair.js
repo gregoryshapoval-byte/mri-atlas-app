@@ -4,6 +4,8 @@ export async function pairs(root,items,onChange){
  const select=document.createElement('select');
  select.setAttribute('aria-label','Выбор примера');
  items.forEach(item=>select.add(new Option(item.title)));
+ const pick=new URLSearchParams(location.search).get('kneePick');
+ if(pick!==null&&/^\d+$/.test(pick)&&Number(pick)<items.length)select.selectedIndex=Number(pick);
  const content=document.createElement('div');
  root.replaceChildren(select,content);
  if(items.length===1)select.style.display="none";
