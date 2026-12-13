@@ -1,3 +1,4 @@
+import {rememberCase,favoriteButton} from './personal252.js';
 import {photo} from './knee-ligament-guide.js';
 import * as findings from './knee-findings.js';
 
@@ -97,6 +98,12 @@ export function installReader(library){
   const peer=byId.get(c.peer||related.get(c.id));
   if(peer)more.append(action((c.peer?'Сравнить · ':'По теме · ')+peer.title,()=>open(peer)));
   const source=node('a','Полный раздел и схемы');source.href=c.route;more.append(source);
+  const entry=rememberCase('knee-navigator.html#case='+c.id);
+  const frameKey='knee-frame:'+c.id;
+  if(!index.has(c.id))try{
+   const i=Number(sessionStorage.getItem(frameKey));
+   if(Number.isInteger(i)&&i>=0&&i<c.frames.length)index.set(c.id,i);
+  }catch{}
   if(c.frames.length){
    const panel=node('button'),crop=node('span'),img=node('img'),tools=node('div'),label=node('span'),note=node('p'),credit=node('small');
    panel.className='kPhoto';panel.setAttribute('aria-label','Переключить масштаб');
@@ -106,6 +113,7 @@ export function installReader(library){
     dispose();
     const length=c.frames.length,i=((index.get(c.id)||0)+delta+length)%length;
     index.set(c.id,i);
+    try{sessionStorage.setItem(frameKey,String(i))}catch{}
     const f=c.frames[i];
     label.textContent=(i+1)+'/'+length+' · '+(f.label||'МРТ');
     note.textContent=[f.note,f.context].filter(Boolean).join(' ');
@@ -122,6 +130,7 @@ export function installReader(library){
    }else tools.append(label,fit);
    main.append(panel,tools,more,note,credit);draw(0);
   }else main.append(node('p','Только ориентиры. Для этого примера нет МР-кадра.'),more);
+  if(entry)main.append(favoriteButton(entry));
   body.append(main,detail);dlg.replaceChildren(head,tabs,body);
   const show=mode=>{
    main.hidden=mode>0;detail.hidden=!mode;detail.replaceChildren();

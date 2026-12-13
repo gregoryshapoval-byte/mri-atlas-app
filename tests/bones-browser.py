@@ -614,7 +614,7 @@ def check_tumor_cases(page, base, module, query, pairs, *, frames, figure_count,
                 original.locator('summary').click()
                 original.locator('img').evaluate('img=>img.decode()')
                 assert original.locator('img').get_attribute('src') == url
-        page.locator('#practice').evaluate('e=>e.closest("details").open=true')
+        page.locator('#practice').evaluate('e=>{const d=e.closest("details");if(d)d.open=true}')
         choices = page.locator('#choices button')
         assert choices.count() == 3
         choices.nth((answer+1)%3).click()
@@ -678,7 +678,7 @@ def visit_cysts(page, base):
                 original.locator('summary').click()
                 original.locator('img').evaluate('img=>img.decode()')
                 assert original.locator('img').get_attribute('src') == url
-        page.locator('#practice').evaluate('e=>e.closest("details").open=true')
+        page.locator('#practice').evaluate('e=>{const d=e.closest("details");if(d)d.open=true}')
         choices = page.locator('#choices button')
         assert choices.count() == 3
         choices.nth((answer+1)%3).click()
@@ -736,7 +736,7 @@ def visit_mimics(page, base):
                 original.locator('summary').click()
                 original.locator('img').evaluate('img=>img.decode()')
                 assert original.locator('img').get_attribute('src') == url
-        page.locator('#practice').evaluate('e=>e.closest("details").open=true')
+        page.locator('#practice').evaluate('e=>{const d=e.closest("details");if(d)d.open=true}')
         choices = page.locator('#choices button')
         assert choices.count() == 3
         choices.nth((answer+1)%3).click()
@@ -786,7 +786,7 @@ def visit_description(page, base):
                 assert page.locator('#other').input_value() == b, (topic,a,b)
     page.locator('#compare').click()
     page.locator('#topic').select_option('age')
-    page.locator('#practice').evaluate('e=>e.closest("details").open=true')
+    page.locator('#practice').evaluate('e=>{const d=e.closest("details");if(d)d.open=true}')
     choices = page.locator('#choices button')
     choices.first.click()
     assert page.locator('#feedback').text_content().startswith('Проверьте')

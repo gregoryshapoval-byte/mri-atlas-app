@@ -11,6 +11,12 @@ const link=(text,href)=>{const a=n('a',text);a.href=href;return a};
 const q=()=>new URL(location.href);
 const page=document.body.dataset.urinaryPage;
 const isBladder=page==='bladder';
+const origin=q().searchParams.get('pelvisOrigin');
+if(isBladder&&['male','female'].includes(origin)){
+ const header=document.querySelector('header');
+ header.prepend(link(origin==='male'?'‹ Мужской таз':'‹ Женский таз','region.html?area='+origin+'-pelvis'));
+ header.style.flexWrap='wrap';
+}
 const mainCases=isBladder?bladderCases:urethraCases;
 const topics=isBladder?mimics:urethraTopics;
 const pageFile=isBladder?'virads.html':'male-urethra.html';
@@ -45,6 +51,7 @@ function choose(id,index=0,update=true){
  const caption=add(article,'div',null,'u9caption');const series=add(article,'div',null,'u9grid');const bs=c.panels.map((p,i)=>{const b=button(p.sequence.length>28?'Композиция '+(i+1):p.sequence,()=>show(i));series.append(b);return b});
  function show(i,write=true){frame=Math.max(0,Math.min(c.panels.length-1,i));const p=c.panels[frame];img.src=p.file;img.alt=c.title+' · '+p.sequence;title.textContent=p.method+' · '+p.sequence;caption.textContent=p.sequence+'. '+p.caption;count.textContent=(frame+1)+' / '+c.panels.length;prev.disabled=frame===0;next.disabled=frame===c.panels.length-1;bs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===frame)));if(article.querySelector('.u9normal'))article.querySelectorAll('.u9normal a').forEach((a,j)=>a.href=normalLink(page,c.id,frame,['ax','sag','cor'][j],normalFamily(c)));if(write)save()}
  show(frame,false);
+ import('./personal252.js').then(m=>{if(article.isConnected)m.caseTools(series)});
  if(c.original)article.append(button('Исходная композиция',()=>zoom(c.original,c.title,c.context,article.querySelector('.u9stage'))));
  appendCaseScheme(article,c.family,c.schemeKey);
  }else{add(article,'p','Подтверждённого клинического МР-примера в подборке нет. Ниже только условная схема и учебное описание.','note');schematic(article,c)}

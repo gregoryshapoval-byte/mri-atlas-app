@@ -152,6 +152,8 @@ export function mountOrbit(){
   if(path&&/^orbit-navigator[.]html[?]compartment=[a-z]+&pattern=[a-z-]+$/.test(path))back.append(link('‹ К выбранной находке',path))
  }catch{}
  if(back.childElementCount)document.querySelector('header').append(back.firstChild);
- const links=node('p');links.append(link('Сопоставить компартменты',coneRoute),' · ',link('Все темы орбит','orbit-navigator.html'));
+ const links=node('p');
+ import('./personal252.js').then(m=>m.caseTools(links));
+ links.append(link('Сопоставить компартменты',coneRoute),' · ',link('Все темы орбит','orbit-navigator.html'));
  $('missing').after(links)
 }

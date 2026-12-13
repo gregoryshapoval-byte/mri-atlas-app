@@ -6,7 +6,7 @@ import {shoulderHits} from './shoulder-quick.js';
 import {kneeHits} from './knee-quick.js';
 import {catalog} from './search252-catalog.js';
 import {prepare,search,normalize} from './search252-core.js';
-import {getItems} from './personal252.js';
+import {getItems,resumeURL} from './personal252.js';
 import {withMalePelvisOrigin} from './male-pelvis-navigation.js';
 import {withFemalePelvisOrigin} from './female-pelvis-navigation.js';
 
@@ -37,7 +37,7 @@ export function regionalSearch(region,items,input,host){
  const names=new Set(items.map(i=>page(i.url)).filter(p=>p!=='region.html'&&!/^bone-(marrow|lesions)/.test(p)));
  const pelvis=/^(male|female)-pelvis$/.test(region.id);
  const scope=e=>e.kind!=='Область'&&page(e.url)!=='region.html'&&
-   (e.area===region.name||names.has(page(e.url))&&(!pelvis||!e.area||e.area==='Малый таз'||e.area==='Брюшная полость · Малый таз'));
+   (e.area===region.name||names.has(page(e.url))&&(!pelvis||!e.area||['pelvis','Малый таз'].includes(e.area)||e.area==='Брюшная полость · Малый таз'));
  const entries=catalog.filter(scope);
  const href=url=>region.id==='male-pelvis'?withMalePelvisOrigin(url):region.id==='female-pelvis'?withFemalePelvisOrigin(url):url;
  const list=document.createElement('section'),bar=document.createElement('nav'),style=text('style',css);
@@ -68,7 +68,7 @@ export function regionalSearch(region,items,input,host){
    if(!query&&!mode)return;
    let results;
    if(mode){
-     results=getItems(mode).filter(scope);
+     results=getItems(mode).filter(scope).map(e=>({...e,url:resumeURL(e)}));
      if(mode==='recent')results=results.slice(0,5);
    }else{
      index??=prepare(entries.map(e=>({...e,text:canonical([e.title,...(e.aliases||[])].join(' '))})));

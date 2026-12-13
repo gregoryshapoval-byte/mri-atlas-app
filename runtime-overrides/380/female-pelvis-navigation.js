@@ -66,7 +66,7 @@ export function setFemalePelvisBreadcrumbs() {
   if (context !== 'female' && !femalePages.has(currentPage)) return;
   const update = a => {
     const href = a.getAttribute('href');
-    if (['region.html?area=pelvis','region.html?area=male-pelvis'].includes(href) || (currentPage==='peritoneum-spaces.html'&&href==='index.html'&&a.closest('header'))) {
+    if (['region.html?area=pelvis','region.html?area=pelvis&sex262=female','region.html?area=male-pelvis'].includes(href) || (currentPage==='peritoneum-spaces.html'&&href==='index.html'&&a.closest('header'))) {
       a.setAttribute('href', returnUrl);
       if (!a.childElementCount) {
         a.textContent = currentPage==='peritoneum-spaces.html'?'‹ Женский таз':a.textContent.replace(/(?:Малый таз|Таз и промежность|\bТаз\b)/u, 'Женский таз');

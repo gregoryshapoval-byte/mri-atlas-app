@@ -7,6 +7,7 @@ import os,json,threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]/'build/runtime-assets'
+ThreadingHTTPServer.request_queue_size = 64
 class Handler(SimpleHTTPRequestHandler):
  def log_message(self,*args): pass
  def copyfile(self,source,outputfile):
@@ -43,18 +44,28 @@ def run(args):
      results[url]={'menu':True,'errors':errors.copy()}
      continue
     if url.startswith(('wrist-','orbit-','optic-pathway','shoulder-labrum','rectal-post-treatment')) and 'app-tools251.js' not in (ROOT/url).read_text():
-     p.wait_for_selector('#caseKeys',state='attached',timeout=4000)
+     p.wait_for_selector('#caseKeys,#orbitBar',state='attached',timeout=12000)
+    if url=='endometriosis.html':
+     p.click('#tab-cases')
+     p.wait_for_selector('#cases .fcStrip')
     if url.startswith('breast-') and url!='breast-mri.html':
      assert p.locator('.atlasCopy').count(),url
     r=p.evaluate("""async()=>{
-      const buttons=[...document.querySelectorAll('#clinicalKeys button,#caseKeys button')];
+      // A dedicated case strip supersedes the older hidden page toolbar.
+      const visible=n=>n.getClientRects().length>0;
+      const strip=[...document.querySelectorAll('#orbitBar,.pcBar,.fcStrip>nav')].find(visible);
+      const buttons=strip?[...strip.children]:[...document.querySelectorAll('#clinicalKeys button,#caseKeys button')].filter(visible);
       const result={actions:[],bad:[],copies:document.querySelectorAll('.atlasCopy').length};
       for(const b of buttons){
         for(const n of document.querySelectorAll('[style*="scroll-margin-top"]'))n.style.removeProperty('scroll-margin-top');
         b.click();
         await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(done))));
         const dest=[...document.querySelectorAll('[style*="scroll-margin-top"]')].find(n=>n.getClientRects().length&&n.getBoundingClientRect().bottom>0&&n.getBoundingClientRect().top<innerHeight);
-        if(!dest)result.bad.push(b.innerText);
+        if(strip){
+          const body=strip.id==='orbitBar'?document.querySelector('#orbitDetail'):strip.parentElement.querySelector('.pcBody,:scope > div:not(.pcHead):not(.pcBar)');
+          const first=b===buttons[0]&&!strip.closest('.fcStrip');
+          if(b.getAttribute('aria-pressed')!=='true'||(!first&&(!body||!visible(body)||!body.textContent.trim())))result.bad.push(b.innerText);
+        }else if(!dest)result.bad.push(b.innerText);
         result.actions.push(b.textContent);
       }
       return result

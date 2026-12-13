@@ -257,6 +257,7 @@ export function shoulderConsole(kind,c,cases,frame,extra={}){
  }
  bar.replaceChildren(...[empty?'Разбор':'Снимки','Отличия','Описание','Заключение'].map((label,i)=>button(label,()=>show(i))));
  bar.firstChild.setAttribute('aria-pressed','true');
+ import('./personal252.js').then(m=>m.caseTools(root));
  root.querySelector('.shAction')?.remove();
  const anchor=root.querySelector('.images,.ls4-buttons,#cs3-caption,.inst5-images');
  if(anchor&&peer){

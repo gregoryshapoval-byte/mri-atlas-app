@@ -1,6 +1,6 @@
 import {searchEntries} from './search252-data.js';
 import {prepare, search, normalize, isBonePage} from './search252-core.js';
-import {getItems, favoriteButton, clearRecent, storageAvailable} from './personal252.js';
+import {getItems, resumeURL, favoriteButton, clearRecent, storageAvailable} from './personal252.js';
 
 const entries = prepare(searchEntries);
 const byId = new Map(entries.map(entry => [entry.id, entry]));
@@ -49,7 +49,7 @@ function searchCard(entry, query) {
   const card = document.createElement('article');
   card.className = 'searchCard252';
   const link = document.createElement('a');
-  link.href = destination(entry.url);
+  link.href = destination(view==='all'?entry.url:resumeURL(entry));
   link.dataset.searchEntry = entry.id;
   const title = document.createElement('h3');
   title.textContent = entry.title;
