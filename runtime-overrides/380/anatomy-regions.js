@@ -2540,6 +2540,15 @@ export const regions=[
         "contentKind": "reference"
       },
       {
+        "title": "SSR Bone-RADS · сценарии",
+        "description": "Применимость, категории и тактика при случайной находке",
+        "url": "bone-ssr.html",
+        "icon": "ssrMarrow",
+        "thumb": "menu-thumbs/bone-marrow.svg",
+        "type": "одиночный очаг КТ МРТ SSR Bone-RADS применимость",
+        "contentKind": "reference"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк, реконверсия и замещение",
         "url": "bone-marrow.html?from=bones",

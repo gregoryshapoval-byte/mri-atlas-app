@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10171f">
+<title>SSR Bone-RADS · сценарии · MRIAtlas</title>
+<link rel="stylesheet" href="bone-normal.css">
+<style>
+#choices{display:grid;gap:6px;margin:10px 0}
+#choices button{text-align:left;height:auto;white-space:normal;min-height:44px}
+#choices button[aria-pressed=true]{border-color:#82ddcd;background:#244752}
+#feedback{margin-top:10px}
+#practice footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#progress{margin-right:auto}
+#scope,#practiceCases,main>details{margin:8px 0}
+#criteria label{display:block;margin:10px 0}
+#actions{display:grid;gap:6px}
+#actions button{height:auto;text-align:left;white-space:normal;min-height:44px}
+#actions button[aria-pressed=true]{border-color:#82ddcd;background:#244752}
+#reason,#decision{color:#93e5da}
+</style></head>
+<body>
+<header><a id="origin" href="region.html?area=bones">‹ Кости и костный мозг</a><a href="index.html">Главная</a></header>
+<main>
+<h1>SSR Bone-RADS · сценарии</h1>
+<small>Один случайно выявленный очаг у взрослого на КТ или МРТ.</small>
+<details id="scope">
+<summary>Проверить применимость SSR</summary>
+<p>Учебная проверка условий. Категорию по этим ответам определить нельзя.</p>
+<form id="criteria">
+<label>Возраст<select name="age"><option value="">Не указан</option><option value="yes">Взрослый</option><option value="no">Младше 18 лет</option></select></label>
+<label>Число очагов<select name="count"><option value="">Не уточнено</option><option value="yes">Один очаг</option><option value="no">Множественное или диффузное</option></select></label>
+<label>Цель исследования<select name="intent"><option value="">Не указана</option><option value="yes">Случайная находка</option><option value="no">Известный очаг / стадирование</option></select></label>
+<label>Метод выявления<select name="method"><option value="">Не указан</option><option value="mr">МРТ</option><option value="ct">КТ</option><option value="no">Рентгенография или иное</option></select></label>
+<p id="decision" role="status"></p><button type="reset">Сбросить условия</button>
+</form>
+<p>Контроль уже известного очага не считается новой случайной находкой. Онкоанамнез сам по себе не исключает случайную находку. Если после выявления очага боль удалось связать именно с ним, это настораживающий признак. Боль в соседнем суставе может иметь другую причину.</p>
+</details>
+<details id="practiceCases"><summary>Практикум · выбрать тактику</summary>
+<p>Отдельные условные задачи. Они не относятся к снимкам ниже или ответам проверки применимости.</p>
+<label for="case">Ситуация</label><select id="case"></select>
+<p id="scenario"></p><div id="actions" role="group" aria-label="Варианты тактики"></div>
+<p role="status" id="reason"></p>
+<button id="clearCases">Начать заново</button>
+</details>
+<details><summary>Четыре категории и сроки</summary>
+<ol>
+<li><b>Bone-RADS 1.</b> Характерная доброкачественная находка. Специального обследования очага не требуется.</li>
+<li><b>Bone-RADS 2.</b> Данных недостаточно. Укажите, что уточнить другим методом или дополнительной серией, например КТ матрикса или МРТ с химическим сдвигом.</li>
+<li><b>Bone-RADS 3.</b> Неопределённый очаг без настораживающих признаков, выбран контроль тем же методом. Интервалы 6, 6 и 12 месяцев, то есть через 6, 12 и 24 месяца от исходного исследования. При росте или новых признаках риска пересмотрите тактику.</li>
+<li><b>Bone-RADS 4.</b> Подозрение на злокачественность или необходимость лечения. Профильное направление к ортопеду-онкологу и/или биопсия. При подозрении на первичную саркому согласуйте биопсию в профильном центре.</li>
+</ol>
+<p><b>Учебная формулировка для категории 3.</b> Взрослый без значимого онкоанамнеза. В диафизе бедренной кости случайно выявлен одиночный очаг 9 мм, на Т1 изоинтенсивный мышце, на Т2 гиперинтенсивный. Характерных признаков конкретного доброкачественного образования и признаков риска нет. Боль с очагом не связана.</p>
+<p><b>Заключение.</b> Неопределённый очаг бедренной кости, SSR Bone-RADS 3. Выбран контроль МРТ через 6 месяцев. При стабильности — через 12 и 24 месяца от исходного исследования.</p>
+<p>Категории задают действия, а не проценты риска или гистологический диагноз. Это учебные примеры рекомендаций SSR 2022 года. Не смешивайте SSR с отдельной системой ACR для рентгенограмм.</p>
+</details>
+<label for="topic">Разбор снимков</label>
+<select id="topic"></select>
+<div class="steps">
+<button id="prev" aria-label="Предыдущий кадр">‹</button>
+<select id="frame" aria-label="Выбрать кадр"></select>
+<button id="next" aria-label="Следующий кадр">›</button>
+</div>
+<section aria-label="МРТ, рентгенограммы и КТ">
+<div id="screen"><div id="crop"><img id="scan" alt=""></div><span id="error" hidden>Снимок недоступен</span></div>
+<div class="controls">
+<button id="fit">Весь кадр</button>
+<button id="minus" aria-label="Уменьшить">−</button>
+<button id="plus" aria-label="Увеличить">+</button>
+<button id="compare" aria-pressed="false">Сравнить</button>
+</div>
+<p class="meta" id="series" aria-live="polite"></p>
+<p id="note"></p>
+<aside id="pair" hidden>
+<label for="other">Второй кадр</label><select id="other"></select>
+<div id="second"><div id="crop2"><img id="scan2" alt=""></div></div>
+<button id="fit2">Весь кадр</button>
+<p id="note2"></p>
+</aside>
+<p id="context" class="context"></p>
+<details><summary>Обозначения серий</summary>
+<p>IP и OP — в фазе и противофазе. HU — единицы Хаунсфилда. ПСА — простатический специфический антиген. ROI — область измерения. FS — подавление сигнала жира. STIR — подавление жира с помощью короткого времени инверсии. КУ — контрастное усиление.</p>
+</details>
+<details id="original" hidden><summary>Исходная иллюстрация целиком</summary>
+<img alt="Все панели публикации" style="position:static;width:100%;margin-top:8px"></details>
+</section>
+<section class="box">
+<h2>Как читать снимки</h2>
+<div id="diagram"></div>
+<p id="legend"></p>
+</section>
+<section class="box">
+<h2>Что внести в описание</h2>
+<p id="pattern"></p>
+<h3>Что может изменить вывод</h3><p id="pitfall"></p>
+</section>
+<section class="box" id="practice">
+<h2>Самопроверка</h2>
+<p id="question"></p>
+<div id="choices" role="group" aria-labelledby="question"></div>
+<p id="feedback" role="status"></p>
+<footer><small id="progress"></small><button id="reviewStep">Дальше</button><button id="resetQuiz">Сбросить</button></footer>
+</section>
+<details class="box"><summary>Что проверить перед заключением</summary>
+<ol>
+<li>Проверьте, почему выполнено исследование. Уточните возраст, локализацию боли, наличие других очагов, опухоль в анамнезе и доступные сравнения.</li>
+<li>На МРТ начните с нативной Т1 без подавления жира. Если её нет, получите Т1 до выбора ветви. Сравните с мышцей или диском и подкожным жиром. Кровь и уровни жидкости направляют в ветвь высокого Т2.</li>
+<li>При низком Т1 и высоком Т2 исключите связь боли с очагом, опухоль со склонностью к костным метастазам, вовлечение кортикального слоя, внекостный рост, патологический перелом, отёк мозга вокруг очага, солидное усиление, повышенный ПСА и очаг грудины при раке молочной железы. Любой из этих признаков в этой ветви ведёт к категории 4.</li>
+<li>При низких Т1 и Т2 проверьте светлый ободок на Т2, солидное усиление, анамнез, локализацию и ПСА. При неоднозначной картине не объявляйте очаг эностозом только по низкому сигналу.</li>
+<li>На КТ разделите участки просветления и склеротические или смешанные очаги. Для обеих ветвей важны обусловленная очагом боль, вовлечение кортикального слоя, агрессивная реакция надкостницы, мягкотканное распространение и патологический перелом. Затем учитывайте анамнез, жир, матрикс и характерные доброкачественные варианты.</li>
+</ol><p>Для неопределённых очагов в позвонках особенно важны клинические данные и прежние исследования. В работе Barkovich и Mehan согласие двух специалистов было умеренным. В исследование включили и множественные очаги, поэтому результаты нельзя переносить на все случайные одиночные находки.</p>
+<p>Сопоставьте с рентгенограммами, если они доступны. Для присвоения категории используйте полную ветвь первоисточника, а не отдельный пример.</p></details>
+<section class="box">
+<h2>Условный пример протокола</h2>
+<small>Учебная формулировка для полной серии. К показанному пациенту не относится.</small>
+<h3>Описание</h3><p id="description"></p>
+<h3>Заключение</h3><p id="conclusion"></p>
+</section>
+<section class="box">
+<h2>GE SIGNA Voyager · 1,5 Т</h2>
+<p id="limit"></p>
+<p>Проверьте нативную Т1, серию с подавлением жира и вторую плоскость. Отметьте неоднородное жироподавление, движение или ограниченный охват. Печатные панели не калиброваны для измерений.</p>
+<small>Ориентиры для адаптации протокола. Параметры публикаций могут отличаться. На данном аппарате примеры не проверялись.</small>
+</section>
+<details class="box"><summary>Источники и права на снимки</summary>
+<p id="credit"></p>
+<p>«Весь кадр» показывает выбранную панель. Исходный рисунок доступен под снимками. Авторские метки сохранены. Изменены отображение и масштаб, добавлены русские пояснения и схемы. Снимки опубликованы под CC BY 4.0.</p>
+<ul>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9283187/">Chang и соавт. · полный алгоритм SSR, рис. 1 и таблица 1</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/16244268/">Zajick и соавт. · химический сдвиг в позвонках</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/27101076/">Ulano и соавт. · плотность эностозов и нелеченых метастазов</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/32755207/">Azar и соавт. · ограничения порогов HU</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/42557020/">Barkovich и Mehan · воспроизводимость оценки позвонков</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11723950/">British Sarcoma Group · направление до биопсии</a></li>
+</ul>
+</details>
+</main>
+<script type="module" src="bone-ssr.js"></script>
+</body></html>

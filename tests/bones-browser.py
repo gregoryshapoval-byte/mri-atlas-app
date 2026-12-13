@@ -35,6 +35,7 @@ def visit_routes(page, base):
             assert page.locator('#primaryMarrow').get_attribute('href') == 'bone-primary.html?from=' + area
             assert page.locator('#multipleMarrow').get_attribute('href') == 'bone-multiple.html?from=' + area
             assert page.locator('#spreadMarrow').get_attribute('href') == 'bone-spread.html?from=' + area
+            assert page.locator('#ssrMarrow').get_attribute('href') == 'bone-ssr.html?from=' + area
             assert page.locator('#mimicsMarrow').get_attribute('href') == 'bone-mimics.html?from=' + area
             assert page.locator('#descriptionMarrow').get_attribute('href') == 'bone-description.html?from=' + area
             suffix = '#brodie' if name == 'lesions' else ''
@@ -105,7 +106,7 @@ def visit_bones(page, base):
     assert page.locator('#heading').inner_text() == area
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     targets = page.locator('#cards a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
-    assert len(set(targets)) == len(targets) == 56
+    assert len(set(targets)) == len(targets) == 57
     assert targets.pop(0) == 'bone-normal.html'
     page.locator('#cards a[href="bone-normal.html"]').click()
     page.wait_for_url(base + 'bone-normal.html**')
@@ -181,6 +182,11 @@ def visit_bones(page, base):
     page.wait_for_url(base + 'bone-spread.html#joint/15c')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
+    assert targets.pop(0) == 'bone-ssr.html'
+    page.locator('#cards a[href="bone-ssr.html"]').click()
+    page.wait_for_url(base + 'bone-ssr.html#fat/11a')
+    page.locator('#origin').click()
+    page.wait_for_url(base + menu)
     for target, selector in zip(targets[:4], ['#featureTitle', '#b282quick', '#b282photos', '#management']):
         page.locator(f'#cards a[href="{target}"]').click()
         page.wait_for_url(base + target)
@@ -242,7 +248,7 @@ def visit_bones(page, base):
         page.locator('#marrowLink').click()
         page.locator('#backRegion').click()
         page.wait_for_url(base + 'region.html?area=male-pelvis')
-    print(page.viewport_size, 'PASS: 56 menu links, search state, presacral return')
+    print(page.viewport_size, 'PASS: 57 menu links, search state, presacral return')
 
 
 def check_panels(page, sizes):
@@ -287,6 +293,51 @@ def check_panels(page, sizes):
     }""", sizes)
     page.locator('#compare').click()
     assert page.locator('#pair').is_hidden()
+
+
+def visit_ssr(page, base):
+    pairs = dict(fat=[1,0,0], red=[1,0,3,2], matrix=[1,2,0], history=[1,0,1],
+                 alarm=[1,0,0,4,3], cyst=[1,0,1], dense=[1,2,1], cartilage=[1,0], lucent=[1,0,3,2])
+    check_tumor_cases(page, base, 'ssr', 'жировой очаг', pairs,
+                      frames=('11a','11b','11c'), figure_count=13, answers=[1,0,2,1,0,2,1,0,2])
+    page.goto(base + 'bone-lesions.html?from=spine&tab252=management#management')
+    page.locator('#ssrPractice').click()
+    page.wait_for_url(base + 'bone-ssr.html?from=spine#fat/11a')
+    assert page.locator('#origin').get_attribute('href') == 'region.html?area=spine'
+    page.locator('#scope summary').click()
+    page.evaluate('''() => {
+        const f = document.querySelector('#criteria');
+        const result = () => document.querySelector('#decision').textContent;
+        const values = s => [...s.options].map(o=>o.value);
+        for (const age of values(f.elements.age))
+        for (const count of values(f.elements.count))
+        for (const intent of values(f.elements.intent))
+        for (const method of values(f.elements.method)) {
+            const data = {age,count,intent,method};
+            for (const [k,v] of Object.entries(data)) f.elements[k].value=v;
+            f.dispatchEvent(new Event('change'));
+            const a = Object.values(data);
+            const expected = a.includes('no') ? 'Вне области' : a.includes('') ?
+              'Недостаточно' : 'Условия выполнены. '+(method==='ct'?'КТ':'МРТ');
+            if (!result().startsWith(expected)) throw Error(JSON.stringify(data));
+        }
+    }''')
+    page.locator('#criteria button').click()
+    page.wait_for_function("document.querySelector('#decision').textContent.startsWith('Недостаточно')")
+    assert page.locator('#criteria select').evaluate_all('ss => ss.every(s => !s.value)')
+    page.locator('#practiceCases summary').click()
+    answers = [0,0,0,0,1,2,3,4,2,4,4]
+    assert page.locator('#case option').count() == len(answers)
+    for i,correct in enumerate(answers):
+        page.locator('#case').select_option(index=i)
+        assert not page.locator('#reason').inner_text()
+        for k in [(correct+1)%5, correct]:
+            page.locator('#actions button').nth(k).click()
+            assert page.locator('#reason').inner_text().startswith('Верно.' if k==correct else 'Проверьте')
+    page.locator('#clearCases').click()
+    assert not page.locator('#reason').inner_text()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    print(page.viewport_size, 'PASS: 108 eligibility combinations, 11 scenarios, legacy SSR tab')
 
 
 def visit_spread(page, base):
@@ -939,6 +990,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(root))
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
+        visit_ssr(page, base)
         visit_spread(page, base)
         visit_multiple(page, base)
         visit_primary(page, base)
