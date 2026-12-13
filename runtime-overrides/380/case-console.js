@@ -38,6 +38,9 @@ function jump(node,bar){
 function init(){
  const main=document.querySelector('main'),title=main?.querySelector('h1');
  if(!title||id('clinicalKeys')||id('caseKeys'))return;
+ if(id('topic')&&id('viewer')&&id('signs')&&id('conclusion')&&/\/(optic-pathway|orbit-(muscles|inflammation|tumors|vascular|lacrimal|globe|apex))\.html$/.test(location.pathname)){
+   void import('./orbit-console.js').then(m=>m.mountOrbit());return
+ }
  const reports=[...main.querySelectorAll('.breast-report')];
  if(reports.length||id('report-bpe')){
    document.head.append(make('style',css));

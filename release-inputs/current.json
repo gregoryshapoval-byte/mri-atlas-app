@@ -1790,6 +1790,8 @@
     "knee-quick.js",
     "pelvis-quick.js",
     "female-console.js",
+    "orbit-quick.js",
+    "orbit-console.js",
     "pelvis-console.js",
     "wrist-quick.js",
     "wrist-console.js",

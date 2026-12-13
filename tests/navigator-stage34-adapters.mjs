@@ -63,7 +63,7 @@ const has=(node,text)=>[node,...node.descendant()].some(n=>n.textContent.include
    assert.ok(f.lastURL().includes('pattern='+pid));checked++;
   }
  }
- assert.equal(checked,20);console.log('Orbital branches and routes:',checked);
+ assert.equal(checked,21);console.log('Orbital branches and routes:',checked);
 }
 {
  const f=fixture([], '/bone-lesions.html');

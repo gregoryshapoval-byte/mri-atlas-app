@@ -1,3 +1,4 @@
+import {orbitHome} from './orbit-quick.js';
 import {pelvicHome} from './pelvis-quick.js';
 import {wristHome} from './wrist-quick.js';
 import {shoulderHome} from './shoulder-quick.js';
@@ -320,7 +321,8 @@ function renderGroupedMenu() {
   const query = term.toLocaleLowerCase('ru').replace(/ё/g,'е');
   const matchingGroups = illustratedMenu && query ? groupedMenu.filter(g=>g.title?.toLocaleLowerCase('ru').replace(/ё/g,'е').includes(query)) : [];
   const groupMatches = new Set(matchingGroups.flatMap(g=>g.urls));
-  const results = groupedItems.filter(item => matches(item, term) || groupMatches.has(item.url));
+  const results = groupedItems.filter(item => matches(item, term) || groupMatches.has(item.url))
+    .filter(item=>area!=='orbits'||!item.url.startsWith('orbits-optic.html'));
   const byUrl = new Map(results.map(item => [item.url, item]));
   if (illustratedMenu && !bones) document.querySelector('#regionDescription').textContent = area==='knee' ? '3D-ракурсы, МР-анатомия и клинические разборы' : ['male-pelvis','female-pelvis'].includes(area) ? 'МР-анатомия, лимфоузлы и клиническая диагностика' : 'МР-анатомия, диагностический навигатор и клинические модули';
   document.querySelector('#crumb').hidden = true;
@@ -364,6 +366,7 @@ function renderGroupedMenu() {
     return;
   }
   host.append(...results.filter(item => !groupedUrls.has(item.url)).map(item => brainRow('a', item)));
+  if(area==='orbits'&&!term){search.placeholder='Неврит, ретробульбарное образование…';orbitHome(host)}
   if(area==='female-pelvis'&&!term){search.placeholder='Узел миометрия, высокий T1, параметрий…';pelvicHome(host,true)}
   if(area==='male-pelvis'&&!term){search.placeholder='PI-RADS, ложе, свищ, VI-RADS…';pelvicHome(host)}
   if(area==='wrist'&&!term){search.placeholder='TFCC, локтевая боль, фовеа…';wristHome(host)}
