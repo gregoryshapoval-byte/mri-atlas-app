@@ -1,3 +1,4 @@
+import {brainDesk} from './brain-desk.js';
 import {isStage8Page,stage8Icon,stage8Comparisons,appendStage8Scheme} from './brain-stage8-console.js';
 import {isStage7Page,stage7Icon,stage7Comparisons,appendStage7Scheme} from './atrophy-csf-console.js';
 import {isInfectionPage,infectionIcon,infectionComparisons,appendInfectionScheme} from './infection-console.js';
@@ -304,6 +305,7 @@ export function mountViewer(root, page, config, comparisons = []) {
 
   function showCase(entry,restorePanel=false,requestedPanel) {
     current = entry;
+    if(!entry)brainDesk(root,page,null);
     selectedPanel=entry&&Number.isInteger(requestedPanel)&&requestedPanel>=0&&requestedPanel<entry.panels.length?requestedPanel:entry&&restorePanel?casePanelFromLocation(entry):0;
     if(entry){outcome?.selectCase(entry.id);wmComparison?.selectCase(entry.id);vascularComparison?.selectCase(entry.id);infectionComparison?.selectCase(entry.id);stage7Comparison?.selectCase(entry.id);stage8Comparison?.selectCase(entry.id);}
     if(tumor) clearCaseToolbar(shot);
@@ -330,6 +332,7 @@ export function mountViewer(root, page, config, comparisons = []) {
       selectionByPattern.set(pattern.value,{id:entry.id,panel:index});
       [...series.children].forEach((choice, n) => choice.setAttribute('aria-pressed', String(index === n)));
       shot.replaceChildren(figure(entry.panels[index]));
+      brainDesk(root,page,entry,index,shot,comparisonBlocks[0],cases,figure);
       if(toolbar){toolbar.update(index);if(entry.panels.length>1)shot.append(toolbar.nav);}
       if(user)save();
     }

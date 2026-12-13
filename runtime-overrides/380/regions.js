@@ -1,3 +1,4 @@
+import {brainHome} from './brain-quick.js';
 import {orbitHome} from './orbit-quick.js';
 import {pelvicHome} from './pelvis-quick.js';
 import {wristHome} from './wrist-quick.js';
@@ -366,6 +367,7 @@ function renderGroupedMenu() {
     return;
   }
   host.append(...results.filter(item => !groupedUrls.has(item.url)).map(item => brainRow('a', item)));
+  if(area==='brain'&&!term){search.placeholder='Киари, ограничение диффузии, НТГ…';brainHome(host)}
   if(area==='orbits'&&!term){search.placeholder='Неврит, ретробульбарное образование…';orbitHome(host)}
   if(area==='female-pelvis'&&!term){search.placeholder='Узел миометрия, высокий T1, параметрий…';pelvicHome(host,true)}
   if(area==='male-pelvis'&&!term){search.placeholder='PI-RADS, ложе, свищ, VI-RADS…';pelvicHome(host)}

@@ -1,3 +1,4 @@
+import {brainDesk} from './brain-desk.js';
 import {mountWhiteMatterPatternMenu} from './white-matter-console.js';
 import {appendTumorScheme,installTumorConsole,makeCaseTools,buildCaseToolbar,casePanelFromLocation,saveTumorPanel,clinicalPatternIcon} from './tumor-console.js';
 import {appendCaseScheme} from './case-schemes341.js';
@@ -144,6 +145,7 @@ function showPanel(index,user=false) {
   [...panelButtons.children].forEach((button, n) =>
     button.setAttribute('aria-pressed', String(n === index)));
   shot.replaceChildren(figure(activeCase.panels[index]));
+  brainDesk(root,"glioblastoma",activeCase,index,shot,at("gbm-comparison"));
   toolbar.update(index);if(activeCase.panels.length>1)shot.append(toolbar.nav);
   if(user)saveTumorPanel(activeCase,index);
 }

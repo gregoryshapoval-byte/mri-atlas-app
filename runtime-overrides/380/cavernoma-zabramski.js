@@ -56,7 +56,7 @@ section.addEventListener('click', event => {
 });
 
 function showForPattern(pattern) {
-  const controls = document.querySelector('#neuro306 .neuro-view-controls');
+  const controls = document.getElementById('gallery306');
   if (controls && controls.nextElementSibling !== section) controls.after(section);
   section.hidden = pattern !== 'cavernoma';
 }

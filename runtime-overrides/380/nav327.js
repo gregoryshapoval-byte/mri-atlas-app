@@ -16,10 +16,23 @@ if (!provided && !rootUrl.searchParams.has('navSkip')) {
 }
 function link(text,url){if(preview&&!/^https?:/.test(url))return make('span',text+' · доступно в приложении','muted');const a=make('a',text);a.href=url;return a;}
 function save(){const skipped=[...skippedQuestions].join(',');try{sessionStorage.setItem(storageKey,JSON.stringify(state));sessionStorage.setItem(storageKey+'-skip',skipped);}catch{}const u=new URL(location.href);if(skipped)u.searchParams.set('navSkip',skipped);else u.searchParams.delete('navSkip');for(const f of fields){u.searchParams.delete('n_'+f.id);if(state[f.id])u.searchParams.set('n_'+f.id,state[f.id]);}try{history.replaceState(null,'',u);}catch{}}
-for(const f of fields){const box=make('div',undefined,'control'),l=make('label',f.label),s=make('select');box.dataset.field=f.id;s.id='field327-'+f.id;l.htmlFor=s.id;for(const [v,t]of f.options){const o=make('option',t);o.value=v;s.append(o);}s.value=state[f.id];s.onchange=()=>{skippedQuestions.delete(f.id);state[f.id]=s.value;if(f.id==='therapy_contrast'){state.enhance='';$('#field327-enhance').value='';}if(f.id==='therapy_kind'){state.therapy_time='';state.therapy_field='';$('#field327-therapy_time').value='';$('#field327-therapy_field').value='';}save();render();};box.append(l,s);if(f.help){const h=make('details',undefined,'fieldhelp');h.append(make('summary','Как оценить'),make('p',f.help,'hint'));box.append(h);}$('#'+f.group+'Fields327').append(box);}
+for(const f of fields){const box=make('div',undefined,'control'),l=make('label',f.label),s=make('select');box.dataset.field=f.id;s.id='field327-'+f.id;l.htmlFor=s.id;for(const [v,t]of f.options){const o=make('option',t);o.value=v;s.append(o);}s.value=state[f.id];s.onchange=()=>{skippedQuestions.delete(f.id);state[f.id]=s.value;if(f.id==='therapy_contrast'){state.enhance='';$('#field327-enhance').value='';}if(f.id==='therapy_kind'){state.therapy_time='';state.therapy_field='';$('#field327-therapy_time').value='';$('#field327-therapy_field').value='';}save();render();collapseMatchingFilters();};box.append(l,s);if(f.help){const h=make('details',undefined,'fieldhelp');h.append(make('summary','Как оценить'),make('p',f.help,'hint'));box.append(h);}$('#'+f.group+'Fields327').append(box);}
 function patch(values){Object.assign(state,sanitize({...state,...values}));for(const f of fields)$('#field327-'+f.id).value=state[f.id];save();render();}
 let editingFeature;
 const starts={dura:{dura:'broad'},posterior:{loc:'posterior'},ring:{enhance:'ring'},node:{structure:'cyst_node',enhance:'node'},ventricle:{loc:'ventricular',comp:'ventricular'},sellar:{loc:'sellar_region',comp:'sellar'},pineal:{loc:'pineal_region',comp:'pineal'},cortical:{loc:'cortical_region',comp:'intra'},mimics:{treatment:'untreated'},treated:{treatment:'treated'},deep:{loc:'deep'},uniform:{enhance:'uniform'},openring:{enhance:'open_ring'},noenhance:{enhance:'none'},csf:{structure:'csf'},blood:{blood:'suspected'},vessels:{vessels:'yes'}};
+// Collapse only when reaching the third positive choice with usable results.
+// Reopening to adjust a fourth finding must not immediately hide the controls.
+function collapseMatchingFilters(){
+ const r=lastEvaluation;
+ const count=r.selected.length;
+ const ready=(r.mode==='results'&&r.main.length>0)||(r.mode==='treated'&&r.therapy.cards.length>0);
+ const panel=$('#filters332');
+ if(panel.open&&ready&&count>=3&&!panel.dataset.collapsed){
+  panel.dataset.collapsed='true';
+  panel.open=false;
+  showResults();
+ }
+}
 function showResults() {
  const target = $('#output327').hidden ? $('#quickTitle332') : $('#resultsTitle327');
  target.focus({preventScroll:true});
@@ -172,6 +185,7 @@ function card(candidate) {
 function render(){
  const skipped = new Set([...skippedQuestions, ...fields.filter(field => state[field.id] === 'uncertain').map(field => field.id)]);
  const r=evaluate(state, skipped);lastEvaluation=r;renderTreated331(r);
+ if(r.selected.length<3)delete $('#filters332').dataset.collapsed;
  $('#filterSummary332').textContent = r.mode === 'treated' ? 'Все признаки после лечения'
   : r.selected.length ? 'Все признаки · ' + r.selected.length + ' выбрано' : 'Все признаки';
  const mimicsHome = r.mode === 'start' && state.treatment === 'untreated';
