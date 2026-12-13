@@ -50,7 +50,7 @@ export function marrowViewer(host, crop, img, fit, src, error) {
   };
 }
 
-export function mountMarrow({groups,sources,src,schematic}) {
+export function mountMarrow({groups,sources,src,schematic,topicId='topic'}) {
   const $ = id => document.getElementById(id);
   const origin = new URLSearchParams(location.search).get('from');
   const region = regions.find(r => r.id === origin && r.items.some(i=>i.url.startsWith('bone-marrow.html')));
@@ -98,7 +98,7 @@ export function mountMarrow({groups,sources,src,schematic}) {
     history.replaceState(history.state,'',url);
   }
   function selectGroup(start) {
-    group=groups[$('topic').selectedIndex];
+    group=groups[$(topicId).selectedIndex];
     for(const id of ['frame','other']) {
       $(id).replaceChildren(...group.frames.map(f=>new Option(f[1],f[0])));
     }
@@ -124,9 +124,9 @@ export function mountMarrow({groups,sources,src,schematic}) {
     $('frame').selectedIndex=($('frame').selectedIndex+delta+n)%n;
     draw();
   };
-  $('topic').replaceChildren(...groups.map(g=>new Option(g.title,g.id)));
-  $('topic').onchange=()=>selectGroup();
+  $(topicId).replaceChildren(...groups.map(g=>new Option(g.title,g.id)));
+  $(topicId).onchange=()=>selectGroup();
   const [initial,frame]=location.hash.slice(1).split('/');
-  if(groups.some(g=>g.id===initial))$('topic').value=initial;
+  if(groups.some(g=>g.id===initial))$(topicId).value=initial;
   selectGroup(frame);
 }

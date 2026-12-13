@@ -7,6 +7,7 @@ const lesion = '<circle cx="24" cy="27" r="4"/>';
 export const boneIcons = {
   'bones-header':['#88dccc',shaft+marrow],
   guideMarrow:['#87ead6','<circle cx="24" cy="24" r="18"/><path d="M32 13l-4 14-12 8 4-14zM20 21l8 6"/>'],
+  protocolMarrow:['#9ed0ff','<rect x="10" y="6" width="28" height="36" rx="5"/><path d="M15 16l3 3 5-6m3 3h7M15 26l3 3 5-6m3 3h7M16 35h16"/>'],
   normal:['#a4d8ff',shaft+'<path d="M20 24l3 3 6-7"/>'],
   redMarrow:['#ff939d',shaft+'<circle cx="24" cy="21" r="3"/><circle cx="24" cy="30" r="2"/>'],
   diffuseMarrow:['#d4b8ff',shaft+'<path d="M21 17h3m0 4h3m-6 4h3m0 4h3m-6 4h3"/>'],

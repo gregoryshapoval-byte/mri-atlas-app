@@ -2414,6 +2414,15 @@ export const regions=[
         "contentKind": "reference"
       },
       {
+        "title": "Протокол костей · 1,5 Т",
+        "description": "Серии, плоскости и контроль качества на GE SIGNA Voyager",
+        "url": "bone-protocol.html",
+        "icon": "protocolMarrow",
+        "thumb": "menu-thumbs/bone-marrow.svg",
+        "type": "протокол костного мозга МРТ 1,5 Т контроль",
+        "contentKind": "reference"
+      },
+      {
         "title": "Нормальный костный мозг",
         "description": "Возраст, локализация и варианты нормы",
         "url": "bone-normal.html",

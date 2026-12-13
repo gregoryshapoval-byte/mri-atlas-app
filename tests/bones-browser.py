@@ -35,6 +35,7 @@ def visit_routes(page, base):
             assert page.locator('#primaryMarrow').get_attribute('href') == 'bone-primary.html?from=' + area
             assert page.locator('#multipleMarrow').get_attribute('href') == 'bone-multiple.html?from=' + area
             assert page.locator('#spreadMarrow').get_attribute('href') == 'bone-spread.html?from=' + area
+            assert page.locator('#protocolMarrow').get_attribute('href') == 'bone-protocol.html?from=' + area
             assert page.locator('#guideMarrow').get_attribute('href') == 'bone-guide.html?from=' + area
             assert page.locator('#ssrMarrow').get_attribute('href') == 'bone-ssr.html?from=' + area
             assert page.locator('#mimicsMarrow').get_attribute('href') == 'bone-mimics.html?from=' + area
@@ -54,6 +55,14 @@ def visit_routes(page, base):
             if area == 'knee':
                 assert page.locator('#photos272').count() == 1
             page.locator(back).click()
+            page.wait_for_url(base + menu)
+            page.goto(base + url)
+            if area == 'knee':
+                page.locator('#reference272 > summary').click()
+            page.locator('#protocolMarrow').click()
+            page.wait_for_url(base + 'bone-protocol.html?from=' + area + '#sifk/12b')
+            assert page.locator('#lesson').get_attribute('href') == 'bone-subchondral.html?from=' + area + '#sifk/12b'
+            page.locator('#origin').click()
             page.wait_for_url(base + menu)
             page.goto(base + url)
             if area == 'knee':
@@ -114,10 +123,15 @@ def visit_bones(page, base):
     assert page.locator('#heading').inner_text() == area
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     targets = page.locator('#cards a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
-    assert len(set(targets)) == len(targets) == 58
+    assert len(set(targets)) == len(targets) == 59
     assert targets.pop(0) == 'bone-guide.html'
     page.locator('#cards a[href="bone-guide.html"]').click()
     page.wait_for_url(base + 'bone-guide.html#plate')
+    page.locator('#origin').click()
+    page.wait_for_url(base + menu)
+    assert targets.pop(0) == 'bone-protocol.html'
+    page.locator('#cards a[href="bone-protocol.html"]').click()
+    page.wait_for_url(base + 'bone-protocol.html#sifk/12b')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
     assert targets.pop(0) == 'bone-normal.html'
@@ -261,7 +275,7 @@ def visit_bones(page, base):
         page.locator('#marrowLink').click()
         page.locator('#backRegion').click()
         page.wait_for_url(base + 'region.html?area=male-pelvis')
-    print(page.viewport_size, 'PASS: 58 menu links, search state, presacral return')
+    print(page.viewport_size, 'PASS: 59 menu links, search state, presacral return')
 
 
 def check_panels(page, sizes):
@@ -306,6 +320,69 @@ def check_panels(page, sizes):
     }""", sizes)
     page.locator('#compare').click()
     assert page.locator('#pair').is_hidden()
+
+
+def visit_protocol(page, base):
+    routes = {
+        'sifk': ('subchondral', 4), 'sacrum': ('fractures', 6),
+        'anemia': ('diffuse', 3), 'heel': ('infection', 2),
+        'danger': ('cysts', 3), 'myeloma': ('multiple', 8), 'stir': ('edema', 8)
+    }
+    page.goto(base + 'bone-protocol.html?from=hip#anemia/3b')
+    page.wait_for_function("document.querySelector('#frame').value==='3b'")
+    assert page.locator('#protocol option').count() == len(routes)
+    assert page.locator('#origin').get_attribute('href') == 'region.html?area=hip'
+    links = {}
+    checklists = set()
+    for key, (module, count) in routes.items():
+        page.select_option('#protocol', key)
+        assert page.locator('#frame option').count() == count
+        assert page.locator('#steps li').count() == 3
+        assert page.locator('#basis a[href^="https://"]').count()
+        assert page.locator('#credit a[href="https://creativecommons.org/licenses/by/4.0/"]').count()
+        assert page.locator('#items input:checked').count() == 0
+        assert page.locator('#items input').count() == 4
+        for box in page.locator('#items input').all():
+            box.check()
+        assert '4 из 4' in page.locator('#status').inner_text()
+        checklists.add(page.locator('#items').inner_text())
+        page.locator('#compare').click()
+        for i in range(count):
+            page.select_option('#frame', index=i)
+            page.locator('#scan').evaluate('img=>img.decode()')
+            page.locator('#scan2').evaluate('img=>img.decode()')
+            assert page.locator('#frame').input_value() != page.locator('#other').input_value()
+            assert page.locator('#diagram svg').count() == 1
+            assert not page.locator('#error').is_visible()
+            assert page.locator('#items input:checked').count() == 4
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            for selector in ['#note', '#pattern', '#pitfall', '#description', '#conclusion', '#limit', '#contrast']:
+                assert page.locator(selector).text_content().strip()
+            page.locator('#fit').click()
+            assert page.locator('#screen').evaluate("""s=>{
+              const a=s.getBoundingClientRect(),b=s.firstElementChild.getBoundingClientRect();
+              return b.width>0 && b.height>0 && b.left>=a.left-1 && b.right<=a.right+1 &&
+                     b.top>=a.top-1 && b.bottom<=a.bottom+1;
+            }""")
+            page.locator('#original').evaluate('d=>d.open=true')
+            page.locator('#original img').evaluate('async img=>{if(img.src)await img.decode()}')
+            page.wait_for_function("document.querySelector('#original img').naturalWidth>0")
+            frame = page.locator('#frame').input_value()
+            href = f'bone-{module}.html?from=hip#{key}/{frame}'
+            assert page.locator('#lesson').get_attribute('href') == href
+            links[href] = page.locator('#scan').get_attribute('src')
+        page.locator('#compare').click()
+    page.locator('#reset').click()
+    assert page.locator('#items input:checked').count() == 0
+    assert len(links) == 34 and len(checklists) == 7
+    for href, src in links.items():
+        page.goto('about:blank')
+        page.goto(base + href)
+        page.locator('#scan').evaluate('img=>img.decode()')
+        assert page.locator('#scan').get_attribute('src') == src
+        assert page.locator('#frame').input_value() == href.split('/')[-1]
+        assert page.locator('#origin').get_attribute('href') == 'region.html?area=hip'
+    print(page.viewport_size, 'PASS: 7 protocols, checklists, 34 views, originals and linked series')
 
 
 def visit_guide(page, base):
@@ -1075,6 +1152,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(root))
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
+        visit_protocol(page, base)
         visit_guide(page, base)
         visit_ssr(page, base)
         visit_spread(page, base)
@@ -1096,7 +1174,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(root))
         visit_routes(page, base)
         gallery(page, base)
         assert not errors, errors
-        print(width, 'PASS: 24 round trips, gallery, 72 panels, 31 originals')
+        print(width, 'PASS: 24 direct returns and 24 each via guide and protocol, gallery, 72 panels, 31 originals')
         page.close()
     browser.close()
     server.shutdown()

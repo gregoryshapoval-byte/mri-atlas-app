@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10171f">
+<title>Протокол костей · 1,5 Т · MRIAtlas</title>
+<link rel="stylesheet" href="bone-normal.css">
+<style>
+#order{margin:8px 0}
+#order summary,.box summary{padding:7px 0}
+#order ol{padding-left:22px}
+#order li::marker,#status{color:#82ddcd;font-weight:600}
+#checks label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 0;font-size:15px;color:inherit}
+#checks input{width:20px;height:20px;flex-shrink:0;accent-color:#82ddcd}
+#checks p{margin:8px 0}
+#lesson{display:block;padding:10px 0}
+#basis,#credit{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><a id="origin" href="region.html?area=bones">‹ Кости и костный мозг</a><a href="index.html">Главная</a></header>
+<main>
+<h1>Протокол костей · 1,5 Т</h1>
+<label for="protocol">Задача исследования</label>
+<select id="protocol"></select>
+<details id="order" class="box" open>
+<summary>План серий · GE SIGNA Voyager</summary>
+<ol id="steps"></ol>
+<p id="contrast"></p>
+<p id="limit"></p>
+<small>Ориентиры для адаптации на 1,5 Т. Проверьте доступность серий, катушки и локальный протокол. Публикации включают другие аппараты и поля.</small>
+</details>
+<div class="steps">
+<button id="prev" aria-label="Предыдущий кадр">‹</button>
+<select id="frame" aria-label="Выбрать кадр"></select>
+<button id="next" aria-label="Следующий кадр">›</button>
+</div>
+<section aria-label="Снимки для проверки протокола">
+<div id="screen"><div id="crop"><img id="scan" alt=""></div><span id="error" hidden>Снимок недоступен</span></div>
+<div class="controls">
+<button id="fit">Весь кадр</button>
+<button id="minus" aria-label="Уменьшить">−</button>
+<button id="plus" aria-label="Увеличить">+</button>
+<button id="compare" aria-pressed="false">Сравнить</button>
+</div>
+<p class="meta" id="series" aria-live="polite"></p>
+<p id="note"></p>
+<aside id="pair" hidden>
+<label for="other">Второй кадр</label><select id="other"></select>
+<div id="second"><div id="crop2"><img id="scan2" alt=""></div></div>
+<button id="fit2">Весь кадр</button>
+<p id="note2"></p>
+</aside>
+<a id="lesson">Открыть этот кадр в исходном разделе →</a>
+<p id="context" class="context"></p>
+<details id="original" hidden><summary>Рисунок целиком с исходными метками</summary>
+<img alt="Все панели публикации" style="position:static;width:100%;margin-top:8px"></details>
+</section>
+<section class="box">
+<h2>Как читать снимки</h2>
+<div id="diagram"></div>
+<p id="legend"></p>
+</section>
+<section class="box">
+<h2>Что сопоставить</h2>
+<p id="pattern"></p>
+<h3>Что может изменить вывод</h3><p id="pitfall"></p>
+</section>
+
+<section class="box">
+<h2>Пример для другой учебной ситуации</h2>
+<small>Условная формулировка по полной серии. Уровни, размеры и выводы нельзя приписывать пациенту на иллюстрации.</small>
+<h3>Описание</h3><p id="description"></p>
+<h3>Заключение</h3><p id="conclusion"></p>
+</section>
+<section class="box" id="checks">
+<h2>Контроль перед завершением</h2>
+<small>Отметьте только то, что проверили на рабочей станции. При смене задачи отметки сбросятся.</small>
+<div id="items"></div>
+<p role="status" id="status"></p><button id="reset">Снять отметки</button>
+</section>
+<details class="box">
+<summary>Если качество серии недостаточно</summary>
+<p>Проверьте укладку, фиксацию и центрирование катушки. При неоднородном подавлении жира уточните объём шиммирования. До контрастирования можно добавить STIR. На Dixon проверьте, не перепутаны ли локально вода и жир.</p>
+<p>При низком отношении сигнал/шум проверьте покрытие катушки и уменьшите ускорение, если позволяет время. Повторите критичную плоскость при движении. На DWI сверьте геометрию с анатомической серией и картой измеряемого коэффициента диффузии (ADC).</p>
+<p>Т1 без подавления жира показывает распределение жирового мозга. Т2 FS означает Т2 с подавлением жира, STIR — подавление инверсионным импульсом. PD — взвешенность по протонной плотности. КУ — контрастное усиление.</p>
+<p>При неполном охвате укажите, какие отделы не оценены. Если дополнительную серию выполнить нельзя, отразите это в заключении. Показания и безопасность введения контрастного препарата проверяют до исследования по локальному регламенту.</p>
+</details>
+<section class="box">
+<h2>Источники</h2>
+<p id="basis"></p>
+<p id="credit"></p>
+<small>Панели публикации показаны с прицельным масштабом. «Весь кадр» вписывает панель, «Рисунок целиком» открывает исходную композицию. Схема условная. По этим изображениям нельзя измерять размеры и интенсивность сигнала.</small>
+</section>
+</main>
+<script type="module" src="bone-protocol.js"></script>
+</body>
+</html>
