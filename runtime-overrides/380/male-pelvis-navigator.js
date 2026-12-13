@@ -15,6 +15,11 @@ let visibleLimit=Math.max(12,Math.min(cases.length||12,Number(saved.visibleLimit
 let frames=saved.frames&&typeof saved.frames==='object'?saved.frames:{},opened=Array.isArray(saved.opened)?saved.opened:[0,1],scroll=Number.isFinite(saved.scroll)?saved.scroll:0;
 $('query').value='';$('picturesOnly').checked=saved.picturesOnly===true;
 function remember(){try{sessionStorage.setItem(key,JSON.stringify({selection,absent:[...absent],selected,frames,opened,visibleLimit,picturesOnly:$('picturesOnly').checked,scroll:window.scrollY}))}catch{}}
+if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('finding')==='restriction'){
+ selection=filters.map((g,i)=>i===0?['primary']:i===1?['prostate']:i===3?['restriction']:[]);
+ absent.clear();scroll=0;opened=[0,1,3];$('picturesOnly').checked=false;
+ const url=new URL(location.href);url.searchParams.delete('finding');history.replaceState(history.state,'',url);
+}
 const skipped=new Set(),tri=new Map();const groups=[];for(const [i,[name,items]] of filters.entries()){
  const d=el('details',undefined,'filter');d.open=opened.includes(i)||items.some(([id])=>absent.has(id)||selection[i].includes(id));const summary=el('summary',name),chips=el('div',undefined,'chips');d.append(summary,chips);groups.push([d,summary]);
  d.ontoggle=()=>{opened=groups.flatMap(([n],j)=>n.open?[j]:[]);remember()};
@@ -79,7 +84,7 @@ function renderResults(){
  box.append(actions);article.append(thumb,box);host.append(article)
  }}
  if(!mode.catalog&&matches.length>visibleLimit){showMore.textContent='Ещё '+Math.min(12,matches.length-visibleLimit)+' материалов';showAll.textContent='Все '+matches.length+' материалов →';host.append(showMore,showAll);}
- if(!matches.length)host.append(el('p','Нет материалов для этого контекста. Измените локализацию или запрос.'));
+ if(!matches.length)host.append(el('p','Нет материалов для этого контекста. Измените локализацию или запрос.'),btn('Сбросить условия',()=>$('reset').click()));
 }
 function render(){renderActiveCriteria(activeCriteria,filters,selection,absent,(i,id)=>{selection[i]=selection[i].filter(x=>x!==id);absent.delete(id);skipped.clear();visibleLimit=12;render()});let count=0;for(const [i,[d,s]] of groups.entries()){const n=selection[i].length+filters[i][1].filter(([id])=>absent.has(id)).length;count+=n;s.textContent=filters[i][0]+(n?' · '+n:'');for(const b of d.querySelectorAll('button')){b.setAttribute('aria-pressed',String(selection[i].includes(b.dataset.filter)));if(i<2&&b.dataset.filter){const ctx=i===0?[b.dataset.filter]:selection[0],loc=i===1?[b.dataset.filter]:selection[1];b.textContent=labels.get(b.dataset.filter)+' · '+indexCorpus.count(ctx,loc)}}}for(const [id,select] of tri){select.value=absent.has(id)?'absent':selection.flat().includes(id)?'present':'unknown';select.dataset.state=select.value;}$('selectedCount').textContent='Выбрано: '+count;comparison();renderResults();remember()}
 $('query').oninput=()=>{visibleLimit=12;render()};$('picturesOnly').onchange=()=>{visibleLimit=12;render()};$('clearCompare').onclick=()=>{selected=[];render()};$('reset').onclick=()=>{selection=filters.map(()=>[]);visibleLimit=12;absent.clear();skipped.clear();$('query').value='';$('picturesOnly').checked=false;render()};

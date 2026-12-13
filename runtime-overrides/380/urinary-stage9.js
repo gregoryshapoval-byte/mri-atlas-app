@@ -1,3 +1,4 @@
+import {pelvicCase} from './pelvis-console.js';
 import {viRadsPattern} from './urinary-stage9-rules.js';
 import {bladderCases,urethraCases,mimics,urethraTopics,normalLink} from './urinary-stage9-data.js';
 import {appendCaseScheme} from './case-schemes341.js';
@@ -48,9 +49,15 @@ function choose(id,index=0,update=true){
  appendCaseScheme(article,c.family,c.schemeKey);
  }else{add(article,'p','Подтверждённого клинического МР-примера в подборке нет. Ниже только условная схема и учебное описание.','note');schematic(article,c)}
  add(article,'h3','На что смотреть');if(c.context)add(article,'p',c.context,'context');add(article,'p',c.why);if(c.histology)add(article,'p','Гистология: '+c.histology);if(c.boundary)add(article,'p',c.boundary);add(article,'p',c.limit,'limit');
- add(article,'h3','Сравнить с нормой · точки на исходной анатомии');normals(article,c);if(isBladder)compare(article,c);
+ add(article,'h3',q().searchParams.get('pelvisOrigin')==='female'?'Сравнить с нормой · женский таз и мужские ориентиры':'Сравнить с нормой · точки на исходной анатомии');const anatomy=normals(article,c);
+ if(q().searchParams.get('pelvisOrigin')==='female'){
+  anatomy.before(link('Норма · женский таз','female-pelvis-mri.html'),n('p','Ниже — ориентиры мужского таза.'));
+ }
+ if(isBladder)compare(article,c);
  else if(['anastomosis','anastomosis-scar'].includes(c.id)){const other=urethraCases.find(x=>x.id===(c.id==='anastomosis'?'anastomosis-scar':'anastomosis'));const det=add(article,'details');add(det,'summary','Сравнение: послеоперационный рубец и стеноз (разные опубликованные примеры)');const row=add(det,'div',null,'u9compare');for(const a of [c,other]){const f=add(row,'figure'),img=add(f,'img');img.src=a.panels[0].file;img.alt=a.title;add(f,'figcaption',a.title);f.append(button('Открыть пример',()=>choose(a.id,0)))}}report(article,c);
  if(c.citation){const ref=add(article,'p',null,'source');ref.append(link(c.citation.author+' · '+c.citation.figure,c.citation.url),document.createTextNode(' · '+c.citation.license+(c.panels.some(p=>p.file.startsWith('urinary-stage9/'))?' · панели кадрированы из исходной композиции':' · источник сохранён')))}
+ pelvicCase(article,c,isBladder?'bladder':'urethra',{picker:select,items:all,missing:!c.panels});
+ article.querySelector('h3')?.classList.add('pcOld');
  if(update)save();
 }
 const u=q();const requested=u.searchParams.get('urinaryCase')||(isBladder?(u.searchParams.get('category')?'vi'+u.searchParams.get('category'):null):location.hash.slice(1));choose(requested,u.searchParams.get('frame'),false);

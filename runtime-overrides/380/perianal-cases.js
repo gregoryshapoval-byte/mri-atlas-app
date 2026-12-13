@@ -1,3 +1,4 @@
+import {pelvicCase} from './pelvis-console.js';
 import {setMalePelvisBreadcrumbs} from './male-pelvis-navigation.js';
 import {parksTypes,jamesGrades,classificationSvg} from './perianal-classifications.js';
 import {stage8NormalLink,modelForCase} from './perianal-stage8-data.js';
@@ -56,7 +57,7 @@ function renderCase(){
  for(const [plane,label] of [['ax','AX'],['sag','SAG'],['cor','COR']]){const a=make('a',(origin==='female'?'Норма (жен.) · ':'Норма (муж.) · ')+label);normal.push([a,plane]);jumps.append(a);}
  const v=stablePerianalViewer(c,perianalLayout(c),{frame,onChange:i=>{frame=i;for(const [a,p] of normal)a.href=stage8NormalLink(c.id,i,p,origin);remember()}});
  frame=v.index;for(const [a,p] of normal)a.href=stage8NormalLink(c.id,frame,p,origin);
- root.append(make('h3',c.title),v.root,jumps);
+ root.append(v.root,jumps);
  if(modelForCase(c.id)){const link=make('a','Открыть соответствующий учебный ход →','caseFeature');link.href=fistulaModelUrl(c.id,params);root.append(link)}
  root.append(make('p',c.series,'caseMeta'),clinicalFrameSummary(c.id,c.finding));
  const anatomy = clinicalFistulaLinks[c.id];
@@ -81,6 +82,7 @@ function renderCase(){
  root.append(reportLink);
  const sample=reportExample(c.id),worked=make('article',null,'fistula8-report');
  worked.append(make('h3','Условный пример описания'),make('p','Учебный случай: размеры, часы и классификация в этом тексте не относятся автоматически к опубликованным кадрам.'),make('p',sample.description),make('h4','Заключение'),make('p',sample.impression));
+ pelvicCase(root,c,c.id==='aly-6'?'sinus':'fistula',{picker:el('caseSelect'),image:v.root,items:cases,label:c.id==='aly-1'?'Parks I · межсфинктерный тип':undefined,report:[sample.description,sample.impression]});
  if(sample.classifications){const p=make('p','Для условного примера: '+Object.entries(sample.classifications).map(([k,v])=>({parks:'Parks',james:'St James',garg:'Garg'})[k]+': '+v).join(' · '));worked.append(p)}
  const copy=make('button','Копировать учебный текст');copy.type='button';copy.onclick=async()=>{const text=sample.description+'\nЗаключение: '+sample.impression;try{await navigator.clipboard.writeText(text);copy.textContent='Скопировано'}catch{const t=make('textarea');t.value=text;worked.append(t);t.select()}};worked.append(copy);root.append(worked,v.original);review.append(perianalCredit(c));
 }

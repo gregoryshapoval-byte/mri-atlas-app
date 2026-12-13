@@ -1,3 +1,4 @@
+import {pelvicCase} from './pelvis-console.js';
 import {setMalePelvisBreadcrumbs} from './male-pelvis-navigation.js';
 import {appendPelvicDiagram} from './pelvic-case-diagrams.js';
 import {comparisons, urethra, adt, sources, figureSizes} from './pelvis-clinical-data.js';
@@ -87,6 +88,14 @@ for (const topic of topics) {
     gallery.append(article);
   }
   section.append(gallery);
+  if(document.body.dataset.pelvisPage==='comparisons'){
+   const [first,second]=topic.cases;
+   const kind=topic.id==='rp'?'rp':topic.id==='rt'?'rt':topic.id==='quality'?'quality':'primary';
+   const sectionHint=section.querySelector('p');
+   const label=section.querySelector('h2');
+   label.hidden=sectionHint.hidden=true;
+   pelvicCase(section,{id:topic.id,title:topic.title,sign:topic.read,check:first.title+' · '+(second?.title||first.sequences),trap:'Сравниваемые примеры могут относиться к разным пациентам.'},kind,{image:gallery,picker:navigation,report:[first.finding,topic.read]});
+  }
   content.append(section);
 }
 

@@ -1,3 +1,4 @@
+import {pelvicCase,foldOptions,keepProstate} from './pelvis-console.js';
 import {cases} from './prostate-real338-data.js';
 import {appendCaseScheme,appendCaseReview} from './case-schemes341.js';
 import {buildPrimaryCases,primaryGroups,normalLink,piQualV2,volumeAndDensity} from './prostate-primary-stage4.js';
@@ -14,7 +15,7 @@ try{saved=JSON.parse(sessionStorage.getItem(storageKey)||'{}')||{}}catch{}
 let selected=items.find(c=>c.id===params.get('case338'))||items.find(c=>c.id===saved.caseId)||items[0];
 let index=selected.id===saved.caseId&&Number.isInteger(saved.frame)?Math.max(0,Math.min(selected.panels.length-1,saved.frame)):0;
 if(params.has("frame")&&/^\d+$/.test(params.get("frame")))index=Math.min(selected.panels.length-1,+params.get("frame"));
-function remember(){try{sessionStorage.setItem(storageKey,JSON.stringify({caseId:selected.id,frame:index}))}catch{}}
+function remember(){keepProstate(selected.id,index);try{sessionStorage.setItem(storageKey,JSON.stringify({caseId:selected.id,frame:index}))}catch{}}
 const section=el('section',undefined,'prostateReal338 primaryProstate4');section.id='real338';
 section.append(el('h2','МР-примеры · до лечения'));
 const groupButtons=el('div',undefined,'primary4-groups');groupButtons.setAttribute('aria-label','Темы первичной диагностики');
@@ -47,11 +48,15 @@ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 function openZoom(p,from=stageButton){opener=from;zoomImg.src=p.file;zoomImg.alt=p.label;zoomCaption.textContent=p.label;dialog.showModal()}
 section.append(groupButtons,choices,select,heading,viewport,controls,panelButtons,caption,context,nav,detailsHost);
 document.getElementById('prostateShortcuts').insertAdjacentElement('afterend',section);
+const options=foldOptions(section,[groupButtons,choices,select]);
+section.querySelector('h2').classList.add('pcOld');heading.classList.add('pcOld');
 function move(delta){index=(index+delta+selected.panels.length)%selected.panels.length;renderFrame()}
 function renderFrame(){
  const p=selected.panels[index];image.src=p.file;image.alt=p.label;frameLabel.textContent=(index+1)+' / '+selected.panels.length;caption.textContent=p.label;
  prev.disabled=next.disabled=selected.panels.length<2;
  for(const b of panelButtons.querySelectorAll('button'))b.setAttribute('aria-pressed',String(Number(b.dataset.index)===index));
+ const backURL=new URL(normal.href);
+ backURL.searchParams.set('returnFrame',String(index));normal.href=backURL.href;
  remember();
 }
 function choose(id){
@@ -83,6 +88,8 @@ function render(){
  detailsHost.append(report);
  const source=el('details');source.append(el('summary','Источник, лицензия и полная композиция'),el('p',selected.authors+' · рис. '+selected.figure),anchor(selected.license,selected.licenseUrl),el('span',' · '),anchor('Публикация',selected.source));
  const original=button('Увеличить оригинал',()=>openZoom({file:selected.original,label:'Оригинальная композиция'},original));source.append(original);if(selected.caption)source.append(el('p',selected.caption));detailsHost.append(source);
+ pelvicCase(section,selected,'primary',{picker:select,items,image:viewport});
+ if(!groupButtons.contains(document.activeElement))options.open=false;
  renderFrame();
 }
 render();

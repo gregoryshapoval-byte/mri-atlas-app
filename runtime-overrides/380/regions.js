@@ -1,3 +1,4 @@
+import {pelvicHome} from './pelvis-quick.js';
 import {wristHome} from './wrist-quick.js';
 import {shoulderHome} from './shoulder-quick.js';
 import {kneeHome} from './knee-quick.js';
@@ -363,6 +364,7 @@ function renderGroupedMenu() {
     return;
   }
   host.append(...results.filter(item => !groupedUrls.has(item.url)).map(item => brainRow('a', item)));
+  if(area==='male-pelvis'&&!term){search.placeholder='PI-RADS, ложе, свищ, VI-RADS…';pelvicHome(host)}
   if(area==='wrist'&&!term){search.placeholder='TFCC, локтевая боль, фовеа…';wristHome(host)}
   if(area==='shoulder'&&!term){search.placeholder='Bankart, киста, отёк подостной…';shoulderHome(host)}
   if(area==='knee'&&!term){search.placeholder='Корень, ПКС, отёк, SIFK…';kneeHome(host)}

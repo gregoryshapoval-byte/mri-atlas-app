@@ -1,3 +1,4 @@
+import {clinicalCaseUrl} from './perianal-clinical-links.js';
 import {createPanelGallery} from './case-panels.js';
 import {cases, perianalGallery, perianalCredit} from './perianal-case-gallery.js';
 import {publishedFistulaGallery, publishedFistulaCredit} from './perianal-lesson.js';
@@ -115,7 +116,8 @@ function renderExample(example) {
     credit = publishedFistulaCredit(example.publishedId);
   } else if (example.caseId) {
     const item = cases.find(item => item.id === example.caseId);
-    gallery = perianalGallery(item);
+    gallery = perianalGallery(item,[0]);
+    gallery.append(link('Все срезы этого примера',clinicalCaseUrl(item.id)));
     credit = perianalCredit(item);
   } else {
     const [width,height] = example.size;

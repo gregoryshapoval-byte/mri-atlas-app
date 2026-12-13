@@ -1,3 +1,5 @@
+import {pelvicCase} from './pelvis-console.js';
+import {reportExample} from './perianal-report-examples.js';
 import {createPanelGallery} from './case-panels.js';
 import {cases, perianalGallery, perianalCredit} from './perianal-case-gallery.js';
 import {clinicalCaseUrl} from './perianal-clinical-links.js';
@@ -156,6 +158,8 @@ mountSelector('vaginalFistulaChoice',vaginal,params.get('variant'),(item,key) =>
   vaginalExample.replaceChildren(element('h3',item.title),makeScanHint(key),
     publishedGallery(item.image,item.panels,item.title),element('p',item.finding),
     schematic(item),report,sourceCredit(item.image));
+  const sample=reportExample(key);
+  pelvicCase(vaginalExample,{id:key,title:item.title,sign:item.finding,check:sample.hint},'fistula',{picker:document.getElementById('vaginalFistulaChoice'),report:[sample.description,sample.impression]});
 });
 
 const comparison = document.getElementById('perianalFollowupExample');
@@ -173,6 +177,13 @@ mountSelector('perianalFollowupChoice',followup,params.get('followup'),(item,key
   }
   comparison.replaceChildren(element('h3',item.title),makeScanHint(item.caseId),stages,
     element('p',item.note),report,item.image ? sourceCredit(item.image) : perianalCredit(item.sourceCase));
+  const current=new URL(location.href);
+  if(location.hash==='#followup'&&current.searchParams.get('followup')!==key){
+   current.searchParams.set('followup',key);history.replaceState(history.state,'',current)
+  }
+  comparison.querySelector('h3').remove();
+  const lines=item.stages.map(([time,,note])=>time+' · '+note);
+  pelvicCase(comparison,{id:key,title:item.title,sign:lines[1],check:lines[0],trap:item.note},'followup',{picker:document.getElementById('perianalFollowupChoice'),image:stages,report:[lines.join(' '),item.stages[1][2]]});
   if (item.supplement) {
     const extra = document.createElement('details');
     extra.append(element('summary','Т2 в той же плоскости и исходный рисунок'),

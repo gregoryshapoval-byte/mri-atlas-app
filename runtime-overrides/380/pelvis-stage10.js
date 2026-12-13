@@ -1,3 +1,4 @@
+import {pelvicCase} from './pelvis-console.js';
 import {extras12b} from './pelvis-stage12b-data.js';
 import {reports,scrotalTopics,presacralTopics,spaceMap,normalLink} from './pelvis-stage10-data.js';
 import {setMalePelvisBreadcrumbs} from './male-pelvis-navigation.js';
@@ -44,6 +45,9 @@ function topicCard(host,family,row){
   viewer=slideFigures(host,figures,params().get('frame'),n=>{if(normal){normal.remove();normal=normalLinks(host,family,family,'topic-'+id,n)}putState('topic10',id,n,family==='testis'?'#stage10Topics':'#stage10PresacralTopics')});
  }else add(host,'p','Подтверждённый патологический МР-кадр отсутствует. Только условный учебный ориентир.','p10-note');
  schematic(host,family,kind,title);add(host,'h3','На что смотреть');if(extra)add(host,'p',extra.finding);add(host,'p',why);report(host,[description,conclusion]);
+ if(['testis','presacral'].includes(family)){
+  pelvicCase(host,{id,title,sign:extra?.finding||why},family,{report:[description,conclusion],picker:host.parentElement.querySelector('select'),missing:!extra,anchor:family==='testis'?'#stage10Topics':'#stage10PresacralTopics'});
+ }
  if(extra){const source=add(host,'details');add(source,'summary','Источник и лицензия');add(source,'p',extra.authors+' · рис. '+extra.figure+' · '+extra.license+' · отдельные панели без изменения диагностического контраста.');source.append(link('Публикация',extra.source));}
  add(host,'h3','Исходные анатомические ориентиры');normal=normalLinks(host,family,family,'topic-'+id,viewer?.frame||0);if(family==='presacral'&&kind==='bone')host.append(boneLinks());
 }
@@ -62,6 +66,8 @@ function bootTestis(){
  const figures=[...c.querySelectorAll(':scope > figure')].filter(f=>f.querySelector('.zoom305'));
  const info=add(c,'div',null,'p10-norm');add(info,'h3','Сопоставить с исходной нормой таза · обзорные ориентиры');normalLinks(info,'testis','testis',id,0);report(c,reports.testis[id]);
  const v=slideFigures(c,figures,0,n=>{selectedFrame=n;info.querySelector('.p10-links').remove();normalLinks(info,'testis','testis',id,n);putState('testisCase',id,n,'#'+c.id);});viewers.set(id,v);
+ const t=c.querySelector('h3');
+ pelvicCase(c,{id,title:t.textContent,sign:reports.testis[id]?.[0]},'testis',{report:reports.testis[id],picker:pick,anchor:'#'+c.id});t.classList.add('pcOld');
  }
  function choose(id,frame=0,write=true){active=cases.find(c=>c.id==='case305-'+id)||cases[0];const key=active.id.replace('case305-','');pick.value=key;cases.forEach(c=>{c.hidden=c!==active;c.classList.add('p10-hidden')});viewers.get(key).show(frame,false);selectedFrame=viewers.get(key).frame;const info=active.querySelector('.p10-norm');info.querySelector('.p10-links').remove();normalLinks(info,'testis','testis',key,selectedFrame);if(write)putState('testisCase',key,selectedFrame,'#'+active.id);}
  pick.onchange=()=>choose(pick.value);choose(start,params().get('frame'),false);

@@ -1,3 +1,4 @@
+import {pelvicCase} from './pelvis-console.js';
 import {setMalePelvisBreadcrumbs} from './male-pelvis-navigation.js';
 import {addedCases,splitCases,normalPostLink} from './rectal-post-stage7-data.js';
 import {mountReviewed,comparisonPanel,restoreZoomFocus} from './rectal-post-panels338.js';
@@ -156,7 +157,11 @@ function render() {
   const report = caseReport(entry);
   const comparison = buildComparison(entry);
   galleryRoot.querySelector('.warning').after(report,comparison,original);
-  gallery.before(caseJumps([['Снимки',gallery],['Схема',scheme],['Описание',report],['Сравнить',comparison]]));
+  const shortcuts=caseJumps([['Снимки',gallery],['Схема',scheme],['Описание',report],['Сравнить',comparison]]);
+  gallery.after(shortcuts);
+  galleryRoot.querySelector('h2').classList.add('pcOld');
+  const context=scenarios.postoperative.ids.includes(entry.id)?'postop':entry.id.startsWith('ww-')||entry.id==='growth-08'?'surveillance':'crt';
+  pelvicCase(galleryRoot,entry,context,{picker,items:cases,image:gallery,report:[entry.finding,report.querySelector('p:last-child')?.textContent||entry.classification]});
 }
 
 function rememberCase(clearCompare = true) {

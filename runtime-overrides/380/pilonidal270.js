@@ -1,3 +1,4 @@
+import {pelvicCase} from './pelvis-console.js';
 import {stablePilonidalViewer} from './perianal-stage8-viewer.js';
 import {appendPelvicDiagram} from './pelvic-case-diagrams.js';
 import {cases} from './pilonidal270-data.js';
@@ -5,6 +6,10 @@ const $=s=>document.querySelector(s),gallery=$('#gallery270'),groups={all:'Вс�
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const params=new URLSearchParams(location.search),from=params.get('from'),backs={spine:['region.html?area=spine','‹ Позвоночник'],pelvis:['region.html?area=pelvis','‹ Малый таз'],perianal:['perianal-cases.html','‹ Перианальные свищи']};
 if(Object.hasOwn(backs,from)){$('#back270').href=backs[from][0];$('#back270').textContent=backs[from][1];}
+const origin=params.get('pelvisOrigin');
+if(['female','male'].includes(origin)){
+ $('#back270').href='region.html?area='+origin+'-pelvis';$('#back270').textContent=origin==='male'?'‹ Мужской таз':'‹ Женский таз'
+}
 const dialog=$('#zoom270'),img=$('#zoomImage270'),range=$('#scale270');let opener;
 function scale(){img.style.width=range.value+'%';$('#scaleValue270').textContent=range.value+'%';}range.addEventListener('input',scale);
 function zoom(f){opener=document.activeElement;img.src=f.file;img.alt=f.label;$('#zoomTitle270').textContent=f.label;range.value='100';scale();dialog.showModal();}
@@ -33,7 +38,11 @@ function render(){
  appendPelvicDiagram(article,'pilonidal',c.id);
  const worked=examples[c.id];
  article.insertAdjacentHTML('beforeend','<p><strong>Признак.</strong> '+esc(c.sign)+'</p><p class="trap270"><strong>Ловушка.</strong> '+esc(c.trap)+'</p><p class="context270">'+esc(c.context)+'</p>'+(c.id==='coccyx'?'<p>Сравнение: аксиальные STIR исходно и через 6 месяцев (кадры 2 и 4). Сагиттальные STIR/T2 не являются идентичными последовательностями.</p>':'')+'<div class="fistula8-report"><h4>Условный пример описания</h4><p>Учебные размеры и отрицательные признаки не относятся автоматически к опубликованным кадрам.</p><p>'+esc(worked[0])+'</p><h4>Заключение</h4><p>'+esc(worked[1])+'</p></div><a class="source270" href="pilonidal270/'+c.original+'" target="_blank" rel="noopener">Исходная опубликованная иллюстрация ↗</a><p><a href="perianal-cases.html?pelvisOrigin=male#cases">Сравнить с перианальным свищом</a> · <a href="presacral-masses.html#presacralCases">Пресакральная область</a></p>');
- gallery.replaceChildren(article);remember();
+ gallery.replaceChildren(article);
+ article.querySelector('h3').classList.add('pcOld');
+ pelvicCase(article,c,'sinus',{items:cases,picker,report:worked});
+ if(origin==='female')for(const a of article.querySelectorAll('a[href^="perianal-cases"],a[href^="presacral-masses"]')){const u=new URL(a.href);u.searchParams.set('pelvisOrigin','female');a.href=u.href}
+ remember();
 }
 $('#filters270').innerHTML=Object.entries(groups).map(([id,label])=>'<button data-filter270="'+id+'" aria-pressed="'+(id==='all')+'">'+label+'</button>').join('');
 function filter(id){if(!Object.hasOwn(groups,id))return;group=id;document.querySelectorAll('[data-filter270]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter270===id)));render();}

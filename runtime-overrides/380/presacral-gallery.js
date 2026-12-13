@@ -1,3 +1,4 @@
+import {pelvicCase} from './pelvis-console.js';
 import {slideFigures,normalLinks,report,putState} from './pelvis-stage10.js';
 import {reports} from './pelvis-stage10-data.js';
 import {setMalePelvisBreadcrumbs} from './male-pelvis-navigation.js';
@@ -125,6 +126,8 @@ function render(start=0) {
   addText('h3','Исходные анатомические ориентиры · три плоскости');
   normal=normalLinks(caseHost,'presacral','presacral',selected.id,gallery?.frame||0);
   report(caseHost,reports.presacral[selected.id]);
+  caseHost.querySelector('h3').classList.add('pcOld');
+  pelvicCase(caseHost,selected,'presacral',{items:cases,picker,report:reports.presacral[selected.id],anchor:'#presacralCases'});
   addLink('Карта пространств таза','peritoneum-spaces.html?level262=low-rectum&space262=retrorectal#atlas');
   addLink('Крестец и недостаточностные переломы','pelvis-stress.html?pelvisOrigin=male');
   addLink('Костные очаги крестца','bone-lesions.html?from=pelvis&bcase282=red-marrow&pelvisOrigin=male');

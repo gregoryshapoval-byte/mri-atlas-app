@@ -1,3 +1,4 @@
+import {pelvicCase,foldOptions,keepProstate} from './pelvis-console.js';
 import {groups,postCases,caseLink,assessmentExample} from './prostate-post-stage5.js';
 import {setMalePelvisBreadcrumbs} from './male-pelvis-navigation.js';
 const page=location.pathname.endsWith('prostate-adt.html')?'adt':'recurrence';
@@ -12,7 +13,8 @@ const initialFrame=c=>c.id.startsWith('pirr-')?5:c.id==='rt-change'?4:c.id==='ad
 let frame=current.id===saved.id&&Number.isInteger(saved.frame)?Math.max(0,Math.min(current.panels.length-1,saved.frame)):initialFrame(current);
 let pair=current.id===saved.id&&Number.isInteger(saved.pair)&&saved.pair>=0&&saved.pair<current.pairs.length?saved.pair:-1;
 if(params.has("frame")&&/^\d+$/.test(params.get("frame"))){frame=Math.max(0,Math.min(current.panels.length-1,+params.get("frame")));pair=-1;}
-function remember(){try{sessionStorage.setItem(key,JSON.stringify({id:current.id,frame,pair}))}catch{}}
+if(params.has('pair')&&/^\d+$/.test(params.get('pair'))&&+params.get('pair')<current.pairs.length)pair=+params.get('pair');
+function remember(){keepProstate(current.id,frame,pair);try{sessionStorage.setItem(key,JSON.stringify({id:current.id,frame,pair}))}catch{}}
 const section=document.getElementById('real338');section.className='prostateReal338 primaryProstate4 post5';
 const groupBar=el('div',undefined,'primary4-groups'),choice=el('select');choice.setAttribute('aria-label','Клинический пример после лечения');
 const list=el('div',undefined,'primary4-cases'),heading=el('h3');
@@ -32,6 +34,8 @@ for(const [id,title] of groups){
 choice.onchange=()=>select(choice.value);
 const back=btn('↑ К калькулятору PI-RR',()=>document.getElementById('assessment')?.scrollIntoView({block:'start'}));back.hidden=true;
 section.append(el('h2','Клинический просмотр'),groupBar,list,choice,back,heading,viewport,controls,panels,pairs,caption,details);
+const options=foldOptions(section,[groupBar,list,choice]);
+section.querySelector('h2').classList.add('pcOld');heading.classList.add('pcOld');
 function move(d){if(!current.panels.length)return;pair=-1;frame=(frame+d+current.panels.length)%current.panels.length;renderFrame()}
 function renderFrame(){
  const p=current.panels[frame],q=current.pairs[pair];stage.hidden=!p||!!q;empty.hidden=!!p;paired.hidden=!q;controls.hidden=!p;panels.hidden=!p;
@@ -68,6 +72,8 @@ function render(){
  const source=el('details',undefined,'post5-source');source.append(el('summary','Источник и оригинальная композиция'),el('p',current.authors?current.authors+' · рис. '+current.figure+' · '+current.license:'Источник учебного разбора'),a('Публикация',current.source));for(const file of current.originals)source.append(btn('Открыть оригинал',()=>zoom({file,label:'Исходная композиция'})));details.append(source);
  if(current.group==='comp')details.append(a('Связанный раздел · мочевой пузырь и уретра','male-urethra.html?pelvisOrigin=male'));
  if(current.group!=='adt')details.append(a('Лимфоузлы таза','male-pelvis-mri.html?nodes=all&series=312-contraste_&frame=10'));
+ pelvicCase(section,current,current.group,{picker:choice,items,image:viewport,initial:initialFrame,missing:!current.panels.length});
+ if(!groupBar.contains(document.activeElement))options.open=false;
  renderFrame()
 }
 render();

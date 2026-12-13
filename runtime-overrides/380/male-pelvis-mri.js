@@ -258,15 +258,15 @@ function setupMalePelvisProfiles(series, annotations, jumpTo, getPanels) {
       if(stage10==='spaces'){
         const row=spaceMap.find(([level,space])=>level+'-'+space===case10);
         if(row)back.href='peritoneum-spaces.html?'+new URLSearchParams({pelvisOrigin:'male',sex262:'male',level262:row[0],space262:row[1]})+'#atlas';
-      }else if(case10.startsWith('topic-'))back.href=(stage10==='testis'?'testis-benign.html':'presacral-masses.html')+'?'+new URLSearchParams({pelvisOrigin:'male',topic10:case10.slice(6),frame})+(stage10==='testis'?'#stage10Topics':'#stage10PresacralTopics');
+      }else if(case10.startsWith('topic-'))back.href=(stage10==='testis'?'testis-benign.html':'presacral-masses.html')+'?'+new URLSearchParams({pelvisOrigin:params.get('returnOrigin')==='female'?'female':'male',topic10:case10.slice(6),frame})+(stage10==='testis'?'#stage10Topics':'#stage10PresacralTopics');
       else if(stage10==='testis')back.href='testis-benign.html?'+new URLSearchParams({pelvisOrigin:'male',testisCase:case10,frame})+'#case305-'+case10;
-      else back.href='presacral-masses.html?'+new URLSearchParams({pelvisOrigin:'male',presacralCase:case10,frame})+'#presacralCases';
+      else back.href='presacral-masses.html?'+new URLSearchParams({pelvisOrigin:params.get('returnOrigin')==='female'?'female':'male',presacralCase:case10,frame})+'#presacralCases';
       if(back.hasAttribute('href'))showReturn(back);
     }
     const uPage=params.get('returnUrinary'),uCase=params.get('returnUC'),uFrame=params.get('returnUF');
     if(['bladder','urethra'].includes(uPage)&&/^[a-z0-9-]{1,60}$/.test(uCase||'')){
       const back=make('a','‹ К тому же урологическому примеру');
-      back.href=(uPage==='bladder'?'virads.html':'male-urethra.html')+'?'+new URLSearchParams({pelvisOrigin:'male',urinaryCase:uCase,frame:/^[0-9]{1,2}$/.test(uFrame||'')?uFrame:'0'})+'#examples';
+      back.href=(uPage==='bladder'?'virads.html':'male-urethra.html')+'?'+new URLSearchParams({pelvisOrigin:params.get('returnOrigin')==='female'?'female':'male',urinaryCase:uCase,frame:/^[0-9]{1,2}$/.test(uFrame||'')?uFrame:'0'})+'#examples';
       showReturn(back);
     }
 
@@ -278,17 +278,17 @@ function setupMalePelvisProfiles(series, annotations, jumpTo, getPanels) {
     const postRectal=params.get('returnPostRectal'),postScenario=params.get('returnPostScenario');
     if(postRectal&&/^[A-Za-z0-9-]{1,60}$/.test(postRectal)){
       const back=make('a','‹ К тому же МР-примеру после лечения прямой кишки');
-      back.href='rectal-post-treatment.html?pelvisOrigin=male&postCase='+encodeURIComponent(postRectal)+(['neoadjuvant','postoperative','surveillance'].includes(postScenario)?'&scenario='+postScenario:'')+(rectalFrame&&/^\d{1,2}$/.test(rectalFrame)?'&frame='+rectalFrame:'')+'#cases';
+      back.href='rectal-post-treatment.html?pelvisOrigin='+(params.get('returnOrigin')==='female'?'female':'male')+'&postCase='+encodeURIComponent(postRectal)+(['neoadjuvant','postoperative','surveillance'].includes(postScenario)?'&scenario='+postScenario:'')+(rectalFrame&&/^\d{1,2}$/.test(rectalFrame)?'&frame='+rectalFrame:'')+'#cases';
       showReturn(back);
     }
     if(rectal&&/^[A-Za-z0-9-]{1,60}$/.test(rectal)){
       const back=make('a','‹ К тому же МР-примеру прямой кишки');
-      back.href='rectal-cancer.html?pelvisOrigin=male&case252='+encodeURIComponent(rectal)+'&tab252=cases'+(rectalFrame&&/^\d{1,2}$/.test(rectalFrame)?'&frame='+rectalFrame:'')+'#cases';
+      back.href='rectal-cancer.html?pelvisOrigin='+(params.get('returnOrigin')==='female'?'female':'male')+'&case252='+encodeURIComponent(rectal)+'&tab252=cases'+(rectalFrame&&/^\d{1,2}$/.test(rectalFrame)?'&frame='+rectalFrame:'')+'#cases';
       showReturn(back);
     }
     if((caseId&&/^[A-Za-z0-9-]{1,60}$/.test(caseId))||(sector&&/^[A-Za-z0-9-]{1,30}$/.test(sector))){
       const back=make('a',caseId?'‹ К тому же МР-примеру простаты':'‹ К выбранному сектору PI-RADS');
-      back.href='prostate-cancer.html?pelvisOrigin=male&'+(caseId?'case338='+encodeURIComponent(caseId)+'#real338':'sector='+encodeURIComponent(sector)+'#zones');
+      back.href='prostate-cancer.html?pelvisOrigin=male&'+(caseId?'case338='+encodeURIComponent(caseId)+(rectalFrame&&/^\d{1,2}$/.test(rectalFrame)?'&frame='+rectalFrame:'')+'#real338':'sector='+encodeURIComponent(sector)+'#zones');
       showReturn(back);
     }
   }

@@ -1,3 +1,4 @@
+import {pelvicCase} from './pelvis-console.js';
 import {specificScheme} from './rectal-stage6-schemes.js';
 import {appendCaseScheme,appendCaseReview} from './case-schemes341.js';
 import {rectalCases as cases,sources,media,stage6Groups,normalLink} from './rectal-stage6-data.js';
@@ -70,6 +71,9 @@ function renderCase(){
  if(c.tab!=='response')for(const [plane,label] of [['ax','AX'],['sag','SAG'],['cor','COR']]){const link=a('Норма (муж.) · '+label,normalLink(c,index,plane));normal.push([link,plane]);jumps.append(link)}
  jumps.append(a('Лимфоузлы · мужской таз','male-pelvis-mri.html?nodes=esgar&series=312-contraste_&frame=10'),a('Лимфоузлы · женский таз','female-pelvis-mri.html?nodes=esgar&series=629-contraste_&frame=9'));
  root.append(stage,controls,strip,caption,jumps);
+ heading.classList.add('pcOld');
+ const response=c.tab==='response';
+ pelvicCase(root,c,response?'crt':'rect',{image:stage,picker:el('caseSelect'),items:cases.filter(x=>(x.tab==='response')===response),report:c.report||[c.finding,caseReport(c)?.querySelector('p:last-child')?.textContent]});
  const bespoke=specificScheme(c),scheme=make('div');if(bespoke)root.append(bespoke);else if(appendCaseScheme(scheme,'rectal',c.scheme||c.id))root.append(scheme);
  const review=make('div');appendCaseReview(review,[['На снимках',c.finding],['Что проверить',c.check],['Ловушка',c.trap]],{panelTexts:panels.map(p=>p.label)});root.append(review);
  if(c.report){const example=make('section',null,'rectal6-example');example.append(make('h3','Условный пример описания и заключения'),make('p','Учебная формулировка для паттерна; не полный протокол опубликованного пациента.','muted'),make('p',c.report));const status=make('p');status.setAttribute('role','status');const copy=button('Копировать пример',async()=>{try{await navigator.clipboard.writeText(c.report);status.textContent='Скопировано.'}catch{const tx=make('textarea');tx.value=c.report;tx.readOnly=true;example.append(tx);tx.select();status.textContent='Выделено для ручного копирования'}});copy.className='rectal6-copy';example.append(copy,status);root.append(example)}
