@@ -1,3 +1,4 @@
+import {femalePanel} from './female-console.js';
 import {dimensions,floorTopics,fistTopics} from './floor-stage12-data.js';
 import {frameViewer,editableReport,cropRect} from './vaginal-stage10.js';
 export {floorTopics,fistTopics};
@@ -78,7 +79,7 @@ function boot(host,kind,topics,scheme){
   add(card,'h3',t.title);
   let normals=el('div',null,'f12-links');
   function sync(n){frame=n;normals.replaceChildren(...planes.map(([plane])=>link('Норма · '+plane,femaleFloorNormUrl(kind,id,frame,plane,targetFor(t,kind)))));update();}
-  if(t.panels.length)card.append(frameViewer(t.panels,{start:frame,onFrame:sync,zoom,imageDimensions:dimensions}));else{add(card,'p','Отдельный подтверждённый локальный патологический кадр отсутствует.','f12-note');sync(0);}
+  if(t.panels.length)card.append(frameViewer(t.panels,{start:frame,onFrame:sync,zoom,imageDimensions:dimensions}));else{add(card,'p','Отдельный подтверждённый локальный патологический кадр отсутствует.','f12-note');sync(0);}femalePanel(kind,t,card.lastElementChild);
   if(t.comparison){add(card,'p',t.comparison,'f12-note');const compare=phaseComparison(t);if(compare)card.append(compare);}
   if(kind==='floor'){const f=add(card,'figure',null,'f12-scheme');f.innerHTML=scheme(t.scheme);add(f,'figcaption','Условная схема; не сегментация снимка пациентки.');}else card.append(fistScheme(t.scheme));
   add(card,'h4','На что смотреть');add(card,'p',t.signs);add(card,'h4','Диагностическая ловушка');add(card,'p',t.trap,'f12-note');card.append(editableReport(t.report),normals);

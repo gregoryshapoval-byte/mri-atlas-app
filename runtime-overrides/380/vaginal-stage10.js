@@ -1,3 +1,4 @@
+import {femalePanel} from './female-console.js';
 import {dimensions,topics} from './vaginal-stage10-data.js';
 import {cysts} from './female-pelvis-clinical-data.js';
 import {media} from './female-pelvis-clinical-media.js';
@@ -72,7 +73,7 @@ export function mountVaginal(){
   const refs=el('div',null,'ec8-controls');refs.append(...normalLinks(id,0));
   if(c.panels.length)root.append(frameViewer(c.panels,{start,zoom,onFrame:i=>refs.replaceChildren(...normalLinks(id,i))}));
   else root.append(el('p','Отдельный подтверждённый локальный МР-пример отсутствует. Ниже схема и клинические ориентиры.','ec-note'));
-  if(c.id==='mullerian')root.append(el('p','Локальный пример — УЗИ, не МРТ.','ec-note'));
+  femalePanel('vag',c,root.firstElementChild);if(c.id==='mullerian')root.append(el('p','Локальный пример — УЗИ, не МРТ.','ec-note'));
   root.append(scheme(c),el('h4','Локализация'),el('p',c.where),el('h4','МР-признаки и ориентиры'),el('p',c.signs),el('h4','Дифференциальная диагностика и ловушки'),el('p',c.trap),refs,link('Клинический источник',c.source),editableReport(c.report));
   if(media[id]?.related)root.append(link(media[id].related.title,media[id].related.url));
   const other=catalog.find(x=>x.id===comparisons[id]);

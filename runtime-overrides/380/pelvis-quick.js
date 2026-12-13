@@ -27,6 +27,24 @@ export function originURL(path,origin){
  return u.pathname.split('/').pop()+u.search+u.hash
 }
 const norm=v=>v.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]+/g,' ').trim();
+const women=[
+ ['Аденомиоз','adenomyosis.html?caseAdeno=diffuse','переходная зона утолщение jz'],
+ ['Узел миометрия','fibroids.html?caseMyoma=typical','миома лейомиома узел матки миометрий figo'],
+ ['Эндометриома','orads-mri.html?ovcase=endo&frame=2#real','высокий сигнал на t1 т1 яичник придатки жир кровь дермоид о радс o rads'],
+ ['Глубокий эндометриоз','endometriosis.html?endocase=esur-rectum&tab=cases','кишка эндометриоз компартменты прямая кишка'],
+ ['Рак шейки матки','cervical-cancer.html?ucase281=cc-6#real281','ршм изменение параметрия параметрий инвазия'],
+ ['Рецидив в культе','female-post-treatment.html?postCase=cuff-recurrence','культя влагалища после операции'],
+ ['Аденомиома и миома','adenomyosis.html?caseAdeno=adenomyoma','очаговый аденомиоз'],
+ ['Рак эндометрия','endometrial-cancer.html?ucase281=ec-2#real281','инвазия миометрия эндометрий'],
+ ['Киста Скина и дивертикул','female-pelvis-clinical.html?vagcase=skene#cysts','парауретральная область уретра влагалище'],
+ ['Киста бартолиновой железы','female-pelvis-clinical.html?vagcase=bartholin#cysts','вульва вход влагалище'],
+ ['Перегородка и двурогая матка','mullerian-anomalies.html?anomaly=septate','аномалия матки'],
+ ['Пролапс','pelvic-prolapse.html?floorCase=cystocele','тазовое дно цистоцеле опущение'],
+ ['После операции','female-post-treatment.html?postCase=hysterectomy','культя рецидив послеоперационные изменения гистерэктомия'],
+ ['Ректовагинальный свищ','perianal-cases.html?fistCase=recto#vaginal','влагалищный свищ'],
+ ['Эндометриоз яичников','endometriosis.html?endocase=esur-ovaries&tab=cases','эндометриома яичников'],
+ ['После ХЛТ','female-post-treatment.html?postCase=residual','остаточная опухоль лучевая терапия']
+];
 export function pelvicHits(text,area){
  const q=norm(text),words=q.split(' ');
  const vi=q.match(/^(?:vi *rads|ви *радс) *([1-5])$/);
@@ -37,13 +55,13 @@ export function pelvicHits(text,area){
   if(n!=='1')zones.push(['Переходная зона','TZ-'+n]);
   return zones.map(([zone,id])=>({title:'PI-RADS '+n+' · '+zone,url:originURL('prostate-cancer.html?case338='+id+'&frame=0#real338','male'),kind:'К разбору'}))
  }
- return words[0]?cases.filter(([title,,tags,male])=>(!male||area==='male-pelvis')&&words.every(w=>norm(title+' '+tags).includes(w))).map(([title,url])=>({title,url:originURL(url,area.split('-')[0]),kind:'К разбору'})):[]
+ return words[0]?(area==="female-pelvis"?[...women,...cases]:cases).filter(([title,,tags,male])=>(!male||area==='male-pelvis')&&words.every(w=>norm(title+' '+tags).includes(w))).map(([title,url])=>({title,url:originURL(url,area.split('-')[0]),kind:'К разбору'})):[]
 }
-export function pelvicHome(host){
+export function pelvicHome(host,female=false){
  const box=document.createElement('nav');box.className='pelvicStart';box.setAttribute('aria-label','Частые задачи');
  box.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:5px;grid-column:1/-1';
- for(const [i,name] of [[0,'PI-RADS'],[3,'PI-RR'],[7,'VI-RADS'],[10,'Прямая кишка'],[12,'После ХЛТ'],[14,'Свищи · Parks']]){
-  const a=document.createElement('a');a.textContent=name;a.href=originURL(cases[i][1],'male');
+ for(const [i,name] of female?women.slice(0,6).map(([name],i)=>[i,name]):[[0,'PI-RADS'],[3,'PI-RR'],[7,'VI-RADS'],[10,'Прямая кишка'],[12,'После ХЛТ'],[14,'Свищи · Parks']]){
+  const a=document.createElement('a');a.textContent=name;a.href=originURL((female?women:cases)[i][1],female?'female':'male');
   a.style.cssText='display:grid;place-items:center;min-height:44px;background:#153137;border:1px solid #335661;color:#9ce7de;font:600 14px/1.2 system-ui;text-decoration:none;border-radius:11px;text-align:center';
   box.append(a)
  }

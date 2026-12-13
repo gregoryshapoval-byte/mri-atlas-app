@@ -1,3 +1,4 @@
+import {femalePanel} from './female-console.js';
 import {frameViewer,normalLinks,editableReport,mountDifferential,mountAssessment} from './endometrial-stage8.js';
 import {uterineCases, uterineSources} from './uterine281-data.js';
 import {APP_VERSION} from './app-version-data.js';
@@ -116,6 +117,7 @@ function renderClinical() {
     const u=new URL(location.href);u.searchParams.set('ucase281',item.id);u.searchParams.set('frame',i);history.replaceState(null,'',u);
   }});
   article.append(viewer,normal);
+  femalePanel('stage',item,viewer,viewer,{report:observation||item.why,conclusion:item.why});
   if (stage?.scheme) article.append(el('h4','Учебная схема'),stageScheme(stage.scheme));
   article.append(el('h4','Что видно на кадрах'),el('p',observation ?? item.why));
   if (cue) article.append(el('h4','Что проверить в полной серии'),el('p',cue));

@@ -1,3 +1,4 @@
+import {femalePanel} from './female-console.js';
 import {data} from './endometriosis-data.js';
 import {figures} from './endometriosis-figures.js';
 import {panelGuides} from './panel-guides256-data.js';
@@ -41,7 +42,7 @@ function renderCase(){const c=selected,root=el('realCase');root.replaceChildren(
  const buttons=c.panels.map((p,i)=>btn(p.label.split(' · ')[0],()=>selectFrame(i)));choices.append(...buttons);
  function selectFrame(i){frame=Math.max(0,Math.min(c.panels.length-1,i));full=false;update(true);}
  function update(write){const p=c.panels[frame];display(stage,p,!full);count.textContent=(frame+1)+' / '+c.panels.length;caption.textContent=p.label+(panelGuides[p.src]?.cues[frame]?' · '+panelGuides[p.src].cues[frame]:'');toggle.textContent=full?'Прицельно':'Весь кадр';prev.disabled=frame===0;next.disabled=frame===c.panels.length-1;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===frame)));for(const a of root.querySelectorAll('.endoNorm a')){const u=new URL(a.href);u.searchParams.set('returnFrame',frame);a.href=u.href;}if(write)remember();}
- root.append(stage,page,caption,choices);full=false;update(!el("cases").hidden);
+ root.append(stage,page,caption,choices);femalePanel('endo',c,stage,page);full=false;update(!el("cases").hidden);
  const graphic=make('div',null,'endoScheme');graphic.innerHTML=scheme(c);root.append(make('h4','Учебная схема · не МРТ'),graphic);if(!c.nerve&&!['esur-round','esur-inguinal','esur-umbilical','esur-cecum','esur-appendix'].includes(c.id)){const list=make('ol');for(const text of data.features.find(f=>f.id===c.feature)?.legend||[])list.append(make('li',text));root.append(list);}
  const normals=make('div',null,'endoNorm');root.append(normals);normalLinks(normals,c);
  for(const [title,body] of [['Описание по опубликованным кадрам',c.finding],['Учебное заключение по видимому (не полный протокол)','МР-картина опубликованного наблюдения: '+c.title.toLowerCase()+'. '+c.trap],['Что передать хирургу',c.check],['Диагностическая ловушка',c.trap]])root.append(make('h4',title),make('p',body));

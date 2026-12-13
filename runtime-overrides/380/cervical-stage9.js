@@ -1,3 +1,4 @@
+import {femalePanel} from './female-console.js';
 import {targets,dimensions,normals,differential} from './cervical-stage9-data.js';
 import {uterineCases,uterineSources} from './uterine281-data.js';
 import {appendUterineScheme} from './female-case-schemes.js';
@@ -73,6 +74,7 @@ function mount(){
   const c=cases.find(c=>c.id===select.value);root.replaceChildren();if(!c){root.append(el('p','Нет примеров по фильтру.'));return;}
   const a=el('article',null,'u281case');a.id='u281-'+c.id;const refs=el('div',null,'ec8-controls');
   a.append(el('h3',c.stage),el('p',c.basis,'u281basis'),frameViewer(c.panels,{start,zoom,original:c.original,onFrame:i=>refs.replaceChildren(...normalLinks(c.id,i))}));
+  const viewer=a.querySelector('.ec8-viewer');femalePanel('stage',c,viewer,viewer,{report:worked[c.id]?.[0],conclusion:worked[c.id]?.[1]});
   appendUterineScheme(a,c);a.append(el('h4','Ключевые признаки'),el('p',c.why),el('h4','Ограничения и ловушки'),el('p',c.limit,'trap'),refs);
   const source=uterineSources[c.source];a.append(link(source.authors+' · рис. '+c.figure+' · '+source.license,source.url));
   a.append(editableReport(...worked[c.id]));
@@ -90,7 +92,7 @@ function mount(){
  for(const c of differential)diff.append(opt(c.id,c.title));
  diff.value=differential.some(c=>c.id===q.get('ccdiff'))?q.get('ccdiff'):'normal';
  function renderDiff(start=0){const c=differential.find(c=>c.id===diff.value),refs=el('div',null,'ec8-controls');diffRoot.replaceChildren(el('h3',c.title));if(c.panels.length){diffRoot.append(frameViewer(c.panels,{start,zoom,original:c.original,onFrame:i=>refs.replaceChildren(...normalLinks(c.id,i,'diff'))}));if(c.id==='nabothian')diffRoot.append(el('p','Shroff и Bhargava 2021 · рис. 1 · CC BY-NC-ND 4.0 · без изменения композиции. A — КТ, B–E — МРТ.','ec-note'));}else{diffRoot.append(el('p','Отдельный подтверждённый локальный МР-пример отсутствует; ниже схема и критерии.','ec-note'));refs.replaceChildren(...normalLinks(c.id,0,'diff'));}
-  diffRoot.append(scheme(c.scheme),el('h4','На что смотреть'),el('p',c.finding),el('h4','Ловушки'),el('p',c.trap),refs);if(c.credit)diffRoot.append(el('p',c.credit,'ec-note'),link('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'));if(c.source)diffRoot.append(link('Источник и клинические примеры',c.source));if(c.link)diffRoot.append(link('Связанный модуль',c.link));diffRoot.append(editableReport(c.report));}
+  femalePanel('cc',c,diffRoot.children[1]);diffRoot.append(scheme(c.scheme),el('h4','На что смотреть'),el('p',c.finding),el('h4','Ловушки'),el('p',c.trap),refs);if(c.credit)diffRoot.append(el('p',c.credit,'ec-note'),link('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'));if(c.source)diffRoot.append(link('Источник и клинические примеры',c.source));if(c.link)diffRoot.append(link('Связанный модуль',c.link));diffRoot.append(editableReport(c.report));}
  diff.onchange=()=>renderDiff();renderDiff(q.get('diffFrame')||0);
  const measurements=['ap','tr','cc','os','stroma'].map(id=>$('cc9-'+id)),uncertain=$('cc9-uncertain'),notes=$('cc9-notes'),draft=$('cc9-draft'),controls=[];
  for(const name of fields){const label=el('label',name),s=el('select');for(const v of ['Не оценено','Не выявлено','Подозрительно','Неопределённо','Вне зоны сканирования'])s.append(opt(v,v));label.append(s);$('cc9-fields').append(label);controls.push([name,s]);s.onchange=assessment;}

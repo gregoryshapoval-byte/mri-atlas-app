@@ -20,7 +20,7 @@ const skipped=new Set(),tri=new Map();const groups=[];for(const [i,[name,items]]
  d.ontoggle=()=>{opened=groups.flatMap(([n],j)=>n.open?[j]:[]);remember()};
  if(i>=3){chips.classList.add('navigator-observation-list');for(const [id,title] of items){const {wrap,select}=observationSelect(title,'unknown',value=>{visibleLimit=12;skipped.delete(id);selection[i]=selection[i].filter(x=>x!==id);absent.delete(id);if(value==='present')selection[i].push(id);if(value==='absent')absent.add(id);render()});tri.set(id,select);chips.append(wrap)}}else for(const [id,title] of items){const b=btn(title,()=>{visibleLimit=12;selection[i]=selection[i].includes(id)?selection[i].filter(x=>x!==id):[...selection[i],id];if(i<2)skipped.clear();render()});b.dataset.filter=id;chips.append(b)}$('filters').append(d)
 }
-function frameIndex(c){const f=frames[c.id];return Number.isInteger(f)?Math.max(0,Math.min(c.frames.length-1,f)):0}
+function frameIndex(c){const f=frames[c.id];return Number.isInteger(f)?Math.max(0,Math.min(c.frames.length-1,f)):leadingFrame(c)}
 function actualIndex(f,i){return f?.index??i}
 export function renderImage(f,host,zoom=false,full=false){
  const im=el('img');im.src=f.file;im.alt=f.label;im.loading=zoom?'eager':'lazy';im.decoding='async';
@@ -80,10 +80,11 @@ function renderResults(){
  box.append(guidancePanel({check:'Сопоставьте признаки примера с полными сериями и контекстом исследования.',description:c.description,trap:c.trap,scope:'Учебный материал; метод и поле — по исходной подписи. Не заменяет оценку полных серий.',source:c.source}));
  const actions=el('div',undefined,'links'),toggle=btn(selected.includes(c.id)?'✓ В сравнении':'+ Сравнить',()=>{if(!selected.includes(c.id))frames[c.id]=index;compareToggle(c)});toggle.setAttribute('aria-pressed',String(selected.includes(c.id)));toggle.disabled=!selected.includes(c.id)&&selected.length>=3;
  const direct=link(f?.virtualPanel?'Открыть композицию →':'Открыть случай →',c.dest(actualIndex(f,index)));direct.onclick=()=>{frames[c.id]=index;remember()};actions.append(direct,toggle,link('Норма AX',normalLinks(c)[0]),link('SAG',normalLinks(c)[1]),link('COR',normalLinks(c)[2]));
+ article.dataset.case=c.id;
  box.append(actions);article.append(thumb,box);host.append(article)
  }}
  if(!mode.catalog&&matches.length>visibleLimit){showMore.textContent='Ещё '+Math.min(12,matches.length-visibleLimit)+' материалов';showAll.textContent='Все '+matches.length+' материалов →';host.append(showMore,showAll);}
- if(!matches.length)host.append(el('p','Нет материалов для этого контекста. Измените локализацию или запрос.'));
+ if(!matches.length)host.append(el('p','Нет материалов для этого контекста. Измените локализацию или запрос.'),btn('Сбросить условия',()=>$('reset').click()));
 }
 function render(){renderActiveCriteria(activeCriteria,filters,selection,absent,(i,id)=>{selection[i]=selection[i].filter(x=>x!==id);absent.delete(id);skipped.clear();visibleLimit=12;render()});let count=0;for(const [i,[d,s]] of groups.entries()){const n=selection[i].length+filters[i][1].filter(([id])=>absent.has(id)).length;count+=n;s.textContent=filters[i][0]+(n?' · '+n:'');for(const b of d.querySelectorAll('button')){b.setAttribute('aria-pressed',String(selection[i].includes(b.dataset.filter)));if(i<2&&b.dataset.filter){const ctx=i===0?[b.dataset.filter]:selection[0],loc=i===1?[b.dataset.filter]:selection[1];b.textContent=labels.get(b.dataset.filter)+' · '+indexCorpus.count(ctx,loc)}}}for(const [id,select] of tri){select.value=absent.has(id)?'absent':selection.flat().includes(id)?'present':'unknown';select.dataset.state=select.value;}$('selectedCount').textContent='Выбрано: '+count;comparison();renderResults();remember()}
 $('query').oninput=()=>{visibleLimit=12;render()};$('picturesOnly').onchange=()=>{visibleLimit=12;render()};$('clearCompare').onclick=()=>{selected=[];render()};$('reset').onclick=()=>{selection=filters.map(()=>[]);visibleLimit=12;absent.clear();skipped.clear();$('query').value='';$('picturesOnly').checked=false;render()};

@@ -1789,6 +1789,7 @@
     "knee-findings.js",
     "knee-quick.js",
     "pelvis-quick.js",
+    "female-console.js",
     "pelvis-console.js",
     "wrist-quick.js",
     "wrist-console.js",

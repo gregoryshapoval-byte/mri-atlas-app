@@ -1,3 +1,4 @@
+import {femalePanel} from './female-console.js';
 import {appendOvarianScheme} from './female-case-schemes.js';
 import {ovarianCases as priorCases} from './ovary280-data.js';
 import {stage4Cases} from './ovary-stage4-data.js';
@@ -178,7 +179,7 @@ function renderGallery() {
   if(source.url){const a=h('a','Публикация');a.href=source.url;attribution.append(' · ',a);}
   if(source.license){const a=h('a','CC BY 4.0');a.href=source.license;attribution.append(' · ',a);}
   group.append(attribution);
-  gallery.append(card);
+  gallery.append(card);femalePanel('ov',entry,viewport,pager,{report:entry.report||observedReports[entry.id]});
 }
 gallerySelect.onchange = () => {
   selectedCase = gallerySelect.value;selectedFrame=0;

@@ -1,3 +1,4 @@
+import {femalePanel} from './female-console.js';
 import {targets,dimensions,differential} from './endometrial-stage8-data.js';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
 const button=(text,fn)=>{const n=el('button',text);n.type='button';n.onclick=fn;return n;};
@@ -56,7 +57,7 @@ export function mountDifferential(zoom){
  function render(start=0){const c=differential.find(x=>x.id===select.value)||differential[0],links=el('div',null,'ec8-controls');target.replaceChildren(el('h3',c.title));
   if(c.panels.length)target.append(frameViewer(c.panels,{start,zoom,onFrame:i=>{links.replaceChildren(...normalLinks(c.id,i,'diff'));const u=new URL(location.href);u.searchParams.set('ecdiff',c.id);u.searchParams.set('diffFrame',i);if(location.hash==='#ec8-differential')history.replaceState(null,'',u);}}));
   else{target.append(el('p','Отдельный подтверждённый локальный МР-пример отсутствует. Ниже — схема и критерии.','ec-note'));links.replaceChildren(...normalLinks(c.id,0,'diff'));const u=new URL(location.href);u.searchParams.set('ecdiff',c.id);u.searchParams.set('diffFrame',0);if(location.hash==='#ec8-differential')history.replaceState(null,'',u);}
-  if(c.panels.some(p=>p.src.includes('endometrial-lessons')))target.append(link('Ninkova et al. · ESR 2026 · CC BY 4.0 · виртуальные панели исходной композиции','https://doi.org/10.1007/s00330-026-12705-2'));
+  femalePanel('ec',c,target.children[1]);if(c.panels.some(p=>p.src.includes('endometrial-lessons')))target.append(link('Ninkova et al. · ESR 2026 · CC BY 4.0 · виртуальные панели исходной композиции','https://doi.org/10.1007/s00330-026-12705-2'));
   if(c.panels.some(p=>p.src.includes('endometrial-stage8/')))target.append(link('Latif, Tantawy, Mosaad · 2021 · оригинал A–F, виртуальные панели A–D','https://doi.org/10.1186/s43055-021-00487-0'),link(' · CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'));
   target.append(benignScheme(c.scheme),el('h4','На что смотреть'),el('p',c.finding),el('h4','Ловушки'),el('p',c.trap),links);
   if(c.source)target.append(link('Внешний клинический источник и опубликованные примеры',c.source));

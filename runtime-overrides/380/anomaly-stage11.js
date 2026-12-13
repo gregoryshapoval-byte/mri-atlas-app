@@ -1,3 +1,4 @@
+import {femalePanel} from './female-console.js';
 import {dimensions,topics} from './anomaly-stage11-data.js';
 import {frameViewer,editableReport,cropRect} from './vaginal-stage10.js';
 export {topics};
@@ -70,7 +71,7 @@ function mount(){
  const dialog=el('dialog'),original=el('img'),cap=el('p');dialog.append(button('Закрыть',()=>dialog.close()),original,cap);const zoom=(src,label)=>{original.src=src;original.alt=label;cap.textContent=label+' · полная композиция (может включать схемы, УЗИ или КТ)';dialog.showModal()};
  let selected='septate';
  function show(id,start=0){const t=topics.find(x=>x.id===id);if(!t)return;selected=id;detail.replaceChildren(el('h2',t.title));const nav=el('div',null,'ec8-controls');nav.append(...normLinks(id,0));if(t.panels.length)detail.append(frameViewer(t.panels,{imageDimensions:dimensions,start,zoom,onFrame:i=>nav.replaceChildren(...normLinks(id,i))}));else detail.append(el('p','Отдельный подтверждённый локальный МР-пример отсутствует; ниже учебная схема и критерии.','note'));
- detail.append(scheme(t.scheme),el('h3','МР-признаки'),el('p',t.signs),el('h3','Дифференциальный ряд и ловушки'),el('p',t.trap),nav,editableReport(t.report));
+ femalePanel('anomaly',t,detail.children[1]);detail.append(scheme(t.scheme),el('h3','МР-признаки'),el('p',t.signs),el('h3','Дифференциальный ряд и ловушки'),el('p',t.trap),nav,editableReport(t.report));
  const other=topics.find(x=>x.id===t.compare);if(other){const comp=el('details');comp.append(el('summary','Сопоставить: '+other.title+' · отдельная тема'));if(other.panels.length)comp.append(frameViewer(other.panels,{imageDimensions:dimensions,zoom}));else comp.append(el('p','Отдельный патологический МР-кадр пока отсутствует.'));comp.append(scheme(other.scheme),el('p',other.signs));detail.append(comp);}
  if(!t.panels.length)detail.append(link('ASRM MAC2021 · варианты и схемы','https://www.asrm.org/practice-guidance/practice-committee-documents/asrm-mullerian-anomalies-classication-2021/'));
  if(id==='ohvira')detail.append(el('p','Панели Osnytska, Dixit и ESUR — разные пациентки; кадры не являются единой серией.'));

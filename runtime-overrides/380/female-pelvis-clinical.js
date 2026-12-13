@@ -50,7 +50,18 @@ for(const row of cysts){
   byId('cyst-table').append(tr);
 }
 
+// Keep archived fragment links, direct the visible menu to the active galleries.
+const primary={
+ adenomyosis:'adenomyosis.html?caseAdeno=diffuse',fibroids:'fibroids.html?caseMyoma=typical',
+ anomalies:'mullerian-anomalies.html?anomaly=septate',prolapse:'pelvic-prolapse.html?floorCase=cystocele&frame=1',
+ cervix:'female-post-treatment.html?postCase=residual&frame=2'
+};
+const archive=create('details');archive.id='previousStudies';
+archive.append(create('summary','Дополнительные примеры из прежних подборок'));
+byId('studies').append(archive);
 for(const [id,section] of Object.entries(tracks)){
+  const entry=document.querySelector('main nav a[href="#'+id+'"]');
+  if(entry&&primary[id])entry.href=primary[id]+'&pelvisOrigin=female';
   const container=create('section');
   container.id=id;
   container.className='study';
@@ -66,17 +77,19 @@ for(const [id,section] of Object.entries(tracks)){
     if (href) block.append(link('Открыть случай в галерее атласа', href));
     container.append(block);
   }
-  byId('studies').append(container);
+  archive.append(container);
 }
 
 for(const item of landmarks)byId('anatomy-links').append(link(item[0],landmarkUrl(item)));
 vaginal=mountVaginal();
 function openTarget(){
   const id=location.hash.slice(1);
+  if(id&&archive.contains(byId(id)))archive.open=true;
   const target=catalog.some(c=>c.id===id)?id:null;
   if(target)showCyst(target);
   if(target)byId('cysts').scrollIntoView();
   else if(id)byId(id)?.scrollIntoView();
 }
 window.addEventListener('hashchange',openTarget);
-if(location.hash){const id=location.hash.slice(1);if(catalog.some(c=>c.id===id))byId('cysts').scrollIntoView();else byId(id)?.scrollIntoView();}
+if(location.hash){const id=location.hash.slice(1);
+  if(id&&archive.contains(byId(id)))archive.open=true;if(catalog.some(c=>c.id===id))byId('cysts').scrollIntoView();else byId(id)?.scrollIntoView();}
