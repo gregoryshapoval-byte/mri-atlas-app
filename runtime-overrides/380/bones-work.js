@@ -16,6 +16,9 @@ const labels={
  t2:['Т2 / Т2 FS',['Т2 низкий','Т2 высокий']],
  site:['Область',['Колено','Позвоночник','Бедро','Стопа','Таз','Плечо','Голень','Локоть']],
  zone:['Отдел',['Эпифиз','Метафиз','Диафиз','Позвонок','Субхондрально']],
+ age:['Возраст',['До 18 лет','18–39 лет','40 лет и старше']],
+ injury:['Анамнез',['Травма','Повторная нагрузка','Без травмы']],
+ cancer:['Онкоанамнез',['Есть онкоанамнез','После лечения опухоли']],
  extra:['Признаки',['Отёк','Тёмная линия','Дольчатость','Склеротический ободок','Деструкция','Мягкотканный компонент','Уровни жидкости','Множественные очаги']]
 };
 // Index of teaching topics. Tags are not a diagnostic rule or a claim that every panel shows every sign.
@@ -58,9 +61,43 @@ const tags={
  'diffuse/anemia':'Позвоночник Позвонок Т1 низкий','diffuse/dark':'Позвоночник Позвонок Т1 низкий Т2 низкий',
  'diffuse/replacement':'Позвоночник Позвонок Т1 низкий','normal/spine':'Позвонок Позвоночник','normal/hip':'Бедро Как жир'
 };
+// Context only breaks ties between teaching cases. It never excludes alternatives.
+const contexts={
+ 'До 18 лет':'normal/femur normal/child-spine normal/foot normal/pelvis edema/child cysts/defect cysts/nof cysts/simple cartilage/epiphysis primary/ewing primary/central',
+ '18–39 лет':'primary/giant primary/nidus fractures/fatigue fractures/reaction cartilage/cap',
+ '40 лет и старше':'subchondral/sifk subchondral/sif-on subchondral/cartilage patterns/oa patterns/modic cartilage/act multiple/myeloma',
+ 'Травма':'fractures/bruise fractures/lesion edema/talus subchondral/root',
+ 'Повторная нагрузка':'fractures/reaction fractures/fatigue fractures/runner edema/heel',
+ 'Без травмы':'subchondral/sifk subchondral/sif-on fractures/sacrum',
+ 'Есть онкоанамнез':'multiple/intertrabecular multiple/blastic multiple/dixon multiple/mimic mimics/atypical multiple/femur',
+ 'После лечения опухоли':'patterns/radiation patterns/response multiple/response multiple/shine red/gcsf fractures/neck fractures/sacrum'
+};
+const hints={
+ 'cartilage/matrix':'очаг большеберцовой кости энхондрома колено голень',
+ 'primary/central':'очаг бедренной кости бедро диафиз',
+ 'cysts/simple':'очаг бедренной кости',
+ 'multiple/femur':'очаг бедренной кости бедро',
+ 'subchondral/hip':'головка бедренной кости бедро остеонекроз',
+ 'spread/skip':'очаг бедренной кости бедро',
+ 'fractures/bruise':'отёк травма',
+ 'edema/knee':'отёк мыщелка колено',
+ 'subchondral/cartilage':'отёк мыщелка колено',
+ 'subchondral/sifk':'субхондральный перелом колено',
+ 'subchondral/sif-on':'субхондральный перелом колено'
+};
 const clean=s=>s.toLowerCase().replace(/ё/g,'е').replace(/t([12])/g,'т$1').replace(/гипоинтенсив[а-я]*/g,'низкий').replace(/гиперинтенсив[а-я]*/g,'высокий').replace(/колен[аеу]/g,'колено').replace(/отек[а-я]*/g,'отек');
 const keyOf=url=>url.replace(/^bone-/,'').replace('.html#','/');
-export function keywords(url) {return clean(tags[keyOf(url)]||'')}
+export function keywords(url) {
+ const key=keyOf(url);
+ return clean([tags[key],hints[key]].join(' '));
+}
+export function searchPriority(url,terms){
+ const key=keyOf(url);
+ if(terms.includes('отек') && !terms.includes('темная') && ['edema/knee','subchondral/cartilage','subchondral/sifk'].includes(key))return -1;
+ if(terms.includes('т1 низкий')&&terms.includes('т2 высокий')&&key==='cartilage/matrix')return -1;
+
+ return 0;
+}
 export function words(term){
   return (clean(term).match(/т[12] (?:низкий|высокий)|(?:низкий|высокий) т[12]|\S+/g)||[])
     .map(w=>w.replace(/^(низкий|высокий) (т[12])$/,'$2 $1'));
@@ -99,7 +136,7 @@ const style=`
 #cards .work .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px}
 #cards .work .case{background:#172632;padding:9px;border-radius:12px;min-width:0}
 #cards .work .case a{display:block;font-weight:650}
-#cards .work .scan{background:#05080c;height:168px;position:relative;overflow:hidden;border-radius:8px;margin:6px 0}
+#cards .work .scan{background:#05080c;height:clamp(195px,31svh,310px);position:relative;overflow:hidden;border-radius:8px;margin:6px 0}
 #cards .work .scan div{position:absolute;overflow:hidden}
 #cards .work .scan img{position:absolute;max-width:none;max-height:none;pointer-events:none}
 #cards .work .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
@@ -146,18 +183,41 @@ export function work(host,brainRow,icon,render){
  }
  root.append(el('div',prompts[mode],'lead'),link('Не пропустить · перелом, деструкция, мягкотканная масса','bone-spread.html#solid'));
  const selected=state.selected||={}, pair=state.pair||[];
+ let folded=!!state.folded;
+ const filtersBox=el('div'),contextBox=el('details'),toggle=btn('Признаки',()=>{folded=!folded;layout();persist()});
+ contextBox.append(el('summary','Возраст, травма, онкоанамнез'));
+ const history=el('div','','pick');
+ contextBox.append(history,el('small','Контекст меняет порядок примеров при равном совпадении. Это не расчёт риска.'));
+ contextBox.open=!!(selected.age||selected.injury||selected.cancer);
+ contextBox.querySelector('summary').style.cssText='padding:10px 0;color:#9fe6d9;cursor:pointer';
+ const contextKeys=['age','injury','cancer'];
+ function layout(){
+   const list=Object.values(selected).filter(Boolean);
+   state.folded=folded;
+   filtersBox.hidden=folded;
+   toggle.textContent=folded?(list.length?'Изменить · '+list.join(' · '):'Уточнить признаки'):'Скрыть фильтры';
+   toggle.setAttribute('aria-expanded',String(!folded));
+ }
+ function change(){
+   const count=Object.values(selected).filter(Boolean).length;
+   if(count>=3&&!state.autoDone){folded=true;state.autoDone=true}
+   refresh();
+   if(folded)toggle.scrollIntoView({block:'start'});
+ }
  const pick=el('div','','pick'),extras=el('div','','row'),results=el('div'),compare=el('div');
  for(const [key,[name,opts]] of Object.entries(labels)){
   if(key==='extra')continue;
   const sel=el('select');sel.setAttribute('aria-label',name);sel.add(new Option(name,''));
   opts.forEach(x=>sel.add(new Option(x,x)));sel.value=selected[key]||'';
-  sel.onchange=()=>{selected[key]=sel.value;refresh()};pick.append(sel);
+  sel.onchange=()=>{selected[key]=sel.value;change()};(contextKeys.includes(key)?history:pick).append(sel);
  }
  for(const name of labels.extra[1]){
-  const b=btn(name,()=>{selected[name]=selected[name]?'':name;b.setAttribute('aria-pressed',String(!!selected[name]));refresh()});
+  const b=btn(name,()=>{selected[name]=selected[name]?'':name;b.setAttribute('aria-pressed',String(!!selected[name]));change()});
   b.setAttribute('aria-pressed',String(!!selected[name]));extras.append(b);
  }
- root.append(pick,extras,row(btn('Сбросить',()=>go(mode)),link('Сравнения А/Б','bone-guide.html')),compare,results);
+ filtersBox.append(pick,contextBox,extras);
+ root.append(row(toggle,btn('Сбросить',()=>go(mode))),filtersBox,compare,results);
+ if(mode!=='signs'&&!Object.values(selected).some(Boolean)&&state.folded===undefined)folded=true;
  async function fill(card,item){
   try{
    const {groups,src,sources}=await lesson(item.mod);
@@ -198,27 +258,32 @@ export function work(host,brainRow,icon,render){
    fill(c,item);return c;
  }
  function refresh(){
-  state={mode,selected,pair};persist();
+  state={...state,mode,selected,pair};layout();persist();
   compare.replaceChildren();
   if(pair.length){
    compare.append(row(el('strong',pair.length===1?'Выберите второй разбор':'Сравнение'),btn('Очистить',()=>{pair.length=0;refresh()})));
    const duo=el('div','','duo');compare.append(duo);
    if(pair.length===2)duo.append(...pair.map(k=>topics.find(i=>i.key===k)).filter(Boolean).map(i=>card(i,true)));
   }
-  const filters=Object.values(selected).filter(Boolean);
-  if(!filters.length&&mode==='signs'){results.replaceChildren(el('small','Выберите хотя бы один признак. Можно начать с любой серии.'));return}
+  const context=contextKeys.map(k=>selected[k]).filter(Boolean);
+  const filters=Object.keys(selected).filter(k=>!contextKeys.includes(k)).map(k=>selected[k]).filter(Boolean);
+  if(!filters.length&&!context.length&&mode==='signs'){results.replaceChildren(el('small','Выберите хотя бы один признак. Можно начать с любой серии.'));return}
   const scope=sections[mode][3]?.split(' ')||modules;
-  const ranked=topics.filter(i=>scope.includes(i.mod)).map(i=>({...i,hit:filters.filter(t=>clean(tags[i.key]||'').includes(clean(t)))}))
-    .sort((a,b)=>b.hit.length-a.hit.length||scope.indexOf(a.mod)-scope.indexOf(b.mod));
+  const priorities=filters.map(clean);
+  const contextOrder=context.flatMap(v=>contexts[v]?.split(' ')||[]);
+  const order=i=>i.boost.length?contextOrder.indexOf(i.key):contextOrder.length;
+  const ranked=topics.filter(i=>scope.includes(i.mod)).map(i=>({...i,boost:context.filter(v=>contexts[v]?.split(' ').includes(i.key)),hit:filters.filter(t=>keywords(i.url).includes(clean(t)))}))
+    .sort((a,b)=>b.hit.length-a.hit.length||b.boost.length-a.boost.length||order(a)-order(b)||searchPriority(a.url,priorities)-searchPriority(b.url,priorities)||scope.indexOf(a.mod)-scope.indexOf(b.mod));
   const exact=ranked.filter(i=>i.hit.length===filters.length);
   const items=exact.length?exact:ranked.filter(i=>i.hit.length);
   results.replaceChildren(el('strong',exact.length?'Разборы по теме · '+items.length:'Точных совпадений нет'),el('small','Совпадение по теме разбора, не диагноз. Признаки могут относиться к разным кадрам.'));
+  if(selected.cancer&&selected.age!=='До 18 лет')results.append(link('Онкоанамнез · проверить сценарий Bone-RADS у взрослого с одиночным случайным очагом','bone-ssr.html#history'));
   if(!exact.length)results.append(el('div',items.length?'Частичные совпадения · указаны только совпавшие признаки':'Уберите условие или смените раздел.','alert'));
   const grid=el('div','','cases');results.append(grid);
   let count=0;
   const next=btn('Ещё разборы',()=>{
     for(const i of items.slice(count,count+4)){
-      const c=card(i);if(i.hit.length)c.prepend(el('small',i.hit.join(' · ')));grid.append(c);
+      const c=card(i);if(i.boost.length)c.prepend(el('small','Контекст · '+i.boost.join(' · ')));if(i.hit.length)c.prepend(el('small',i.hit.join(' · ')));grid.append(c);
     }
     count+=4;next.hidden=count>=items.length;
   });results.append(next);next.click();

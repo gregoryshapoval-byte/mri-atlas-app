@@ -118,7 +118,7 @@ function select(i){
   for(const key of ['pattern','pitfall','description','conclusion','legend','context','limit'])$(key).textContent=group[key];
   data.schematic(group.id,index,$);
   $('more').href='bone-'+module+'.html'+(region?'?from='+region.id:'')+'#'+group.id+'/'+frame[0];
-  updateTop({pattern:pair.key,pitfall:marks[i]+' · '+group.pitfall});
+  updateTop({module,id:group.id,side:marks[i],pattern:pair.key,pitfall:marks[i]+' · '+group.pitfall});
   remember(pair.id);
   save(i);
 }

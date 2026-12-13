@@ -128,6 +128,15 @@ def visit_bones(page, base):
     page.get_by_text('Тёмная линия', exact=True).click()
     page.get_by_text('Отёк', exact=True).click()
     assert page.locator('.cases .case a').first.get_attribute('href') == 'bone-subchondral.html#sifk'
+    assert not page.locator('[aria-label="Область"]').is_visible()
+    page.get_by_role('button', name='Изменить ·', exact=False).click()
+    assert page.locator('[aria-label="Область"]').input_value() == 'Колено'
+    page.get_by_text('Сбросить',exact=True).click()
+    page.locator('[aria-label="Т1"]').select_option(label='Т1 низкий')
+    page.locator('[aria-label="Т2 / Т2 FS"]').select_option(label='Т2 высокий')
+    page.get_by_text('Возраст, травма, онкоанамнез',exact=True).click()
+    page.locator('[aria-label="Онкоанамнез"]').select_option(label='Есть онкоанамнез')
+    assert page.locator('.cases .case a').first.get_attribute('href') == 'bone-multiple.html#intertrabecular'
     page.get_by_text('‹ Задачи', exact=True).click()
     page.locator('[data-task=catalog]').click()
     assert page.locator('#cards > a, #cards > details').count() == 8
@@ -135,6 +144,9 @@ def visit_bones(page, base):
     targets = page.locator('#cards a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
     assert len(set(targets)) == len(targets) == 19
     query = page.locator('#moduleSearch')
+    query.fill('очаг бедренной кости')
+    assert page.locator('#cards a').count() >= 4
+    assert not page.locator('#cards a[href="bone-cartilage.html#matrix"]').count()
     query.fill('энхондрома')
     assert page.locator('#cards a[href="bone-cartilage.html#act"]').is_visible()
     query.fill('')

@@ -135,4 +135,12 @@ export function mountMarrow({groups,sources,src,schematic,topicId='topic'}) {
   const [initial,frame]=location.hash.slice(1).split('/');
   if(groups.some(g=>g.id===initial))$(topicId).value=initial;
   selectGroup(frame);
+  window.addEventListener('hashchange',()=>{
+    const [id,panel]=location.hash.slice(1).split('/');
+    if(!groups.some(g=>g.id===id))return;
+    $(topicId).value=id;
+    $(topicId).dispatchEvent(new Event('change'));
+    if(panel&&group.frames.some(f=>f[0]===panel)){$('frame').value=panel;draw()}
+    window.scrollTo(0,0);
+  });
 }

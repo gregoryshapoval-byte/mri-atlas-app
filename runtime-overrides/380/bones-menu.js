@@ -1,4 +1,4 @@
-import {keywords,words} from './bones-work.js';
+import {keywords,words,searchPriority} from './bones-work.js';
 // Reuse the published topics and their deep links. No duplicate clinical data.
 import {catalog} from './search252-catalog.js';
 
@@ -80,7 +80,7 @@ export function boneMenu(items) {
     const terms = words(q);
     const hits = index.filter(row=>terms.every(w=>row.keywords.includes(w)));
     const score = row=>row.title===q?0:row.title.startsWith(q)?1:row.title.includes(q)?2:3;
-    return hits.sort((a,b)=>score(a)-score(b)).map(row=>row.item);
+    return hits.sort((a,b)=>score(a)-score(b)||searchPriority(a.item.url,terms)-searchPriority(b.item.url,terms)).map(row=>row.item);
   }
   return {groups,shortcuts,icons,find};
 }
