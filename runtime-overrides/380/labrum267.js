@@ -1,3 +1,4 @@
+import {shoulderConsole} from './shoulder-console.js';
 import {levels,labrumVisibility} from './shoulder-visibility-data.js';
 import {cases} from './labrum267-data.js';
 import {framesFor,showFrames,normalLink,sector,reportFor,modeLabel} from './labrum-stage4.js';
@@ -13,12 +14,12 @@ function credit(c,f){
 }
 function save(c,i){const p=new URLSearchParams({labrum267:c.id,mode:mode.value,group:group.value,frame:String(i)});history.replaceState(null,'','?'+p);}
 function paint(i=0){
- const c=cases.find(x=>x.id===select.value);$('#ls4-content').hidden=!c;$('#ls4-empty').hidden=!!c;$('#ls4-rating').hidden=!c;if(!c)return;
+ const c=cases.find(x=>x.id===select.value);$('#ls4-content').hidden=!c;$('#ls4-empty').hidden=!!c;$('#ls4-rating').hidden=!c;if(!c){shoulderConsole('labrum',null);return}
  const v=labrumVisibility[c.model];$('#ls4-rating').textContent='Нативная МРТ 1,5 Т · '+levels[v.level];$('#ls4-rating').dataset.level=v.level;
  $('#ls4-context').textContent=c.context;$('#ls4-sign').textContent='Искать: '+c.sign;$('#ls4-trap').textContent='Ловушка: '+c.trap+' '+v.limit;
 
  sector($('#ls4-scheme'),c.model);$('#ls4-model').href='shoulder-labrum-model.html?lesion='+c.model;credit(c);
- showFrames($('#ls4-view'),framesFor([c],mode.value),(f,n)=>{credit(c,f);const [desc,conclusion]=reportFor(c,f);$('#ls4-report').textContent='Описание: '+desc;$('#ls4-conclusion').textContent='Заключение: '+conclusion;const l=normalLink(c.model,f);$('#ls4-normal').href=l.url;$('#ls4-normal').textContent=l.same?'Норма · та же плоскость PD-SPIR · точки →':'Норма · ближайшая информативная плоскость PD-SPIR · точки →';save(c,n);},i);
+ showFrames($('#ls4-view'),framesFor([c],mode.value),(f,n)=>{credit(c,f);const [desc,conclusion]=reportFor(c,f);$('#ls4-report').textContent='Описание: '+desc;$('#ls4-conclusion').textContent='Заключение: '+conclusion;const l=normalLink(c.model,f);$('#ls4-normal').href=l.url;$('#ls4-normal').textContent=l.same?'Норма · та же плоскость PD-SPIR · точки →':'Норма · ближайшая информативная плоскость PD-SPIR · точки →';shoulderConsole('labrum',c,cases,f,{description:desc,conclusion,method:modeLabel[f.mode],limit:v.limit});save(c,n);},i);
 }
 function filter(id,i=0){
  const visible=sorted.filter(c=>(group.value==='all'||c.group===group.value)&&framesFor([c],mode.value).length);

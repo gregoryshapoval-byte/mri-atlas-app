@@ -1,3 +1,4 @@
+import {shoulderConsole} from './shoulder-console.js';
 import {cases} from './biceps-stage6-data.js';
 const groups=[['biceps','Длинная головка'],['pulley','Удерживающий комплекс'],['impingement','Импинджменты']];
 const aliases={'biceps-case-1':'pulley','biceps-case-2':'pulley-lesion','biceps-case-3':'tendinopathy','biceps-case-4':'partial','biceps-case-5':'complete','biceps-case-11':'subluxation','biceps-axial-course':'normal','pulley-comparison':'pulley','anat':'normal','signs':'tendinopathy','reports':'normal'};
@@ -44,6 +45,7 @@ function render(){
  if(f.normal){const p=node('p');p.append(link('Открыть норму в той же плоскости с точками →',normalUrl(f.normal)));v.append(p)}
  const diagram=$('diagram');diagram.replaceChildren(node('h2','Учебная схема · локализация'));diagram.insertAdjacentHTML('beforeend',scheme(active.scheme));diagram.append(node('p','Оригинальная условная схема, не сегментация показанного изображения.','muted'));
  const report=$('report');report.replaceChildren(node('h2','Что искать на МРТ'),node('p',active.sign),node('p',active.trap,'notice'),node('h3','Учебный пример описания (условный)'),node('p',active.description,'reportText'),node('h3','Заключение'),node('p',active.conclusion),button('Скопировать описание и заключение',async()=>{try{await navigator.clipboard.writeText(active.description+'\nЗаключение: '+ active.conclusion)}catch{const selection=window.getSelection();const range=document.createRange();range.selectNodeContents(report);selection.removeAllRanges();selection.addRange(range)}}));
+ shoulderConsole('biceps',active,cases,f);
 }
 $('closeZoom').onclick=()=>$('zoom').close();$('zoom').onclick=e=>{if(e.target===$('zoom'))$('zoom').close()};
 render();

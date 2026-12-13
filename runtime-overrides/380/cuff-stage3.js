@@ -1,3 +1,4 @@
+import {shoulderConsole} from './shoulder-console.js';
 import {cases} from './cuff-stage3-data.js';
 const root=document.querySelector('#cuff-stage3');
 const $=s=>root.querySelector(s);
@@ -19,6 +20,7 @@ function normalTarget(){
 }
 function renderFrame(){
  const list=current.frames;frame=Math.min(Math.max(frame,0),Math.max(0,list.length-1));const f=list[frame];
+ shoulderConsole('cuff',current,cases,f);
  const image=$('#cs3-image');image.hidden=!f;$('#cs3-empty').hidden=!!f;
  if(f){image.src=f.src;image.alt=f.caption;$('#cs3-caption').textContent=f.caption}
  else{image.removeAttribute('src');image.alt='';$('#cs3-caption').textContent='Только учебный разбор; реального кадра нет.'}

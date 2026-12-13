@@ -1,3 +1,4 @@
+import {shoulderConsole} from './shoulder-console.js';
 import {figures} from './clinical239-data.js';
 
 const normal='shoulder-mri-source/b6d5ed8f3ea27db561af816db27be04b12e27c8a85cacd5d8f8f87d951a39f05.jpg';
@@ -29,7 +30,7 @@ if(root){
  const key='shoulder-instability-stage5';
  let saved={};try{saved=JSON.parse(sessionStorage.getItem(key)||'{}')}catch{}
  const requested=new URLSearchParams(location.search).get('bone');
- let active=cases.find(c=>c.id===(requested||saved.id))||cases[1], index=requested?0:(Number(saved.index)||0), compare=saved.compare!==false;
+ let active=cases.find(c=>c.id===(requested||saved.id))||cases[1], index=requested?Math.max(0,Math.trunc(Number(new URLSearchParams(location.search).get('frame'))||0)):(Number(saved.index)||0), compare=saved.compare!==false;
  function remember(){try{sessionStorage.setItem(key,JSON.stringify({id:active.id,index,compare}))}catch{}}
  function button(t,action){const b=el('button',t);b.type='button';b.onclick=action;return b;}
  function pic(src,title){const b=button('',()=>{large.src=src;large.alt=title;zoomText.textContent=title;dlg.showModal()});b.className='inst5-pic';b.setAttribute('aria-label','Увеличить: '+title);const img=el('img');img.src=src;img.alt=title;b.append(img);return b;}
@@ -43,6 +44,7 @@ if(root){
   const count=el('span',(index+1)+' / '+active.frames.length);count.setAttribute('aria-live','polite');
   const toggle=button(compare?'Скрыть норму':'Сравнить с нормой',()=>{compare=!compare;renderFrame()});toggle.disabled=active.id==='normal';toggle.setAttribute('aria-pressed',String(compare));
   controls.append(prev,count,next,toggle);viewer.append(row,controls,el('p',frame.note,'inst5-note'),frame.source[1]?link(frame.source[0],frame.source[1]):el('p',frame.source[0]),link('Норма · тот же аксиальный срез, анатомические точки →',normalUrl(active)));
+  shoulderConsole('bone',active,cases,frame);
  }
  function render(){
   nav.replaceChildren();for(const c of cases){const b=button(c.title,()=>{active=c;index=0;render()});b.setAttribute('aria-pressed',String(c===active));nav.append(b);}

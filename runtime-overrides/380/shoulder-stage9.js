@@ -1,3 +1,4 @@
+import {shoulderConsole} from './shoulder-console.js';
 import {cases} from './shoulder-stage9-data.js';
 import {scheme} from './shoulder-stage9-schemes.js';
 const groups=[['sugaya','Sugaya I–V'],['cuff','Шов манжеты'],['labrum','Пластика губы'],['biceps','Тенодез / тенотомия'],['latarjet','Latarjet'],['complications','Осложнения и анкеры']];
@@ -47,5 +48,6 @@ function render(){
  const diagram=$('diagram');diagram.replaceChildren(node('h2','Учебная схема · локализация'));diagram.insertAdjacentHTML('beforeend',scheme(active.scheme));diagram.append(node('p','Условная схема, не сегментация снимка.','muted'));
  const report=$('report');report.replaceChildren(node('h2','Что искать'),node('p',active.sign),node('p',active.trap,'notice'),node('h3','Учебный пример описания (условный)'),node('p',active.description,'reportText'),node('h3','Заключение'),node('p',active.conclusion),button('Скопировать описание и заключение',async()=>{try{await navigator.clipboard.writeText(active.description+'\nЗаключение: '+active.conclusion)}catch{const sel=window.getSelection(),r=document.createRange();r.selectNodeContents(report);sel.removeAllRanges();sel.addRange(r)}}));
  if(active.reference)report.append(link('Клинический источник →',active.reference));
+ shoulderConsole('postop',active,cases,f);
 }
 $('zoomRange').oninput=scale;$('closeZoom').onclick=()=>$('zoom').close();$('zoom').onclick=e=>{if(e.target===$('zoom'))$('zoom').close()};$('zoom').addEventListener('close',()=>opener?.focus());render();

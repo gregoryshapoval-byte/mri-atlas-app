@@ -1,3 +1,4 @@
+import {shoulderHits} from './shoulder-quick.js';
 import {kneeHits} from './knee-quick.js';
 import {catalog} from './search252-catalog.js';
 import {prepare,search,normalize} from './search252-core.js';
@@ -68,6 +69,7 @@ export function regionalSearch(region,items,input,host){
    }else{
      index??=prepare(entries.map(e=>({...e,text:canonical([e.title,...(e.aliases||[])].join(' '))})));
      results=search(index,query);
+     if(region.id==="shoulder")results=[...shoulderHits(input.value),...results];
      if(region.id==="knee")results=[...kneeHits(input.value),...results];
    }
    const seen=new Set([...host.querySelectorAll('a[href]')].filter(a=>!a.closest('details:not([open])')).map(a=>a.getAttribute('href')));

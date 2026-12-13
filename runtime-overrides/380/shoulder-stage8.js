@@ -1,3 +1,4 @@
+import {shoulderConsole} from './shoulder-console.js';
 import {createWindow,clinicalLabels,localize} from './shoulder-nerve-guide.js';
 import {cases} from './shoulder-stage8-data.js';
 import {scheme,cruess,cruessScheme} from './shoulder-stage8-schemes.js';
@@ -50,5 +51,6 @@ function render(){
  if(active.reference)report.append(link('Клинический источник →',active.reference));
  if(active.id==='plexus')report.append(link('МР-анатомия плечевого сплетения →','brachial-plexus-mri.html'));
  if(active.id==='bony')report.append(link('Нестабильность и костные дефекты →','shoulder-instability.html'));
+ shoulderConsole('other',active,cases,f);
 }
 $('closeZoom').onclick=()=>$('zoom').close();$('zoom').onclick=e=>{if(e.target===$('zoom'))$('zoom').close()};render();

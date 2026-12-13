@@ -1,3 +1,4 @@
+import {shoulderHome} from './shoulder-quick.js';
 import {kneeHome} from './knee-quick.js';
 import {regionalSearch} from './region-console.js';
 import {work} from './bones-work.js';
@@ -361,6 +362,7 @@ function renderGroupedMenu() {
     return;
   }
   host.append(...results.filter(item => !groupedUrls.has(item.url)).map(item => brainRow('a', item)));
+  if(area==='shoulder'&&!term){search.placeholder='Bankart, киста, отёк подостной…';shoulderHome(host)}
   if(area==='knee'&&!term){search.placeholder='Корень, ПКС, отёк, SIFK…';kneeHome(host)}
 }
 const directSearch=r&&!bones?regionalSearch(r,groupedItems,search,host):null;

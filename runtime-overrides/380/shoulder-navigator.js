@@ -9,7 +9,10 @@ let allMethods=false,pinned=[],compareFrames={},scope='',visibleLimit=8;const sk
  const registry=new Map();for(const p of patterns)for(const r of p.refs){if(!r.src)continue;const id=caseId(r);if(!registry.has(id))registry.set(id,[]);const refs=registry.get(id);if(!refs.some(x=>x.url===r.url))refs.push(r);}
 try{const state=JSON.parse(sessionStorage.getItem(key)||'{}');for(const s of state.signs||[])if(allSigns.has(s))selected.add(s);for(const id of state.absent||[])if(allSigns.has(id)&&!selected.has(id))absent.add(id);allMethods=state.allMethods===true;scope=shoulderScopes.some(g=>g[0]===state.scope)?state.scope:'';visibleLimit=Math.max(8,Math.min(patterns.length,Number(state.visibleLimit)||8));pinned=(Array.isArray(state.pinned)?state.pinned:[]).filter((id,i,a)=>registry.has(id)&&a.indexOf(id)===i).slice(0,3);compareFrames=state.compareFrames&&typeof state.compareFrames==='object'?state.compareFrames:{}}catch{}
 const param=new URLSearchParams(location.search).get('sign');
-if(param&&allSigns.has(param)){selected.add(param);absent.delete(param)}
+if(param&&allSigns.has(param)){
+ selected.add(param);absent.delete(param);
+ if(scope&&!scopeShoulder(match(selected),scope).length)scope='';
+}
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 function save(){try{sessionStorage.setItem(key,JSON.stringify({signs:[...selected],absent:[...absent],allMethods,pinned,compareFrames,scope,visibleLimit}))}catch{}}
 for(const [title,items] of groups){
@@ -51,9 +54,25 @@ function render(){
  topicPanel(topics,{tags:rankTopicTags(ranked,topicDefinitions,{used:[...selected,...absent],getTags:r=>r.signs}),prompt:!selected.size?'Сначала выберите ведущий признак соответствующей анатомической группы.':'Связанные признаки из описаний текущих паттернов. Метки не означают документированное наличие или отсутствие признака в отдельном случае.',onSelect:id=>{const control=controls.get(id);if(!control)return;control.closest('details').open=true;control.focus();}});
  if(absent.size)results.append(el('p','Отрицательные наблюдения сопоставляются только с подписанными отдельными панелями; тематические паттерны не исключаются.','muted'));
  if(!selected.size&&!absent.size&&!scope&&!mode.catalog){results.append(el('p','Выберите область или отметьте хотя бы один присутствующий признак.','muted'));return}
- if(!ranked.length){results.append(el('p','Нет прямого соответствия. Проверьте полные серии и клинические модули.','muted'));return}
+ if(!ranked.length){
+  results.append(el('p','Нет совпадений в выбранной области. Снимите условие или расширьте область поиска.','muted'));
+  if(scope){
+   const expand=el('button','Все области плеча');
+   expand.onclick=()=>scopeButtons.get('').click();results.append(expand);
+  }
+  for(const id of [...selected,...absent]){
+   const remove=el('button','Снять · '+names.get(id));
+   remove.onclick=()=>{selected.delete(id);absent.delete(id);skipped.clear();render()};
+   results.append(remove);
+  }
+  return;
+ }
  results.append(el('p','Вариантов для проверки: '+ranked.length,'muted'));
+ let tier='';
  for(const r of ranked.slice(0,mode.catalog?ranked.length:visibleLimit)){
+  const heading=r.priority?'Проверить в первую очередь':!selected.size?'':r.matched.length===selected.size?'Все выбранные положительные признаки относятся к теме':'Частичное совпадение по теме';
+  if(heading&&heading!==tier)results.append(el('h2',heading));
+  tier=heading;
   const card=el('article',null,'result'+(r.priority?' urgent':''));
   card.append(el('h3',r.title),evidencePanel({matched:r.matched,unknown:[...selected].filter(id=>!r.matched.includes(id)).concat([...absent]),label:id=>(absent.has(id)?'Не наблюдается: ':'')+names.get(id),scope:'Совпадения с тематикой паттерна, а не доказательство диагноза. Доказательные наблюдения — только под отдельными панелями.'}),guidancePanel({check:r.check,trap:[...new Set(r.refs.filter(x=>x.trap).map(x=>x.trap))].join(' · '),scope:'Нативная МРТ: оценивать полные серии и ограничения метода; примеры других методов маркированы.',urgent:r.priority&&selected.size?r.check:'',open:true}));
   const examples=el('div',null,'examples');

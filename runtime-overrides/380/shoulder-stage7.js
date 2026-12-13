@@ -1,3 +1,4 @@
+import {shoulderConsole} from './shoulder-console.js';
 import {shoulderVisibilityDetails} from './shoulder-visibility-inline.js';
 import {cases} from './shoulder-stage7-data.js';
 import {scheme,rockwood,rockDiagram} from './shoulder-stage7-schemes.js';
@@ -45,6 +46,7 @@ function render(){
  const report=$('report');report.replaceChildren(node('h2','Что искать на МРТ'),node('p',active.sign),node('p',active.trap,'notice'),node('h3','Учебный пример описания (условный)'),node('p',active.description,'reportText'),node('h3','Заключение'),node('p',active.conclusion),button('Скопировать описание и заключение',async()=>{try{await navigator.clipboard.writeText(active.description+'\nЗаключение: '+ active.conclusion)}catch{const selection=window.getSelection();const range=document.createRange();range.selectNodeContents(report);selection.removeAllRanges();selection.addRange(range)}}));
  const topic=active.group==='ac'?'ac':active.group==='capsule'?'capsulitis':null;
  if(topic)report.append(shoulderVisibilityDetails(topic));
+ shoulderConsole('joint',active,cases,f);
 }
 $('closeZoom').onclick=()=>$('zoom').close();$('zoom').onclick=e=>{if(e.target===$('zoom'))$('zoom').close()};
 render();
