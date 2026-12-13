@@ -122,99 +122,115 @@ def visit_bones(page, base):
     page.wait_for_url(base + menu)
     assert page.locator('#heading').inner_text() == area
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert page.locator('#cards > a, #cards > details').count() == 8
+    assert page.locator('#cards .boneShortcuts a').count() == 2
     targets = page.locator('#cards a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
-    assert len(set(targets)) == len(targets) == 59
-    assert targets.pop(0) == 'bone-guide.html'
+    assert len(set(targets)) == len(targets) == 19
+    query = page.locator('#moduleSearch')
+    query.fill('энхондрома')
+    assert page.locator('#cards a[href="bone-cartilage.html#act"]').is_visible()
+    query.fill('')
+    def reveal(url):
+        link = page.locator(f'#cards a[href="{url}"]')
+        if not link.is_visible():
+            link.locator('xpath=ancestor::details').locator('summary').click()
+        assert link.is_visible()
+    reveal('bone-guide.html')
     page.locator('#cards a[href="bone-guide.html"]').click()
     page.wait_for_url(base + 'bone-guide.html#plate')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
-    assert targets.pop(0) == 'bone-protocol.html'
+    reveal('bone-protocol.html')
     page.locator('#cards a[href="bone-protocol.html"]').click()
     page.wait_for_url(base + 'bone-protocol.html#sifk/12b')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
-    assert targets.pop(0) == 'bone-normal.html'
+    reveal('bone-normal.html')
     page.locator('#cards a[href="bone-normal.html"]').click()
     page.wait_for_url(base + 'bone-normal.html**')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
-    assert targets.pop(0) == 'bone-red.html'
+    reveal('bone-red.html')
     page.locator('#cards a[href="bone-red.html"]').click()
     page.wait_for_url(base + 'bone-red.html#residual/1a')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
-    assert targets.pop(0) == 'bone-diffuse.html'
+    reveal('bone-diffuse.html')
     page.locator('#cards a[href="bone-diffuse.html"]').click()
     page.wait_for_url(base + 'bone-diffuse.html#patterns/1a')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
-    assert targets.pop(0) == 'bone-edema.html'
+    reveal('bone-edema.html')
     page.locator('#cards a[href="bone-edema.html"]').click()
     page.wait_for_url(base + 'bone-edema.html#hip/8a')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
-    assert targets.pop(0) == 'bone-fractures.html'
+    reveal('bone-fractures.html')
     page.locator('#cards a[href="bone-fractures.html"]').click()
     page.wait_for_url(base + 'bone-fractures.html#bruise/2b')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
-    assert targets.pop(0) == 'bone-subchondral.html'
+    reveal('bone-subchondral.html')
     page.locator('#cards a[href="bone-subchondral.html"]').click()
     page.wait_for_url(base + 'bone-subchondral.html#sifk/12b')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
-    assert targets.pop(0) == 'bone-patterns.html'
+    reveal('bone-patterns.html')
     page.locator('#cards a[href="bone-patterns.html"]').click()
     page.wait_for_url(base + 'bone-patterns.html#oa/28b')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
-    assert targets.pop(0) == 'bone-infection.html'
+    reveal('bone-infection.html')
     page.locator('#cards a[href="bone-infection.html"]').click()
     page.wait_for_url(base + 'bone-infection.html#acute/4a')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
-    assert targets.pop(0) == 'bone-description.html'
+    reveal('bone-description.html')
     page.locator('#cards a[href="bone-description.html"]').click()
     page.wait_for_url(base + 'bone-description.html#age/4b')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
-    assert targets.pop(0) == 'bone-mimics.html'
+    reveal('bone-mimics.html')
     page.locator('#cards a[href="bone-mimics.html"]').click()
     page.wait_for_url(base + 'bone-mimics.html#shoulder/2b')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
-    assert targets.pop(0) == 'bone-cysts.html'
+    reveal('bone-cysts.html')
     page.locator('#cards a[href="bone-cysts.html"]').click()
     page.wait_for_url(base + 'bone-cysts.html#levels/2a')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
-    assert targets.pop(0) == 'bone-cartilage.html'
+    reveal('bone-cartilage.html')
     page.locator('#cards a[href="bone-cartilage.html"]').click()
     page.wait_for_url(base + 'bone-cartilage.html#matrix/3b')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
-    assert targets.pop(0) == 'bone-primary.html'
+    reveal('bone-primary.html')
     page.locator('#cards a[href="bone-primary.html"]').click()
     page.wait_for_url(base + 'bone-primary.html#nidus/6-stir')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
-    assert targets.pop(0) == 'bone-multiple.html'
+    reveal('bone-multiple.html')
     page.locator('#cards a[href="bone-multiple.html"]').click()
     page.wait_for_url(base + 'bone-multiple.html#blastic/2a')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
-    assert targets.pop(0) == 'bone-spread.html'
+    reveal('bone-spread.html')
     page.locator('#cards a[href="bone-spread.html"]').click()
     page.wait_for_url(base + 'bone-spread.html#joint/15c')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
-    assert targets.pop(0) == 'bone-ssr.html'
+    reveal('bone-ssr.html')
     page.locator('#cards a[href="bone-ssr.html"]').click()
     page.wait_for_url(base + 'bone-ssr.html#fat/11a')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
-    for target, selector in zip(targets[:4], ['#featureTitle', '#b282quick', '#b282photos', '#management']):
+    query.fill('архив')
+    archive = page.locator('#cards a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
+    assert len(set(archive)) == len(archive) == 40
+    legacy = archive[:2] + [next(t for t in targets if '#b282photos' in t), archive[2]]
+    for target, selector in zip(legacy, ['#featureTitle', '#b282quick', '#b282photos', '#management']):
+        query.fill('' if '#b282photos' in target else 'архив')
         page.locator(f'#cards a[href="{target}"]').click()
         page.wait_for_url(base + target)
         page.locator(selector).wait_for(state='attached')
@@ -225,7 +241,9 @@ def visit_bones(page, base):
             page.wait_for_url(base + 'bone-marrow.html?from=bones')
         page.locator('#originBack, #backRegion').click()
         page.wait_for_url(base + menu)
-    page.locator('#cards summary').first.click()
+    query.fill('')
+    if not page.locator('#cards details').first.evaluate('d=>d.open'):
+        page.locator('#cards summary').first.click()
     query = page.locator('#moduleSearch')
     query.fill('реконверсия')
     page.locator('#cards a[href*="focus252=red"]').click()
@@ -238,7 +256,7 @@ def visit_bones(page, base):
     assert page.locator('#cards details').first.evaluate('d=>d.open')
 
     # Check every topic, including nested legacy sections.
-    for target in targets[4:]:
+    for target in archive[3:]:
         page.goto(base + target)
         page.wait_for_function("""() => {
           const params = new URLSearchParams(location.search);

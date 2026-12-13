@@ -32,27 +32,54 @@ export const boneIcons = {
   danger:['#ff9b82','<path d="M24 6 44 41H4Z M24 18v10m0 5v1"/>'],
 };
 
+const normalize = value => value.toLocaleLowerCase('ru').replace(/ё/g,'е').trim();
 export function boneMenu(items) {
-  const groups = items.map(({url,icon}) => ({urls:[url], direct:true, icon}));
-  const topics = [];
-  const icons = new Map(items.map(item => [item.url,item.icon]));
-  for (const [page,tab,icon,title,description] of [
-    ['marrow','features','marrow','Изменения сигнала','Отёк, реконверсия, замещение и другие паттерны'],
-    ['lesions','features','features','Оценка очага','Локализация, границы, матрикс и признаки риска'],
-    ['lesions','patterns','lesion','Типичные образования','От эностоза до остеохондромы'],
-    ['lesions','danger','danger','Опухоли и имитаторы','Метастазы, миелома, саркомы, кисты и инфекция'],
-  ]) {
-    const urls = [];
-    for (const entry of catalog) {
-      if (!entry.url.startsWith('bone-'+page+'.html?')) continue;
-      const params = new URLSearchParams(entry.url.split('?')[1]);
-      if (!params.has('focus252') || params.get('tab252') !== tab) continue;
+  const modules = new Map(items.map(item=>[item.icon,item]));
+  const icons = new Map(items.map(item=>[item.url,item.icon]));
+  const group = (title,description,...keys) => ({
+    title,description,icon:keys[0],direct:keys.length===1,urls:keys.map(key=>modules.get(key).url)
+  });
+  const groups = [
+    group('Диагностический навигатор','','guideMarrow'),
+    group('Норма и варианты нормы','','normal'),
+    group('Костный мозг','Отёк, реконверсия, диффузные изменения','edemaMarrow','redMarrow','diffuseMarrow','patternsMarrow'),
+    group('Переломы и остеонекроз','Ушиб, стрессовый перелом, SIFK','fracturesMarrow','subchondralMarrow'),
+    group('Очаговые образования','Описание очага, псевдоочаги, кисты, хрящ','descriptionMarrow','mimicsMarrow','cystsMarrow','cartilageMarrow'),
+    group('Опухоли и распространение','Первичные опухоли, метастазы, миелома','primaryMarrow','multipleMarrow','spreadMarrow'),
+    group('Инфекции и воспаление','Остеомиелит и его имитаторы','infectionMarrow'),
+    group('SSR Bone-RADS','Сценарии для случайной находки','ssrMarrow')
+  ];
+  const shortcuts = [ ['protocolMarrow','Протокол 1,5 Т'], ['gallery','Галерея МРТ и КТ'] ]
+    .map(([icon,title])=>({...modules.get(icon),title}));
+  const archive = items.filter(item=>['marrow','lesion','ssr'].includes(item.icon));
+  const routes = new Map(items.map(item=>[item.url,item]));
+  for (const entry of catalog) {
+    const [page,params] = entry.url.split('?');
+    if (['bone-marrow.html','bone-lesions.html'].includes(page) && new URLSearchParams(params).has('focus252')) {
       const url = entry.url+'&from=bones';
-      urls.push(url);
-      icons.set(url,icon);
-      topics.push({url,title:entry.title,description:'',type:(entry.aliases || []).join(' ')});
+      icons.set(url,page==='bone-marrow.html'?'marrow':'lesion');
+      archive.push({...entry,url,description:''});
+    } else if (entry.url.includes('#') && routes.has(entry.url.split('#')[0])) {
+      const parent = routes.get(entry.url.split('#')[0]);
+      icons.set(entry.url,parent.icon);
+      routes.set(entry.url,{...entry,description:parent.title});
+    } else if (routes.has(entry.url)) {
+      routes.set(entry.url,{...routes.get(entry.url),aliases:entry.aliases});
     }
-    groups.push({title,description,icon,urls});
   }
-  return {groups,topics,icons};
+  const index = [...routes.values(),...archive].map(item=>{
+    const section = groups.find(g=>g.urls.includes(item.url));
+    const title = normalize(item.title);
+    const keywords = normalize([item.title,item.description,section?.title,section?.description,...(item.aliases||[])].join(' '));
+    return {item,title,keywords};
+  });
+  function find(term) {
+    const q = normalize(term);
+    if(q==='архив') return archive;
+    const words = q.split(/\s+/);
+    const hits = index.filter(row=>words.every(w=>row.keywords.includes(w)));
+    const score = row=>row.title===q?0:row.title.startsWith(q)?1:row.title.includes(q)?2:3;
+    return hits.sort((a,b)=>score(a)-score(b)).map(row=>row.item);
+  }
+  return {groups,shortcuts,icons,find};
 }

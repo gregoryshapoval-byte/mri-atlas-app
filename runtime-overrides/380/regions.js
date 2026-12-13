@@ -229,7 +229,7 @@ const kneeIcons=Object.fromEntries(Object.entries(kneePaths).map(([key,path],i)=
 const kneeSectionIcons=new Map(kneeGroups.flatMap(g=>g.urls.map(url=>[url,url])));
 const bones = area === 'bones' && r ? boneMenu(r.items) : null;
 const groupedMenu = bones ? bones.groups : area === 'orbits' ? orbitsGroups : area === 'brain' ? brainGroups : area === 'wrist' ? wristGroups : area === 'shoulder' ? shoulderGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : area === 'knee' ? kneeGroups : null;
-const groupedItems = r ? [...new Map([...r.items, ...(bones?.topics || []), ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()].filter(item => area!=='shoulder' || item.url!=='shoulder-visibility.html') : [];
+const groupedItems = r ? [...new Map([...r.items, ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()].filter(item => area!=='shoulder' || item.url!=='shoulder-visibility.html') : [];
 const illustratedMenu = ['brain','shoulder','male-pelvis','female-pelvis','wrist','orbits','knee','bones'].includes(area);
 const menuStateKey = 'mriatlas-'+area+'-menu-v1';
 const menuIcon = key => brainIcon(key);
@@ -272,10 +272,42 @@ function brainRow(tag, {title, description, thumb, url}) {
   return row;
 }
 
+if (bones) {
+  const style = document.createElement('style');
+  style.textContent = `
+    #cards.bonesCompact { gap:7px; grid-template-columns:minmax(0,1fr) }
+    #cards.bonesCompact .brainRow { display:grid; grid-template-columns:34px minmax(0,1fr) 12px; align-items:center; gap:9px; min-height:50px; padding:7px 11px; box-sizing:border-box; border-radius:14px }
+    #cards.bonesCompact .brainRow img { width:34px; height:34px; padding:2px; box-sizing:border-box }
+    #cards.bonesCompact .brainRowTitle { font-size:15px; line-height:1.22; overflow-wrap:anywhere }
+    #cards.bonesCompact .brainRowDescription { font-size:12px; line-height:1.3; margin-top:3px }
+    #cards.bonesCompact .brainRowDescription:empty { display:none }
+    #cards.bonesCompact .boneShortcuts { display:grid; grid-template-columns:1fr 1fr; gap:7px }
+    #cards.bonesCompact .boneShortcuts .brainRow { display:flex; justify-content:center; padding:6px; min-height:44px; text-align:center; color:#8ce4d6 }
+    #cards.bonesCompact .boneShortcuts .brainRowTitle { font-size:13px; color:inherit }
+    #cards.bonesCompact .boneShortcuts :is(img,.brainRowDescription,.brainRowChevron) { display:none }
+  `;
+  document.head.append(style);
+}
 function renderGroupedMenu() {
   document.body.classList.add('brainAreaMenu');
   host.classList.add('brainMenu');
   const term = search.value.trim();
+  if (bones) {
+    host.classList.add('bonesCompact');
+    search.placeholder = 'Найти диагноз или признак';
+    document.querySelector('#crumb').hidden = true;
+    if (term) {
+      const hits = bones.find(term);
+      count.textContent = String(hits.length);
+      empty.hidden = hits.length > 0;
+      host.append(...hits.map(item=>brainRow('a',item)));
+      return;
+    }
+    const bar = document.createElement('div');
+    bar.className = 'boneShortcuts';
+    bar.append(...bones.shortcuts.map(item=>brainRow('a',item)));
+    host.append(bar);
+  }
   const groupedUrls = new Set(groupedMenu.flatMap(group => group.urls));
   const query = term.toLocaleLowerCase('ru').replace(/ё/g,'е');
   const matchingGroups = illustratedMenu && query ? groupedMenu.filter(g=>g.title?.toLocaleLowerCase('ru').replace(/ё/g,'е').includes(query)) : [];
@@ -284,7 +316,7 @@ function renderGroupedMenu() {
   const byUrl = new Map(results.map(item => [item.url, item]));
   if (illustratedMenu && !bones) document.querySelector('#regionDescription').textContent = area==='knee' ? '3D-ракурсы, МР-анатомия и клинические разборы' : ['male-pelvis','female-pelvis'].includes(area) ? 'МР-анатомия, лимфоузлы и клиническая диагностика' : 'МР-анатомия, диагностический навигатор и клинические модули';
   document.querySelector('#crumb').hidden = true;
-  search.placeholder = 'Найти тему в разделе';
+  if (!bones) search.placeholder = 'Найти тему в разделе';
   count.textContent = term ? String(results.length) : '';
   empty.hidden = results.length > 0;
 
@@ -316,6 +348,12 @@ function renderGroupedMenu() {
     children.append(...items.map(item => brainRow('a', item)));
     details.append(summary, children);
     host.append(details);
+  }
+  if (bones) {
+    const hint = document.createElement('small');
+    hint.textContent = 'Прежние темы доступны по названию или по слову «архив».';
+    host.append(hint);
+    return;
   }
   host.append(...results.filter(item => !groupedUrls.has(item.url)).map(item => brainRow('a', item)));
 }
