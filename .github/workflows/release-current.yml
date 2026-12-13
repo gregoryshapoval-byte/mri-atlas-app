@@ -62,7 +62,7 @@ jobs:
           python3 tools/restore_signing_key.py
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;35.0.0'
           APKSIGNER_JAR="$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" bash build-apk.sh --prepared
-      - name: Install signed update from 3.95 on Android emulator
+      - name: Install signed update from 4.4 on Android emulator
         timeout-minutes: 15
         run: |
           set +e
