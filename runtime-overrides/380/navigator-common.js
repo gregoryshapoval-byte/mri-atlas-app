@@ -123,3 +123,48 @@ export function topicPanel(host,{tags=[],prompt='',onSelect}={}){
  for(const t of tags){const b=element('button',t.label+' · '+t.count+' материалов');b.type='button';b.onclick=()=>onSelect(t.id);choices.append(b);}
  host.append(choices);
 }
+
+// Browser only. Keep the clinical filters and the ranking owned by each navigator.
+function compactFilters(){
+ const area=location.pathname.split('/').pop().replace('-navigator.html','');
+ const selectors={shoulder:'#features',knee:'#features',wrist:'.filter-grid','male-pelvis':'#filters','female-pelvis':'#filters'};
+ if(!Object.hasOwn(selectors,area))return;
+ const controls=document.querySelector(selectors[area]);
+ const results=document.getElementById(area==='wrist'?'nav-list':'results');
+ if(!controls||!results)return;
+ const wrap=document.createElement('div'),toggle=document.createElement('button'),show=document.createElement('button');
+ wrap.id='consoleFilters';wrap.style.cssText='display:flex;flex-wrap:wrap;gap:5px;margin:6px 0';
+ for(const b of [toggle,show]){
+  b.type='button';b.style.cssText='font:14px/1.3 system-ui;min-height:44px;background:#193342;color:#a6e6db;border:1px solid #366276;border-radius:10px;padding:7px;cursor:pointer;overflow-wrap:anywhere';
+  wrap.append(b);
+ }
+ controls.before(wrap);
+ const finding=area==='wrist'?document.querySelector('.navigator-observation')?.closest('details'):null;
+ const fields=finding?[controls,finding]:[controls];
+ const css=document.createElement('style');css.textContent='[data-atlas-folded],#consoleFilters[hidden]{display:none!important}';document.head.append(css);
+ let once=false,folded=false;
+ const list=()=>[...document.querySelectorAll('.navigator-observation select,#filters button[data-filter][aria-pressed=true],.filter-grid select')].flatMap(e=>{
+   if(e.tagName==='BUTTON')return [e.textContent.replace(/ · \d+$/,'')];
+   if(!e.value||e.value==='unknown'||e.value==='all')return [];
+   if(e.closest('.navigator-observation'))return [(e.value==='absent'?'Нет · ':'')+e.getAttribute('aria-label')];
+   return [e.selectedOptions[0].textContent];
+ });
+ function update(){
+   const selected=list(),found=results.querySelectorAll('article').length;
+   if(!selected.length){once=false;folded=false}
+   if(!found)folded=false;
+   if(selected.length>=3&&!once&&found){once=true;folded=true}
+   for(const node of fields)node.toggleAttribute('data-atlas-folded',folded);
+   wrap.hidden=!selected.length;
+   toggle.textContent=folded?'Изменить · '+selected.join(' · '):'Скрыть фильтры · '+selected.length;
+   toggle.setAttribute('aria-expanded',String(!folded));
+   show.textContent=found?'К результатам ↓':'Нет совпадений · измените условия';show.disabled=!found;
+ }
+ toggle.onclick=()=>{folded=!folded;once=true;update();if(!folded&&controls.tagName==='DETAILS')controls.open=true;toggle.scrollIntoView({block:'nearest'})};
+ show.onclick=()=>results.scrollIntoView({block:'start'});
+ new MutationObserver(update).observe(results,{childList:true});
+ update();
+}
+if(typeof document!=='undefined'&&typeof document.addEventListener==='function'&&typeof location!=='undefined'&&/-navigator\.html$/.test(location.pathname)){
+ document.addEventListener('DOMContentLoaded',compactFilters,{once:true});
+}

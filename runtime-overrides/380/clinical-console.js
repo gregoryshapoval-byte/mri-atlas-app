@@ -1,0 +1,174 @@
+import {essence} from './essence260-data.js';
+import {openReport251} from './report251.js';
+
+const byId=id=>document.getElementById(id);
+const make=(tag,label)=>{const e=document.createElement(tag);if(label)e.textContent=label;return e};
+function control(title,action){
+ const button=make('button',title);button.type='button';button.onclick=action;return button;
+}
+const css=`
+#clinicalKeys,#clinicalBrief,#clinicalDraft{box-sizing:border-box;min-width:0;width:100%;margin:5px 0;font:14px/1.35 system-ui;color:#e3edf6;text-align:left;overflow-wrap:anywhere;letter-spacing:normal}
+#clinicalKeys{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));position:sticky;top:0;gap:4px;padding:4px 0;background:#101b25;z-index:12}
+#clinicalKeys button,#clinicalDraft button{font:inherit;font-weight:600;line-height:1.2;font-size:clamp(11px,3.24vw,14px);padding:4px 2px;box-sizing:border-box;min-height:44px;min-width:0;border:1px solid #33586a;border-radius:10px;color:#a6e6db;background:#182d3b;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+#clinicalKeys button:active,#clinicalKeys [aria-pressed=true]{background:#86e2cf;color:#102129}
+#clinicalBrief,#clinicalDraft{background:#132d32;border-inline-start:3px solid #79dcc9;border-radius:9px;padding:7px 10px}
+#clinicalBrief summary{padding:0;list-style:none;display:block;font:inherit;cursor:pointer;color:inherit}
+#clinicalBrief summary::-webkit-details-marker{display:none}
+#clinicalBrief summary::before{content:'＋';color:#87ead6;float:right}
+#clinicalBrief[open] summary::before{content:'−'}
+#clinicalBrief b,#clinicalDraft b{color:#87ead6}
+#clinicalBrief summary div+div{margin-top:3px}
+#clinicalBrief summary div:last-child,#clinicalBrief summary div:last-child b{color:#ffdaaa}
+#clinicalBrief>div{margin-top:7px}
+#clinicalDraft[hidden]{display:none}
+#clinicalDraft button{margin:4px 4px 4px 0;padding:6px 9px}
+#clinicalDraft textarea{width:100%;box-sizing:border-box;min-height:110px;font:inherit}
+#clinicalDraft p{font:inherit;margin:5px 0;color:inherit}
+#clinicalBrief .essence260{margin:6px 0}
+#clinicalBrief .essence260 dl{margin:0}
+#clinicalBrief .essence260-row{padding:5px 0}
+body.hasClinicalKeys .atlasTools251{gap:4px;justify-content:start;margin:0 0 4px;padding:3px 0;border:0}
+body.hasClinicalKeys .atlasTools251 small{display:none}
+body.hasClinicalKeys .atlasTools251 :is(button,a){font-size:12px;padding:5px 7px;min-height:44px}
+body.hasClinicalKeys main>h1{font-size:clamp(17px,4.7vw,22px);line-height:1.2;margin:5px 0}
+@media(max-height:460px){#clinicalKeys{position:static}}
+`;
+function field(label,value){
+ const line=make('div');line.append(make('b',label+' · '),value);return line;
+}
+function reveal(node){
+ const chain=[];
+ for(let el=node;el;el=el.parentElement)chain.unshift(el);
+ for(const el of chain){
+  if(el.tagName==='DETAILS')el.open=true;
+  if(!el.hidden)continue;
+  const tab=byId(el.getAttribute('aria-labelledby'))||[...document.querySelectorAll('button[data-section],button[data-tab],[role=tab]')].find(t=>el.id&&(t.dataset.section===el.id||t.dataset.tab===el.id||t.getAttribute('aria-controls')===el.id));
+  tab?.click();
+ }
+}
+const frameSelectors=[
+ '.neuro-view-image','.n306-image','.neuro353-image','.gbm-crop','.primary4-stage-button',
+ '.a274-frame','.k273-panel','.g283frame','.panelCrop','#gallery266 .image266','.case266 .image266','.adenoCrop','.myomaCrop',
+ '.ec8-image-box','.rectal6-frame','.fistula8-crop','.elbow-lateral-photo','.cs3-picture','.photo269',
+ '.ovImage','.panel326','.shoulder-focused','.wrist-image-button','#caseView figure','#realCase figure'
+].join(',');
+const activeFrame=()=>[...document.querySelectorAll(frameSelectors)].find(n=>n.getClientRects().length&&!n.closest('dialog,details:not([open]),[hidden]'));
+function goTo(node,bar,focusFrame=false){
+ reveal(node);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   const offset=getComputedStyle(bar).position==='sticky'?bar.offsetHeight+8:6;
+   if(focusFrame){node=activeFrame()||node;reveal(node)}
+   node.style.scrollMarginTop=offset+'px';
+   node.scrollIntoView({block:'start',behavior:'instant'});
+ }));
+}
+function addDraft(draft,data,title){
+ const shell=make('div'),status=make('div'),fallback=make('textarea');
+ status.setAttribute('role','status');fallback.readOnly=true;fallback.hidden=true;
+ fallback.setAttribute('aria-label','Текст для ручного копирования');
+ const description='[Область, сторона и локализация]. [Основные МР-признаки и размеры по показаниям]. [Сопутствующие изменения]. [Ограничения исследования].';
+ const conclusion='МР-картина [изменения, локализация]. [Дифференциальный ряд и степень уверенности по показаниям].';
+ const copy=async value=>{
+   fallback.hidden=true;
+   try{await navigator.clipboard.writeText(value);status.textContent='Шаблон скопирован'}
+   catch{fallback.value=value;fallback.hidden=false;fallback.focus();fallback.select();status.textContent='Скопируйте выделенный текст вручную.'}
+ };
+ shell.append(make('b','Что включить в заключение'),make('p',data.report),make('b','Пустые шаблоны'),make('p','Заполните по исследованию. Удалите неприменимые поля.'),
+ control('Описание',()=>copy(description)),control('Заключение',()=>copy(conclusion)));
+ if(document.body.hasAttribute('data-report-tools'))shell.append(control('В конструктор',e=>openReport251(description+'\nЗаключение: '+conclusion,title,e.currentTarget)));
+ draft.append(shell,status,fallback);
+}
+export function installClinicalKeys(){
+ const main=document.querySelector('main'),title=main?.querySelector('h1'),page=location.pathname.split('/').pop().replace(/\.html$/,'');
+ if(!main||!title||byId('clinicalKeys'))return;
+ const scope=document.body.dataset.scope271;
+ const family=scope?.endsWith('-arthritis')?'inflammatory-arthritis':scope?.endsWith('-stress')?'stress-fractures':scope?.endsWith('-nerves')?'tunnel-neuropathies':null;
+ const shared={'cartilage-legacy':'cartilage','cruciate-ligaments':'ligaments','collateral-ligaments':'ligaments'};
+ const data=essence[page]||essence[family]||essence[shared[page]];
+ if(!data)return nativeKeys(page,main,title);
+ const bar=make('nav'),brief=make('details'),draft=make('section'),summary=make('summary');
+ bar.id='clinicalKeys';brief.id='clinicalBrief';draft.id='clinicalDraft';draft.hidden=true;
+ bar.setAttribute('aria-label','У консоли');brief.setAttribute('aria-label','Ориентиры раздела');
+ summary.append(field('Признак',data.key),field('Отличие',data.mimic),field('Ловушка',data.nonspecific));
+ brief.append(summary,field('Проверить',data.look),field('Дополнительно',data.support),field('Для протокола',data.report));
+ addDraft(draft,data,title.innerText);
+ const style=make('style',css);document.head.append(style);
+ document.body.classList.add('hasClinicalKeys');
+ const tools=main.querySelector('.atlasTools251');
+ if(tools){
+  const search=tools.querySelector('.atlasSearchLink252');
+  if(search){search.title=search.textContent;search.textContent='Поиск'}
+  const build=tools.querySelector('button:not(.atlasFavorite252)');
+  if(build){build.title=build.textContent;build.textContent='Конструктор'}
+ }
+ const old=document.querySelector('.essence260');
+ if(old&&!old.closest('details,[hidden],[role=tabpanel]')){
+   // The original six fields and their anchors remain accessible on expansion.
+   brief.replaceChildren(summary,old);
+ }
+ let anchor=title;
+ while(anchor.parentElement&&anchor.parentElement!==main)anchor=anchor.parentElement;
+ if(anchor.matches('details,[hidden]'))main.prepend(bar,brief,draft);else anchor.after(bar,brief,draft);
+ const tabs=[...main.querySelectorAll('button[role=tab],button[data-tab],button[data-section]')];
+ const target=tab=>byId(tab?.getAttribute('aria-controls')||tab?.dataset.tab||tab?.dataset.section);
+ const tabFor=re=>tabs.find(t=>re.test(t.textContent.trim())&&target(t));
+ const get=ids=>ids.map(byId).find(e=>e&&main.contains(e));
+ const first=tabFor(/^(МР-примеры|Реальные|Примеры|Снимки|МР-атлас|Галерея)/i);
+ const diff=tabFor(/^(Отличия|Ловушки|Диф[фр]|Дифдиагноз|Сравнение)/i);
+ const report=tabFor(/^(Описание$|Заключение|Шаблон|Описание и заключение)/i);
+ const viewer=get(['gallery266','photos272','photos274','photos275','gallery323','gallery324','gallery325','adenoClinical','myomaClinical','cuff-stage3','real281','presacralCases','sif269','anomaly11','zabramski-photos','neuro306','neuro353-mets','real338','gallery326','viewer','photos271','real','gallery','cases','caseViewer','realCases','instability-mri'])||target(first)||activeFrame();
+ const details=get(['differences','neck-differences','mimics','compare323','compare324','compare325','compare326','compare271','fistula-diagnostic-pairs'])||target(diff);
+ const protocol=target(report)||get(['report','neck-report','reports323','reports324','reports325','reports326','report280','reporting']);
+ function jump(label,resolve){
+   const b=control(label,()=>{
+     const dest=resolve();
+     if(!dest)return;
+     for(const x of bar.children)x.setAttribute('aria-pressed',String(x===b));
+     draft.hidden=dest!==draft;
+     if(dest===brief)brief.open=true;
+     goTo(dest,bar,label==='Снимки');
+   });
+   bar.append(b);
+ }
+ const firstPanel=target(tabs[0])||get(['topics271','features','patterns','primary','criteria']);
+ if(viewer||firstPanel)jump(viewer?'Снимки':'Разбор',()=>viewer||firstPanel);
+ jump('Отличия',()=>details||brief);
+ const nativeReport=()=>main.querySelector('.n306-report,.u9report,#realCase .report,.report269');
+ if(protocol||nativeReport())jump('Описание',()=>nativeReport()||protocol||draft);
+ else jump('Шаблон',()=>draft);
+ if(protocol||nativeReport())jump('Вывод',()=>draft);
+ bar.style.gridTemplateColumns='repeat('+bar.childElementCount+',minmax(0,1fr))';
+}
+// Specialised viewers keep their own case-dependent guidance. Resolve the
+// current case on each click, including after a filter or a tab change.
+function nativeKeys(page,main,title){
+ const frame='.neuro-view-image|#neuro306';
+ const links={
+  virads:{Снимки:'.u9stage|#examples',Отличия:'#compare',Ловушки:'#pitfalls',Описание:'.u9report|#caseView'},
+  'male-urethra':{Снимки:'.u9stage|#examples',Норма:'.u9normal|#caseView',Ограничения:'.limit|#caseView',Описание:'.u9report|#caseView'},
+  'brain-tumor-cases':{Снимки:frame,Разбор:'#reference306|#neuro306',Описание:'.n306-report|#reference306|#neuro306',Галерея:'#gallery302'},
+  'brain-oncology-reference327':{Снимки:frame,Паттерн:'#navigator302|#details306',Отличия:'#topic-differences|#reference306|#neuro306',Описание:'#topic-report|#guideChecklist|#details306'},
+  nvc310:{Снимки:frame,Отличия:'#nvc-compare|#neuro306',Разбор:'#reference306|#neuro306'},
+  'pilonidal-sinus':{Главное:'.short270',Снимки:'#gallery270|#photos270',Отличия:'#compare270',Описание:'#report270'},
+  'knee-sif':{Снимки:'#gallery325',Измерения:'#anatomy325',Отличия:'#compare325',Описание:'#reports325'},
+  'peritoneum-spaces':{Карта:'#atlas',Связи:'#connections',Органы:'#organs',Словарь:'#dictionary'}
+ }[page];
+ if(!links)return;
+ const bar=make('nav');
+ bar.id='clinicalKeys';
+ bar.setAttribute('aria-label','У консоли');
+ document.head.append(make('style',css));
+ for(const [name,path] of Object.entries(links)){
+  const button=control(name,()=>{
+   const dest=path.split('|').map(s=>main.querySelector(s)).find(n=>n&&(!n.closest('[hidden]')||n.matches('[role=tabpanel]')));
+   if(!dest)return;
+   for(const x of bar.children)x.setAttribute('aria-pressed',String(x===button));
+   goTo(dest,bar);
+  });
+  bar.append(button);
+ }
+ bar.style.gridTemplateColumns='repeat('+bar.childElementCount+',minmax(0,1fr))';
+ let anchor=title;
+ while(anchor.parentElement&&anchor.parentElement!==main)anchor=anchor.parentElement;
+ anchor.after(bar);
+}

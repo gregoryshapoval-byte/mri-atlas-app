@@ -60,3 +60,7 @@ if (new URLSearchParams(location.search).get('pelvisOrigin') === 'female' ||
 if (/\/(adenomyosis|fibroids|mullerian-anomalies|pelvic-prolapse|cervical-cancer|endometriosis|bladder-urethra)\.html$/.test(location.pathname)) {
   void import('./female-pelvis-clinical-links.js');
 }
+
+if(/\/(?:orbit-(?:apex|globe|inflammation|lacrimal|muscles|tumors|vascular)|optic-pathway|shoulder-labrum|rectal-post-treatment)\.html$/.test(location.pathname)){
+ void import('./case-console.js');
+}

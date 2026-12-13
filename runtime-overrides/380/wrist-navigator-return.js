@@ -17,3 +17,5 @@ if(entry){
  // Pass origin metadata through the normal-anatomy deep link without replacing the existing return contract.
  document.addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a||!a.getAttribute('href')?.startsWith('wrist-mri.html?'))return;const url=new URL(a.href,location.href);url.searchParams.set('navEntry',entry);a.href=url.pathname.split('/').pop()+url.search+url.hash;remember();});
 }
+
+if(document.getElementById('pitfall'))void import('./case-console.js');

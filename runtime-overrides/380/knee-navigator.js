@@ -79,14 +79,20 @@ const zone=$('zone'),query=$('query');
 zone.add(new Option('Все разделы',''));
 for(const [id,title] of Object.entries(zones))zone.add(new Option(title,id));
 zone.value=Object.hasOwn(zones,saved.zone)?saved.zone:'';
-function save(){try{sessionStorage.setItem(storage,JSON.stringify({ids:chosen.map(c=>c.id),zone:zone.value}))}catch{}}
+function save(){try{sessionStorage.setItem(storage,JSON.stringify({ids:chosen.map(c=>c.id),zone:zone.value,observations}))}catch{}}
 let observations={},limit=6;
 function controls(){
  observations={};
  const keys=new Set(Object.values(rules[zone.value]||{}).flat(2));
  $('features').hidden=!keys.size;
  $('observations').replaceChildren();
- for(const key of keys)$('observations').append(observationSelect(labels[key],'unknown',v=>{observations[key]=v;limit=6;render()}).wrap);
+ for(const key of keys){
+  const value=zone.value===saved.zone?saved.observations?.[key]:null;
+  if(value==='present'||value==='absent')observations[key]=value;
+  $('observations').append(observationSelect(labels[key],observations[key]||'unknown',v=>{observations[key]=v;limit=6;render()}).wrap);
+ }
+ if(Object.keys(observations).length)$('features').open=true;
+ saved.observations={};
 }
 function match(c){
  const [yes=[],no=[]]=rules[c.zone]?.[c.key]||[];

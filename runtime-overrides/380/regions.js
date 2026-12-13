@@ -1,3 +1,4 @@
+import {regionalSearch} from './region-console.js';
 import {work} from './bones-work.js';
 import {boneMenu,boneIcons} from './bones-menu.js';
 import {orbitsGroups,orbitsIcons,orbitsSectionIcons} from './orbits-region-menu.js';
@@ -236,13 +237,13 @@ const menuStateKey = 'mriatlas-'+area+'-menu-v1';
 const menuIcon = key => brainIcon(key);
 const menuSectionIcons = bones ? bones.icons : area==='knee' ? kneeSectionIcons : area==='orbits' ? orbitsSectionIcons : area==='wrist' ? wristSectionIcons : area==='shoulder' ? shoulderSectionIcons : area==='male-pelvis' ? malePelvisSectionIcons : area==='female-pelvis' ? femalePelvisSectionIcons : sectionMenuIcons;
 const openGroups = new Set();
-if(illustratedMenu) try {
+if(r) try {
   const saved=JSON.parse(sessionStorage.getItem(menuStateKey)||'{}');
   if(typeof saved.term==='string') search.value=saved.term;
   for(const title of Array.isArray(saved.groups)?saved.groups:[]) openGroups.add(title);
 } catch {}
 function saveBrainMenu(){
-  if(illustratedMenu) try{sessionStorage.setItem(menuStateKey,JSON.stringify({term:search.value,groups:[...openGroups]}));}catch{}
+  if(r) try{sessionStorage.setItem(menuStateKey,JSON.stringify({term:search.value,groups:[...openGroups]}));}catch{}
 }
 
 function brainRow(tag, {title, description, thumb, url}) {
@@ -360,7 +361,9 @@ function renderGroupedMenu() {
   }
   host.append(...results.filter(item => !groupedUrls.has(item.url)).map(item => brainRow('a', item)));
 }
-function render(){host.replaceChildren();if(groupedMenu){renderGroupedMenu();return}const items=r.items.filter(i=>matches(i,search.value));count.textContent=items.length+' / '+r.items.length;empty.hidden=!!items.length;for(const g of groupItems(items)){const section=document.createElement('section');section.className='moduleGroup';section.dataset.group=g.id;const h=document.createElement('h2');h.className='moduleGroupTitle';h.textContent=g.title;const n=document.createElement('span');n.textContent=g.items.length;h.append(n);const d=document.createElement('p');d.className='moduleGroupDescription';d.textContent=g.description;const grid=document.createElement('div');grid.className='sectionCards';grid.append(...g.items.map(card));section.append(h,d,grid);host.append(section)}}
+const directSearch=r&&!bones?regionalSearch(r,groupedItems,search,host):null;
+function render(){renderArea();directSearch?.()}
+function renderArea(){host.replaceChildren();if(groupedMenu){renderGroupedMenu();return}const items=r.items.filter(i=>matches(i,search.value));count.textContent=items.length+' / '+r.items.length;empty.hidden=!!items.length;for(const g of groupItems(items)){const section=document.createElement('section');section.className='moduleGroup';section.dataset.group=g.id;const h=document.createElement('h2');h.className='moduleGroupTitle';h.textContent=g.title;const n=document.createElement('span');n.textContent=g.items.length;h.append(n);const d=document.createElement('p');d.className='moduleGroupDescription';d.textContent=g.description;const grid=document.createElement('div');grid.className='sectionCards';grid.append(...g.items.map(card));section.append(h,d,grid);host.append(section)}}
 if(r){document.title=r.name+' · MRIAtlas';document.querySelector('#regionImage').src=illustratedMenu?menuIcon(area+'-header'):r.image;search.addEventListener('input',()=>{saveBrainMenu();render()});render()}else{document.querySelector('#regionImage').hidden=true;search.parentElement.hidden=true;count.textContent='0';empty.hidden=true}
 
 if(r?.id==='knee')document.body.classList.add('knee272-menu');
