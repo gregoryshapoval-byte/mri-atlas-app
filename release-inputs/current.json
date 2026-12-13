@@ -1490,7 +1490,10 @@
     "navigator250.js",
     "clinical255.js",
     "head-neck251.js",
-    "pelvic261.js"
+    "pelvic261.js",
+    "home-icons.js",
+    "menus.js",
+    "home359.css"
   ],
   "generated": [
     "app-version-data.js",
