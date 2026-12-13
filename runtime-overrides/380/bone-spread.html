@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10171f">
+<title>Агрессивность и распространение опухоли · MRIAtlas</title>
+<link rel="stylesheet" href="bone-normal.css">
+<style>
+#choices{display:grid;gap:6px;margin:10px 0}
+#choices button{text-align:left;height:auto;white-space:normal;min-height:44px}
+#choices button[aria-pressed=true]{border-color:#82ddcd;background:#244752}
+#feedback{margin-top:10px}
+#practice footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#progress{margin-right:auto}
+</style></head>
+<body>
+<header><a id="origin" href="region.html?area=bones">‹ Кости и костный мозг</a><a href="index.html">Главная</a></header>
+<main>
+<h1>Агрессивность и распространение опухоли</h1>
+<label for="topic">Выберите наблюдение</label>
+<select id="topic"></select>
+<div class="steps">
+<button id="prev" aria-label="Предыдущий кадр">‹</button>
+<select id="frame" aria-label="Выбрать кадр"></select>
+<button id="next" aria-label="Следующий кадр">›</button>
+</div>
+<section aria-label="МРТ, рентгенограммы, КТ и ПЭТ/КТ">
+<div id="screen"><div id="crop"><img id="scan" alt=""></div><span id="error" hidden>Снимок недоступен</span></div>
+<div class="controls">
+<button id="fit">Весь кадр</button>
+<button id="minus" aria-label="Уменьшить">−</button>
+<button id="plus" aria-label="Увеличить">+</button>
+<button id="compare" aria-pressed="false">Сравнить</button>
+</div>
+<p class="meta" id="series" aria-live="polite"></p>
+<p id="note"></p>
+<aside id="pair" hidden>
+<label for="other">Второй кадр</label><select id="other"></select>
+<div id="second"><div id="crop2"><img id="scan2" alt=""></div></div>
+<button id="fit2">Весь кадр</button>
+<p id="note2"></p>
+</aside>
+<p id="context" class="context"></p>
+<details><summary>Обозначения серий</summary>
+<p>Акс. — аксиальная плоскость. Кор. — корональная плоскость. ПЭТ/КТ — позитронно-эмиссионная томография, совмещённая с КТ. ФДГ — фтордезоксиглюкоза. FS — подавление сигнала жира. STIR — подавление жира с помощью короткого времени инверсии. КУ — контрастное усиление.</p>
+</details>
+<details id="original" hidden><summary>Исходная иллюстрация целиком</summary>
+<img alt="Все панели публикации" style="position:static;width:100%;margin-top:8px"></details>
+</section>
+<section class="box">
+<h2>Как читать снимки</h2>
+<div id="diagram"></div>
+<p id="legend"></p>
+</section>
+<section class="box">
+<h2>Что внести в описание</h2>
+<p id="pattern"></p>
+<h3>Что может изменить вывод</h3><p id="pitfall"></p>
+</section>
+<section class="box" id="practice">
+<h2>Самопроверка</h2>
+<p id="question"></p>
+<div id="choices" role="group" aria-labelledby="question"></div>
+<p id="feedback" role="status"></p>
+<footer><small id="progress"></small><button id="reviewStep">Дальше</button><button id="resetQuiz">Сбросить</button></footer>
+</section>
+<details class="box"><summary>Что проверить перед заключением</summary>
+<ol>
+<li>Начните с рентгенограмм в двух проекциях. Оцените границу, зону перехода, рисунок деструкции, матрикс, реакцию надкостницы и перелом. Нормальный снимок при сохраняющейся боли или массе не исключает опухоль.</li>
+<li>КТ в костном окне уточняет минерализацию, тонкие кортикальные дефекты и периостальную кость. При подозрении на первичную саркому согласуйте срочное направление в профильный центр до биопсии. Локальную МРТ по возможности выполните до вмешательства.</li>
+<li>Охватите всю кость, соседние суставы и поражённый анатомический отдел. На продольной Т1 без подавления жира измерьте длину замещения мозга и расстояние до воспроизводимого ориентира. Укажите три размера образования и отдельно размеры внекостного компонента. Отметьте границу зоны отёка на STIR отдельно от края опухоли.</li>
+<li>Проверьте зону роста, субхондральную пластинку, хрящ, сустав, мышцы и фасции. Для каждого сосуда и нерва опишите прослойку жира, смещение, длину и дугу контакта. Отдельно укажите сужение просвета, нарушение непрерывности и участки, где оценка ограничена.</li>
+<li>Ищите отдельные очаги по всей кости. При неполном охвате укажите, какие отделы не попали в исследование. Не определяйте гистологический тип или операбельность по одному признаку.</li>
+</ol></details>
+<details class="box" id="bundle"><summary>Контакт с сосудом · три учебных варианта</summary>
+<p>Условные поперечные срезы. Круг обозначает артерию, розовый контур — опухоль. Сопоставьте несколько последовательных срезов в плоскости поперёк сосуда.</p>
+<svg viewBox="0 0 330 90" role="img" aria-label="Слева сохранена жировая прослойка, в центре прилежание, справа охват сосуда">
+<path fill="#f98c85" d="M8 12H42V78H8Z M118 12H166V78H118Z M228 12H305V78H228Z"/>
+<g fill="#79d7ff" stroke="#142535" stroke-width="2"><circle cx="68" cy="45" r="17"/><circle cx="178" cy="45" r="17"/><ellipse cx="273" cy="45" rx="10" ry="15"/></g></svg>
+<ol><li>Сосуд смещён. Между ним и образованием на всех срезах виден жир.</li>
+<li>На протяжении 23 мм образование прилежит к стенке примерно на четверть окружности. Просвет сохранён. Локальная утрата жировой прослойки не доказывает инвазию.</li>
+<li>Артерия окружена опухолевой тканью на протяжении 34 мм, просвет сужен. Укажите уровень и обсудите сосудистую оценку с хирургом. Охват не равнозначен гистологически доказанному прорастанию стенки.</li></ol>
+<p>Вену и нерв оценивают отдельно. Числа условны. Пороги из исследований мягкотканных сарком напрямую на костные опухоли не переносились.</p>
+</details>
+<section class="box">
+<h2>Условный пример протокола</h2>
+<small>Учебная формулировка для полной серии. К показанному пациенту не относится.</small>
+<h3>Описание</h3><p id="description"></p>
+<h3>Заключение</h3><p id="conclusion"></p>
+</section>
+<section class="box">
+<h2>GE SIGNA Voyager · 1,5 Т</h2>
+<p id="limit"></p>
+<p>Проверьте нативную Т1, серию с подавлением жира и вторую плоскость. Отметьте неоднородное жироподавление, движение или ограниченный охват. Печатные панели не калиброваны для измерений.</p>
+<small>Ориентиры для адаптации протокола. Параметры публикаций могут отличаться. На данном аппарате примеры не проверялись.</small>
+</section>
+<details class="box"><summary>Источники и права на снимки</summary>
+<p id="credit"></p>
+<p>«Весь кадр» показывает выбранную панель. Исходный рисунок доступен под снимками. Авторские метки сохранены. Изменены отображение и масштаб, добавлены русские пояснения и схемы. Снимки опубликованы под CC BY 4.0.</p>
+<ul>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11723950/">British Sarcoma Group · обследование до биопсии</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/8911182/">Границы остеосаркомы на Т1 и STIR в сравнении с препаратом</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/35258673/">Прямые и косвенные признаки вовлечения сустава</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/31900513/">МРТ всей кости и несмежные очаги</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/25584707/">Отношение к сосудам и нервам при мягкотканных саркомах</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/29742917/">Kasalak и соавт. · саркома Юинга и остеомиелит</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/32290828/">Huang и соавт. · остеобластома и реактивные изменения</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/39407770/">Crombé и соавт. · распространение остеосаркомы</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/41557040/">Wali и соавт. · опухоли костей области колена</a></li>
+</ul>
+</details>
+</main>
+<script type="module" src="bone-spread.js"></script>
+</body></html>

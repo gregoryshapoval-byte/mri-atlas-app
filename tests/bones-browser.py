@@ -34,6 +34,7 @@ def visit_routes(page, base):
             assert page.locator('#cartilageMarrow').get_attribute('href') == 'bone-cartilage.html?from=' + area
             assert page.locator('#primaryMarrow').get_attribute('href') == 'bone-primary.html?from=' + area
             assert page.locator('#multipleMarrow').get_attribute('href') == 'bone-multiple.html?from=' + area
+            assert page.locator('#spreadMarrow').get_attribute('href') == 'bone-spread.html?from=' + area
             assert page.locator('#mimicsMarrow').get_attribute('href') == 'bone-mimics.html?from=' + area
             assert page.locator('#descriptionMarrow').get_attribute('href') == 'bone-description.html?from=' + area
             suffix = '#brodie' if name == 'lesions' else ''
@@ -104,7 +105,7 @@ def visit_bones(page, base):
     assert page.locator('#heading').inner_text() == area
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     targets = page.locator('#cards a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
-    assert len(set(targets)) == len(targets) == 55
+    assert len(set(targets)) == len(targets) == 56
     assert targets.pop(0) == 'bone-normal.html'
     page.locator('#cards a[href="bone-normal.html"]').click()
     page.wait_for_url(base + 'bone-normal.html**')
@@ -175,6 +176,11 @@ def visit_bones(page, base):
     page.wait_for_url(base + 'bone-multiple.html#blastic/2a')
     page.locator('#origin').click()
     page.wait_for_url(base + menu)
+    assert targets.pop(0) == 'bone-spread.html'
+    page.locator('#cards a[href="bone-spread.html"]').click()
+    page.wait_for_url(base + 'bone-spread.html#joint/15c')
+    page.locator('#origin').click()
+    page.wait_for_url(base + menu)
     for target, selector in zip(targets[:4], ['#featureTitle', '#b282quick', '#b282photos', '#management']):
         page.locator(f'#cards a[href="{target}"]').click()
         page.wait_for_url(base + target)
@@ -236,7 +242,7 @@ def visit_bones(page, base):
         page.locator('#marrowLink').click()
         page.locator('#backRegion').click()
         page.wait_for_url(base + 'region.html?area=male-pelvis')
-    print(page.viewport_size, 'PASS: 55 menu links, search state, presacral return')
+    print(page.viewport_size, 'PASS: 56 menu links, search state, presacral return')
 
 
 def check_panels(page, sizes):
@@ -281,6 +287,18 @@ def check_panels(page, sizes):
     }""", sizes)
     page.locator('#compare').click()
     assert page.locator('#pair').is_hidden()
+
+
+def visit_spread(page, base):
+    pairs = dict(joint=[1,0,0], periosteum=[1,0], solid=[1,0], surface=[1,0],
+                 mass=[1,0,3,8,5,4,7,8,3], compartment=[1,2,1], flare=[1,2,3,0], skip=[1,0])
+    check_tumor_cases(page, base, 'spread', 'инвазия сустава при опухоли кости', pairs,
+                      frames=('15c', '15a', '15b'), figure_count=9, answers=[1,0,2,1,2,0,1,2])
+    page.goto(base + 'bone-spread.html#compartment')
+    page.locator('#bundle summary').click()
+    assert page.locator('#bundle li').count() == 3
+    assert page.locator('#bundle svg').is_visible()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
 def visit_multiple(page, base):
@@ -921,6 +939,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(root))
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
+        visit_spread(page, base)
         visit_multiple(page, base)
         visit_primary(page, base)
         visit_cartilage(page, base)

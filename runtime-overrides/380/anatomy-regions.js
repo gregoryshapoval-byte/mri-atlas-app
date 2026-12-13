@@ -2531,6 +2531,15 @@ export const regions=[
         "contentKind": "reference"
       },
       {
+        "title": "Агрессивность и распространение опухоли",
+        "description": "Местное стадирование по МРТ, КТ и рентгенограммам",
+        "url": "bone-spread.html",
+        "icon": "spreadMarrow",
+        "thumb": "menu-thumbs/bone-marrow.svg",
+        "type": "зона перехода периостальная реакция инвазия сустава skip очаги",
+        "contentKind": "reference"
+      },
+      {
         "title": "Костный мозг",
         "description": "Отёк, реконверсия и замещение",
         "url": "bone-marrow.html?from=bones",
