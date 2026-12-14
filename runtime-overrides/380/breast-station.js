@@ -190,6 +190,7 @@ for(const [title,body] of [
  $('reports').append(box);
 }
 for(const [title,url] of [
+ ['Анализ SER по интенсивности сигнала','https://pmc.ncbi.nlm.nih.gov/articles/PMC5777541/'],
  ['GE · READY View и доступные опции','https://www.gehealthcare.com/middle-east/products/advanced-visualization/all-applications/ready-view'],
  ['GE · SIGNA Voyager MR29.1, с. 47 · примеры карт SER','https://landing1.gehealthcare.com/rs/005-SHS-767/images/EU%20SIGNA%20Voyager%20AIR%20Edition%20-%20SIGNAWorks%20AIR%20IQ%20Edition%20Datasheet%20%28MR29.1%29%20%281%29.pdf#page=47'],
  ['ACR BI-RADS v2025 · МРТ, кинетика, с. 2','https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/BI-RADS/BI-RADS-Summary-Form-MRI.pdf'],

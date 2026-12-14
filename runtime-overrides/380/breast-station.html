@@ -6,14 +6,62 @@
 <title>МЖ · Работа на станции</title>
 <link rel="stylesheet" href="breast-station.css">
 <script type="module" src="breast-station.js"></script>
+<link rel="stylesheet" href="breast-station-ge.css">
+<script type="module" src="breast-station-ge.js"></script>
 </head>
 <body>
 <header><a href="region.html?area=breast">‹ Молочные железы</a><a href="#sources">Источники</a></header>
 <main>
 <h1>МРТ молочных желёз</h1>
+<a class="geStart" href="#ge">GE Volume Viewer · Практикум MR Breast →</a>
 <nav aria-label="Режимы станции">
 <a href="#read">Как читать</a><a href="#map">Карта</a><a href="#roi">ROI и кривая</a><a href="#modes">Режимы</a><a href="#dwi">ДВИ и ИКД</a><a href="#errors">Ошибки</a>
 </nav>
+<section id="ge" hidden>
+<div class="geTitle"><a href="#read">‹ Практикум</a><strong>GE · MR Breast</strong><button id="geReset">Сброс</button></div>
+<div id="geTabs" aria-label="Вкладки GE Volume Viewer"></div>
+<p class="geNote">Учебные схемы · 8 фаз · условный сигнал</p>
+<div class="geLayout">
+<div>
+<div id="gePanes"></div>
+<div id="gePhases" aria-label="Номер фазы"></div>
+<div id="geReadout"></div>
+</div>
+<div id="geControls">
+<div id="geRoi">
+<label for="geZone">3D ROI · участок измерения</label>
+<select id="geZone"><option>А · стенка узла</option><option>Б · другой участок стенки</option><option>В · центр без усиления</option><option>Г · соседний сосуд</option><option>Д · слабое изменение фона</option></select>
+</div>
+<div id="geSer">
+<div id="geRanges"></div>
+<button id="geCompute">Compute · рассчитать карты</button>
+<div id="geResult" role="status"></div>
+<details><summary>MR Units · зелёная маска</summary>
+<p>Верхний ползунок станции подсвечивает выбранный диапазон сигнала. В модели границы применяются к текущей фазе. Это фильтр видимости, не порог злокачественности.</p>
+<div id="geMask"></div><button id="geGreen" aria-pressed="false">Показать диапазон</button></details>
+</div>
+<div id="geCine" hidden>
+<div class="row"><button id="gePlay">▶ Cine · Phase</button><button id="geRock" aria-pressed="false">Rock</button></div>
+<label for="geSpeed">Cine Speed · скорость</label><input id="geSpeed" type="range" min="1" max="5" value="3">
+</div>
+</div>
+</div>
+<div id="geGuide"></div>
+<details><summary>Время фаз и обозначения на станции</summary>
+<p>На примере с экрана видны rank 1/8…8/8 и Ph 1/7…7/7. Вероятно, первый объём нативный, далее идут семь постконтрастных. Phase 2 в такой раскладке соответствует Ph 1/7. Убедись в этом по меткам времени и началу введения.</p>
+<p>Ось time(ms) дана в миллисекундах. 383 568 мс — около 384 с от начала графика. Средний шаг между восемью точками около 55 с. Ноль на графике может не совпадать с болюсом.</p>
+<p>Для тренировки взяты равные интервалы по 55 с и условная инъекция сразу после нативной точки. Раннюю фазу для описания выбирают по реальному времени после введения, ориентир 60–120 с. Эти номера не являются настройками по умолчанию для всех пациентов.</p>
+</details>
+<details><summary>Как устроена учебная модель</summary>
+<p>Зоны заданы вручную. ROI выбирается из списка, исходные данные DICOM не загружаются. Для сравнения показаны линии сигнала и условные цвета. Модель не воспроизводит закрытый алгоритм GE, единицы и заводскую палитру. Точная версия станции не установлена.</p>
+<p>S0 — нативный сигнал, S1 и S2 — выбранные точки Wash-in и Wash-out. Учебный SER равен (S1 − S0) / (S2 − S0). При отсутствии положительного позднего прироста отношение здесь не выводится. PEI в модели — площадь положительной части прироста от первой до выбранной поздней точки по трапециям в условных единицах × с. Это не абсолютный кровоток.</p>
+<p>На схемах SER и PEI интенсивность цвета растёт от синего к жёлтому, шкалы различаются. Штрих означает, что величина не рассчитана. Не переноси эти цвета на станцию.</p>
+<a href="#sources">Источники и ограничения</a>
+</details>
+<a class="next" href="#map">Реальный случай · сопоставить карту и SUB →</a>
+<a class="next" href="#roi">Сравнить ROI и смоделировать смещение →</a>
+<a class="next" href="#errors">Ошибки и примеры описания →</a>
+</section>
 <section id="read">
 <h2>Как разложить исследование</h2>
 <p>Для динамического контрастирования (DCE) открой одну железу на одном уровне в четырёх окнах. Синхронизируй прокрутку по координатам и проверь совпадение по соску и сосудам.</p>
@@ -115,7 +163,7 @@
 </section>
 <section id="sources" hidden>
 <h2>Основа и ограничения</h2>
-<p>Разбор функций для работы у консоли. Интерфейс конкретной установки и названия кнопок не подтверждены. Иллюстрации заимствованы из существующих учебных карточек. Снимки не содержат исходного ряда DICOM для перерасчёта карт.</p>
+<p>Разбор функций для работы у консоли. Раскладки GE и подписи ползунков сверены по фотографиям станции. Версия ПО и реализация расчётов не подтверждены. Иллюстрации заимствованы из существующих учебных карточек. Снимки не содержат исходного ряда DICOM для перерасчёта карт.</p>
 <div id="refs"></div>
 </section>
 </main></body></html>

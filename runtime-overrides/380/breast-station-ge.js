@@ -1,0 +1,134 @@
+const el = id => document.getElementById('ge'+id);
+const tabs = ['MR Breast (MR General Review)','MR Breast Dynamic','Subtraction N-1','SER','MR Breast Functional Maps','Water/Fat/IP/OP'];
+const guides = [
+ 'Открой нативную и раннюю постконтрастную серии. Проверь сторону, уровень и совмещение кожи, соска и сосудов. Здесь предложена учебная раскладка, на фото видна лишь вкладка.',
+ 'Выбери Phase и запусти Cine. Следи за одной точкой во времени. Paging на станции листает срезы. Rock меняет направление воспроизведения. MIP No cut охватывает весь объём, включая сосуды грудной клетки. Проверь находку на исходных срезах. Здесь проекции схематичны, листание срезов и экспорт не моделируются.',
+ 'Сравни выбранную фазу N с нативной. Справа внизу — разность сигналов N и первой фазы. На станции сверь номер фазы в каждом окне. При движении яркий и тёмный контуры рядом могут имитировать усиление. Проверь исходники.',
+ 'В поле MR Units проверь диапазон видимого сигнала. Поставь 3D ROI в усиливающуюся солидную часть. Проверь, что она остаётся в ней во всех фазах. Укажи нативный диапазон, раннюю и позднюю точки по времени. Нажми Compute. Если окна пусты, проверь расчёт, исходную серию, диапазон MR Units и шкалу отображения. Причину по одному фото установить нельзя.',
+ 'Здесь показана цветовая кодировка сигнала в четырёх фазах при общей шкале. На фото есть Phase и WATER, название параметра и единицы не видны. Проверь подпись серии и легенду. По цвету нельзя определить перфузию или тип кривой.',
+ 'На фото во всех окнах читается WATER с разными номерами фаз. Найди реконструкции Water (вода), Fat (жир), IP (в фазе), OP (противофаза) по подписям серий. Сопоставляй одинаковый уровень и время. В модели доступны только фазы WATER.'
+];
+const signals = [
+ [100,185,230,218,206,191,180,170],
+ [100,130,165,180,185,190,201,220],
+ [100,100,100,100,100,100,100,100],
+ [90,400,310,270,240,210,198,174],
+ [748,750,743,751,767,743,788,769]
+];
+const hints = ['После раннего пика сигнал снижается. Сравни с Б в том же узле.','Сигнал продолжает расти. Одна ROI не отражает неоднородность всего узла.','В центре усиления нет. Измерь стенку.','Сосуд даёт резкий пик. Проследи его ход и исключи из ROI.','Автомасштаб растягивает колебания. Даже на пике прирост всего около 5,3 %.'];
+const letters = 'АБВГД';
+let mode,phase,zone,computed,green,rock,timer,step;
+const num = key => Number(el(key).value);
+const button = (parent,text,action) => {
+ const b=document.createElement('button');
+ b.textContent=text;
+ b.onclick=action;
+ el(parent).append(b);
+ return b;
+};
+const ranges=[
+ ['Pre','Pre-enhancement · от 1 до',1,8,1],
+ ['In','Wash-in · ранняя фаза',1,8,3],
+ ['Out','Wash-out · поздняя фаза',1,8,8],
+ ['Low','Нижняя граница',0,800,120],
+ ['High','Верхняя граница',0,800,350]
+];
+for(const [id,title,min,max] of ranges){
+ const mask=min===0;
+ el(mask?'Mask':'Ranges').insertAdjacentHTML('beforeend','<label for="ge'+id+'">'+title+'<output id="ge'+id+'Val"></output></label><input id="ge'+id+'" type="range" min="'+min+'" max="'+max+'">');
+ el(id).oninput=()=>{if(!mask)computed=false;draw()};
+}
+const tabButtons=tabs.map((name,i)=>button('Tabs',name,()=>{stop();mode=i;if(i===5||i===2)phase=1;if(i===4)phase=4;draw()}));
+const phases=signals[0].map((_,i)=>button('Phases',i+1,()=>{stop();phase=i;draw()}));
+function metric(s,kind){
+ const late=num('Out')-1;
+ if(kind==='SER')return s[late]>s[0]?(s[num('In')-1]-s[0])/(s[late]-s[0]):null;
+ const y=s.map(v=>Math.max(0,v-s[0]));
+ return y.slice(1,late+1).reduce((a,v,i)=>a+(y[i]+v)*27.5,0);
+}
+function graph(s){
+ const lo=Math.min(...s),hi=Math.max(lo+1,...s);
+ const x=i=>39+i*21,y=v=>92-68*(v-lo)/(hi-lo);
+ return '<path stroke="#60738a" fill="none" d="M39 17V92H190"/><text x="1" y="26">'+hi+'</text><text x="1" y="94">'+lo+'</text><text x="36" y="111">0</text><text x="119" y="111">385000 ms</text>'+
+ '<polyline stroke="#afe7ff" stroke-width="2" fill="none" points="'+s.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>'+
+ s.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i===phase?5:3)+'" fill="'+(i===phase?'#ffc85e':mode===3&&[num('In'),num('Out')].includes(i+1)?'#56daba':'white')+'"/>').join('');
+}
+function anatomy(i,kind){
+ const map=['SER','PEI'].includes(kind);
+ if(map&&!computed)return '<text x="100" y="62" text-anchor="middle">Ожидает Compute</text>';
+ const side=kind==='Sagittal',front=kind==='Coronal';
+ const coords=side?[[76,49],[76,77],[76,63],[54,47],[107,45]]:front?[[124,52],[152,52],[138,52],[166,71],[56,65]]:[[123,44],[151,44],[137,44],[161,66],[57,54]];
+ const shape=side?'M145 10V103Q90 110 34 71Q38 16 145 10Z':front?'M12 60a43 41 0 1 0 86 0a43 41 0 1 0 -86 0M102 60a43 41 0 1 0 86 0a43 41 0 1 0 -86 0':'M8 96Q18 89 21 55C25 1 81 0 88 55Q94 92 112 55C119 0 174 1 179 55Q182 89 192 96Q100 76 8 96Z';
+ return '<path d="'+shape+'" fill="#243242" stroke="#7990a0" stroke-width="2"/>'+
+ signals.map((s,j)=>{
+ const v=map?metric(s,kind):kind==='SUB'?s[i]-s[0]:s[i];
+ const f=Math.min(1,Math.max(0,v/({SER:3,PEI:60000,SUB:200}[kind]||400)));
+ const marked=mode===3&&!map&&green&&v>=num('Low')&&v<=num('High');
+ const color=marked?'#19a968':v===null?'#202934':map||kind==='color'?'hsl('+(225-174*f)+' 85% 48%)':'hsl(0 0% '+(12+84*f)+'%)';
+ const [x,y]=coords[j];
+ return '<circle cx="'+x+'" cy="'+y+'" r="'+(j===zone?9:6)+'" fill="'+color+'" stroke="'+(j===zone?'#ffcd53':'#9eb1c6')+'" stroke-width="'+(j===zone?3:1)+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" stroke="black" stroke-width="2" paint-order="stroke">'+(v===null?'–':letters[j])+'</text>';
+ }).join('');
+}
+function draw(){
+ const s=signals[zone], n=phase+1;
+ const error=num('Pre')!==1?'В этом примере только фаза 1 нативная.':num('In')<=1||num('In')>=num('Out')?'Нужен порядок 1 < Wash-in < Wash-out.':'';
+ tabButtons.forEach((b,i)=>b.setAttribute('aria-pressed',mode===i));
+ phases.forEach((b,i)=>b.setAttribute('aria-pressed',phase===i));
+ for(const [id] of ranges)el(id+'Val').value=num(id);
+ el('Ser').hidden=mode!==3;
+ el('Cine').hidden=mode!==1;
+ el('Compute').disabled=!!error;
+ el('Green').setAttribute('aria-pressed',green);
+ el('Green').textContent=green?'Скрыть диапазон':'Показать диапазон';
+ el('Rock').setAttribute('aria-pressed',rock);
+ el('Result').textContent=error||(computed?'SER '+(metric(s,'SER')?.toFixed(2)??'—')+' · PEI '+metric(s,'PEI')+' усл. ед. × с':'Выбери точки и нажми Compute.');
+ if(green&&num('Low')>num('High'))el('Result').textContent+=' Границы маски перепутаны.';
+ const pane=(title,svg)=>'<div>'+title+'<svg viewBox="0 0 200 116" aria-hidden="true">'+svg+'</svg></div>';
+ const axial=(i,k='')=>pane('WATER · Phase '+(i+1),anatomy(i,k));
+ const curve=()=>pane('Graph · Absolute',graph(s));
+ let frames;
+ switch(mode){
+ case 0:frames=[axial(0),axial(2),axial(phase),curve()];break;
+ case 1:frames=['MIP No cut','Axial','Sagittal','Coronal'].map(k=>pane(k+' · '+n,anatomy(phase,k)));break;
+ case 2:frames=[axial(phase),curve(),axial(0),pane('N-1 · '+n+' − 1',anatomy(phase,'SUB'))];break;
+ case 3:frames=[axial(phase),curve(),...['SER','PEI'].map(k=>pane('Axial '+k+(computed?' · '+(metric(s,k)?.toFixed(k==='SER'?2:0)??'—'):''),anatomy(phase,k)))];break;
+ case 4:frames=[0,phase,5,7].map(i=>axial(i,'color'));break;
+ case 5:frames=[0,phase,5,3].map(i=>axial(i));break;
+ }
+ el('Panes').innerHTML=frames.join('');
+ el('Readout').textContent='ROI '+letters[zone]+' · '+n+'/8 · '+phase*55+' с · S '+s[phase]+' · Δ '+((s[phase]/s[0]-1)*100).toFixed(1)+' %'+(mode===2?' · SUB '+(s[phase]-s[0]):'');
+ if(mode===3)el('Readout').textContent+=' · '+(green?'Зелёный диапазон MR Units включён. ':'')+'Жёлтая точка — текущая фаза, бирюзовые — Wash-in и Wash-out.';
+ el('Guide').innerHTML='<b>'+tabs[mode]+'</b><p>'+guides[mode]+'</p><p>'+hints[zone]+'</p>';
+}
+function stop(){
+ clearInterval(timer);
+ timer=null;
+ el('Play').textContent='▶ Cine · Phase';
+}
+function play(){
+ el('Play').textContent='Ⅱ Пауза';
+ timer=setInterval(()=>{
+ if(rock&&(phase===0||phase===7))step=phase===7?-1:1;
+ phase=(phase+(rock?step:1)+8)%8;
+ draw();
+ },1300-num('Speed')*210);
+}
+function reset(){
+ stop();
+ mode=3;phase=4;zone=0;step=1;rock=green=computed=false;
+ el('Zone').selectedIndex=0;
+ el('Speed').value=3;
+ el('Ser').querySelector('details').open=false;
+ for(const range of ranges)el(range[0]).value=range[4];
+ draw();
+}
+el('Zone').onchange=e=>{zone=e.target.selectedIndex;draw()};
+el('Compute').onclick=()=>{computed=true;draw()};
+el('Green').onclick=()=>{green=!green;draw()};
+el('Play').onclick=()=>timer?stop():play();
+el('Rock').onclick=()=>{rock=!rock;draw()};
+el('Speed').oninput=()=>{if(timer){stop();play()}};
+el('Reset').onclick=reset;
+window.addEventListener('hashchange',stop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+reset();

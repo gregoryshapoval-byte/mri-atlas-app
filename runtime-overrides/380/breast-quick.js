@@ -62,7 +62,7 @@ export function breastHome(host){
  box.id='breastHome';row.className='areaShortcuts';out.className='areaMatches';
  box.innerHTML='<strong>Что видно на МРТ?</strong>';
  const station=document.createElement('a');
- station.href='breast-station.html';station.textContent='Работа на станции · карты, ROI, ДВИ →';
+ station.href='breast-station.html';station.textContent='GE Volume Viewer · карты, ROI, ДВИ →';
  station.style.cssText='display:block;padding:11px 9px;margin:0 0 9px;border:1px solid #47726f;background:#14343c;color:#a7f2e3;border-radius:12px;font-size:15px';
  box.prepend(station);
  box.append(row,out);host.prepend(box);

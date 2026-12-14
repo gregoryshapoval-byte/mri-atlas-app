@@ -456,6 +456,7 @@
     }
   ],
   "additions": [
+    {"url": "breast-station.html#ge", "title": "GE Volume Viewer · MR Breast · тренажёр SER", "kind": "Практикум", "area": "Молочные железы", "text": "Volume Viewer MR Breast Dynamic SER PEI Compute 3D ROI функциональные карты восемь фаз", "aliases": ["Volume Viewer","MR Breast","SER","PEI","Cine","Subtraction N-1","Compute","VIBRANT"]},
     {"url": "breast-station.html", "title": "МЖ · Работа на станции", "kind": "Практикум", "area": "Молочные железы", "text": "МРТ молочных желёз постобработка раскладка чтение динамика T1 до после контрастирования", "aliases": ["МРТ", "молочных", "желёз", "постобработка", "раскладка", "чтение", "динамика", "T1", "до", "после", "контрастирования"]},
     {"url": "breast-station.html#map", "title": "МЖ · Цветовая карта кинетики", "kind": "Практикум", "area": "Молочные железы", "text": "перфузия цветовые карты визуальная перфузия МЖ субтракция DCE overlay аденоз", "aliases": ["перфузия", "цветовые", "карты", "визуальная", "перфузия", "МЖ", "субтракция", "DCE", "overlay", "аденоз"]},
     {"url": "breast-station.html#roi", "title": "МЖ · Выбор ROI и кривая", "kind": "Практикум", "area": "Молочные железы", "text": "тренажёр сигнал время TIC washout плато вымывание ROI типы кривых порог", "aliases": ["тренажёр", "сигнал", "время", "TIC", "washout", "плато", "вымывание", "ROI", "типы", "кривых", "порог"]},
