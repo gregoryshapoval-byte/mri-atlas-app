@@ -114,6 +114,23 @@ with h['serve']() as base,h['sync_playwright']() as pw:
         p.click('#geFirst')
         p.click('#geTabs button:nth-child(5)')
         assert [x.split()[1] for x in p.locator('#gePanes button').all_inner_texts()]==['MSI','PEI','SER','MSI']
+        p.click('#geClipToggle')
+        p.select_option('#geClipSource','SER')
+        assert p.locator('#gePanes [data-mask=in]').count()==2
+        p.click('#geShare')
+        assert p.locator('#gePanes [data-mask=in]').evaluate_all('xs=>xs.map(e=>e.dataset.roi)')==['0','3']*4
+        p.click('#geKinds button:first-child')
+        assert p.input_value('#geClipSource')=='SER'
+        p.press('#geClipMin','End')
+        assert 'Min больше' in p.inner_text('#geSelection')
+        p.select_option('#geClipSource','PEI')
+        assert p.input_value('#geClipMin')=='20000'
+        p.select_option('#geClipSource','MSI')
+        assert p.input_value('#geClipMin')=='1'
+        p.press('#geClipMax','Home')
+        p.click('#geClipToggle')
+        assert p.locator('#gePanes [data-mask=off]').count()==20
+        p.click('#geClipClear')
         p.click('#gePanes button:nth-child(3)')
         assert p.locator('#gePanes svg').count()==1
         p.click('#gePanes button')

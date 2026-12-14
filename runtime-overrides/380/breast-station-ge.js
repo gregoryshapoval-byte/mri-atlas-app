@@ -46,6 +46,7 @@ const tabButtons=tabs.map((name,i)=>button('Tabs',name,()=>{stop();if(task===0&&
 const phases=signals[0].map((_,i)=>button('Phases',i+1,()=>{stop();phase=i;draw()}));
 function changePoints(values){
  for(const [key,value] of Object.entries(values))el(key).value=value;
+ clipOn=shared=false;
  if(computed){stale=true;computed=false;second=false;zoom=-1}
  draw();
 }
@@ -98,7 +99,7 @@ function restore(cfg){
  el('Timing').setAttribute('aria-pressed',times!==regular);
  green=cfg.green;
  Object.assign(widths,cfg.widths);
- second=stale=false;computed=true;zoom=-1;
+ resetClip();second=stale=false;computed=true;zoom=-1;
  draw();
 }
 function comparison(raw,error){
@@ -197,6 +198,52 @@ function graph(s,focus){
      (focus==='SER'&&key?'<text x="'+x(i)+'" y="'+(y(v)-9)+'" text-anchor="middle">'+(i+1)+'</text>':'');
  }).join('');
 }
+// A mask is a set of sites on the same acquisition, never a range on the target map.
+const clipDefaults={MSI:[1,6],PEI:[20000,60000],SER:[1,3]};
+let clipOn=false,shared=false,source='SER',limits,sites;
+function resetClip(){
+ clipOn=shared=false;
+ source=kind;
+ limits=Object.fromEntries(Object.entries(clipDefaults).map(([k,v])=>[k,v.slice()]));
+ sites=new Set();
+ el('Bounds').open=false;
+}
+for(const [i,id] of ['Min','Max'].entries()){
+ el('ClipRange').insertAdjacentHTML('beforeend','<label for="geClip'+id+'">'+id+'<output id="geBound'+id+'"></output></label><input id="geClip'+id+'" type="range" min="0">');
+ el('Clip'+id).oninput=()=>{limits[source][i]=num('Clip'+id);clipOn=true;draw()};
+}
+el('ClipToggle').onclick=()=>{
+ if(!clipOn&&!el('Bounds').open){source=kind;el('Bounds').open=true}
+ clipOn=!clipOn;draw();
+};
+el('ClipClear').onclick=()=>{resetClip();draw()};
+el('ClipSource').onchange=e=>{source=e.target.value;clipOn=true;draw()};
+el('Share').onclick=()=>{shared=!shared;clipOn=true;draw()};
+function clipState(){
+ el('Clip').hidden=!computed||![3,4].includes(mode);
+ sites=new Set();
+ if(el('Clip').hidden)return;
+ if(!clipOn&&!el('Bounds').open)source=kind;
+ const [lo,hi]=limits[source],unit=cards[source][5];
+ el('ClipSource').value=source;
+ for(const [i,id] of ['Min','Max'].entries()){
+   const input=el('Clip'+id);
+   input.max=source==='PEI'?120000:10;
+   input.step=source==='PEI'?100:0.01;
+   input.value=limits[source][i];
+   el('Bound'+id).value=limits[source][i]+' '+unit;
+ }
+ el('Share').setAttribute('aria-pressed',shared);
+ el('ClipToggle').setAttribute('aria-pressed',clipOn);
+ el('ClipToggle').textContent=clipOn?'Отключить маску':'Включить маску';
+ if(clipOn&&lo<=hi)signals.forEach((s,i)=>{
+   const v=metric(s,source);
+   if(Number.isFinite(v)&&v>=lo&&v<=hi)sites.add(i);
+ });
+ el('Selection').textContent=!clipOn?'':lo>hi?'Min больше Max. Исправь границы.':
+   source+' · '+lo+'–'+hi+' → '+(sites.size?[...sites].map(i=>letters[i]).join(', '):'нет подходящих участков')+
+   (shared?' · на всех картах':' · только '+source);
+}
 function anatomy(i,kind){
  const map=['MSI','SER','PEI'].includes(kind);
  if(map&&!computed)return '<text x="100" y="62" text-anchor="middle">'+(stale?'Устарело · Compute':'Ожидает Compute')+'</text>';
@@ -210,7 +257,10 @@ function anatomy(i,kind){
  const marked=mode===3&&!map&&green&&v>=num('Low')&&v<=num('High');
  const color=marked?'#19a968':v===null?'#202934':map||kind==='color'?tint(f):'hsl(0 0% '+(12+84*f)+'%)';
  const [x,y]=coords[j];
- return '<g data-roi="'+j+'"><circle cx="'+x+'" cy="'+y+'" r="'+(j===zone?9:6)+'" fill="'+color+'" stroke="'+(j===zone?'#ffcd53':'#9eb1c6')+'" stroke-width="'+(j===zone?3:1)+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" stroke="black" stroke-width="2" paint-order="stroke">'+letters[j]+'</text></g>';
+ const filtered=map&&clipOn&&(shared||kind===source)&&limits[source][0]<=limits[source][1];
+ const selected=filtered&&sites.has(j);
+ const ring=selected?'<circle cx="'+x+'" cy="'+y+'" r="10" stroke="white" stroke-width="1.6" fill="none"/>':'';
+ return '<g data-roi="'+j+'" data-mask="'+(selected?'in':filtered?'out':'off')+'">'+ring+'<circle cx="'+x+'" cy="'+y+'" r="'+(j===zone?9:6)+'" fill="'+color+'" stroke="'+(j===zone?'#ffcd53':'#9eb1c6')+'" stroke-width="'+(j===zone?3:1)+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" stroke="black" stroke-width="2" paint-order="stroke">'+letters[j]+'</text></g>';
  }).join('');
 }
 function draw(){
@@ -228,6 +278,7 @@ function draw(){
  el('Result').textContent=error||(computed?'SER '+(metric(s,'SER')?.toFixed(2)??'—')+' · PEI '+fmt(metric(s,'PEI'),'PEI')+' · MSI '+fmt(metric(s,'MSI'),'MSI'):'Выбери точки и нажми Compute.');
  if(mode===3)comparison(s,error);
  if(green&&num('Low')>num('High'))el('Result').textContent+=' Границы маски перепутаны.';
+ clipState();
  const pane=(title,svg)=>({title,svg});
  const mapped=k=>pane('Axial '+k+(computed?' · '+(metric(s,k)?.toFixed(k==='PEI'?0:2)??'—'):''),anatomy(phase,k));
  const axial=(i,k='')=>pane('WATER · Phase '+(i+1),anatomy(i,k));
@@ -316,7 +367,7 @@ function reset(){
  el('Threshold').value=0;
  el('Kernel').value=0;
  for(const range of ranges)el(range[0]).value=range[4];
- reference=snapshot();
+ resetClip();reference=snapshot();
  draw();
 }
 el('Zone').onchange=e=>{zone=e.target.selectedIndex;draw()};

@@ -32,6 +32,15 @@
 <div class="geLesson" id="geMaps" hidden>
 <div class="row" id="geKinds"></div><div id="gePractical"></div>
 <div id="geScale"></div><div id="geCaution"></div><button id="geQuick" hidden></button>
+<div id="geClip" hidden>
+<div class="row"><button id="geClipToggle" aria-pressed="false">Включить маску</button><button id="geClipClear">Сброс маски</button></div>
+<div id="geSelection" role="status"></div>
+<details id="geBounds"><summary>Clip Min &amp; Max · границы маски</summary>
+<label for="geClipSource">Исходная карта</label><select id="geClipSource"><option>MSI</option><option>PEI</option><option selected>SER</option></select>
+<div id="geClipRange"></div>
+<button id="geShare" aria-pressed="false">Shared Segmentation · все карты</button>
+<p>Белый контур отмечает отобранные участки. Переносятся их координаты в одной серии. Значения каждой карты остаются в её единицах.</p>
+</details></div>
 <details id="geDisplay"><summary>Окно отображения</summary>
 <label for="geCeiling" id="geCeilingText"></label>
 <input id="geCeiling" type="range" min="10" max="200" step="5">

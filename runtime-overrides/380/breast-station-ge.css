@@ -64,3 +64,9 @@ main:has(#map:not([hidden]),#dwi:not([hidden])) .geStart{display:none}
 #geDelta tr>:first-child{text-align:left}
 #geDelta small,#geIncluded{display:block;color:#a6e9df;margin:5px 0}
 #geSer button:disabled{opacity:.55}
+#geClip{margin:8px 0}
+#geClip label{display:flex;justify-content:space-between}
+#geClip input{accent-color:#98e3d6}
+#geSelection,#geClip output{color:#ffdf92}
+#geShare{width:100%}
+#gePanes [data-mask="out"] circle{opacity:.22}
