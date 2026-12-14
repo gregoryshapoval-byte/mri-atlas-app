@@ -49,3 +49,7 @@ main:has(#map:not([hidden]),#dwi:not([hidden])) .geStart{display:none}
 #geWork svg{display:block;width:100%;max-width:430px;background:#050a10;fill:#edf4fa;font:11px system-ui}
 #geTiming{width:100%;margin-top:7px}
 #geQuick{width:100%;margin:6px 0;background:#98e3d6;color:#10212c;font-weight:650}
+#geScale i{position:relative;margin:8px 3px}
+#geScale i span{position:absolute;top:-4px;bottom:-4px;width:4px;transform:translateX(-50%);border-radius:3px;background:#fff;box-shadow:0 0 0 1px #071018}
+#geDisplay label{display:block;color:#ffdf92;margin-top:8px}
+#geDisplay input{accent-color:#98e3d6}

@@ -54,6 +54,17 @@ with h['serve']() as base,h['sync_playwright']() as pw:
         assert '1.86' in p.inner_text('#geEarly') and p.input_value('#geIn')=='3'
         p.click('#geCompute')
         assert '1.86' in p.inner_text('#geResult')
+        p.click('#geDisplay summary')
+        p.press('#geCeiling','Home')
+        assert 'выше шкалы' in p.inner_text('#geScale') and '1.86' in p.inner_text('#geResult')
+        assert p.locator('#geScale span').count()==1
+        p.click('#geKinds button:first-child')
+        assert p.input_value('#geCeiling')=='100'
+        p.click('#geKinds button:last-child')
+        assert p.input_value('#geCeiling')=='10'
+        p.click('#geDefaultScale')
+        assert 'выше шкалы' not in p.inner_text('#geScale')
+        p.click('#geDisplay summary')
         p.click('#geExplain summary')
         assert '1/3/8' in p.inner_text('#geWork')
         p.click('#geKinds button:first-child')

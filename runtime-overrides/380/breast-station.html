@@ -32,6 +32,11 @@
 <div class="geLesson" id="geMaps" hidden>
 <div class="row" id="geKinds"></div><div id="gePractical"></div>
 <div id="geScale"></div><div id="geCaution"></div><button id="geQuick" hidden></button>
+<details id="geDisplay"><summary>Окно отображения</summary>
+<label for="geCeiling" id="geCeilingText"></label>
+<input id="geCeiling" type="range" min="10" max="200" step="5">
+<button id="geDefaultScale">Исходная шкала</button>
+<p>Сужение окна усиливает цветовой контраст. Числа сохраняются, Compute не нужен.</p></details>
 <details id="geExplain"><summary>Как рассчитано</summary><div id="geWork"></div>
 <button id="geTiming" aria-pressed="false">Неравные интервалы</button></details></div>
 <div class="geLesson" id="geCompare" hidden>

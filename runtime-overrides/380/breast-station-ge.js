@@ -77,6 +77,10 @@ const cards={
  SER:['Отношение раннего прироста к позднему','При положительных приростах SER > 1 означает снижение между точками.','Сверь пик, позднюю фазу и всю кривую.','SER > 1 сам по себе не доказывает вымывание по критериям BI-RADS.',3,'без единиц']
 };
 let kind='SER';
+const widths={MSI:100,PEI:100,SER:100};
+const ceiling=k=>Number((cards[k][4]*widths[k]/100).toFixed(2));
+el('Ceiling').oninput=()=>{widths[kind]=num('Ceiling');draw()};
+el('DefaultScale').onclick=()=>{widths[kind]=100;draw()};
 function measures(s){return kinetics(s,times,num('In')-1,num('Out')-1)}
 function metric(s,k){return measures(s)[k]}
 const tint=f=>'hsl('+(225-174*Math.min(1,Math.max(0,f)))+' 85% 48%)';
@@ -85,15 +89,19 @@ const fmt=(v,k)=>v==null?'—':v.toFixed(k==='PEI'?0:2);
 function mapNotes(s,error){
  el('Maps').hidden=mode!==3&&mode!==4;
  if(el('Maps').hidden)return;
- const [name,use,check,limit,max,unit]=cards[kind],m=measures(s);
+ const [name,use,check,limit,,unit]=cards[kind],m=measures(s),max=ceiling(kind);
+ el('Ceiling').value=widths[kind];
+ el('CeilingText').textContent=kind+' · максимум '+max+' '+unit;
  kinds.forEach(b=>b.setAttribute('aria-pressed',b.textContent===kind));
  el('Practical').innerHTML='<p><b>'+name+'</b> · '+use+'</p><p><b>Проверить</b> · '+check+'</p><p>'+limit+'</p>';
  const val=m[kind],visible=computed&&!error;
  el('Quick').hidden=visible;
  el('Quick').textContent=error?'К выбору фаз':'Compute · '+['Pre','In','Out'].map(num).join('/');
  const ramp=Array.from({length:7},(_,i)=>tint(i/6)).join(',');
+ const pointer=visible&&val!=null?'<span style="left:'+Math.max(0,Math.min(100,val/max*100))+'%"></span>':'';
  el('Scale').innerHTML='<b>ROI '+letters[zone]+' · '+kind+' '+(visible?fmt(val,kind):'—')+'</b> · '+unit+
-   '<i style="background:linear-gradient(to right,'+ramp+')"></i>0 → '+max+' и выше · синий → жёлтый';
+   '<i style="background:linear-gradient(to right,'+ramp+')">'+pointer+'</i>0 → '+max+' · синий → жёлтый'+
+   (visible&&val>max?' · выше шкалы':visible&&val!=null&&val<0?' · ниже шкалы':'');
  el('Caution').textContent=error||(!computed?'':
    [val===null?m.issue:'',zone===4?'Слабое усиление фона. Отношение чувствительно к шуму.':'',
     zone===3?'Сосуд. Не переноси кинетику на узел.':''].filter(Boolean).join(' '));
@@ -148,7 +156,7 @@ function anatomy(i,kind){
  return '<path d="'+shape+'" fill="#243242" stroke="#7990a0" stroke-width="2"/>'+
  signals.map((s,j)=>{
  const v=map?metric(s,kind):kind==='SUB'?s[i]-s[0]:s[i];
- const f=Math.min(1,Math.max(0,v/(map?cards[kind][4]:kind==='SUB'?200:400)));
+ const f=Math.min(1,Math.max(0,v/(map?ceiling(kind):kind==='SUB'?200:400)));
  const marked=mode===3&&!map&&green&&v>=num('Low')&&v<=num('High');
  const color=marked?'#19a968':v===null?'#202934':map||kind==='color'?tint(f):'hsl(0 0% '+(12+84*f)+'%)';
  const [x,y]=coords[j];
@@ -247,6 +255,8 @@ function play(){
 }
 function reset(){
  stop();
+ for(const k of Object.keys(widths))widths[k]=100;
+ el('Display').open=false;
  times=regular;kind='SER';el('Timing').setAttribute('aria-pressed',false);el('Explain').open=false;el('Compare').querySelector('details').open=false;
  task=2;brief();second=stale=false;zoom=-1;mode=3;phase=4;zone=0;step=1;rock=green=computed=false;
  el('Zone').selectedIndex=0;
