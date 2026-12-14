@@ -3,11 +3,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Простата · Практикум ДКУ</title>
 <link rel="stylesheet" href="prostate-station.css">
-<script type="module" src="prostate-station.js"></script></head>
+<script type="module" src="prostate-station.js"></script><link rel="stylesheet" href="station-map-guide.css">
+<script type="module" src="station-map-guide.js"></script>
+</head>
 <body><main>
 <header><a href="prostate-cancer.html">‹ Простата</a><small>GE Volume Viewer</small></header>
 <h1>ДКУ · MR Standard</h1>
-<nav><a href="#cases">МР-срезы</a><a href="#roi">ROI и фазы</a><a href="#maps">Карты</a><a href="#time">TTP, MTE</a><a href="#mirror">Mirror ROI</a><a href="#help">Ошибки</a></nav>
+<div id="mapGuide" hidden></div>
+<nav><a href="#cases">Выбор карты и срезы</a><a href="#roi">ROI и фазы</a><a href="#maps">Карты</a><a href="#time">TTP, MTE</a><a href="#mirror">Mirror ROI</a><a href="#help">Ошибки</a></nav>
 <section id="cases">
 <div class="row"><select id="example" aria-label="Пример">
 <option value="3">А · DWI 3 справа</option><option value="1">Б · DWI 3 справа</option><option value="0">В · Клин слева</option><option value="2">Г · Основание справа</option></select>
@@ -61,7 +64,7 @@
 <div id="mapContent">
 <div id="heat"></div>
 <p id="legend"></p>
-<details open><summary>Clip Min &amp; Max values</summary>
+<details><summary>Clip Min &amp; Max values</summary>
 <label>Min <output id="lowVal"></output><input id="low" type="range" min="0" max="100"></label>
 <label>Max <output id="highVal"></output><input id="high" type="range" min="0" max="100"></label>
 <label>Shared Segmentation<input type="checkbox" id="shared"></label>

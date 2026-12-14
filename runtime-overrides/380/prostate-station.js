@@ -141,12 +141,17 @@ function measure(i,m){
  return [Math.max(0,...slopes),12*(sum-(h[0]+h[h.length-1])/2),-Math.min(0,...slopes),
  h.reduce((s,t,j)=>s+12*(j+b-1)*t,0)/(sum||1),12*(b-1+h.indexOf(Math.max(...h)))][m];
 }
+document.addEventListener('map-choice',e=>{
+ const next=maps.findIndex(m=>m[0]===e.detail);
+ if(next>=0){map=next;paint()}
+});
 function paint(){
  buttons('mapNames',maps.map(m=>m[0]),map,i=>{map=i;paint()});
  const [name,title,tip,unit]=maps[map];
- $('mapInfo').innerHTML='<h2>'+title+'</h2><p>'+tip+'</p>';
+ const advice=['Сверь время начала усиления на ранней T1. Быстрый подъём сам по себе не означает ДКУ+.','Для ДКУ важен момент появления фокуса. EI может быть высоким за счёт поздних фаз.','Проверь смещение ROI. Вымывание не требуется для ДКУ+.','Среднее время зависит от длительности наблюдения. Для PI-RADS не требуется.','Пик может быть поздним при раннем начале усиления. Вернись к первым фазам.'];
+ $('mapInfo').innerHTML='<h2>'+title+'</h2><p>'+advice[map]+'</p><details><summary>Расчёт и ограничения</summary><p>'+tip+'</p></details>';
  $('mapContent').hidden=!ready;
- $('pending').textContent=ready?'':'Для карты заверши упражнение и нажми Compute.';
+ $('pending').textContent=ready?'':'Для расчёта своей карты открой «ROI и фазы», проверь Pre и Post и нажми Compute.';
  if(!ready)return;
  const src=shared??map,[l,r]=ranges[src];
  const values=m=>names.map((_,i)=>measure(i,m));

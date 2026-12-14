@@ -8,14 +8,17 @@
 <script type="module" src="breast-station.js"></script>
 <link rel="stylesheet" href="breast-station-ge.css">
 <script type="module" src="breast-station-ge.js"></script>
+<link rel="stylesheet" href="station-map-guide.css">
+<script type="module" src="station-map-guide.js"></script>
 </head>
 <body>
 <header><a href="region.html?area=breast">‹ Молочные железы</a><a href="#sources">Источники</a></header>
 <main>
 <h1>МРТ молочных желёз</h1>
+<div id="mapGuide" hidden></div>
 <a class="geStart" href="#ge">GE Volume Viewer · Практикум MR Breast →</a>
 <nav aria-label="Режимы станции">
-<a href="#read">Как читать</a><a href="#map">Карта</a><a href="#roi">ROI и кривая</a><a href="#modes">Режимы</a><a href="#dwi">ДВИ и ИКД</a><a href="#errors">Ошибки</a>
+<a href="#read">Выбор карты</a><a href="#map">Карта и SUB</a><a href="#roi">ROI и кривая</a><a href="#modes">Режимы</a><a href="#dwi">ДВИ и ИКД</a><a href="#errors">Ошибки</a>
 </nav>
 <section id="geLearn" hidden>
 <div class="row"><a href="#ge">‹ К станции</a><button id="geMenu">Все уроки</button><a href="#geCases">Случаи МЖ</a></div>
@@ -46,7 +49,7 @@
 <a id="geApply" class="next" href="#geCases">Проверить навык на клиническом примере →</a></div>
 </section>
 <section id="ge" hidden>
-<div class="geTitle"><a href="#read">‹ Практикум</a><a href="#geCases">Случаи МЖ</a><button id="geReset">Сброс</button></div>
+<div class="geTitle"><a href="#read">‹ Выбор карты</a><a href="#geCases">Случаи МЖ</a><button id="geReset">Сброс</button></div>
 <div id="geModes"></div><a id="geTrain" href="#geLearn">Пошаговое обучение GE →</a><div id="geTasks"></div><button id="geWrite" hidden>Составить описание</button><div id="geBrief" aria-live="polite"></div>
 <div id="geTrouble" class="geLesson" hidden>
 <label for="geSymptom">Что видно на экране?</label>
@@ -61,7 +64,7 @@
 <div>
 <div id="geStudy" hidden><div class="row"><button id="geA">Пример 1</button><button id="geB">Пример 2</button><button id="geNext"></button></div><div class="row"><button id="gePrev">− срез</button><span id="geSlice"></span><button id="gePlus">+ срез</button><button id="geSource">К исходникам</button></div></div>
 <div id="geScreens" hidden><button id="geFirst">Монитор 1</button> <button id="geSecond">2 · Oblique MSI</button></div><div id="geState" role="status"></div>
-<div id="gePanes"></div>
+<button id="geMapView" hidden></button><div id="gePanes"></div>
 <div id="gePhases" aria-label="Номер фазы"></div>
 <div id="geReadout"></div>
 <div class="geLesson" id="geMaps" hidden>
@@ -212,7 +215,7 @@
 <a class="next" href="breast-bpe.html#levels">Четыре степени фонового усиления</a>
 </section>
 <section id="map" hidden>
-<h2>Что означает цвет?</h2>
+<h2>Пример · карта и ранняя субтракция</h2>
 <div class="brief"><div><b>Признак</b> Яркий участок у заднего контура железы.</div><div><b>Отличие</b> Сверь со стрелкой на субтракции.</div><div><b>Ловушка</b> Цвет зависит от параметра и шкалы.</div></div>
 <div id="mapViewer"></div>
 <details><summary>Если доступна только визуальная оценка</summary>

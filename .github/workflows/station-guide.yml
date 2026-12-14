@@ -1,0 +1,38 @@
+name: Station guide checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'runtime-overrides/380/station-map-guide*'
+      - 'runtime-overrides/380/breast-station*'
+      - 'runtime-overrides/380/prostate-station*'
+      - 'tests/station-guide.py'
+      - '.github/workflows/station-guide.yml'
+permissions:
+  contents: read
+jobs:
+  stations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/prepare_runtime.py
+      - run: |
+          python3 -m pip install playwright==1.56.0
+          npm install --prefix build/test-deps --no-audit --no-fund playwright@1.56.1
+          echo "CHROMIUM_PATH=$(which google-chrome)" >> "$GITHUB_ENV"
+      - run: python3 tests/station-guide.py
+      - if: always()
+        run: |
+          set -e
+          python3 -m http.server 8113 --bind 127.0.0.1 --directory build/runtime-assets >/dev/null 2>&1 &
+          trap 'kill $!' EXIT
+          NODE_PATH="$PWD/build/test-deps/node_modules" CHROMIUM="$CHROMIUM_PATH" node tests/prostate-station.cjs
+      - if: always()
+        run: python3 tests/console-breast-ge.py
+      - if: always()
+        run: python3 tests/console-breast-lessons.py

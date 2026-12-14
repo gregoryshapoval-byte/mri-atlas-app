@@ -1798,6 +1798,8 @@
     "prostate-station.html",
     "prostate-station.css",
     "prostate-station.js",
+    "station-map-guide.js",
+    "station-map-guide.css",
     "breast-station.html",
     "breast-station-ge.js",
     "breast-station-ge-math.js",

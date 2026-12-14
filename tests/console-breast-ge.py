@@ -128,6 +128,11 @@ with h['serve']() as base,h['sync_playwright']() as pw:
         assert 'Oblique MSI' in p.inner_text('#gePanes')
         p.click('#geFirst')
         p.click('#geTabs button:nth-child(5)')
+        assert p.locator('#gePanes svg').count()==1
+        assert not p.is_visible('#gePhases')
+        p.click('#geKinds button:nth-child(2)')
+        assert 'Axial PEI' in p.inner_text('#gePanes')
+        p.click('#geMapView')
         assert [x.split()[1] for x in p.locator('#gePanes button').all_inner_texts()]==['MSI','PEI','SER','MSI']
         p.click('#geClipToggle')
         p.select_option('#geClipSource','SER')

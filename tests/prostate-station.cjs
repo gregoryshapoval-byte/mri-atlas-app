@@ -40,7 +40,7 @@ const assert=require('node:assert/strict');
  await p.locator('#mapNames button').nth(i).click();
  assert.doesNotMatch(await p.innerText('#legend'),/NaN|Infinity/);await check();
  }
- await p.locator('#low').fill('98');await click('#shared');await click('#mapNames button:first-child');
+ await click('#mapContent details:first-of-type summary');await p.locator('#low').fill('98');await click('#shared');await click('#mapNames button:first-child');
  assert.match(await p.innerText('#mask'),/TTP/);
  await click('#clear');await tab('roi');
  await p.selectOption('#task',{index:1});await click('#compute');

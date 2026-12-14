@@ -77,7 +77,7 @@ const cards={
  PEI:['Суммарное усиление','Оцени, насколько сильно и долго ткань усиливалась.','Сверь длительность серии и позднюю фазу.','Одинаковая площадь бывает у разных кривых. Вымывание по ней не определить.',60000,'усл. ед.·с'],
  SER:['Отношение раннего прироста к позднему','При положительных приростах SER > 1 означает снижение между точками.','Сверь пик, позднюю фазу и всю кривую.','SER > 1 сам по себе не доказывает вымывание по критериям BI-RADS.',3,'без единиц']
 };
-let kind='SER';
+let kind='SER', multi=false;
 const widths={MSI:100,PEI:100,SER:100};
 const ceiling=k=>Number((cards[k][4]*widths[k]/100).toFixed(2));
 el('Ceiling').oninput=()=>{widths[kind]=num('Ceiling');draw()};
@@ -143,7 +143,8 @@ function mapNotes(s,error){
  el('Ceiling').value=widths[kind];
  el('CeilingText').textContent=kind+' · максимум '+max+' '+unit;
  kinds.forEach(b=>b.setAttribute('aria-pressed',b.textContent===kind));
- el('Practical').innerHTML='<p><b>'+name+'</b> · '+use+'</p><p><b>Проверить</b> · '+check+'</p><p>'+limit+'</p>';
+ const decision={MSI:'Неоднородный узел · выбери ROI и проверь, нет ли сосуда.',PEI:'Сравни суммарное усиление в одном окне. Для вымывания нужна кривая.',SER:'Проверь, где ранний прирост больше позднего. Подтверди спад на графике.'};
+ el('Practical').innerHTML=mode===4&&computed&&!practice?'<p>'+decision[kind]+'</p>':'<p><b>'+name+'</b> · '+use+'</p><p><b>Проверить</b> · '+check+'</p><p>'+limit+'</p>';
  const val=m[kind],visible=computed&&!error;
  el('Quick').hidden=visible;
  el('Quick').textContent=error?'К выбору фаз':'Compute · '+['Pre','In','Out'].map(num).join('/');
@@ -345,13 +346,18 @@ function draw(){
  const mapped=k=>pane('Axial '+k+(computed?' · '+(metric(s,k)?.toFixed(k==='PEI'?0:2)??'—'):''),anatomy(phase,k));
  const axial=(i,k='')=>pane('WATER · Phase '+(i+1),anatomy(i,k));
  const curve=()=>pane('Graph · Absolute',graph(s));
+ const functional=mode===4&&computed&&!practice&&task!==3;
+ const single=functional&&!multi;
+ document.getElementById('ge').dataset.focus=String(single);
+ el('MapView').hidden=!functional;
+ el('MapView').textContent=single?'Сравнить · раскладка GE':'Одна карта · '+kind;
  let frames;
  switch(mode){
  case 0:frames=[axial(0),axial(2),axial(phase),curve()];break;
  case 1:frames=['MIP No cut','Axial','Sagittal','Coronal'].map(k=>pane(k+' · '+n,anatomy(phase,k)));break;
  case 2:frames=[axial(phase),curve(),axial(0),pane('N-1 · '+n+' − 1',anatomy(phase,'SUB'))];break;
  case 3:frames=second?[pane('Oblique MSI · схема',anatomy(phase,'MSI'))]:[axial(phase),curve(),mapped('SER'),mapped('PEI')];break;
- case 4:frames=computed?['MSI','PEI','SER','MSI'].map(mapped):[0,phase,5,7].map(i=>axial(i,'color'));break;
+ case 4:frames=single?[mapped(kind)]:computed?['MSI','PEI','SER','MSI'].map(mapped):[0,phase,5,7].map(i=>axial(i,'color'));break;
  case 5:frames=[0,phase,5,3].map(i=>axial(i));break;
  }
  const study=task===0&&route.includes(mode);
@@ -370,7 +376,7 @@ function draw(){
  const active=grid.contains(document.activeElement);
  grid.replaceChildren();
  frames.forEach(({title,svg},i)=>{
-   if(zoom>=0&&zoom!==i)return;
+   if(!single&&zoom>=0&&zoom!==i)return;
    const b=button('Panes',title,e=>{
      let hit=e.target.closest('[data-roi],[data-point]');
      // In a guided step keep the tissue and scale fixed unless changing them is the task.
@@ -384,7 +390,7 @@ function draw(){
        else phase=Number(hit.dataset.point);
      }else if(second){second=false;zoom=-1;kind='MSI'}
      else {
-       zoom=zoom===i?-1:i;
+       if(single){el('Panes').classList.toggle('expanded')}else zoom=zoom===i?-1:i;
      }
      draw();
    });
@@ -392,6 +398,7 @@ function draw(){
 
    b.dataset.frame=i;
  });
+ if(single)el('State').textContent=kind+' · '+cards[kind][0]+' · учебная карта';
  if(active)grid.firstChild.focus({preventScroll:true});
  mapNotes(s,error);
  el('Compare').hidden=mode!==3;
@@ -426,7 +433,7 @@ function play(){
  },1300-num('Speed')*210);
 }
 function reset(){
- running=-1;stop();
+ multi=false;running=-1;stop();
  for(const k of Object.keys(widths))widths[k]=100;
  el('Display').open=false;
  times=regular;kind='SER';el('Timing').setAttribute('aria-pressed',false);el('Explain').open=false;el('Compare').querySelector('details').open=false;
@@ -448,6 +455,13 @@ el('Green').onclick=()=>{green=!green;draw()};
 el('Play').onclick=()=>timer?stop():play();
 el('Rock').onclick=()=>{rock=!rock;draw()};
 el('Speed').oninput=()=>{if(timer){stop();play()}};
+el('MapView').onclick=()=>{multi=!multi;zoom=-1;draw()};
+document.addEventListener('map-choice',e=>{
+ if(!Object.hasOwn(cards,e.detail))return;
+ stop();if(!computed||stale||num('Pre')!==1||num('In')<=1||num('In')>=num('Out'))reset();
+ clearExercise();task=2;training=false;running=-1;second=false;zoom=-1;
+ kind=e.detail;mode=4;computed=true;multi=false;brief();draw();
+});
 el('Reset').onclick=reset;
 window.addEventListener('hashchange',stop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
