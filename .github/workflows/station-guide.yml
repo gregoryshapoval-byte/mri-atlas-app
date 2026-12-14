@@ -8,6 +8,8 @@ on:
       - 'runtime-overrides/380/breast-station*'
       - 'runtime-overrides/380/prostate-station*'
       - 'tests/station-guide.py'
+      - 'tests/console-breast-ge.py'
+      - 'tests/prostate-station.cjs'
       - '.github/workflows/station-guide.yml'
 permissions:
   contents: read

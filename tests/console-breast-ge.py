@@ -16,6 +16,7 @@ with h['serve']() as base,h['sync_playwright']() as pw:
     p.click("#geModes button:last-child")
     p.click(".geTitle a")
     p.click(".geStart")
+    p.wait_for_selector("#geBrief summary")
     assert p.is_visible("#geBrief summary") and "чёрные" in p.inner_text("#geBrief")
     p.click("#geModes button:first-child")
     p.click("#geTasks button:nth-child(3)")

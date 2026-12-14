@@ -17,6 +17,11 @@ with h['serve']() as base,h['sync_playwright']() as pw:
     btn.click()
     assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
     k=btn.inner_text()
+    if k in ('PEI','EI'):
+     p.click('#mapGuide figure button')
+     assert 'лидирует А' in p.inner_text('#mapGuide figcaption')
+     p.click('#mapGuide figure button')
+     assert 'перевешивает' in p.inner_text('#mapGuide figcaption')
     if k=='Без карты':continue
     p.click('.guideAnswer a')
     if organ=='breast':

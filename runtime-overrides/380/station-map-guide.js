@@ -50,7 +50,7 @@ const isBreast=!!document.getElementById('ge');
 const rows=isBreast?breast:prostate;
 const holder=document.getElementById('mapGuide');
 const series=[[0,100,80,55,40,30],[0,45,75,95,105,110]];
-function chart(key){
+function chart(key,end=5){
  const lines=series.map((v,j)=>{
   const pts=v.map((y,i)=>(14+i*52)+','+(106-y*.8));
   const color=['#66e4d1','#ffc575'][j];
@@ -58,7 +58,7 @@ function chart(key){
   const dots=key==='SER'?[1,5]:key==='TTP'?[v.indexOf(Math.max(...v))]:[];
   const mean=v.reduce((s,n,i)=>s+n*i,0)/v.reduce((s,n)=>s+n,0);
   return `<g stroke="${color}" fill="none">
-  ${['PEI','EI'].includes(key)?'<polygon points="'+pts.join(' ')+' 274,106" fill="'+color+'" opacity=".2"/>':''}
+  ${['PEI','EI'].includes(key)?'<polygon points="'+pts.slice(0,end+1).join(' ')+' '+(14+end*52)+',106" fill="'+color+'" opacity=".2"/>':''}
   <polyline stroke-width="2.5" points="${pts.join(' ')}" ${j?'stroke-dasharray="6 3"':''}/>
   ${seg!==undefined&&(!j||key==='MSI')?'<polyline stroke-width="6" points="'+pts.slice(seg,seg+2).join(' ')+'"/>':''}
   ${key==='MTE'?'<path stroke-dasharray="3 3" d="M'+(14+mean*52)+' 10v96"/>':''}
@@ -73,14 +73,28 @@ const keys=rows.map(([key],i)=>{
  const btn=document.createElement('button');btn.textContent=key;
  btn.onclick=()=>choose(i);holder.querySelector('.guideKeys').append(btn);return btn;
 });
+function areaDemo(key,short){
+ const end=short?2:5;
+ const [a,b]=series.map(v=>v.slice(1,end+1).reduce((sum,y,j)=>sum+(y+v[j])/2,0));
+ const fig=holder.querySelector('figure');
+ fig.querySelector('svg').outerHTML=chart(key,end);
+ fig.querySelector('figcaption').textContent='Площадь за '+end+' интервалов · А '+a+' / Б '+b+' (усл. ед.). '+(short?'В раннем окне лидирует А. Добавь поздние фазы.':'Длительное усиление Б перевешивает быстрый подъём А.');
+ const toggle=fig.querySelector('button');
+ toggle.textContent=short?'Добавить поздние фазы':'Оставить только ранние фазы';
+ toggle.onclick=()=>areaDemo(key,!short);
+}
 function choose(i){
  select.selectedIndex=i;
  keys.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
  const [k,q,title,use,check,skip,example,method]=rows[i];
  holder.querySelector('.guideAnswer').innerHTML=`<h2>${title}</h2><p>${use}</p>
  <p><b>На станции</b> · ${check}</p><p class="guideLimit">${skip}</p>
- ${example?'<figure>'+chart(k)+'<figcaption>Две условные кривые · '+example+'</figcaption></figure><details><summary>Как читать шкалу и расчёт</summary><p>'+method+'</p><p>Проверь название окна и пределы шкалы. Один цвет в разных окнах может соответствовать разным величинам. Формула тренажёра условная.</p></details>':''}
- <a href="${isBreast?(example?'#ge':'#map'):(example?'#maps':'#cases')}">${example?'Открыть в тренажёре GE':'Сравнить на МР-срезах'} →</a>`;
+ ${example?'<figure>'+chart(k)+'<figcaption>Учебный пример · '+example+'</figcaption></figure><details><summary>Как читать шкалу и расчёт</summary><p>'+method+'</p><p>Проверь название окна и пределы шкалы. Один цвет в разных окнах может соответствовать разным величинам. Формула тренажёра условная.</p></details>':''}
+ <a href="${isBreast?(example?'#ge':'#map'):(example?'#maps':'#cases')}">${example?'Другой пример в тренажёре GE':'Сравнить на МР-срезах'} →</a>`;
+ if(k==='PEI'||k==='EI'){
+  holder.querySelector('figure').append(document.createElement('button'));
+  areaDemo(k,false);
+ }
  holder.querySelector('a').onclick=()=>{
   if(example)document.dispatchEvent(new CustomEvent('map-choice',{detail:k}));
   else requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById(isBreast?'mapViewer':'example').scrollIntoView({block:'center'})));
@@ -89,7 +103,7 @@ function choose(i){
 select.onchange=()=>choose(select.selectedIndex);
 choose(0);
 function position(){
- const dest=isBreast?'map':'cases';
- holder.hidden=!['','#'+dest,isBreast?'#read':'#guide'].includes(location.hash);
+ const dest=isBreast?'read':'cases';
+ holder.hidden=!['','#'+dest].includes(location.hash);
 }
 position();window.addEventListener('hashchange',position);

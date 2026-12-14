@@ -16,3 +16,6 @@
 #ge[data-focus=true] #gePanes svg{max-height:29svh}
 #geMapView{width:100%;margin:6px 0}
 #ge[data-focus=true] #gePanes.expanded svg{max-height:none}
+
+#mapGuide figure button{width:100%;margin-top:8px}
+#ge[data-focus=true] :is(#geModes,#geTasks,#geTrain){display:none}
