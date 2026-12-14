@@ -49,7 +49,7 @@ const esurRows=[
  ['esur-pz3','PI-RADS 3 · фокальный DWI 3, DCE−',4,'Узел в передней PZ справа на уровне средней трети; умеренное повышение DWI, низкий ADC, без раннего фокального усиления.','DWI 3 + DCE− → PI-RADS 3.','В переднем секторе PZ справа в средней трети фокальное изменение T2/ADC и умеренное повышение DWI, DCE−. Заключение: PI-RADS 3.','PZ-3',23],
  ['esur-pz4','PI-RADS 4 · DWI 4, DCE+',8,'Линзовидный очаг у основания справа заднелатерально, выраженные изменения DWI/ADC, раннее фокальное усиление; по источнику при биопсии GG2.','DWI уже соответствует 4; DCE+ не меняет итог.','В заднелатеральной PZ справа у основания фокальный очаг с выраженной рестрикцией и ранним усилением. Заключение: PI-RADS 4 при размере <15 мм и без явной EPE.','PZ-4',18],
 ];
-const contrastCases=esurRows.map(([id,title,offset,sign,rule,report,scheme,normalFrame])=>({
+export const contrastCases=esurRows.map(([id,title,offset,sign,rule,report,scheme,normalFrame])=>({
  id,title,group:'contrast',sign,rule,report,scheme,normalFrame,
  panels:['T2 AX','High-b DWI','ADC','DCE'].map((label,i)=>({file:'prostate-stage4/esur-'+(offset+i+1)+'.jpg',label:String.fromCharCode(65+offset+i)+' · '+label})),
  original:'prostate-stage4/esur-original.jpg',authors:'Ponsiglione et al., European Radiology 2024 · DOI 10.1007/s00330-024-10792-7',figure:'3',source:'https://doi.org/10.1007/s00330-024-10792-7',license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',caption:'Три разных пациента в общей композиции. Панели выделены по границам оригинала; без изменения контраста и масштаба.'

@@ -456,6 +456,10 @@
     }
   ],
   "additions": [
+    {"url": "prostate-station.html", "title": "Простата · GE Volume Viewer · MR Standard", "kind": "Практикум", "area": "Малый таз", "text": "ДКУ простаты DCE LAVA постобработка перфузия PI-RADS Pre Post Compute", "aliases": ["ДКУ простаты","MR Standard","ROI простаты"]},
+    {"url": "prostate-station.html#maps", "title": "Простата · Карты усиления GE", "kind": "Практикум", "area": "Малый таз", "text": "ДКУ простаты MSD MSI EI MTE TTP Clip Shared Segmentation", "aliases": ["MSI простаты","карты ДКУ"]},
+    {"url": "prostate-station.html#time", "title": "Простата · TTP, MTE", "kind": "Практикум", "area": "Малый таз", "text": "Время до пика среднее время усиления цветовая шкала ДКУ GE"},
+    {"url": "prostate-station.html#mirror", "title": "Простата · Mirror ROI", "kind": "Практикум", "area": "Малый таз", "text": "Зеркальная область интереса плоскость симметрии Lock Plane Reset Plane контралатеральная зона GE"},
     {"url": "breast-station.html#ge", "title": "GE Volume Viewer · MR Breast · тренажёр SER", "kind": "Практикум", "area": "Молочные железы", "text": "Volume Viewer MR Breast Dynamic SER PEI Compute 3D ROI функциональные карты восемь фаз", "aliases": ["Volume Viewer","MR Breast","SER","PEI","Cine","Subtraction N-1","Compute","VIBRANT"]},
     {"url": "breast-station.html", "title": "МЖ · Работа на станции", "kind": "Практикум", "area": "Молочные железы", "text": "МРТ молочных желёз постобработка раскладка чтение динамика T1 до после контрастирования", "aliases": ["МРТ", "молочных", "желёз", "постобработка", "раскладка", "чтение", "динамика", "T1", "до", "после", "контрастирования"]},
     {"url": "breast-station.html#map", "title": "МЖ · Цветовая карта кинетики", "kind": "Практикум", "area": "Молочные железы", "text": "перфузия цветовые карты визуальная перфузия МЖ субтракция DCE overlay аденоз", "aliases": ["перфузия", "цветовые", "карты", "визуальная", "перфузия", "МЖ", "субтракция", "DCE", "overlay", "аденоз"]},

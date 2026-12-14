@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Простата · Практикум ДКУ</title>
+<link rel="stylesheet" href="prostate-station.css">
+<script type="module" src="prostate-station.js"></script></head>
+<body><main>
+<header><a href="prostate-cancer.html">‹ Простата</a><small>GE Volume Viewer</small></header>
+<h1>ДКУ · MR Standard</h1>
+<nav><a href="#cases">МР-срезы</a><a href="#roi">ROI и фазы</a><a href="#maps">Карты</a><a href="#time">TTP, MTE</a><a href="#mirror">Mirror ROI</a><a href="#help">Ошибки</a></nav>
+<section id="cases">
+<div class="row"><select id="example" aria-label="Пример">
+<option value="3">А · DWI 3 справа</option><option value="1">Б · DWI 3 справа</option><option value="0">В · Клин слева</option><option value="2">Г · Основание справа</option></select>
+<button id="answer">Заключение</button></div>
+<div class="split"><div>
+<div class="frame"><img id="scan" alt=""><button id="zoom">Весь кадр</button></div>
+<div class="row" id="series"></div></div>
+<div><div id="report" hidden></div>
+<div id="signs"></div>
+<p><b>Какая итоговая категория PI-RADS?</b></p>
+<div id="quiz" class="row"></div><p id="feedback" role="status"></p>
+<a href="#roi">Потренироваться на кривых →</a></div></div>
+<details><summary>Как читать динамику M3D/LAVA</summary>
+<ol><li>До лечения локализуй очаг на Т2, ДВИ с высоким b и карте ИКД. Уточни зону и уровень. Сверь исходную Т1 на предмет крови.</li>
+<li>На одном уровне пролистай весь ряд от нативной фазы. Проверь поступление болюса по артериям, движение контура и усиление соседней ткани. Проверь время по DICOM. Для PI-RADS v2.1 интервал ≤15 с, наблюдение более 2 мин.</li>
+<li>ДКУ+ требует фокального усиления раньше или одновременно с окружающей нормальной тканью в проекции находки на Т2 и/или ДВИ. Проверь соседние срезы, исключи сосуд. Диффузное усиление без соответствующего очага и типичный узел ДГПЖ относятся к ДКУ−.</li>
+<li>При диагностичных Т2 и ДВИ только в периферической зоне (PZ) при ДВИ 3 положительное ДКУ повышает итог до 4. В переходной зоне (TZ) ведёт Т2, уточняет ДВИ. Форма вымывания баллов не добавляет.</li></ol>
+<p>Один опубликованный кадр не показывает время начала усиления. В задачах оно дано по описанию авторов. После радикального лечения <a href="prostate-recurrence.html">перейди к PI-RR</a>.</p></details>
+<details><summary>Источник и полный разбор</summary><div id="credit"></div></details>
+</section>
+<section id="roi" hidden>
+<select id="task" aria-label="Упражнение"><option>1 · Исправить Pre</option><option>2 · Движение</option><option>3 · Мишень и фон</option></select>
+<p id="goal"></p>
+<details><summary>Первый запуск · куда смотреть на GE</summary>
+<ol><li>Загрузи весь динамический ряд M3D/LAVA одной геометрии. В Volume Viewer выбери MR Standard. Слева вверху проверь, что при смене фазы сохраняется уровень простаты.</li>
+<li>В Measure / Annotate поставь обзорную 3D ROI в ткани без крупных сосудов. Справа вверху смотри Graph. Ось времени на станции в мс, в упражнении в секундах. Сопоставь начало подъёма с исходными кадрами.</li>
+<li>В правой панели проверь Preprocessing, раскрой Pre &amp; Post Enhancement Image, выбери диапазоны и проверь Positive. Нажми Compute. В показанной раскладке внизу слева EI, справа MSI. Всегда читай название над картой.</li>
+<li>Теперь сравни малую ROI очага и неизменённую ткань той же зоны. В тренажёре нажми участок на схеме или его название. Жёлтая линия соответствует выбору, синяя — фону. Нажми точку графика, чтобы проверить фазу.</li></ol>
+<p>Вкладка TTP, MTE относится к временным параметрам. Список в Clip Min &amp; Max выбирает карту для пороговой маски. Смена пункта в нём сама по себе не подтверждает смену окна просмотра.</p></details>
+<div class="split"><div>
+<div id="anatomy"></div><div id="regions" class="row"></div>
+<div id="plot"></div><div id="phases" class="row"></div>
+<p id="readout"></p></div>
+<div>
+<details open><summary>Pre &amp; Post Enhancement Image</summary>
+<p>Выбери стабильные точки до подъёма. Для настройки времени используй кривую большой 3D ROI. Здесь её роль выполняет «Обзор». Для Post укажи конец первого прохождения до повторного подъёма.</p>
+<div id="windows"></div>
+<label>Enhancement Type<select id="type"><option>Positive</option><option>Negative</option><option>None</option></select></label>
+<label>Preprocessing · Motion Correction<input id="motion" type="checkbox"></label>
+</details>
+<details><summary>Advanced Settings</summary>
+<p>Integration Base задаёт базу интегрирования. Constant сохраняет постоянный уровень, Interpolated использует интерполяцию. Для сравнения оставь один режим.</p>
+<p>Kernel Spatial Smoothing (0–20) задаёт радиус сглаживания до расчёта. Начни с 0, чтобы оценить мелкую мишень без усреднения с фоном. Здесь оба параметра фиксированы.</p>
+<p>Верхний диапазон MR Units ограничивает исходный сигнал. Зелёная подсветка показывает включённые пиксели. Проверь, что железа попала в диапазон. Не переноси числа между сериями.</p></details>
+<div class="row"><button id="reset">Сначала</button><button class="primary" id="compute">Compute</button></div>
+<p id="result" role="status"></p><a id="openMaps" href="#maps" hidden>Открыть карты →</a>
+</div></div></section>
+<section id="maps" hidden>
+<div id="mapNames" class="row"></div>
+<div id="mapInfo"></div>
+<div id="mapContent">
+<div id="heat"></div>
+<p id="legend"></p>
+<details open><summary>Clip Min &amp; Max values</summary>
+<label>Min <output id="lowVal"></output><input id="low" type="range" min="0" max="100"></label>
+<label>Max <output id="highVal"></output><input id="high" type="range" min="0" max="100"></label>
+<label>Shared Segmentation<input type="checkbox" id="shared"></label>
+<p id="mask"></p><button id="clear">Сбросить маску</button></details>
+<details><summary>Final Settings</summary><p id="final"></p></details>
+</div>
+<p id="pending"></p><a href="#roi">‹ ROI и пересчёт</a>
+</section>
+<!--modes-->
+<section id="time" hidden>
+<h2>TTP, MTE · две шкалы времени</h2>
+<p>Слева на станции TTP, справа MTE. Выбери участок и сравни его с фоном на одном графике.</p>
+<div id="timingRegions" class="row"></div>
+<div class="pair"><div><b>TTP · до пика</b><div id="peak"></div><div class="bar peak"></div><small>раньше → позже</small></div>
+<div><b>MTE · среднее</b><div id="mean"></div><div class="bar mean"></div><small>раньше → позже</small></div></div>
+<div id="timePlot"></div><p id="times" role="status"></p>
+<p id="sourceWindow"></p>
+<details open><summary>Почему почти вся TTP красная?</summary>
+<p>Сначала прочитай края шкалы. На показанной GE шкале TTP красный соответствует нижней границе 143, синий — верхней 159. В таком узком окне все значения ниже 143 выглядят одинаково. Расширь окно отображения и проверь саму кривую.</p>
+<p>У MTE своя палитра и диапазон. Не сравнивай цвет между картами напрямую. Если максимум приходится на последний кадр, истинное время пика может быть больше длительности наблюдения.</p></details>
+<p>В учебной модели TTP — время до максимума от начала ряда. MTE — среднее время точек с весом по приросту сигнала над базой. Точная формула GE и масштаб её чисел здесь не предполагаются.</p>
+<a href="#roi">Изменить окно расчёта →</a>
+</section>
+<section id="mirror" hidden>
+<h2>Mirror ROI · сравнение с другой стороной</h2>
+<p>Совмести фиолетовую линию с центром железы в двух проекциях. Затем зафиксируй плоскость и отрази жёлтую область интереса.</p>
+<div class="split"><div>
+<div id="mirrorViews"></div>
+<small>Схема · аксиальная плоскость сверху, корональная и сагиттальная внизу. Пунктир показывает ориентир.</small>
+<div id="mirrorPlot"></div></div>
+<div>
+<label>Сдвиг <output id="offsetValue"></output><input id="offset" type="range" min="-18" max="18" value="10"></label>
+<label>Наклон <output id="angleValue"></output><input id="angle" type="range" min="-20" max="20" value="-12"></label>
+<div class="row"><button id="resetPlane">Reset Plane</button><button id="lockPlane">Lock Plane</button></div>
+<button class="primary" id="reflect" disabled>ROI → Mirror ROI</button>
+<p id="mirrorStatus" role="status"></p>
+<details open><summary>На рабочей станции</summary>
+<ol><li>В Mirror View 1 и 2 перемести центр и скорректируй направление фиолетовой оси. Проверь срединную плоскость в третьем окне.</li>
+<li>Нажми Lock Plane. Выбери имеющуюся ROI или создай новую. Правой кнопкой по активной ROI → Mirror ROI. На тренажёре это одна кнопка.</li>
+<li>Сверь уровень и зону по Т2. При попадании в узел ДГПЖ, сосуд или за капсулу выбери сопоставимый фон вручную. Для правки плоскости используй Reset Plane.</li></ol></details>
+<p>Отражение само по себе не подтверждает нормальность ткани. Для оценки раннего усиления проверь и соседнюю ткань на исходных фазах.</p>
+</div></div></section>
+<section id="help" hidden>
+<h2>Что видно на станции?</h2>
+<div id="errors"></div>
+<a href="#roi">Повторить на модели →</a>
+<h2>Если ДКУ ограничено</h2>
+<p>«Из-за межфазного смещения достоверно оценить раннее усиление очага невозможно (ДКУ X)». При диагностичной ДВИ 3 в PZ сохраняется PI-RADS 3. Если сама ДВИ непригодна, используй отдельный алгоритм PI-RADS для недостаточного качества.</p>
+<a href="prostate-cancer.html?tool=quality#primaryQuality">Проверить качество исследования</a>
+</section>
+<footer>Первичная диагностика · <a href="https://geiselmed.dartmouth.edu/radiology/wp-content/uploads/sites/47/2024/04/PIRADS-V2.1_2019.pdf">PI-RADS v2.1</a>
+<p>Схемы, времена и карты учебные. Они не рассчитаны по показанным МР-срезам. Алгоритмы конкретной версии GE и значения в MR Units не воспроизводятся.</p></footer>
+</main></body></html>
