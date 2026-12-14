@@ -71,6 +71,12 @@ if [ "$booted" != 1 ]; then
   exit 78
 fi
 "$adb" shell df -h /data
+"$buildtools/zipalign" -c -P 16 4 "$candidate"
+"$adb" install --no-streaming "$candidate" | tee build/upgrade-check/clean.txt
+grep -q '^Success' build/upgrade-check/clean.txt
+"$adb" shell dumpsys package "$package" > build/upgrade-check/clean-package.txt
+grep -E "versionCode=$expected([[:space:]]|$)" build/upgrade-check/clean-package.txt
+"$adb" uninstall "$package" | grep -q '^Success'
 "$adb" install "$previous" | tee build/upgrade-check/install-4.7.txt
 grep -q '^Success' build/upgrade-check/install-4.7.txt
 "$adb" shell dumpsys package "$package" > build/upgrade-check/package-4.7.txt
@@ -79,4 +85,4 @@ grep -m1 'versionCode=307' build/upgrade-check/package-4.7.txt
 grep -q '^Success' build/upgrade-check/update.txt
 "$adb" shell dumpsys package "$package" > build/upgrade-check/package.txt
 grep -E "versionCode=$expected([[:space:]]|$)" build/upgrade-check/package.txt
-printf 'Android API 36 emulator: signed update 4.7 -> versionCode %s succeeded.\n' "$expected" | tee build/upgrade-check/status.txt | tee -a "$GITHUB_STEP_SUMMARY"
+printf 'Android API 36 emulator: clean install and signed update 4.7 -> versionCode %s succeeded.\n' "$expected" | tee build/upgrade-check/status.txt | tee -a "$GITHUB_STEP_SUMMARY"
