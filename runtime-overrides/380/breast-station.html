@@ -126,6 +126,21 @@
 <div id="caseViewer"></div>
 <div class="row"><button id="caseMarks" aria-pressed="true">Скрыть разметку</button><button id="caseNext">Следующий случай →</button></div>
 <div id="caseNotes" class="brief"></div>
+<div id="caseDiff" class="brief">
+<label for="casePeer"><b>С чем сравнить</b></label>
+<select id="casePeer"></select>
+<div id="casePair" aria-live="polite"></div>
+<div class="row"><button id="peerOpen">Открыть второй случай</button><button id="caseBack">К кадру ↑</button></div>
+<details id="sameCurve"><summary>Одна кривая, разные находки</summary>
+<p>Учебная модель. Сигнал до введения, на 90-й и 300-й секундах. Эти значения не взяты из галереи.</p>
+<div id="curveOptions" class="row"></div><div id="curveLesson"></div>
+</details>
+<details><summary>Когда признаки расходятся</summary>
+<p><b>ДВИ и ИКД.</b> Найди ту же ткань на анатомических сериях. При ярком сигнале на ДВИ без снижения ИКД проверь вклад T2. На карте ИКД измеряй солидную усиливающуюся часть с низким ИКД, избегай некроза и артефактов. При малом размере или искажении не переоценивай число.</p>
+<p><b>Фон и NME.</b> Сравни обе железы на первой постконтрастной фазе. При усилении без объёмного образования оцени, выделяется ли оно на фоне паренхимы, затем укажи распределение и внутренний рисунок.</p>
+<p><b>Кинетика.</b> Проверь совмещение фаз и положение ROI. При конфликте с морфологией повтори измерение. Категорию BI-RADS по типу кривой, цвету или ИКД отдельно не присваивают.</p>
+<a href="#sources">ACR BI-RADS v2025 и EUSOBI →</a></details></div>
+
 <details><summary>Источник и доступные серии</summary><div id="caseSource"></div></details>
 </section>
 <section id="read">

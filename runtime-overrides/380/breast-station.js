@@ -150,7 +150,7 @@ const clinical=[
  {name:'Фиброаденома',pattern:'fibro',source:peng(3),
   panels:massPanels('fibroadenoma',[[19,64,2.35],[18,63,2.2],[15,66,2.3],[15,66,2.25]]),
   caption:'Овальная форма и тёмная внутренняя перегородка.',
-  sign:'Справа овальный дольчатый узел с тёмной перегородкой и высоким сигналом на T2.',
+  sign:'Справа овальный узел с тёмной перегородкой и высоким сигналом на T2.',
   check:'ДВИ b1000 сопоставь с ИКД. Выраженного снижения ИКД в этом примере нет.',
   caution:'Яркость на ДВИ может отражать вклад T2. Одна перегородка не устанавливает диагноз.'},
  {name:'Инвазивная протоковая карцинома',pattern:'invasive',source:peng(4),
@@ -190,16 +190,70 @@ function schematic(c){
  fig.append(el('figcaption','Схема · '+c.caption));
  return fig;
 }
+// Fields describe the supplied panels, not inferred series.
+const noDiffusion='ДВИ и ИКД не представлены.';
+const noCurve='Нет фаз для построения кривой.';
+const profiles={
+ background:['Фон','nme','Примерно симметрично, по ходу паренхимы.','T2 нет. '+noDiffusion,'Один кадр после терапии. '+noCurve],
+ vessel:['Сосуд','nme','На SUB прослеживается ветвление. Нужны соседние срезы.','На T2 отмечен узел, а не сосуд. '+noDiffusion,'Пик в сосуде не описывает узел. '+noCurve],
+ cysts:['Кисты','fibro','Полости без внутреннего усиления.','Жидкостный сигнал на T2. '+noDiffusion,'Нет усиливающегося компонента для ROI.'],
+ fibro:['Фиброаденома','invasive','Овальный узел с тёмной перегородкой.','Высокий T2 и яркий сигнал на ДВИ. Явного снижения ИКД нет.',noCurve],
+ invasive:['Карцинома','fibro','Неправильная форма, неоднородное усиление.','Узел не гиперинтенсивен на T2. Яркий сигнал на ДВИ сочетается со снижением ИКД.',noCurve],
+ nme:['NME','background','Усиление без узла, сегментарное, с участками сгруппированного кольцевидного рисунка.','T2 нет. '+noDiffusion,'Один постконтрастный кадр. Протяжённость по нему не измерить.'],
+ adenosis:['Аденоз','invasive','Неправильный узел со спикулами может имитировать карциному.','Почти изоинтенсивный на T2. '+noDiffusion,'Авторы описали быстрый подъём с вымыванием. Исходных точек для пересчёта нет.']
+};
+function pairRows(){
+ const first=clinical[$('caseChoice').selectedIndex].pattern;
+ const pair=[profiles[first],profiles[$('casePeer').value]];
+ const rows=['Морфология и усиление','T2 · ДВИ · ИКД','Кинетика'].map((label,i)=>{
+   const block=el('div',null,'pairRow');
+   block.append(el('b',label));
+   for(const c of pair){
+     const column=el('div');column.append(el('strong',c[0]),el('span',c[i+2]));block.append(column);
+   }
+   return block;
+ });
+ $('casePair').replaceChildren(...rows);
+}
+function compareCase(c){
+ const select=$('casePeer');
+ select.replaceChildren();
+ for(const other of clinical)if(other!==c)select.add(new Option(other.name,other.pattern));
+ select.value=profiles[c.pattern][1];
+ pairRows();
+ for(const panel of $('caseDiff').querySelectorAll('details'))panel.open=false;
+}
+$('casePeer').onchange=pairRows;
+$('peerOpen').onclick=()=>{
+ $('caseChoice').selectedIndex=clinical.findIndex(c=>c.pattern===$('casePeer').value);
+ showCase();window.scrollTo(0,0);
+};
+$('caseBack').onclick=()=>window.scrollTo(0,0);
+const lessons=[
+ ['Вымывание',230,170,'Быстрый подъём со спадом возможен при аденозе и при карциноме. Проверь форму и края узла. Для сосуда с похожим пиком решающим будет непрерывный ход.'],
+ ['Плато',200,190,'SER выше 1, но позднее снижение всего на 5 %. Это плато. При одинаковом плато у овального и спикулированного узлов оценка морфологии различается.'],
+ ['Рост',165,220,'Продолженный рост возможен у фиброаденомы. Такая же кривая не снимает подозрения при сегментарном NME с группами колец.']
+];
+function showLesson(i){
+ const [label,early,late,why]=lessons[i],k=classifyKinetics(100,early,late);
+ [...$('curveOptions').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ const number=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2});
+ $('curveLesson').replaceChildren(el('p','100 → '+early+' → '+late+' · SER '+number((early-100)/(late-100))),
+  el('b','Раннее усиление '+k.initial+' · '+label.toLowerCase()+' ('+number(k.late)+' %)'),el('p',why));
+}
+lessons.forEach(([label],i)=>$('curveOptions').append(button(label,()=>showLesson(i))));
+showLesson(0);
 function showCase(){
  const c=clinical[$('caseChoice').selectedIndex];
  const panels=c.panels.map(([name,file,x,y,z])=>[name,file,c.caption,x,y,z]);
  viewer('caseViewer',panels,c.source,0,schematic(c));
+ compareCase(c);
  $('caseSource').append(el('p','Выделенные панели · '+c.panels.map(p=>p[0]).join(' / ')+'. Полная динамика и карты GE не представлены.'));
  if(c.source[2]==='BY-NC')$('caseSource').append(el('p','Только некоммерческое использование с указанием авторства.'));
  $('caseMarks').setAttribute('aria-pressed',true);
  $('caseMarks').textContent='Скрыть разметку';
- $('caseNotes').replaceChildren(el('strong',c.name),...['Признак','Проверка','Ловушка'].map((key,i)=>{
-   const p=el('p');p.append(el('b',key+' · '),[c.sign,c.check,c.caution][i]);return p;
+ $('caseNotes').replaceChildren(el('strong',c.name),...['Решающий признак','Ограничение','Что проверить'].map((key,i)=>{
+   const p=el('p');p.append(el('b',key+' · '),[c.sign,c.caution,c.check][i]);return p;
  }));
 }
 clinical.forEach((c,i)=>$('caseChoice').add(new Option(['Симметричный фон','Сосуд и ROI','Кисты','Фиброаденома','Инвазивная карцинома','Усиление без узла · NME','Аденоз'][i])));
