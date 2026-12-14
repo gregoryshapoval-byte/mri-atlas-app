@@ -19,3 +19,13 @@
 
 #mapGuide figure button{width:100%;margin-top:8px}
 #ge[data-focus=true] :is(#geModes,#geTasks,#geTrain){display:none}
+
+.clinicalMenu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0 12px}
+#mapGuide .clinicalMenu button[aria-expanded=true]{background:#91e4d4;color:#082128}
+#clinicalBody{margin-bottom:14px;padding:10px;border-radius:10px;background:#091923;font-size:15px}
+#clinicalBody details{margin:0;padding:5px;border-bottom:1px solid #335361}
+#clinicalBody summary{padding:9px 0}
+#clinicalBody ol{margin:4px 0;padding-left:22px}
+#clinicalBody li::marker,#clinicalBody b{color:#91e4d4}
+.clinical small{display:block;color:#b9cfdb}
+#mapGuide:has(.clinicalMenu button[aria-expanded=true]) > :not(.clinical){display:none}

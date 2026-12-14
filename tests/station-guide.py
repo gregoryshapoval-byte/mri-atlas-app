@@ -13,6 +13,25 @@ with h['serve']() as base,h['sync_playwright']() as pw:
   print(p.locator('.guideKeys button').all_inner_texts())
   for w,h in [(320,640),(393,852),(852,393)]:
    p.set_viewport_size(dict(width=w,height=h))
+   for i in [0,1,2,3]:
+    tab=p.locator('.clinicalMenu button').nth(i)
+    tab.click()
+    panel=p.locator('#clinicalBody')
+    assert panel.is_visible()
+    if i<2:
+     assert panel.locator('summary').count()==4
+     for d in panel.locator('summary').all():
+      d.click()
+      assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+     if i==0:
+      panel.locator('button').last.click()
+      assert p.inner_text('.guideKeys [aria-pressed=true]')==('PEI' if organ=='breast' else 'EI')
+      continue
+    elif i==2:assert panel.locator('li').count()==3
+    else:
+     panel.locator('summary').click()
+     assert panel.locator('li:visible').count()==6
+    tab.click()
    for btn in p.locator('.guideKeys button').all():
     btn.click()
     assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
