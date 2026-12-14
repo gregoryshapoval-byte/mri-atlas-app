@@ -70,3 +70,57 @@
 }
 [data-module="liver-lesions"] .liver-case-filters summary::before { content: '▸'; }
 [data-module="liver-lesions"] .liver-case-filters[open] summary::before { content: '▾'; }
+
+.hepHome,.hepCard,.hepBrief,.hepCompare,.hepList{min-width:0;overflow-wrap:anywhere}
+.hepHome{margin-bottom:14px}
+.hepHome input{border:1px solid #406071;background:#122230;color:#f1f8fa;font:16px system-ui;border-radius:12px;width:100%;padding:12px;box-sizing:border-box}
+.hepList a,.hepCompare a,.hepBrief{display:block;color:#a6eee0;border-radius:10px;padding:8px;background:#123038;font:14px/1.35 system-ui}
+.hepList a{margin:5px 0;padding:13px}
+.hepList small{display:block;color:#cddae3}
+.hepBrief{color:#eaf1f6}
+.hepBrief b{color:#91e6d9}
+.hepBrief div:last-child b{color:#ffd39e}
+.hepNav,.hepBar,.hepFilters,.hepCompare{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:5px 0}
+.hepNav{position:sticky;top:0;z-index:4;background:#14232e;padding:3px 0}
+body .hepCard,.liver-menu .liver-comparison{overflow:visible;padding:8px;scroll-margin-top:6px}
+.hepCard :is(h2,h3){font-size:17px;line-height:1.2}
+body :is(.hepBar,.hepNav,.hepFilters,.hepCompare,.hepCopy,.liver-comparison figure) button,.hepCompare a,.hepRef{
+ min-width:0;min-height:43px;box-sizing:border-box;background:#192f3e;color:#a4ecdf;border-radius:9px;border:1px solid #406079;font:13px/1.2 system-ui;flex:auto;padding:5px 7px;cursor:pointer}
+.hepCompare a,.hepRef{display:flex;align-items:center;text-decoration:none}
+.hepCompare small{flex:1 0 100%;font-size:14px}
+.hepCopy textarea{display:block;width:100%;height:100px}
+.hepCard [hidden],.hepCopy [hidden],.hepGallery .g283band,.hepGallery figcaption{display:none!important}
+.hepFilters button[aria-pressed=true]{background:#98e6d8;color:#112630}
+.hepSeries{height:2.55em;overflow:auto;font:14px/1.24 system-ui;color:#c4dfec}
+.hepGallery figure,.hepGallery{margin:0;padding:0;min-width:0}
+body .hepGallery button:is(.liver-image,.g283image),body .liver-comparison figure .hepWindow{
+ display:flex;align-items:center;justify-content:center;height:46svh;min-height:210px;max-height:520px;overflow:hidden;padding:0;border:0;border-radius:10px;background:#050709;width:100%}
+.hepGallery :is(.liver-frame,.g283frame),.hepWindow .liver-frame{flex:none}
+.hepBar span{font-size:14px}
+body .hepBar button:is(:first-child:has(+span),span+button){min-width:40px;font-size:20px}
+.hepCaption,.hepReport{font:15px/1.45 system-ui;padding:8px;background:#172b36;border-radius:10px;margin:6px 0}
+.hepReport p{margin:6px 0}
+.hepReport b{color:#a7e8d8}
+@media(max-height:460px){.hepNav{position:static}body .hepGallery button:is(.liver-image,.g283image){height:65svh}}
+body[data-module="liver-lesions"]:has(#cases:not([hidden]) .hepNav) #clinicalKeys{display:none}
+body[data-module="liver-lesions"] #realCase .hepNav button{padding-inline:4px}
+.hepDiffuse{margin-bottom:10px}
+.hepDiffuse>*{margin-bottom:6px}
+.hepDiffuse button{min-height:44px}
+body[data-module="diffuse-liver"] .hepDiffuse{scroll-margin-top:68px}
+.hepCard .hepBar{min-height:48px}
+body[data-module="liver-lesions"]:has(#cases:not([hidden]) .hepNav) #clinicalBrief,
+body[data-module="liver-lesions"]:has(#cases:target:not([hidden])) #liver-console > :not(.liver-console-links){display:none}
+body[data-module="liver-lesions"] .liver-console-links a{box-sizing:border-box;padding-inline:5px;font-size:13px}
+body[data-module="liver-lesions"] .liver-console-links{gap:4px}
+@media(max-width:370px){
+ body[data-module="liver-lesions"] #realCase .hepNav button,.hepCard .hepNav button{font-size:12px;padding-inline:2px}
+ body[data-module="liver-lesions"] #realCase h2{font-size:16px}
+}
+.hepDiffuse summary{min-height:44px;cursor:pointer;color:#a6eee0}
+.hepDiffuse>strong{display:block;font-size:17px}
+.hepDiffuse button{padding:7px;border-radius:9px;background:#1a3341;border:1px solid #476478;color:#a6eee0;font:14px system-ui}
+@media(max-height:460px) and (min-width:600px){
+ .liver-menu main>section>.liver-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .liver-menu main>section>.liver-grid:has(>.hepCard:only-child){grid-template-columns:1fr}
+}
