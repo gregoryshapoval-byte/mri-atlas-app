@@ -1,3 +1,4 @@
+import {breastHits} from './breast-quick.js';
 import {brainHits} from './brain-quick.js';
 import {orbitHits} from './orbit-quick.js';
 import {pelvicHits} from './pelvis-quick.js';
@@ -73,6 +74,7 @@ export function regionalSearch(region,items,input,host){
    }else{
      index??=prepare(entries.map(e=>({...e,text:canonical([e.title,...(e.aliases||[])].join(' '))})));
      results=search(index,query);
+     if(region.id==='breast')results=[...breastHits(input.value),...results];
      if(region.id==='brain')results=[...brainHits(input.value),...results];
      if(region.id==='orbits')results=[...orbitHits(input.value),...results.filter(e=>!e.url.startsWith('orbits-optic.html'))];
      if(pelvis)results=[...pelvicHits(input.value,region.id),...results];

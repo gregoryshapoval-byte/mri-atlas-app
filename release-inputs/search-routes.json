@@ -1,5 +1,7 @@
 {
   "existing": [
+    {"url": "breast-birads.html#follow-up", "title": "BI-RADS на МРТ · случай Б", "aliases": ["практикум Б"], "text": "BI-RADS на МРТ · случай Б · узел на исходном исследовании"},
+    {"url": "breast-birads.html#biopsy", "title": "BI-RADS на МРТ · случай В", "aliases": ["практикум В"], "text": "BI-RADS на МРТ · случай В · контур в двух плоскостях"},
     {"url": "bone-marrow.html", "aliases": ["костный мозг", "bone marrow"]},
     {"url": "bone-lesions.html", "aliases": ["костные очаги", "очаговые образования костей", "опухоли костей", "bone lesions"]},
     {"url": "bone-marrow.html?focus252=edema&tab252=features", "aliases": ["отёк костного мозга", "BME", "костномозговой отёк"]},

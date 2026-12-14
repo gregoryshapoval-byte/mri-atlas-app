@@ -39,6 +39,7 @@ const cases = {
 };
 async function open(path) {
  await page.goto(web + path);
+ if(/^breast-(?!mri)/.test(path))await page.locator('.bViewer').first().waitFor({state:'attached'});
  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),true,path);
 }
 try {
@@ -87,6 +88,7 @@ try {
   await page.locator('#areaSearch').fill('перидуктальное воспаление');
   const result = page.locator('.searchCard252 a[href="breast-real.html#linear-comparison"]').first();
   await result.click();
+  await page.waitForURL(url=>url.hash==='#linear-comparison');
   assert.equal(await page.evaluate(() => location.hash), '#linear-comparison');
   const implantQueries = [
    ['разрыв импланта', ['implant-extracapsular', 'implant-intracapsular']],
@@ -101,6 +103,7 @@ try {
    const urls = (await searchLinks.evaluateAll(links => links.map(link => link.getAttribute('href')))).slice(0, anchors.length);
    assert.deepEqual(urls.sort(), anchors.map(anchor => 'breast-implants.html#' + anchor).sort(), query);
    await searchLinks.first().click();
+   await page.waitForURL(url=>url.pathname.endsWith("/breast-implants.html"));
    assert(anchors.includes(new URL(page.url()).hash.slice(1)), query);
   }
 
@@ -110,7 +113,7 @@ try {
   assert(await page.locator('#fibroadenoma img').first().evaluate(img => img.getBoundingClientRect().top < innerHeight));
   await page.locator('#fibroadenoma > nav a[href="#fibroadenoma-report"]').click();
   assert.equal(new URL(page.url()).hash, '#fibroadenoma-report');
-  assert(await page.locator('#fibroadenoma-report').evaluate(report => Math.abs(report.getBoundingClientRect().top) < 70));
+  assert(await page.locator('#fibroadenoma-report').evaluate(report => Math.abs(report.getBoundingClientRect().top - report.closest('article').querySelector('nav').getBoundingClientRect().bottom) < 16));
 
   await open('breast-real.html#linear-comparison');
   assert.equal(await page.locator('#linear-comparison img').count(),2);

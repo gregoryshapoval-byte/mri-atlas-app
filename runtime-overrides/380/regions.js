@@ -1,3 +1,4 @@
+import {breastHome} from './breast-quick.js';
 import {brainHome} from './brain-quick.js';
 import {orbitHome} from './orbit-quick.js';
 import {pelvicHome} from './pelvis-quick.js';
@@ -236,7 +237,7 @@ const kneePaths = {
 const kneeIcons=Object.fromEntries(Object.entries(kneePaths).map(([key,path],i)=>[key,[key==='knee-nerves.html'?'#ffda72':['#70d6ca','#92bcff','#f4ac87','#c6abff'][i%4],'<path d="'+path+'"/>']]));
 const kneeSectionIcons=new Map(kneeGroups.flatMap(g=>g.urls.map(url=>[url,url])));
 const bones = area === 'bones' && r ? boneMenu(r.items) : null;
-const groupedMenu = bones ? bones.groups : area === 'orbits' ? orbitsGroups : area === 'brain' ? brainGroups : area === 'wrist' ? wristGroups : area === 'shoulder' ? shoulderGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : area === 'knee' ? kneeGroups : null;
+const groupedMenu = area==='breast' ? [] : bones ? bones.groups : area === 'orbits' ? orbitsGroups : area === 'brain' ? brainGroups : area === 'wrist' ? wristGroups : area === 'shoulder' ? shoulderGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : area === 'knee' ? kneeGroups : null;
 const groupedItems = r ? [...new Map([...r.items, ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()].filter(item => area!=='shoulder' || item.url!=='shoulder-visibility.html') : [];
 const illustratedMenu = ['brain','shoulder','male-pelvis','female-pelvis','wrist','orbits','knee','bones'].includes(area);
 const menuStateKey = 'mriatlas-'+area+'-menu-v1';
@@ -367,6 +368,7 @@ function renderGroupedMenu() {
     return;
   }
   host.append(...results.filter(item => !groupedUrls.has(item.url)).map(item => brainRow('a', item)));
+  if(area==='breast'&&!term){search.placeholder='Диагноз, признак, NME…';breastHome(host)}
   if(area==='brain'&&!term){search.placeholder='Киари, ограничение диффузии, НТГ…';brainHome(host)}
   if(area==='orbits'&&!term){search.placeholder='Неврит, ретробульбарное образование…';orbitHome(host)}
   if(area==='female-pelvis'&&!term){search.placeholder='Узел миометрия, высокий T1, параметрий…';pelvicHome(host,true)}

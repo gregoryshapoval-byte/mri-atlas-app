@@ -57,3 +57,34 @@
 .birads-case .breast-report[tabindex="-1"] {
   scroll-margin-block-start: .75rem;
 }
+
+body:has(.bCase) main{padding:7px;overflow-wrap:anywhere}
+body:has(.bCase) header{padding:8px}
+body:has(.bCase) main>h1{font-size:21px;margin:6px 0}
+#real-implant-cases{padding:4px}
+main .bCase{padding:7px;margin:12px auto;scroll-margin-top:4px;box-sizing:border-box;min-width:0}
+.bCase>h2,.bCase>h3{font-size:17px;line-height:1.2;margin:3px 0 6px}
+.bBrief{background:#102e34;border-radius:10px;font:14px/1.32 system-ui;padding:7px 9px}
+.bBrief b{color:#93e5d7}
+.bBrief div:last-child b{color:#ffcb98}
+.bCase .breast-card-jumps,.bTools{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:3px 0;background:#17232f}
+.bCase .breast-card-jumps{position:sticky;top:0;z-index:3;padding:3px 0}
+.bCase .breast-card-jumps>*,:is(.bTools,.bCompare)>button,.bCompare>a{
+ display:flex;align-items:center;justify-content:center;flex:auto;min-height:42px;padding:2px 5px;
+ border:1px solid #406071;background:#1a3140;color:#9be9db;border-radius:9px;font:13px/1.2 system-ui;box-sizing:border-box;text-decoration:none}
+.bTools button:first-child,.bTools span+button{font-size:21px;min-width:38px}
+.bTools span{font-size:14px}
+.bCase .bViewer,.bCase .bViewer figure{display:block;margin:0;max-width:none;padding:0;width:100%}
+.bCase [hidden]{display:none!important}
+.bCase .bWindow{display:block;height:46svh;min-height:205px;max-height:550px;overflow:hidden;background:#05080b;border-radius:10px}
+main .bCase .bWindow img{display:block;width:100%;height:100%;object-fit:contain;max-height:none;max-width:none;margin:0;border-radius:0;background:none}
+.bLabel{display:block;line-height:1.25;height:2.5em;overflow:auto;color:#c9dce6}
+.bCompare{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}
+.bCompare small{grid-column:1/-1;grid-row:2;line-height:1.35;color:#c6d6e0}
+.bCase .breast-card-jumps ~ [tabindex="-1"],.bCase .breast-report,.bCase .bViewer figure{scroll-margin-top:var(--b-offset,60px)}
+@media(min-width:380px){.bCase .breast-card-jumps>*{font-size:12px;padding:2px 3px}}
+@media(max-height:460px){.bCase .breast-card-jumps{position:static}.bCase .bWindow{height:68svh}}
+.bClinical{display:block;color:#9be9db;padding:10px;background:#1a3140;border-radius:10px;margin-bottom:8px}
+.bTools button:first-child:last-of-type,.bTools button:first-child:nth-last-child(2){font-size:14px}
+.bCase .bCompare{grid-template-columns:minmax(0,1fr) auto}
+.bCompare .atlasFavorite252{grid-column:1/-1}

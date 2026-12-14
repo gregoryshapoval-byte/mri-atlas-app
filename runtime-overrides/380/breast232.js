@@ -1,3 +1,4 @@
+import {cases} from './breast-quick.js';
 import {categoryExamples} from './breast-birads-examples.js';
 import {data} from './breast-mri-data.js';
 import {classifyKinetics} from './breast232-math.js';
@@ -42,7 +43,7 @@ function implant(c){let s=`<ellipse cx="280" cy="226" rx="191" ry="142" fill="#2
 function clock(){let s=txt('Вид спереди · сторона пациента',280,35,21);for(const [x,title]of [[150,'ПРАВАЯ · R'],[410,'ЛЕВАЯ · L']]){s+=circle(x,210,100,'#284a50','#86c6c0',3)+circle(x,210,12,'#dda996')+path(`M${x-83} 210 L${x+83} 210 M${x} 127 L${x} 293`,'none','#648e91',2)+txt(title,x,80,20)+txt('12',x,106,20)+txt('6',x,334,20)+txt('9',x-116,216,20)+txt('3',x+116,216,20)}s+=txt('Медиально: R 3 ч · L 9 ч',280,386,20,'#9adfce');return svg(s,'Часы правой и левой железы',560,420)}
 function graph(v){if(!v.valid)return svg(txt('Проверьте исходные данные',280,145,23),'Ошибка расчёта',560,270);const vals=[Number($('#s0').value),Number($('#se').value),Number($('#sl').value)],max=Math.max(...vals)*1.15,pts=vals.map((v,i)=>[90+i*190,215-v/max*170]);let s=path('M65 40 L65 220 L510 220','none','#637d8d',2)+txt('Сигнал ROI',110,27,17);s+=path('M'+pts.map(p=>p.join(' ')).join(' L'),'none','#75dfc4',5);for(let i=0;i<3;i++)s+=circle(...pts[i],6,'#f3b998')+txt(['До','Ранняя','Поздняя'][i],pts[i][0],252,18);return svg(s,'Кривая сигнала: '+v.delayed,560,275)}
 let selected=data.patterns[0],group='Все',selectedImplant=data.implants[0];
-function select(c){selected=c;$('#caseGroup').textContent=c.group;$('#caseTitle').textContent=c.label;for(const k of ['look','key','trap'])$('#'+k).textContent=c[k];$('#patternFigure').innerHTML=pattern(c);$('#reportCase').textContent=c.label;$('#selectedReport').textContent=c.report;for(const b of document.querySelectorAll('[data-case]'))b.setAttribute('aria-pressed',String(b.dataset.case===c.id))}
+function select(c){clinicalLink(c.id,"caseTitle");selected=c;$('#caseGroup').textContent=c.group;$('#caseTitle').textContent=c.label;for(const k of ['look','key','trap'])$('#'+k).textContent=c[k];$('#patternFigure').innerHTML=pattern(c);$('#reportCase').textContent=c.label;$('#selectedReport').textContent=c.report;for(const b of document.querySelectorAll('[data-case]'))b.setAttribute('aria-pressed',String(b.dataset.case===c.id))}
 function choices(){const q=$('#search').value.toLowerCase().replace(/ё/g,'е');const found=data.patterns.filter(c=>(group==='Все'||group===c.group)&&Object.values(c).join(' ').toLowerCase().replace(/ё/g,'е').includes(q));$('#empty').hidden=found.length>0;$('#choices').replaceChildren(...found.map(c=>{const b=document.createElement('button');b.type='button';b.dataset.case=c.id;b.textContent=c.label;b.setAttribute('aria-pressed',String(c.id===selected.id));b.onclick=()=>select(c);return b}))}
 for(const g of ['Все',...new Set(data.patterns.map(c=>c.group))]){const b=document.createElement('button');b.type='button';b.textContent=g;b.setAttribute('aria-pressed',String(g===group));b.onclick=()=>{group=g;for(const n of $('#groups').children)n.setAttribute('aria-pressed',String(n===b));choices()};$('#groups').append(b)}$('#search').oninput=choices;
 function categoryDiagram(key, title) {
@@ -103,7 +104,7 @@ function renderCategoryExamples(category) {
 
 function selectCategory(c){$('#categoryBadge').textContent=c[0];$('#categoryBadge').dataset.value=c[0];$('#categoryTitle').textContent='BI-RADS '+c[0]+' · '+c[1];$('#categoryRisk').textContent=c[2];$('#categoryText').textContent=c[3];renderCategoryExamples(c[0]);for(const b of document.querySelectorAll('button[data-category]'))b.setAttribute('aria-pressed',String(b.dataset.category===c[0]))}
 for(const c of data.categories){const b=document.createElement('button');b.type='button';b.dataset.category=c[0];b.textContent=c[0];b.onclick=()=>selectCategory(c);$('#categoryChoices').append(b)}
-function selectImplant(c){selectedImplant=c;$('#implantTitle').textContent=c.label;for(const [id,key]of [['implantLook','look'],['implantKey','key'],['implantTrap','trap']])$('#'+id).textContent=c[key];$('#implantFigure').innerHTML=implant(c);for(const b of document.querySelectorAll('[data-implant]'))b.setAttribute('aria-pressed',String(b.dataset.implant===c.id))}
+function selectImplant(c){clinicalLink(c.id,"implantTitle");selectedImplant=c;$('#implantTitle').textContent=c.label;for(const [id,key]of [['implantLook','look'],['implantKey','key'],['implantTrap','trap']])$('#'+id).textContent=c[key];$('#implantFigure').innerHTML=implant(c);for(const b of document.querySelectorAll('[data-implant]'))b.setAttribute('aria-pressed',String(b.dataset.implant===c.id))}
 for(const c of data.implants){const b=document.createElement('button');b.type='button';b.dataset.implant=c.id;b.textContent=c.label;b.onclick=()=>selectImplant(c);$('#implantChoices').append(b)}
 function cards(target,items,copy=false){for(const [title,text]of items){const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p');a.className='card';h.textContent=title;p.textContent=text;if(copy)p.className='reportText';a.append(h,p);if(copy){const b=document.createElement('button');b.type='button';b.textContent='Копировать';b.onclick=()=>copyText(text);a.append(b)}$(target).append(a)}}
 async function copyText(text){try{await navigator.clipboard.writeText(text);$('#copyStatus').textContent='Скопировано';$('#fallback').hidden=true;$('#fallbackLabel').hidden=true}catch{$('#fallback').value=text;$('#fallback').hidden=false;$('#fallbackLabel').hidden=false;$('#fallback').focus();$('#fallback').select();$('#copyStatus').textContent='Выделено для ручного копирования'}}
@@ -123,3 +124,19 @@ function openReferenceTab() {
 tab('patterns');
 openReferenceTab();
 window.addEventListener('hashchange', openReferenceTab);
+
+function clinicalLink(key,heading){
+ const target=heading==='implantTitle'
+  ? {folds:'implant-folds',intra:'implant-intracapsular',extra:'implant-extracapsular',seroma:'implant-seroma'}[key]
+  : {bpe:'levels',fibro:'fibroadenoma',fat:'fat-necrosis',mass:'invasive-mass',linear:'linear-idc',segment:'segmental-dcis',duct:'papilloma',nodes:'nodes',infection:'abscess',postop:'scar',extent:'extent',response:'partial'}[key];
+ const title=$('#'+heading);
+ let a=title.nextElementSibling;
+ if(!a.matches('.bClinical')){a=document.createElement('a');a.className='bClinical';title.after(a)}
+ if(!target){
+  a.textContent=key==='cyst'?'Практикум BI-RADS':'По теме · немассовое усиление';
+  a.href=key==='cyst'?'breast-birads.html':'breast-real.html#nme';
+ }else{
+  a.textContent='МР-пример · '+cases[target].title;
+  a.href=cases[target].url;
+ }
+}

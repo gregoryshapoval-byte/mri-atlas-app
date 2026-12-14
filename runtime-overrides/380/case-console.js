@@ -43,6 +43,7 @@ function init(){
  }
  const reports=[...main.querySelectorAll('.breast-report')];
  if(reports.length||id('report-bpe')){
+   void import("./breast-console.js");
    document.head.append(make('style',css));
    for(const node of main.querySelectorAll("#report-bpe blockquote"))copyControls(node,"Фоновое усиление");
    for(const node of reports){
@@ -51,12 +52,6 @@ function init(){
        const name=p.querySelector('strong,b')?.textContent||'';
        if(/^(Описание|Заключение)/.test(name))copyControls(p,name.replace(/[.:]$/,''));
      }
-   }
-   for(const nav of main.querySelectorAll('.breast-card-jumps')){
-     const review=nav.closest('article')?.querySelector('.case-review:not(.case-answer)');
-     if(!review||nav.querySelector('[data-case-review]'))continue;
-     const a=make('a','Разбор');a.dataset.caseReview='1';a.href='#'+(review.id||=(nav.closest('article').id+'-review'));
-     nav.append(a);
    }
    return;
  }
