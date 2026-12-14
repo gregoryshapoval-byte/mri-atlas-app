@@ -25,3 +25,5 @@ Chromium на полном подготовленном наборе ресур�
 Проверки в Chromium с подготовленными ресурсами — tests/console-breast-ge.py и tests/console-breast-station.py.
 
 Этап 1. Два режима и пять задач с сохранением выбора при возврате. Chromium 131, 320/393/820, console-breast-ge.py. Без физического Android и GE.
+
+Этап 2. Расчёт, переключение мониторов и увеличение окон. Chromium 131, 320/393/820, console-breast-ge.py. Без физического Android и GE.

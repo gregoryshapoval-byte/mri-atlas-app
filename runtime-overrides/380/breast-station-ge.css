@@ -8,7 +8,7 @@ body:has(#ge:not([hidden])) :is(header,h1,.geStart,main>nav){display:none}
 #gePhases{grid-template-columns:repeat(8,1fr);margin:6px 0}
 #ge .geNote{font-size:13px;color:#b9cede;margin:6px 0;text-align:center}
 .geLayout{grid-template-columns:minmax(0,1fr);gap:10px}
-#gePanes>div{background:#050a10;border:1px solid #456372;border-radius:6px;color:#f6d675;font:600 12px/1.3 system-ui;padding:4px}
+#gePanes>button{background:#050a10;border:1px solid #456372;border-radius:6px;color:#f6d675;font:600 12px/1.3 system-ui;padding:4px}
 #gePanes svg{width:100%;display:block;font:13px system-ui;fill:#ecf4ff}
 #geReadout,#geResult{font-size:14px;font-variant-numeric:tabular-nums;color:#ffdf92}
 #geControls{padding:10px;background:#142937;border-radius:10px;font-size:14px}
@@ -25,3 +25,7 @@ main:has(#map:not([hidden]),#dwi:not([hidden])) .geStart{display:none}
 #geBrief b{color:#92e6d7}
 #geBrief p{margin:4px 0}
 #geTabs button{overflow-wrap:anywhere;min-height:40px}
+#geState{font-size:13px;color:#ffdf92;margin:4px 0}
+#gePanes>button{min-width:0;text-align:left;overflow-wrap:anywhere}
+#gePanes>button:only-child{grid-column:1/-1}
+#geScreens button{padding:7px;font-size:13px}
