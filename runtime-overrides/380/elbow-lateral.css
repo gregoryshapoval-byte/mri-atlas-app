@@ -109,3 +109,18 @@
   body[data-clinical="elbow"] > main { padding-block: 8px; }
   body[data-clinical="elbow"] main > h1 { font-size: 25px; margin-block: 4px; }
 }
+
+/* Keep the case beside the controls on short landscape screens. */
+@media (min-width: 700px) and (max-height: 500px) {
+  body[data-clinical="elbow"] main:has(#panel0:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+    gap: 4px 12px;
+    align-items: start;
+    grid-template-rows: repeat(6, max-content) 1fr;
+  }
+  body[data-clinical="elbow"] main > * { grid-column: 1; min-width: 0; }
+  body[data-clinical="elbow"] main > #panel0 { grid-column: 2; grid-row: 1 / -1; }
+  body[data-clinical="elbow"] .elbow-chooser { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-clinical="elbow"] .elbow-chooser select { font-size: 14px; padding-inline: 5px; }
+}

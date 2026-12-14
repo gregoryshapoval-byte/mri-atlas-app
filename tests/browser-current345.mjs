@@ -334,6 +334,7 @@ try{
   const elbowFigure = page.locator('#patternFigure');
   const elbowJumps = page.getByRole('navigation',{name:'Разделы примера'});
   const firstElbowPhoto = elbowGallery.locator('.elbow-lateral-photo').first();
+  await page.locator('#clinicalKeys').waitFor({state:'visible'});
   assert(await firstElbowPhoto.evaluate(photo=>photo.getBoundingClientRect().top < innerHeight));
   const decodeElbowPhotos = () => elbowGallery.locator('img').evaluateAll(images=>Promise.all(images.map(async image=>{
    image.loading='eager';
