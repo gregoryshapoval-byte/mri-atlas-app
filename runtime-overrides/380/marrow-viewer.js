@@ -4,6 +4,10 @@ import {regions} from './anatomy-regions.js';
 // Clip only at the boundaries between published panels. Full view fits the entire selected panel.
 export function marrowViewer(host, crop, img, fit, src, error) {
   let frame, full=false, zoom=1, dx=0, dy=0, width=0, height=0;
+  const key=()=> 'marrow-pose:'+location.pathname+':'+host.id+':'+img.src+':'+frame[1];
+  window.addEventListener('pagehide',()=>{
+    if(frame)try{sessionStorage.setItem(key(),JSON.stringify({zoom,dx,dy,full}))}catch{}
+  });
   function paint() {
     if (!frame || !img.naturalWidth) return;
     const [left,right,top=0,bottom=img.naturalHeight] = frame[6] || [0,img.naturalWidth];
@@ -43,6 +47,12 @@ export function marrowViewer(host, crop, img, fit, src, error) {
       img.alt=group.title+' · '+frame[1];
       img.src=src(group,f[0]);
       reset();
+      try{
+        const pose=JSON.parse(sessionStorage.getItem(key()));
+        if(pose&&[pose.zoom,pose.dx,pose.dy].every(Number.isFinite)){
+          ({zoom,dx,dy,full}=pose);paint();
+        }
+      }catch{}
     },
     change(factor) {
       zoom=Math.max(1,Math.min(5,(full?1:zoom)*factor));

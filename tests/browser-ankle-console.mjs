@@ -86,10 +86,13 @@ for (const module of ['ankle-ligaments', 'ankle-tendons', 'talar-olt', 'ankle-im
  const groupCount = await topic.locator('option').count();
  assert.ok(groupCount >= 3 || module === 'talar-olt');
  for (let group = 0; group < groupCount; group++) {
+  if(await picker.isHidden())await page.locator('.choice15').click();
   await topic.selectOption(String(group));
   const options = await picker.locator('option').evaluateAll(nodes => nodes.map(node => node.value));
   for (const id of options) {
+   if(await picker.isHidden())await page.locator('.choice15').click();
    await picker.selectOption(id);
+    await page.locator('.choice15[aria-expanded=false]').waitFor();
    assert.equal(await card.count(), 1);
    assert.equal(await card.getAttribute('id'), 'case274-' + id);
    assert.ok(await card.locator('#notes274').innerText());

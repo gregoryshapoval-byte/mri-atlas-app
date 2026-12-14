@@ -1,3 +1,4 @@
+import {installWork} from './work-position.js';
 // Store only local atlas references and viewport geometry. No raster copies, input fields or reports.
 const key='atlas-pair-v1';
 const make=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n};
@@ -103,6 +104,17 @@ function compare(frames=pair){
  root.append(dlg);dlg.setAttribute('aria-label','Сравнение кадров А и Б');
  if(frames.length===1)dlg.setAttribute('aria-label','Просмотр кадра');
  top.className='top';name.className='name';name.setAttribute('aria-live','polite');stage.className='frame';bar.className='scale';
+ // Remember the single-frame zoom separately from both comparison slots.
+ const solo=frames.length===1?frames[0]:null;
+ const key=solo&&'atlas-zoom:'+solo.src+':'+solo.box.map(x=>x.toFixed(3)).join(',');
+ if(solo)try{
+  const view=JSON.parse(sessionStorage.getItem(key));
+  if(view&&[view.x,view.y,view.z].every(Number.isFinite))Object.assign(solo,{x:view.x,y:view.y,z:clamp(view.z,1,5)});
+ }catch{}
+ function storeView(){
+  if(solo)try{sessionStorage.setItem(key,JSON.stringify({x:solo.x,y:solo.y,z:solo.z}))}catch{}
+ }
+ window.addEventListener('pagehide',storeView);
  let i=frames.length-1,drag=null;
  const layers=frames.map((f,j)=>{
   const box=make('div'),im=make('img');box.className='crop';im.src=f.src;im.alt=f.title;
@@ -134,7 +146,7 @@ function compare(frames=pair){
  stage.onlostpointercapture=()=>drag=null;
  dlg.onkeydown=e=>{if(frames.length===2&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopPropagation();i=Number(e.key==='ArrowRight');draw()}};
  const resize=new ResizeObserver(draw);resize.observe(stage);
- dlg.onclose=()=>{resize.disconnect();host.remove();save()};
+ dlg.onclose=()=>{storeView();window.removeEventListener('pagehide',storeView);resize.disconnect();host.remove();save()};
  if(frames.length===1){top.firstChild.hidden=true;warning.hidden=true}
  dlg.showModal();draw();
 }
@@ -195,6 +207,7 @@ function mount(stage){
  mounted.set(stage,host);controls.add({stage,host,update});update();
 }
 function install(){
+ const checkWork=installWork();
  read();
  const style=make('style',`
  atlas-ab[hidden],[data-intro14]{display:none!important}
@@ -226,6 +239,7 @@ function install(){
   }
   document.querySelectorAll(stages).forEach(mount);
   if(!ready&&controls.size&&document.readyState!=='loading')ready=compact();
+  checkWork();
  }
  const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(scan)}};
  const observer=new MutationObserver(records=>{

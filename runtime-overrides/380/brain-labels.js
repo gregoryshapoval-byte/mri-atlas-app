@@ -845,6 +845,12 @@ export class AnnotationLayer{
    ? {...p,name:arterialPointName(p,f)} : p,this.filters())),visible=distinctReviewPoints(visiblePoints(pts,f,v,w,h),this.selected);
   visible.push(...drawRegions(this.overlay,(a?.regions||[]).filter(r=>(r.lineMarker?this.markers:(this.names||this.data.masksInPoints)&&this.masks)&&this.active().has(r.filter)&&!this.hiddenStructures.has(r.structure)),f,v,w,h,this.selected));
   if(this.lastFrame!==f.annotation){this.lastFrame=f.annotation;this.labelPage=0;this.fieldSelection=null}
+  const pending=this.pendingPosition;
+  if(pending&&this.displayedSeries?.id===pending.series&&this.displayedIndex===pending.index){
+   this.labelPage=pending.page||0;
+   if(pending.field!=null)this.fieldSelection=this.fieldHits?.metadata?.[pending.field]??null;
+   this.pendingPosition=null;
+  }
   this.textMeasure??=document.createElement('canvas').getContext('2d');this.textMeasure.font='12px sans-serif';
   const layout=screenLayout(wristLabels(this,visible),w,h,this.labelPage,this.selected,t=>this.textMeasure.measureText(t).width);this.labelPage=layout.page;this.totalPages=layout.pages;
   const labelWidth=layout.labelWidth,font=12;

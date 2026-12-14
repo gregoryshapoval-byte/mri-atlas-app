@@ -5,7 +5,7 @@ const byId=new Map(catalog.map(e=>[e.id,e])),keys={favorites:'atlas-favorites-v1
 function read(kind){if(!persistent)return memory[kind];try{const v=JSON.parse(localStorage.getItem(keys[kind])||'[]');memory[kind]=Array.isArray(v)?[...new Set(v.filter(x=>typeof x==='string'&&byId.has(x)))]:[];}catch{persistent=false;}return memory[kind];}
 function write(kind,list){memory[kind]=list;try{localStorage.setItem(keys[kind],JSON.stringify(list));}catch{persistent=false;}window.dispatchEvent(new CustomEvent('atlas-personal-change'));}
 export function getItems(kind){return read(kind).map(id=>byId.get(id));}export function isFavorite(id){return read('favorites').includes(id);}export function storageAvailable(){return persistent;}
-export function toggleFavorite(id){if(!byId.has(id))return;const list=read('favorites');write('favorites',list.includes(id)?list.filter(x=>x!==id):[id,...list]);}export function clearRecent(){write('recent',[]);}
+export function toggleFavorite(id){if(!byId.has(id))return;const list=read('favorites');write('favorites',list.includes(id)?list.filter(x=>x!==id):[id,...list]);}export function clearRecent(){try{sessionStorage.removeItem('atlas-work-five-v1')}catch{}write('recent',[]);}
 // A viewer changes the frame and presentation parameters without changing the case.
 const positions='atlas-frame-v1:';
 const caseKeys=['case306','case338','urinaryCase','caseMyoma','caseAdeno','ovcase','labrum267','cuffCase','case','topic','postCase','case252','case270','testisCase','presacralCase','vagcase','floorCase'];

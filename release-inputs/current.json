@@ -1709,6 +1709,8 @@
     "clinical-console.js",
     "clinical-review.js",
     "frame-compare.js",
+    "anatomy-position.js",
+    "work-position.js",
     "case-console.js",
     "region-console.js",
     "bones-work.js",

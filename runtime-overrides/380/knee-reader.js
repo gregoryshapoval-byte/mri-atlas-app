@@ -74,7 +74,7 @@ export function installReader(library){
  };
  function open(c){
   dispose();current=c;
-  const title=node('h2',c.title);title.id='kTitle';
+  const title=node('h2',c.title);title.id='kTitle';title.dataset.id=c.id;
   const head=node('div');head.className='kHead';
   const back=action('‹ Назад',()=>{
    if(initial!==current){open(initial);return}

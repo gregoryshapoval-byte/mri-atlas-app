@@ -102,6 +102,7 @@ with h['serve']() as base,h['sync_playwright']() as pw:
   ids=p.locator('#caseSelect option').evaluate_all('os=>os.map(o=>o.value)')
   results=[]
   for key in ids:
+   if not p.locator('#caseSelect').is_visible():p.locator('.choice15:visible').first.click()
    p.select_option('#caseSelect',key)
    p.wait_for_selector('#realCase[data-case="'+key+'"] .hepNav')
    results.append(check('#realCase'))

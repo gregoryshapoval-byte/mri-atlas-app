@@ -46,9 +46,12 @@ try{
  for(const [width,height] of [[320,700],[393,820],[850,420]]){
   await page.setViewportSize({width,height});
   for(let i=0;i<5;i++){
+   if(await picker.isHidden())await page.locator('.choice15').click();
    await topic.selectOption(String(i));
    for(const id of await picker.locator('option').evaluateAll(nodes=>nodes.map(n=>n.value))){
+    if(await picker.isHidden())await page.locator('.choice15').click();
     await picker.selectOption(id);
+    await page.locator('.choice15[aria-expanded=false]').waitFor();
     const cue=await page.locator('#clinicalBrief summary').innerText();
     if(width===320)assert.ok(!seen.has(cue),id);
     seen.add(cue);
