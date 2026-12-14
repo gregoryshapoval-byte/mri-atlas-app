@@ -2,7 +2,7 @@ import {cases as sourceCases} from './meniscus266-data.js';
 import {frameNotes,caseLinks,selectCases} from './meniscus-revision.js';
 // PD FS first; preserve all original cases, labels and stable identifiers.
 const priority=f=>f.label.includes('PD FS')?0:1;
-const cases=sourceCases.map(c=>({...c,frames:[...c.frames].sort((a,b)=>priority(a)-priority(b))})).sort((a,b)=>Math.min(...a.frames.map(priority))-Math.min(...b.frames.map(priority)));
+const cases=sourceCases.map(clinicalMeniscus).map(c=>({...c,frames:[...c.frames].sort((a,b)=>priority(a)-priority(b))})).sort((a,b)=>Math.min(...a.frames.map(priority))-Math.min(...b.frames.map(priority)));
 const $=s=>document.querySelector(s),gallery=$('#gallery266');
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
 let visible=cases,frames=[],index=0,lastFocus;
@@ -56,7 +56,7 @@ function preview(id){
  document.getElementById('case266-'+id).querySelector('.frames266').before(modelBox);
 }
 // Normalized centre and magnification on the original, uncropped MRI panel.
-import {meniscus as focus} from './knee-profiles.js';
+import {meniscus as focus,clinicalMeniscus} from './knee-profiles.js';
 function applyFocus(figure,button,img,file){
  const profile=focus[file.replace(/\.jpg$/,'')];
  if(!profile)return;
@@ -129,7 +129,7 @@ for(const c of galleryCases){
  const section=make('article',null,'case266');section.id='case266-'+c.id;section.dataset.group266=c.group;if(c.source==='taneja2021')section.classList.add('case335');
  section.append(make('h3',c.title),make('p',c.context,'context266'));
  const grid=make('div',null,'frames266');
- for(const f of c.frames){const figure=make('figure'),button=make('button');figure.dataset.frameFile=f.file;button.type='button';button.className='image266';button.setAttribute('aria-label','Увеличить: '+c.title+' · '+f.label);const img=make('img');img.src=f.path||'meniscus266/'+f.file;img.alt=c.title+' · '+f.label;img.loading='lazy';button.append(img);button.onclick=()=>open(c.id,f.file,button);const caption=make('figcaption');caption.append(make('b',f.label),make('p',frameNotes[f.file]));figure.append(button,caption);applyFocus(figure,button,img,f.file);grid.append(figure);}
+ for(const f of c.frames){const figure=make('figure'),button=make('button');figure.dataset.frameFile=f.file;button.type='button';button.className='image266';button.setAttribute('aria-label','Увеличить: '+c.title+' · '+f.label);const img=make('img');img.src=f.path||'meniscus266/'+f.file;img.alt=c.title+' · '+f.label;img.loading='lazy';button.append(img);button.onclick=()=>open(c.id,f.file,button);const caption=make('figcaption');caption.append(make('b',f.label),make('p',f.note||frameNotes[f.file]));figure.append(button,caption);applyFocus(figure,button,img,f.file);grid.append(figure);}
  const signs=make('div',null,'signs266');for(const [label,value]of [['Искать',c.sign],['Ловушка',c.trap]]){const p=make('p');p.append(make('b',label+': '),document.createTextNode(value));signs.append(p);}
  const source=make('small',c.credit||((c.source==='ssr'?'Nguyen et al., 2026 · SSR':'Bolog, Andreisek, 2016')+' · CC BY 4.0'),'credit266');
  const actions=make('div',null,'caseActions266');
@@ -213,7 +213,7 @@ for (const button of document.querySelectorAll('[data-ramp-zoom], [data-meniscus
  };
 }
 
-const originals=$('#originals266');for(const c of galleryCases){const p=make('p'),a=make('a',c.title+' · оригинальный рисунок');a.href=c.originalPath||'meniscus266/'+c.original;p.append(a);originals.append(p);}
+const originals=$('#originals266');for(const c of galleryCases){const p=make('p'),a=make('a',c.title+(c.id==='zip-lateral'?' · публикация':' · оригинальный рисунок'));a.href=c.originalPath||'meniscus266/'+c.original;p.append(a);originals.append(p);}
 if (archivedRampCase || target === 'ramp') state.group = 'ramp';
 filter();
 if (location.hash === '#rampClassification335' || target === 'ramp' || target === 'ramp-15t') openRamp();

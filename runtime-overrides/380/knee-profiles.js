@@ -68,6 +68,7 @@ export const subchondral=[
  ['on-pd2025',[[100,.34,.57,1.89],[100,.32,.57,1.92],[100,.32,.55,1.81],[100,.34,.54,1.83]]]
 ];
 export const meniscus={
+ 'zip-sag-a.webp':[.645,.56,3.15],'zip-sag-b.webp':[.708,.55,3.05],'zip-ax-c.webp':[.624,.63,2.4],
  'ssr-fig5-a':[.73,.46,1.48],'ssr-fig5-b':[.76,.49,1.56],'ssr-fig5-c':[.34,.69,1.46],
  'fig3-a':[.62,.56,1.91],'fig3-b':[.26,.69,1.72],
  'fig5-a':[.66,.56,2.01],'fig5-b':[.69,.55,2.1],'fig5-c':[.69,.52,1.93],
@@ -92,3 +93,16 @@ export const meniscus={
  'fig19-a':[.5,.57,1.55],'fig19-b':[.65,.53,1.5],
  'fig20-a':[.64,.57,1.5],'fig20-b':[.63,.53,1.6],'fig20-c':[.65,.63,1.55]
 };
+
+// Same study in the quick reader and the full meniscus gallery.
+export function clinicalMeniscus(c){
+ if(c.id!=='zip-lateral')return c;
+ const frames=[
+  ['zip-sag-a','A · Сагиттальная T2 FS','Чёрная стрелка указывает на жидкостную щель у прикрепления связки Врисберга.'],
+  ['zip-sag-b','B · Сагиттальная T2 FS','На соседнем срезе проследите продолжение щели в заднем роге.'],
+  ['zip-ax-c','C · Аксиальная T2 FS','Сопоставьте ход дефекта заднего рога под чёрной стрелкой с обоими сагиттальными срезами.']
+ ].map(([name,label,note])=>({file:name+'.webp',path:'knee-zip/'+name+'.webp',label,note}));
+ return {...c,frames,source:'vanhoenacker2016',original:'14A–C',originalPath:'https://doi.org/10.5334/jbr-btr.1206',
+  credit:'Vanhoenacker, De Vos, Van Dyck · 2016 · рис. 14A–C · CC BY 4.0 · панели разделены',
+  context:'Один случай. A и B — соседние сагиттальные срезы, C — аксиальный срез того же колена.'};
+}

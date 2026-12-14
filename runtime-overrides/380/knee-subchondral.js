@@ -19,6 +19,7 @@ function diagram(type){
  <path d="M14 59H326" stroke="#16202d" stroke-width="7"/>${shape}
  <g fill="#e2eff7" font-size="13"><text x="15" y="22">Хрящ</text><text x="221" y="22">Пластинка</text><path d="M289 25L303 58" stroke="white"/><text x="15" y="176">${title}</text></g></svg>`;
 }
+if(document.querySelector('#ligGuide')){
 const quick=document.createElement('nav');
 quick.className='related';
 quick.setAttribute('aria-label','Сравнение субхондральных изменений');
@@ -28,8 +29,10 @@ for(const [id,title] of [['sifk','Линия'],['sif-on','Зона и колла
  quick.append(a);
 }
 document.querySelector('#ligGuide').before(quick);
+}
 const measure='<details><summary>Как измерить тёмную зону</summary><p>На исходной T2 измерьте максимальную толщину низкосигнального участка перпендикулярно поверхности, длину вдоль неё. Исключите хрящ, пластинку, отдельную линию перелома и весь светлый отёк.</p><p>Толщина более 4 мм или длина более 14 мм связаны с худшим прогнозом. При толщине 2–4 мм прогноз по толщине неопределённый. Это прогностические ориентиры для T2. По одной PD FS не устанавливайте некроз по числу миллиметров.</p></details>';
-guide(data,325,entries,c=>{
+export const cardDiagram=c=>findings[c.id] && diagram(findings[c.id][0]);
+if(document.querySelector('#ligGuide'))guide(data,325,entries,c=>{
  const [key,diff,conclusion]=findings[c.id];
  const fracture=key==='line'||key==='zone';
  return {normal:'Ровный костный контур. Под тонкой тёмной пластинкой прослеживается обычная структура костного мозга.',

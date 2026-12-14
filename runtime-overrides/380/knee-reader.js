@@ -1,4 +1,5 @@
 import {rememberCase,favoriteButton} from './personal252.js';
+import {attachmentCard} from './knee-attachments.js';
 import {photo} from './knee-ligament-guide.js';
 import * as findings from './knee-findings.js';
 
@@ -97,13 +98,15 @@ export function installReader(library){
   const more=node('div');more.className='kMore';
   const peer=byId.get(c.peer||related.get(c.id));
   if(peer)more.append(action((c.peer?'Сравнить · ':'По теме · ')+peer.title,()=>open(peer)));
-  const source=node('a','Полный раздел и схемы');source.href=c.route;more.append(source);
+  const source=node('a','Открыть исходный раздел');source.href=c.route;more.append(source);
   const entry=rememberCase('knee-navigator.html#case='+c.id);
   const frameKey='knee-frame:'+c.id;
   if(!index.has(c.id))try{
    const i=Number(sessionStorage.getItem(frameKey));
    if(Number.isInteger(i)&&i>=0&&i<c.frames.length)index.set(c.id,i);
   }catch{}
+  const review=node('details');review.className='kReview';
+  review.append(node('summary','Полный разбор'));
   if(c.frames.length){
    const panel=node('button'),crop=node('span'),img=node('img'),tools=node('div'),label=node('span'),note=node('p'),credit=node('small');
    panel.className='kPhoto';panel.setAttribute('aria-label','Переключить масштаб');
@@ -128,9 +131,19 @@ export function installReader(library){
     prev.setAttribute('aria-label','Предыдущий кадр');next.setAttribute('aria-label','Следующий кадр');
     tools.append(prev,label,next,fit);
    }else tools.append(label,fit);
-   main.append(panel,tools,more,note,credit);draw(0);
-  }else main.append(node('p','Только ориентиры. Для этого примера нет МР-кадра.'),more);
-  if(entry)main.append(favoriteButton(entry));
+   main.append(panel,tools);
+   if(c.zone==='meniscus' && /^(zip-lateral|ramp|ramp-type[12345][ab]?)$/.test(c.key)){
+    main.append(attachmentCard(c.key,review));
+   }else if(c.diagram){
+    const plate=node('div');plate.className='kPlate';plate.innerHTML=c.diagram;
+    main.append(plate);
+   }
+   review.append(note,credit);draw(0);
+  }else main.append(node('p','Только ориентиры. Для этого примера нет МР-кадра.'));
+  if(c.supplement)review.insertAdjacentHTML('beforeend',c.supplement);
+  review.append(more);
+  if(entry)review.append(favoriteButton(entry));
+  main.append(review);
   body.append(main,detail);dlg.replaceChildren(head,tabs,body);
   const show=mode=>{
    main.hidden=mode>0;detail.hidden=!mode;detail.replaceChildren();

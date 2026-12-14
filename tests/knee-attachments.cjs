@@ -32,7 +32,7 @@ await page.route('**/*', async route => {
 const go = path => page.goto(web + path);
  for(const width of [320,390]){
  await page.setViewportSize({width,height:800});
- for(const [id,n] of [['rampClassification335',6],['zipKnee',4]]){
+ for(const [id,n] of [['rampClassification335',6],['zipKnee',2]]){
  await go('knee.html#'+id);
  const root=page.locator('#'+id),pair=root.locator('.ka-pair');
  await pair.waitFor();
@@ -84,6 +84,6 @@ const go = path => page.goto(web + path);
  assert.equal(await root.locator('.ka-example').inputValue(),'5');
  }
  }
- assert.deepEqual(errors,[]);console.log('PASS 10 paired views, six plates, landmarks, zoom and return at 320/390');
+ assert.deepEqual(errors,[]);console.log('PASS 8 paired views, six plates, landmarks, zoom and return at 320/390');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

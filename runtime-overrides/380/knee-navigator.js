@@ -21,15 +21,37 @@ import {examples as patella} from './knee-patella-guide.js';
 const $=id=>document.getElementById(id);
 function el(tag,text){const node=document.createElement(tag);node.textContent=text;return node}
 const zones={meniscus:'Мениски',cruciate:'Крестообразные связки',collateral:'Коллатеральные связки и углы',motion:'Сухожилия и надколенник',cartilage:'Хрящ',subchondral:'Субхондральная кость',spaces:'Сумки и кисты',inflammation:'Синовия и артриты',nerves:'Нервы и сосуды',focal:'Костные очаги',post:'После операций'};
+import {cardDiagram as cruciatePlate} from './knee-cruciate-guide.js';
+import {cardDiagram as collateralPlate} from './knee-collateral-guide.js';
+import {cardDiagram as cartilagePlate} from './knee-cartilage-guide.js';
+import {cardDiagram as bonePlate} from './knee-subchondral.js';
+const diagrams={cruciate:cruciatePlate,collateral:collateralPlate,cartilage:cartilagePlate,subchondral:bonePlate};
+// Explicit cross-references only. Text links stay in the review.
+const extraDiagrams={
+ 'inflammation-2':spaces[0][3],
+ 'spaces-4':'<small>Для сравнения с заворотом · киста Бейкера</small><br>'+spaces[0][3],
+ 'focal-6':cartilagePlate({id:'osteochondral'}),
+ 'post-flap':'<small>Исходное повреждение до лечения</small><br>'+cartilagePlate({id:'delamination'}),
+ 'meniscus-flipped-posterior-horn':`<small>Сагиттальная схема · смещение заднего рога кпереди</small>
+ <svg role="img" aria-label="Два треугольника спереди, заднее положение показано пунктиром" viewBox="0 0 340 166">
+ <path fill="#425e70" d="M92 12H248Q246 89 170 89T92 12M46 123H294L278 156H62Z"/>
+ <path fill="#87ead6" d="M50 81L111 117H50Z"/>
+ <path fill="#ffb479" d="M60 74L115 108V74Z"/>
+ <path d="M288 81L227 117H288Z" fill="none" stroke="#ffb479" stroke-dasharray="4 3" stroke-width="2"/>
+ <path d="M259 78Q194 14 121 63L131 49M121 63L140 64" fill="none" stroke="#ffb479" stroke-width="3"/>
+ <g font-size="14" fill="#fff"><text x="12" y="30">Спереди</text><text x="270" y="30">Сзади</text><text x="80" y="145">Оранжевый — фрагмент</text></g></svg>`
+};
 const library=[];
-function add(zone,key,title,route,frames,sign,trap,report,conclusion){
- library.push({zone,key,id:zone+'-'+key,title,route,frames:frames.filter(f=>f.file),sign,trap,report,conclusion});
+function add(zone,key,title,route,frames,sign,trap,report,conclusion,diagram){
+ const id=zone+'-'+key;
+ library.push({diagram:extraDiagrams[id]||diagram,supplement:extraDiagrams[id]&&diagram,zone,key,id,title,route,frames:frames.filter(f=>f.file),sign,trap,report,conclusion});
 }
-for(const c of menisci.filter(c=>c.group!=='postop')){
+for(const c of menisci.map(profiles.clinicalMeniscus).filter(c=>c.group!=='postop')){
  const frames=c.frames.map(f=>({...f,file:f.path||'meniscus266/'+f.file,zoom:profiles.meniscus[f.file.replace(/\.jpg$/,'')],source:c.credit||c.source+' · '+c.original}));
  const reportID=c.id.startsWith('ramp')?5:c.id==='posterior-root-three-planes'?3:caseLinks[c.id]?.[2];
  const report=meniscusGuide.reports[reportID]?.[1];
- add('meniscus',c.id,c.title,'knee.html?meniscus266='+c.id,frames,c.sign,c.trap,report);
+ const plate=caseLinks[c.id]?.[1];
+ add('meniscus',c.id,c.title,'knee.html?meniscus266='+c.id,frames,c.sign,c.trap,report,undefined,plate&&'<img alt="Схема мениска" src="meniscus/'+plate+'.svg">');
 }
 for(const [zone,data,url] of [
  ['cruciate',cruciate,'cruciate-ligaments.html?case323='],['collateral',collateral,'collateral-ligaments.html?case324='],
@@ -46,17 +68,17 @@ for(const [zone,data,url] of [
    return {...f,source:src?.name||f.source,sourceUrl:src?.url,zoom:focus.get(c.id)?.[i]?.slice(1)};
   });
   const [report,conclusion]=data.reports[c.report]?.[1]?.split(/Заключение[:.]\s*/)||[];
-  add(zone,c.id,c.title,url+c.id,frames,c.sign,c.trap,report,conclusion);
+  add(zone,c.id,c.title,url+c.id,frames,c.sign,c.trap,report,conclusion,diagrams[zone](c));
  }
 }
-for(const [i,c] of [...tissues,...patella].entries())add('motion',i,c.title,i<tissues.length?'knee-tissues.html?kneePick='+i:'patella-atlas.html?kneePick='+(i-tissues.length),[c],c.diff,c.tip,c.report,c.conclusion);
+for(const [i,c] of [...tissues,...patella].entries())add('motion',i,c.title,i<tissues.length?'knee-tissues.html?kneePick='+i:'patella-atlas.html?kneePick='+(i-tissues.length),[c],c.diff,c.tip,c.report,c.conclusion,c.diagram);
 for(const [zone,items,url] of [
  ['spaces',spaces,'knee-bursae.html'],['inflammation',inflammation,'knee-arthritis.html'],
  ['nerves',nerves,'knee-nerves.html'],['focal',focal,'bone-lesions.html?from=knee'],['post',topics,'acl-postop.html']
 ]){
- for(const [key,[title,frames,, ,sign,trap,report,conclusion]] of Object.entries(items)){
+ for(const [key,[title,frames,,diagram,sign,trap,report,conclusion]] of Object.entries(items)){
   const route=zone==='nerves'?url+'?nerve='+key:zone==='post'?url+'?topic='+key:zone==='spaces'&&frames[0].space?url+'?space='+frames[0].space:url+(url.includes('?')?'&':'?')+'kneePick='+key;
-  add(zone,key,title,route,frames,sign,trap,report,conclusion);
+  add(zone,key,title,route,frames,sign,trap,report,conclusion,diagram);
  }
 }
 for(const c of library)Object.assign(c,caseDetails(c));

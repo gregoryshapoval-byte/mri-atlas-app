@@ -40,6 +40,7 @@ const zip = page.locator('#zipKnee');
 for (const width of [320, 393, 852]) {
   await page.setViewportSize({width, height: 800});
   await open('region.html?area=knee');
+  await page.locator('.kQuick+details').evaluate(node=>node.open=true);
   await page.getByRole('link', {name:'ZIP-повреждение латерального мениска'}).click();
   await page.locator('#zipKnee[open]').waitFor();
   assert.equal(await zip.locator('dl dt').count(), 5);
@@ -50,7 +51,7 @@ for (const width of [320, 393, 852]) {
     await img.evaluate(image => image.decode());
   }
   assert.equal(await zip.locator('.zip-close-pair img').nth(0).getAttribute('src'), 'knee-zip/normal-yoo14.webp');
-  assert.equal(await zip.locator('.zip-close-pair img').nth(1).getAttribute('src'), 'knee-zip/tear-bordalo-sag.webp');
+  assert.equal(await zip.locator('.zip-close-pair img').nth(1).getAttribute('src'), 'knee-zip/zip-sag-a.webp');
   const slider = zip.getByRole('slider', {name:'Кадр сагиттальной PD нормы'});
   await zip.locator('#zipNormalFrame').getByText('64 · 54–67').waitFor();
   await zip.locator('.zip-normal-frame img').evaluate(image => image.decode());
@@ -104,6 +105,7 @@ for (const route of routes) {
 
 await open('knee.html?meniscus266=zip-lateral#case266-zip-lateral');
 await page.locator('#case266-zip-lateral:visible').waitFor();
+assert.deepEqual(await page.locator('#case266-zip-lateral figure img').evaluateAll(imgs=>imgs.map(im=>im.getAttribute('src'))),['knee-zip/zip-sag-a.webp','knee-zip/zip-sag-b.webp','knee-zip/zip-ax-c.webp']);
 await page.getByRole('link',{name:'Норма и варианты ZIP →'}).click();
 await page.locator('#zipKnee[open]').waitFor();
 await open('index.html');

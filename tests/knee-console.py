@@ -37,12 +37,18 @@ with helpers['serve']() as url,helpers['sync_playwright']() as pw:
  assert not result['bad'] and result['ids']>=132 and result['frames']>=243
  for w,h in [(320,640),(393,820),(852,393)]:
   p.set_viewport_size(dict(width=w,height=h))
+  # Start each viewport independently after testing frame restoration.
+  p.evaluate("Object.keys(sessionStorage).filter(k=>k.startsWith('knee-frame:')).forEach(k=>sessionStorage.removeItem(k))")
+  p.reload()
   result=p.evaluate("""async()=>{
    const $=s=>document.querySelector(s),bad=[],low=[];
    for(const c of testLibrary){
     history.replaceState(null,'','#case='+c.id);dispatchEvent(new HashChangeEvent('hashchange'));
     if(!$('.kMore button')||$('#kTitle').textContent!==c.title||$('#kReader').scrollWidth>$('#kReader').clientWidth+1)bad.push(c.id);
     const photo=$('.kPhoto');
+    if(!$('.kReview:not([open])')||!$('.kReview>summary'))bad.push(c.id+' review');
+    if(photo&&!$('.kTools + :is(.ka-atlas,.kPlate) :is(svg,img)'))bad.push(c.id+' diagram');
+    for(const img of document.querySelectorAll('.kPlate img'))await img.decode();
     if(photo){
      const y=photo.getBoundingClientRect().top;
      if(y>=innerHeight-100)low.push([c.id,Math.round(y)]);
@@ -75,6 +81,7 @@ with helpers['serve']() as url,helpers['sync_playwright']() as pw:
   p.wait_for_selector('#kReader[open]')
   p.click('[aria-label="Следующий кадр"]')
   frame=p.get_attribute('.kPhoto img','src')
+  p.click('.kReview > summary')
   p.click('.kMore button')
   assert 'SIF-ON' in p.inner_text('#kTitle')
   p.click('.kHead button')

@@ -19,7 +19,8 @@ function bundles(acl){
  <p><b style="color:${teal}">${a}</b> · на бедре спереди ближе к краю хряща, на голени кпереди от межпучкового гребня.</p>
  <p><b style="color:${gold}">${b}</b> · на бедре сзади, ближе к крыше вырезки, на голени позади гребня.</p>`);
 }
-guide(data,323,entries,c=>{
+export const cardDiagram=c=>bundles(c.group==='acl');
+if(document.querySelector('#ligGuide'))guide(data,323,entries,c=>{
  const acl=c.group==='acl';
  return {
   model:c.group,view:acl?'oblique':'back',name:acl?'Передняя крестообразная':'Задняя крестообразная',

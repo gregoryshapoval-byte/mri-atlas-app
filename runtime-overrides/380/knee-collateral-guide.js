@@ -32,7 +32,8 @@ const lateralKey=`<p><b style="color:${mint}">Малоберцовая колл�
 <p><b style="color:${gold}">Подколенная мышца.</b> Сухожилие от борозды латерального мыщелка бедра через подколенную щель переходит в мышцу на задней поверхности большеберцовой кости.</p>
 <p><b style="color:${blue}">Подколенно-малоберцовая связка.</b> От мышечно-сухожильного перехода подколенной мышцы к шиловидному отростку малоберцовой кости. Рядом с головкой ищите <b style="color:${pink}">сухожилие двуглавой мышцы бедра</b>.</p>
 <p><b style="color:#dac2ff">Переднелатеральная связка.</b> От области латерального надмыщелка бедра глубже подвздошно-большеберцового тракта к большеберцовой кости между бугорком Жерди и головкой малоберцовой кости. Есть связь с латеральным мениском. Пунктир показывает ожидаемый ход. Отдельного примера её разрыва нет.</p>`;
-guide(data,324,entries,c=>{
+export const cardDiagram=c=>c.group==='mcl'?inner+medialKey:outer+lateralKey;
+if(document.querySelector('#ligGuide'))guide(data,324,entries,c=>{
  const medial=c.group==='mcl';
  const model=['mcl-edema','mcl-partial','mcl-full','mcl-both','stener','entrapment'].includes(c.id)?'mcl':c.group==='lcl'?'lcl':null;
  return {
