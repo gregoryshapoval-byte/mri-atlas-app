@@ -1,7 +1,25 @@
 // Reference images have their own coordinate system. Never draw on a published case.
 
 const page=location.pathname.split('/').pop().replace(/\.html$/,'');
+const carpus=[1146,1148,1149,1106,1126,1151,1153,1154,1155];
 const topics={
+ 'shoulder-arthritis':[1060,1078,1618],'shoulder-hill-sachs':[1078,1060,1618],
+ 'shoulder-nerves':[7317,7364,1050,1064], 'wrist-nerve-atlas':[7334,7343,1155],
+ 'knee-tissues':[1257,1291,1315,1286], 'knee-nerves':[7450,7461,7424,1315],
+ 'biceps-elbow':[9310,1112,1107], 'prostate-adt':[9661,9662,9659,9658],
+ 'prostate-comparisons':[9661,9662,9659,9658], 'dural-av-fistula':[5620,4995,5002,5009],
+ 'pelvis-stress':[957,1193,1185,1260], 'foot-stress':[1382,9833,9834,9821,1355],
+ 'morton-neuroma':[1383,9833,9834,9821],
+ cuff:[9316,9319,1081,1078,1050], 'biceps-tendon':[1083,1082,1081,1078],
+ 'shoulder-labrum':[1618,1060,1078], 'shoulder-instability':[1060,1078,1618],
+ 'shoulder-stage7':[1600,1050,1065,1064,1604,1605,1601],
+ 'shoulder-stage8':[1060,1078,1618], 'shoulder-stage9':[9316,1050,1078,1060],
+ 'wrist-clinical':[1106,1126,1148,1149], 'wrist-druj':[1106,1126],
+ 'wrist-bone-atlas':carpus,'wrist-arthritis-atlas':carpus,'wrist-cartilage-atlas':carpus,
+ 'wrist-interosseous':[1146,1148,1149], 'wrist-tendon-atlas':[1106,1126,1155],
+ 'wrist-mass-atlas':[1106,1126,1146,1148,7334,7343],
+ 'knee-navigator':[], 'knee-arthritis':[1257,1291,1286], 'knee-bursae':[1286,1291,1257],
+ 'acl-postop':[1712,1713,1257,1291],'patellofemoral':[1286,1257],
  'optic-pathway':[7024,6340,6342], 'orbit-globe':[865812,865811,7024,865810],
  'orbit-lacrimal':[865830,865831,865832], 'orbit-apex':[7024,5009,865810],
  'orbit-muscles':[5014,5015,5016,5017,5018,5019,7024],
@@ -34,6 +52,10 @@ const bone=page.startsWith('bone-');
 const enabled=topics[page]||foot.includes(page)||page==='elbow-clinical'||bone;
 const compact=t=>t.toLowerCase().replace(/ё/g,'е').replace(/[\s.·]/g,'');
 const aliases={
+ 1106:['Лучевая'],1126:['Локтевая'],1146:['Ладьевидная'],1148:['Полулунная','Пл'],1149:['Трёхгранная','Тр'],
+ 1151:['Трапеция'],1153:['Трапециев.'],1154:['Головчатая'],1155:['Крючковид.'],
+ 1060:['Гленоид'],1078:['Головка'],1065:['Дистальная ключица'],1600:['АКС'],
+ 1604:['Трапециевидная'],1605:['Коническая'],9316:['Надостное'],1712:['ПКС'],1713:['ЗКС'],
  7024:['Зрительные нервы','Жёлтый — зрительный нерв'],6340:['Хиазма'],6342:['Тракты / ЛКТ'],
  865810:['Глаз'],5009:['Кавернозный синус'],865830:['Железы — верхнелатерально'],
  9661:['PZ'],9662:['TZ'],9659:['CZ'],9658:['AFS'],3370:['Пузырь'],2822:['ПК'],
@@ -43,12 +65,24 @@ const aliases={
  9830:['Передняя таранно-малоберцовая связка'],9831:['Задняя таранно-малоберцовая связка'],
  9828:['Пяточно-малоберцовая связка']
 };
-const labels={9658:'Передняя строма',9717:'Простатическая уретра',9737:'Губчатая уретра',3609:'Семенной пузырёк',
+const labels={9833:'II плюсневая кость',9834:'III плюсневая кость',9821:'IV плюсневая кость',9658:'Передняя строма',9717:'Простатическая уретра',9737:'Губчатая уретра',3609:'Семенной пузырёк',
  2135:'Наружный сфинктер',2848:'Внутренний сфинктер',2124:'Леватор',9249:'Лобково-прямокишечная мышца',
  980:'Копчик',8315:'Переходная зона',3480:'Миометрий',3482:'Эндометрий',3401:'Уретра',
  7024:'Зрительный нерв',6340:'Хиазма',4370:'ПМА',4395:'СМА',4431:'ЗМА',6348:'III желудочек',6099:'IV желудочек'};
 
 function context(node){
+ const extra={'biceps-elbow':'elbow-mri','dural-av-fistula':'brain','pelvis-stress':'hip-mri','foot-stress':'foot-mri','morton-neuroma':'foot-mri'};
+ if(extra[page])return [extra[page],topics[page]];
+ if(page.startsWith('wrist-'))return ['wrist-mri',topics[page]];
+ if(page.startsWith('shoulder-')||page==='cuff'||page==='biceps-tendon')return ['shoulder-mri',topics[page]];
+ if(page==='knee-navigator'){
+  if(!node.matches('.kPlate'))return []; // RAMP and ZIP own their series-specific marks.
+  const zone=node.closest('#kReader')?.querySelector('#kTitle')?.dataset.id?.split('-')[0];
+  const ids={meniscus:[1708,1703,1706,1707],cruciate:[1712,1713,1257,1291],collateral:[1257,1291,1315],
+   cartilage:[1286,1257,1291],subchondral:[1277,1280,1291],motion:[1257,1291,1286]}[zone];
+  return ids?['knee-mri',ids]:[];
+ }
+ if(page.startsWith('knee-')||page==='acl-postop'||page==='patellofemoral')return ['knee-mri',topics[page]];
  if(bone){
   const key=page.slice(5)+'/'+location.hash.slice(1).split('/')[0];
   const frame=document.getElementById('frame')?.value||'';
@@ -159,6 +193,14 @@ async function diagramLayer(img,db,ids,select,inks,report){
  const ro=new ResizeObserver(fit);ro.observe(img);ro.observe(source);fit();
  report({layer,targets,remove(){ro.disconnect();layer.remove();source.style.position=saved;source.style.overflow=overflow}});
 }
+const native={2848:'#49e0cf',2135:'#f28bcb',2124:'#cf9bff',9661:'#71b9ed',9662:'#e8b979',9659:'#b79be5',9658:'#a4b1bf',7024:'#ffe258'};
+// Preserve each structure's colour across cases, even when the button order changes.
+const fixed={7317:'#ffe258',7364:'#ffc677',7450:'#ffe258',7461:'#ffdf77',7424:'#ffd693',7354:'#ffe258',
+ 7334:'#ffe258',7343:'#ffdf77',1106:'#69e3cb',1126:'#ffc677',1146:'#bfadff',1148:'#88caff',1149:'#ffa3ce',
+ 1151:'#bef594',1153:'#f4ac81',1154:'#80eeee',1155:'#d9b8ff',1060:'#69e3cb',1078:'#ffc677',1618:'#bfadff',
+ 9316:'#88caff',9319:'#ffa3ce',1081:'#bef594',1050:'#f4ac81',1082:'#80eeee',1083:'#d9b8ff',
+ 1257:'#69e3cb',1291:'#ffc677',1286:'#bfadff',1712:'#88caff',1713:'#ffa3ce',1315:'#bef594',
+ 3370:'#88caff',2822:'#ffc677',3458:'#ffa3ce',3466:'#bfadff',3492:'#69e3cb'};
 function create(node,atlas,db,ids){
  const host=el('atlas-structures'),root=host.attachShadow({mode:'open'});
  const row=el('div'),panel=el('section'),ct=atlas==='abdomen-ct';
@@ -166,6 +208,15 @@ function create(node,atlas,db,ids){
  root.append(el('style',style),el('small',ct?'Анатомия по теме · КТ с метками ↔':'Анатомия по теме · МР-срезы с метками ↔'),row,panel);
  const original=new Map(),bindings=new Map(),buttons=new Map(),inks=new Map();
  let active,plane=0,full=false,external,disposed=false;
+ const positions=new Map();
+ const frameOnly=node.localName==='atlas-ab';
+ const back=button(frameOnly?'К снимку ↑':'К схеме ↑',()=>{
+  const dest=[...bindings].find(([t,id])=>id===active&&t.getClientRects().length)?.[0]||
+    (external?.targets.some(([,id])=>id===active)?external.layer:node);
+  dest.scrollIntoView({block:'center',inline:'nearest'});
+  dest.animate([{opacity:.35},{opacity:1}],{duration:450});
+ });
+ back.title=back.textContent;
  function outline(){
   for(const [shape,id] of external?.targets||[])shape.setAttribute('stroke-opacity',id===active?'.85':'0');
  }
@@ -183,8 +234,10 @@ function create(node,atlas,db,ids){
   }
   outline();panel.hidden=!active;panel.replaceChildren();
   if(!active)return;
-  const [name,approx,views]=db[active];
-  const [,title,n,src,w,h,points]=views[plane],ink=inks.get(active);
+  positions.set(active,{plane,full});
+  const [rawName,approx,views]=db[active];
+  const name=[9833,9834,9821].includes(active)?labels[active]:rawName;
+  const [series,title,n,src,w,h,points]=views[plane],ink=inks.get(active);
   panel.style.setProperty('--ink',ink);
   const titleLine=el('b',name),note=el('small',(ct?'КТ':'МРТ')+' · '+title+' · срез '+n+(approx?' · ≈ область поиска':' · метка атласа'));
   const box=el('div'),nav=el('nav');
@@ -198,30 +251,31 @@ function create(node,atlas,db,ids){
      '<circle cx="'+x+'" cy="'+y+'" r="11" stroke="#071423" stroke-width="5" fill="none"/><circle cx="'+x+'" cy="'+y+'" r="11" fill="none" stroke="'+ink+'" stroke-width="3" stroke-dasharray="'+(approx?'5 3':'none')+'"/>').join('')+'</svg>';
   const svg=box.firstChild;
   svg.querySelector('image').setAttribute('href',src);
-  svg.onclick=()=>{
-   const dest=[...bindings].find(([,id])=>id===active)?.[0]||(external?.targets.some(([,id])=>id===active)?external.layer:buttons.get(active));
-   dest.scrollIntoView({block:'center',inline:'nearest'});
-   dest.animate([{opacity:.25},{opacity:1}],{duration:500});
-  };
+  // Flip both raster and coordinates about the current crop, like source-mri-viewer.
+  if(atlas==='wrist-mri'&&/^(668|669)-/.test(series))svg.style.transform='scaleY(-1)';
+  if(frameOnly)svg.setAttribute('aria-label','Вернуться к снимку');
+  svg.onclick=back.onclick;
   svg.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();svg.onclick()}};
   if(views.length>1)views.forEach(([,t],i)=>{
    const short=/сагит/i.test(t)?'Саг.':/корон|фронт/i.test(t)?'Кор.':/акси|попер/i.test(t)?'Акс.':String(i+1);
    const b=button(short,()=>{plane=i;paint()});b.setAttribute('aria-pressed',String(i===plane));b.title=t;nav.append(b);
   });
-  nav.append(button(full?'Прицельно':'Весь срез',()=>{full=!full;paint()}),button('Скрыть',()=>select(null)));
+  nav.append(button(full?'Прицельно':'Весь срез',()=>{full=!full;paint()}),back,button('Скрыть',()=>select(null)));
   panel.append(titleLine,el('br'),note,box,nav);
  }
  function select(id){
-  active=id===active?null:id;plane=0;full=false;paint();
+  active=id===active?null:id;
+  plane=positions.get(active)?.plane??0;full=positions.get(active)?.full??false;paint();
   if(active){
    buttons.get(id).scrollIntoView({block:'nearest',inline:'nearest'});
    if(panel.getBoundingClientRect().bottom>innerHeight)host.scrollIntoView({block:'center'});
   }
  }
  for(const [i,id] of ids.entries()){
-  const name=db[id][0];
-  const native={2848:'#49e0cf',2135:'#f28bcb',2124:'#cf9bff',9661:'#71b9ed',9662:'#e8b979',9659:'#b79be5',9658:'#a4b1bf',7024:'#ffe258'};
-  const ink=native[id]||colors[i%colors.length];
+  const name=[9833,9834,9821].includes(id)?labels[id]:db[id][0];
+  const used=new Set([...inks.values()]);
+  const reserved=new Set(ids.map(k=>native[k]||fixed[k]));
+  const ink=native[id]||fixed[id]||colors.find(c=>!used.has(c)&&!reserved.has(c))||colors[i%colors.length];
   const b=button(labels[id]||db[id][3]||name,()=>select(id));
   b.title=name;b.dataset.id=id;b.style.setProperty('--ink',ink);
   inks.set(id,ink);buttons.set(id,b);row.append(b);
@@ -258,7 +312,12 @@ let index,loading;
 const mounted=new Map();
 export function linkStructures(plates,rescan){
  if(!enabled)return;
- const visible=new Set(plates);
+ const visible=new Set(plates.filter(n=>!n.closest('details:not([open])')));
+ // Older galleries have no diagram. Offer one regional rail at the first visible frame.
+ if(!visible.size&&topics[page]?.length){
+  const first=[...document.querySelectorAll('atlas-ab')].find(row=>row.offsetHeight&&row.pairPlate);
+  if(first)visible.add(first);
+ }
  for(const [node,host] of mounted)if(!visible.has(node)||!host.isConnected){host.dispose();mounted.delete(node)}
  for(const node of visible){
   if(!node?.isConnected)continue;
