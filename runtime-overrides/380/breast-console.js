@@ -141,6 +141,10 @@ for(const id of Object.keys(views)){
  if(!quiz){
   const peer=cases[c.peer],compare=el('div','','bCompare');
   compare.append(link((c.page==='staging'?'По теме · ':'Сравнить · ')+peer.title,peer.url),el('small','Другой пример · '+peer.sign));
+  if(id==='adenosis'||id==='fibroadenoma'||id==='invasive-mass'){
+   const training=id==='adenosis'?link('Как читать цветовую карту','breast-station.html#map'):link('Сопоставить ДВИ и ИКД',id==='fibroadenoma'?'breast-station.html?example=2#dwi':'breast-station.html#dwi');
+   training.style.gridColumn='1/-1';compare.append(training);
+  }
   tools.after(compare);
   const review=card.querySelector(".case-review");
   if(review){review.id||=id+"-review";compare.append(link("Разбор","#"+review.id))}

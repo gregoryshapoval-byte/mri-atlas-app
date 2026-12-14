@@ -47,8 +47,8 @@ try {
   await page.setViewportSize({width,height:800});
   await open('region.html?area=breast');
   const menu = await page.locator('a[href^="breast-"]').evaluateAll(anchors=>anchors.map(a=>a.getAttribute('href')));
-  assert.equal(new Set(menu).size,9);
-  assert.equal(menu[0],'breast-real.html');
+  assert.equal(new Set(menu).size,10);
+  assert.deepEqual(menu.slice(0,2),['breast-station.html','breast-real.html']);
   for (const name of ['mri','bpe',...Object.keys(cases)]) {
    const path = 'breast-' + name + '.html';
    await open(path);

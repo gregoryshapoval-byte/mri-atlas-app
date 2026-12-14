@@ -61,6 +61,10 @@ export function breastHome(host){
  const box=document.createElement('section'), row=document.createElement('div'), out=document.createElement('div');
  box.id='breastHome';row.className='areaShortcuts';out.className='areaMatches';
  box.innerHTML='<strong>Что видно на МРТ?</strong>';
+ const station=document.createElement('a');
+ station.href='breast-station.html';station.textContent='Работа на станции · карты, ROI, ДВИ →';
+ station.style.cssText='display:block;padding:11px 9px;margin:0 0 9px;border:1px solid #47726f;background:#14343c;color:#a7f2e3;border-radius:12px;font-size:15px';
+ box.prepend(station);
  box.append(row,out);host.prepend(box);
  const key='breastFilters1';
  let state={tags:[],compact:false,more:false};
