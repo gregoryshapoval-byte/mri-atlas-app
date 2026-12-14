@@ -27,3 +27,7 @@ Chromium на полном подготовленном наборе ресур�
 Этап 1. Два режима и пять задач с сохранением выбора при возврате. Chromium 131, 320/393/820, console-breast-ge.py. Без физического Android и GE.
 
 Этап 2. Расчёт, переключение мониторов и увеличение окон. Chromium 131, 320/393/820, console-breast-ge.py. Без физического Android и GE.
+
+Субтракция и движение — [Pearls and pitfalls in breast MRI](https://pmc.ncbi.nlm.nih.gov/articles/PMC3473994/). Три уровня и реконструкции показаны схематично. Проверки console-breast-station.py и console-breast.py прошли на подготовленных ресурсах.
+
+Этап 3. Проверка серий и два примера субтракции. Chromium 131, 320/393/820, console-breast-ge.py. Без физического Android и GE.

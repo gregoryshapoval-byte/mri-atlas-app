@@ -2,7 +2,7 @@ const el = id => document.getElementById('ge'+id);
 const tabs = ['MR Breast (MR General Review)','MR Breast Dynamic','Subtraction N-1','SER','MR Breast Functional Maps','Water/Fat/IP/OP'];
 const guides = [
  'Открой нативную и раннюю постконтрастную серии. Проверь сторону, уровень и совмещение кожи, соска и сосудов. Здесь предложена учебная раскладка, на фото видна лишь вкладка.',
- 'Выбери Phase и запусти Cine. Следи за одной точкой во времени. Paging на станции листает срезы. Rock меняет направление воспроизведения. MIP No cut охватывает весь объём, включая сосуды грудной клетки. Проверь находку на исходных срезах. Здесь проекции схематичны, листание срезов и экспорт не моделируются.',
+ 'Выбери Phase и запусти Cine. Следи за одной точкой во времени. Paging на станции листает срезы. Rock меняет направление воспроизведения. MIP No cut охватывает весь объём, включая сосуды грудной клетки. Проверь находку на исходных срезах. Здесь проекции схематичны, для листания срезов выбери «Найти усиление».',
  'Сравни выбранную фазу N с нативной. Справа внизу — разность сигналов N и первой фазы. На станции сверь номер фазы в каждом окне. При движении яркий и тёмный контуры рядом могут имитировать усиление. Проверь исходники.',
  'В поле MR Units проверь диапазон видимого сигнала. Поставь 3D ROI в усиливающуюся солидную часть. Проверь, что она остаётся в ней во всех фазах. Укажи нативный диапазон, раннюю и позднюю точки по времени. Нажми Compute. Если окна пусты, проверь расчёт, исходную серию, диапазон MR Units и шкалу отображения. Причину по одному фото установить нельзя.',
  'Сверь заголовок каждого окна. До Compute видны фазы WATER. После расчёта на первом мониторе сверху MSI и PEI, снизу SER и MSI. MSI в модели — наибольший положительный прирост за секунду до поздней точки. Цвета и масштаб условны.',
@@ -38,7 +38,7 @@ for(const [id,title,min,max] of ranges){
  el(mask?'Mask':'Ranges').insertAdjacentHTML('beforeend','<label for="ge'+id+'">'+title+'<output id="ge'+id+'Val"></output></label><input id="ge'+id+'" type="range" min="'+min+'" max="'+max+'">');
  el(id).oninput=()=>{if(!mask&&computed){stale=true;computed=false;second=false;zoom=-1};draw()};
 }
-const tabButtons=tabs.map((name,i)=>button('Tabs',name,()=>{stop();mode=i;second=false;zoom=-1;draw()}));
+const tabButtons=tabs.map((name,i)=>button('Tabs',name,()=>{stop();if(task===0&&[3,4].includes(i)){task=2;brief()}mode=i;second=false;zoom=-1;draw()}));
 const phases=signals[0].map((_,i)=>button('Phases',i+1,()=>{stop();phase=i;draw()}));
 function metric(s,kind){
  const late=num('Out')-1;
@@ -98,6 +98,11 @@ function draw(){
  case 4:frames=computed?['MSI','PEI','SER','MSI'].map(mapped):[0,phase,5,7].map(i=>axial(i,'color'));break;
  case 5:frames=[0,phase,5,3].map(i=>axial(i));break;
  }
+ const study=task===0&&route.includes(mode);
+ el('Study').hidden=!study;
+ el('Roi').hidden=study;
+ el('Controls').hidden=study&&mode!==1;
+ if(study)frames=studyFrames(pane);
  el('Screens').hidden=mode!==3||!computed;
  el('First').setAttribute('aria-pressed',!second);
  el('Second').setAttribute('aria-pressed',second);
@@ -117,6 +122,12 @@ function draw(){
  });
  if(active)grid.firstChild.focus({preventScroll:true});
  el('Readout').textContent='ROI '+letters[zone]+' · '+n+'/8 · '+phase*55+' с · S '+s[phase]+' · Δ '+((s[phase]/s[0]-1)*100).toFixed(1)+' %'+(mode===2?' · SUB '+(s[phase]-s[0]):'');
+ if(study){
+   el('Readout').textContent='Левая МЖ · '+slice+' · фаза '+n+'/8 · '+phase*55+' с от старта серии';
+   el('Guide').innerHTML=steps[mode]+'<p>Проверь метку L, срез, время от введения, подавление жира и совпадение контуров. Название вкладки задаёт раскладку. Серию определяй по подписи окна.</p>';
+   if(training)el('Guide').insertAdjacentHTML('beforeend','<details><summary>Что изменилось на исходниках?</summary>'+studyAnswer()+'</details>');
+   return;
+ }
  if(mode===3)el('Readout').textContent+=' · '+(green?'Зелёный диапазон MR Units включён. ':'')+'Жёлтая точка — текущая фаза, бирюзовые — Wash-in и Wash-out.';
  el('Guide').innerHTML='<b>'+tabs[mode]+'</b><p>'+guides[mode]+'</p><p>'+hints[zone]+'</p>';
 }
@@ -135,7 +146,7 @@ function play(){
 }
 function reset(){
  stop();
- second=stale=false;zoom=-1;mode=3;phase=4;zone=0;step=1;rock=green=computed=false;
+ task=2;brief();second=stale=false;zoom=-1;mode=3;phase=4;zone=0;step=1;rock=green=computed=false;
  el('Zone').selectedIndex=0;
  el('Speed').value=3;
  el('Ser').querySelector('details').open=false;
@@ -153,7 +164,6 @@ el('Speed').oninput=()=>{if(timer){stop();play()}};
 el('Reset').onclick=reset;
 window.addEventListener('hashchange',stop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-reset();
 
 const tasks=[
  ['Найти усиление',0,'General Review → Water/Fat/IP/OP → Dynamic → Subtraction N-1','Сверь уровень и сравни участок до и после контраста.','На исходниках видно, изменился ли сигнал в той же ткани.'],
@@ -162,15 +172,69 @@ const tasks=[
  ['Проверить ошибку',3,'SER · чёрные карты','Проверь исходный объём, порядок фаз и Compute. Если окна пусты, проверь диапазон MR Units, маску, порог и шкалу.','Сопоставь карту с усиливающимся сосудом и исходниками. Пустое окно не исключает усиления.'],
  ['Описать',2,'Subtraction N-1 → WATER','Подтверди усиление, укажи сторону, локализацию, размеры, морфологию и доступную кинетику.','<a href="#errors">Открыть примеры описания →</a>']
 ];
-let task=2,training=false;
-const modes=['У консоли','Тренировка'].map((name,i)=>button('Modes',name,()=>{training=!!i;brief()}));
+let task=2,training=false,motion=false,slice=15;
+const modes=['У консоли','Тренировка'].map((name,i)=>button('Modes',name,()=>{training=!!i;brief();draw()}));
 const actions=tasks.map(([name,target],i)=>button('Tasks',name,()=>{
+ if(i===0){phase=2;slice=15;motion=false}
  task=i;tabButtons[target].click();brief();
+ el('Brief').scrollIntoView({block:'start'});
 }));
 function brief(){
  modes.forEach((b,i)=>b.setAttribute('aria-pressed',i===Number(training)));
  actions.forEach((b,i)=>b.setAttribute('aria-pressed',i===task));
  const [,,name,how,result]=tasks[task];
- el('Brief').innerHTML='<b>'+name+'</b><p>'+how+'</p>'+(training?'<details><summary>Проверить себя</summary>'+result+'</details>':result);
+ const check=task!==0?result:studyAnswer();
+ el('Brief').innerHTML='<b>'+name+'</b><p>'+how+'</p>'+(training?'<details><summary>Проверить себя</summary>'+check+'</details>':check);
 }
-brief();
+function studyAnswer(){
+ return motion?"Пример 2 · Смещение. Сигнал ткани тот же, контур сдвинут. На N−1 соседствуют светлый и тёмный края. Сверь исходники и совмещение.":"Пример 1 · Истинное усиление. После введения ткань светлеет в тех же границах. Это не определяет характер образования.";
+
+}
+const route=[0,5,1,2];
+const steps={
+ 0:'General Review · Сравни WATER до и после введения. Пунктир отмечает исходный контур. На соседних срезах проверь протяжённость.',
+ 5:'Water/Fat/IP/OP · Здесь учебное сравнение четырёх реконструкций. Вода показывает ткань с подавлением жира, Fat — жир, IP и OP — сигнал в фазе и противофазе. На станции все окна могут содержать WATER. Для вычитания выбери одинаковые реконструкции.',
+ 1:'Dynamic · Cine Phase меняет время, Rock проигрывает фазы туда и обратно. Paging меняет срез. На MIP показан максимум по трём срезам, глубина потеряна. «К исходникам» откроет уровень мишени.',
+ 2:'Subtraction N-1 · Сравни N и 1. Серый означает нулевую разность. Проверь яркий участок на исходниках до интерпретации.'
+};
+function studyFrames(pane){
+ const next=route[(route.indexOf(mode)+1)%route.length];
+ el('Next').textContent='→ '+['Обзор','Dynamic','N−1','','','Water/Fat'][next];
+ el('Slice').textContent='Paging · '+slice;
+ el('Prev').disabled=slice===14;
+ el('Plus').disabled=slice===16;
+ el('A').setAttribute('aria-pressed',!motion);
+ el('B').setAttribute('aria-pressed',motion);
+ // Fixed tissue signal with translation vs fixed position with rising signal.
+ function frame(i,k='WATER',z=slice){
+   const mip=k==='MIP',sub=k==='N−1';
+   const x=92+(motion&&i?16:0),r=mip||z===15?19:9;
+   const level=motion?165:signals[0][i];
+   const gray=v=>'rgb('+v+','+v+','+v+')';
+   const circle=(cx,fill)=>'<circle cx="'+cx+'" cy="56" r="'+r+'" fill="'+fill+'"/>';
+   const tissue=k==='Fat'?32:k==='IP'?210:k==='OP'?120:level;
+   const fat=k==='WATER'||mip?32:180;
+   const diff=motion&&i?circle(92,'#111')+circle(x,'#fff')+
+     '<clipPath id="geOverlap">'+circle(92,'white')+'</clipPath><g clip-path="url(#geOverlap)">'+circle(x,'#777')+'</g>':
+     circle(92,gray(Math.min(255,119+level-(motion?165:100))));
+   const img='<path d="M22 96Q20 12 92 10T178 96Z" fill="'+(sub?'#777':gray(fat))+'"/>'+
+     (sub?diff:circle(x,gray(tissue)))+
+     '<circle cx="92" cy="56" r="'+r+'" stroke="#ffc85e" stroke-dasharray="3 3" fill="none"/><text x="179" y="21">L</text>';
+   return pane(k+' · '+(mip?'14–16':z)+' · '+(i+1),img);
+ }
+ const pair=[frame(0),frame(phase)];
+ if(mode===5)return ['WATER','Fat','IP','OP'].map(k=>frame(phase,k));
+ if(mode===1)return [frame(phase,'MIP'),frame(phase),frame(0),frame(phase,'N−1')];
+ if(mode===2)return [...pair,frame(phase,'MIP'),frame(phase,'N−1')];
+ return [...pair,...[14,15,16].filter(z=>z!==slice).map(z=>frame(phase,'WATER',z))];
+}
+function example(shift){
+ stop();motion=shift;slice=15;phase=2;zoom=-1;brief();draw();el('Study').scrollIntoView({block:'start'});
+}
+el('A').onclick=()=>example(false);
+el('B').onclick=()=>example(true);
+el('Prev').onclick=()=>{stop();slice--;draw()};
+el('Plus').onclick=()=>{stop();slice++;draw()};
+el('Source').onclick=()=>{if(mode===1||zoom===2&&mode===2)slice=15;tabButtons[0].click()};
+el('Next').onclick=()=>tabButtons[route[(route.indexOf(mode)+1)%route.length]].click();
+reset();

@@ -29,3 +29,7 @@ main:has(#map:not([hidden]),#dwi:not([hidden])) .geStart{display:none}
 #gePanes>button{min-width:0;text-align:left;overflow-wrap:anywhere}
 #gePanes>button:only-child{grid-column:1/-1}
 #geScreens button{padding:7px;font-size:13px}
+#geStudy button{font-size:13px;padding:5px;min-height:36px}
+#geStudy .row{margin-bottom:5px}
+#geSlice{font-size:13px}
+#geScreens:not([hidden]){display:flex;gap:5px}

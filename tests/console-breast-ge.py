@@ -21,6 +21,22 @@ with h['serve']() as base,h['sync_playwright']() as pw:
     p.click("#geTasks button:nth-child(3)")
     for w,hgt in [(393,820),(320,640),(820,393)]:
         p.set_viewport_size(dict(width=w,height=hgt))
+        p.click('#geTasks button:first-child')
+        p.click('#geNext')
+        assert 'Fat ·' in p.inner_text('#gePanes')
+        p.click('#geNext')
+        p.click('#gePlus')
+        assert '16' in p.inner_text('#geSlice') and 'MIP' in p.inner_text('#gePanes')
+        p.click('#geSource')
+        assert '15' in p.inner_text('#geSlice')
+        p.click('#geTabs button:nth-child(3)')
+        assert 'Истинное' in p.inner_text('#geBrief')
+        p.click('#geB')
+        assert p.locator('#geOverlap').count()==1
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        p.click('#geSource')
+        assert 'Смещение' in p.inner_text('#geBrief')
+        p.click('#geReset')
         for button in p.locator('#geTabs button').all():
             button.click()
             assert p.locator('#gePanes svg').count()==4
