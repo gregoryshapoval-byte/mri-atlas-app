@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="270" viewBox="0 0 420 270">
+<title>Авульсия малоберцового прикрепления, вид сверху</title>
+<rect width="420" height="270" rx="16" fill="#10212e"/>
+<g font-family="sans-serif" fill="#dbeaf2" font-size="15" text-anchor="middle">
+<text x="210" y="24">Аксиально · спереди</text>
+<g fill="#4d6074" stroke="#cdd9dd" stroke-width="3">
+<path d="M56 96Q83 77 103 100L87 127L128 122Q159 196 89 207Q17 193 56 96Z"/>
+<path d="M175 115Q155 64 211 54Q377 37 383 130Q388 207 319 217Q234 236 168 203Q204 154 175 115Z"/>
+<path d="M111 108L126 79L151 102Z" fill="#cb784d" stroke="#ffba78"/>
+</g>
+<path d="M137 83L193 54M142 90L191 66M149 97L180 80" stroke-linecap="round" stroke-width="6" stroke="#61ddc1"/>
+<path d="M103 101L87 127L128 122" fill="none" stroke="#ffbb71" stroke-width="4"/>
+<path d="M59 66L94 111M115 53L126 90M230 79L169 75" stroke="#fff" stroke-width="1.5"/>
+<text x="55" y="61">1</text><text x="115" y="49">2</text><text x="239" y="85">3</text>
+<text x="88" y="245">Малоберцовая</text><text x="284" y="147">Большеберцовая</text>
+</g></svg>

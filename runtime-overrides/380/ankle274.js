@@ -1,3 +1,4 @@
+import {cues,updateCues,comparePanel} from './ankle-instability.js';
 import {levels,normalKey,normalURL} from './ankle-guide.js';
 import {anklePages} from './ankle274-data.js';
 import {ankleTopics, newCases} from './ankle-console-data.js';
@@ -136,6 +137,7 @@ function init() {
   const topics = getCases(schemes);
   const allCases = topics.flatMap(topic => topic.cases);
   const gallery = makeGallery();
+  const ligamentPhotos=page==='ankle-ligaments'?new Map([...config.photos,...newCases[page]].map(p=>[p.id,p])):null;
 
   const section = el('section', null, 'a274');
   section.setAttribute('aria-label', 'Клинический выбор');
@@ -175,6 +177,11 @@ function init() {
     picker.replaceChildren(...neighbors.map(entry => new Option(entry.title, entry.id)));
     picker.value = selected.id;
     const {id, title, photo, panels, diagrams, conclusion} = selected;
+    const cue=ligamentPhotos?cues[id]:null;
+    if(cue){
+      updateCues(id);
+      requestAnimationFrame(()=>{if(picker.value===id)updateCues(id)});
+    }
     const draft=document.getElementById('clinicalDraft');
     if(draft)draft.hidden=true;
     if (updateUrl) {
@@ -213,7 +220,10 @@ function init() {
         panelFigure.id='shot-'+index;
         const normal=normalLink(id,index);
         normal.textContent='Норма · '+levels[normalKey(page,id,index)][2]+' ↗';
+        if(id==='deltoid-superficial-partial')normal.textContent='Соседний пучок · большеберцово-пяточный ↗';
+        if((id==='g7'||id==='synd-normal')&&index===0)normal.textContent='Ориентир · передний отдел синдесмоза ↗';
         panelFigure.querySelector('button').after(normal);
+        if(cue)comparePanel(id,index,panelFigure,ligamentPhotos,gallery);
         shots.append(panelFigure);
         if (index === 0) shots.append(el('p', note, 'a274-key'));
       });
@@ -225,10 +235,22 @@ function init() {
       if (photo.trap) description.append(el('p', photo.trap, 'a274-trap'));
     } else {
       card.append(el('p', 'Учебный пример со схемой', 'a274-hint'));
-      description.append(el('h3', 'Что оценить на МРТ'), el('p', diagrams[0].good));
+      description.append(el('h3',cue?.[4]?'Учебный пример описания':'Что оценить на МРТ'), el('p',cue?.[4]??diagrams[0].good));
       if (diagrams[0].trap) description.append(el('p', diagrams[0].trap, 'a274-trap'));
     }
 
+    if(cue){
+      const review=el('section',null,'ligReview');
+      review.id='ligReview';
+      review.append(el('h3','Как различить · 1,5 Т'),el('p',cue[3]));
+      const support=el('details');
+      support.append(el('summary','Что можно сказать о стабильности'),
+        el('p','На статической МРТ опишите непрерывность и натяжение волокон, конгруэнтность, смещение и сочетанные травмы. Видимый разрыв сам по себе не устанавливает динамическую нестабильность. При клиническом подозрении сопоставьте с функциональными пробами и при необходимости с нагрузочными исследованиями.'),
+        el('p','Если связка исчезает на одном срезе, проверьте соседние уровни и вторую плоскость. При неубедительной визуализации укажите ограничение оценки. Не устанавливайте полный разрыв по одному повышению сигнала.'));
+      review.append(support);
+      if(id.startsWith('sinus-'))review.append(link('Межкостная связка в норме ↗',normalURL('itcl',{ankleModule:page,ankleCase:id})));
+      card.append(review);
+    }
     if (diagrams.length) {
       schemeSection.append(el('h3', 'Схема и ориентиры'));
       diagrams.forEach((scheme, index) => {
@@ -281,7 +303,7 @@ function init() {
       return button;
     };
     const actions=el('div',null,'a274-copy');
-    actions.append(copyText(photo?'Копировать описание':'Копировать ориентиры',description.querySelector('p').textContent));
+    actions.append(copyText(photo||cue?.[4]?'Копировать описание':'Копировать ориентиры',description.querySelector('p').textContent));
     if(conclusion)actions.append(copyText('Копировать заключение',conclusion));
     description.append(actions);
     display.replaceChildren(card);
@@ -291,6 +313,10 @@ function init() {
   sources.append(el('summary', 'Источники снимков'),
     link('Gorbachova, 2020 · CC BY-NC-ND 4.0', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7571512/'));
   if (page === 'ankle-ligaments') {
+    sources.append(
+      link('Анатомия и повреждения связок · МР-обзор','https://pmc.ncbi.nlm.nih.gov/articles/PMC6319113/'),
+      link('Синдесмоз · консенсус APKASS','https://doi.org/10.1177/23259671211021057'),
+      link('Пазуха предплюсны · ограничения МРТ','https://pmc.ncbi.nlm.nih.gov/articles/PMC11369934/'));
     sources.append(link('González-Gutiérrez и соавт., 2025 · CC BY 4.0', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12585092/'));
   }
   if (page === 'ankle-impingement') {

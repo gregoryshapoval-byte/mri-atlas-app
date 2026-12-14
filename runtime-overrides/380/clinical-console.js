@@ -132,7 +132,7 @@ export function installClinicalKeys(){
  }
  if(['ankle-ligaments','ankle-tendons','talar-olt','ankle-impingement','heel-pain'].includes(page)){
    jump('Снимки',()=>byId('photos274')||byId('scheme274'));
-   jump('Отличия',()=>details||brief);
+   jump('Отличия',()=>byId('ligReview')||details||brief);
    jump('Описание',()=>byId('notes274'));
    jump('Вывод',()=>byId('ankleConclusion')||byId('notes274'));
    jump('Шаблон',()=>draft);
