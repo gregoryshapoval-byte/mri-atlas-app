@@ -70,3 +70,6 @@ main:has(#map:not([hidden]),#dwi:not([hidden])) .geStart{display:none}
 #geSelection,#geClip output{color:#ffdf92}
 #geShare{width:100%}
 #gePanes [data-mask="out"] circle{opacity:.22}
+#geTrouble select{font-size:14px}
+#geFeedback{color:#ffdf92;margin-top:6px}
+#geTrouble button{min-width:0}

@@ -21,6 +21,21 @@ with h['serve']() as base,h['sync_playwright']() as pw:
     p.click("#geTasks button:nth-child(3)")
     for w,hgt in [(393,820),(320,640),(820,393)]:
         p.set_viewport_size(dict(width=w,height=hgt))
+        p.click('#geModes button:last-child')
+        p.click('#geTasks button:nth-child(4)')
+        for k in range(7):
+            p.select_option('#geSymptom',str(k))
+            assert 'Когда остановиться' in p.inner_text('#geSteps')
+            if k in [0,2,4,6]:
+                p.click('#geRun')
+                assert 'Исправлено' not in p.inner_text('#geFeedback')
+                if k==0: assert 'Нет значений' in p.inner_text('#gePanes')
+                if k==6: assert 'WATER' in p.inner_text('#gePanes')
+                if k==2: assert p.locator('#gePanes [data-mask=out]').count()>0
+                p.click('#geFix')
+                assert 'Исправлено' in p.inner_text('#geFeedback')
+                assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        p.click('#geModes button:first-child')
         p.click('#geTasks button:first-child')
         p.click('#geNext')
         assert 'Fat ·' in p.inner_text('#gePanes')

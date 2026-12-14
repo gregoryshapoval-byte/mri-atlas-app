@@ -164,7 +164,7 @@ function mapNotes(s,error){
    if(kind==='SER')note='Фазы 1/'+(a+1)+'/'+(b+1)+'. ('+rounded(s[a])+' − '+rounded(s[0])+') / ('+rounded(s[b])+' − '+rounded(s[0])+') = '+fmt(val,kind);
  }
  el('Work').innerHTML=(visible&& !m.excluded?(num('Kernel')?'<p>Сглаженная кривая для карт. Graph · Absolute показывает исходный сигнал.</p>':'')+'<svg viewBox="0 0 200 116" role="img" aria-label="Кривая '+kind+'">'+graph(s,kind)+'</svg><p>'+note+'</p>':'')+
-   'Учебная шкала. Серый цвет означает отсутствие расчёта. При пропуске внутри интервала модель не строит карты. Алгоритм и шкалы конкретной версии GE могут отличаться.';
+   'Учебная шкала. Чёрная точка в модели означает отсутствие значения. При пропуске внутри интервала модель не строит карты. Алгоритм и шкалы конкретной версии GE могут отличаться.';
 }
 el('Quick').onclick=()=>{
  if(el('Compute').disabled){
@@ -247,6 +247,8 @@ function clipState(){
 function anatomy(i,kind){
  const map=['MSI','SER','PEI'].includes(kind);
  if(map&&!computed)return '<text x="100" y="62" text-anchor="middle">'+(stale?'Устарело · Compute':'Ожидает Compute')+'</text>';
+ if(map&&signals.every(s=>metric(s,kind)===null))
+   return '<text x="100" y="106" text-anchor="middle" fill="#bccddd">Нет значений · проверь отбор</text>';
  const side=kind==='Sagittal',front=kind==='Coronal';
  const coords=side?[[76,49],[76,77],[76,63],[54,47],[107,45]]:front?[[124,52],[152,52],[138,52],[166,71],[56,65]]:[[123,44],[151,44],[137,44],[161,66],[57,54]];
  const shape=side?'M145 10V103Q90 110 34 71Q38 16 145 10Z':front?'M12 60a43 41 0 1 0 86 0a43 41 0 1 0 -86 0M102 60a43 41 0 1 0 86 0a43 41 0 1 0 -86 0':'M8 96Q18 89 21 55C25 1 81 0 88 55Q94 92 112 55C119 0 174 1 179 55Q182 89 192 96Q100 76 8 96Z';
@@ -255,7 +257,7 @@ function anatomy(i,kind){
  const v=map?metric(s,kind):kind==='SUB'?s[i]-s[0]:s[i];
  const f=Math.min(1,Math.max(0,v/(map?ceiling(kind):kind==='SUB'?200:400)));
  const marked=mode===3&&!map&&green&&v>=num('Low')&&v<=num('High');
- const color=marked?'#19a968':v===null?'#202934':map||kind==='color'?tint(f):'hsl(0 0% '+(12+84*f)+'%)';
+ const color=marked?'#19a968':v===null?'#000':map||kind==='color'?tint(f):'hsl(0 0% '+(12+84*f)+'%)';
  const [x,y]=coords[j];
  const filtered=map&&clipOn&&(shared||kind===source)&&limits[source][0]<=limits[source][1];
  const selected=filtered&&sites.has(j);
@@ -263,6 +265,65 @@ function anatomy(i,kind){
  return '<g data-roi="'+j+'" data-mask="'+(selected?'in':filtered?'out':'off')+'">'+ring+'<circle cx="'+x+'" cy="'+y+'" r="'+(j===zone?9:6)+'" fill="'+color+'" stroke="'+(j===zone?'#ffcd53':'#9eb1c6')+'" stroke-width="'+(j===zone?3:1)+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" stroke="black" stroke-width="2" paint-order="stroke">'+letters[j]+'</text></g>';
  }).join('');
 }
+const problems=[
+ ['Чёрные окна','Проверь, завершён ли Compute. Сверь исходники, порог, маску и окно.',
+ 'После снятия фильтра вернутся рассчитанные участки. Чёрный пиксель сам по себе ничего не говорит об усилении.',
+ 'Если неясно, есть ли данные под маской, не оценивай карту.',
+ 'Все ранние приросты ниже учебного порога. Снизь Algorithm Threshold и повтори Compute.',
+ ()=>{el('Threshold').value=200;phase=2;el('In').value=4;el('Compute').click()},
+ ()=>{el('Threshold').value=0;el('Compute').click()},()=>computed&&signals.some(s=>metric(s,'SER')!=null)],
+ ['Пёстрая SER','Сопоставь контуры на фазах, проверь фон, поздний прирост и шкалу. Оцени сигнал в небольшой ROI.',
+ 'При малом знаменателе шум вызывает резкие перепады SER. Проверь устойчивость кривой по исходникам.',
+ 'Если изменения сопоставимы с шумом или сохраняется смещение, отношение ненадёжно.'],
+ ['Нет ожидаемого усиления','Сравни WATER до и после в одной точке. Сверь фазу, подавление жира, порог и Clip.',
+ 'После отключения маски видно, какие участки скрывал отбор. Сравни с исходной динамикой.',
+ 'Если усиление на исходниках не оценить, не делай вывод по цвету карты.',
+ 'Участок А скрыт маской. Отключи Clip, сохранив сам расчёт.',
+ ()=>{el('Compute').click();source=kind='SER';limits.SER=[2,3];clipOn=shared=true;draw()},
+ ()=>{clipOn=false;draw()},()=>computed&&(!clipOn||sites.has(0))],
+ ['На графике скачок','Прокрути фазы. Убедись, что в ROI остаётся та же ткань и не попадает сосуд. Проверь время.',
+ 'Повтори измерение на сопоставимых срезах. Изолированный скачок может исчезнуть.',
+ 'При смене ткани внутри ROI не классифицируй кривую.'],
+ ['Видны только сосуды','Проверь ход ярких структур на соседних срезах, затем порог и верхнюю границу шкалы.',
+ 'При уменьшении порога могут стать видны слабее усиливающиеся ткани.',
+ 'Если отделить сосуд от очага нельзя, не переноси его кинетику на образование.',
+ 'Порог 150 оставил только сосуд Г. Снизь порог и повтори Compute.',
+ ()=>{el('Threshold').value=150;el('Compute').click();tabButtons[4].click()},
+ ()=>{el('Threshold').value=0;el('Compute').click()},()=>computed&&metric(signals[0],'SER')!==null],
+ ['Выбран другой срез','Сверь сторону, положение среза и анатомические ориентиры. Вернись от MIP к исходному объёму.',
+ 'Кожа, сосок и сосудистые ориентиры совпадают на сравниваемых фазах.',
+ 'Если уровень не совпадает, сравнение фаз и перенос ROI недостоверны.'],
+ ['Вместо карт остались WATER','Прочитай подписи окон. Открой SER, проверь фазы и выполни Compute. Вернись в Functional Maps.',
+ 'Появятся MSI, PEI и SER. Цветовое кодирование фаз WATER не делает их параметрическими картами.',
+ 'Без названия параметра и шкалы не интерпретируй цвет.',
+ 'Расчёт не выполнен. Нажми Compute и проверь подписи четырёх окон.',
+ ()=>tabButtons[4].click(),()=>el('Compute').click(),()=>computed&&mode===4]
+];
+let running=-1;
+problems.forEach(([name],i)=>el('Symptom').add(new Option(name,i)));
+function diagnose(){
+ el('Trouble').hidden=task!==3;
+ if(task!==3)return;
+ const i=num('Symptom'),[,check,expected,stopRule,exercise,,,passed]=problems[i];
+ el('Steps').innerHTML='<p><b>Проверь</b> · '+check+'</p><p>'+expected+'</p><p><b>Когда остановиться</b> · '+stopRule+'</p>';
+ el('Run').hidden=!training||!exercise;
+ el('Fix').hidden=!training||running!==i||!exercise;
+ el('Feedback').textContent=!training?'':!exercise?'Для разбора по исходным сериям.':running!==i?
+   'Учебный запуск сбросит настройки примера.':passed()?'Исправлено. Сверь карту с исходной серией.':exercise;
+}
+function clearExercise(){
+ if(running<0)return;
+ const selected=task;
+ reset();task=selected;brief();draw();
+}
+el('Symptom').onchange=()=>{clearExercise();diagnose()};
+el('Run').onclick=()=>{
+ const i=num('Symptom');
+ reset();task=3;running=i;brief();
+ problems[i][5]();draw();
+ el('Feedback').scrollIntoView({block:'start'});
+};
+el('Fix').onclick=()=>{problems[running][6]();draw()};
 function draw(){
  const s=signals[zone], n=phase+1;
  const error=num('Pre')!==1?'В этом примере только фаза 1 нативная.':num('In')<=1||num('In')>=num('Out')?'Нужен порядок 1 < Wash-in < Wash-out.':'';
@@ -278,7 +339,7 @@ function draw(){
  el('Result').textContent=error||(computed?'SER '+(metric(s,'SER')?.toFixed(2)??'—')+' · PEI '+fmt(metric(s,'PEI'),'PEI')+' · MSI '+fmt(metric(s,'MSI'),'MSI'):'Выбери точки и нажми Compute.');
  if(mode===3)comparison(s,error);
  if(green&&num('Low')>num('High'))el('Result').textContent+=' Границы маски перепутаны.';
- clipState();
+ clipState();diagnose();
  const pane=(title,svg)=>({title,svg});
  const mapped=k=>pane('Axial '+k+(computed?' · '+(metric(s,k)?.toFixed(k==='PEI'?0:2)??'—'):''),anatomy(phase,k));
  const axial=(i,k='')=>pane('WATER · Phase '+(i+1),anatomy(i,k));
@@ -356,7 +417,7 @@ function play(){
  },1300-num('Speed')*210);
 }
 function reset(){
- stop();
+ running=-1;stop();
  for(const k of Object.keys(widths))widths[k]=100;
  el('Display').open=false;
  times=regular;kind='SER';el('Timing').setAttribute('aria-pressed',false);el('Explain').open=false;el('Compare').querySelector('details').open=false;
@@ -386,14 +447,15 @@ const tasks=[
  ['Найти усиление',0,'General Review → Water/Fat/IP/OP → Dynamic → Subtraction N-1','Сверь уровень и сравни участок до и после контраста.','На исходниках видно, изменился ли сигнал в той же ткани.'],
  ['Построить кривую',3,'3D ROI → Graph · Absolute','Нажми букву на схеме или выбери ROI из списка. Точка графика меняет фазу просмотра.','На графике восемь точек. Сравни А и Б.'],
  ['Рассчитать карты',3,'SER → Compute','Проверь нативную, раннюю и позднюю фазы по времени, затем нажми Compute.','В окнах SER и PEI появятся карты.'],
- ['Проверить ошибку',3,'SER · чёрные карты','Проверь исходный объём, порядок фаз и Compute. Если окна пусты, проверь диапазон MR Units, маску, порог и шкалу.','Сопоставь карту с усиливающимся сосудом и исходниками. Пустое окно не исключает усиления.'],
+ ['Проверить ошибку',3,'SER · чёрные карты и другие ошибки','Выбери признак ниже. В тренировке доступны четыре примера.','Сверь результат с исходными фазами.'],
  ['Описать',2,'Subtraction N-1 → WATER','Подтверди усиление, укажи сторону, локализацию, размеры, морфологию и доступную кинетику.','<a href="#errors">Открыть примеры описания →</a>']
 ];
 let task=2,training=false,motion=false,slice=15;
-const modes=['У консоли','Тренировка'].map((name,i)=>button('Modes',name,()=>{training=!!i;brief();draw()}));
+const modes=['У консоли','Тренировка'].map((name,i)=>button('Modes',name,()=>{if(!i)clearExercise();training=!!i;brief();draw()}));
 const actions=tasks.map(([name,target],i)=>button('Tasks',name,()=>{
+ clearExercise();
  if(i===0){phase=2;slice=15;motion=false}
- task=i;tabButtons[target].click();brief();
+ running=-1;task=i;tabButtons[target].click();brief();
  el('Brief').scrollIntoView({block:'start'});
 }));
 function brief(){

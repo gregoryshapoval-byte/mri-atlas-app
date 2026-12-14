@@ -1,6 +1,6 @@
 # MRIAtlas 4.7 / 307
 
-[GE MR Breast · 7/12](review/breast-station.md) — Clip Min & Max и Shared Segmentation. Следующий этап 8.
+[GE MR Breast · 8/12](review/breast-station.md) — Проверка семи ошибок и четыре тренировки. Следующий этап 9.
 
 [МЖ · рабочая станция](review/breast-station.md). Учебный GE Volume Viewer с шестью вкладками, цветовые карты, практикум ROI, 11 клинических кадров. Дополнение к Б1 после выпуска 4.7. Очередь продолжается с Б3.
 
