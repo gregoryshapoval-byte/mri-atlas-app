@@ -19,7 +19,7 @@
 </nav>
 <section id="ge" hidden>
 <div class="geTitle"><a href="#read">‹ Практикум</a><a href="#geCases">Случаи МЖ</a><button id="geReset">Сброс</button></div>
-<div id="geModes"></div><div id="geTasks"></div><div id="geBrief" aria-live="polite"></div>
+<div id="geModes"></div><div id="geTasks"></div><button id="geWrite" hidden>Составить описание</button><div id="geBrief" aria-live="polite"></div>
 <div id="geTrouble" class="geLesson" hidden>
 <label for="geSymptom">Что видно на экране?</label>
 <select id="geSymptom"></select>
@@ -121,7 +121,7 @@
 <a class="next" href="#errors">Ошибки и примеры описания →</a>
 </section>
 <section id="geCases" hidden>
-<div class="row"><a href="#ge">‹ К станции</a><a href="#read">Как читать</a><button id="caseJump">Разбор ↓</button></div>
+<div class="row"><a href="#ge">‹ К станции</a><button id="caseWrite">Описать</button><button id="caseJump">Разбор ↓</button></div>
 <select id="caseChoice" aria-label="Клинический пример"></select>
 <div id="caseViewer"></div>
 <div class="row"><button id="caseMarks" aria-pressed="true">Скрыть разметку</button><button id="caseNext">Следующий случай →</button></div>
@@ -142,6 +142,22 @@
 <a href="#sources">ACR BI-RADS v2025 и EUSOBI →</a></details></div>
 
 <details><summary>Источник и доступные серии</summary><div id="caseSource"></div></details>
+</section>
+<section id="geReport" hidden>
+<div class="row"><a id="writeBack" href="#ge">‹ К станции</a><button id="writeClear">Очистить</button></div>
+<h2>Фрагмент протокола</h2>
+<label for="writeType">Что описать</label>
+<select id="writeType"><option value="bpe">Фоновое усиление</option><option value="mass">Образование</option><option value="nme">Усиление без узла · NME</option><option value="limited">Ограниченная динамика</option></select>
+<form id="writeForm" autocomplete="off"></form>
+<div id="writePreview" class="brief" aria-live="polite"></div>
+<div class="row"><button id="writeCopy">Копировать описание</button></div>
+<small id="writeStatus" role="status"></small>
+<textarea id="writeManual" hidden readonly aria-label="Текст для ручного копирования"></textarea>
+<details><summary>Как заполнять</summary>
+<p>Выбери только подтверждённые признаки. Оставь пустыми неизмеренные параметры. Расстояние измеряют от основания соска до центра находки в целых сантиметрах. Размеры указывай в миллиметрах, у NME — протяжённость зоны усиления.</p>
+<p>Сравни точки в одной ткани. При ненадёжной динамике опиши ограничение. Категорию BI-RADS и рекомендации определяют по исследованию в целом.</p>
+</details>
+<div id="writeQuiz" class="brief"></div>
 </section>
 <section id="read">
 <a class="next" href="#geCases">Клиническая галерея · 7 случаев</a>
@@ -239,7 +255,7 @@
 <details><summary>Спикулы, но кривая растёт</summary><p>Проверь положение ROI, неоднородность и время фаз. Сохраняй оценку подозрительной морфологии, даже если вымывания нет. Отсутствие убедительной рестрикции также не исключает злокачественность.</p></details>
 <details><summary>Только одна фаза после введения</summary><p>Если есть корректная нативная серия, можно оценить наличие усиления и морфологию. Поздний тип кривой без отдельной поздней фазы не определяют. Проверь, не сохранены ли остальные временные точки в одном многокадровом объёме.</p></details>
 <h3>Как перенести в протокол</h3>
-<div id="reports"></div>
+<button id="errorWrite">Составить фрагмент протокола</button><div id="reports"></div>
 <p>Опиши локализацию, размеры и морфологию. В заключении дай итоговую оценку и тактику по совокупности данных. Цвет пикселя не служит формулировкой диагноза.</p>
 <a class="next" href="breast-mri.html#birads">Категории BI-RADS</a>
 </section>

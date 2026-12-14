@@ -198,7 +198,7 @@ const profiles={
  vessel:['Сосуд','nme','На SUB прослеживается ветвление. Нужны соседние срезы.','На T2 отмечен узел, а не сосуд. '+noDiffusion,'Пик в сосуде не описывает узел. '+noCurve],
  cysts:['Кисты','fibro','Полости без внутреннего усиления.','Жидкостный сигнал на T2. '+noDiffusion,'Нет усиливающегося компонента для ROI.'],
  fibro:['Фиброаденома','invasive','Овальный узел с тёмной перегородкой.','Высокий T2 и яркий сигнал на ДВИ. Явного снижения ИКД нет.',noCurve],
- invasive:['Карцинома','fibro','Неправильная форма, неоднородное усиление.','Узел не гиперинтенсивен на T2. Яркий сигнал на ДВИ сочетается со снижением ИКД.',noCurve],
+ invasive:['Карцинома','fibro','Неправильная форма, неоднородное усиление.','На T2 сигнал изо- или низкий. На ДВИ высокий, на ИКД низкий.',noCurve],
  nme:['NME','background','Усиление без узла, сегментарное, с участками сгруппированного кольцевидного рисунка.','T2 нет. '+noDiffusion,'Один постконтрастный кадр. Протяжённость по нему не измерить.'],
  adenosis:['Аденоз','invasive','Неправильный узел со спикулами может имитировать карциному.','Почти изоинтенсивный на T2. '+noDiffusion,'Авторы описали быстрый подъём с вымыванием. Исходных точек для пересчёта нет.']
 };
@@ -268,6 +268,169 @@ $('caseMarks').onclick=()=>{
  $('caseMarks').setAttribute('aria-pressed',!hidden);
 };
 $('caseJump').onclick=()=>$('caseNotes').scrollIntoView({block:'center'});
+
+// Inputs are intentionally empty. Clinical examples never supply patient measurements.
+const questions={
+ bpe:['Усиление двустороннее, следует рисунку паренхимы. Что описать первым?',
+  ['Степень и симметрию фона','Сегментарное NME','Количество железистой ткани как степень усиления'],0,
+  ['Фон оценивают преимущественно по первой постконтрастной фазе.','Для NME нужна отдельная зона усиления, отличимая от фона.','Объём железистой ткани и её контрастное усиление — разные характеристики.']],
+ mass:['Узел яркий на T2 и ДВИ, ИКД не снижен. Как оценить диффузию?',
+  ['Ограничение доказано','Убедительного ограничения нет','Узел точно доброкачественный'],1,
+  ['Одной яркости на ДВИ недостаточно. Сверь ИКД в той же ткани.','Возможен вклад T2. Сопоставь контуры, внутреннее усиление и качество ДВИ.','Отсутствие снижения ИКД не исключает злокачественность.']],
+ nme:['Усиление выделяется на фоне паренхимы, повторяет границы сегмента, отдельного узла нет. Как описать?',
+  ['Узел с нечёткими краями','Симметричный фон','Сегментарное NME'],2,
+  ['Края образования оценивают, когда есть объёмный компонент.','Распределение отличается от окружающего фона. Сверь обе железы.','Укажи внутренний рисунок и протяжённость по доступным срезам.']],
+ limited:['Между фазами ROI сместилась со стенки в полость. Сигнал резко снизился. Что указать, если совмещение невозможно?',
+  ['Есть вымывание','Кинетика недостоверна','Усиление отсутствует'],1,
+  ['Измерены разные ткани. Снижение сигнала не доказывает вымывание.','Опиши причину и предел оценки. Сохрани достоверные морфологические признаки.','Низкий сигнал полости не характеризует усиление стенки.']]
+};
+function quiz(id){
+ const [question,answers,right,why]=questions[id],box=$('writeQuiz');
+ const feedback=el('p');feedback.setAttribute('role','status');
+ const group=el('div');
+ answers.forEach((text,i)=>group.append(button(text,()=>{
+   [...group.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+   feedback.textContent=(i===right?'Верно. ':'Проверь ещё раз. ')+why[i];
+ })));
+ box.replaceChildren(el('b','Самопроверка · учебная ситуация'),el('p',question),group,feedback,
+   link($('writeBack').textContent,$('writeBack').getAttribute('href')));
+}
+const form=$('writeForm');
+const shortLabels={
+ Depth:['Передняя','Средняя','Задняя'],
+ Margin:['Чёткие','Нечёткие','Спикулы'],
+ Shape:['Овальная','Дольчатая','Округлая','Неправильная'],
+ T2:['Высокий','Не повышен'],
+ Diff:['Ограничение есть','Явного ограничения нет','Оценка ограничена'],
+ Late:['Рост','Плато','Вымывание'],
+ PatternMass:['Однородное','Неоднородное','Тёмные перегородки','Толстый ободок'],
+ PatternNme:['Однородный','Неоднородный','Сгруппированный','Группы колец'],
+ Sym:['Симметричное','Асимметричное','Больше справа','Больше слева'],
+ Cause:['Смещение между фазами','Нет нативной фазы','Нет отсроченной фазы','Артефакты жироподавления','Редкие временные точки'],
+ Impact:['Кинетику усиления','Позднюю динамику','Скорость начального усиления','Наличие внутреннего усиления']
+};
+function field(id,label,items,max){
+ const wrap=el('label',label),input=el(items?'select':'input');
+ input.name=id;input.id='wr'+id;
+ if(items){
+   input.add(new Option('—',''));
+   const names=shortLabels[id==='Pattern'?($('writeType').value==='mass'?'PatternMass':'PatternNme'):id];
+   items.forEach((value,i)=>input.add(new Option(names?.[i]||value,value)));
+ }else{
+   input.type='text';input.inputMode=id==='Distance'?'numeric':'decimal';
+   input.maxLength=max;
+ }
+ wrap.append(input);form.append(wrap);
+}
+function reportForm(){
+ const id=$('writeType').value;
+ form.replaceChildren();
+ if(id==='bpe'){
+   field('Level','Степень',['минимальное','слабое','умеренное','выраженное']);
+   field('Sym','Симметрия',['симметричное','асимметричное','преобладает справа','преобладает слева']);
+ }else if(id==='limited'){
+   field('Cause','Причина',['смещения между фазами','отсутствия нативной фазы','отсутствия отсроченной фазы','артефактов подавления жира','недостаточного временного разрешения']);
+   field('Impact','Что оценить нельзя',['кинетику контрастного усиления','отсроченное изменение сигнала','начальную скорость усиления','наличие внутреннего усиления']);
+ }else{
+   field('Side','Молочная железа',['правая','левая']);
+   field('Clock','Часы',Array.from({length:12},(_,i)=>String(i+1)));
+   field('Depth','Треть железы',['в передней трети','в средней трети','в задней трети']);
+   field('Distance','До соска, см',null,3);
+   form.append(el('b',id==='mass'?'Размеры, мм':'Протяжённость, мм'));
+   const dimensions=el('div',null,'measurements');
+   for(const [key,title] of [['X','Первый'],['Y','Второй'],['Z','Третий']]){
+     field(key,title,null,6);dimensions.append(form.lastElementChild);
+   }
+   form.append(dimensions);
+   if(id==='mass'){
+     field('Shape','Форма',['овальной','дольчатой','округлой','неправильной']);
+     field('Margin','Контуры',['чёткими','нечёткими','спикулированными']);
+     field('Pattern','Усиление',['однородное','неоднородное','с тёмными внутренними перегородками','по типу толстого ободка']);
+     field('T2','Сигнал на T2',['повышен','не повышен']);
+   }else{
+     field('Spread','Распределение',['фокальное','линейное','сегментарное','регионарное','диффузное']);
+     field('Pattern','Внутренний рисунок',['однородный','неоднородный','сгруппированный','сгруппированный кольцевидный']);
+   }
+   field('Diff','ДВИ и ИКД',['есть признаки ограничения диффузии','убедительных признаков ограничения диффузии нет','оценка диффузии ограничена']);
+   field('Early','Раннее усиление',['медленное','среднее','быстрое']);
+   field('Late','Отсроченная фаза',['продолженный рост','плато','вымывание']);
+ }
+ quiz(id);preview();
+}
+function fragment(){
+ const id=$('writeType').value,v=Object.fromEntries(new FormData(form));
+ const join=a=>a.filter(Boolean).join(', ');
+ if(id==='bpe')return v.Level||v.Sym?'Фоновое паренхиматозное усиление '+join([v.Level,v.Sym])+'.':'';
+ if(id==='limited'){
+   if(!v.Cause||!v.Impact)return '';
+   if(v.Cause==='недостаточного временного разрешения'&&v.Impact==='наличие внутреннего усиления')
+     throw Error('Редкие фазы сами по себе не исключают оценки наличия усиления. Уточни ограничение.');
+   if(v.Cause==='отсутствия отсроченной фазы'&&!['кинетику контрастного усиления','отсроченное изменение сигнала'].includes(v.Impact))
+     throw Error('Отсутствие поздней фазы не препятствует оценке раннего усиления само по себе.');
+   return 'Из-за '+v.Cause+' достоверно оценить '+v.Impact+' не удаётся.';
+ }
+ if(v.Distance&&!/^\d{1,3}$/.test(v.Distance))throw Error('Расстояние до соска укажи в целых сантиметрах.');
+ const dims=[v.X,v.Y,v.Z].filter(Boolean);
+ if(dims.some(x=>!/^\d{1,3}([.,]\d{1,2})?$/.test(x)||Number(x.replace(',','.'))<=0))
+   throw Error('Размер должен быть положительным числом в миллиметрах.');
+ if(!v.Side||!(v.Shape||v.Margin||v.Spread||v.Pattern))return '';
+ const place=join([v.Side==='правая'?'В правой молочной железе':'В левой молочной железе',
+   v.Clock&&'на '+v.Clock+' ч',v.Depth,v.Distance&&'на расстоянии '+Number(v.Distance)+' см от соска']);
+ const size=dims.length?dims.map(x=>x.replace('.',',')).join(' × ')+' мм':'';
+ const words=[place+' определяется'];
+ if(id==='mass'){
+   words.push('образование',v.Shape&&v.Shape+' формы',v.Margin&&'с '+v.Margin+' контурами',
+     size&&(dims.length===1?'размером ':'размерами ')+size);
+ }else words.push(v.Spread,'контрастное усиление без объёмного образования',size&&'протяжённостью '+size);
+ const sentences=[words.filter(Boolean).join(' ')];
+ if(v.Pattern)sentences.push((id==='mass'?'Внутреннее усиление ':'Внутренний рисунок усиления ')+v.Pattern);
+ if(v.T2)sentences.push('Сигнал на T2 '+v.T2);
+ if(v.Diff)sentences.push('По данным ДВИ и карты ИКД '+v.Diff);
+ if(v.Early)sentences.push('Раннее контрастное усиление '+v.Early);
+ if(v.Late)sentences.push('В отсроченную фазу — '+v.Late);
+ return sentences.join('. ')+'.';
+}
+let revision=0;
+function preview(){
+ revision++;
+ $('writeStatus').textContent='';
+ $('writeManual').hidden=true;$('writeManual').value='';
+ let text='',hint=$('writeType').value==='limited'?'Укажи причину и ограничение.':$('writeType').value==='bpe'?'Выбери степень или симметрию.':'Выбери сторону и хотя бы один морфологический признак.';
+ try{text=fragment()}catch(e){hint=e.message}
+ $('writePreview').textContent=text||hint;
+ $('writeCopy').disabled=!text;
+}
+form.onsubmit=e=>e.preventDefault();
+form.oninput=preview;
+$('writeType').onchange=reportForm;
+$('writeClear').onclick=reportForm;
+$('writeCopy').onclick=async()=>{
+ const text=fragment(),key=revision;
+ if(!text)return;
+ try{
+   await navigator.clipboard.writeText(text);
+   if(key===revision)$('writeStatus').textContent='Описание скопировано';
+ }catch{
+   if(key!==revision)return;
+   const box=$('writeManual');box.hidden=false;box.value=text;box.focus();box.select();
+   $('writeStatus').textContent='Текст выделен для ручного копирования.';
+ }
+};
+function startWriting(origin,id){
+ const back=$('writeBack');
+ back.href='#'+origin;
+ back.textContent=origin==='geCases'?'‹ К исходному кадру':origin==='errors'?'‹ К ошибкам':'‹ К станции';
+ $('writeType').value=id;
+ reportForm();
+ location.hash='geReport';
+}
+$('caseWrite').onclick=()=>{
+ const c=clinical[$('caseChoice').selectedIndex];
+ startWriting('geCases',({background:'bpe',nme:'nme',vessel:'limited'})[c.pattern]||'mass');
+};
+$('errorWrite').onclick=()=>startWriting('errors','limited');
+$('geWrite').onclick=()=>startWriting('ge','mass');
+reportForm();
 
 // These are invented signal intensities for the diagram only.
 const zones=[

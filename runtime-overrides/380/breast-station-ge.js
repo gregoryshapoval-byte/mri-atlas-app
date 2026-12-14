@@ -456,9 +456,10 @@ const actions=tasks.map(([name,target],i)=>button('Tasks',name,()=>{
  clearExercise();
  if(i===0){phase=2;slice=15;motion=false}
  running=-1;task=i;tabButtons[target].click();brief();
- el('Brief').scrollIntoView({block:'start'});
+ el(task===4?'Write':'Brief').scrollIntoView({block:'start'});
 }));
 function brief(){
+ el('Write').hidden=task!==4;
  modes.forEach((b,i)=>b.setAttribute('aria-pressed',i===Number(training)));
  actions.forEach((b,i)=>b.setAttribute('aria-pressed',i===task));
  const [,,name,how,result]=tasks[task];
