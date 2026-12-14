@@ -1,0 +1,109 @@
+name: MRIAtlas 4.13 ZIP recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/repair-413.yml']
+permissions:
+  contents: write
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch and verify archive
+        run: |
+          gh release download atlas-4.13 -p MRIAtlas-4.13.zip
+          echo "60ece014ff14e71b9d064788e6cc33ef40c2dc5d31399bb919cb75b0a6e1be4d  MRIAtlas-4.13.zip" | sha256sum -c -
+      - name: Generate 17 parity blocks and restore test copy
+        run: |
+          node --input-type=commonjs <<'EOF'
+          // GF(2^16), x^16+x^12+x^3+x+1. The first m Vandermonde rows
+          // recover any m erased blocks. Zero-extend the final block.
+          const M=65535, exp=new Uint16Array(M*2), log=new Uint16Array(M+1)
+          let seed=1
+          for(let i=0;i<M;i++){
+           if(i&&seed===1)throw Error('field')
+           exp[i]=exp[i+M]=seed;log[seed]=i
+           seed=(seed<<1)^((seed&32768)?0x1100b:0)
+          }
+          const mul=(a,b)=>a&&b?exp[log[a]+log[b]]:0
+          function mix(dst,src,coef){
+           if(!coef)return
+           if(coef===1){for(let i=0;i<src.length;i++)dst[i]^=src[i];return}
+           const q=log[coef]
+           for(let i=0;i<src.length;i++){
+            const n=src[i]
+            if(n)dst[i]^=exp[log[n]+q]
+           }
+          }
+          function accumulate(rows,block,index){
+           const input=new Uint16Array(block.buffer,block.byteOffset,block.byteLength/2)
+           for(let r=0;r<rows.length;r++)mix(rows[r],input,exp[(index*r)%M])
+          }
+          function solve(rows,missing){
+           const a=rows.map((_,r)=>missing.map(i=>exp[(i*r)%M]))
+           for(let j=0;j<a.length;j++){
+            const pivot=a[j][j]
+            if(!pivot)throw Error('Невозможно восстановить блоки')
+            const inv=exp[M-log[pivot]]
+            a[j]=a[j].map(v=>mul(v,inv))
+            const tmp=new Uint16Array(rows[j].length)
+            mix(tmp,rows[j],inv);rows[j]=tmp
+            for(let r=0;r<a.length;r++)if(r!==j){
+             const f=a[r][j]
+             mix(rows[r],tmp,f)
+             for(let k=j;k<a.length;k++)a[r][k]^=mul(f,a[j][k])
+            }
+           }
+          }
+          async function recover(parts,parity,size,progress){
+           const missing=[]
+           parts.forEach((v,i)=>{if(!v)missing.push(i)})
+           const rows=missing.map((_,r)=>new Uint16Array(parity,r*unit,unit/2))
+           if(!rows.length)return
+           for(let i=0;i<parts.length;i++){
+            if(!parts[i])continue
+            const bytes=new Uint8Array(await parts[i].arrayBuffer())
+            if(bytes.length%2)throw Error('Неверный размер блока')
+            accumulate(rows,bytes,i)
+            if(i%8===0)progress(i/parts.length)
+           }
+           solve(rows,missing)
+           missing.forEach((i,r)=>{parts[i]=new Blob([rows[r]]).slice(0,Math.min(unit,size-i*unit))})
+           progress(1)
+          }
+          const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert')
+          const unit=1048576, zip='MRIAtlas-4.13.zip', out='MRIAtlas-4.13-repair.bin'
+          ;(async()=>{
+           const rows=Array.from({length:17},()=>new Uint16Array(unit/2))
+           const source=await fs.openAsBlob(zip)
+           const parts=[]
+           for(let i=0;i*unit<source.size;i++){
+            const blob=source.slice(i*unit,(i+1)*unit)
+            parts.push(blob)
+            accumulate(rows,new Uint8Array(await blob.arrayBuffer()),i)
+           }
+           const buf=Buffer.concat(rows.map(r=>Buffer.from(r.buffer)))
+           fs.writeFileSync(out,buf)
+           const erased=[259,260,261,262,263,264,265,266,267,268,269,270,271,518,519,712,777]
+           for(const i of erased)parts[i]=null
+           await recover(parts,buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.length),source.size,()=>{})
+           const sha=crypto.createHash('sha256')
+           for(const part of parts)sha.update(new Uint8Array(await part.arrayBuffer()))
+           const digest=sha.digest('hex')
+           assert.equal(digest,'60ece014ff14e71b9d064788e6cc33ef40c2dc5d31399bb919cb75b0a6e1be4d')
+           console.log('Restored 17 erased blocks',digest)
+          })().catch(err=>{console.error(err);process.exitCode=1})
+          EOF
+      - name: Publish only verified recovery data
+        run: |
+          sha256sum MRIAtlas-4.13-repair.bin
+          gh release upload atlas-4.13 MRIAtlas-4.13-repair.bin
+          gh release download atlas-4.13 -p MRIAtlas-4.13-repair.bin -D verify
+          cmp MRIAtlas-4.13-repair.bin verify/MRIAtlas-4.13-repair.bin
