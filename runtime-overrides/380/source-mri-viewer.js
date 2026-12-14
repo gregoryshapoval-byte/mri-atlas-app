@@ -5,6 +5,7 @@ import {AnnotationLayer} from './brain-labels.js';
 setupViewerPage();
 const $=s=>document.querySelector(s), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const moduleName=document.body.dataset.module;
+let footView;
 let data,annotationData,group=['contrast','vascular'].includes(new URLSearchParams(location.search).get('set'))?new URLSearchParams(location.search).get('set'):'multiplanar',panels=[];
 let viewSaveTimer, nodalLayer, malePelvisProfileController;
 const viewKey = moduleName+'-view-'+(document.body.dataset.viewRevision||'v1');
@@ -53,15 +54,16 @@ function initialIndex(series){
 }
 function highlightStructure(viewer,structure){
  const frame=viewer.series.frames[viewer.index];
- const point=viewer.ann.slice(frame)?.points.find(p=>p.structure===structure);
+ const point=footView?footView.footPoint(viewer.ann.slice(frame),structure):viewer.ann.slice(frame)?.points.find(p=>p.structure===structure);
  if(!point)return;
  if(!viewer.ann.on||!viewer.ann.markers)viewer.ann.setMode('points');
+ if(footView) viewer.ann.setMode('labels',true);
  viewer.ann.active().add(point.filter);
  viewer.ann.hiddenStructures.delete(point.structure);
  viewer.ann.selected=point.structure;
  viewer.ann.filtersUI();
  viewer.ann.render();
- if(femalePelvis){viewer.focusedStructure=structure;viewer.focusAnatomyPoint();}
+ if(femalePelvis||footView){viewer.focusedStructure=structure;viewer.focusAnatomyPoint();}
 }
 function jumpToPelvisLandmark(seriesId,frame,structure){
  const viewer=panels[0];
@@ -117,20 +119,22 @@ class Viewer{
  scale(z){this.zoom=clamp(z,1,5);this.transform()}
  applyDefaultView(){const frontal=moduleName==='wrist-mri'&&this.series.sourceSeries===668;this.rotation=0;this.flipX=1;this.flipY=defaultFlipY(this.series);this.x=this.y=0;if(this.stage)fitViewer(this);else this.zoom=frontal?2.14:1}
  focusAnatomyPoint(){
-  const f=this.series.frames[this.index],point=this.ann?.slice(f)?.points.find(p=>p.structure===this.focusedStructure),w=this.stage.clientWidth,h=this.stage.clientHeight;
+  const f=this.series.frames[this.index],point=footView?footView.footPoint(this.ann.slice(f),this.focusedStructure):this.ann?.slice(f)?.points.find(p=>p.structure===this.focusedStructure),w=this.stage.clientWidth,h=this.stage.clientHeight;
   if(!point){this.reset();return;}
   if(w&&h){const k=Math.min(w/700,h/760),zoom=Math.min(5,fitZoom(this)*1.65);this.zoom=zoom;this.x=-(point.x-f.width/2)*400*k/f.width*zoom;this.y=-(point.y-f.height/2)*400*k/f.width*zoom;this.transform();}
  }
- reset(){this.focusedStructure=null;if(this.gestures)this.gestures.lastTap=0;this.applyDefaultView();this.el.querySelector('.bright').value=this.el.querySelector('.ct').value=100;this.img.style.filter='none';this.transform();this.syncFitBaseline?.()}
+ reset(){this.focusedStructure=null;if(this.gestures)this.gestures.lastTap=0;this.applyDefaultView();footView?.fitFoot(this,fittedView);this.el.querySelector('.bright').value=this.el.querySelector('.ct').value=100;this.img.style.filter='none';this.transform();this.syncFitBaseline?.()}
  applyFrame(target){
+  const autoFit=footView&&!this.focusedStructure&&footView.isFitted(this,fittedView);
   if(target.series!==this.series){const ratio=this.zoom/fitZoom(this);this.series=target.series;this.index=target.index;this.select.value=this.series.id;if(wrist||hand){this.rotation=0;this.flipX=1;this.flipY=defaultFlipY(this.series);}fitViewer(this);const fitted=this.zoom;this.zoom=clamp(fitted*ratio,1,5);const r=this.zoom/fitted;this.x*=r;this.y*=r;this.syncFitBaseline?.();if(this.ann){this.ann.selected=null;this.ann.labelPage=0}}
   else this.index=target.index;
+  if(autoFit){footView.fitFoot(this,fittedView);this.transform()}
  }
  neighborFrame(delta){const t=resolveSeriesFrame(data,moduleName,this.series,this.index+delta);return t.series.frames[t.index]}
  move(i,sync=true){
   this.applyFrame(resolveSeriesFrame(data,moduleName,this.series,i));
   this.renderFrame();
-  if(femalePelvis&&this.focusedStructure!=null)this.focusAnatomyPoint();
+  if((femalePelvis||footView)&&this.focusedStructure!=null)this.focusAnatomyPoint();
   if(pelvicAtlas)pelvisPositions[this.series.id]=this.index;
   if(sync&&$('#link')?.checked)for(const p of panels)if(p!==this){
    if(zoneSeries(data,moduleName,this.series).includes(p.series)){
@@ -169,7 +173,13 @@ function updateViewerPair(){
 }
 function build(restore){
  const ss=data.series.filter(s=>s.group===group),count=$('#compare').checked?2:1;for(const p of panels){p.sizeObserver?.disconnect();p.setFullscreen(false)}panels=[];$('#viewers').replaceChildren();$('#viewers').classList.toggle('compare',count===2);
- for(let i=0;i<count;i++){const series=ss.find(s=>s.id===restore?.ids?.[i])||(i===0&&ss.find(s=>s.id===document.body.dataset.defaultSeries))||((femalePelvis||wrist)&&i===1&&ss.find(s=>pairedSequence(panels[0].series,s)))||((pelvicAtlas||wrist)&&i===1&&ss.find(s=>s!==panels[0].series))||ss[i]||ss[0];const p=new Viewer(series,restore?.indices?.[i]??initialIndex(series));panels.push(p);if(pelvicAtlas&&!Object.hasOwn(pelvisPositions,series.id))pelvisPositions[series.id]=p.index;$('#viewers').append(p.el);p.ann=new AnnotationLayer(p,annotationData);p.reset();(stablePelvicFit?watchPelvicViewerSize:watchViewerSize)(p)}
+ for(let i=0;i<count;i++){const series=ss.find(s=>s.id===restore?.ids?.[i])||(i===0&&ss.find(s=>s.id===document.body.dataset.defaultSeries))||((femalePelvis||wrist)&&i===1&&ss.find(s=>pairedSequence(panels[0].series,s)))||((pelvicAtlas||wrist)&&i===1&&ss.find(s=>s!==panels[0].series))||ss[i]||ss[0];const p=new Viewer(series,restore?.indices?.[i]??initialIndex(series));panels.push(p);if(pelvicAtlas&&!Object.hasOwn(pelvisPositions,series.id))pelvisPositions[series.id]=p.index;$('#viewers').append(p.el);p.ann=new AnnotationLayer(p,annotationData);p.reset();
+ if(footView){
+  const button=document.createElement('button');button.textContent='Весь кадр';
+  button.onclick=()=>{p.reset();Object.assign(p,fittedView({...p,series:{...p.series,fitBounds:null}}));p.transform()};
+  p.el.querySelector('.panelHead').append(button);
+ }
+ (stablePelvicFit?watchPelvicViewerSize:watchViewerSize)(p)}
  for(const id of ['vascular','multi','contrast']){
   const button=$('#'+id);
   if(!button)continue;
@@ -232,6 +242,10 @@ try{
   renderMeniscalGuide();
  }
  if(moduleName==='hip-mri')(await import('./hip-bursae.js')).addHipBursae(annotationData);
+ if(moduleName==='foot-mri'){
+  footView=await import('./ankle-view.js');
+  footView.footAtlas(annotationData);
+ }
  if(moduleName==='wrist-mri'){await (await import('./wrist-capitate.js')).addWristCapitate(annotationData);await (await import('./wrist-ligaments.js')).addWristLigaments(annotationData);await (await import('./wrist-review.js')).addWristReview(annotationData);(await import('./wrist-viewer.js')).configureWristViewer(annotationData);}annotationData.useSourceDefaults=true;annotationData.storageKey||=moduleName+'-anatomy-v1';if(moduleName==='female-pelvis-mri')for(const f of Object.values(annotationData.filters).flat())f.icon='female-pelvis-mri-icons/group-'+f.id+'.png';if(!data.series.some(s=>s.group===group))group=data.series[0].group;let saved;try{saved=JSON.parse(localStorage.getItem(viewKey));if(saved?.group!==group)saved=null;if(pelvicAtlas&&saved?.positions)pelvisPositions=saved.positions}catch{}const params=new URLSearchParams(location.search);const seriesParam=params.get('series');const temporalCT=moduleName==='temporal-bone-ct';const legacyFacial=temporalCT&&seriesParam==='cn-vii-reference';const requested=legacyFacial?'cor':seriesParam;const matchingSeries=data.series.find(s=>s.id===requested&&s.group===group);if(matchingSeries){const frame=legacyFacial?74:Number(params.get('frame'));const frameLinks=temporalCT||nodalOverview||moduleName==='face-neck-mri'||document.body.hasAttribute('data-frame-links');const index=frameLinks?matchingSeries.frames.findIndex(f=>f.sourceFrame===frame):0;if(pelvicAtlas&&index>=0)pelvisPositions[requested]=index;saved={ids:[requested],indices:[index<0&&pelvicAtlas?initialIndex(matchingSeries):Math.max(index,0)]}}build(saved);
  if(wrist&&params.has('landmark')){
   const {selectWristLandmark}=await import('./wrist-viewer.js');

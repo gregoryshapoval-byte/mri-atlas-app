@@ -1,3 +1,4 @@
+import {ankleHits} from './ankle-menu.js';
 import {breastHits} from './breast-quick.js';
 import {brainHits} from './brain-quick.js';
 import {orbitHits} from './orbit-quick.js';
@@ -80,6 +81,7 @@ export function regionalSearch(region,items,input,host){
      if(pelvis)results=[...pelvicHits(input.value,region.id),...results];
      if(region.id==="wrist")results=[...wristHits(input.value),...results];
      if(region.id==="shoulder")results=[...shoulderHits(input.value),...results];
+     if(region.id==='foot')results=[...ankleHits(input.value),...results];
      if(region.id==="knee")results=[...kneeHits(input.value),...results];
    }
    const seen=new Set([...host.querySelectorAll('a[href]')].filter(a=>!a.closest('details:not([open])')).map(a=>a.getAttribute('href')));

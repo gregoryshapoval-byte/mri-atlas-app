@@ -1,3 +1,4 @@
+import {ankleMenu} from './ankle-menu.js';
 import {breastHome} from './breast-quick.js';
 import {brainHome} from './brain-quick.js';
 import {orbitHome} from './orbit-quick.js';
@@ -375,6 +376,7 @@ function renderGroupedMenu() {
   if(area==='male-pelvis'&&!term){search.placeholder='PI-RADS, ложе, свищ, VI-RADS…';pelvicHome(host)}
   if(area==='wrist'&&!term){search.placeholder='TFCC, локтевая боль, фовеа…';wristHome(host)}
   if(area==='shoulder'&&!term){search.placeholder='Bankart, киста, отёк подостной…';shoulderHome(host)}
+  if(area==='foot'&&!term){search.placeholder='Диагноз или признак…';ankleMenu(host,brainRow)}
   if(area==='knee'&&!term){search.placeholder='Корень, ПКС, отёк, SIFK…';kneeHome(host)}
 }
 const directSearch=r&&!bones?regionalSearch(r,groupedItems,search,host):null;

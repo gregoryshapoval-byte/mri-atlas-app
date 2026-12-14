@@ -1,3 +1,4 @@
+import {levels,normalKey,normalURL} from './ankle-guide.js';
 import {anklePages} from './ankle274-data.js';
 import {ankleTopics, newCases} from './ankle-console-data.js';
 import {data as ligaments} from './ankle-ligaments-data.js';
@@ -16,39 +17,11 @@ const photoNotes = {
   'heel-pain': 'Ахиллово сухожилие утолщено у пяточного прикрепления, часть волокон прервана. Ретрокальканеальная сумка растянута жидкостью. Видны реактивные изменения пяточного бугра.',
 };
 
-const footSlices = {
-  'ankle-ligaments': {
-    'Латеральные связки': ['541-contraste_dp', 20, 9830, 'передняя и задняя таранно-малоберцовые связки'],
-    'Дистальный межберцовый синдесмоз': ['541-contraste_dp', 8, 1689, 'передняя и задняя нижние межберцовые связки'],
-    'Дельтовидная связка': ['543-contraste_dp', 124, 9827, 'задний таранно-большеберцовый пучок'],
-    'Подошвенная пяточно-ладьевидная связка': ['543-contraste_dp', 119, 1746, 'подошвенная пяточно-ладьевидная связка'],
-  },
-  'ankle-tendons': {
-    'Малоберцовые сухожилия': ['541-contraste_dp', 23, 2357, 'малоберцовые сухожилия и верхний удерживатель'],
-  },
-  'talar-olt': {
-    'Стадии Hepple': ['543-contraste_dp', 124, 1344, 'купол таранной кости'],
-  },
-  'ankle-impingement': {
-    'Задний': ['542-contraste_dp', 70, 1349, 'задний отросток таранной кости'],
-  },
-};
-const specificFootSlices = {
-  'deltoid-superficial-partial': ['541-contraste_dp', 20, 9825, 'поверхностный слой дельтовидной связки'],
-  'deltoid-normal': ['541-contraste_dp', 20, 9825, 'ориентиры слоёв дельтовидной связки'],
-};
-
-function normalLink(topicName, id) {
-  const target = specificFootSlices[id] ?? footSlices[page]?.[topicName];
-  const query = new URLSearchParams({ ankleModule: page, ankleCase: id });
-  if (!target) return link('МР-анатомия', 'foot-mri.html?' + query);
-  const [series, frame, structure, landmark] = target;
-  query.set('series', series);
-  query.set('frame', String(frame));
-  query.set('structure', String(structure));
-  const anchor = link('Срез нормы', 'foot-mri.html?' + query);
-  anchor.setAttribute('aria-label', 'Срез нормы · ' + landmark);
-  return anchor;
+function normalLink(id,shot=0){
+  const key=normalKey(page,id,shot);
+  const a=link('Срез нормы', normalURL(key,{ankleModule:page,ankleCase:id,shot}));
+  a.setAttribute('aria-label','Срез нормы · '+levels[key][2]);
+  return a;
 }
 
 function el(tag, text, cls) {
@@ -167,13 +140,13 @@ function init() {
   const section = el('section', null, 'a274');
   section.setAttribute('aria-label', 'Клинический выбор');
   const chooser = el('div', null, 'a274-chooser');
-  const topicLabel = el('label', 'Раздел');
+  const topicLabel = el('label');
   const topic = el('select');
-  topic.id = 'ankle-topic';
+  topic.id = 'ankle-topic';topic.setAttribute('aria-label','Раздел');
   topicLabel.append(topic);
-  const caseLabel = el('label', 'Пример');
+  const caseLabel = el('label');
   const picker = el('select');
-  picker.id = 'ankle-case';
+  picker.id = 'ankle-case';picker.setAttribute('aria-label','Пример');
   caseLabel.append(picker);
   topics.forEach(({label}, index) => topic.add(new Option(label, index)));
   chooser.append(topicLabel, caseLabel);
@@ -193,7 +166,7 @@ function init() {
   }
   main.append(section, old);
   const lead = main.querySelector(':scope > .lead');
-  if (lead) lead.textContent = 'Выберите раздел и пример';
+  if (lead) lead.hidden=true;
 
   function show(selected, updateUrl = false) {
     const group = topics.findIndex(entry => entry.cases.includes(selected));
@@ -202,6 +175,8 @@ function init() {
     picker.replaceChildren(...neighbors.map(entry => new Option(entry.title, entry.id)));
     picker.value = selected.id;
     const {id, title, photo, panels, diagrams, conclusion} = selected;
+    const draft=document.getElementById('clinicalDraft');
+    if(draft)draft.hidden=true;
     if (updateUrl) {
       const url = new URL(location.href);
       url.searchParams.set('case274', id);
@@ -211,7 +186,9 @@ function init() {
     status.textContent = title;
     const card = el('article', null, 'a274-case');
     card.id = 'case274-' + id;
-    card.append(el('h2', title));
+    const heading=main.querySelector(':scope > h1');
+    heading.textContent=title;
+    heading.title=config.title;
     const shots = el('section');
     shots.id = 'photos274';
     const schemeSection = el('section');
@@ -219,11 +196,11 @@ function init() {
     const description = el('section');
     description.id = 'notes274';
     nav.replaceChildren();
-    if (photo) nav.append(link('Снимки', '#photos274'));
+
     if (diagrams.length) nav.append(link('Схема', '#scheme274'));
-    nav.append(link('Описание', '#notes274'));
+
     if (neighbors.length > 1) nav.append(link('Сравнить', '#compare274'));
-    nav.append(normalLink(topics[group].label, id));
+    nav.append(normalLink(id));
 
     if (photo) {
       const note = id === 'g10' && page === 'heel-pain' ? photoNotes[page] :
@@ -232,7 +209,12 @@ function init() {
       (panels.length ? panels : [null]).forEach((panel, index) => {
         const label = panel?.label ?? title;
         const caption = [panel?.label, panel?.sequence ?? photo.sequence, credit].filter(Boolean).join(' · ');
-        shots.append(gallery(photo.file, label, caption, panel?.box, index));
+        const panelFigure=gallery(photo.file,label,caption,panel?.box,index);
+        panelFigure.id='shot-'+index;
+        const normal=normalLink(id,index);
+        normal.textContent='Норма · '+levels[normalKey(page,id,index)][2]+' ↗';
+        panelFigure.querySelector('button').after(normal);
+        shots.append(panelFigure);
         if (index === 0) shots.append(el('p', note, 'a274-key'));
       });
       const original = el('details', null, 'a274-source');
@@ -261,7 +243,11 @@ function init() {
       });
       card.append(schemeSection);
     }
-    if (conclusion) description.append(el('h3', photo ? 'Вариант заключения' : 'Учебный вариант заключения'), el('p', conclusion));
+    if (conclusion) {
+      const heading=el('h3',photo?'Вариант заключения':'Учебный вариант заключения');
+      heading.id='ankleConclusion';
+      description.append(heading,el('p',conclusion));
+    }
     card.append(description);
 
     if (neighbors.length > 1) {
@@ -280,6 +266,24 @@ function init() {
       }
       card.append(compare);
     }
+    if(photo)shots.querySelector('figure').after(nav);
+    else card.prepend(nav);
+    const copyText=(caption,text)=>{
+      const button=el('button',caption);
+      button.onclick=async()=>{
+        const value=(photo?'МР-пример':'Учебная схема')+' · '+title+'\n'+text;
+        try{await navigator.clipboard.writeText(value);button.textContent='Скопировано'}
+        catch{
+          const field=el('textarea');field.readOnly=true;field.value=value;
+          field.setAttribute('aria-label',caption);button.replaceWith(field);field.select();
+        }
+      };
+      return button;
+    };
+    const actions=el('div',null,'a274-copy');
+    actions.append(copyText(photo?'Копировать описание':'Копировать ориентиры',description.querySelector('p').textContent));
+    if(conclusion)actions.append(copyText('Копировать заключение',conclusion));
+    description.append(actions);
     display.replaceChildren(card);
   }
 
@@ -308,6 +312,11 @@ function init() {
     const target = document.getElementById(hash);
     if (target && old.contains(target)) old.open = true;
     if (directCase) target?.scrollIntoView();
+    if (/^shot-\d+$/.test(hash)&&target){
+      Promise.allSettled([...display.querySelectorAll('#photos274 img')].map(img=>{
+        img.loading='eager';return img.decode();
+      })).then(()=>target.scrollIntoView({block:'start'}));
+    }
   }
   window.addEventListener('hashchange', reveal);
   reveal();

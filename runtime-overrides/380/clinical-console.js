@@ -130,6 +130,15 @@ export function installClinicalKeys(){
    });
    bar.append(b);
  }
+ if(['ankle-ligaments','ankle-tendons','talar-olt','ankle-impingement','heel-pain'].includes(page)){
+   jump('Снимки',()=>byId('photos274')||byId('scheme274'));
+   jump('Отличия',()=>details||brief);
+   jump('Описание',()=>byId('notes274'));
+   jump('Вывод',()=>byId('ankleConclusion')||byId('notes274'));
+   jump('Шаблон',()=>draft);
+   bar.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';
+   return;
+ }
  const firstPanel=target(tabs[0])||get(['topics271','features','patterns','primary','criteria']);
  if(viewer||firstPanel)jump(viewer?'Снимки':'Разбор',()=>viewer||firstPanel);
  jump('Отличия',()=>details||brief);
