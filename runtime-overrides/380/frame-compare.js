@@ -87,13 +87,16 @@ const css=`
 :host{color-scheme:dark;font:14px/1.3 system-ui;color:#e5f6fa}*{box-sizing:border-box}
 button{color:#d8f6f5;background:#162e40;border:1px solid #375667;border-radius:10px;font:600 14px/1.15 system-ui;min-width:40px;min-height:42px;padding:6px;cursor:pointer}
 button:focus-visible{outline:2px solid #8ce2d2}button[aria-pressed=true]{background:#86e1d1;color:#102433}
-button:disabled{opacity:.5}.line{display:flex;align-items:center;gap:5px;margin:4px 0}.line button{flex:1;font-size:13px;min-width:0;padding:4px}.line button:first-child{color:#98e6dc}.line button:last-child{flex:0 0 42px}
+button:disabled{opacity:.5}.line{display:flex;align-items:stretch;gap:4px;margin:2px 0;flex-wrap:wrap}.line button{flex:1 1 74px;font-size:13px;min-width:0;padding:3px;overflow-wrap:anywhere;text-wrap:balance}.line button:first-child{color:#98e6dc}.line button:nth-last-child(-n+2){flex:0 0 42px}
+.line button.jump{flex-basis:62px}
+.line:has(button:nth-last-child(2):not([hidden])) button:first-child{flex-basis:60px}
+.line:has(button:nth-last-child(2):not([hidden])) button:nth-last-child(3){flex-basis:61px}
 dialog{background:#0b1520;color:inherit;width:min(100%,850px);height:100dvh;max-height:100%;max-width:100%;border:0;padding:8px;margin:auto;overscroll-behavior:contain}
 dialog[open]{display:flex;flex-direction:column;gap:6px}dialog::backdrop{background:#03090df5}
 .top,.scale{display:flex;gap:5px}.top button:not(:last-child),.scale button{flex:1}
 .frame{flex:1;min-height:110px;position:relative;overflow:hidden;background:#020609;touch-action:none;cursor:grab}
 .crop{position:absolute;overflow:hidden;transform-origin:center}.crop img{position:absolute;max-width:none;max-height:none;user-select:none;pointer-events:none}
-.name{font-weight:600;overflow-wrap:anywhere;max-height:3.9em;overflow:auto}
+.name{font-weight:600;overflow-wrap:anywhere;max-height:5.2em;overflow:auto;flex-shrink:0}
 small{font-size:12px;color:#b1c7d7}.warn{color:#f9d99d}
 @media(max-height:500px){dialog[open]{display:grid;grid-template-columns: minmax(0,1fr) minmax(210px,33%);grid-template-rows:auto auto 1fr auto auto}.frame{grid-area:1/1/6/2}.top,.name,.scale,small{grid-column:2}.scale{align-self:end}}
 `;
@@ -204,9 +207,9 @@ function mount(stage){
    focusView(up?stage:plate);
    jump.textContent=up?'Схема ↓':'Снимок ↑';
   });
-  jump.hidden=true;
+  jump.className='jump';jump.hidden=true;
   jump.style.color='#92e5d6';
-  host.pairPlate=n=>{plate=n;jump.hidden=!n||pair.length===2};
+  host.pairPlate=n=>{plate=n;jump.hidden=!n};
   line.insertBefore(jump,select);
   const watch=new IntersectionObserver(([entry])=>{
    jump.textContent=entry.boundingClientRect.bottom<innerHeight*.28?'Снимок ↑':'Схема ↓';
@@ -245,7 +248,7 @@ function install(){
  const style=make('style',`
  atlas-ab[hidden],[data-intro14]{display:none!important}
  body button.intro14{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:680px;grid-column:1/-1;
- margin:4px auto;padding:6px;min-height:42px;background:#152d3a;color:#a0e9df;border:1px solid #375667;border-radius:10px;font:600 14px/1.2 system-ui}
+ margin:2px auto;padding:4px;min-height:42px;background:#152d3a;color:#a0e9df;border:1px solid #375667;border-radius:10px;font:600 14px/1.2 system-ui}
  body .tfcc-gallery figure>atlas-ab{order:2}
  @media(max-height:460px){
  body.shWork main{padding-block-start:5px!important}
@@ -256,7 +259,9 @@ function install(){
  body:is(.wWork,.shWork) :is(.wBrief,.shBrief) p{margin-block:1px}
  }
  @media(max-width:700px){
- body:has(atlas-ab) main{padding-block-start:5px}
+ body:has(atlas-ab) main{padding-block-start:4px}
+ body:has(atlas-ab) :is(.shBrief,.wBrief,#orbitBrief,.bBrief,.hepBrief,.pcBrief,.fcBrief,#clinicalBrief,.clinicalBrief,#kReader .kBrief) :is(p,button){overflow-wrap:anywhere;min-width:0}
+ body:has(atlas-ab) main h1{text-wrap:balance;overflow-wrap:anywhere}
  body:has(.intro14[aria-expanded=false]) :is(.eyebrow,.femalePelvisRelated){display:none}
  body:has(.intro14[aria-expanded=false]) .rectal-heading h1{font-size:17px!important;line-height:1.2;margin:3px 0}
  body:has(.intro14[aria-expanded=false]) .rectal6-view .pcHead span{font-size:0;line-height:0}

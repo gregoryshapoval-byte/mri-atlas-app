@@ -55,15 +55,25 @@ function acquisition(){
 }
 const css=`
 aside{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;padding-block:2px;align-items:stretch}
-aside button{min-width:0;font:600 13px/1.2 system-ui;min-height:40px;padding:5px 8px}
-aside .ref{color:#a4f0e2;background:#11333b;border-color:#376361;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-aside .field{color:#ffd69a;background:#332b21;border-color:#695339}
-aside .ref[hidden]+.field{grid-column:1/-1}
+aside button{min-width:0;font:600 13px/1.2 system-ui;min-height:42px;padding:4px 6px}
+aside .ref{color:#a4f0e2;background:#11333b;border-color:#376361;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+aside .field{max-width:9em;overflow-wrap:anywhere;color:#ffd69a;background:#332b21;border-color:#695339}
+aside .ref[hidden]+.field{grid-column:1/-1;max-width:none}
 aside div{grid-column:1/-1;background:#122835;color:#e3eff6;font:14px/1.4 system-ui;text-align:left;border-left:3px solid #ffc677;padding:9px;border-radius:8px;overflow-wrap:anywhere}
 aside p{margin:2px 0 6px}
 aside small{display:block}aside>small{grid-column:1/-1}aside>small:empty{display:none}
 `;
 const make=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n};
+// Keep laterality and distinguishing qualifiers in the full accessible name and viewer.
+export function pairCaption(title){
+ const short=title.trim().replace(/^Для сравнения · /,'')
+  .replace('Прогрессирующая мультифокальная лейкоэнцефалопатия (ПМЛ)','ПМЛ');
+ if(short.length<=38)return short;
+ const parts=short.split(' · ');
+ if(parts.length===2&&/объёмного образования/.test(parts[0]))
+  return parts[1].includes('(DCIS)')?'DCIS · сегментарное усиление':parts[1];
+ return short;
+}
 export function diagnosticBar(root,stage,take,compare,allowed){
  let previous,bar;
  return ()=>{
@@ -76,7 +86,12 @@ export function diagnosticBar(root,stage,take,compare,allowed){
   bar=make('aside');
   const more=make('div'),ref=make('button'),field=make('button','1,5 Тл'+(grade?' · '+grade:''));
   more.hidden=true;ref.className='ref';field.className='field';
-  ref.hidden=!(frame&&title);if(!ref.hidden)ref.title=ref.textContent='А/Б · '+title;
+  ref.hidden=!(frame&&title);
+  if(!ref.hidden){
+   ref.title='А/Б · '+title;
+   ref.setAttribute('aria-label',ref.title);
+   ref.textContent='А/Б · '+pairCaption(title);
+  }
   ref.type=field.type='button';
   field.setAttribute('aria-expanded','false');
   if(limit)more.append(make('p',limit));
