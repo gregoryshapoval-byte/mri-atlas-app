@@ -18,7 +18,7 @@
 <a href="#read">Как читать</a><a href="#map">Карта</a><a href="#roi">ROI и кривая</a><a href="#modes">Режимы</a><a href="#dwi">ДВИ и ИКД</a><a href="#errors">Ошибки</a>
 </nav>
 <section id="ge" hidden>
-<div class="geTitle"><a href="#read">‹ Практикум</a><strong>GE · MR Breast</strong><button id="geReset">Сброс</button></div>
+<div class="geTitle"><a href="#read">‹ Практикум</a><a href="#geCases">Случаи МЖ</a><button id="geReset">Сброс</button></div>
 <div id="geModes"></div><div id="geTasks"></div><div id="geBrief" aria-live="polite"></div>
 <div id="geTrouble" class="geLesson" hidden>
 <label for="geSymptom">Что видно на экране?</label>
@@ -120,7 +120,16 @@
 <a class="next" href="#roi">Сравнить ROI и смоделировать смещение →</a>
 <a class="next" href="#errors">Ошибки и примеры описания →</a>
 </section>
+<section id="geCases" hidden>
+<div class="row"><a href="#ge">‹ К станции</a><a href="#read">Как читать</a><button id="caseJump">Разбор ↓</button></div>
+<select id="caseChoice" aria-label="Клинический пример"></select>
+<div id="caseViewer"></div>
+<div class="row"><button id="caseMarks" aria-pressed="true">Скрыть разметку</button><button id="caseNext">Следующий случай →</button></div>
+<div id="caseNotes" class="brief"></div>
+<details><summary>Источник и доступные серии</summary><div id="caseSource"></div></details>
+</section>
 <section id="read">
+<a class="next" href="#geCases">Клиническая галерея · 7 случаев</a>
 <h2>Как разложить исследование</h2>
 <p>Для динамического контрастирования (DCE) открой одну железу на одном уровне в четырёх окнах. Синхронизируй прокрутку по координатам и проверь совпадение по соску и сосудам.</p>
 <div class="windows">

@@ -169,6 +169,38 @@ with h['serve']() as base,h['sync_playwright']() as pw:
     p.click('.geTitle a')
     p.wait_for_selector('#read')
     assert 'Phase' in p.text_content('#gePlay')
+    p.goto(base+'breast-station.html#geCases')
+    for w,hgt in [(320,640),(393,820),(820,393)]:
+        p.set_viewport_size(dict(width=w,height=hgt))
+        files=set()
+        for i in range(7):
+            p.select_option('#caseChoice',index=i)
+            assert p.locator('#caseSource a').count()==2
+            assert 'creativecommons.org' in p.locator('#caseSource a').last.get_attribute('href')
+            assert p.locator('#caseViewer .frame').bounding_box()['y']<150
+            for btn in p.locator('#caseViewer .row').first.locator('button').all():
+                btn.click()
+                img=p.locator('#caseViewer img')
+                img.evaluate('img=>img.decode()')
+                files.add(img.get_attribute('src'))
+                assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                zoom=p.locator('#caseViewer .row').last.locator('button')
+                if zoom.is_visible():
+                    zoom.click()
+                    assert img.evaluate("img=>img.style.transform==='none'")
+                    zoom.click()
+            diagram=p.locator('#caseViewer svg')
+            with_marks=diagram.screenshot()
+            p.click('#caseMarks')
+            assert p.locator('#caseViewer .mark').is_hidden()
+            assert diagram.screenshot()!=with_marks
+            p.click('#caseMarks')
+            assert p.locator('#caseViewer .mark').is_visible()
+        assert len(files)==16,len(files)
+        p.click('#caseNext')
+        assert p.locator('#caseChoice').evaluate('e=>e.selectedIndex')==0
+    p.click('#geCases a[href="#ge"]')
+    p.wait_for_selector('#ge')
     assert not errors,errors
     browser.close()
     print('GE OK')

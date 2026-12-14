@@ -47,3 +47,21 @@ ol{padding-left:22px}
 @media(max-height:460px){.frame{height:70svh}}
 main:has(#map:not([hidden]),#dwi:not([hidden])) h1{display:none}
 body:has(#map:not([hidden]),#dwi:not([hidden])) header{padding-block:4px}
+body:has(#geCases:not([hidden])) :is(header,h1,.geStart,main>nav){display:none}
+#geCases .row>*{min-height:37px;font-size:13px;padding:5px}
+#geCases select{font-size:15px;min-height:40px}
+#geCases .frame{height:clamp(195px,38svh,430px)}
+#geCases .frame img{transform-origin:center}
+#geCases figure{margin:6px 0;background:#101f2a;border-radius:10px}
+#geCases svg{width:100%;display:block;max-height:142px}
+#geCases figcaption{font-size:13px;padding:3px 8px;color:#c5d6e4}
+#geCases figure.plain .mark{visibility:hidden}
+#caseNotes p{margin:6px 0}
+#caseNotes p:last-child b{color:#ffd39e}
+#caseSource a{display:inline}
+@media(max-height:460px) and (min-width:650px){
+ #caseViewer{display:grid;grid-template-columns:1.1fr 1fr;gap:6px;align-items:center}
+ #caseViewer .row:first-child{grid-column:1/-1}
+ #caseViewer .frame{grid-row:2/4;height:55svh}
+ #caseViewer figure{grid-column:2;grid-row:2}
+}

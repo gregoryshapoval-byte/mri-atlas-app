@@ -46,6 +46,7 @@ $('filter').oninput=filter;
 function route(){
  const id=location.hash.slice(1);
  const mode=modes.some(m=>m[0]===id);
+ if(id==='geCases'&&!$('caseViewer').children.length)showCase();
  const section=mode?'modes':$(id)?.matches('main>section')?id:'read';
  for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==section;
  for(const a of document.querySelectorAll('nav a'))a.setAttribute('aria-current',a.hash==='#'+section?'page':'false');
@@ -60,12 +61,12 @@ window.addEventListener('load',route,{once:true});
 document.querySelector('nav').addEventListener('click',e=>{if(e.target.hash===location.hash)route()});
 const sourceMap=['Gity и соавт. · рис. 1b, c, e','10.4048/jbc.2015.18.2.187','BY-NC','by-nc/3.0'];
 const observers=new Map();
-function viewer(host,panels,source,first){
+function viewer(host,panels,source,first,figure=null){
  const box=$(host),switcher=el('div','','row'),frame=el('a',null,'frame'),img=el('img'),tip=el('div',null,'tip'),controls=el('div',null,'row');
  frame.append(img);
  const zoom=button('Весь кадр',()=>{full=!full;render()});
  const toggle=button('Скрыть подпись',()=>{tip.hidden=!tip.hidden;toggle.textContent=tip.hidden?'Подпись':'Скрыть подпись'});
- controls.append(zoom,toggle);
+ controls.append(zoom);if(!figure)controls.append(toggle);
  const credit=el('small');credit.append(link(source[0],'https://doi.org/'+source[1]),' · ',link('CC '+source[2],'https://creativecommons.org/licenses/'+source[3]+'/'));
  let index=first,full=false;
  function render(){
@@ -76,18 +77,30 @@ function viewer(host,panels,source,first){
    if(!img.naturalWidth||!img.clientWidth)return;
    const w=img.clientWidth,h=img.clientHeight;
    const f=Math.min(w/img.naturalWidth,h/img.naturalHeight);
+   if(figure){
+     const offset=(pct,size,windowSize)=>{
+       const max=Math.max(0,(size*z-windowSize)/2);
+       return Math.min(max,Math.max(-max,(.5-pct/100)*size*z));
+     };
+     img.style.transform=full?'none':'translate('+offset(x,img.naturalWidth*f,w)+'px,'+offset(y,img.naturalHeight*f,h)+'px) scale('+z+')';
+     return;
+   }
    img.style.transformOrigin=(w/2+(x/100-.5)*img.naturalWidth*f)+'px '+(h/2+(y/100-.5)*img.naturalHeight*f)+'px';
   };
   img.onload=position;img.reposition=position;position();
-  img.style.transform=full?'none':'scale('+z+')';
+  if(!figure)img.style.transform=full?'none':'scale('+z+')';
+  zoom.hidden=z===1;
   zoom.textContent=full?'Приблизить область':'Весь кадр';
   tip.textContent=hint;
   [...switcher.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)));
-  try{sessionStorage.setItem('ws:'+file.split('/').pop().split('-')[0],index)}catch{}
+  try{sessionStorage.setItem(figure?'clinical:'+panels[0][1]:'ws:'+file.split('/').pop().split('-')[0],index)}catch{}
  }
  panels.forEach(([name],j)=>switcher.append(button(name,()=>{index=j;full=false;render()})));
- try{const saved=sessionStorage.getItem('ws:'+panels[0][1].split('/').pop().split('-')[0]);if(saved!==null&&panels[Number(saved)])index=Number(saved)}catch{}
- box.replaceChildren(switcher,frame,controls,tip,credit);render();
+ try{const saved=sessionStorage.getItem(figure?'clinical:'+panels[0][1]:'ws:'+panels[0][1].split('/').pop().split('-')[0]);if(saved!==null&&panels[Number(saved)])index=Number(saved)}catch{}
+ box.replaceChildren(switcher,frame,controls);
+ if(figure){box.append(figure);$('caseSource').replaceChildren(credit)}
+ else box.append(tip,credit);
+ render();
  observers.get(host)?.disconnect();
  const observer=new ResizeObserver(()=>img.reposition());observer.observe(frame);observers.set(host,observer);
 }
@@ -109,6 +122,98 @@ function diffusion(){
  $('openCase').href='breast-real.html#'+id;
 }
 $('switchCase').onclick=()=>{second=!second;diffusion()};diffusion();
+
+// The series are already distributed with the pinned runtime. No patient workstation photos.
+const cc=(who,doi,nc=false)=>[who,doi,nc?'BY-NC':'BY',nc?'by-nc/4.0':'by/4.0'];
+const massPanels=(id,positions)=>['DCE','T2 FS','ДВИ','ИКД'].map((name,i)=>
+ [name,'breast-real/'+id+'-'+['dce','t2','dwi','adc'][i]+'.webp',...positions[i]]);
+const peng=fig=>cc('Peng и соавт. · рис. '+fig,'10.3390/diagnostics11122273');
+const clinical=[
+ {name:'Фоновое усиление · обе железы',pattern:'background',source:cc('La Forgia и соавт. · рис. 5b','10.3390/jpm11040256'),
+  panels:[['После контраста','breast-response/complete-b.webp',50,50,1]],
+  caption:'Сравни распределение фона справа и слева.',
+  sign:'Слабое двустороннее фоновое усиление, на этом кадре примерно симметричное.',
+  check:'Сравни обе железы на одной фазе. Ищи участок, выделяющийся на фоне железистой ткани.',
+  caution:'Кадр после неоадъювантной терапии. По публикации фон снизился с умеренного до слабого. По одному кадру ответ опухоли не оценивают.'},
+ {name:'Сосуд · ловушка при выборе ROI',pattern:'vessel',source:cc('Aslan и соавт. · рис. 3','10.4274/dir.2023.232393',true),
+  panels:[['SUB + T2','breast-birads/follow-up-1.webp',15,48,2.55]],
+  caption:'На левой панели сравни ветвящийся ход с отдельным узлом.',
+  sign:'Линейные ветвящиеся структуры на субтракции. Цель упражнения — исключить сосуд из ROI.',
+  check:'На станции проследи непрерывность на соседних срезах. Проверь форму на исходной T1 после контраста.',
+  caution:'Авторская окружность на T2 относится к узлу 8 мм. Нажми «Весь кадр» для сравнения панелей. Стопки срезов здесь нет.'},
+ {name:'Простые кисты',pattern:'cysts',source:cc('Jones и соавт. · рис. 5','10.1259/bjr.20220280'),
+  panels:[['T2 FS','breast-birads/cysts-1.png',85,54,1.9],['T1 FS после','breast-birads/cysts-2.png',85,55,1.9]],
+  caption:'Полость с тонкой стенкой, без внутреннего узла.',
+  sign:'Чётко очерченные полости с высоким сигналом на T2. В публикации внутреннее усиление отсутствует.',
+  check:'Сопоставь стенку и содержимое. На станции проверь вычитание и наличие пристеночного компонента.',
+  caution:'Срезы могут различаться по уровню. Только яркого сигнала на T2 для диагноза недостаточно.'},
+ {name:'Фиброаденома',pattern:'fibro',source:peng(3),
+  panels:massPanels('fibroadenoma',[[19,64,2.35],[18,63,2.2],[15,66,2.3],[15,66,2.25]]),
+  caption:'Овальная форма и тёмная внутренняя перегородка.',
+  sign:'Справа овальный дольчатый узел с тёмной перегородкой и высоким сигналом на T2.',
+  check:'ДВИ b1000 сопоставь с ИКД. Выраженного снижения ИКД в этом примере нет.',
+  caution:'Яркость на ДВИ может отражать вклад T2. Одна перегородка не устанавливает диагноз.'},
+ {name:'Инвазивная протоковая карцинома',pattern:'invasive',source:peng(4),
+  panels:massPanels('invasive-mass',[[77,46,2.25],[76,47,2.15],[78,48,2.3],[77,47,2.25]]),
+  caption:'Неправильная форма и неоднородное усиление.',
+  sign:'Слева узел неправильной формы, неоднородно накапливающий контраст.',
+  check:'Высокий сигнал на ДВИ b1000 и снижение ИКД в соответствующей зоне поддерживают ограничение диффузии.',
+  caution:'Гистологический тип известен из публикации. Карты ИКД недостаточно для его определения.'},
+ {name:'Сегментарное NME',pattern:'nme',source:cc('Aydin и соавт. · рис. 2','10.3390/diagnostics15233084'),
+  panels:[['T1 FS после · сагиттально','breast-real/segmental-dcis-post.webp',50,61,1.38]],
+  caption:'Сегментарное распределение от соска в глубину железы.',
+  sign:'В нижненаружном квадранте справа — сгруппированные участки усиления без отдельного узла, местами кольцевидные.',
+  check:'Оцени распределение и внутренний рисунок по серии срезов. В источнике гистологически подтверждена протоковая карцинома in situ.',
+  caution:'Единственный сагиттальный кадр не позволяет измерить полную протяжённость или восстановить кинетику.'},
+ {name:'Аденоз · ловушка на цветовой карте',pattern:'adenosis',source:sourceMap,
+  panels:[['T2 FS','breast-mimics/adenosis-b.png',87,65,2.15],['SUB','breast-mimics/adenosis-c.png',91,70,2.22],['Карта','breast-mimics/adenosis-e.png',86,67,2.15]],
+  caption:'Стрелка в задних отделах левой железы.',
+  sign:'Неправильный узел с тонкими спикулами и быстрым усилением. В публикации описан аденоз.',
+  check:'Сверь участок на субтракции и авторской карте. Подозрительная морфология требует самостоятельной оценки.',
+  caution:'Цветовая карта из статьи не идентифицирована как SER, MSI или PEI этой станции.'}
+];
+function schematic(c){
+ const shapes={
+   background:'<path d="M37 67Q46 20 68 35T85 66M155 66Q166 22 185 36T204 68" fill="none" stroke="#71919e" stroke-width="14"/>',
+   vessel:'<path d="M61 79Q65 59 59 48L42 31M60 51L73 27M65 42L84 40" fill="none" stroke="#bce6ed" stroke-width="4"/>',
+   cysts:'<g fill="#b9e8ef"><circle cx="181" cy="51" r="13"/><circle cx="199" cy="67" r="7"/><circle cx="51" cy="65" r="6"/></g>',
+   fibro:'<ellipse cx="57" cy="58" rx="20" ry="14" fill="#b5dce2"/><path d="M45 47Q55 52 61 71" stroke="#182f3d" stroke-width="3" fill="none"/>',
+   invasive:'<path d="M162 37L175 41L185 33L188 45L202 49L196 60L200 70L182 66L173 76L166 65L154 59L161 51Z" fill="#b5dce2"/>',
+   nme:'<g fill="#a9dde5">'+[[56,55],[72,52],[76,62],[92,47],[96,58],[100,69],[113,52],[118,64],[122,77]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4"/>').join('')+'</g>',
+   adenosis:'<path d="M169 55L181 59L188 44L190 58L206 51L196 65L211 71L195 72L197 84L185 75L173 82L178 69L162 62L181 63Z" fill="#b5dce2"/>'
+ };
+ const outlines=c.pattern==='nme'?'M172 9L159 90Q62 98 32 52Q64 16 172 9Z':'M10 84Q14 15 57 16Q108 11 113 76L127 76Q132 11 183 16Q226 15 230 84Q120 75 10 84Z';
+ const marks={background:'M28 69V75H93V69M147 69V75H212V69',vessel:'M29 63L52 51M46 51H52L50 57',cysts:'M150 31L167 43',fibro:'M83 29L58 53',invasive:'M148 24L161 36',nme:'M43 54L130 35M43 54L130 85',adenosis:'M150 35L177 54'};
+ const fig=el('figure');
+ fig.innerHTML='<svg viewBox="0 0 240 102" role="img" aria-label="Учебная схема. '+c.caption+'"><path d="'+outlines+'" fill="#243d50" stroke="#7392a1"/>'+shapes[c.pattern]+
+  '<g class="mark" stroke="#ffd277" stroke-width="3" fill="none"><path d="'+marks[c.pattern]+'"/></g></svg>';
+ fig.append(el('figcaption','Схема · '+c.caption));
+ return fig;
+}
+function showCase(){
+ const c=clinical[$('caseChoice').selectedIndex];
+ const panels=c.panels.map(([name,file,x,y,z])=>[name,file,c.caption,x,y,z]);
+ viewer('caseViewer',panels,c.source,0,schematic(c));
+ $('caseSource').append(el('p','Выделенные панели · '+c.panels.map(p=>p[0]).join(' / ')+'. Полная динамика и карты GE не представлены.'));
+ if(c.source[2]==='BY-NC')$('caseSource').append(el('p','Только некоммерческое использование с указанием авторства.'));
+ $('caseMarks').setAttribute('aria-pressed',true);
+ $('caseMarks').textContent='Скрыть разметку';
+ $('caseNotes').replaceChildren(el('strong',c.name),...['Признак','Проверка','Ловушка'].map((key,i)=>{
+   const p=el('p');p.append(el('b',key+' · '),[c.sign,c.check,c.caution][i]);return p;
+ }));
+}
+clinical.forEach((c,i)=>$('caseChoice').add(new Option(['Симметричный фон','Сосуд и ROI','Кисты','Фиброаденома','Инвазивная карцинома','Усиление без узла · NME','Аденоз'][i])));
+$('caseChoice').onchange=showCase;
+$('caseNext').onclick=()=>{
+ $('caseChoice').selectedIndex=($('caseChoice').selectedIndex+1)%clinical.length;
+ showCase();window.scrollTo(0,0);
+};
+$('caseMarks').onclick=()=>{
+ const hidden=$('caseViewer').querySelector('figure').classList.toggle('plain');
+ $('caseMarks').textContent=hidden?'Показать разметку':'Скрыть разметку';
+ $('caseMarks').setAttribute('aria-pressed',!hidden);
+};
+$('caseJump').onclick=()=>$('caseNotes').scrollIntoView({block:'center'});
 
 // These are invented signal intensities for the diagram only.
 const zones=[
