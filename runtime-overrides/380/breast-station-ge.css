@@ -33,3 +33,12 @@ main:has(#map:not([hidden]),#dwi:not([hidden])) .geStart{display:none}
 #geStudy .row{margin-bottom:5px}
 #geSlice{font-size:13px}
 #geScreens:not([hidden]){display:flex;gap:5px}
+#gePanes [data-roi],#gePanes [data-point]{cursor:crosshair}
+.geLesson{font-size:14px;line-height:1.4;margin:8px 0;padding:10px;background:#142937;border-radius:10px}
+.geLesson p{margin:5px 0}
+.geLesson b{color:#92e6d7}
+.geLesson button{font-size:13px;padding:5px;min-height:38px}
+#geReadout{min-height:3em}
+#geCompare{font-variant-numeric:tabular-nums}
+#geCompare .row{margin:6px 0}
+#gePhases button{min-width:0}

@@ -16,6 +16,8 @@ const signals = [
  [748,750,743,751,767,743,788,769]
 ];
 const hints = ['После раннего пика сигнал снижается. Сравни с Б в том же узле.','Сигнал продолжает расти. Одна ROI не отражает неоднородность всего узла.','В центре усиления нет. Измерь стенку.','Сосуд даёт резкий пик. Проследи его ход и исключи из ROI.','Автомасштаб растягивает колебания. Даже на пике прирост всего около 5,3 %.'];
+const times=signals[0].map((_,i)=>55*i);
+const bolus=10;
 const letters = 'АБВГД';
 let second,zoom,stale,mode,phase,zone,computed,green,rock,timer,step;
 const num = key => Number(el(key).value);
@@ -36,15 +38,42 @@ const ranges=[
 for(const [id,title,min,max] of ranges){
  const mask=min===0;
  el(mask?'Mask':'Ranges').insertAdjacentHTML('beforeend','<label for="ge'+id+'">'+title+'<output id="ge'+id+'Val"></output></label><input id="ge'+id+'" type="range" min="'+min+'" max="'+max+'">');
- el(id).oninput=()=>{if(!mask&&computed){stale=true;computed=false;second=false;zoom=-1};draw()};
+ el(id).oninput=()=>{if(mask)draw();else changePoints({})};
 }
 const tabButtons=tabs.map((name,i)=>button('Tabs',name,()=>{stop();if(task===0&&[3,4].includes(i)){task=2;brief()}mode=i;second=false;zoom=-1;draw()}));
 const phases=signals[0].map((_,i)=>button('Phases',i+1,()=>{stop();phase=i;draw()}));
+function changePoints(values){
+ for(const [key,value] of Object.entries(values))el(key).value=value;
+ if(computed){stale=true;computed=false;second=false;zoom=-1}
+ draw();
+}
+el('Early').onclick=()=>changePoints({Pre:1,In:3,Out:8});
+el('Later').onclick=()=>changePoints({Pre:1,In:4,Out:8});
+el('PickIn').onclick=()=>changePoints({In:phase+1});
+el('PickOut').onclick=()=>changePoints({Out:phase+1});
+function ratio(s,i,j){
+ return s[j]>s[0]?(s[i]-s[0])/(s[j]-s[0]):null;
+}
+function compare(s,error){
+ const peak=s.indexOf(Math.max(...s));
+ el('Peak').textContent=['Локальный пик','Рост до последней фазы','Нет прироста','Пик сосуда','Слабые колебания'][zone]+
+   ([0,3].includes(zone)?' · rank '+(peak+1)+' · '+(times[peak]-bolus)+' с после введения':'');
+ el('Hint').textContent=hints[zone];
+ const pair=[2,3].map(i=>ratio(s,i,7)?.toFixed(2)??'—');
+ for(const [i,id] of ['Early','Later'].entries()){
+   el(id).textContent='1/'+(i+3)+'/8 · '+pair[i];
+   el(id).setAttribute('aria-pressed',!error&&num('In')===i+3&&num('Out')===8);
+ }
+ el('Difference').textContent='SER · ROI '+letters[zone]+'. '+(zone===2?'Поздний прирост равен нулю. Отношение не определено.':
+ zone===4?'Слабое усиление. Достоверного вымывания нет.':
+ 'Меняется только ранняя точка. Прирост '+(s[2]-s[0])+' → '+(s[3]-s[0])+', поздний остаётся '+(s[7]-s[0])+'. '+(zone===0?'Фаза 4 уже после пика.':zone===3?'Обе точки после пика сосуда.':'Обе точки на подъёме.'));
+ el('Points').textContent=error||['Pre','In','Out'].map(k=>k+' '+num(k)+' · S '+s[num(k)-1]).join(' / ');
+}
 function metric(s,kind){
  const late=num('Out')-1;
  // Educational slope, uniform 55 s intervals. No vendor scaling.
  if(kind==='MSI')return Math.max(0,...s.slice(1,late+1).map((v,i)=>(v-s[i])/55));
- if(kind==='SER')return s[late]>s[0]?(s[num('In')-1]-s[0])/(s[late]-s[0]):null;
+ if(kind==='SER')return ratio(s,num('In')-1,late);
  const y=s.map(v=>Math.max(0,v-s[0]));
  return y.slice(1,late+1).reduce((a,v,i)=>a+(y[i]+v)*27.5,0);
 }
@@ -53,7 +82,7 @@ function graph(s){
  const x=i=>39+i*21,y=v=>92-68*(v-lo)/(hi-lo);
  return '<path stroke="#60738a" fill="none" d="M39 17V92H190"/><text x="1" y="26">'+hi+'</text><text x="1" y="94">'+lo+'</text><text x="36" y="111">0</text><text x="119" y="111">385000 ms</text>'+
  '<polyline stroke="#afe7ff" stroke-width="2" fill="none" points="'+s.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>'+
- s.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i===phase?5:3)+'" fill="'+(i===phase?'#ffc85e':mode===3&&[num('In'),num('Out')].includes(i+1)?'#56daba':'white')+'"/>').join('');
+ s.map((v,i)=>'<circle data-point="'+i+'" cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i===phase?5:3)+'" fill="'+(i===phase?'#ffc85e':mode===3&&[1,num('In'),num('Out')].includes(i+1)?'#56daba':'white')+'"/>').join('');
 }
 function anatomy(i,kind){
  const map=['MSI','SER','PEI'].includes(kind);
@@ -68,7 +97,7 @@ function anatomy(i,kind){
  const marked=mode===3&&!map&&green&&v>=num('Low')&&v<=num('High');
  const color=marked?'#19a968':v===null?'#202934':map||kind==='color'?'hsl('+(225-174*f)+' 85% 48%)':'hsl(0 0% '+(12+84*f)+'%)';
  const [x,y]=coords[j];
- return '<circle cx="'+x+'" cy="'+y+'" r="'+(j===zone?9:6)+'" fill="'+color+'" stroke="'+(j===zone?'#ffcd53':'#9eb1c6')+'" stroke-width="'+(j===zone?3:1)+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" stroke="black" stroke-width="2" paint-order="stroke">'+(v===null?'–':letters[j])+'</text>';
+ return '<g data-roi="'+j+'"><circle cx="'+x+'" cy="'+y+'" r="'+(j===zone?9:6)+'" fill="'+color+'" stroke="'+(j===zone?'#ffcd53':'#9eb1c6')+'" stroke-width="'+(j===zone?3:1)+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" stroke="black" stroke-width="2" paint-order="stroke">'+letters[j]+'</text></g>';
  }).join('');
 }
 function draw(){
@@ -115,20 +144,32 @@ function draw(){
  grid.replaceChildren();
  frames.forEach(({title,svg},i)=>{
    if(zoom>=0&&zoom!==i)return;
-   const b=button('Panes',title,()=>{zoom=zoom===i?-1:i;draw()});
+   const b=button('Panes',title,e=>{
+     const hit=e.target.closest('[data-roi],[data-point]');
+     if(hit){
+       stop();
+       if(hit.hasAttribute('data-roi'))el('Zone').selectedIndex=zone=Number(hit.dataset.roi);
+       else phase=Number(hit.dataset.point);
+     }else if(second){second=false;zoom=-1}
+     else zoom=zoom===i?-1:i;
+     draw();
+   });
    b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 200 116" aria-hidden="true">'+svg+'</svg>');
-   if(second)b.onclick=()=>el('First').click();
+
    b.dataset.frame=i;
  });
  if(active)grid.firstChild.focus({preventScroll:true});
- el('Readout').textContent='ROI '+letters[zone]+' · '+n+'/8 · '+phase*55+' с · S '+s[phase]+' · Δ '+((s[phase]/s[0]-1)*100).toFixed(1)+' %'+(mode===2?' · SUB '+(s[phase]-s[0]):'');
+ el('Compare').hidden=mode!==3;
+ if(mode===3)compare(s,error);
+ el('Readout').textContent='ROI '+letters[zone]+' · rank '+n+'/8 · '+(phase?'Ph '+phase+'/7':'до болюса')+
+ ' · '+times[phase]*1000+' мс ('+times[phase]+' с от старта) · '+Math.abs(times[phase]-bolus)+(phase?' с после начала введения':' с до введения')+' · S '+s[phase]+' · Δ '+((s[phase]/s[0]-1)*100).toFixed(1)+' %'+(mode===2?' · SUB '+(s[phase]-s[0]):'');
  if(study){
    el('Readout').textContent='Левая МЖ · '+slice+' · фаза '+n+'/8 · '+phase*55+' с от старта серии';
    el('Guide').innerHTML=steps[mode]+'<p>Проверь метку L, срез, время от введения, подавление жира и совпадение контуров. Название вкладки задаёт раскладку. Серию определяй по подписи окна.</p>';
    if(training)el('Guide').insertAdjacentHTML('beforeend','<details><summary>Что изменилось на исходниках?</summary>'+studyAnswer()+'</details>');
    return;
  }
- if(mode===3)el('Readout').textContent+=' · '+(green?'Зелёный диапазон MR Units включён. ':'')+'Жёлтая точка — текущая фаза, бирюзовые — Wash-in и Wash-out.';
+ if(mode===3)el('Readout').textContent+=' · '+(green?'Зелёный диапазон MR Units включён. ':'')+'Жёлтая — просмотр, бирюзовые — точки SER.';
  el('Guide').innerHTML='<b>'+tabs[mode]+'</b><p>'+guides[mode]+'</p><p>'+hints[zone]+'</p>';
 }
 function stop(){
@@ -167,7 +208,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 
 const tasks=[
  ['Найти усиление',0,'General Review → Water/Fat/IP/OP → Dynamic → Subtraction N-1','Сверь уровень и сравни участок до и после контраста.','На исходниках видно, изменился ли сигнал в той же ткани.'],
- ['Построить кривую',3,'3D ROI → Graph · Absolute','Выбери участок стенки и проследи его во всех фазах.','На графике восемь точек. Сравни А и Б.'],
+ ['Построить кривую',3,'3D ROI → Graph · Absolute','Нажми букву на схеме или выбери ROI из списка. Точка графика меняет фазу просмотра.','На графике восемь точек. Сравни А и Б.'],
  ['Рассчитать карты',3,'SER → Compute','Проверь нативную, раннюю и позднюю фазы по времени, затем нажми Compute.','В окнах SER и PEI появятся карты.'],
  ['Проверить ошибку',3,'SER · чёрные карты','Проверь исходный объём, порядок фаз и Compute. Если окна пусты, проверь диапазон MR Units, маску, порог и шкалу.','Сопоставь карту с усиливающимся сосудом и исходниками. Пустое окно не исключает усиления.'],
  ['Описать',2,'Subtraction N-1 → WATER','Подтверди усиление, укажи сторону, локализацию, размеры, морфологию и доступную кинетику.','<a href="#errors">Открыть примеры описания →</a>']

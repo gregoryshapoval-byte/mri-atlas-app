@@ -42,6 +42,16 @@ with h['serve']() as base,h['sync_playwright']() as pw:
             assert p.locator('#gePanes svg').count()==4
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
         p.click('#geReset')
+        p.click('#gePanes [data-roi="1"]')
+        assert p.locator('#geZone').evaluate('e=>e.selectedIndex')==1
+        assert 'Рост' in p.inner_text('#gePeak')
+        p.select_option('#geZone',index=0)
+        p.click('#gePanes [data-point="2"]')
+        assert '110000 мс' in p.inner_text('#geReadout') and '100 с после' in p.inner_text('#geReadout')
+        p.click('#geLater')
+        assert '1.69' in p.inner_text('#geLater') and p.input_value('#geIn')=='4'
+        p.click('#geEarly')
+        assert '1.86' in p.inner_text('#geEarly') and p.input_value('#geIn')=='3'
         p.click('#geCompute')
         assert '1.86' in p.inner_text('#geResult')
         p.click('#geSecond')
