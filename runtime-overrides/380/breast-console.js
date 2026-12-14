@@ -1,3 +1,4 @@
+import {review as foldCase, following, revealReview} from './clinical-review.js';
 import {cases} from './breast-quick.js';
 import {catalog} from './search252-catalog.js';
 import {favoriteButton,rememberCase} from './personal252.js';
@@ -145,25 +146,30 @@ for(const id of Object.keys(views)){
    const training=id==='adenosis'?link('Как читать цветовую карту','breast-station.html#map'):link('Сопоставить ДВИ и ИКД',id==='fibroadenoma'?'breast-station.html?example=2#dwi':'breast-station.html#dwi');
    training.style.gridColumn='1/-1';compare.append(training);
   }
-  tools.after(compare);
+  const plate=card.querySelector('.case-scheme,.breast-case-scheme,[id$="-scheme"]');
+  (plate||tools).after(compare);
   const review=card.querySelector(".case-review");
   if(review){review.id||=id+"-review";compare.append(link("Разбор","#"+review.id))}
-  nav.append(action('Отличия',()=>compare.scrollIntoView({block:'center'})));
+  nav.append(action('Отличия',()=>{revealReview(compare);compare.scrollIntoView({block:'center'})}));
   const entry=catalog.find(e=>e.url===c.url);
   if(entry)compare.append(favoriteButton(entry));
  }
  if(!bpe){
   new ResizeObserver(()=>card.style.setProperty('--b-offset',nav.offsetHeight+6+'px')).observe(nav);
   const conclusion=[...report.querySelectorAll('p')].find(p=>p.textContent.trim().startsWith('Заключение'));
-  if(conclusion&&!quiz)nav.append(action('Заключение',()=>conclusion.scrollIntoView({block:'center'})));
+  if(conclusion&&!quiz)nav.append(action('Заключение',()=>{revealReview(conclusion);conclusion.scrollIntoView({block:'center'})}));
   template(report,c?.page);
+ }
+ if(!quiz){
+  const plate=card.querySelector('.case-scheme,.breast-case-scheme,[id$="-scheme"]');
+  if(plate)foldCase(card,plate,following(plate),id);
  }
 }
 if(byId('report-bpe'))template(byId('report-bpe'),'bpe');
 function restore(){
  const target=byId(location.hash.slice(1));if(!target)return;
  const card=target.closest('.bCase');if(!card)return;
- viewers.get(card)?.(target);
+ revealReview(target);viewers.get(card)?.(target);
  const entry=catalog.find(e=>e.url===cases[card.id]?.url);
  if(entry)rememberCase(entry.id);
  if(target.id.endsWith('-scheme'))target.hidden=false;

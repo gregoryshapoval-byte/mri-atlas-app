@@ -1,3 +1,4 @@
+import {review as foldCase, following} from './clinical-review.js';
 // One panel per native case. Resolve the matching published comparison only on demand.
 const guides={
  adeno:['Переходная зона и стенка на одном уровне, мелкие кисты и границы очага.','Сокращение может имитировать утолщение. Сверьте повторную серию.','Стенка […], переходная зона […] мм, миометрий […] мм, кисты […], распространённость […].'],
@@ -56,13 +57,13 @@ export function femalePanel(kind,c,anchor,after=anchor,extra={}){
   .fcStrip{background:#122530;color:#e5f1f5;border:1px solid #335361;border-radius:12px;padding:8px;margin:6px 0;scroll-margin-top:8px;text-align:left;font:14px/1.3 system-ui}
   .fcStrip strong{color:#fff;font-size:15px}.fcStrip b,.fcStrip small{color:#8fe3d2}
   .fcStrip p{font:14px/1.3 system-ui;color:#e2eef3;margin:4px 0}
-  .fcStrip nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}
+  .fcStrip nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px}
   .fcStrip button,.fcBelow button,.fcStrip a{width:auto;min-width:0;min-height:40px;padding:5px 3px;border-radius:8px;border:1px solid #426375;font:600 13px/1.2 system-ui;background:#1a3642;color:#b9f1e7;white-space:normal;overflow-wrap:anywhere}
   .fcStrip a{display:block;margin:6px 0}.fcStrip button[aria-pressed=true]{background:#265950;color:white}
   .fcStrip textarea{width:100%;min-height:110px;box-sizing:border-box;color:white;background:#0d1924;font:15px/1.3 system-ui}
   .fcBelow{margin:4px 0}.fcBelow button{padding:7px 12px}
   .fcStrip .fcPeer{display:block;width:100%;max-height:42vh;object-fit:contain;position:static}
-  @media(max-width:360px){.fcStrip nav button{font-size:12px}}
+  @media(max-width:360px){.fcStrip nav button{font-size:11px;overflow-wrap:anywhere}}
   @media(orientation:landscape) and (min-width:690px) and (max-height:520px){.fcStrip.fcBrief{float:left;width:42%;margin:0 10px 0 0}.fcStrip.fcBrief+*{display:flow-root}.fcBelow{clear:both}}
   `);style.id='femaleConsoleStyle';document.head.append(style)
  }
@@ -75,7 +76,7 @@ export function femalePanel(kind,c,anchor,after=anchor,extra={}){
  let current=0;
  function show(i){
   current=i;body.replaceChildren();root.classList.toggle('fcBrief',!i);
-  [...bar.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j+1)));
+  [...bar.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
   if(!i){
    const method=c.panels?.[0]?.modality;
    if(method&&method!=='МРТ')body.append(node('small','Первый кадр · '+method));
@@ -120,9 +121,28 @@ export function femalePanel(kind,c,anchor,after=anchor,extra={}){
    }
   }
  }
+ bar.append(button('Снимки',()=>{show(0);jump()}));
  for(const [i,s] of ['Отличия','Описание','Заключение'].entries())bar.append(button(s,()=>{show(current===i+1?0:i+1);jump()}));
  below.append(button('Сопоставить с '+(pairs.some(p=>p.includes(id))?'похожим случаем':'нормой'),()=>{show(1);jump()}));
  show(0);
+ queueMicrotask(()=>{
+  if(!root.isConnected)return;
+  if(kind==='adeno'||kind==='myoma'){
+   const grid=host.parentElement.querySelector('.figogrid');
+   const end=kind==='myoma'&&c.figo===null?document.getElementById('myomaDetail'):grid;
+   const notes=document.getElementById(kind+'Finding')?.closest('.card');
+   const caption=host.querySelector('#'+kind+'Caption');
+   if(end){
+    foldCase(host,end,[below,caption,notes,host.querySelector('#'+kind+'Credit'),host.querySelector('#'+kind+'Norm'),host.querySelector('.'+kind+'Compare'),grid?.children[1]],id);
+    return;
+   }
+  }
+  const scope=kind==='ov'?host.parentElement:host;
+  const plate=scope.querySelector('.case-scheme,.ec-scheme,.f12-scheme,.a11-scheme,.endoScheme,.ovGuideFigure,[data-case-scheme],.ovScheme');
+  const end=plate||after;
+  const extra=following(end).filter(n=>!n.matches('.ec8-controls,.endoChoices,.ovPager,#adenoFrames,#myomaFrames,select,.fcStrip'));
+  foldCase(host,end,[below,...extra],id);
+ });
  const param={adeno:'caseAdeno',myoma:'caseMyoma',ov:'ovcase',endo:'endocase',stage:'ucase281',cc:'ccdiff',ec:'ecdiff',vag:'vagcase',anomaly:'anomaly',floor:'floorCase',fist:'fistCase',post:'postCase'}[kind];
  if(!positioned&&initial.get(param)===c.id){
   const align=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!positioned&&root.isConnected&&root.offsetHeight){positioned=true;jump()}}));

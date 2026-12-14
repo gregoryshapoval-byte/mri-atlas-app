@@ -55,7 +55,11 @@ try{
     assert.ok(await page.locator('#ligReview').innerText());
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id);
     if(width!==393)continue;
-    for(const button of await page.locator('.ligCompare').all()){
+    await page.locator('.review13').click();
+    for(const [index,figure] of (await page.locator('#photos274 > figure').all()).entries()){
+     if(index)await page.locator('.a274-pager button').last().click();
+     const button=figure.locator('.ligCompare');
+     if(!await button.count())continue;
      await button.click();
      const pair=page.locator('.ligPair:visible img');
      await pair.evaluate(im=>im.decode());
@@ -73,6 +77,8 @@ try{
  assert.equal(seen.size,17);
  assert.ok(comparisons>=20);
  await open('ankle-ligaments.html?case274=syndesmosis-anterior');
+ await page.locator('.a274-pager button').last().click({clickCount:2});
+ await page.locator('.review13').click();
  await page.locator('#shot-2 a').first().click();
  await page.waitForSelector('.footLevels');
  assert.equal(new URL(page.url()).searchParams.get('structure'),'9830');

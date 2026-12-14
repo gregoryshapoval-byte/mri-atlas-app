@@ -1,3 +1,4 @@
+import {revealReview} from './clinical-review.js';
 import {withFemalePelvisOrigin} from './female-pelvis-navigation.js';
 import {withMalePelvisOrigin} from './male-pelvis-navigation.js';
 
@@ -18,7 +19,7 @@ export function caseJumps(items) {
     button.textContent = label;
     button.onclick = () => {
       if (target.tagName === 'DETAILS') target.open = true;
-      target.tabIndex = -1;
+      revealReview(target);target.tabIndex = -1;
       target.focus({preventScroll: true});
       target.scrollIntoView({block: 'start'});
     };

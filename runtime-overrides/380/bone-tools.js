@@ -1,3 +1,4 @@
+import {review as foldCase, following, revealReview} from './clinical-review.js';
 import {catalog} from './search252-catalog.js';
 // Store only atlas links. Never persist free text or patient data.
 export function readList(key) {
@@ -251,7 +252,7 @@ export function tools(page) {
   const actions=[['Снимки',guide?'comparison':'topic'],['Отличия','pattern'],['Описание','description'],['Вывод','conclusion']];
   for(const [label,id] of actions){
     const b=button(label,()=>{
-      const el=byId(id);
+      const el=byId(id);revealReview(el);
       const detail=el.closest('details'); if(detail)detail.open=true;
       const target=id==='topic'?byId('frame').parentElement:id==='comparison'?document.querySelector('.panels'):el.previousElementSibling||el;
       target.style.scrollMarginTop=nav.offsetHeight+6+'px';
@@ -306,6 +307,11 @@ export function tools(page) {
 
   }
   return id=>{
+    const plate=byId('diagram')?.closest('section.box');
+    if(plate&&byId('screen')){
+      const extra=following(plate).filter(n=>n.matches('section.box,details'));
+      foldCase(plate,plate,[byId('boneRelated'),byId('note'),byId('context'),...document.querySelectorAll('#screen ~ details'),...extra],id);
+    }
     link='bone-'+page+'.html#'+id;
     save('recent',[link,...readList('recent').filter(x=>x!==link)].slice(0,5));sync();
     for(const box of nav.parentElement.querySelectorAll('textarea[readonly]'))box.hidden=true;

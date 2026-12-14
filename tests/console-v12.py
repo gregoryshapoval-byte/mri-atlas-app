@@ -53,15 +53,19 @@ def run(args):
     r=p.evaluate("""async()=>{
       // A dedicated case strip supersedes the older hidden page toolbar.
       const visible=n=>n.getClientRects().length>0;
+      const liver=document.querySelector('#realCase .hepNav');
       const strip=[...document.querySelectorAll('#orbitBar,.pcBar,.fcStrip>nav')].find(visible);
-      const buttons=strip?[...strip.children]:[...document.querySelectorAll('#clinicalKeys button,#caseKeys button')].filter(visible);
+      const buttons=liver?[...liver.children]:strip?[...strip.children]:[...document.querySelectorAll('#clinicalKeys button,#caseKeys button')].filter(visible);
       const result={actions:[],bad:[],copies:document.querySelectorAll('.atlasCopy').length};
       for(const b of buttons){
         for(const n of document.querySelectorAll('[style*="scroll-margin-top"]'))n.style.removeProperty('scroll-margin-top');
         b.click();
         await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(done))));
         const dest=[...document.querySelectorAll('[style*="scroll-margin-top"]')].find(n=>n.getClientRects().length&&n.getBoundingClientRect().bottom>0&&n.getBoundingClientRect().top<innerHeight);
-        if(strip){
+        if(liver){
+          const n=document.querySelector(['#realCase','.hepCompare','.hepDesc','.hepConclusion'][buttons.indexOf(b)]);
+          if(!n||!visible(n))result.bad.push(b.innerText);
+        }else if(strip){
           const body=strip.id==='orbitBar'?document.querySelector('#orbitDetail'):strip.parentElement.querySelector('.pcBody,:scope > div:not(.pcHead):not(.pcBar)');
           const first=b===buttons[0]&&!strip.closest('.fcStrip');
           if(b.getAttribute('aria-pressed')!=='true'||(!first&&(!body||!visible(body)||!body.textContent.trim())))result.bad.push(b.innerText);

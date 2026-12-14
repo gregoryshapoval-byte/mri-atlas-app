@@ -29,6 +29,8 @@ with h['serve']() as base,h['sync_playwright']() as pw:
   p.wait_for_selector(selector)
   assert key in p.url,p.url
   if next_button:p.locator(next_button).first.click()
+  if area=='knee':p.click('.kReview > summary')
+  if area=='orbits':p.click('button.review13')
   if area=='wrist':p.click('.wrist-tools summary')
   fav=p.locator(f'[data-favorite-id*="{key}"]:visible').first
   fav.wait_for()

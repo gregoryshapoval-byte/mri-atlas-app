@@ -1,3 +1,4 @@
+import {review as foldCase, following} from './clinical-review.js';
 import {modules,material} from './orbit-navigator-materials.js';
 import {coneRoute} from './orbit-quick.js';
 const $=id=>document.getElementById(id);
@@ -130,7 +131,7 @@ export function mountOrbit(){
   if(i)detail.append(node('p'),action('К исходному кадру',()=>show(0)));
   select.scrollIntoView({block:'start',behavior:'instant'})
  }
- for(const [i,s] of ['Снимки','Отличия','Описание','Вывод'].entries())bar.append(action(s,()=>show(active===i?0:i)));
+ for(const [i,s] of ['Снимки','Отличия','Описание','Заключение'].entries())bar.append(action(s,()=>show(active===i?0:i)));
  function update(){
   topic=modules[page].topics.find(t=>t.id===select.value);if(!topic)return;
   const key=prefix+':'+topic.id;
@@ -141,6 +142,8 @@ export function mountOrbit(){
   brief.replaceChildren();
   ['Признак','Отличие','Ловушка'].forEach((label,i)=>{const row=node('div');row.append(node('b',label+' · '),values[i]);brief.append(row)});
   if(!topic.frames.length)brief.append(node('b','Разбор без собственного снимка'));
+  const plate=$('scheme')?.closest('.panel');
+  if(plate)foldCase(media,plate,[compare,$('caption'),$('credit'),$('normalLink'),...following(plate).filter(n=>n.matches('.panel'))],topic.id);
   if(active)show(0);
   bar.firstChild.textContent=topic.frames.length?'Снимки':'Разбор';
   bar.firstChild.setAttribute('aria-pressed','true')
@@ -155,5 +158,7 @@ export function mountOrbit(){
  const links=node('p');
  import('./personal252.js').then(m=>m.caseTools(links));
  links.append(link('Сопоставить компартменты',coneRoute),' · ',link('Все темы орбит','orbit-navigator.html'));
- $('missing').after(links)
+ const plate=$('scheme')?.closest('.panel');
+ if(plate){links.className='panel';plate.after(links);update()}
+ else $('missing').after(links)
 }

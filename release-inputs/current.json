@@ -11,6 +11,7 @@
   },
   "certificate_sha256": "cb7d43e1eb8ff4c1eee663e918b5413b70fb9d6f8221790075f83c7e153624fe",
   "overrides": [
+    "cuff-model.html",
     "shoulder-nerves.html",
     "after-treatment.html",
     "glioma-followup.html",
@@ -1706,6 +1707,7 @@
     "marrow-normal/yeom-5a.png",
     "bones-menu.js",
     "clinical-console.js",
+    "clinical-review.js",
     "case-console.js",
     "region-console.js",
     "bones-work.js",

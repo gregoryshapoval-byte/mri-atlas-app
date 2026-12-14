@@ -1,3 +1,4 @@
+import {review as foldCase} from './clinical-review.js';
 import {brainDesk} from './brain-desk.js';
 import {isStage8Page,stage8Icon,stage8Comparisons,appendStage8Scheme} from './brain-stage8-console.js';
 import {isStage7Page,stage7Icon,stage7Comparisons,appendStage7Scheme} from './atrophy-csf-console.js';
@@ -342,9 +343,10 @@ export function mountViewer(root, page, config, comparisons = []) {
     const scheme = fold('Учебная схема');
     const schemeOk=(infection&&appendInfectionScheme(scheme,entry,pattern.value))||(whiteMatter&&appendWhiteMatterScheme(scheme,page,entry,pattern.value))||(tumor&&appendTumorScheme(scheme,entry.schemePage||page,entry.schemeCondition||entry.condition,entry))||(stage8&&config.stage8Figures?.[entry.condition]&&appendStage8Scheme(scheme,page,entry,pattern.value,config.stage8Figures))||appendCaseScheme(scheme, 'neuro', entry.schemeCondition||entry.condition, entry.schemePage||page)||(vascular&&appendVascularScheme(scheme,page,entry,pattern.value))||(stage7&&appendStage7Scheme(scheme,page,entry,pattern.value))||(stage8&&appendStage8Scheme(scheme,page,entry,pattern.value,config.stage8Figures));
     if(tumor){const timeline=isFollowupPage(page)?makeFollowupTimeline(entry,figure,index=>{showPanel(index,true);shot.scrollIntoView({block:'start'});}):null;metadata.prepend(makeCaseTools(page,entry,{scheme:schemeOk?scheme:null,comparison:comparisonBlocks[0],timeline,reference:()=>root.querySelector('.brainPatternReading'),readIndex:()=>selectedPanel}));}
-    else if(schemeOk)metadata.append(scheme);
+    else if(schemeOk){scheme.open=true;metadata.prepend(scheme)}
     if (entry.source || entry.original || entry.license) metadata.append(credit(entry));
     if (entry.canonicalLink && !(tumor&&page==='brain-tumor-cases')) metadata.append(link(entry.canonicalLabel||'Подробный модуль', entry.canonicalLink));
+    if(!tumor&&schemeOk)foldCase(metadata,scheme,[...metadata.children].filter(n=>n!==scheme),entry.id);
     if (entry.panels.length) showPanel(selectedPanel);
     series.hidden = series.childElementCount < 2;
   }

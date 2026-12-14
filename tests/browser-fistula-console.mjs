@@ -69,6 +69,7 @@ try {
    const followupLink = page.locator(`#cards a[href="perianal-cases.html?pelvisOrigin=${originSide}#followup"]`);
    assert.equal(await casesLink.count(),1);
    assert.equal(await followupLink.count(),1);
+   await modelLink.evaluate(n=>{for(let p=n.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true});
    await modelLink.click();
    await model().waitFor();
    const stage = page.locator('#viewers .stage').first();
@@ -127,7 +128,7 @@ try {
    await page.locator('.fistulaLinks a[href*="case252=vo-high"]').first().click();
    assert.equal(params().get('case252'),'vo-high');
    await page.waitForFunction(()=>document.querySelector('#caseSelect')?.value==='vo-high');
-   assert.match(await page.locator('#realCase h3').textContent(),/Высокий/);
+   assert.match(await page.locator('#realCase .pcHead strong').textContent(),/Высокий/);
    await page.goBack();
    await variant().waitFor();
    await page.waitForFunction(value=>document.querySelector('#viewers .slice')?.value===value,savedFrame);

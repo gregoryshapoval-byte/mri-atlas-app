@@ -1,3 +1,4 @@
+import {review as foldCase, revealReview} from './clinical-review.js';
 import {modules, figures as existingFigures} from './elbow240-data.js';
 import {lateralCases, mountElbowGallery} from './elbow-lateral.js';
 import {medialCases} from './elbow-medial.js';
@@ -88,7 +89,7 @@ function jump(label, target) {
   button.type = 'button';
   target.tabIndex = -1;
   button.onclick = () => {
-    target.focus({preventScroll: true});
+    revealReview(target);target.focus({preventScroll: true});
     target.scrollIntoView({block: 'start'});
   };
   jumps.append(button);
@@ -178,6 +179,7 @@ function choose(pattern) {
   title.textContent = comparison?.title ?? pattern.label;
   caseSelect.value = pattern.figure;
   updateAnatomyLink(pattern, comparison);
+  foldCase(article,figure,[description,notes,related],pattern.figure);
 }
 
 const groups = [

@@ -70,6 +70,12 @@ function renderCase(){
   const [system,num]=modelForCase(c.id).split('-'),m=(system==='parks'?parksTypes:jamesGrades).find(n=>n.number===Number(num));
   if(m){const f=make('figure',null,'case-scheme');f.innerHTML=classificationSvg(m,system==='parks'?'Parks':'St James',{showBadge:false});f.append(make('figcaption','Условная схема основного типа, не реконструкция хода конкретного пациента. '+m.note));root.append(f)}
  }
+ const plate=root.querySelector(':scope > .case-scheme');
+ if(plate){
+  v.root.after(plate);
+  const model=root.querySelector('a.caseFeature');
+  if(modelForCase(c.id)&&model)model.classList.add('tractModel');
+ }
  root.append(makeScanHint(c.id));
  root.append(make('p',c.question,'casePanelNote'));
  const review=make('details',null,'caseAnswer');

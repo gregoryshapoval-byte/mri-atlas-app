@@ -1,3 +1,4 @@
+import {review as foldCase, following} from './clinical-review.js';
 import {originURL} from './pelvis-quick.js';
 const page=location.pathname.split('/').pop();
 const origin=new URLSearchParams(location.search).get('pelvisOrigin');
@@ -212,6 +213,22 @@ export function pelvicCase(host,c,kind,config={}){
   anchor.after(below)
  }
  show(0);
+ queueMicrotask(()=>{
+  if(!root.isConnected||config.missing||kind==='quality')return;
+  const plate=host.querySelector('.case-scheme,.post5-scheme,.rectal6-scheme,.u9scheme');
+  if(!plate)return;
+  let end=plate;
+  while(end.parentElement!==host&&end.parentElement.childElementCount===1)end=end.parentElement;
+  const extra=following(end);
+  if(end.parentElement!==host&&end.parentElement.parentElement===host)extra.push(...following(end.parentElement));
+  const compare=host.querySelector(':scope > .pcCompareBelow');
+  if(compare)extra.push(compare);
+  // Keep the tract, classification and navigation together. Preserve phase and timepoint controls.
+  const special=kind==='fistula'||kind==='followup'||kind==='sinus';
+  if(!special)extra.push(...host.querySelectorAll(':scope > .primary4-jumps,:scope > .primary4-caption,:scope > .post5-caption,:scope > .u9caption,:scope > .rectal6-jumps'));
+  const keep='.tractModel,.fistula8-jumps,.warning,.rectal-comparison,.post7-normal,.rectal-case-jumps,.pcStrip';
+  foldCase(host,end,extra.filter(n=>!n.matches(keep)),c.id);
+ });
  if(!document.body.dataset.pcStarted&&!new URLSearchParams(location.search).has('postCompare')&&location.hash&&['#cases','#followup','#vaginal','#examples','#real338','#photos270','#presacralCases','#stage10Topics','#stage10PresacralTopics','#case305-'+c.id].includes(location.hash)&&(!config.anchor||location.hash===config.anchor)&&(!(location.hash==='#followup'||location.hash==='#vaginal')||host.closest(location.hash))){
   document.body.dataset.pcStarted='1';
   const position=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(root.isConnected&&root.offsetHeight)jump();

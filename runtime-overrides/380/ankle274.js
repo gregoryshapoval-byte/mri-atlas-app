@@ -1,3 +1,4 @@
+import {review as foldCase} from './clinical-review.js';
 import {cues,updateCues,comparePanel} from './ankle-instability.js';
 import {levels,normalKey,normalURL} from './ankle-guide.js';
 import {anklePages} from './ankle274-data.js';
@@ -306,6 +307,34 @@ function init() {
     actions.append(copyText(photo||cue?.[4]?'Копировать описание':'Копировать ориентиры',description.querySelector('p').textContent));
     if(conclusion)actions.append(copyText('Копировать заключение',conclusion));
     description.append(actions);
+    if(photo){
+      const frames=[...shots.querySelectorAll(':scope > figure')];
+      const pager=el('div',null,'a274-pager');
+      pager.style.cssText='display:flex;align-items:center;justify-content:center;gap:12px';
+      const count=el('output');count.setAttribute('aria-live','polite');
+      let current=0;
+      const change=delta=>{
+        current=(current+delta+frames.length)%frames.length;
+        frames.forEach((f,i)=>f.hidden=i!==current);
+        count.textContent=(current+1)+' / '+frames.length;
+      };
+      for(const [delta,label] of [[-1,'‹'],[1,'›']]){
+        const b=el('button',label);b.type='button';b.style.cssText='min-width:48px;min-height:44px';
+        b.setAttribute('aria-label',delta<0?'Предыдущий кадр':'Следующий кадр');
+        b.onclick=()=>change(delta);pager.append(b);
+      }
+      pager.firstChild.after(count);
+      if(frames.length>1)shots.append(pager);
+      shots.addEventListener('ankle-frame',e=>change(e.detail-current));
+      change(0);
+      if(diagrams.length)shots.after(schemeSection);
+      const extras=[nav,shots.querySelector('.a274-key'),shots.querySelector('.a274-source'),
+        ...shots.querySelectorAll('figure > :is(a,figcaption,.ligCompare,.ligPair)'),
+        ...card.querySelectorAll(':scope > #ligReview,:scope > #notes274,:scope > #compare274')];
+      foldCase(card,diagrams.length?schemeSection:shots,extras,id);
+    }else if(diagrams.length){
+      foldCase(card,schemeSection,[description,card.querySelector('#compare274'),card.querySelector('#ligReview')],id);
+    }
     display.replaceChildren(card);
   }
 
@@ -339,6 +368,7 @@ function init() {
     if (target && old.contains(target)) old.open = true;
     if (directCase) target?.scrollIntoView();
     if (/^shot-\d+$/.test(hash)&&target){
+      target.parentElement.dispatchEvent(new CustomEvent('ankle-frame',{detail:Number(hash.slice(5))}));
       Promise.allSettled([...display.querySelectorAll('#photos274 img')].map(img=>{
         img.loading='eager';return img.decode();
       })).then(()=>target.scrollIntoView({block:'start'}));

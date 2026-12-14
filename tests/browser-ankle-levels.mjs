@@ -101,11 +101,12 @@ try {
   await filter.fill('нетсовпадений');assert.match(await nav.innerText(),/Совпадений нет/);
   await filter.fill('расщепление неизвестно');assert.match(await nav.innerText(),/часть слов/);
   await filter.fill('расщепление');await nav.locator('a[href*="case274=g16"]').click();
-  await page.waitForSelector('#shot-1');
+  await page.waitForSelector('#shot-0');
   console.log(width,'image top', (await page.locator('#shot-0').boundingBox()).y);
-  await page.locator('#clinicalKeys').getByText('Вывод').click();
+  await page.locator('#clinicalKeys').getByText('Заключение').click();
   await page.waitForTimeout(100);
   assert.ok((await page.locator('#ankleConclusion').boundingBox()).y<height);
+  await page.locator('.a274-pager button').last().click();
   await page.locator('#shot-1 a').first().click();
   await page.waitForSelector('.footLevels');
   assert.equal(await page.locator('.slice').inputValue(),'22');

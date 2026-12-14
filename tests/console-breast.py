@@ -28,6 +28,7 @@ with h['serve']() as base, h['sync_playwright']() as pw:
     assert p.locator('#breastHome .areaMatches > a').count()==2
     assert p.locator('#breastHome details').count()==1
     p.locator('#breastHome a[href$="#implant-intracapsular"]').click()
+    p.locator('#implant-intracapsular nav').get_by_text('Отличия').click()
     p.locator('#implant-intracapsular .bCompare a').first.click()
     assert p.url.endswith('#implant-folds')
     p.goto(menu)
@@ -37,12 +38,14 @@ with h['serve']() as base, h['sync_playwright']() as pw:
     assert 'Нет совпадения' in p.locator('#breastHome').inner_text()
     press('Имплант')
     p.locator('#breastHome a[href$="#segmental-dcis"]').click()
+    p.locator('#segmental-dcis nav').get_by_text('Отличия').click()
     p.locator('#segmental-dcis .bCompare a').first.click()
     p.wait_for_selector('#levels .bWindow')
     p.goto(menu)
     p.locator('input[type=search]').first.fill('рубец')
     p.locator('.areaMatches a[href$="#scar"]').first.click()
     p.locator('#scar .bTools span+button').click()
+    p.locator('#scar nav').get_by_text('Отличия').click()
     p.locator('#scar .atlasFavorite252').click()
     p.locator('#scar .bCompare a').first.click()
     assert p.url.endswith('#recurrence')

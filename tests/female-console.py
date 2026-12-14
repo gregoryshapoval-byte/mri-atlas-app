@@ -22,9 +22,9 @@ with h['serve']() as url,h['sync_playwright']() as pw:
     const box=document.querySelector('[data-fc="'+r.id+'"]');
     if(!box?.offsetWidth){fail.push(r.id);continue}
     const buttons=box.querySelectorAll('nav button');
-    for(let i of [1,2,0]){
+    for(let i of [2,3,1]){
      buttons[i].click();
-     if(i===0){await import('./female-pelvis-navigator-data.js');await new Promise(resolve=>setTimeout(resolve,1));if(!box.querySelector('a'))bad.push(r.id+' peer')}
+     if(i===1){await import('./female-pelvis-navigator-data.js');await new Promise(resolve=>setTimeout(resolve,1));if(!box.querySelector('a'))bad.push(r.id+' peer')}
      else if(!box.querySelector('textarea')?.value)bad.push(r.id+' report');
      buttons[i].click()
     }

@@ -1,3 +1,4 @@
+import {review as foldCase, following} from './clinical-review.js';
 import {entries} from './wrist-navigator-index.js';
 import {tfccAssessment} from './wrist-tfcc-injuries.js';
 const $=s=>document.querySelector(s),page=location.pathname.split('/').pop(),anatomy=page==='wrist-tfcc-normal.html';
@@ -184,7 +185,7 @@ export function installAtlas(){
  const resolve=id=>{const x=rows.find(r=>r.topic===id);return {id,title:x.title,sign:x.sign,trap:x.pitfall}};
  function update(){
   if(ui.bar.dataset.case===select.value){
-   if(group&&document.activeElement===group)ui.pick.open=true;
+  if(group&&document.activeElement===group)ui.pick.open=true;
    return
   }
   const t=resolve(select.value);
@@ -203,6 +204,8 @@ export function installAtlas(){
    const a=el('a',anatomy?'Срез с метками':'Срез нормы');
    a.href=normal.href;a.onclick=e=>{e.preventDefault();normal.click()};ui.links.append(a)
   }
+  const plate=$('#scheme')?.closest('.panel');
+  if(!anatomy&&plate)foldCase(plate,plate,[ui.links,$('#credit'),$('#scope'),$('#normal'),...following(plate).filter(n=>n.matches('.panel'))],t.id);
   if(group&&document.activeElement===group)ui.pick.open=true;
  }
  new MutationObserver(update).observe($('#sign'),{childList:true,subtree:true,characterData:true});
@@ -242,5 +245,6 @@ export function clinicalCase(item,cases,comparisons,hints,chooser,photos,jumps,f
  present(t,resolve,()=>photos.hidden?figure:photos);
  photos.after(ui.links);
  ui.links.append(anatomyLink,other);
- if(!figure.hidden)ui.links.append(button('Схема',()=>figure.scrollIntoView({block:'center'})));
+ const anchor=figure.hidden?ui.links:figure;
+ foldCase(photos,anchor,[ui.links,photos.parentElement.querySelector('.scan-hint'),...following(figure)],item.id);
 }

@@ -1,3 +1,4 @@
+import {review as foldCase, revealReview} from './clinical-review.js';
 import {isStage8Page,stage8Report,stage8Practical,stage8Anatomy,stage8Related} from './brain-stage8-console.js';
 import {isStage7Page,stage7Report,stage7Practical,stage7Anatomy,stage7Related} from './atrophy-csf-console.js';
 import {isInfectionPage,infectionReport,infectionPractical,infectionAnatomy,infectionRelated} from './infection-console.js';
@@ -11,7 +12,7 @@ const fileFor = page => page==='brain-oncology247'?'brain-oncology-reference327.
 const e = (tag,text,cls) => {const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
 function button(text,fn){const n=e('button',text);n.type='button';n.onclick=fn;return n}
 function link(text,href){const n=e('a',text);n.href=href;return n}
-export function reveal(target){if(!target)return;for(let n=target;n;n=n.parentElement){if(n.tagName==='DETAILS')n.open=true;}target.scrollIntoView({block:'start'});}
+export function reveal(target){revealReview(target);if(!target)return;for(let n=target;n;n=n.parentElement){if(n.tagName==='DETAILS')n.open=true;}target.scrollIntoView({block:'start'});}
 export function installTumorConsole(root) {
   root.classList.add('tumorConsole');
   if(!document.querySelector('link[data-tumor-console]')){
@@ -189,6 +190,8 @@ export function makeCaseTools(page,entry,{scheme,comparison,timeline,reference,r
  if(entry.trap)check.append(e('p',entry.trap));
  if(reference)check.append(button('Протокол и критерии выбранного паттерна',()=>{const r=reference();if(r){for(const d of r.querySelectorAll(':scope > details'))d.open=true;reveal(r);}}));
  shortcuts.append(button('Описание',()=>reveal(report)));
+ const end=report.querySelectorAll('h4')[1];
+ if(explicit&&end)shortcuts.append(button('Заключение',()=>reveal(end)));
  if(scheme)shortcuts.append(button('Схема',()=>reveal(scheme)));
  if(timeline)shortcuts.append(button(entry.id==='completion-mixed'?'Разные участки':'Динамика',()=>reveal(timeline)));
  if(comparison)shortcuts.append(button('Сравнение',()=>reveal(comparison)));
@@ -205,9 +208,10 @@ export function makeCaseTools(page,entry,{scheme,comparison,timeline,reference,r
  if(relatedNav.childElementCount){study.append(e('h3','Смежные сравнения'),relatedNav);}
  const abbreviations=e('details');abbreviations.append(e('summary','Сокращения МРТ'),e('p','ДВИ (DWI) — диффузионно-взвешенные изображения; ИКД (ADC) — измеряемый коэффициент диффузии; FLAIR — серия с подавлением сигнала свободной жидкости; КУ — контрастное усиление; SWI — изображения, взвешенные по магнитной восприимчивости.'),link('Полный словарь','neuro-glossary299.html'));
  study.prepend(heading,source,report,check,abbreviations);
- if(scheme) study.prepend(scheme);
- if(timeline)study.prepend(timeline);
+ if(timeline)section.append(timeline);
+ if(scheme){scheme.open=true;section.append(scheme)}
  section.append(shortcuts,study);
+ foldCase(section,shortcuts,[study],entry.id);
  return section;
 }
 

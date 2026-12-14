@@ -1,3 +1,4 @@
+import {revealReview} from './clinical-review.js';
 import {essence} from './essence260-data.js';
 import {openReport251} from './report251.js';
 
@@ -54,7 +55,7 @@ const frameSelectors=[
 ].join(',');
 const activeFrame=()=>[...document.querySelectorAll(frameSelectors)].find(n=>n.getClientRects().length&&!n.closest('dialog,details:not([open]),[hidden]'));
 function goTo(node,bar,focusFrame=false){
- reveal(node);
+ revealReview(node);reveal(node);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
    const offset=getComputedStyle(bar).position==='sticky'?bar.offsetHeight+8:6;
    if(focusFrame){node=activeFrame()||node;reveal(node)}
@@ -134,7 +135,7 @@ export function installClinicalKeys(){
    jump('Снимки',()=>byId('photos274')||byId('scheme274'));
    jump('Отличия',()=>byId('ligReview')||details||brief);
    jump('Описание',()=>byId('notes274'));
-   jump('Вывод',()=>byId('ankleConclusion')||byId('notes274'));
+   jump('Заключение',()=>byId('ankleConclusion')||byId('notes274'));
    jump('Шаблон',()=>draft);
    bar.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';
    return;

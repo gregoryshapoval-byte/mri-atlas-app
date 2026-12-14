@@ -123,11 +123,17 @@ function panelSummary(panels) {
 
 function fullCase(item, featured = []) {
  const details = h('details');
- details.append(h('summary', featured.length ? 'Снимки и разбор' : 'Снимки · ' + panelSummary(item.panels)));
+ details.append(h('summary', featured.length ? 'Полный разбор' : 'Снимки · ' + panelSummary(item.panels)));
  for (const panel of item.panels) {
   if (!featured.includes(panel)) details.append(figure(item, panel));
  }
- details.append(h('p', item.trap, 'b282trap'), h('p', item.action, 'b282action'));
+ const more=featured.length?details:h('details');
+ if(!featured.length){
+  appendPelvicDiagram(details,'bone',item.id);
+  more.append(h('summary','Полный разбор'));
+  details.append(more);
+ }
+ more.append(h('p', item.trap, 'b282trap'), h('p', item.action, 'b282action'));
  const source = boneSources[item.source];
  const credit = h('p', null, 'b282credit');
  const publication = h('a', source.authors + ' · рис. ' + item.figure);
@@ -139,7 +145,7 @@ function fullCase(item, featured = []) {
  const original = h('button', 'Оригинал рисунка');
  original.type = 'button';
  original.onclick = () => zoom(item, null);
- details.append(credit, original);
+ more.append(credit, original);
  return details;
 }
 
@@ -228,7 +234,6 @@ function renderGallery() {
   const article = h('article', null, 'b282case');
   article.id = 'b282-' + item.id;
   article.append(h('h3', item.title), h('p', item.classification, 'b282class'), h('p', item.key, 'b282key'), fullCase(item));
-  appendPelvicDiagram(article,'bone',item.id);
   return article;
  }));
  if (!rows.length) list.append(h('p', 'Нет совпадений. Сбросьте фильтр.'));

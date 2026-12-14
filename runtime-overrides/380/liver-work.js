@@ -1,3 +1,4 @@
+import {review as foldCase, following, revealReview} from './clinical-review.js';
 import {data as diffuseData} from './diffuse-liver-data.js';
 import {catalog} from './search252-catalog.js';
 import {favoriteButton,rememberCase} from './personal252.js';
@@ -133,7 +134,7 @@ function mount(card,id,figures,indices,menu=false){
  }
  const entry=catalog.find(e=>e.url===route(id));
  if(entry){compare.append(favoriteButton(entry));if(!menu&&!by('cases').hidden)rememberCase(entry.id)}
- const goto=n=>()=>n.scrollIntoView({block:'center'});
+ const goto=n=>()=>{revealReview(n);n.scrollIntoView({block:'center'})};
  nav.append(btn('Снимки',()=>card.scrollIntoView()),btn('Отличия',goto(compare)),btn('Описание',goto(r.querySelector('.hepDesc'))),btn('Заключение',goto(r.querySelector('.hepConclusion'))));
  header.after(notes,nav);gallery.after(bar,compare);card.append(r);
  const initial={inflammatory:3,'mucin-shine':4,aml:1,cyst:1,hydatid:2}[id]||0;
@@ -155,6 +156,9 @@ function mount(card,id,figures,indices,menu=false){
  bar.append(toggle,btn('Подпись',()=>{caption.hidden=!caption.hidden}));
  caption.hidden=true;
  gallery.before(label);bar.after(caption);
+ const plate=card.querySelector(':scope > .abdominal-case-diagram,:scope > .case-scheme');
+ if(plate)plate.after(compare);
+ foldCase(card,plate||caption,following(plate||caption),id);
  function paint(){
   figures.forEach((f,j)=>f.hidden=j!==i);
   const f=figures[i];f.querySelector('img').loading='eager';

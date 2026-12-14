@@ -1,3 +1,4 @@
+import {review as foldCase, following} from './clinical-review.js';
 import {shoulderRoute} from './shoulder-quick.js';
 const $=s=>document.querySelector(s);
 const create=(tag,label='')=>{const el=document.createElement(tag);el.textContent=label;return el};
@@ -266,4 +267,11 @@ export function shoulderConsole(kind,c,cases,frame,extra={}){
   if(c.group==='nerve')row.append(button('Уровень и мышцы',()=>jump($('#diagram'))));
   anchor.after(row);
  }
+ queueMicrotask(()=>{
+ const plate=root.querySelector('#cs3-scheme-block,#ls4-scheme,.inst5-scheme,#diagram');
+ if(plate){
+  const extra=[...root.querySelectorAll('.shAction,#cs3-caption,#cs3-source,#cs3-source + .muted,.cs3-links,.ls4-caption,#ls4-context,.inst5-note')];
+  foldCase(root,plate,[...extra,...following(plate)],c.id);
+ }
+ });
 }

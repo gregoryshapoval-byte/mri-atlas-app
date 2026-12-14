@@ -31,6 +31,7 @@ with h['serve']() as base,h['sync_playwright']() as pw:
  p.wait_for_selector('#realCase[data-case="hemangioma"] .hepBar')
  assert 'ртериальн' in p.inner_text('.hepSeries')
  p.evaluate("Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>window.copied=t}})")
+ p.locator('.hepNav').get_by_text('Описание').click()
  p.locator('.hepCopy').get_by_text('Пустой шаблон').click()
  assert 'Сегмент __' in p.evaluate('window.copied')
  p.goto(home)
