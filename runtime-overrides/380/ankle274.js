@@ -1,3 +1,4 @@
+import {switcher} from './visual-links.js';
 import {review as foldCase} from './clinical-review.js';
 import {cues,updateCues,comparePanel} from './ankle-instability.js';
 import {levels,normalKey,normalURL} from './ankle-guide.js';
@@ -254,16 +255,23 @@ function init() {
     }
     if (diagrams.length) {
       schemeSection.append(el('h3', 'Схема и ориентиры'));
-      diagrams.forEach((scheme, index) => {
-        const block = el(index === 0 ? 'div' : 'details', null, 'a274-diagram');
-        if (index > 0) block.append(el('summary', scheme.title));
+      const paired=page==='ankle-ligaments'&&['complete','partial','sprain','chronic'].includes(diagrams[0].id);
+      const choices=paired?[schemes.get('atfl'),...diagrams.filter(s=>s.id!=='atfl')]:diagrams;
+      const renderPlate=scheme=>{
+        const block=el('div',null,'a274-diagram');
         const folder = page === 'ankle-ligaments' ? 'ankle-ligaments' : 'hindfoot228';
         block.append(gallery(folder + '/' + scheme.id + '.svg', scheme.title, scheme.title + ' · учебная схема', null, 1));
         const legend = el('ol');
         scheme.legend.forEach(item => legend.append(el('li', item)));
         block.append(legend);
-        schemeSection.append(block);
-      });
+        return block;
+      };
+      const box=el('div');
+      if(choices.length>1){
+        const labels=choices.map((s,i)=>paired&&i<2?(i?'Патология':'Норма'):s.title);
+        schemeSection.append(switcher(labels,paired?1:0,i=>box.replaceChildren(renderPlate(choices[i]))));
+      }else box.append(renderPlate(choices[0]));
+      schemeSection.append(box);
       card.append(schemeSection);
     }
     if (conclusion) {

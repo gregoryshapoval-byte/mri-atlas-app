@@ -1,3 +1,4 @@
+import {labelModes,mark as bindShape,focusView,switcher,palette} from './visual-links.js';
 import {wristLandmarks} from './wrist-landmarks.js';
 import {levels,sites} from './wrist-nerve-levels.js';
 const {imgs,topics}=WRIST_NERVE_ATLAS, $=id=>document.getElementById(id), select=$('topic'),group=$('group');
@@ -6,6 +7,12 @@ let topic=topics[0],index=0,full=false;
 const text=(x,y,s)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+s+'</text>';
 const circle=(x,y,r,fill,stroke='#b7c9db')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
 const path=(d,c='#60dac6',w=6)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+const routes={trunk:12,deep:16,surface:16,median:11,radial:4};
+let picked;
+function jump(key){
+ if(!levels[n].some(line=>line[0]===key))n=routes[key];
+ picked=key;reference(true);focusView($('reference'),sites[key][0]);
+}
 function draw(k){
  const rad=k==='radial', med=k.startsWith('median'),zone=k.startsWith('zone');
  let s='',legend='';
@@ -30,7 +37,29 @@ function draw(k){
  legend='Условная карта деления локтевого нерва (жёлтый); артерия красным. '+(zone?'Оранжевым выделена выбранная зона.':'Три зоны: общий ствол, глубокая и поверхностная ветви.')+' Не масштабный МР-срез.';
  }
  if(rad||(!med&&!['thenar-edema','thenar-fat','ulnar-denervation'].includes(k)))s='<g class="wrist-distal-up" transform="translate(0 200) scale(1 -1)">'+s+'</g>';
- $('scheme').innerHTML=s;$('legend').textContent=legend;
+ const scheme=$('scheme');
+ scheme.innerHTML=s;$('legend').textContent=legend;
+ const pair=(node,key)=>{
+  if(!node)return;
+  node.dataset.zone=key;
+  bindShape(node,sites[key][1]+' · открыть срез нормы',()=>jump(key));
+ };
+ if(zone||k==='guyon'){
+  const paths=scheme.querySelectorAll('path');
+  ['trunk','deep','surface'].forEach((key,i)=>{
+   const line=paths[i],color=sites[key][0];
+   line.setAttribute('stroke',color);pair(line,key);
+   const name=scheme.querySelectorAll('text')[4+i];
+   if(name){name.style.fill=color;pair(name,key)}
+  });
+  $('legend').textContent='Выберите зону на схеме для перехода к срезу нормы. Цвета зон соответствуют полям на срезе. Красным показана артерия.';
+ }else if(med||rad){
+  const key=med?'median':'radial';
+  for(const node of scheme.querySelectorAll('[fill="#ffcf64"],[stroke="#ffcf64"]')){
+   node.setAttribute(node.getAttribute('fill')==='#ffcf64'?'fill':'stroke',palette.nerve);pair(node,key);
+  }
+ }
+
 }
 function updateOptions(){
  const g=group.value;select.replaceChildren();
@@ -46,12 +75,12 @@ const patterns={
 const bone={11:[271,367,'Ладьевидная кость',477,302,'Гороховидная кость'],12:[256,355,'Ладьевидная кость',473,293,'Гороховидная кость'],16:[215,300,'Кость-трапеция',427,281,'Крючок крючковидной кости']};
 const names={4:'Предплечье',9:'Запястье',11:'Вход',12:'Гороховидная',16:'Крючок'};
 const landmarks={4:'nerve-radial-4',9:'nerve-radial-9',11:'median-inlet',12:'nerves',16:'guyon-outlet'};
-let current,n,masked=true,t1=false,expanded=false;
-function reference(){
+let current,n,t1=false,expanded=false;
+function reference(reveal=false){
  const k=topic.kind,rad=k==='radial',med=k.startsWith('median')||k.startsWith('thenar');
  const site=rad?'radial':med?'median':k==='zone3'?'surface':k==='zone1'||k==='guyon'?'trunk':'deep';
  const frames=rad?[4,9]:[11,12,16];
- if(current!==topic.id){current=topic.id;n=rad?4:med?11:site==='trunk'?12:16;expanded=false;masked=true}
+ if(current!==topic.id){picked=null;current=topic.id;n=rad?4:med?11:site==='trunk'?12:16;expanded=false}
  $('levels').innerHTML=frames.map(i=>'<button data-n="'+i+'" aria-pressed="'+(i===n)+'">'+names[i]+'</button>').join('');
  $('levels').onclick=e=>{if(e.target.dataset.n){n=Number(e.target.dataset.n);reference()}};
  const v=$('reference'),box=expanded?'0 0 640 670':rad?(n===4?'60 228 252 189':'50 210 244 183'):n===16?'173 142 336 252':'195 158 340 255';
@@ -62,13 +91,13 @@ function reference(){
   svg+=path('M'+x+' '+y+' L'+a+' '+b,color,1.8)+circle(a,b,11,color,'#071d25')+'<text x="'+a+'" y="'+(b+5)+'" text-anchor="middle" style="fill:#071d25;font:bold 14px sans-serif">'+num+'</text>';
   legend+='<div><b style="background:'+color+'">'+num+'</b> '+label+'</div>';
  }
- if(masked){
+ {
   levels[n].forEach(([key,id,x,y,shape],i)=>{
    const [c,title,note]=sites[key];
-   svg+='<polygon points="'+shape+'" fill="'+c+'" fill-opacity=".22" stroke="'+c+'" stroke-width="'+(site===key?3:1.6)+'"/>';
+   svg+='<g data-site="'+key+'"><polygon points="'+shape+'" fill="'+c+'" fill-opacity=".22" stroke="'+c+'" stroke-width="'+(site===key?3:1.6)+'"/>';
    const [a,b]=rad?[x+56,y-48]:key==='median'?[x-26,y-52]:key==='deep'?[484,288]:[x+20,y-52];
    mark(x,y,a,b,i+1,c,title+' · '+note);
-   svg+=circle(x,y,6,'none','#ffe35b');
+   svg+=circle(x,y,6,'none',palette.nerve)+'</g>';
   });
   if(rad){
    mark(n===4?184:179,n===4?348:311,265,330,2,'#e1ebff','Сухожилие длинной мышцы, отводящей большой палец');
@@ -80,12 +109,26 @@ function reference(){
   }
  }
  v.innerHTML=svg;$('key').innerHTML=legend;
+ labelModes(v,$('key'),reveal===true);
+ if(!levels[n].some(r=>r[0]===picked))picked=null;
+ const highlight=picked&&$('scheme').querySelector('[data-zone="'+picked+'"]')?picked:null;
+ for(const g of v.querySelectorAll('[data-site]')){
+  const key=g.dataset.site;
+  g.style.opacity=highlight&&highlight!==key?'.33':'1';
+  bindShape(g,sites[key][1],()=>{
+   picked=picked===key?null:key;reference();
+   const target=$('scheme').querySelector('[data-zone="'+key+'"]');
+   if(target&&picked)focusView($('scheme'),sites[key][0]);
+  });
+ }
+ for(const g of $('scheme').querySelectorAll('[data-zone]'))g.style.opacity=highlight&&highlight!==g.dataset.zone?'.38':'1';
+
  $('sliceName').textContent=(t1?'T1':'PD с подавлением жира')+' · срез '+n+' · '+names[n];
- $('sequence').textContent=t1?'К PD FS':'К T1';$('mask').textContent=masked?'Без меток':'С метками';$('expand').textContent=expanded?'Прицельно':'Весь кадр';
+ $('sequence').textContent=t1?'К PD FS':'К T1';$('expand').textContent=expanded?'Прицельно':'Весь кадр';
  const landmark=med&&n===16?'median-outlet':landmarks[n];
  $('atlas').href='wrist-mri.html?'+new URLSearchParams({series:'667-contraste_'+(t1?'':'dpfs'),frame:n,landmark:landmark+(t1?'-t1':''),nerveTopic:topic.id,nerveFrame:index});
  $('atlas').textContent='Открыть срез '+n+' в анатомии →';
- const active=med||rad?site:n===16?(site==='surface'?'surface':'deep'):'trunk';
+ const active=highlight||(med||rad?site:n===16?(site==='surface'?'surface':'deep'):'trunk');
  $('decision').textContent=sites[active][1]+'. '+patterns[active]+(active===site?'':' Для выбранной темы вернитесь к уровню «'+names[site==='trunk'?12:16]+'».');
  const dest=med?'carpal-tunnel':site==='deep'?'guyon-zone3':'guyon-zone2';
  $('zones').hidden=rad||med;
@@ -94,7 +137,7 @@ function reference(){
  $('compare').textContent=med?'Сравнить с компрессией срединного нерва →':site==='deep'?'Сравнить с чувствительной зоной 3 →':'Сравнить с реальным ганглием зоны 2 →';
 }
 $('sequence').onclick=()=>{t1=!t1;reference()};
-$('mask').onclick=()=>{masked=!masked;reference()};
+$('mask').remove();
 $('expand').onclick=()=>{expanded=!expanded;reference()};
 
 function render(){
@@ -117,7 +160,9 @@ function render(){
  $('missing').hidden=example;
  $('missing').textContent=topic.scope;
  $('caseName').textContent=f.normal?'2 · Срез нормы для сравнения':'2 · Клинический пример';
- draw(topic.kind);
+ $('scheme').parentElement.querySelector('atlas-switch')?.remove();
+ if(topic.kind==='median-comp')$('scheme').before(switcher(['Норма','Патология'],1,i=>draw(i?topic.kind:'median')));
+ else draw(topic.kind);
 }
 function route(){const [id,i]=location.hash.slice(1).split('/');topic=topics.find(t=>t.id===id)||topics[0];index=Math.max(0,Math.min(topic.frames.length-1,Number.isInteger(Number(i))?Number(i):0));full=false;group.value='Все темы';updateOptions();render();}
 function save(){history.replaceState(null,'','#'+topic.id+'/'+index);render();}

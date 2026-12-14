@@ -1,3 +1,4 @@
+import {switcher,palette} from './visual-links.js';
 import {femaleLandmarkUrl} from './female-pelvis-landmarks.js';
 
 const endometriosis = {
@@ -55,7 +56,7 @@ const ovarian = {
   metastasis: ['ovaryCoronal', ['cystAndSolid'], 'Оцените раздельно жидкость и солидную ткань. Метастатическое происхождение указано по данным опубликованного случая.', 'ovaries'],
 };
 
-const outline='#89b6c9', soft='#2b4858', cavity='#acccdb', hot='#eb977a', cool='#97d6fa';
+const outline='#89b6c9', soft='#2b4858', cavity='#acccdb', hot=palette.defect, cool='#97d6fa';
 const path=(d,fill=soft,stroke=outline,width=2)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round"/>`;
 const ellipse=(x,y,rx,ry,fill=soft,stroke=outline)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
 const text=(x,y,value,color='#e4f2f8')=>`<text x="${x}" y="${y}" fill="${color}" font-size="12" text-anchor="middle">${value}</text>`;
@@ -135,7 +136,7 @@ function plot(view, keys) {
   </svg>`;
 }
 
-function appendScheme(container, id, svg, description, landmark, legend) {
+function appendScheme(container, id, svg, description, landmark, legend, baseline, extraView) {
   const doc=container.ownerDocument;
   if (!doc.querySelector('link[data-female-case-schemes]')) {
     const styles=doc.createElement('link');
@@ -168,6 +169,15 @@ function appendScheme(container, id, svg, description, landmark, legend) {
     link.textContent='Ориентир на МРТ нормальной анатомии';
     caption.append(doc.createElement('br'),link);
   }
+  if(baseline){
+    const labels=['Норма','Патология'],plots=[baseline,svg];
+    if(extraView){labels.push(views[extraView][0]);plots.push(plot(extraView,[]))}
+    const note=title.nextSibling;
+    figure.prepend(switcher(labels,1,i=>{
+      figure.querySelector('svg').outerHTML=plots[i];
+      note.textContent=i?description:'Анатомические ориентиры без наложения изменений.';
+    }));
+  }
   figure.append(caption);
   container.append(figure);
 }
@@ -179,11 +189,11 @@ export function appendEndometriosisScheme(container, clinicalCase, svg, legend) 
 
 export function appendOvarianScheme(container, clinicalCase) {
   const [view,keys,description,landmark]=ovarian[clinicalCase.id];
-  appendScheme(container,clinicalCase.id,plot(view,keys),description,landmark);
+  appendScheme(container,clinicalCase.id,plot(view,keys),description,landmark,null,keys.length&&plot(view,[]));
 }
 
 export function appendUterineScheme(container, clinicalCase) {
   const [view,keys,description,landmark,extraView]=uterine[clinicalCase.id];
-  const svg=plot(view,keys)+(extraView?plot(extraView,[]):'');
-  appendScheme(container,clinicalCase.id,svg,description,landmark);
+  const svg=plot(view,keys);
+  appendScheme(container,clinicalCase.id,svg,description,landmark,null,keys.length&&plot(view,[]),extraView);
 }

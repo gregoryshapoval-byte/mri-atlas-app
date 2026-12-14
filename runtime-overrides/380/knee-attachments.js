@@ -1,7 +1,8 @@
+import {palette,mark,focusView} from './visual-links.js';
 import {meniscalLandmarks} from './knee-meniscal-anatomy.js';
 
 // The figure is illustrative. Only the links below use source frame coordinates.
-const mint='#69e3cb', gold='#ffc677', lilac='#bfadff', blue='#86caff', rose='#ff8e88';
+const {main:mint,secondary:gold,other:lilac,defect:rose}=palette, blue='#86caff';
 const band=(d,c,w=7,dash='')=>`<path d="${d}" stroke="#081523" stroke-width="${w+3}" stroke-dasharray="${dash}"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${dash}"/>`;
 const bone=d=>`<path d="${d}" fill="url(#BONE)" stroke="#859aab" stroke-width="1.6"/>`;
 const tissue=d=>`<path d="${d}" fill="url(#HORN)" stroke="#bce9f3" stroke-width="2"/>`;
@@ -77,6 +78,38 @@ export function attachmentCard(id,review){
  atlas(box,start,choice,review);
  return box;
 }
+// A separate normal PD slice, never a mark transferred onto a clinical example.
+let pdData,pdLabels;
+async function preview(container,item,color,number){
+ const target=(item.expected||item.original).find(([series])=>series===653);
+ if(!target)return;
+ try{
+  pdData??=fetch('knee-mri-data.json').then(r=>r.json());
+  const frame=(await pdData).series.find(s=>s.id==='653-contraste_dp').frames.find(f=>f.sourceFrame===target[1]);
+  if(!frame)return;
+  let [,,x,y]=target;
+  if(item.original){
+   pdLabels??=fetch('knee-mri-labels.json').then(r=>r.json());
+   const point=(await pdLabels).slices[frame.annotation]?.points?.find(p=>p.structure===item.id);
+   if(!point)return;
+   x=point.x;y=point.y;
+  }
+  if(!container.isConnected||!(x>=0&&y>=0&&x<frame.width&&y<frame.height))return;
+  const w=Math.min(frame.width,240),h=Math.min(frame.height,172);
+  const left=Math.max(0,Math.min(frame.width-w,x-w/2)),top=Math.max(0,Math.min(frame.height-h,y-h/2));
+  const tag=item.expected?'≈ Область поиска':'Метка атласа';
+  container.innerHTML=`<svg viewBox="${left} ${top} ${w} ${h}" style="display:block;width:100%;border-radius:10px" role="img">
+   <image href="${frame.src}" width="${frame.width}" height="${frame.height}"/>
+   <circle cx="${x}" cy="${y}" r="10" stroke="#0a1421" stroke-width="3" fill="none"/>
+   <circle cx="${x}" cy="${y}" r="10" stroke="${color}" stroke-width="2" fill="none" stroke-dasharray="${item.expected?'4 3':'none'}"/>
+   <path d="M${x+8} ${y-8}l23 -23" stroke="${color}" stroke-width="2"/>
+   <circle cx="${x+37}" cy="${y-37}" r="10" fill="${color}"/>
+   <text x="${x+37}" y="${y-33}" fill="#071624" font-size="12" font-weight="bold" text-anchor="middle">${number}</text></svg>`;
+  container.firstChild.setAttribute('aria-label',tag+' · '+item.name);
+  const caption=element('small','Норма · сагиттальная PD · срез '+target[1]+' · '+tag);
+  caption.style.color=color;container.prepend(caption);
+ }catch{pdData=pdLabels=null}
+}
 function atlas(host,start,choice,review){
  const picker=element('select');picker.setAttribute('aria-label','Выберите область на схеме');
  plates.forEach((p,i)=>picker.add(new Option(p.title,i)));picker.value=start;
@@ -95,7 +128,7 @@ function atlas(host,start,choice,review){
   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
   const [path,description]=start?['M189 117Q181 137 190 162','Условный продольный разрыв на поперечном сечении рога у прикрепления Врисберга. Глубина условна.']:defects[choice.selectedIndex];
   const overlay=view.querySelector('.ka-defect');
-  overlay.innerHTML=show?band(path,'#ff746f',5):'';
+  overlay.innerHTML=show?band(path,rose,5):'';
   keyText.hidden=!show;
   keyText.textContent='Красным отмечен дефект. '+description;
  }
@@ -131,11 +164,19 @@ function atlas(host,start,choice,review){
       const link=element('a',plane);link.href='knee-mri.html?'+new URLSearchParams({series:code+'-contraste_dp',frame:target[1],structure:item.id,attachment:start,plate:picker.value,pin:i,example:choice.value});
       nav.append(link);
      }
-     note.append(nav);
+     const window=element('div',null,'ka-reference');
+     note.append(window,nav);preview(window,item,color,i+1);
     }
     b.after(note);
    };
    rows.append(b);
+   for(const g of view.querySelectorAll('[data-pin="'+i+'"],[data-band="'+i+'"]')){
+    mark(g,name,()=>{
+     if(review)review.open=true;
+     b.click();
+     if(!note.hidden)focusView(note,color);
+    });
+   }
   });
  }
  picker.onchange=draw;draw();
@@ -143,10 +184,6 @@ function atlas(host,start,choice,review){
   host.replaceChildren(mode,view);
   review.append(orientation,keyText,hint,rows,note,sources);
   setMode(1);
-  view.querySelectorAll('[data-pin]').forEach((pin,i)=>{
-   pin.style.cursor='pointer';
-   pin.onclick=()=>{review.open=true;rows.querySelectorAll(':scope > button')[i]?.click();rows.scrollIntoView({block:'nearest'})};
-  });
   return;
  }
  const query=new URLSearchParams(location.search);

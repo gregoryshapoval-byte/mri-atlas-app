@@ -1711,6 +1711,7 @@
     "frame-compare.js",
     "anatomy-position.js",
     "work-position.js",
+    "visual-links.js",
     "case-console.js",
     "region-console.js",
     "bones-work.js",

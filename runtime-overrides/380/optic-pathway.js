@@ -1,3 +1,4 @@
+import {switcher,palette} from './visual-links.js';
 import {topics,credits,references,comparison} from './optic-pathway-data.js';
 const $=id=>document.getElementById(id), el=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
 const params=new URLSearchParams(location.search), byId=new Map(topics.map(t=>[t.id,t]));
@@ -22,7 +23,7 @@ function renderFrame(){
  normal.href='brain.html?set=multiplanar&series='+series+'&frame='+pf+(f.point?'&point='+f.point:'&orbit='+orbit)+'&returnOptic='+t.id+'&opticFrame='+(idx+1);
 }
 function renderScheme(kind){
- const base='#f6d36c',dim='#dbb85e',red='#ff7775',blue='#72b7fb';
+ const base=palette.nerve,dim='#dbb85e',red=palette.defect,blue='#72b7fb';
  if(kind==='sheath'){
   $('scheme').innerHTML='<text x="170" y="20" text-anchor="middle">Аксиально (вдоль нерва)</text><rect x="44" y="44" width="252" height="67" rx="30" fill="#263e4a"/><path d="M65 62H275M65 92H275" stroke="'+red+'" stroke-width="8" stroke-linecap="round"/><path d="M65 77H275" stroke="'+base+'" stroke-width="10" stroke-linecap="round"/><text x="170" y="130" text-anchor="middle">Оболочки: «трамвайные рельсы»</text><text x="170" y="164" text-anchor="middle">Коронально (поперёк нерва)</text><circle cx="170" cy="228" r="49" fill="#2f4654"/><circle cx="170" cy="228" r="34" fill="none" stroke="'+red+'" stroke-width="10"/><circle cx="170" cy="228" r="16" fill="'+base+'"/><text x="170" y="295" text-anchor="middle">Кольцевое усиление</text>';
   $('schemeLegend').textContent='Жёлтый — нерв; красный — оболочка. Паттерн не специфичен для периневрита или менингиомы.';return;
@@ -40,7 +41,11 @@ function renderScheme(kind){
  if(kind==='atrophy')s+=line('M66 87L103 117L132 140','#99aab8',3);
  $('scheme').innerHTML=s;$('schemeLegend').textContent='Условный аксиальный вид: переднее сверху, заднее снизу, правая сторона пациента слева. Жёлтый — прехиазмальный путь и тракты, голубой — латеральные коленчатые тела (ЛКТ) и лучистость. '+(kind==='short'||kind==='long'||kind==='chiasm'&&t.id!=='chiasm'?'Красный — пример распределения поражения, не маска и не универсальный паттерн.':kind==='mimic'?'Сиреневый — условная внешняя компрессия.':kind==='atrophy'?'Серый тонкий отрезок — условное уменьшение калибра.':'В хиазме перекрещиваются носовые волокна, височные не перекрещиваются. Топография упрощена; отдельные волокна на стандартной МРТ не видны.');
 }
-function render(){$('topicTitle').textContent=t.title;for(const k of ['signs','diff','limit','report','conclusion'])$(k).textContent=t[k];renderScheme(t.scheme);renderFrame();persist();}
+function render(){$('topicTitle').textContent=t.title;for(const k of ['signs','diff','limit','report','conclusion'])$(k).textContent=t[k];$('scheme').parentElement.querySelector('atlas-switch')?.remove();
+ if(['short','long','mimic','atrophy'].includes(t.scheme)||(t.scheme==='chiasm'&&t.id!=='chiasm')){
+  $('scheme').before(switcher(['Норма','Патология'],1,i=>renderScheme(i?t.scheme:'baseline')));
+ }else renderScheme(t.scheme);
+ renderFrame();persist();}
 select.addEventListener('change',()=>{t=byId.get(select.value);idx=0;mode='focus';render();});
 $('prev').onclick=()=>{if(idx>0){idx--;mode='focus';renderFrame();persist();}};$('next').onclick=()=>{if(idx<t.frames.length-1){idx++;mode='focus';renderFrame();persist();}};
 $('full').onclick=()=>{mode=mode==='panel'?'focus':'panel';renderFrame();};$('original').onclick=()=>{mode=mode==='original'?'focus':'original';renderFrame();};

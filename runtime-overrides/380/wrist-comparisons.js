@@ -1,3 +1,4 @@
+import {deck} from './visual-links.js';
 import {boneJointPhotos,boneJointComparisons} from './wrist-bone-joint.js';
 import {softPhotos,softComparisons} from './wrist-soft-tissues.js';
 import {softTissueLegends} from './wrist-soft-tissue-diagrams.js';
@@ -255,6 +256,8 @@ export function renderComparison(item,diagram,notes,caseId) {
   diagram.replaceChildren();
   notes.replaceChildren();
   const [type,...variants] = item.diagram;
+  const base={disc:'normal',attachment:'bursa',ligaments:'intact',alignment:'neutral'}[type];
+  if(base&&!variants.includes(base))variants.unshift(base);
   const panels = document.createElement('div');
   panels.className = 'wrist-comparison-diagrams';
   for (const variant of variants) {
@@ -273,6 +276,15 @@ export function renderComparison(item,diagram,notes,caseId) {
     panels.append(panel);
   }
   diagram.append(textNode('h3','Двухмерная схема сравнения'),panels);
+  const baseline=v=>['normal','bursa','intact','neutral'].includes(v)||v.endsWith('-normal');
+  const twin=variants.length===2&&baseline(variants[0])&&variants[1]!=='recess';
+  const labels=variants.map((v,i)=>baseline(v)?'Норма':twin?'Патология':
+    panels.children[i].querySelector('text')?.textContent||'Вариант '+(i+1));
+  // The final drawing in the Palmer and dorsal SL comparisons is the selected stage.
+  const selected=/^palmer-2[b-e]$/.test(caseId)||caseId==='sl-dorsal'?variants[variants.length-1]:
+    caseId==='ulnar-attachment'?'styloid':caseId;
+  const active=variants.indexOf(selected);
+  deck(panels,[...panels.children],labels,active>=0?active:twin?1:0);
   if (type==='disc' || type==='attachment') diagram.append(textNode('p',type==='disc'
     ? 'Пл — полулунная кость, Тр — трёхгранная, ПТС — полулунно-трёхгранная связка.'
     : 'Тр — трёхгранная кость.'));

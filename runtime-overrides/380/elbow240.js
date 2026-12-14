@@ -1,3 +1,4 @@
+import {deck} from './visual-links.js';
 import {review as foldCase, revealReview} from './clinical-review.js';
 import {modules, figures as existingFigures} from './elbow240-data.js';
 import {lateralCases, mountElbowGallery} from './elbow-lateral.js';
@@ -156,6 +157,12 @@ function choose(pattern) {
   const heading = comparison ? '<h3>Двухмерная схема</h3>' : '';
   const diagramIds = comparison?.diagramIds ?? [pattern.figure];
   figure.innerHTML = heading + diagramIds.map(diagramButton).join('');
+  if(diagramIds.length>1){
+    const panels=[...figure.querySelectorAll('.figurebtn')];
+    const group=h('div');figure.append(group);group.append(...panels);
+    const names={'lateral-partial':'Частичный разрыв',lcl:'Связки','ucl-attachments':'Прикрепления','ucl-partial':'Частичный разрыв'};
+    deck(group,panels,diagramIds.map((id,i)=>names[id]||'Вариант '+(i+1)),Math.max(0,diagramIds.indexOf(pattern.figure)));
+  }
   notes.hidden = !comparison;
   notes.replaceChildren();
   related.hidden = links.length === 0;

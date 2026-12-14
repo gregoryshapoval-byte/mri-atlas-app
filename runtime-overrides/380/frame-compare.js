@@ -1,3 +1,4 @@
+import {matchPlates,focusView} from './visual-links.js';
 import {installWork} from './work-position.js';
 // Store only local atlas references and viewport geometry. No raster copies, input fields or reports.
 const key='atlas-pair-v1';
@@ -23,7 +24,7 @@ const controls=new Set();
 function refresh(){
  for(const row of controls){
   if(!row.stage.isConnected)row.host.remove();
-  if(!row.host.isConnected){controls.delete(row);continue}
+  if(!row.host.isConnected){row.host.unwatch?.();controls.delete(row);continue}
   row.update();
  }
 }
@@ -183,6 +184,24 @@ function mount(stage){
  const open=button('А/Б',()=>compare()),clear=button('×',()=>{pair=[];save()});
  clear.title='Сбросить пару';clear.setAttribute('aria-label',clear.title);
  line.append(single,select,open,clear);
+ if(!stage.closest('#viewers')){
+  let plate;
+  const jump=button('Схема ↓',()=>{
+   if(!plate?.isConnected)return;
+   const up=jump.textContent.startsWith('Снимок');
+   focusView(up?stage:plate);
+   jump.textContent=up?'Схема ↓':'Снимок ↑';
+  });
+  jump.hidden=true;
+  jump.style.color='#92e5d6';
+  host.pairPlate=n=>{plate=n;jump.hidden=!n||pair.length===2};
+  line.insertBefore(jump,select);
+  const watch=new IntersectionObserver(([entry])=>{
+   jump.textContent=entry.boundingClientRect.bottom<innerHeight*.28?'Снимок ↑':'Схема ↓';
+  },{threshold:[0,.25,.5,.75,1]});
+  watch.observe(stage);
+  host.unwatch=()=>watch.disconnect();
+ }
  host.addEventListener('click',e=>e.stopPropagation());
  const update=()=>{
   select.textContent=pair.length?'Выбрать Б':'Запомнить А';
@@ -213,6 +232,15 @@ function install(){
  atlas-ab[hidden],[data-intro14]{display:none!important}
  body button.intro14{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:680px;grid-column:1/-1;
  margin:4px auto;padding:6px;min-height:42px;background:#152d3a;color:#a0e9df;border:1px solid #375667;border-radius:10px;font:600 14px/1.2 system-ui}
+ body .tfcc-gallery figure>atlas-ab{order:2}
+ @media(max-height:460px){
+ body.shWork main{padding-block-start:5px!important}
+ .shWork .cs3-card.shView{padding-top:4px!important}
+ body:is(.shWork,.wWork)>header{padding-block:2px!important}
+ body.wWork .wPick summary{padding-block:5px}
+ body:is(.wWork,.shWork) :is(.wBrief,.shBrief){padding-block:3px;margin-block:2px}
+ body:is(.wWork,.shWork) :is(.wBrief,.shBrief) p{margin-block:1px}
+ }
  @media(max-width:700px){
  body:has(atlas-ab) main{padding-block-start:5px}
  body:has(.intro14[aria-expanded=false]) :is(.eyebrow,.femalePelvisRelated){display:none}
@@ -221,6 +249,7 @@ function install(){
  body:has(.intro14[aria-expanded=false]) .rectal6-stage{--stage-h:clamp(240px,72vw,360px)}
  body .fcStrip nav{grid-template-columns:1fr 1fr 1.14fr 1.28fr}
  body .fcStrip nav button{font-size:clamp(10px,3vw,13px);padding-inline:1px;overflow-wrap:normal;word-break:normal}
+ @media(max-width:360px){body .fcStrip nav{grid-template-columns:repeat(2,minmax(0,1fr))}body .fcStrip nav button{font-size:12px}}
  body:has(.intro14[aria-expanded=false]) :is(.tabs,.sectionTabs,.rectal-tabs):not([hidden]){display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding-block:3px;margin-block:4px}
  body:has(.intro14[aria-expanded=false]) :is(.tabs,.sectionTabs,.rectal-tabs)>*{flex:0 0 auto;min-height:42px;width:auto;white-space:nowrap}
  body:has(atlas-ab) main h1{font-size:clamp(16px,4.5vw,19px);line-height:1.2;margin-block:5px}
@@ -235,11 +264,12 @@ function install(){
   pending=false;
   for(const row of controls){
    if(!row.stage.isConnected)row.host.remove();
-   if(!row.host.isConnected)controls.delete(row);
+   if(!row.host.isConnected){row.host.unwatch?.();controls.delete(row)}
   }
   document.querySelectorAll(stages).forEach(mount);
   if(!ready&&controls.size&&document.readyState!=='loading')ready=compact();
   checkWork();
+  matchPlates();
  }
  const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(scan)}};
  const observer=new MutationObserver(records=>{

@@ -1,3 +1,4 @@
+import {switcher} from './visual-links.js';
 import {shoulderConsole} from './shoulder-console.js';
 import {shoulderVisibilityDetails} from './shoulder-visibility-inline.js';
 import {cases} from './shoulder-stage7-data.js';
@@ -42,6 +43,9 @@ function render(){
    const nav=node('div',null,'controls');
    for(let i=0;i<rockwood.length;i++)nav.append(button(rockwood[i][0],()=>{rockIndex=i;render();save()},rockIndex===i));
    diagram.append(nav);diagram.insertAdjacentHTML('beforeend',rockDiagram(rockIndex));diagram.append(node('h3','Тип '+rockwood[rockIndex][0]),node('p',rockwood[rockIndex][1]),node('p',rockwood[rockIndex][2]),node('p','КК-расстояние: (повреждённая сторона / здоровая сторона − 1) × 100%. Для IV и VI направление смещения важнее процента.','notice'));
+ }else if(['sprain','ac-tear','attachment','cc-tear','cc-partial','osteo','ac-inflammatory','ac-septic','oa','axillary','interval','anterior','hagl'].includes(active.scheme)){
+   const canvas=node('div'),base=['axillary','interval','anterior','hagl'].includes(active.scheme)?'capsule-base':'ac-base';
+   diagram.append(switcher(['Норма','Патология'],1,i=>{canvas.innerHTML=scheme(i?active.scheme:base)}),canvas);
  }else diagram.insertAdjacentHTML('beforeend',scheme(active.scheme));diagram.append(node('p','Оригинальная условная схема, не сегментация показанного изображения.','muted'));
  const report=$('report');report.replaceChildren(node('h2','Что искать на МРТ'),node('p',active.sign),node('p',active.trap,'notice'),node('h3','Учебный пример описания (условный)'),node('p',active.description,'reportText'),node('h3','Заключение'),node('p',active.conclusion),button('Скопировать описание и заключение',async()=>{try{await navigator.clipboard.writeText(active.description+'\nЗаключение: '+ active.conclusion)}catch{const selection=window.getSelection();const range=document.createRange();range.selectNodeContents(report);selection.removeAllRanges();selection.addRange(range)}}));
  const topic=active.group==='ac'?'ac':active.group==='capsule'?'capsulitis':null;

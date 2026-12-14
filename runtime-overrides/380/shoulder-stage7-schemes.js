@@ -1,9 +1,10 @@
+import {palette} from './visual-links.js';
 const start='<svg class="scheme" viewBox="0 0 360 230" role="img" aria-label="Оригинальная условная анатомическая схема" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="230" rx="10" fill="#101b28"/>';
 const end='</svg>';
 const text=(x,y,t,anchor='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+t+'</text>';
 const line=(d,color='#80c5c5',width=6,dash='')=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
 const bone=d=>'<path class="bone" d="'+d+'"/>';
-const red='#ef9185', blue='#8ecdf6', teal='#80c5c5', gold='#e5be70';
+const red=palette.defect, blue='#8ecdf6', teal=palette.main, gold=palette.secondary;
 function ac(kind){
  const hurt=['sprain','ac-tear','attachment'].includes(kind), cc=kind.startsWith('cc');
  let s=bone('M22 50 H163 V79 H22Z')+bone('M183 50 H336 V79 H183Z')+bone('M188 165 Q217 137 264 153 L278 173 Q224 182 188 165Z');
@@ -74,6 +75,7 @@ export function rockDiagram(i){
  return start+s+end;
 }
 export function scheme(kind){
+ if(kind==='capsule-base')return start+capsule(kind)+end;
  if(kind==='rockwood')return rockDiagram(0);
  if(['sas','subcoracoid','subscap','recess'].includes(kind))return start+bursa(kind)+end;
  if(['axillary','interval','anterior','mimic','hagl'].includes(kind))return start+capsule(kind)+end;

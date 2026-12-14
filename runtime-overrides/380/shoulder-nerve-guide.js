@@ -1,3 +1,4 @@
+import {labelModes,mark,focusView} from './visual-links.js';
 import {windows,sites,seriesId} from './shoulder-corridors.js';
 
 const supra='Надостная',infra='Подостная',sub='Подлопаточная',spine='Ость лопатки',minor='Малая круглая',delta='Дельтовидная';
@@ -37,7 +38,7 @@ const label=n=>n<=42?'Акс. '+n:n<=78?'Саг. '+(n-42):'Кор. '+(n-78);
 export function createWindow(id,index){
  const root=document.createElement('div');root.className='nerveWindow';
  const initial=id==='distal'&&index===2?21:id==='proximal'&&index===1?18:views[id][0];
- const s=state.get(id)||{n:initial,pd:initial<=42||initial>78,mask:true,full:false};
+ const s=state.get(id)||{n:initial,pd:initial<=42||initial>78,full:false};
  if(s.index!==undefined&&s.index!==index){
   s.n=id==='proximal'?[15,18,15][index]:id==='distal'?[68,68,21,68][index]:initial;
   s.pd=s.n<=42||s.n>78;
@@ -61,17 +62,36 @@ export function createWindow(id,index){
   root.innerHTML=`<h3>1 · Нормальная анатомия</h3>
    <div class="nerveTabs">${views[id].map(k=>button(k,label(k),n===k)).join('')}</div>
    <p><b>${seq.title} · ${seq.frames.indexOf(f)+1}/${seq.frames.length}</b></p>
-   <svg viewBox="${crop.join(' ')}" role="img" aria-label="${site.name} · ${nerve}"><image href="${f.src}" width="458" height="554"/>${s.mask?overlay:''}</svg>
-   <div class="nerveTabs">${button('mask',s.mask?'Скрыть метки':'Показать метки',s.mask)}${button('full',s.full?'Приблизить':'Весь кадр',s.full)}${button('pd',s.pd?'К T1':'К PD-SPIR',false)}</div>
+   <svg viewBox="${crop.join(' ')}" role="img" aria-label="${site.name} · ${nerve}"><image href="${f.src}" width="458" height="554"/>${overlay}</svg>
+   <div class="nerveTabs">${button('full',s.full?'Приблизить':'Весь кадр',s.full)}${button('pd',s.pd?'К T1':'К PD-SPIR',false)}</div>
    <strong style="color:${site.color}">А · ${site.name}</strong>
    <div style="color:#ffe258">┄ ${nerve} · ожидаемый ход</div>
    <div class="nerveKey">${marks.map(([name],i)=>'<span><b>'+(i+1)+'</b> '+name+'</span>').join('')}</div>
    <p>${site.note}</p>
    <a href="shoulder-mri.html?series=${seq.id}&frame=${n}&structure=${site.id}">Этот срез в атласе →</a>
    <p class="muted">Маска показывает область поиска. Пунктир — проекция короткого участка нерва. На 1,5 Т отдельные волокна могут не различаться. Номера срезов относятся к этому атласу.</p>`;
+  const tree=document.querySelector('#diagram .nerveTree');
+  if(tree){
+   for(const group of tree.querySelectorAll('[data-corridor]')){
+    const k=group.dataset.corridor;
+    group.style.opacity=k===key?'1':'.65';
+    mark(group,sites[k].name+' · открыть срез нормы',()=>{
+     const target=views[id].find(i=>windows.some(r=>r[0]===i&&r[1]===k));
+     if(!target)return;
+     s.n=target;s.reveal=true;s.pd=target<=42||target>78;draw(series);
+     focusView(root.querySelector('svg'),sites[k].color);
+    });
+   }
+   const field=root.querySelector('polygon');
+   if(field)mark(field,site.name+' · к схеме',()=>{
+    for(const g of tree.querySelectorAll('[data-corridor]'))g.style.opacity=g.dataset.corridor===key?'1':'.3';
+    focusView(tree,site.color);
+   });
+  }
+  labelModes(root.querySelector('svg'),root.querySelector('.nerveKey'),s.reveal);s.reveal=false;
   for(const b of root.querySelectorAll('button'))b.onclick=()=>{
    const op=b.dataset.op;
-   if(['mask','full','pd'].includes(op))s[op]=!s[op];else s.n=Number(op);
+   if(['full','pd'].includes(op))s[op]=!s[op];else s.n=Number(op);
    draw(series);
   };
  }
@@ -89,7 +109,7 @@ export function localize(id){
  <svg class="nerveTree" viewBox="0 0 338 256" role="img" aria-label="Надлопаточный нерв и уровни отхождения мышечных ветвей">
  <path d="M31 12V230H109M31 102H109" fill="none" stroke="#ffe258" stroke-width="4"/>
  <text x="50" y="20" fill="#ffe258">Надлопаточный нерв</text>
- ${[[48,sites.proximal,'proximal'],[163,sites.distal,'distal']].map(([y,site,k])=>`<circle cx="31" cy="${y}" r="12" fill="${site.color}"/><text x="54" y="${y+5}" fill="${site.color}">${site.name}</text>${id===k?`<circle cx="31" cy="${y}" r="18" stroke="#fff" fill="none" stroke-width="2"/>`:''}`).join('')}
+ ${[[48,sites.proximal,'proximal'],[163,sites.distal,'distal']].map(([y,site,k])=>`<g data-corridor="${k}"><circle cx="31" cy="${y}" r="12" fill="${site.color}"/><text x="54" y="${y+5}" fill="${site.color}">${site.name}</text>${id===k?`<circle cx="31" cy="${y}" r="18" stroke="#fff" fill="none" stroke-width="2"/>`:''}</g>`).join('')}
  ${[[102,supra,id==='proximal'],[230,infra,true]].map(([y,name,on])=>`<rect x="106" y="${y-23}" width="218" height="45" rx="9" fill="${on?'#692f37':'#244150'}"/><text x="116" y="${y-4}" fill="white">${name} мышца</text><text x="116" y="${y+13}" font-size="12" fill="${on?'#ffd3c6':'#b8e3ee'}">${on?'Возможна денервация':'Обычно сохранна'}</text>`).join('')}
  </svg>
  ${row(sites.proximal.color,'До мышечной ветви','Киста в вырезке лопатки может затронуть обе мышцы.')}
