@@ -225,7 +225,11 @@ function selectCase(item) {
   showCase(item);
 }
 
-select.onchange = () => selectCase(cases.get(groupItems.get(select.value)[0].id));
+select.onchange = () => {
+  selectCase(cases.get(groupItems.get(select.value)[0].id));
+  chooser.closest('details').open=true;
+  choices.focus({preventScroll:true});
+};
 choices.onchange = () => selectCase(cases.get(choices.value));
 returnButton.onclick = () => {
   chooser.closest("details").open=true;select.focus({preventScroll:true});

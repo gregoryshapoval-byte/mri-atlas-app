@@ -26,6 +26,9 @@ export function mountTfccGallery(host,articles,photoIds,caseId,scope,legacy=fals
   const svg=document.createElementNS(ns,'svg'),source=document.createElementNS(ns,'image');
   svg.setAttribute('class','tfcc-frame');svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('role','img');svg.setAttribute('aria-label',image.alt);
   source.setAttribute('href',image.getAttribute('src'));source.setAttribute('width',String(w));source.setAttribute('height',String(h));svg.append(source);
+  // Keep the focused viewport stable when the full source is fitted into it.
+  const [, , cropWidth, cropHeight]=tfccCrop(w,h,item.focus||null);
+  svg.style.aspectRatio=cropWidth+' / '+cropHeight;
   button.replaceChildren(svg);item.svg=svg;item.w=w;item.h=h;
   // Existing zoom callback still references the unchanged original img.
  }

@@ -526,7 +526,10 @@ try{
   const wristGroup = page.getByLabel('Раздел',{exact:true});
   assert.equal(await wristGroup.inputValue(),'tfcc');
   assert.equal(await page.locator('#wrist-case option[value="ecu"]').count(),0);
+  const openWristPicker=async()=>{if(!await wristGroup.isVisible())await page.locator('.wPick > summary').click()};
+  await openWristPicker();
   await wristGroup.selectOption('tendons');
+  assert(await page.locator('#wrist-case').isVisible());
   await page.locator('#wrist-case').selectOption('ecu');
   assert.equal(await page.locator('#patternTitle').textContent(),'Локтевой разгибатель запястья · разрыв и нестабильность');
   await page.getByRole('button',{name:'К выбору примера ↑'}).click();
@@ -638,7 +641,7 @@ try{
   }
   await page.getByRole('link',{name:'Вернуться к клиническому примеру'}).click();
   await page.waitForURL('**/wrist-clinical.html#fovea');
-  await page.getByRole('heading',{name:'Глубокий фовеальный отрыв',exact:true}).waitFor();
+  await page.locator('.wPick > summary').filter({hasText:'Глубокий фовеальный отрыв'}).waitFor();
   if (viewport.width===393) {
    for (const [name,photos,schemes] of [
     ['normal',3,3], ['recess',2,2], ['central',4,2], ['ulnar-attachment',7,3],
@@ -701,10 +704,10 @@ try{
    assert(await safeWristLinks());
   }
   await page.goto(origin+'/assets/wrist-clinical.html#scaphoid-occult');
-  const wristHint = page.locator('#wrist-case-photos + .scan-hint');
+  const wristHint = page.locator('#wrist-case-photos ~ .scan-hint');
   await wristHint.getByText('Что искать на 1,5 Т',{exact:true}).waitFor();
   assert.match(await wristHint.innerText(),/линию перелома на Т1/);
-  assert(await wristHint.evaluate(hint=>hint.previousElementSibling.id==='wrist-case-photos'));
+  assert(await wristHint.evaluate(hint=>hint.previousElementSibling.matches('.wLinks')&&hint.previousElementSibling.previousElementSibling.id==='wrist-case-photos'));
   const wristBoneCases = [
    ['scaphoid-occult',2],['scaphoid-nonunion',2],['triquetral-fracture',2],['hamate-hook-fracture',2],
    ['kienbock',2],['ulnocarpal-impaction',3],['wrist-cartilage',1],['wrist-slac',2],['wrist-snac',2]
@@ -712,6 +715,7 @@ try{
   for (const [group,entries] of [
    ['bones-cartilage',wristBoneCases],['inflammation',[['wrist-synovitis',2],['wrist-erosions',2]]]
   ]) {
+   await openWristPicker();
    await wristGroup.selectOption(group);
    for (const [id,count] of entries) {
     await page.locator('#wrist-case').selectOption(id);
@@ -830,7 +834,9 @@ try{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'NF1/NF2 overflow');
 
   await page.goto(origin+'/assets/region.html?area=knee');
-  await page.locator('a[href="patella-atlas.html"]').first().click();
+  const patellaRoute=page.locator('a[href="patella-atlas.html"]').first();
+  if(!await patellaRoute.isVisible())await page.locator('#cards > details').filter({has:patellaRoute}).locator('summary').first().click();
+  await patellaRoute.click();
   await page.locator('#tendon-length').fill('48,0');
   await page.locator('#patellar-length').fill('44');
   await page.getByRole('button',{name:'Рассчитать'}).click();
@@ -839,7 +845,9 @@ try{
   assert.equal(await page.locator('#saupe article').count(),3);
 
   await page.goto(origin+'/assets/region.html?area=hip');
-  await page.locator('a[href="hip-impingement.html"]').first().click();
+  const hipRoute=page.locator('a[href="hip-impingement.html"]').first();
+  if(!await hipRoute.isVisible())await page.locator('#cards > details').filter({has:hipRoute}).locator('summary').first().click();
+  await hipRoute.click();
   await page.locator('#extra-articular h2').waitFor();
   assert.equal(await page.locator('#extra-articular .a274-case').count(),3);
   if (viewport.width===360) await technicalBrowser(page,origin+'/assets/');
