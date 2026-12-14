@@ -49,6 +49,7 @@ jobs:
           export PLAYWRIGHT_IMPORT="$PWD/build/test-deps/node_modules/playwright/index.mjs"
           result=0
           node tests/browser-current345.mjs || result=1
+          NODE_PATH="$PWD/build/test-deps/node_modules" node tests/prostate-psad.cjs || result=1
           python3 -m http.server 8765 --bind 127.0.0.1 --directory build/runtime-assets > build/brain-browser-server.log 2>&1 &
           atlas_server=$!
           trap 'kill "$atlas_server" 2>/dev/null || true' EXIT
@@ -62,17 +63,15 @@ jobs:
           python3 tools/restore_signing_key.py
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;35.0.0'
           APKSIGNER_JAR="$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" bash build-apk.sh --prepared
-      - name: Install signed update from 4.4 on Android emulator
+      - name: Install signed update from 4.7 on Android emulator
         timeout-minutes: 15
         run: |
           set +e
           bash tools/check_android_upgrade.sh "build/MRIAtlas-${ATLAS_VERSION}.apk" "$(python3 -c 'import json; print(json.load(open("release-inputs/current.json"))["versionCode"])')"
           result=$?
           set -e
-          if [ "$result" = 78 ] && grep -q 'actual device upgrade NOT tested' build/upgrade-check/status.txt; then
-            echo '::warning::Emulator did not boot; APK signature, package and version checks passed; installation itself was not tested.'
-            echo 'ATLAS_PRERELEASE=true' >> "$GITHUB_ENV"
-          elif [ "$result" != 0 ]; then
+          if [ "$result" != 0 ]; then
+            echo '::error::Upgrade from 4.7 has not passed; do not publish.'
             exit "$result"
           fi
           printf '\n### Android update verification\n\n' >> review/release-current.md

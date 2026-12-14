@@ -12,18 +12,24 @@ emulator="$sdk/emulator/emulator"
 buildtools="$sdk/build-tools/35.0.0"
 package=ru.grigory.shoulderatlas.restored
 mkdir -p build/upgrade-check
-gh release download atlas-4.4 --pattern 'MRIAtlas-4.4.apk' --dir build/upgrade-check
-previous=build/upgrade-check/MRIAtlas-4.4.apk
+gh release download atlas-4.7 --pattern 'MRIAtlas-4.7.apk' --dir build/upgrade-check
+previous=build/upgrade-check/MRIAtlas-4.7.apk
+# The published 4.7 binary must match the release artifact.
+printf "%s  %s\n" b1f467f256d61db7825090a5176fe15868b75d1de5f2a427adc8eea63ceb22d1 "$previous" | sha256sum -c -
 # Compare the actual files, not just the version manifest.
 for file in "$previous" "$candidate"; do
-  "$buildtools/apksigner" verify --verbose --print-certs "$file" > "build/upgrade-check/$(basename "$file").signature.txt"
+  "$buildtools/apksigner" verify --verbose --print-certs --min-sdk-version 23 "$file" > "build/upgrade-check/$(basename "$file").signature.txt"
   "$buildtools/aapt" dump badging "$file" > "build/upgrade-check/$(basename "$file").badging.txt"
 done
 oldCert=$(grep 'Signer #1 certificate SHA-256 digest:' "build/upgrade-check/$(basename "$previous").signature.txt" | awk '{print $NF}')
 newCert=$(grep 'Signer #1 certificate SHA-256 digest:' "build/upgrade-check/$(basename "$candidate").signature.txt" | awk '{print $NF}')
 test "$oldCert" = "$newCert"
+test "$expected" -gt 307
+for scheme in 'Verified using v1 scheme (JAR signing): true' 'Verified using v2 scheme (APK Signature Scheme v2): true' 'Verified using v3 scheme (APK Signature Scheme v3): true'; do
+  grep -F "$scheme" "build/upgrade-check/$(basename "$candidate").signature.txt"
+done
 test "$newCert" = cb7d43e1eb8ff4c1eee663e918b5413b70fb9d6f8221790075f83c7e153624fe
-grep -F "package: name='$package' versionCode='304'" "build/upgrade-check/$(basename "$previous").badging.txt"
+grep -F "package: name='$package' versionCode='307'" "build/upgrade-check/$(basename "$previous").badging.txt"
 grep -F "package: name='$package' versionCode='$expected'" "build/upgrade-check/$(basename "$candidate").badging.txt"
 # The only device modified is this fresh CI emulator. Do not touch any user device.
 image='system-images;android-36;google_apis;x86_64'
@@ -65,12 +71,12 @@ if [ "$booted" != 1 ]; then
   exit 78
 fi
 "$adb" shell df -h /data
-"$adb" install "$previous" | tee build/upgrade-check/install-4.4.txt
-grep -q '^Success' build/upgrade-check/install-4.4.txt
-"$adb" shell dumpsys package "$package" > build/upgrade-check/package-4.4.txt
-grep -m1 'versionCode=304' build/upgrade-check/package-4.4.txt
+"$adb" install "$previous" | tee build/upgrade-check/install-4.7.txt
+grep -q '^Success' build/upgrade-check/install-4.7.txt
+"$adb" shell dumpsys package "$package" > build/upgrade-check/package-4.7.txt
+grep -m1 'versionCode=307' build/upgrade-check/package-4.7.txt
 "$adb" install -r "$candidate" | tee build/upgrade-check/update.txt
 grep -q '^Success' build/upgrade-check/update.txt
 "$adb" shell dumpsys package "$package" > build/upgrade-check/package.txt
 grep -E "versionCode=$expected([[:space:]]|$)" build/upgrade-check/package.txt
-printf 'Android API 36 emulator: signed update 4.4 -> versionCode %s succeeded.\n' "$expected" | tee build/upgrade-check/status.txt | tee -a "$GITHUB_STEP_SUMMARY"
+printf 'Android API 36 emulator: signed update 4.7 -> versionCode %s succeeded.\n' "$expected" | tee build/upgrade-check/status.txt | tee -a "$GITHUB_STEP_SUMMARY"
