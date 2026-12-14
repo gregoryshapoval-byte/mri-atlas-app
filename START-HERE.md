@@ -1,5 +1,7 @@
 # MRIAtlas 4.8 / 308
 
+Простата · плотность ПСА по готовому объёму или трём размерам. Матрица EAU 5.5 для первичной биопсии. Проверка tests/prostate-psad.cjs.
+
 [Простата · GE MR Standard](runtime-overrides/380/prostate-station.html) — ДКУ, 4 клинических примера, 5 учебных карт, упражнения по фазам, TTP, MTE и Mirror ROI. Проверка tests/prostate-station.cjs на локальном HTTP-сервере. Сверка на GE и Android остаётся. Без изменения версии.
 
 [GE MR Breast · 12/12](review/breast-station.md) — Обучение за станцией и итоговая проверка. Все 12 этапов завершены.

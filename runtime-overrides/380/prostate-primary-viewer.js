@@ -1,7 +1,7 @@
 import {pelvicCase,foldOptions,keepProstate} from './pelvis-console.js';
 import {cases} from './prostate-real338-data.js';
 import {appendCaseScheme,appendCaseReview} from './case-schemes341.js';
-import {buildPrimaryCases,primaryGroups,normalLink,piQualV2,volumeAndDensity} from './prostate-primary-stage4.js';
+import {buildPrimaryCases,primaryGroups,normalLink,piQualV2} from './prostate-primary-stage4.js';
 import {setMalePelvisBreadcrumbs} from './male-pelvis-navigation.js';
 
 const items=buildPrimaryCases(cases);
@@ -103,8 +103,5 @@ const qual=document.getElementById('primaryQuality');
 const qualityInputs=[...qual.querySelectorAll('select')],qualityResult=qual.querySelector('output');
 function quality(){const [a,b,c]=qualityInputs.map(e=>e.value);const score=a===''||b===''||c===''?null:piQualV2(Number(a),Number(b),c);qualityResult.textContent=score===null?'Укажите оценки всех доступных серий.':'PI-QUAL v2: '+score+' · '+({1:'недостаточное качество; рассмотрите повтор',2:'приемлемое; возможны ограничения',3:'оптимальное качество'})[score]}
 qualityInputs.forEach(n=>n.onchange=quality);quality();
-const vol=document.getElementById('primaryVolume'),inputs=[...vol.querySelectorAll('input')],out=vol.querySelector('output');
-function volume(){const vals=inputs.map(n=>n.value.trim()===''?NaN:Number(n.value));const r=volumeAndDensity(...vals);out.textContent=r?'Объём '+r.volume.toFixed(1)+' мл'+(r.density===null?'':' · плотность ПСА '+r.density.toFixed(3)+' нг/мл/см³'):'Введите три размера в миллиметрах.'}
-inputs.forEach(n=>n.oninput=volume);volume();
 setMalePelvisBreadcrumbs();
 if(params.has('case338')&&location.hash==='#real338')requestAnimationFrame(()=>section.scrollIntoView({block:'start'}));
