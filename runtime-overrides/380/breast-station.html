@@ -17,9 +17,37 @@
 <nav aria-label="Режимы станции">
 <a href="#read">Как читать</a><a href="#map">Карта</a><a href="#roi">ROI и кривая</a><a href="#modes">Режимы</a><a href="#dwi">ДВИ и ИКД</a><a href="#errors">Ошибки</a>
 </nav>
+<section id="geLearn" hidden>
+<div class="row"><a href="#ge">‹ К станции</a><button id="geMenu">Все уроки</button><a href="#geCases">Случаи МЖ</a></div>
+<div id="geSchool">
+<h2>За рабочей станцией GE</h2>
+<p>Начни с первого урока. Выполни действие на схеме и нажми «Проверить». Здесь учебные данные. На GE сверяй названия команд, а не положение кнопок.</p>
+<div id="geCourses"></div>
+<details><summary>Как перенести навык на станцию</summary>
+<p>Открой завершённое исследование с динамикой. Найди английское название вкладки или команды из урока. Сверяй подписи каждого окна, сторону и время фаз по данным исследования.</p>
+<p>Номера фаз, цвета, пороги и сигнал в упражнениях учебные. Если на станции отличается раскладка, сверь название серии и справку установленной версии.</p>
+</details>
+</div>
+<div id="geLesson" hidden>
+<div class="row"><small id="geCount"></small><button id="geAgain">Повторить шаг</button></div>
+<progress id="geProgress" aria-label="Пройдено шагов"></progress>
+<h2 id="geCommand" tabindex="-1"></h2>
+<p id="geGoal"></p>
+<div id="geBench">
+<div id="geMonitor"></div>
+<div id="geAction">
+<div id="geTools"></div>
+<div id="geAnswers" class="row"></div>
+<div id="geVerdict" role="status"></div>
+<div class="row"><button id="geHintButton">Подсказка</button><button id="geCheck">Проверить</button><button id="geContinue" hidden>Дальше →</button></div>
+</div></div></div>
+<div id="geDone" hidden><h2 id="geDoneTitle"></h2><p id="geTransfer"></p>
+<div class="row"><button id="geRepeat">Повторить урок</button><button id="geFollowing">Следующий урок →</button></div>
+<a id="geApply" class="next" href="#geCases">Проверить навык на клиническом примере →</a></div>
+</section>
 <section id="ge" hidden>
 <div class="geTitle"><a href="#read">‹ Практикум</a><a href="#geCases">Случаи МЖ</a><button id="geReset">Сброс</button></div>
-<div id="geModes"></div><div id="geTasks"></div><button id="geWrite" hidden>Составить описание</button><div id="geBrief" aria-live="polite"></div>
+<div id="geModes"></div><a id="geTrain" href="#geLearn">Пошаговое обучение GE →</a><div id="geTasks"></div><button id="geWrite" hidden>Составить описание</button><div id="geBrief" aria-live="polite"></div>
 <div id="geTrouble" class="geLesson" hidden>
 <label for="geSymptom">Что видно на экране?</label>
 <select id="geSymptom"></select>
@@ -111,7 +139,7 @@
 <p>По умолчанию в модели интервалы по 55 с и условное начало введения на 10-й секунде. Раннюю фазу для описания выбирают по реальному времени после введения, ориентир 60–120 с. Эти номера не являются настройками по умолчанию для всех пациентов.</p>
 </details>
 <details><summary>Как устроена учебная модель</summary>
-<p>Зоны заданы вручную. ROI выбирается из списка, исходные данные DICOM не загружаются. Для сравнения показаны линии сигнала и условные цвета. Модель не воспроизводит закрытый алгоритм GE, единицы и заводскую палитру. Точная версия станции не установлена.</p>
+<p>Зоны заданы вручную. ROI выбирается на схеме или из списка, исходные данные DICOM не загружаются. Для сравнения показаны линии сигнала и условные цвета. Модель не воспроизводит закрытый алгоритм GE, единицы и заводскую палитру. Точная версия станции не установлена.</p>
 <p>S0 — нативный сигнал, S1 и S2 — выбранные точки Wash-in и Wash-out. Учебный SER равен (S1 − S0) / (S2 − S0). При отсутствии положительного позднего прироста отношение здесь не выводится. PEI в модели — площадь положительной части прироста от первой до выбранной поздней точки по трапециям в условных единицах × с. Это не абсолютный кровоток.</p>
 <p>На схемах SER и PEI интенсивность цвета растёт от синего к жёлтому, шкалы различаются. Штрих означает, что величина не рассчитана. Не переноси эти цвета на станцию.</p>
 <a href="#sources">Источники и ограничения</a>
@@ -160,6 +188,7 @@
 <div id="writeQuiz" class="brief"></div>
 </section>
 <section id="read">
+<a class="next" href="#geLearn">Начать обучение GE · 3 урока →</a>
 <a class="next" href="#geCases">Клиническая галерея · 7 случаев</a>
 <h2>Как разложить исследование</h2>
 <p>Для динамического контрастирования (DCE) открой одну железу на одном уровне в четырёх окнах. Синхронизируй прокрутку по координатам и проверь совпадение по соску и сосудам.</p>

@@ -6,6 +6,9 @@ function el(tag,text,cls){
 function link(text,href){const a=el('a',text);a.href=href;return a}
 function button(text,fn){const b=el('button',text);b.type='button';b.onclick=fn;return b}
 const modes=[
+ ['geComputeMode','SER · Final Settings → Compute','В MR Breast SER выбери нативную, раннюю и позднюю фазы. Нажми Compute и проверь заголовки окон в Functional Maps.','WATER и Phase вместо MSI, PEI и SER означают, что в окне видна фаза, а не рассчитанная карта.'],
+ ['geClipMode','Clip Min & Max · Shared Segmentation','Задай диапазон на исходной карте. Включи Shared Segmentation для переноса выделения на остальные карты.','Сверь координаты с WATER. В маску может попасть сосуд. Если зона исчезла, отключи Clip и сравни.'],
+ ['geThresholdMode','Algorithm Threshold · порог расчёта','Если карта пустая, проверь исходные серии и фазы, затем порог отбора и шкалу. После изменения параметров расчёта повтори Compute.','Уточни единицы и алгоритм в справке своей версии GE. Не переноси числа из тренажёра.'],
  ['pre','T1 PRE · нативная серия','Выбери объём до введения из той же динамики. Проверь T1 без подавления жира и водную реконструкцию Dixon, если они доступны. Для вычитания сравнивай одинаковые реконструкции.','Кровь, белковое содержимое протока и жир могут быть яркими до введения. Не используй в качестве базовой другую T1 с отличающимся контрастом.'],
  ['post','T1 POST · DCE · ранняя фаза','Открой ранний объём после введения. В режиме Cine прокрути время на фиксированном срезе. Оцени характер усиления, затем контуры на исходниках.','Сверяй время фаз с началом введения. Первое сохранённое изображение может быть слишком ранним или поздним.'],
  ['sub','SUB · Subtraction · вычитание','Сопоставь T1 POST и PRE одной динамики. Проверь порядок POST минус PRE. При наличии только исходных серий используй синхронное сравнение.','Белая и чёрная кайма вдоль одной границы предполагает смещение. Перед измерением проверь совмещение, особенно после автоматической коррекции движения.'],
@@ -30,6 +33,7 @@ for(const [id,title,action,trap] of modes){
  d.append(el('summary',title),el('p',action),p);
  const target={diff:'#dwi',curve:'#roi',color:'#map',ser:'#roi',silicone:'breast-implants.html#sequences',reg:'#errors'}[id];
  if(target)d.append(link('Перейти к разбору →',target));
+ if(['geComputeMode','geClipMode','geThresholdMode','slope','ser','pei','sub','curve','post'].includes(id))d.append(link('Уроки GE →','#geLearn'));
  $('modesList').append(d);
 }
 const empty=el('p','Совпадений нет. Попробуй сокращение без единиц измерения.');empty.hidden=true;$('modesList').append(empty);
@@ -258,6 +262,10 @@ function showCase(){
 }
 clinical.forEach((c,i)=>$('caseChoice').add(new Option(['Симметричный фон','Сосуд и ROI','Кисты','Фиброаденома','Инвазивная карцинома','Усиление без узла · NME','Аденоз'][i])));
 $('caseChoice').onchange=showCase;
+$('geApply').onclick=()=>{
+ const index=clinical.findIndex(c=>c.pattern===$('geApply').dataset.pattern);
+ if(index>=0){$('caseChoice').selectedIndex=index;showCase()}
+};
 $('caseNext').onclick=()=>{
  $('caseChoice').selectedIndex=($('caseChoice').selectedIndex+1)%clinical.length;
  showCase();window.scrollTo(0,0);

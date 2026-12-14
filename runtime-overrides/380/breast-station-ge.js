@@ -164,7 +164,7 @@ function mapNotes(s,error){
    if(kind==='SER')note='Фазы 1/'+(a+1)+'/'+(b+1)+'. ('+rounded(s[a])+' − '+rounded(s[0])+') / ('+rounded(s[b])+' − '+rounded(s[0])+') = '+fmt(val,kind);
  }
  el('Work').innerHTML=(visible&& !m.excluded?(num('Kernel')?'<p>Сглаженная кривая для карт. Graph · Absolute показывает исходный сигнал.</p>':'')+'<svg viewBox="0 0 200 116" role="img" aria-label="Кривая '+kind+'">'+graph(s,kind)+'</svg><p>'+note+'</p>':'')+
-   'Учебная шкала. Чёрная точка в модели означает отсутствие значения. При пропуске внутри интервала модель не строит карты. Алгоритм и шкалы конкретной версии GE могут отличаться.';
+   (practice?'':'Учебная шкала. Чёрная точка в модели означает отсутствие значения. При пропуске внутри интервала модель не строит карты. Алгоритм и шкалы конкретной версии GE могут отличаться.');
 }
 el('Quick').onclick=()=>{
  if(el('Compute').disabled){
@@ -333,6 +333,7 @@ function draw(){
  el('Ser').hidden=mode!==3;
  el('Cine').hidden=mode!==1;
  el('Compute').disabled=!!error;
+ if(practice&&course===2&&part===0)el('Compute').hidden=mode!==3;
  el('Green').setAttribute('aria-pressed',green);
  el('Green').textContent=green?'Скрыть диапазон':'Показать диапазон';
  el('Rock').setAttribute('aria-pressed',rock);
@@ -371,9 +372,12 @@ function draw(){
  frames.forEach(({title,svg},i)=>{
    if(zoom>=0&&zoom!==i)return;
    const b=button('Panes',title,e=>{
-     const hit=e.target.closest('[data-roi],[data-point]');
+     let hit=e.target.closest('[data-roi],[data-point]');
+     // In a guided step keep the tissue and scale fixed unless changing them is the task.
+     const tools=practice?curriculum[course].items[part].tools?.split(' ')||[]:null;
+     if(hit&&tools&&!tools.includes(hit.hasAttribute('data-roi')?'Roi':'Phases'))hit=null;
      const mapName=title.split(' ')[1];
-     if(Object.hasOwn(cards,mapName))kind=mapName;
+     if((!tools||tools.includes('Kinds'))&&Object.hasOwn(cards,mapName))kind=mapName;
      if(hit){
        stop();
        if(hit.hasAttribute('data-roi'))el('Zone').selectedIndex=zone=Number(hit.dataset.roi);
@@ -400,6 +404,10 @@ function draw(){
    if(training)el('Guide').insertAdjacentHTML('beforeend','<details><summary>Что изменилось на исходниках?</summary>'+studyAnswer()+'</details>');
    return;
  }
+ if(practice){
+   el('Readout').textContent='ROI '+letters[zone]+' · фаза '+n+'/8 · S = '+s[phase]+' · '+Math.abs(times[phase]-bolus)+(phase?' с после начала введения':' с до введения');
+   return;
+ }
  if(mode===3)el('Readout').textContent+=' · '+(green?'Зелёный диапазон MR Units включён. ':'')+'Жёлтая — просмотр, бирюзовые — точки SER.';
  el('Guide').innerHTML='<b>'+tabs[mode]+'</b><p>'+guides[mode]+'</p>'+(mode===3?'':'<p>'+hints[zone]+'</p>');
 }
@@ -411,6 +419,7 @@ function stop(){
 function play(){
  el('Play').textContent='Ⅱ Пауза';
  timer=setInterval(()=>{
+ if(practice)played=true;
  if(rock&&(phase===0||phase===7))step=phase===7?-1:1;
  phase=(phase+(rock?step:1)+8)%8;
  draw();
@@ -521,4 +530,225 @@ el('Prev').onclick=()=>{stop();slice--;draw()};
 el('Plus').onclick=()=>{stop();slice++;draw()};
 el('Source').onclick=()=>{if(mode===1||zoom===2&&mode===2)slice=15;tabButtons[0].click()};
 el('Next').onclick=()=>tabButtons[route[(route.indexOf(mode)+1)%route.length]].click();
+
+// Guided practice uses the same controls and calculations as free exploration.
+// Each step starts from a reproducible state so it can also be resumed on its own.
+const curriculum=[
+ {name:'Первичный просмотр',summary:'От WATER до субтракции. Отличи усиление от движения.',
+ transfer:'На станции сравни одну и ту же ткань до и после введения. Если контуры разошлись, сначала проверь совмещение. С MIP вернись к исходным срезам. В галерее оцени симметрию фонового усиления.',items:[
+  {title:'General Review · исходная серия',view:0,tools:'Phases Readout',
+   goal:'Сверху слева исходник, справа выбранная фаза. Найди нативную WATER до введения. Выбери её номер.',
+   hint:'В этом примере введение началось через 10 с от старта. Фаза 1 получена в 0 с.',
+   test:()=>phase===0,why:'Верхние окна показывают один уровень до введения. На GE проверь время болюса и подпись серии. Первая фаза не всегда нативная.'},
+  {title:'Water/Fat/IP/OP · реконструкции',view:5,
+   goal:'Для сравнения с нативной WATER выбери постконтрастную реконструкцию той же динамики.',
+   options:['Fat','WATER','IP','OP'],answer:1,
+   hint:'На вычитание подавай изображения с одинаковым типом реконструкции, геометрией и уровнем.',
+   why:'Нужны WATER до и после. Иначе разница в сигнале жира может имитировать усиление. Смотри на подписи окон.'},
+  {title:'MR Breast Dynamic · Cine Phase',view:1,tools:'Cine Readout',
+   goal:'Включи Rock, запусти Cine и останови после смены фазы. Следи за одной точкой на срезе 15.',
+   hint:'Rock меняет направление на концах серии. Нажми Cine, дождись смены номера фазы и нажми «Пауза».',
+   test:()=>rock&&played&&!timer,why:'Cine меняет время на одном уровне. Paging меняет уровень при той же фазе. На станции проверь, что ROI не съезжает с ткани.'},
+  {title:'MIP и Paging · локализация',view:1,tools:'Study Readout',start:()=>{slice=14},
+   goal:'На проекции MIP виден яркий участок. Перейди к исходнику, где его поперечник максимален.',
+   hint:'Нажми «К исходникам». В этом примере максимальный поперечник на срезе 15. Сравни соседние уровни.',
+   test:()=>mode===0&&slice===15,why:'MIP объединяет три уровня. На исходниках можно проверить форму и отличить отдельный участок от проходящего сосуда.'},
+  {title:'Subtraction N−1 · усиление',view:2,
+   goal:'Сверху фазы 1 и 3. Снизу справа вычитание. Контур в обеих фазах совпадает. Как объяснить светлый центр?',
+   options:['Сдвиг ткани','Истинное усиление','Доказана опухоль'],answer:1,
+   hint:'Сравни яркость внутри пунктирной границы. Изменилась ли сама ткань или её положение?',
+   why:'Контур остался на месте, сигнал вырос. Для характеристики находки ещё нужны морфология и другие серии.'},
+  {title:'Subtraction N−1 · контроль движения',view:2,start:()=>{motion=true},
+   goal:'Второй пример. Сопоставь контуры на WATER с ярким и тёмным краями на вычитании. Как поступить?',
+   options:['Проверить совмещение','Измерить яркий край','Описать вымывание'],answer:0,
+   hint:'Сигнал круга не изменился. Он сместился относительно пунктирного контура.',
+   why:'Парные края возникли из-за движения. Если совместить ткань нельзя, укажи ограничение оценки.'}
+ ]},
+ {name:'Узел, кривая и карты',summary:'Поставь ROI, выбери фазы, рассчитай SER, MSI и PEI. Перенеси маску.',
+ transfer:'На станции повтори путь SER → 3D ROI → Graph → Final Settings → Compute → Functional Maps. Сверь исходники и шкалы. В галерее сравни фиброаденому и карциному по ДВИ и ИКД.',items:[
+  {title:'SER · 3D ROI',view:3,tools:'Roi Readout',start:()=>{zone=3},
+   goal:'Сейчас выбрана область Г с резким пиком. Перенеси ROI на стенку узла с ранним пиком и последующим спадом. Нажми букву или выбери из списка.',
+   hint:'Г — сосуд, В — центр без усиления. Сравни А и Б на Graph. Ищи пик в третьей фазе.',
+   test:()=>zone===0,why:'В А сигнал снижается после пика. В Б тот же узел продолжает накапливать контраст. На GE проверь положение ROI во всех фазах.'},
+  {title:'Graph · Absolute',view:3,tools:'Phases Readout',start:()=>{phase=7},
+   goal:'Найди максимальный сигнал в ROI А. Нажми точку графика или соответствующую фазу.',
+   hint:'Верхняя точка графика соответствует S = 230. Фазы перечислены слева направо.',
+   test:()=>zone===0&&phase===2,why:'Пик на фазе 3, через 100 с от введения. Жёлтая точка показывает просмотр. Wash-in задаётся отдельно.'},
+  {title:'Final Settings → Compute',view:3,tools:'Ranges Compute Result',start:()=>{el('In').value=4},
+   goal:'Для А оставь нативную фазу 1 и позднюю 8. Сдвинь Wash-in с 4 на найденный пик и нажми Compute.',
+   hint:'Нужны 1 / 3 / 8. После изменения фазы повтори Compute. Это параметры данной модели.',
+   test:()=>computed&&zone===0&&num('In')===3&&num('Out')===8,why:'SER = (230 − 100) / (170 − 100) ≈ 1,86. На фазе 4 пик уже прошёл, при тех же остальных точках получилось бы 1,69.'},
+  {title:'MR Breast Functional Maps',view:3,tools:'Tabs',start:()=>{computed=true},
+   goal:'Расчёт выполнен. Открой вкладку, где четыре окна показывают MSI, PEI, SER и повторно MSI.',
+   hint:'Выбери MR Breast Functional Maps. Если вместо параметров видны WATER и Phase, проверь расчёт.',
+   test:()=>mode===4&&computed,why:'Заголовки подтверждают тип карт. На рабочей станции не распознавай параметр по одному цвету.'},
+  {title:'Скорость накопления',view:4,tools:'Kinds Scale Work',start:()=>{computed=true},
+   goal:'Какая карта покажет самый быстрый подъём сигнала? Выбери параметр и посмотри на выделенный участок графика.',
+   hint:'Maximum Slope of Increase — максимальный положительный наклон между соседними точками.',
+   test:()=>kind==='MSI'&&zone===0,why:'В А круче всего отрезок 1–2. Пик позже, на фазе 3. Проверь сосуды, они тоже могут быстро усиливаться.'},
+  {title:'Суммарное усиление',view:4,tools:'Kinds Scale Work',start:()=>{computed=true;kind='MSI'},
+   goal:'Выбери карту, которая покажет площадь прироста над исходным уровнем. Смотри на закрашенную область.',
+   hint:'Positive Enhancement Integral учитывает и величину, и длительность усиления.',
+   test:()=>kind==='PEI'&&zone===0,why:'Для сравнения PEI проверь временное окно. Одинаковая площадь возможна при кривых разной формы.'},
+  {title:'Ранний и поздний прирост',view:4,tools:'Kinds Scale Work',start:()=>{computed=true;kind='PEI'},
+   goal:'Выбери карту отношения приростов. На графике должны выделиться три точки.',
+   hint:'Signal Enhancement Ratio использует нативную, раннюю и позднюю точки.',
+   test:()=>kind==='SER'&&zone===0,why:'В этом примере сигнал снизился. При малом позднем приросте отношение неустойчиво. Для оценки вымывания сравни сами сигналы.'},
+  {title:'Clip Min & Max → Shared Segmentation',view:4,tools:'Clip',start:()=>{computed=true;clipOn=true;el('Bounds').open=true},
+   goal:'Маска SER от 1 до 3 выделила А и Г. Перенеси её на остальные карты без изменения границ.',
+   hint:'Оставь исходной картой SER и включи Shared Segmentation. Найди белые контуры в каждом окне.',
+   test:()=>clipOn&&shared&&source==='SER'&&limits.SER[0]===1&&limits.SER[1]===3&&sites.size===2,
+   why:'Перенесены координаты, а не числа SER. Вместе со стенкой выделился сосуд Г. Перед анализом проверь исходники.'}
+ ]},
+ {name:'Когда карты не помогают',summary:'Верни пропавший участок и разбери пустые окна по шагам.',
+ transfer:'Сначала проверь исходные фазы и совмещение, затем Compute, отбор ткани и окно отображения. Если кинетика недостоверна, опиши причину ограничения.',items:[
+  {title:'Вместо карт видны WATER',view:4,tools:'Tabs Compute',
+   goal:'Открой SER, выполни Compute и вернись в Functional Maps. Проверь, изменились ли заголовки окон.',
+   hint:'Название вкладки не гарантирует расчёт. Кнопка Compute доступна в SER.',
+   test:()=>computed&&mode===4,why:'Теперь заголовки содержат MSI, PEI и SER. До расчёта цвет показывал сигнал WATER в разных фазах.'},
+  {title:'Исчез участок А',view:4,tools:'Clip',start:()=>{computed=true;clipOn=shared=true;limits.SER=[2,3]},
+   goal:'На всех картах ярко выделен только сосуд Г. Отключи маску, не меняя расчёт.',
+   hint:'SER в А равен 1,86, а нижняя граница Clip равна 2. Нажми «Отключить маску».',
+   test:()=>!clipOn&&computed,why:'В А было усиление. Отбор по SER скрывал участок на всех картах, поскольку включён Shared Segmentation.'},
+  {title:'Чёрные окна · Algorithm Threshold',view:3,tools:'Advanced Compute Result',
+   start:()=>{computed=true;el('In').value=4;el('Threshold').value=200;el('Advanced').open=true},
+   goal:'В учебной серии завышен порог. Отключи пороговый отбор, оставь сглаживание выключенным и пересчитай карты.',
+   hint:'В этой модели переведи Algorithm Threshold в 0 и нажми Compute. Единицы параметра на GE не подтверждены.',
+   test:()=>computed&&num('Threshold')===0&&num('Kernel')===0,why:'Вернулись значения карт. На GE сначала выясни причину пустого окна. Учебный ноль не является рекомендуемой настройкой пациента.'},
+  {title:'Цвет изменился, а число?',view:4,tools:'Scale Display',start:()=>{computed=true;el('Display').open=true},
+   goal:'Сузь окно SER так, чтобы значение А вышло за верхнюю границу шкалы. Следи за числом у ROI.',
+   hint:'Передвинь максимум влево ниже 1,86. Проверь, что в А всё ещё 1,86.',
+   test:()=>zone===0&&kind==='SER'&&ceiling('SER')<metric(signals[0],'SER'),
+   why:'Шкала изменила цвет без пересчёта SER. У ярких участков выше границы могут быть разные численные значения.'},
+  {title:'Нулевой поздний прирост',view:3,tools:'Roi Result',start:()=>{computed=true;zone=2},
+   goal:'В центре В все точки равны 100, SER не определён. Где проверить кинетику этого узла?',
+   hint:'Выбери усиливающийся участок стенки А или Б. Избегай сосуда Г.',
+   test:()=>zone===0||zone===1,why:'При нулевом знаменателе SER не вычисляется. Проверь всю находку, включая оба участка стенки.'}
+ ]}
+];
+const lessonKey='mriatlas.breast.ge.lessons.v1';
+let progress=[0,0,0],course=0,part=0,played=false,choice=-1,practice=null;
+try{
+ const saved=JSON.parse(localStorage.getItem(lessonKey));
+ progress=curriculum.map((c,i)=>Number.isInteger(saved?.[i])&&saved[i]>=0&&saved[i]<=c.items.length?saved[i]:0);
+}catch{}
+const slots=[];
+function borrow(id,host){
+ const node=el(id),slot=document.createComment(id);
+ node.before(slot);slots.push([slot,node]);el(host).append(node);
+}
+function releaseTools(){
+ stop();
+ for(const [slot,node] of slots)slot.replaceWith(node);
+ slots.length=0;
+}
+function schoolPage(page){
+ for(const id of ['School','Lesson','Done'])el(id).hidden=page!==id;
+ el('Menu').hidden=page==='School';
+ window.scrollTo(0,0);
+}
+function lessonMenu(){
+ leaveLesson();
+ schoolPage('School');
+ el('Courses').replaceChildren();
+ curriculum.forEach((unit,i)=>{
+   const count=progress[i],done=count===unit.items.length;
+   const b=button('Courses',(done?'✓ ':'')+unit.name,()=>startLesson(i,done?0:count));
+   b.dataset.complete=done;
+   const line=document.createElement('span');
+   line.textContent=(done?'Пройдено · ':count?'Продолжить · '+count+'/'+unit.items.length+' · ':'')+unit.summary;
+   b.append(line);
+ });
+}
+function leaveLesson(){
+ if(!practice)return;
+ releaseTools();
+ const state=practice;practice=null;el('Compute').hidden=false;
+ restore(state.cfg);
+ ({task,training,mode,phase,zone,zoom,second,stale,computed,green,rock,step,kind,motion,slice,reference,running,clipOn,shared,source,limits}=state);
+ el('Speed').value=state.speed;el('Zone').selectedIndex=zone;
+ brief();
+ for(const [d,open] of state.details)d.open=open;
+ draw();
+}
+function startLesson(selected,index){
+ if(!practice){
+   stop();
+   practice={cfg:snapshot(),task,training,mode,phase,zone,zoom,second,stale,computed,green,rock,step,kind,motion,slice,reference,running,clipOn,shared,source,limits,speed:num('Speed'),
+     details:[...document.querySelectorAll('#ge details')].map(d=>[d,d.open])};
+ }
+ releaseTools();
+ el('Compute').hidden=false;
+ course=selected;part=index;
+ const unit=curriculum[course],item=unit.items[part];
+ reset();training=true;task=course===0?0:2;mode=item.view;
+ motion=false;slice=15;phase=2;played=false;choice=-1;
+ item.start?.();el('Zone').selectedIndex=zone;
+ schoolPage('Lesson');
+ el('Count').textContent=unit.name+' · '+(part+1)+'/'+unit.items.length;
+ el('Progress').max=unit.items.length;el('Progress').value=part;
+ el('Command').textContent=item.title;
+ el('Goal').textContent=item.goal;
+ el('Answers').replaceChildren();
+ item.options?.forEach((label,i)=>button('Answers',label,()=>{
+   choice=i;
+   [...el('Answers').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+   retry();
+ }));
+ borrow('Panes','Monitor');
+ for(const id of item.tools?.split(' ')||[])borrow(id,'Tools');
+ retry();draw();
+ el('Compute').hidden=course===2&&part===0&&mode!==3;
+ el('Command').focus({preventScroll:true});
+}
+function retry(){
+ el('Verdict').textContent='';
+ el('Verdict').dataset.pass='false';
+ el('Check').hidden=el('HintButton').hidden=false;
+ el('Continue').hidden=true;
+}
+function evaluateLesson(){
+ const unit=curriculum[course],item=unit.items[part];
+ const passed=item.test?item.test():choice===item.answer;
+ if(!passed){
+   el('Verdict').textContent=choice===-1&&item.options?'Выбери один вариант.':'Попробуй ещё раз. '+item.hint;
+   return;
+ }
+ stop();
+ el('Verdict').textContent='Верно. '+item.why;
+ el('Verdict').dataset.pass='true';
+ el('Check').hidden=el('HintButton').hidden=true;
+ el('Continue').hidden=false;
+ el('Continue').textContent=part+1===unit.items.length?'Завершить урок':'Дальше →';
+ el('Progress').value=part+1;
+ progress[course]=Math.max(progress[course],part+1);
+ try{localStorage.setItem(lessonKey,JSON.stringify(progress))}catch{}
+}
+el('Menu').onclick=lessonMenu;
+el('Again').onclick=()=>startLesson(course,part);
+el('Repeat').onclick=()=>startLesson(course,0);
+el('Following').onclick=()=>course+1<curriculum.length?startLesson(course+1,0):lessonMenu();
+el('HintButton').onclick=()=>{el('Verdict').textContent=curriculum[course].items[part].hint;el('Verdict').scrollIntoView({block:'nearest'})};
+el('Check').onclick=()=>{evaluateLesson();el('Verdict').scrollIntoView({block:'nearest'})};
+el('Continue').onclick=()=>{
+ const unit=curriculum[course];
+ if(part+1<unit.items.length)return startLesson(course,part+1);
+ leaveLesson();schoolPage('Done');
+ el('DoneTitle').textContent=unit.name+' · пройдено';
+ el('Transfer').textContent=unit.transfer;
+ el('Apply').dataset.pattern=['background','fibro','adenosis'][course];
+ el('Apply').textContent=['Оценить фоновое усиление','Сравнить фиброаденому и карциному','Разобрать ловушку цветовой карты'][course]+' →';
+ el('Following').textContent=course+1<curriculum.length?'Дальше · '+curriculum[course+1].name:'Все уроки';
+};
+for(const id of ['Tools','Monitor']){
+ for(const event of ['click','input','change'])el(id).addEventListener(event,()=>{
+   retry();
+ },true);
+}
+function lessonRoute(){
+ if(location.hash==='#geLearn')lessonMenu();
+ else leaveLesson();
+}
 reset();
+window.addEventListener('hashchange',lessonRoute);
+lessonRoute();

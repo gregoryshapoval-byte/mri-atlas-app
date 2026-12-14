@@ -73,3 +73,40 @@ main:has(#map:not([hidden]),#dwi:not([hidden])) .geStart{display:none}
 #geTrouble select{font-size:14px}
 #geFeedback{color:#ffdf92;margin-top:6px}
 #geTrouble button{min-width:0}
+body:has(#geLearn:not([hidden])) :is(header,h1,.geStart,main>nav){display:none}
+#geTrain{display:block;text-align:center;padding:7px;background:#1a414b;border-radius:8px;font-size:14px;font-weight:650}
+#geLearn{font-size:15px;line-height:1.4;padding-bottom:15px}
+#geLearn .row>*{min-height:38px;padding:6px;font-size:14px}
+#geLearn small{flex:2;display:flex;align-items:center;margin:0}
+#geCourses button{display:block;text-align:left;width:100%;margin:10px 0;padding:13px;font-size:16px}
+#geCourses span{display:block;color:#cedee6;font-size:14px;margin-top:5px}
+#geCourses button[data-complete=true]{border-color:#72d7b8}
+#geProgress{accent-color:#92e6d7;width:100%;height:7px;display:block;margin:4px 0}
+#geLearn h2{margin:8px 0;font-size:18px}
+#geGoal{margin:5px 0 9px}
+#geMonitor,#geAction{min-width:0}
+#geTools{display:grid;gap:6px;font-size:14px}
+#geTools label{display:flex;justify-content:space-between}
+#geTools input{margin:0;accent-color:#92e6d7;min-height:36px}
+#geTools output{color:#ffdf92}
+#geTools select{font-size:14px;margin:2px 0}
+#geTools button,#geAnswers button{min-height:40px}
+#geTools #gePhases{margin:0}
+#geTools #geReadout{min-height:0}
+#geLearn #gePanes{margin:4px 0 8px}
+#geLearn #gePanes button{align-self:stretch}
+#geAnswers:empty,#geVerdict:empty{display:none}
+#geAnswers{margin:5px 0}
+#geVerdict{padding:9px;margin:8px 0;background:#172e3c;border-left:3px solid #ffce75;color:#ffdf92}
+#geVerdict[data-pass=true]{border-color:#92e6d7;color:#a6f1dc}
+#geAction>.row:last-child{margin-top:8px}
+#geCheck,#geContinue,#geFollowing{background:#98e3d6;color:#10212c;font-weight:650}
+#geLearn #geTabs button{font-size:12px}
+#geMonitor #gePanes svg{font-size:12px}
+@media(min-width:710px){#geBench{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}}
+@media(max-height:460px) and (min-width:610px){
+ #geBench{display:grid;grid-template-columns:1fr 1.1fr;gap:10px}
+ #geMonitor #gePanes svg{max-height:23svh}
+ #geLearn h2,#geGoal{margin:3px 0}
+ #geLearn>.row{margin-bottom:3px}
+}
