@@ -1,0 +1,35 @@
+name: ZIP delivery for MRIAtlas 4.12
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/zip-412.yml']
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Fetch signed release and verify original
+        run: |
+          gh release download atlas-4.12 -p MRIAtlas-4.12.apk
+          echo '1cd2fcc3b02f7332dbe63fa211f201d5749601a80aab417e09e57864ace8e45a  MRIAtlas-4.12.apk' > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - name: Pack and test
+        run: |
+          zip -1 -X MRIAtlas-4.12.zip MRIAtlas-4.12.apk
+          unzip -t MRIAtlas-4.12.zip
+          sha256sum MRIAtlas-4.12.zip
+      - name: Deliver and verify downloaded ZIP
+        run: |
+          gh release upload atlas-4.12 MRIAtlas-4.12.zip
+          gh release download atlas-4.12 -p MRIAtlas-4.12.zip -D downloaded
+          cmp MRIAtlas-4.12.zip downloaded/MRIAtlas-4.12.zip
+          cd downloaded
+          unzip MRIAtlas-4.12.zip
+          sha256sum -c ../SHA256SUMS
+          stat -c '%s %n' MRIAtlas-4.12.*
