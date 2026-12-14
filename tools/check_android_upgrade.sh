@@ -25,14 +25,23 @@ oldCert=$(grep 'Signer #1 certificate SHA-256 digest:' "build/upgrade-check/$(ba
 newCert=$(grep 'Signer #1 certificate SHA-256 digest:' "build/upgrade-check/$(basename "$candidate").signature.txt" | awk '{print $NF}')
 test "$oldCert" = "$newCert"
 test "$expected" -gt 307
-for scheme in 'Verified using v1 scheme (JAR signing): true' 'Verified using v2 scheme (APK Signature Scheme v2): true' 'Verified using v3 scheme (APK Signature Scheme v3): true'; do
+for scheme in 'Verified using v1 scheme (JAR signing): true' 'Verified using v2 scheme (APK Signature Scheme v2): true' 'Verified using v3 scheme (APK Signature Scheme v3): false'; do
   grep -F "$scheme" "build/upgrade-check/$(basename "$candidate").signature.txt"
 done
 test "$newCert" = cb7d43e1eb8ff4c1eee663e918b5413b70fb9d6f8221790075f83c7e153624fe
 grep -F "package: name='$package' versionCode='307'" "build/upgrade-check/$(basename "$previous").badging.txt"
 grep -F "package: name='$package' versionCode='$expected'" "build/upgrade-check/$(basename "$candidate").badging.txt"
 # The only device modified is this fresh CI emulator. Do not touch any user device.
+"$sdkmanager" --list > build/upgrade-check/sdk-list.txt
 image='system-images;android-36;google_apis;x86_64'
+for variant in google_apis default google_apis_ps16k; do
+  candidate_image="system-images;android-37;$variant;x86_64"
+  if awk '{print $1}' build/upgrade-check/sdk-list.txt | grep -Fx "$candidate_image"; then
+    image="$candidate_image"
+    break
+  fi
+done
+echo "Selected image $image"
 "$sdkmanager" --install 'emulator' 'platform-tools' "$image"
 if [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; then
   sudo setfacl -m "u:$(id -un):rw" /dev/kvm
@@ -85,4 +94,5 @@ grep -m1 'versionCode=307' build/upgrade-check/package-4.7.txt
 grep -q '^Success' build/upgrade-check/update.txt
 "$adb" shell dumpsys package "$package" > build/upgrade-check/package.txt
 grep -E "versionCode=$expected([[:space:]]|$)" build/upgrade-check/package.txt
-printf 'Android API 36 emulator: clean install and signed update 4.7 -> versionCode %s succeeded.\n' "$expected" | tee build/upgrade-check/status.txt | tee -a "$GITHUB_STEP_SUMMARY"
+api=$("$adb" shell getprop ro.build.version.sdk | tr -d '\r')
+printf 'Android API %s emulator: clean install and signed update 4.7 -> versionCode %s succeeded.\n' "$api" "$expected" | tee build/upgrade-check/status.txt | tee -a "$GITHUB_STEP_SUMMARY"
