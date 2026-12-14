@@ -1,9 +1,6 @@
 name: Publish current signed MRIAtlas
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['app/build.gradle']
 permissions:
   contents: write
 concurrency:
@@ -11,7 +8,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   release-current:
-    if: github.event_name == 'workflow_dispatch' || github.event.before == 'd38a3265c7ce29509ea56d143d51534e1bb91746'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
