@@ -2,7 +2,7 @@ import {levels,normalURL} from './ankle-guide.js';
 const params=new URLSearchParams(location.search);
 const origin={};
 for(const name of ['ankleModule','ankleCase','shot'])if(params.has(name))origin[name]=params.get(name);
-const groupNames={atfl:'Связки · оба прикрепления',ach:'Сухожилия',upper:'Удерживатели',soleus:'Мышцы',nerve:'Нервы',dome:'Кости и фасция',anterior:'Завороты и сумки · проекции'};
+const groupNames={atfl:'Связки · оба прикрепления',ach:'Сухожилия',upper:'Удерживатели',soleus:'Мышцы',nerve:'Нервы',midFacet:'Кости и фасция',anterior:'Завороты и сумки · проекции'};
 export function footAtlas(labels){
  labels.footModes=labels.masksInPoints=true;
  for(const slice of Object.values(labels.slices)){

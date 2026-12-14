@@ -2320,8 +2320,8 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
-        "title": "Остеохондральные поражения таранной кости",
-        "description": "Hepple I–V · карта купола · хрящ · кисты · стабильность",
+        "title": "Кости и хрящ голеностопа",
+        "description": "Блок таранной кости · Hepple I–V · переломы · коалиции · артроз",
         "url": "talar-olt.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "ankle274/gorbachova-4.jpg",

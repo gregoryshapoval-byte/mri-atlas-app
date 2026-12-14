@@ -1,3 +1,4 @@
+import {bone,boneNormals,boneFocus,boneSources,bonePlates,sifNote,stability} from './ankle-bone.js';
 import {diagnostic} from './diagnostic-pairs.js';
 import {switcher} from './visual-links.js';
 import {review as foldCase} from './clinical-review.js';
@@ -25,6 +26,10 @@ const photoNotes = {
 // Numbered legend entries with a normal anatomical counterpart in ankle-guide.
 // Leave findings, measurements and unverified attachments unlinked.
 const normalEntries={
+ 'head-line':[1335,1340],chondral:[1344],contusion:[1315,1344],enthesis:[2360,1356],
+ 'nav-crack':[1370],'two-cracks':[1291,1355],necrosis:[1291,1334],trigonum:[,1349],
+ talocalc:[1365,1740],calcnav:[1370,1355],'ankle-oa':[1291,1344],'sub-oa':[1740],
+ 'olt-i':[1344],'olt-iia':[1344],'olt-iib':[1344],
  atfl:[1328,9830,1334],cfl:[1328,9828,1355],ptfl:[1315,9831,1334],
  avulsion:[,,1689],sinus:[,1752,1355],'synd-map':[1689,,1690],pitfl:[1291,1690,1315],
  'deltoid-superficial':[9826,,9825],'deltoid-deep':[1310,9829,9827],spring:[,1746,9483],
@@ -150,6 +155,8 @@ function init() {
 
   const schemes = new Map(Object.values(schemeData[page]).filter(Array.isArray).flat()
     .filter(item => item?.id && item.legend).map(item => [item.id, item]));
+  const isBone=page==='talar-olt';
+  if(isBone)for(const scheme of bonePlates)schemes.set(scheme.id,scheme);
   const topics = getCases(schemes);
   const allCases = topics.flatMap(topic => topic.cases);
   const gallery = makeGallery();
@@ -194,7 +201,8 @@ function init() {
     picker.value = selected.id;
     const {id, title, photo, panels, diagrams, conclusion} = selected;
     const heelCase=page==='heel-pain'&&id==='g10';
-    const cue=ligamentPhotos?cues[id]:heelCase?insertion:soft[id];
+    const teaching=isBone&&id==='olt-iib';
+    const cue=isBone?bone[id]:ligamentPhotos?cues[id]:heelCase?insertion:soft[id];
     if(!cue&&page==='heel-pain')updateCues(id,[photo?.sign||diagrams[0].good,diagrams[0].title,diagrams[0].trap]);
     const groupIds='lateral-complete g8 g6 partial sprain chronic|syndesmosis-anterior g7 avulsion synd-normal|deltoid-deep-partial deltoid-superficial-partial deltoid-normal|g13 spring-normal|sinus-contact sinus-injury|g10 achilles-partial td-postop|g16 g15 g17|g12 g9|r2a r2cd olt-iib r2e r2f g4|g5 g1|lavery3 im-pm|im-anterior im-al im-am|g14 g13|g19 hp-fascia|g10 hp-haglund|hp-stress g20'
       .split('|').map(s=>s.split(' ')).find(ids=>ids.includes(id)&&ids.some(k=>k!==id&&findCase(k)?.photo?.file));
@@ -203,7 +211,7 @@ function init() {
       const pair=ligamentPhotos&&pairs[id]?.[index];
       const peer=pair&&ligamentPhotos.get(pair[0]);
       const panel=peer?peer.panels[pair[1]]:other?.panels?.[0];
-      const normal=!ligamentPhotos&&cue&&photo&&normals[heelCase||id==='achilles-partial'?'bursa':normalKey(page,id,index)];
+      const normal=isBone?boneNormals[normalKey(page,id,index)]:!ligamentPhotos&&cue&&photo&&normals[heelCase||id==='achilles-partial'?'bursa':normalKey(page,id,index)];
       if(normal||peer){
         const reference=normal||{file:peer.file,box:panel.box,label:panel.label,method:panel.sequence||peer.sequence};
         const peerTitle=normal?'Норма · '+normal.label:panel.label;
@@ -241,7 +249,7 @@ function init() {
     const schemeSection = el('section');
     schemeSection.id = 'scheme274';
     const level=normalKey(page,id);
-    const family=[['atfl','cfl','ptfl'],['synd','back'],['deep','front','calc','nav'],['itcl','sinus'],['ach','bursa','skin','insert','heel'],['tib','spring','flex','digits','tunnel'],['ant','ext','ed','up','down'],['long','short','upper'],['fascia','heel','med'],['post','flex','posterior'],['dome','head','neck']].find(keys=>keys.includes(level))||[];
+    const family=[['atfl','cfl','ptfl'],['synd','back'],['deep','front','calc','nav'],['itcl','sinus'],['ach','bursa','skin','insert','heel'],['tib','spring','flex','digits','tunnel'],['ant','ext','ed','up','down'],['long','short','upper'],['fascia','heel','med'],['post','flex','posterior'],['dome','head','neck'],['midFacet','rearFacet','sinus'],['navBone','head']].find(keys=>keys.includes(level))||[];
     schemeSection.dataset.references=[level,...family].map(key=>levels[key]?.[1]).filter(Boolean).join(',');
     const description = el('section');
     description.id = 'notes274';
@@ -253,7 +261,7 @@ function init() {
     nav.append(normalLink(id));
 
     if (photo) {
-      const note = id === 'g10' && page === 'heel-pain' ? photoNotes[page] :
+      const note = teaching?cue[4]:isBone&&id==='r2cd'?'В медиальном отделе блока таранной кости остеохондральное повреждение с субхондральным переломом и прилежащим костномозговым отёком.':id === 'g10' && page === 'heel-pain' ? photoNotes[page] :
         photo.id === 'g6' ? photoNotes.g6 : photoNotes[id] ?? photo.sign;
       const credit = photo.credit ?? 'Gorbachova, 2020 · рис. ' + photo.figure + ' · CC BY-NC-ND 4.0';
       (panels.length ? panels : [null]).forEach((panel, index) => {
@@ -267,7 +275,7 @@ function init() {
         if(id==='deltoid-superficial-partial')normal.textContent='Соседний пучок · большеберцово-пяточный ↗';
         if((id==='g7'||id==='synd-normal')&&index===0)normal.textContent='Ориентир · передний отдел синдесмоза ↗';
         panelFigure.querySelector('button').after(normal);
-        if(cue)aim(panelFigure,photo,panel);
+        if(cue)aim(panelFigure,photo,panel,isBone?boneFocus:undefined);
         if(ligamentPhotos)comparePanel(id,index,panelFigure,ligamentPhotos,gallery);
         shots.append(panelFigure);
         if (index === 0) shots.append(el('p', note, 'a274-key'));
@@ -276,7 +284,7 @@ function init() {
       original.append(el('summary', 'Исходный рисунок целиком'), link('Открыть рисунок', photo.file));
       shots.append(original);
       card.append(shots);
-      description.append(el('h3', 'Описание по МР-кадрам'), el('p', note));
+      description.append(el('h3', teaching?'Учебное описание IIB · на снимке IIA':'Описание по МР-кадрам'), el('p', note));
       if (photo.trap) description.append(el('p', photo.trap, 'a274-trap'));
     } else {
       card.append(el('p', 'Учебный пример со схемой · клинического снимка нет', 'a274-hint'));
@@ -288,6 +296,16 @@ function init() {
       const review=el('section',null,'ligReview');
       review.id='ligReview';
       review.append(el('h3','Как различить · 1,5 Т'),el('p',cue[3]));
+      if(isBone){
+        if(group===0||id==='g5')review.append(el('p','Остеохондральное повреждение таранной кости (OLT) по Hepple оценивают по хрящу, перелому, отделению и смещению фрагмента, кистам. Стадия не заменяет описание стабильности.'));
+        if(['g1','infarct','stress'].includes(id))review.append(el('p',sifNote));
+        if(group===0||['g5','cartilage'].includes(id)){
+          review.append(el('p',stability));
+          for(const [key,text] of [['r2cd','IIA · с отёком'],['olt-iib','IIB · без отёка (схема)'],['g5','Признаки нестабильности'],['g4','Кисты']])
+            if(key!==id)review.append(link(text,'talar-olt.html?case274='+key));
+        }
+        if(['ankleOA','subOA'].includes(id))review.append(el('p',id==='ankleOA'?'Пример при подтверждённом артрозе. В медиальной части блока и на противолежащей поверхности большеберцовой кости выраженная потеря хряща, субхондральные кисты и краевые остеофиты. Заключение — голеностопный артроз с преимущественным поражением медиального отдела.':'Пример при подтверждённом артрозе. Хрящ задней фасетки неравномерно истончён с участками полного отсутствия, встречными геодами и краевыми остеофитами. Заключение — артроз заднего отдела подтаранного сустава.'));
+      }
       const support=el('details');
       support.append(el('summary','Что можно сказать о стабильности'),
         el('p','На статической МРТ опишите непрерывность и натяжение волокон, конгруэнтность, смещение и сочетанные травмы. Видимый разрыв сам по себе не устанавливает динамическую нестабильность. При клиническом подозрении сопоставьте с функциональными пробами и при необходимости с нагрузочными исследованиями.'),
@@ -327,7 +345,7 @@ function init() {
       };
       const box=el('div');
       if(choices.length>1){
-        const shortTitles={'td-map':'Карта','td-sheath':'Влагалище','hp-bursae':'Сумки'};
+        const shortTitles={'olt-iia':'IIA','olt-iib':'IIB','olt-grid':'Зоны','olt-measure':'Размеры','td-map':'Карта','td-sheath':'Влагалище','hp-bursae':'Сумки'};
         const labels=choices.map((s,i)=>paired&&i<2?(i?(id==='td-angle'?'Артефакт':'Патология'):'Норма'):shortTitles[s.id]||s.title);
         schemeSection.append(switcher(labels,paired?1:0,i=>box.replaceChildren(renderPlate(choices[i]))));
       }else box.append(renderPlate(choices[0]));
@@ -335,7 +353,7 @@ function init() {
       card.append(schemeSection);
     }
     if (conclusion) {
-      const heading=el('h3',photo?'Вариант заключения':'Учебный вариант заключения');
+      const heading=el('h3',teaching?'Учебное заключение IIB':photo?'Вариант заключения':'Учебный вариант заключения');
       heading.id='ankleConclusion';
       description.append(heading,el('p',conclusion));
     }
@@ -362,7 +380,7 @@ function init() {
     const copyText=(caption,text)=>{
       const button=el('button',caption);
       button.onclick=async()=>{
-        const value=(photo?'МР-пример':'Учебная схема')+' · '+title+'\n'+text;
+        const value=caption==='Пустой шаблон'?text:(teaching?'Учебный пример IIB':photo?'МР-пример':'Учебная схема')+' · '+title+'\n'+text;
         try{await navigator.clipboard.writeText(value);button.textContent='Скопировано'}
         catch{
           const field=el('textarea');field.readOnly=true;field.value=value;
@@ -374,6 +392,12 @@ function init() {
     const actions=el('div',null,'a274-copy');
     actions.append(copyText(photo||cue?.[4]?'Копировать описание':'Копировать ориентиры',description.querySelector('p').textContent));
     if(conclusion)actions.append(copyText('Копировать заключение',conclusion));
+    if(isBone){
+      const template=group===0||['g5','cartilage'].includes(id)?
+        'Блок таранной кости, отдел ___, треть ___. Дефект ___ × ___ мм, глубина ___ мм. Хрящ ___. Пластинка ___. Фрагмент ___, смещение ___. Интерфейс ___. Кисты ___. Отёк ___. Признаки нестабильности ___. Заключение ___.':
+        'Кость и отдел ___. Распределение сигнала на Т1 и сериях с подавлением жира ___. Линия и контур ___. Суставные поверхности ___. Сопутствующие изменения ___. Заключение ___.';
+      actions.append(copyText('Пустой шаблон',template));
+    }
     description.append(actions);
     if(photo){
       const frames=[...shots.querySelectorAll(':scope > figure')];
@@ -426,6 +450,8 @@ function init() {
   if (page === 'ankle-impingement') {
     sources.append(link('Gyftopoulos и Woertler, 2021 · CC BY 4.0', 'https://doi.org/10.1007/978-3-030-71281-5_8'));
   }
+  if(isBone)sources.append(el('p','Обозначения серий. AX — аксиально, COR — коронально, SAG — сагиттально, PD — протонная плотность, FS — подавление жира, STIR — инверсия-восстановление с коротким временем инверсии. Стрелки авторов встроены в рисунки.'));
+  if(isBone)for(const [title,url] of boneSources)sources.append(link(title,url));
   for (const src of config.sources ?? []) sources.append(link(src.title, src.url));
   section.append(sources);
 

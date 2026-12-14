@@ -55,3 +55,11 @@ body.hasClinicalKeys:has(.a274) #clinicalKeys button{padding-inline:0!important;
 #photos274>figure>.ankleFocus{display:block;width:100%;margin-top:4px;font-size:13px;padding:6px;min-height:40px}
 body.hasClinicalKeys:has(.a274) #clinicalKeys{grid-template-columns:1fr 1.14fr 1.27fr 1.54fr 1fr!important}
 body.hasClinicalKeys:has(.a274) #clinicalKeys button{font-size:clamp(10px,3vw,14px)}
+/* Native selects inherit a short control height on some Android builds. */
+main .a274-chooser select{box-sizing:border-box;min-height:44px}
+main .a274-chooser select{
+ appearance:none;height:44px;font:14px sans-serif;padding:0 24px 0 7px;
+ background-image:linear-gradient(45deg,transparent 50%,#b1d3df 50%),linear-gradient(135deg,#b1d3df 50%,transparent 50%);
+ background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%;
+ background-size:5px 5px;background-repeat:no-repeat
+}

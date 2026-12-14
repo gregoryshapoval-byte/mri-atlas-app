@@ -44,8 +44,8 @@ const focus={
  'syndesmosis-anterior':[[.35,.45,1.25],[.44,.52,1.23],[.29,.49,1.49],[.3,.52,1.45]],
  'deltoid-deep-partial':[[.48,.56,1.17],[.57,.54,1.19]],'deltoid-superficial-partial':[[.38,.54,1.19],[.32,.48,1.24]]
 };
-export function aim(figure,photo,panel){
- const profile=focus[photo.id]?.[Math.max(0,photo.panels.indexOf(panel))];
+export function aim(figure,photo,panel,profiles=focus){
+ const profile=profiles[photo.id]?.[Math.max(0,photo.panels.indexOf(panel))];
  if(!profile)return;
  const [x,y,z]=profile;
  const frame=figure.querySelector('.a274-frame'),button=document.createElement('button');
