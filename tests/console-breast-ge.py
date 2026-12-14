@@ -11,6 +11,14 @@ with h['serve']() as base,h['sync_playwright']() as pw:
     p.goto(base+'breast-station.html')
     p.click('.geStart')
     p.wait_for_selector('#ge')
+    p.click("#geTasks button:nth-child(4)")
+    assert "чёрные" in p.inner_text("#geBrief")
+    p.click("#geModes button:last-child")
+    p.click(".geTitle a")
+    p.click(".geStart")
+    assert p.is_visible("#geBrief summary") and "чёрные" in p.inner_text("#geBrief")
+    p.click("#geModes button:first-child")
+    p.click("#geTasks button:nth-child(3)")
     for w,hgt in [(393,820),(320,640),(820,393)]:
         p.set_viewport_size(dict(width=w,height=hgt))
         for button in p.locator('#geTabs button').all():

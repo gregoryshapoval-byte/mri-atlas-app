@@ -19,3 +19,9 @@ body:has(#ge:not([hidden])) :is(header,h1,.geStart,main>nav){display:none}
 #geGuide{border-left:3px solid #83d6c6;padding-left:12px;margin:15px 0}
 @media(min-width:710px){.geLayout{grid-template-columns:minmax(0,1fr) 270px}#geTabs{grid-template-columns:repeat(6,1fr)}}
 main:has(#map:not([hidden]),#dwi:not([hidden])) .geStart{display:none}
+#geModes,#geTasks{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+#geModes button,#geTasks button,#geBrief button{flex:auto;font-size:13px;padding:6px;min-height:36px}
+#geBrief{background:#142937;border-radius:10px;padding:9px;font-size:14px;margin-bottom:8px}
+#geBrief b{color:#92e6d7}
+#geBrief p{margin:4px 0}
+#geTabs button{overflow-wrap:anywhere;min-height:40px}

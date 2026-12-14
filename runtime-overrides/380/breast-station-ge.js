@@ -132,3 +132,23 @@ el('Reset').onclick=reset;
 window.addEventListener('hashchange',stop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 reset();
+
+const tasks=[
+ ['Найти усиление',0,'General Review → Water/Fat/IP/OP → Dynamic → Subtraction N-1','Сверь уровень и сравни участок до и после контраста.','На исходниках видно, изменился ли сигнал в той же ткани.'],
+ ['Построить кривую',3,'3D ROI → Graph · Absolute','Выбери участок стенки и проследи его во всех фазах.','На графике восемь точек. Сравни А и Б.'],
+ ['Рассчитать карты',3,'SER → Compute','Проверь нативную, раннюю и позднюю фазы по времени, затем нажми Compute.','В окнах SER и PEI появятся карты.'],
+ ['Проверить ошибку',3,'SER · чёрные карты','Проверь исходный объём, порядок фаз и Compute. Если окна пусты, проверь диапазон MR Units, маску, порог и шкалу.','Сопоставь карту с усиливающимся сосудом и исходниками. Пустое окно не исключает усиления.'],
+ ['Описать',2,'Subtraction N-1 → WATER','Подтверди усиление, укажи сторону, локализацию, размеры, морфологию и доступную кинетику.','<a href="#errors">Открыть примеры описания →</a>']
+];
+let task=2,training=false;
+const modes=['У консоли','Тренировка'].map((name,i)=>button('Modes',name,()=>{training=!!i;brief()}));
+const actions=tasks.map(([name,target],i)=>button('Tasks',name,()=>{
+ task=i;tabButtons[target].click();brief();
+}));
+function brief(){
+ modes.forEach((b,i)=>b.setAttribute('aria-pressed',i===Number(training)));
+ actions.forEach((b,i)=>b.setAttribute('aria-pressed',i===task));
+ const [,,name,how,result]=tasks[task];
+ el('Brief').innerHTML='<b>'+name+'</b><p>'+how+'</p>'+(training?'<details><summary>Проверить себя</summary>'+result+'</details>':result);
+}
+brief();
