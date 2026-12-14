@@ -145,12 +145,12 @@ function mount(card,id,figures,indices,menu=false){
  const current=()=>focus[id][indices[i]];
  const fit=()=>resize(frames[i],current(),full);
  const count=el('span'),toggle=btn('Весь кадр',()=>{full=!full;paint()});
- const pick=btn('Запомнить А',()=>{
+ const pick=btn('Фаза А',()=>{
   if(pin===null){pin=i;other=(i+1)%figures.length;step(1)}
   else if(pin===i){i=other;full=false;paint()}
   else{other=i;i=pin;full=false;paint()}
  });
- const reset=btn('Сброс А',()=>{pin=null;other=null;paint()});
+ const reset=btn('Сброс фазы',()=>{pin=null;other=null;paint()});
  const step=d=>{i=(i+d+figures.length)%figures.length;full=false;paint()};
  if(figures.length>1)bar.append(btn('‹',()=>step(-1)),count,btn('›',()=>step(1)),pick,reset);
  bar.append(toggle,btn('Подпись',()=>{caption.hidden=!caption.hidden}));
@@ -166,7 +166,7 @@ function mount(card,id,figures,indices,menu=false){
   caption.textContent=menu?row[4]:f.querySelector('figcaption').textContent;
   toggle.hidden=!current();toggle.textContent=full?'Приблизить область':'Весь кадр';
   count.textContent=(i+1)+'/'+figures.length;
-  pick.textContent=pin===null?'Запомнить А':pin===i?'К Б · '+(other+1):'К А · '+(pin+1);
+  pick.textContent=pin===null?'Фаза А':pin===i?'К Б · '+(other+1):'К А · '+(pin+1);
   reset.hidden=pin===null;
 
   fit();save(key,i);

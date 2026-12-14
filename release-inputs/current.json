@@ -1708,6 +1708,7 @@
     "bones-menu.js",
     "clinical-console.js",
     "clinical-review.js",
+    "frame-compare.js",
     "case-console.js",
     "region-console.js",
     "bones-work.js",

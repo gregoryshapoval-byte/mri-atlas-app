@@ -21,7 +21,7 @@ with h['serve']() as base,h['sync_playwright']() as pw:
  assert p.locator('.hepConclusion').evaluate('n=>n.getBoundingClientRect().top<innerHeight')
  p.locator('.hepNav').get_by_text('Снимки').click()
  p.locator('.hepBar span+button').click()
- p.locator('.hepBar').get_by_text('Запомнить А').click()
+ p.locator('.hepBar').get_by_text('Фаза А').click()
  assert 'ортальн' in p.inner_text('.hepSeries')
  p.locator('.hepBar').get_by_text('К А · 2').click()
  assert 'ртериальн' in p.inner_text('.hepSeries')

@@ -1,3 +1,4 @@
+import './frame-compare.js';
 import {photo} from './knee-ligament-guide.js';
 export async function pairs(root,items,onChange){
  const {series}=await fetch('knee-mri-data.json').then(r=>r.json());

@@ -1,3 +1,4 @@
+import './frame-compare.js';
 import {catalog} from './search252-catalog.js';
 import {searchAreas} from './search252-core.js';
 const byId=new Map(catalog.map(e=>[e.id,e])),keys={favorites:'atlas-favorites-v1',recent:'atlas-recent-v1'},memory={favorites:[],recent:[]};let persistent=true;
