@@ -1,4 +1,4 @@
-# MRIAtlas 4.7 / 307
+# MRIAtlas 4.8 / 308
 
 [GE MR Breast · 12/12](review/breast-station.md) — Обучение за станцией и итоговая проверка. Все 12 этапов завершены.
 
