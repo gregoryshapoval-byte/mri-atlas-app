@@ -1710,6 +1710,7 @@
     "clinical-review.js",
     "frame-compare.js",
     "diagnostic-pairs.js",
+    "field-strength.js",
     "comparison-frames.js",
     "anatomy-position.js",
     "work-position.js",

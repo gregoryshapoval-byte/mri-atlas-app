@@ -1,3 +1,4 @@
+import {fieldProfile} from './field-strength.js';
 import {gallery} from './comparison-frames.js';
 // A suggested reference is independent of the two user-controlled comparison slots.
 const offers=new WeakMap();
@@ -12,7 +13,8 @@ function lookup(stage){
 }
 export function frameCue(stage){
  const offer=lookup(stage);
- return [offer?.sign,offer?.limit||offer?.axis].filter(v=>typeof v==='string'&&v).join(' · ');
+ const detail=[offer?.sign,offer?.limit||offer?.axis].filter(v=>typeof v==='string'&&v).join(' · ');
+ return detail||sectionProfile?.series||'';
 }
 export function fromGallery(item,axis,limit){
  if(!item)return {axis,limit};
@@ -44,27 +46,50 @@ async function prepare(f,title,allowed){
  }
  return out;
 }
-// Acquisition checks only. These are not estimates of sensitivity or source field strength.
-const checks=[
- [/^knee-|^ankle-|^talar-|^heel-|^elbow-|^wrist-|^shoulder-|^cuff|^biceps-/,'Проверьте ход структуры на соседних срезах и во второй плоскости. Учитывайте частичный объём.'],
- [/^bone-/,'Сопоставьте T1 и чувствительную к жидкости серию. Проверьте равномерность подавления жира.'],
- [/^orbit-|^optic-/,'Проверьте толщину среза, движения глаз и равномерность подавления жира в орбитах.'],
- [/^breast-|^liver-/,'При сравнении фаз проверьте время съёмки и совмещение срезов до и после контрастирования.'],
- [/^brain-|^meningioma|^glioblastoma|^stroke|^atrophy|^demyelination/,'Сверьте последовательность, толщину срезов и плоскость. При оценке динамики проверьте сопоставимость серий.'],
- [/^prostate-|^rectal-|^orads-|^female-|^cervical-|^endometrial-/,'Сверьте плоскость среза с осью органа. Для DWI и ИКД проверьте совмещение с T2 и геометрические искажения.']
-];
-function acquisition(){
- const page=location.pathname.split('/').pop();
- return checks.find(([pattern])=>pattern.test(page))?.[1]||'Проверьте разрешение, толщину срезов и артефакты на целевой серии.';
+const route=location.pathname.split('/').pop().replace(/\.html$/,'');
+const sectionProfile=fieldProfile(route);
+const generic={};
+function fieldNotes(more,field,profile,offer){
+ const {grade,sign,axis,limit,method}=offer;
+ const details=make('details');details.append(make('summary','Дополнительные признаки'));
+ const add=(label,value,to=more)=>{
+  if(typeof value!=='string'||!value.trim())return;
+  const line=make('p');line.append(make('b',label+' · '),value);to.append(line);
+ };
+ if(profile){
+  const {level,target,series,pitfall,report,source}=profile;
+  const rank=grade==='Ограничено'?2:grade==='Обычно видно'?0:grade?1:level;
+  const tone=['#86e1b5','#ffd58a','#ffaaa2'][rank];
+  const status=grade||['Обычно видно','Зависит от качества','Ограниченная оценка'][rank];
+  field.style.setProperty('--tone',tone);more.style.borderColor=tone;
+  field.title='МРТ 1,5 Тл · '+status;
+  const heading=make('strong','1,5 Тл · '+status);heading.style.color=tone;
+  more.append(heading);
+  add(grade?'Случай':'Ориентир',grade&&sign?sign:target);
+  if(!grade&&sign&&sign!==target&&sign!==limit)add('В этом примере',sign);
+  add('Серия и плоскость',series);
+  add('Ограничение',pitfall);
+  add('В заключении',report);
+  if(limit&&limit!==sign&&limit!==pitfall)add('Проверить',limit,details);
+  if(axis&&axis!==limit&&axis!==sign)add('Сравнить',axis,details);
+  if(details.childElementCount>1)more.append(details);
+  if(method)add('Метод примера',method);
+  more.append(make('small',(offer.caseId?'Подсказка к случаю':'Общие ориентиры раздела')+' · Поле исходного снимка может отличаться. Оценка учебная. Материал по теме — PMC'+source+'.'));
+ }else{
+  add('Ограничение',limit);add('Сравнить',axis);
+  more.append(make('small','МРТ 1,5 Тл · Проверьте разрешение и артефакты. Поле исходного снимка может отличаться.'));
+ }
 }
 const css=`
 aside{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;padding-block:2px;align-items:stretch}
 aside button{min-width:0;font:600 13px/1.2 system-ui;min-height:42px;padding:4px 6px}
 aside .ref{color:#a4f0e2;background:#11333b;border-color:#376361;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
-aside .field{max-width:9em;overflow-wrap:anywhere;color:#ffd69a;background:#332b21;border-color:#695339}
+aside .field{max-width:9em;overflow-wrap:anywhere;color:var(--tone,#ffd69a);background:#332b21;border-color:#695339}
 aside .ref[hidden]+.field{grid-column:1/-1;max-width:none}
 aside div{grid-column:1/-1;background:#122835;color:#e3eff6;font:14px/1.4 system-ui;text-align:left;border-left:3px solid #ffc677;padding:9px;border-radius:8px;overflow-wrap:anywhere}
-aside p{margin:2px 0 6px}
+aside p{margin:3px 0 6px}aside b{color:#abd9e9}aside summary{color:#86e1d1;cursor:pointer;padding:9px 0;font-weight:600}
+aside strong{display:block;margin-bottom:5px}
+aside .field[aria-expanded=true]{border-color:var(--tone,#ffd69a)}
 aside small{display:block}aside>small{grid-column:1/-1}aside>small:empty{display:none}
 `;
 const make=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n};
@@ -81,15 +106,18 @@ export function pairCaption(title){
 export function diagnosticBar(root,stage,take,compare,allowed){
  let previous,bar;
  return ()=>{
-  const offer=lookup(stage);
+  const offer=lookup(stage)||(sectionProfile?generic:null);
   if(previous===offer)return;
+  // Some pages supply the case after the first image is rendered.
+  const expanded=bar?.querySelector('.field')?.getAttribute('aria-expanded')==='true'&&
+   (previous===generic||previous?.caseId&&previous.caseId===offer?.caseId);
   previous=offer;bar?.remove();
   if(!offer)return;
   const {title,frame,axis,limit,grade,method}=offer;
-  if(!frame&&!axis&&!limit)return;
+  if(!frame&&!axis&&!limit&&!sectionProfile)return;
   bar=make('aside');
-  const more=make('div'),ref=make('button'),field=make('button','1,5 Тл'+(grade?' · '+grade:''));
-  more.hidden=true;ref.className='ref';field.className='field';
+  const more=make('div'),ref=make('button'),field=make('button','1,5 Тл');
+  more.hidden=!expanded;ref.className='ref';field.className='field';
   ref.hidden=!(frame&&title);
   if(!ref.hidden){
    ref.title='А/Б · '+title;
@@ -97,11 +125,11 @@ export function diagnosticBar(root,stage,take,compare,allowed){
    ref.textContent='А/Б · '+pairCaption(title);
   }
   ref.type=field.type='button';
-  field.setAttribute('aria-expanded','false');
-  if(limit)more.append(make('p',limit));
-  if(axis&&axis!==limit)more.append(make('p',axis));
-  if(method)more.append(make('small',method));
-  more.append(make('small','МРТ 1,5 Тл · '+acquisition()+' Поле исходного снимка может отличаться.'));
+  field.setAttribute('aria-expanded',String(!!expanded));
+  // The regional fallback never reads hidden answers or the name of the suggested comparison.
+  const profile=fieldProfile(route,offer.caseId);
+  fieldNotes(more,field,profile,offer);
+  more.dataset.profile=profile?.key||'';
   field.onclick=()=>{more.hidden=!more.hidden;field.setAttribute('aria-expanded',String(!more.hidden))};
   const error=make('small');error.setAttribute('role','status');
   ref.onclick=async()=>{
