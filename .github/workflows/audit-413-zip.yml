@@ -1,0 +1,47 @@
+name: Audit MRIAtlas 4.13 ZIP
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/audit-413-zip.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Fetch and verify published archive
+        run: |
+          gh release download atlas-4.13 -p MRIAtlas-4.13.zip
+          echo "60ece014ff14e71b9d064788e6cc33ef40c2dc5d31399bb919cb75b0a6e1be4d  MRIAtlas-4.13.zip" | sha256sum -c -
+          unzip -t MRIAtlas-4.13.zip
+          unzip -v MRIAtlas-4.13.zip
+      - name: Independent extraction, APK digest and internal CRC
+        run: |
+          python3 - <<'PY'
+          import zipfile,hashlib,os,base64,struct
+          name='MRIAtlas-4.13.apk'
+          src='MRIAtlas-4.13.zip'
+          with zipfile.ZipFile(src) as z:
+              assert z.namelist()==[name]
+              info=z.getinfo(name)
+              assert info.compress_type==8
+              z.extract(name)
+          with open(name,'rb') as f:
+              assert hashlib.file_digest(f,'sha256').hexdigest()=='2e72e5d41058ded11b30d1578e660e7adf60544b30740a72ce9ddd3179016a13'
+          with zipfile.ZipFile(name) as a:
+              assert a.testzip() is None
+              print('APK entries OK',len(a.infolist()))
+          with open(src,'rb') as f:
+              f.seek(26)
+              off=30+sum(struct.unpack('<HH',f.read(4)))
+              print('ZIPDATA',os.stat(src).st_size,off,info.compress_size,info.file_size)
+              f.seek(0)
+              checks=b''.join(hashlib.sha256(block).digest()[:12] for block in iter(lambda:f.read(1048576),b''))
+              for i in range(0,len(checks),600):
+                  print('CHECKS',base64.b64encode(checks[i:i+600]).decode())
+          PY
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs --min-sdk-version 23 MRIAtlas-4.13.apk
