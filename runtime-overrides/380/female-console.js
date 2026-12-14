@@ -74,7 +74,7 @@ export function femalePanel(kind,c,anchor,after=anchor,extra={}){
  const reference=cyst?'ov-dysgerminoma':id==='floor-normal'?'floor-rectocele':peer;
  const item=atlasCases.find(x=>x.id===reference);
  const ref=reference===id?null:cyst?item?.frames[0]:material(atlasCases,reference,leadFrame);
- diagnostic(host,{axis:cyst?'Сравните содержимое кист. На кадре Б ориентир справа у пациентки.':diff,limit:caution,title:cyst?'Геморрагическая киста справа':item?.title,
+ diagnostic(host,{caseId:id,sign,peerSign:cyst?'Справа у пациентки — киста':item?.finding||item?.sign,axis:cyst?'Сравните содержимое кист. На кадре Б ориентир справа у пациентки.':diff,limit:caution,title:cyst?'Геморрагическая киста справа':item?.title,
   frame:cyst&&ref?{...ref,zoom:[.39,.72,1.5],label:'Справа киста, слева дисгерминома'}:ref});
  host.querySelectorAll(':scope > .fcStrip,:scope > .fcBelow').forEach(n=>n.remove());
  const root=node('div'),bar=node('nav'),body=node('div'),below=node('div');

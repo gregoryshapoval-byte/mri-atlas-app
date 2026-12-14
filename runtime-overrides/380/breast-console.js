@@ -180,7 +180,7 @@ for(const id of Object.keys(views)){
  else [...nav.children].forEach((a,i)=>a.textContent=['Снимки','Схема',quiz?'Ответ':'Описание'][i]);
  nav.before(brief(prompts[id]||[c.sign,c.diff,c.trap]));
  viewers.set(card,viewer(id,grid));
- if(!quiz&&c)diagnostic(card,fromGallery(comparisonFrames.breast[c.peer],c.diff,c.trap));
+ if(!quiz&&c)diagnostic(card,{...fromGallery(comparisonFrames.breast[c.peer],c.diff,c.trap),caseId:id,sign:c.sign,peerSign:cases[c.peer]?.sign});
  const tools=grid.nextElementSibling;
  if(quiz){
   const scheme=byId(id+'-scheme');

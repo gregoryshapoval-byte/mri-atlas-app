@@ -120,7 +120,7 @@ function present(t,resolve,image){
  const own=entries.find(x=>x.page===page&&x.topic===t.id)?.frames||[];
  const unique=row?.frames.filter(f=>!f.normal&&!own.some(o=>o.src===f.src&&String(o.crop)===String(f.crop)))||[];
  const ref=unique[0]||row?.frames.find(f=>f.normal);
- diagnostic(document,{title:ref?.normal?'Анатомический ориентир · норма':peer?.title,
+ diagnostic(document,{caseId:t.id,sign:t.sign,peerSign:ref?.normal?'Анатомический ориентир нормы':peer?.sign,title:ref?.normal?'Анатомический ориентир · норма':peer?.title,
   frame:ref,axis,limit:t.limit||t.trap});
  const context=t.tfcc?'Укажите локализацию дефекта, его глубину и состояние обоих локтевых прикреплений.':axis;
  summary.textContent=t.title;pick.open=false;bar.dataset.case=t.id;panel.hidden=true;brief.hidden=false;brief.replaceChildren();

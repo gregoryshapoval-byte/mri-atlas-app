@@ -197,7 +197,7 @@ function init() {
       .split('|').map(s=>s.split(' ')).find(ids=>ids.includes(id)&&ids.some(k=>k!==id&&findCase(k)?.photo?.file));
     const other=groupIds?.filter(k=>k!==id).map(findCase).find(item=>item?.photo?.file);
     const panel=other?.panels?.[0];
-    diagnostic(section,{title:other?.title,axis:cue?.[1],limit:cue?.[3]||photo?.trap||diagrams?.[0]?.trap,
+    diagnostic(section,{caseId:id,sign:cue?.[0]||photo?.finding||title,peerSign:other&&cues[other.id]?.[0],title:other?.title,axis:cue?.[1],limit:cue?.[3]||photo?.trap||diagrams?.[0]?.trap,
       frame:other&&{file:other.photo.file,box:panel?.box,label:panel?.label,method:panel?.sequence||other.photo.sequence}});
     if(cue){
       updateCues(id);

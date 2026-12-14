@@ -211,7 +211,7 @@ export function shoulderConsole(kind,c,cases,frame,extra={}){
  const diff=specifics[kind+'/'+c.id]||groupAxis[kind+'/'+c.group]||axis[kind];
  const ref=peer?.frames?.find(f=>f.mode==='mri')||peer?.frames?.[0];
  const assessment=kind==='labrum'&&labrumVisibility[({'slap-curve':'slap2','slap-branch':'slap2','slap-detachment':'slap2','recess-pd':'recess'})[c.id]||c.id];
- diagnostic(root,{title:peer?.title,axis:diff,method,
+ diagnostic(root,{caseId:c.id,sign,peerSign:peer?.sign,title:peer?.title,axis:diff,method,
   grade:assessment&&({limited:'Ограничено',conditional:'Условно',visible:'Обычно видно',variant:'Вариант'})[assessment.level],
   limit:assessment?[visibilityLevels[assessment.level],assessment.sign,assessment.limit].filter(Boolean).join(' · '):extra.limit||trap,
   frame:ref&&{...ref,zoom:kind==='labrum'&&peer.id==='recess-pd'?[.36,.41,1.35]:ref.zoom,file:ref.src||(kind==='labrum'?'labrum267/'+ref.file:ref.file),method:ref.mode==='mra'?'МР-артрография':ref.method}});

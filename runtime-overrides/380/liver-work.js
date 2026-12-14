@@ -120,7 +120,7 @@ function mount(card,id,figures,indices,menu=false){
  if(!menu){
   const offer=fromGallery(comparisonFrames['liver-lesions'][reference],row[2],row[3]);
   if(offer.frame&&reference==='metastasis')offer.frame.zoom=[.37,.47,1.35];
-  diagnostic(card,offer);
+  diagnostic(card,{...offer,caseId:id,sign:row[1],peerSign:rows[reference]?.[1]});
  }
  const header=card.querySelector('h2,h3');
  const gallery=menu?el('div'):card.querySelector('.g283gallery');

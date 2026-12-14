@@ -103,7 +103,7 @@ export function installReader(library){
    'meniscus-zip-lateral':'Проследите линию за местом слияния со связкой Врисберга.'
   };
   const fs=peer?.id==='subchondral-sif-on'&&peer.frames.find(f=>/T2 FS/.test(f.label));
-  diagnostic(main,{title:peer?.title,frame:c.peer&&(fs||peer?.frames[0]),axis:c.diff,limit:visibility[c.id]||c.trap});
+  diagnostic(main,{caseId:c.id,sign,peerSign:peer?.sign,title:peer?.title,frame:c.peer&&(fs||peer?.frames[0]),axis:c.diff,limit:visibility[c.id]||c.trap});
   if(peer)more.append(action((c.peer?'Сравнить · ':'По теме · ')+peer.title,()=>open(peer)));
   const source=node('a','Открыть исходный раздел');source.href=c.route;more.append(source);
   const entry=rememberCase('knee-navigator.html#case='+c.id);

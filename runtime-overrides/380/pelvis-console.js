@@ -141,7 +141,7 @@ export function pelvicCase(host,c,kind,config={}){
  const target=({'rect/t3-mrf':'r-intramural-t2','postop/rec-02':'rr-anatomy-15','testis/epidermoid':'ext-seminoma'})[kind+'/'+c.id]||(peer&&prefix+'-'+peer.id);
  const reference=target&&atlasCases.find(x=>x.id===target);
  const ref=kind==='sinus'?peer?.frames?.[0]:reference&&material(atlasCases,target,leadFrame);
- diagnostic(host,{title:reference?.title||peer?.title,frame:ref,axis:diff,limit:caution});
+ diagnostic(host,{caseId:c.id,sign,peerSign:reference?.finding||reference?.sign,title:reference?.title||peer?.title,frame:ref,axis:diff,limit:caution});
  const [description,end]=reportParts(config.report||c.report);
  const root=el('div'),head=el('div'),bar=el('div'),body=el('div'),title=el('span',config.label||context);
  root.className='pcStrip';root.dataset.case=c.id;root.dataset.kind=kind;

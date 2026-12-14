@@ -151,7 +151,7 @@ function choose(pattern) {
   const comparison = comparisons[pattern.figure];
   const other=comparisons[pairedCases[pattern.figure]?.[0]||({normal:'lateral','medial-normal':'medial'})[pattern.figure]];
   const ref=other?.frames?.[0];
-  diagnostic(article,{title:other?.title,frame:ref&&{src:ref[0],label:ref[1]},axis:scanHints[pattern.figure],limit:comparison?.visibility});
+  diagnostic(article,{caseId:pattern.figure,sign:comparison?.sign||pattern.title,peerSign:other?.sign,title:other?.title,frame:ref&&{src:ref[0],label:ref[1]},axis:scanHints[pattern.figure],limit:comparison?.visibility});
   const links = comparison?.links ?? (pairedCases[pattern.figure] ?? []).map(id =>
     ['elbow-clinical.html?pattern240=' + id, comparisons[id].title + ' →']);
   article.classList.toggle('has-lateral', Boolean(comparison));

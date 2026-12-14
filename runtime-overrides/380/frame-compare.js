@@ -1,4 +1,4 @@
-import {diagnosticBar,brainReference} from './diagnostic-pairs.js';
+import {diagnosticBar,brainReference,frameCue} from './diagnostic-pairs.js';
 import {matchPlates,focusView} from './visual-links.js';
 import {installWork} from './work-position.js';
 // Store only local atlas references and viewport geometry. No raster copies, input fields or reports.
@@ -79,7 +79,18 @@ function capture(im,stage){
  }
  const W=right-l,H=bottom-t;
  if(W<4||H<4)return;
- return {src:new URL(src,location.href).href,title:titleFor(im),ratio:W/H,
+ // Only retain local geometry belonging to this exact captured frame. Transform
+ // both crop and landmarks from the same screen coordinates, without SVG markup.
+ const marks=[];
+ if(im instanceof SVGImageElement&&im.ownerSVGElement.matches('.nerveWindow svg,svg#reference')){
+  for(const node of im.ownerSVGElement.querySelectorAll('polygon,polyline')){
+   const matrix=node.getScreenCTM(),color=node.getAttribute('stroke');
+   if(!matrix||!/^#[0-9a-f]{6}$/i.test(color))continue;
+   const pts=Array.from(node.points,p=>p.matrixTransform(matrix)).map(p=>[(p.x-l)/W,(p.y-t)/H]);
+   marks.push({pts,color,area:node.localName==='polygon'});
+  }
+ }
+ return {marks,src:new URL(src,location.href).href,title:titleFor(im),ratio:W/H,
   box:[(x+w/2-l)/W,(y+h/2-t)/H,(swap?h:w)/W,(swap?w:h)/H],
   matrix:[m.a/scale,m.b/scale,m.c/scale,m.d/scale],z:1,x:0,y:0};
 }
@@ -98,7 +109,22 @@ dialog[open]{display:flex;flex-direction:column;gap:6px}dialog::backdrop{backgro
 .crop{position:absolute;overflow:hidden;transform-origin:center}.crop img{position:absolute;max-width:none;max-height:none;user-select:none;pointer-events:none}
 .name{font-weight:600;overflow-wrap:anywhere;max-height:5.2em;overflow:auto;flex-shrink:0}
 small{font-size:12px;color:#b1c7d7}.warn{color:#f9d99d}
-@media(max-height:500px){dialog[open]{display:grid;grid-template-columns: minmax(0,1fr) minmax(210px,33%);grid-template-rows:auto auto 1fr auto auto}.frame{grid-area:1/1/6/2}.top,.name,.scale,small{grid-column:2}.scale{align-self:end}}
+.frame{display:flex;gap:4px}
+.pane{position:relative;min-width:0;flex:1;overflow:hidden}
+.both .pane:after{content:attr(data-side);position:absolute;top:3px;left:3px;padding:3px 7px;background:#102433d9;border-radius:6px;color:white;font-weight:bold}
+.both .selected{outline:2px solid #86e1d1;outline-offset:-2px}
+.both .selected:after{background:#86e1d1;color:#102433}
+.pin{position:absolute;width:24px;height:24px;border:2px solid #ffe258;box-shadow:0 0 0 1px #111,inset 0 0 0 1px #111;border-radius:50%;pointer-events:none}
+.marks:not([hidden]){display:flex;gap:4px}.marks button{flex:auto;font-size:13px;padding:3px}
+.guide{color:#a8e8dd;font-size:14px;max-height:6em;overflow:auto;overflow-wrap:anywhere}
+@media(orientation:landscape) and (min-width:520px), (max-height:500px){
+ dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,32%,310px);grid-template-rows:auto minmax(2.6em,auto) auto auto minmax(2.6em,1fr) auto;gap:4px}
+ .frame{grid-area:1/1/7/2;min-height:0}
+ .top,.name,.scale,.marks,small{grid-column:2;min-width:0}
+ .name{max-height:4em}.guide{max-height:none;min-height:0}
+ .top button{font-size:12px;padding:3px;min-width:32px}.top button:nth-child(3){flex:1 0 54px}
+ .warn{font-size:11px}
+}
 `;
 function shadow(host){
  const root=host.attachShadow({mode:'open'});root.append(make('style',css));return root;
@@ -120,50 +146,106 @@ function compare(frames=pair,axis=''){
   if(solo)try{sessionStorage.setItem(key,JSON.stringify({x:solo.x,y:solo.y,z:solo.z}))}catch{}
  }
  window.addEventListener('pagehide',storeView);
- let i=frames.length-1,drag=null;
+ let i=frames.length-1,drag=null,splitWanted=true,placing=false;
+ const wide=matchMedia('(orientation: landscape) and (min-width: 520px)');
+ const split=()=>!solo&&wide.matches&&splitWanted;
+ const show=frames.map(f=>!!f.pin);
+ const panes=[],pins=[];
  const layers=frames.map((f,j)=>{
-  const box=make('div'),im=make('img');box.className='crop';im.src=f.src;im.alt=f.title;
+  const pane=make('div'),box=make('div'),im=make('img'),pin=make('span');
+  pane.className='pane';box.className='crop';pin.className='pin';
+  pane.dataset.side=j?'Б':'А';pane.title=f.title;im.src=f.src;im.alt=f.title;
   const [cx,cy,w,h]=f.box;
   Object.assign(im.style,{left:cx*100+'%',top:cy*100+'%',width:w*100+'%',height:h*100+'%',transform:'translate(-50%,-50%) matrix('+f.matrix.join(',')+',0,0)'});
-  box.append(im);stage.append(box);
-  top.append(button(j?'Б':'А',()=>{i=j;drag=null;draw()}));
+  box.append(im,pin);pane.append(box);stage.append(pane);panes.push(pane);pins.push(pin);
+  if(Array.isArray(f.marks)&&f.marks.length){
+   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+   svg.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none';
+   svg.setAttribute('viewBox','0 0 1 1');svg.setAttribute('preserveAspectRatio','none');
+   for(const m of f.marks){
+    if(!/^#[0-9a-f]{6}$/i.test(m?.color)||!Array.isArray(m.pts)||!m.pts.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))continue;
+    const shape=document.createElementNS(ns,m.area?'polygon':'polyline');
+    shape.setAttribute('points',m.pts.map(p=>p.join(',')).join(' '));
+    shape.setAttribute('fill',m.area?m.color:'none');shape.setAttribute('fill-opacity','.28');
+    shape.setAttribute('stroke',m.color);shape.setAttribute('vector-effect','non-scaling-stroke');
+    shape.setAttribute('stroke-width',m.area?'1.5':'2');
+    if(!m.area)shape.setAttribute('stroke-dasharray','4 2');
+    svg.append(shape);
+   }
+   box.insertBefore(svg,pin);
+  }
+  top.append(button(j?'Б':'А',()=>activate(j)));
   return box;
  });
+ function activate(j){i=j;drag=null;placing=false;draw()}
+ const layout=button('По одному',()=>{splitWanted=!splitWanted;activate(i)});
+ const mark=button('Метка',()=>{placing=!placing;draw()});
+ const eye=button('Ориентиры',()=>{show[i]=!show[i];draw()});
+ const clearPin=button('Убрать',()=>{delete frames[i].pin;placing=false;draw()});
+ const tools=make('div');tools.className='marks';tools.append(eye,mark,clearPin);
+ const guide=make('small');guide.className='guide';
  function draw(){
-  const f=frames[i],W=stage.clientWidth,H=stage.clientHeight,w=Math.min(W,H*f.ratio),h=w/f.ratio;
-  if(!W||!H)return;
-  if(f.focus){
-   const [cx,cy,z]=f.focus;
-   f.z=clamp(z,1,5);
-   f.x=(.5-cx)*w*f.z/W;f.y=(.5-cy)*h*f.z/H;
-   delete f.focus;
-  }
-  const dx=Math.max(0,(w*f.z-W)/2),dy=Math.max(0,(h*f.z-H)/2);
-  f.x=clamp(f.x,-dx/W,dx/W);f.y=clamp(f.y,-dy/H,dy/H);
-  layers.forEach((box,j)=>{box.hidden=j!==i;top.children[j].setAttribute('aria-pressed',String(j===i))});
-  Object.assign(layers[i].style,{width:w+'px',height:h+'px',left:(W-w)/2+'px',top:(H-h)/2+'px',transform:'translate('+f.x*W+'px,'+f.y*H+'px) scale('+f.z+')'});
-  name.textContent=frames.length===1?f.title:(i?'Б':'А')+' · '+f.title;
-  bar.children[1].textContent=Math.round(f.z*100)+'%';
-  bar.firstChild.disabled=f.z<=1;bar.lastChild.disabled=f.z>=5;
+  const both=split(),current=frames[i];
+  dlg.classList.toggle('both',both);
+  layout.hidden=!!solo||!wide.matches;layout.textContent=both?'По одному':'Рядом';
+  layers.forEach((box,j)=>{
+   const pane=panes[j],f=frames[j];
+   pane.hidden=!both&&j!==i;
+   pane.classList.toggle('selected',j===i);
+   top.children[j].setAttribute('aria-pressed',String(j===i));
+   if(pane.hidden)return;
+   const W=pane.clientWidth,H=pane.clientHeight,w=Math.min(W,H*f.ratio),h=w/f.ratio;
+   if(!W||!H)return;
+   if(f.focus){
+    const [cx,cy,z]=f.focus;
+    f.z=clamp(z,1,5);f.x=(.5-cx)*w*f.z/W;f.y=(.5-cy)*h*f.z/H;
+    delete f.focus;
+   }
+   const dx=Math.max(0,(w*f.z-W)/2),dy=Math.max(0,(h*f.z-H)/2);
+   f.x=clamp(f.x,-dx/W,dx/W);f.y=clamp(f.y,-dy/H,dy/H);
+   Object.assign(box.style,{width:w+'px',height:h+'px',left:(W-w)/2+'px',top:(H-h)/2+'px',transform:'translate('+f.x*W+'px,'+f.y*H+'px) scale('+f.z+')'});
+   const overlay=box.querySelector('svg');if(overlay)overlay.style.display=show[j]?'block':'none';
+   pins[j].hidden=!f.pin||!show[j];
+   if(f.pin)Object.assign(pins[j].style,{left:f.pin[0]*100+'%',top:f.pin[1]*100+'%',transform:'translate(-50%,-50%) scale('+1/f.z+')'});
+  });
+  const title=solo?current.title:(i?'Б':'А')+' · '+current.title;
+  if(name.textContent!==title){name.textContent=title;name.scrollTop=0}
+  bar.children[1].textContent=Math.round(current.z*100)+'%';
+  bar.firstChild.disabled=current.z<=1;bar.lastChild.disabled=current.z>=5;
+  mark.setAttribute('aria-pressed',String(placing));eye.setAttribute('aria-pressed',String(show[i]));
+  mark.textContent=placing?'Отмена':current.pin?'Сдвинуть':'Метка';
+  clearPin.hidden=!current.pin;
+  const cue=current.cue||current.title;
+  const hint=show[i]?[(i?'Б':'А')+' · '+cue,current.pin?'Кольцо — ваша метка.':''].filter(Boolean).join(' '):'';
+  const fallback=solo?'Увеличьте кадр для перемещения.':'Сверьте плоскость, серию и локализацию. Масштабы независимы.';
+  const words=placing?'Коснитесь нужного места на выбранном кадре.': [hint,axis].filter(Boolean).join(' • ')||fallback;
+  if(guide.textContent!==words){guide.textContent=words;guide.scrollTop=0}
  }
  const zoom=k=>{const f=frames[i];f.z=k?clamp(f.z*k,1,5):1;draw()};
- const close=button('Закрыть',()=>dlg.close());top.append(close);
+ const close=button('Закрыть',()=>dlg.close());top.append(layout,close);
  bar.append(button('−',()=>zoom(1/1.4)),button('100%',()=>zoom(0)),button('+',()=>zoom(1.4)));
  bar.children[1].title='Сбросить масштаб текущего кадра';
- const warning=make('small','Кадры могут быть из разных исследований. Масштаб условный.');warning.className='warn';
- dlg.append(top,name,stage,bar,warning,make('small','Исходные изображения без интерактивных меток. Для перемещения увеличьте кадр.'));
- if(axis){
-  const guide=dlg.lastElementChild;
-  guide.textContent=axis;
-  guide.style.cssText='max-height:4.2em;overflow:auto;color:#a8e8dd;font-size:14px';
- }
- stage.onpointerdown=e=>{if(!e.isPrimary)return;stage.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,frames[i].x,frames[i].y]};
- stage.onpointermove=e=>{if(!drag||!e.isPrimary)return;frames[i].x=drag[2]+(e.clientX-drag[0])/stage.clientWidth;frames[i].y=drag[3]+(e.clientY-drag[1])/stage.clientHeight;draw()};
+ const warning=make('small','Возможны разные исследования. Масштаб условный.');warning.className='warn';
+ dlg.append(top,name,stage,bar,tools,guide,warning);
+ stage.onpointerdown=e=>{
+  if(!e.isPrimary)return;
+  const j=panes.indexOf(e.target.closest('.pane'));if(j<0)return;
+  if(j!==i)activate(j);
+  const f=frames[i];
+  if(placing){
+   const r=layers[i].getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   if(x>=0&&x<=1&&y>=0&&y<=1){f.pin=[x,y];placing=false;show[i]=true;draw()}
+   return;
+  }
+  stage.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,f.x,f.y];
+ };
+ stage.onpointermove=e=>{if(!drag||!e.isPrimary)return;frames[i].x=drag[2]+(e.clientX-drag[0])/panes[i].clientWidth;frames[i].y=drag[3]+(e.clientY-drag[1])/panes[i].clientHeight;draw()};
  stage.onlostpointercapture=()=>drag=null;
- dlg.onkeydown=e=>{if(frames.length===2&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopPropagation();i=Number(e.key==='ArrowRight');draw()}};
- const resize=new ResizeObserver(draw);resize.observe(stage);
- dlg.onclose=()=>{storeView();window.removeEventListener('pagehide',storeView);resize.disconnect();host.remove();save()};
- if(frames.length===1){top.firstChild.hidden=true;warning.hidden=true}
+ dlg.onkeydown=e=>{if(!solo&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();activate(Number(e.key==='ArrowRight'))}};
+ const resize=new ResizeObserver(draw);resize.observe(stage);panes.forEach(n=>resize.observe(n));
+ wide.addEventListener('change',draw);
+ dlg.onclose=()=>{storeView();window.removeEventListener('pagehide',storeView);wide.removeEventListener('change',draw);resize.disconnect();host.remove();save()};
+ if(solo){top.firstChild.hidden=true;warning.hidden=true;tools.hidden=true}
  dlg.showModal();draw();
 }
 const stages=[
@@ -188,6 +270,7 @@ function mount(stage){
  const take=()=>{
   const im=active(),frame=im&&capture(im,im.closest('.bWindow')||stage);
   if(!frame){select.textContent='Дождитесь загрузки';return}
+  frame.cue=frame.marks.length?'Область поиска на срезе нормы. Ход нерва показан условно.':frameCue(stage);
   return frame;
  };
  const single=button('На весь экран',()=>{const f=take();if(f)compare([f])});

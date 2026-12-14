@@ -10,6 +10,10 @@ export function diagnostic(scope,options){
 function lookup(stage){
  for(let n=stage;n;n=n.parentNode)if(offers.has(n))return offers.get(n);
 }
+export function frameCue(stage){
+ const offer=lookup(stage);
+ return [offer?.sign,offer?.limit||offer?.axis].filter(v=>typeof v==='string'&&v).join(' · ');
+}
 export function fromGallery(item,axis,limit){
  if(!item)return {axis,limit};
  const [title,file,ratio,box,matrix]=item;
@@ -109,6 +113,7 @@ export function diagnosticBar(root,stage,take,compare,allowed){
     if(a.src===b.src&&a.box.every((v,i)=>Math.abs(v-b.box[i])<.015)){
      error.textContent='Этот кадр уже открыт. Выберите другой срез А.';return;
     }
+    b.cue=[offer.peerSign,frame.method,frame.label||frame.caption].filter(v=>typeof v==='string'&&v).join(' · ')||b.title;
     compare([a,b],axis||limit||'');
    }catch{error.textContent='Второй кадр недоступен. Откройте «Отличия» для текстового сравнения.'}
    finally{ref.disabled=false}
@@ -140,5 +145,5 @@ export function brainReference(){
  const target=brain[page][id]||(page==='meningioma'&&gallery[page][id]?'Имитатор: дуральный метастаз':'');
  const [group,key]=target.includes('/')?target.split('/'):[page,target];
  const axis=page==='atrophy'?'Сопоставьте распределение атрофии. Примеры относятся к разным шкалам.':'Сопоставьте локализацию и характер сигнала с учётом последовательности.';
- diagnostic(document,target?fromGallery(gallery[group]?.[key],axis):null);
+ diagnostic(document,target?{...fromGallery(gallery[group]?.[key],axis),caseId:id,sign:gallery[page]?.[id]?.[0]}:null);
 }

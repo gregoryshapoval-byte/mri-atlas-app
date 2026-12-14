@@ -238,7 +238,7 @@ export function essentials(anchor) {
       const [mod,id]=k.split('/');
       return comparisonFrames['bone-'+mod]?.[id];
     }).find(Boolean);
-    diagnostic(document,fromGallery(reference,cues[key]?.split('|')[1],group.limit||group.pitfall));
+    diagnostic(document,{...fromGallery(reference,cues[key]?.split('|')[1],group.limit||group.pitfall),caseId:group.id,sign:cues[key]?.split('|')[0]||group.pattern});
     related?.(group.id);
     panel.open=false;
     lead.replaceChildren();
