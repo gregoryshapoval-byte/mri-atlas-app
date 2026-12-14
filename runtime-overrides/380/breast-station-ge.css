@@ -53,3 +53,14 @@ main:has(#map:not([hidden]),#dwi:not([hidden])) .geStart{display:none}
 #geScale i span{position:absolute;top:-4px;bottom:-4px;width:4px;transform:translateX(-50%);border-radius:3px;background:#fff;box-shadow:0 0 0 1px #071018}
 #geDisplay label{display:block;color:#ffdf92;margin-top:8px}
 #geDisplay input{accent-color:#98e3d6}
+#geSer details{margin:8px 0}
+#geSer summary{cursor:pointer;color:#a6e9df}
+#geSer label{gap:4px;align-items:center}
+#geSer p{margin:6px 0}
+#geSer .row button,#geSer details button{font-size:13px;padding:6px;min-height:40px}
+#geDelta{margin:8px 0;font-variant-numeric:tabular-nums}
+#geDelta table{border-collapse:collapse;width:100%;font-size:13px}
+#geDelta td,#geDelta th{text-align:right;padding:3px;border-bottom:1px solid #385464}
+#geDelta tr>:first-child{text-align:left}
+#geDelta small,#geIncluded{display:block;color:#a6e9df;margin:5px 0}
+#geSer button:disabled{opacity:.55}

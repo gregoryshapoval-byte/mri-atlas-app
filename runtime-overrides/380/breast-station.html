@@ -55,12 +55,32 @@
 <select id="geZone"><option>А · стенка узла</option><option>Б · другой участок стенки</option><option>В · центр без усиления</option><option>Г · соседний сосуд</option><option>Д · слабое изменение фона</option></select>
 </div>
 <div id="geSer">
+<strong>Final Settings · Фазы SER</strong>
 <div id="geRanges"></div>
+<details id="geAdvanced"><summary>Advanced Settings · Расчёт</summary>
+<label for="geThreshold">Algorithm Threshold <output id="geThresholdVal"></output></label>
+<input id="geThreshold" type="range" min="0" max="200" value="0">
+<p>Порог может исключать слабо усиливающиеся участки. В тренажёре сравниваем с ним ранний прирост в условных единицах. При 0 отбор отключён.</p>
+<label for="geKernel">Kernel Spatial Smoothing <output id="geKernelVal"></output></label>
+<input id="geKernel" type="range" min="0" max="20" value="0">
+<p>Сглаживание 0–20. При 0 сигнал исходный. Для демонстрации подмешиваем соседнюю ткань той же фазы, до половины сигнала при 20. Мелкий участок может потерять контраст.</p>
+<p>Это учебные зависимости. Единицы порога и ядро GE не подтверждены.</p>
+</details>
 <button id="geCompute">Compute · рассчитать карты</button>
 <div id="geResult" role="status"></div>
-<details><summary>MR Units · зелёная маска</summary>
-<p>Верхний ползунок станции подсвечивает выбранный диапазон сигнала. В модели границы применяются к текущей фазе. Это фильтр видимости, не порог злокачественности.</p>
-<div id="geMask"></div><button id="geGreen" aria-pressed="false">Показать диапазон</button></details>
+<div id="geDelta"></div>
+<div class="row"><button id="geKeep">Запомнить расчёт</button><button id="geRestore">Восстановить</button></div>
+<details id="geUnits"><summary>MR Units · Исходный сигнал</summary>
+<p>Зелёным отмечены участки WATER с сигналом в заданных границах в текущей фазе. Подсветка в модели не меняет карты.</p>
+<div id="geMask"></div><button id="geGreen" aria-pressed="false">Показать диапазон</button>
+<div id="geIncluded"></div></details>
+<details id="gePhoto"><summary>Разобрать настройки со снимка</summary>
+<p><b>124–2486</b> · диапазон MR Units. Проверь сигнал ткани на исходной серии.</p>
+<p><b>1–1</b> · только первая фаза для исходного уровня. Сверь время введения.</p>
+<p><b>4 и 8</b> · Wash-in и Wash-out. Проверь выбранные точки по кривой.</p>
+<p><b>10</b> · Algorithm Threshold. Единицы неизвестны. <b>0</b> · сглаживание отключено в модели.</p>
+<button id="geExample">Применить к учебным данным</button>
+<p>Это пример одного исследования. Для пациента выбирай фазы по его динамике.</p></details>
 </div>
 <div id="geCine" hidden>
 <div class="row"><button id="gePlay">▶ Cine · Phase</button><button id="geRock" aria-pressed="false">Rock</button></div>

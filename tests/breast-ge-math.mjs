@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {kinetics} from '../runtime-overrides/380/breast-station-ge-math.js';
+import {kinetics,simulateMap} from '../runtime-overrides/380/breast-station-ge-math.js';
 const samples=[100,185,230,218,206,191,180,170];
 const regular=samples.map((_,i)=>i*55);
 const a=kinetics(samples,regular,2,7);
@@ -24,4 +24,14 @@ for(const [s,t] of [[[1,null,3],[0,2,7]],[[1,2,3],[0,2,2]],[[1,2,3],[0,2]],[[1,N
  assert.ok(m.issue);
  for(const key of ['MSI','PEI','SER'])assert.equal(m[key],null);
 }
-console.log('GE metrics OK');
+const neighbor=[100,104,108,111,115,119,121,124];
+const fixture=(t,k)=>simulateMap(samples,neighbor,regular,2,7,t,k);
+assert.deepEqual(fixture(0,0).signal,samples);
+assert.equal(fixture(130,0).SER,a.SER);
+assert.equal(fixture(131,0).excluded,true);
+for(const key of ['MSI','PEI','SER'])assert.equal(fixture(131,0)[key],null);
+assert.equal(fixture(0,20).SER,69/47);
+assert.equal(fixture(70,20).excluded,true);
+assert.equal(samples[2],230);
+assert.equal(simulateMap([1,null,2],[1,1,1],[0,2,5],1,2,10,5).SER,null);
+console.log('GE metrics and settings OK');

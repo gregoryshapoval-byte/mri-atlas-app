@@ -28,3 +28,17 @@ export function kinetics(signal,time,early,late){
    denominator<0?'Поздний сигнал ниже исходного. В модели SER не выводится.':'';
  return {MSI,PEI,SER,segment,polygons,issue};
 }
+
+// Illustrative two-tissue mixing only. No assumption about GE kernel or threshold units.
+export function simulateMap(raw,neighbor,time,early,late,threshold,kernel){
+ const weight=kernel/40;
+ const signal=raw.map((v,i)=>!Number.isFinite(v)||weight&&!Number.isFinite(neighbor[i])?
+   null:weight?v*(1-weight)+neighbor[i]*weight:v);
+ const result=kinetics(signal,time,early,late);
+ const gain=signal[early]-signal[0];
+ if(result.PEI!==null&&threshold>0&&gain<threshold){
+   return {...result,signal,MSI:null,PEI:null,SER:null,excluded:true,
+     issue:'Прирост '+Number(gain.toFixed(2))+' ниже порога '+threshold+'. Участок исключён из карт.'};
+ }
+ return {...result,signal,excluded:false};
+}
