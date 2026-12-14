@@ -24,25 +24,26 @@ function renderFrame(){
  normal.href='brain.html?set=multiplanar&series='+series+'&frame='+ref.frame+'&orbit='+f.orbit+'&returnAnterior='+group+'&anteriorTopic='+t.id+'&anteriorFrame='+(idx+1);
 }
 function renderScheme(kind){
+ const target=(id,shape)=>'<g data-atlas-id="'+id+'">'+shape+'</g>';
  const text=(x,y,str)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+str+'</text>';
  const e=(cx,cy,rx,ry,c)=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'" stroke="#e3edf6" stroke-width="1.5"/>';
  const l=(d,c,w=5)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
  const pink='#d77c88',blue='#4c9ec5',gold='#ffde72',purple='#a88be4';
  if(group==='apex'){
  const mark={apex:e(153,116,22,22,pink),sinus:e(254,116,30,27,purple),spread:l('M142 172L153 116L254 116',pink,9)}[kind];
- $('scheme').innerHTML=text(170,16,'Условная аксиальная схема · переднее слева')+e(60,116,38,35,'#526f85')+l('M97 116L199 116',gold,7)+l('M106 71L153 103L197 87','#a3b8c5',3)+l('M106 161L153 129L197 145','#a3b8c5',3)+e(254,116,35,34,'#385e88')+e(254,116,13,13,'#a3b8c5')+mark+text(60,170,'Глазное яблоко')+text(153,194,'Верхушка')+text(254,170,'Кавернозный синус')+text(170,222,'Жёлтый — зрительный нерв')+text(170,244,'Синий — венозный синус; серый — ВСА');
+ $('scheme').innerHTML=text(170,16,'Условная аксиальная схема · переднее слева')+target(865810,e(60,116,38,35,'#526f85'))+target(7024,l('M97 116L199 116',gold,7))+l('M106 71L153 103L197 87','#a3b8c5',3)+l('M106 161L153 129L197 145','#a3b8c5',3)+e(254,116,35,34,'#385e88')+e(254,116,13,13,'#a3b8c5')+mark+text(60,170,'Глазное яблоко')+text(153,194,'Верхушка')+text(254,170,'Кавернозный синус')+text(170,222,'Жёлтый — зрительный нерв')+text(170,244,'Синий — венозный синус; серый — ВСА');
  $('schemeLegend').textContent='Схема локализации, не МР-срез. Розовый/фиолетовый обозначает выбранную зону, не границу поражения. ВСА — внутренняя сонная артерия.';
  }else if(group==='lacrimal'){
- const gland=e(58,53,28,15,blue),sac=e(194,101,9,18,blue),duct=l('M194 114L202 188',blue,8);
+ const gland=target(865830,e(58,53,28,15,blue)),sac=target(865831,e(194,101,9,18,blue)),duct=target(865832,l('M194 114L202 188',blue,8));
  const shape={
  gland:e(58,53,39,25,pink),bilateral:e(58,53,39,25,pink)+e(282,53,39,25,pink),
  'gland-mass':e(61,53,29,22,purple),invasive:e(61,53,42,24,pink)+l('M62 54L26 25',pink,10),
  sac:e(194,102,18,28,blue),'sac-inflamed':e(194,102,21,32,pink)+e(194,102,14,24,blue),
  'gland-cyst':e(82,66,18,13,blue),'sac-mass':e(194,104,21,27,purple)+l('M195 128L201 173',purple,12),duct:l('M192 112L199 153',blue,15)+l('M184 157H216',pink,4)};
- $('scheme').innerHTML=text(170,16,'Условная схема спереди')+e(101,106,64,49,'#435c73')+e(239,106,64,49,'#435c73')+e(102,106,20,20,'#7695af')+e(239,106,20,20,'#7695af')+gland+e(282,53,28,15,blue)+sac+duct+l('M170 118L151 188H188','#a3b8c5',2)+shape[kind]+text(170,216,'Железы — верхнелатерально')+text(170,238,'Мешок и проток — медиально')+text(170,260,'Синий — аппарат; розовый — изменения');
+ $('scheme').innerHTML=text(170,16,'Условная схема спереди')+e(101,106,64,49,'#435c73')+e(239,106,64,49,'#435c73')+e(102,106,20,20,'#7695af')+e(239,106,20,20,'#7695af')+gland+target(865830,e(282,53,28,15,blue))+sac+duct+l('M170 118L151 188H188','#a3b8c5',2)+shape[kind]+text(170,216,'Железы — верхнелатерально')+text(170,238,'Мешок и проток — медиально')+text(170,260,'Синий — аппарат; розовый — изменения');
  $('schemeLegend').textContent='Схема слезопродуцирующего и слезоотводящего аппарата; сторона условна, не маска пациента.';
  }else{
- const wall=e(139,125,90,72,'#37576c')+e(139,125,84,66,'#526f85')+e(69,125,14,35,'#a6b9ca')+l('M225 125L301 125',gold,9);
+ const wall=e(139,125,90,72,'#37576c')+e(139,125,84,66,'#526f85')+target(865812,e(69,125,14,35,'#a6b9ca'))+target(7024,l('M225 125L301 125',gold,9));
  if(kind==='trilateral'){ $('scheme').innerHTML=text(170,16,'Условная срединная схема ГМ')+e(170,118,119,79,'#435c73')+l('M107 145Q150 166 198 132','#a3b8c5',4)+e(194,104,17,17,purple)+e(135,145,15,16,purple)+text(194,76,'Пинеальная область')+text(135,178,'Супраселлярная область')+text(170,238,'Внутричерепные опухоли при ретинобластоме'); $('schemeLegend').textContent='Условная схема, не МР-срез. Фиолетовым отмечены две типичные зоны внутричерепной эмбриональной опухоли.';return; }
  const shape={
  'retinal-mass':e(199,146,24,22,purple),'invasion':e(207,145,33,27,purple)+l('M222 125L280 125',pink,12),

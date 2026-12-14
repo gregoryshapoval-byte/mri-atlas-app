@@ -20,6 +20,18 @@ const photoNotes = {
   'heel-pain': 'Ахиллово сухожилие утолщено у пяточного прикрепления, часть волокон прервана. Ретрокальканеальная сумка растянута жидкостью. Видны реактивные изменения пяточного бугра.',
 };
 
+// Numbered legend entries with a normal anatomical counterpart in ankle-guide.
+// Leave findings, measurements and unverified attachments unlinked.
+const normalEntries={
+ atfl:[1328,9830,1334],cfl:[1328,9828,1355],ptfl:[1315,9831,1334],
+ avulsion:[,,1689],sinus:[,1752,1355],'synd-map':[1689,,1690],pitfl:[1291,1690,1315],
+ 'deltoid-superficial':[9826,,9825],'deltoid-deep':[1310,9829,9827],spring:[,1746,9483],
+ 'td-map':[9483,,2306],'td-paratenon':[2306],'td-split':[1315,9489,9484],'td-ptt':[9483],
+ 'hp-stress':[1355],'hp-other':[1355],'hp-insertion':[2306],'hp-haglund':[,2306,144307],
+ 'hp-bursae':[2306,144307,144308],'hp-fascia':[,2360],'hp-enthesis':[2306,2360],
+ 'im-anterior':[1291,1340,144301],'im-al':[,,1328],'im-am':[,,1310],
+ 'im-posterior':[1349,,9485],'im-pm':[,,1310],'im-subfib':[1315,1355],'im-talocalc':[1334,1355]
+};
 function normalLink(id,shot=0){
   const key=normalKey(page,id,shot);
   const a=link('Срез нормы', normalURL(key,{ankleModule:page,ankleCase:id,shot}));
@@ -202,6 +214,9 @@ function init() {
     shots.id = 'photos274';
     const schemeSection = el('section');
     schemeSection.id = 'scheme274';
+    const level=normalKey(page,id);
+    const family=[['atfl','cfl','ptfl'],['synd','back'],['deep','front','calc','nav'],['itcl','sinus'],['ach','bursa','insert','heel'],['tib','spring','flex'],['long','short','upper'],['fascia','heel','med'],['post','flex','posterior'],['dome','head','neck']].find(keys=>keys.includes(level))||[];
+    schemeSection.dataset.references=[level,...family].map(key=>levels[key]?.[1]).filter(Boolean).join(',');
     const description = el('section');
     description.id = 'notes274';
     nav.replaceChildren();
@@ -262,7 +277,11 @@ function init() {
         const folder = page === 'ankle-ligaments' ? 'ankle-ligaments' : 'hindfoot228';
         block.append(gallery(folder + '/' + scheme.id + '.svg', scheme.title, scheme.title + ' · учебная схема', null, 1));
         const legend = el('ol');
-        scheme.legend.forEach(item => legend.append(el('li', item)));
+        scheme.legend.forEach((item,i)=>{
+          const li=el('li',item),ref=normalEntries[scheme.id]?.[i];
+          if(ref)li.dataset.atlasId=ref;
+          legend.append(li);
+        });
         block.append(legend);
         return block;
       };

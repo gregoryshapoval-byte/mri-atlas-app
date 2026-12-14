@@ -1,3 +1,4 @@
+import {linkStructures} from './structure-links.js';
 // UI colours. The source rasters and anatomical overlays retain their original palettes.
 export const palette={main:'#69e3cb',secondary:'#ffc677',other:'#bfadff',nerve:'#ffe258',defect:'#ff8e88'};
 export function switcher(labels,start,paint){
@@ -15,7 +16,7 @@ export function switcher(labels,start,paint){
  const buttons=labels.map((label,i)=>{
   const b=document.createElement('button');b.type='button';b.textContent=label;
   if(label==='Патология')b.dataset.defect='';
-  b.onclick=()=>show(i);rail.append(b);return b;
+  b.onclick=()=>{show(i);if(host.isConnected)matchPlates()};rail.append(b);return b;
  });
  function show(i){
   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
@@ -72,6 +73,7 @@ export function matchPlates(){
   }
  }
  for(const [row,plate] of bindings)row.pairPlate(plate);
+ linkStructures([...bindings.values()].filter(Boolean),matchPlates);
 }
 
 // Points mode retains coloured regions and nerve tracks, including their geometry.

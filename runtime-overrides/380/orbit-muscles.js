@@ -24,21 +24,21 @@ function renderFrame(){
 }
 function renderScheme(kind){
  const txt=(x,y,s,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+s+'</text>';
- const oval=(x,y,rx,ry,color)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+color+'"/>';
+ const oval=(x,y,rx,ry,color,id)=>'<ellipse '+(id?'data-atlas-id="'+id+'" ':'')+'cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+color+'"/>';
  const m='#e4a76b',hot='#f77777',nerve='#f7dd68',fat='#385669';
  const thick=kind==='ted'||kind==='apex'||kind==='activity',apex=kind==='apex',myo=kind==='myositis';
  let out=txt(170,15,'Коронально · передняя проекция')+txt(85,33,'П')+txt(255,33,'Л');
  for(const [x,side]of [[85,'R'],[255,'L']]){
-  out+=oval(x,103,64,61,fat)+oval(x,103,apex?12:17,apex?12:17,nerve);
+  out+=oval(x,103,64,61,fat)+oval(x,103,apex?12:17,apex?12:17,nerve,7024);
   const medial=side==='R'?x+37:x-37,lat=side==='R'?x-37:x+37;
   const col=(id)=>kind===id||thick||myo&&id==='lateral'&&side==='R'?hot:m;
-  out+=oval(medial,103,thick?18:6,thick?22:17,col('medial'));
-  out+=oval(lat,103,myo&&side==='R'?15:6,myo&&side==='R'?25:17,col('lateral'));
-  out+=oval(x,65,thick?22:17,thick?13:6,col('superior'))+oval(x,54,13,3,col('superior'));
-  out+=oval(x,141,thick?22:17,thick?14:6,col('inferior'));
-  out+=oval(side==='R'?x+30:x-30,63,7,5,kind==='oblique'?hot:m)+oval(side==='R'?x+24:x-24,149,11,4,kind==='oblique'?hot:m);
+  out+=oval(medial,103,thick?18:6,thick?22:17,col('medial'),5014);
+  out+=oval(lat,103,myo&&side==='R'?15:6,myo&&side==='R'?25:17,col('lateral'),5015);
+  out+=oval(x,65,thick?22:17,thick?13:6,col('superior'),5016)+oval(x,54,13,3,col('superior'));
+  out+=oval(x,141,thick?22:17,thick?14:6,col('inferior'),5017);
+  out+=oval(side==='R'?x+30:x-30,63,7,5,kind==='oblique'?hot:m,5018)+oval(side==='R'?x+24:x-24,149,11,4,kind==='oblique'?hot:m,5019);
   if(kind==='fat')out+= '<ellipse cx="'+x+'" cy="103" rx="70" ry="67" fill="none" stroke="#72b7fb" stroke-width="3"/>';
-  if(kind==='atrophy'&&side==='R')out+=oval(lat,103,4,9,'#819aab');
+  if(kind==='atrophy'&&side==='R')out+=oval(lat,103,4,9,'#819aab',5015);
  }
  out+=txt(170,179,'Жёлтый — зрительный нерв');
  out+=txt(170,197,'Продольная схема · переднее слева');

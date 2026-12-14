@@ -1712,6 +1712,8 @@
     "anatomy-position.js",
     "work-position.js",
     "visual-links.js",
+    "structure-links.js",
+    "structure-index.json",
     "case-console.js",
     "region-console.js",
     "bones-work.js",
