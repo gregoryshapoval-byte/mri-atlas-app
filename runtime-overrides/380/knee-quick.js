@@ -33,14 +33,14 @@ export function kneeHome(host){
  const style=document.createElement('style');
  style.textContent=`
  .kQuick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;grid-column:1/-1}
- .kQuick a,.kQuick+details summary{box-sizing:border-box;display:flex;align-items:center;min-height:44px;background:#172b3a;color:#dceffa;padding:7px 10px;font:600 14px/1.2 system-ui;border:1px solid #335364;border-radius:11px;text-decoration:none;overflow-wrap:anywhere;cursor:pointer}
+ .kQuick a,.kQuick+details > summary{box-sizing:border-box;display:flex;align-items:center;min-height:44px;background:#172b3a;color:#dceffa;padding:7px 10px;font:600 14px/1.2 system-ui;border:1px solid #335364;border-radius:11px;text-decoration:none;overflow-wrap:anywhere;cursor:pointer}
  .kQuick a:first-of-type,.kQuick+details{grid-column:1/-1}
  .kQuick a:first-of-type{background:#83dfcf;color:#0b2430;justify-content:center}
  .kQuick a:active{border-color:#82dfcf}
  .kQuick b{grid-column:1/-1;color:#92e4d7;margin:5px 0 0;font:600 13px system-ui}
- .kQuick+details summary{margin:6px 0;color:#9be5d9}
- .kQuick+details summary:before{content:'＋';margin-right:5px}
- .kQuick+details[open] summary:before{content:'−'}
+ .kQuick+details > summary{margin:6px 0;color:#9be5d9}
+ .kQuick+details > summary:before{content:'＋';margin-right:5px}
+ .kQuick+details[open] > summary:before{content:'−'}
  @media(min-width:700px){.kQuick{grid-template-columns:repeat(4,minmax(0,1fr))}}
  `;
  box.append(style);

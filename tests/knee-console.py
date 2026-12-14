@@ -73,6 +73,15 @@ with helpers['serve']() as url,helpers['sync_playwright']() as pw:
   p.goto(url+'region.html?area=knee')
   p.fill('#moduleSearch','')
   assert p.locator('.kQuick+details a').count()==20
+  menu=p.locator('.kQuick+details')
+  menu.evaluate('d=>d.open=true')
+  groups=menu.locator('details > summary')
+  assert groups.count()>=3
+  for opened in [True,False]:
+   assert groups.evaluate_all('''(nodes,opened)=>nodes.every(n=>{
+    n.parentElement.open=opened;
+    return n.querySelector('.brainRowText').offsetWidth>n.clientWidth/2 && n.offsetHeight<150;
+   })''',opened)
   for term in ['задний корень','дефект корня','СИФК','SIFK','передняя крестообразная связка']:
    p.fill('#moduleSearch',term)
    assert '#case=' in p.locator('.areaMatches a').first.get_attribute('href'),term
