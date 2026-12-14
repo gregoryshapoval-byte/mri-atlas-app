@@ -52,3 +52,6 @@ main:has(.a274) #clinicalBrief summary{font-size:.87rem;line-height:1.28}
 .a274-case #photos274 figure:first-child{margin-top:0}
 body.hasClinicalKeys:has(.a274) #clinicalKeys{grid-template-columns:1fr 1.16fr 1.3fr .87fr 1.07fr!important;gap:3px}
 body.hasClinicalKeys:has(.a274) #clinicalKeys button{padding-inline:0!important;letter-spacing:-.15px}
+#photos274>figure>.ankleFocus{display:block;width:100%;margin-top:4px;font-size:13px;padding:6px;min-height:40px}
+body.hasClinicalKeys:has(.a274) #clinicalKeys{grid-template-columns:1fr 1.14fr 1.27fr 1.54fr 1fr!important}
+body.hasClinicalKeys:has(.a274) #clinicalKeys button{font-size:clamp(10px,3vw,14px)}

@@ -24,6 +24,14 @@ export function normalURL(key,params={}) {
  return 'foot-mri.html?'+new URLSearchParams({...params,series,frame,structure});
 }
 const cases={
+ "hp-insertion":["insert"],
+ "hp-bursae":["skin"],
+ "td-angle":["tib"],
+ "td-ext":["ed"],
+ "td-ant":["ant"],
+ "td-flex":["flex"],
+ "td-paratenon":["ach"],
+ "td-achilles":["ach"],
  'lateral-complete':['atfl','cfl','cfl'],g8:['atfl','cfl'],g6:['ptfl','cfl','atfl'],partial:['atfl'],chronic:['atfl'],
  'sinus-contact':['sinus'],'sinus-injury':['itcl'],sprain:['atfl'],avulsion:['synd'],
  'syndesmosis-anterior':['synd','synd','atfl','atfl'],g7:['synd','synd','back'],'synd-normal':['synd','synd','back','back'],
@@ -34,7 +42,7 @@ const cases={
 };
 export function normalKey(page,id,i=0){
  if(page==='talar-olt'&&id!=='g1')return 'dome';
- if(page==='heel-pain'&&id==='g10')return 'insert';
+ if(page==='heel-pain'&&id==='g10')return 'bursa';
  const keys=cases[id];
  return keys[i]??keys[0];
 }

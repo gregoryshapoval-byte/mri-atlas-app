@@ -1,7 +1,8 @@
 import {diagnostic} from './diagnostic-pairs.js';
 import {switcher} from './visual-links.js';
 import {review as foldCase} from './clinical-review.js';
-import {cues,updateCues,comparePanel} from './ankle-instability.js';
+import {pairedPlates,soft,insertion,normals,aim} from './ankle-soft.js';
+import {pairs,cues,updateCues,comparePanel} from './ankle-instability.js';
 import {levels,normalKey,normalURL} from './ankle-guide.js';
 import {anklePages} from './ankle274-data.js';
 import {ankleTopics, newCases} from './ankle-console-data.js';
@@ -27,7 +28,7 @@ const normalEntries={
  atfl:[1328,9830,1334],cfl:[1328,9828,1355],ptfl:[1315,9831,1334],
  avulsion:[,,1689],sinus:[,1752,1355],'synd-map':[1689,,1690],pitfl:[1291,1690,1315],
  'deltoid-superficial':[9826,,9825],'deltoid-deep':[1310,9829,9827],spring:[,1746,9483],
- 'td-map':[9483,,2306],'td-paratenon':[2306],'td-split':[1315,9489,9484],'td-ptt':[9483],
+ 'td-full':[2306,,2306],'td-partial':[2306,,2306],'td-achilles':[2306,2306,2306],'td-per-instability':[1315,2357], 'td-map':[9483,,2306],'td-paratenon':[2306],'td-split':[1315,9489,9484],'td-ptt':[9483],
  'hp-stress':[1355],'hp-other':[1355],'hp-insertion':[2306],'hp-haglund':[,2306,144307],
  'hp-bursae':[2306,144307,144308],'hp-fascia':[,2360],'hp-enthesis':[2306,2360],
  'im-anterior':[1291,1340,144301],'im-al':[,,1328],'im-am':[,,1310],
@@ -192,16 +193,34 @@ function init() {
     picker.replaceChildren(...neighbors.map(entry => new Option(entry.title, entry.id)));
     picker.value = selected.id;
     const {id, title, photo, panels, diagrams, conclusion} = selected;
-    const cue=ligamentPhotos?cues[id]:null;
+    const heelCase=page==='heel-pain'&&id==='g10';
+    const cue=ligamentPhotos?cues[id]:heelCase?insertion:soft[id];
+    if(!cue&&page==='heel-pain')updateCues(id,[photo?.sign||diagrams[0].good,diagrams[0].title,diagrams[0].trap]);
     const groupIds='lateral-complete g8 g6 partial sprain chronic|syndesmosis-anterior g7 avulsion synd-normal|deltoid-deep-partial deltoid-superficial-partial deltoid-normal|g13 spring-normal|sinus-contact sinus-injury|g10 achilles-partial td-postop|g16 g15 g17|g12 g9|r2a r2cd olt-iib r2e r2f g4|g5 g1|lavery3 im-pm|im-anterior im-al im-am|g14 g13|g19 hp-fascia|g10 hp-haglund|hp-stress g20'
       .split('|').map(s=>s.split(' ')).find(ids=>ids.includes(id)&&ids.some(k=>k!==id&&findCase(k)?.photo?.file));
-    const other=groupIds?.filter(k=>k!==id).map(findCase).find(item=>item?.photo?.file);
-    const panel=other?.panels?.[0];
-    diagnostic(section,{caseId:id,sign:cue?.[0]||photo?.finding||title,peerSign:other&&cues[other.id]?.[0],title:other?.title,axis:cue?.[1],limit:cue?.[3]||photo?.trap||diagrams?.[0]?.trap,
+    const other=id==='g6'?null:groupIds?.filter(k=>k!==id).map(findCase).find(item=>item?.photo?.file);
+    function offer(index){
+      const pair=ligamentPhotos&&pairs[id]?.[index];
+      const peer=pair&&ligamentPhotos.get(pair[0]);
+      const panel=peer?peer.panels[pair[1]]:other?.panels?.[0];
+      const normal=!ligamentPhotos&&cue&&photo&&normals[heelCase||id==='achilles-partial'?'bursa':normalKey(page,id,index)];
+      if(normal||peer){
+        const reference=normal||{file:peer.file,box:panel.box,label:panel.label,method:panel.sequence||peer.sequence};
+        const peerTitle=normal?'Норма · '+normal.label:panel.label;
+        diagnostic(section,{caseId:id,sign:cue[0],title:peerTitle,axis:cue[1],limit:cue[3],
+          peerSign:normal?'Срез атласа. Уровень и плоскость могут отличаться.':panel.label,frame:reference});
+        return;
+      }
+      diagnostic(section,{caseId:id,sign:cue?.[0]||photo?.finding||title,peerSign:other&&cues[other.id]?.[0],title:other?.title,axis:cue?.[1],limit:cue?.[3]||photo?.trap||diagrams?.[0]?.trap,
       frame:other&&{file:other.photo.file,box:panel?.box,label:panel?.label,method:panel?.sequence||other.photo.sequence}});
+    }
+    if(!photo)offer(0);
     if(cue){
-      updateCues(id);
-      requestAnimationFrame(()=>{if(picker.value===id)updateCues(id)});
+      if(document.readyState==='loading'||!document.getElementById('clinicalBrief')){
+        document.addEventListener('DOMContentLoaded',()=>{if(picker.value===id)updateCues(id,cue)},{once:true});
+      }
+      updateCues(id,cue);
+      requestAnimationFrame(()=>{if(picker.value===id)updateCues(id,cue)});
     }
     const draft=document.getElementById('clinicalDraft');
     if(draft)draft.hidden=true;
@@ -222,7 +241,7 @@ function init() {
     const schemeSection = el('section');
     schemeSection.id = 'scheme274';
     const level=normalKey(page,id);
-    const family=[['atfl','cfl','ptfl'],['synd','back'],['deep','front','calc','nav'],['itcl','sinus'],['ach','bursa','insert','heel'],['tib','spring','flex'],['long','short','upper'],['fascia','heel','med'],['post','flex','posterior'],['dome','head','neck']].find(keys=>keys.includes(level))||[];
+    const family=[['atfl','cfl','ptfl'],['synd','back'],['deep','front','calc','nav'],['itcl','sinus'],['ach','bursa','skin','insert','heel'],['tib','spring','flex','digits','tunnel'],['ant','ext','ed','up','down'],['long','short','upper'],['fascia','heel','med'],['post','flex','posterior'],['dome','head','neck']].find(keys=>keys.includes(level))||[];
     schemeSection.dataset.references=[level,...family].map(key=>levels[key]?.[1]).filter(Boolean).join(',');
     const description = el('section');
     description.id = 'notes274';
@@ -244,10 +263,12 @@ function init() {
         panelFigure.id='shot-'+index;
         const normal=normalLink(id,index);
         normal.textContent='Норма · '+levels[normalKey(page,id,index)][2]+' ↗';
+        if(heelCase)normal.textContent='Проекция · ретрокальканеальная сумка ↗';
         if(id==='deltoid-superficial-partial')normal.textContent='Соседний пучок · большеберцово-пяточный ↗';
         if((id==='g7'||id==='synd-normal')&&index===0)normal.textContent='Ориентир · передний отдел синдесмоза ↗';
         panelFigure.querySelector('button').after(normal);
-        if(cue)comparePanel(id,index,panelFigure,ligamentPhotos,gallery);
+        if(cue)aim(panelFigure,photo,panel);
+        if(ligamentPhotos)comparePanel(id,index,panelFigure,ligamentPhotos,gallery);
         shots.append(panelFigure);
         if (index === 0) shots.append(el('p', note, 'a274-key'));
       });
@@ -258,7 +279,7 @@ function init() {
       description.append(el('h3', 'Описание по МР-кадрам'), el('p', note));
       if (photo.trap) description.append(el('p', photo.trap, 'a274-trap'));
     } else {
-      card.append(el('p', 'Учебный пример со схемой', 'a274-hint'));
+      card.append(el('p', 'Учебный пример со схемой · клинического снимка нет', 'a274-hint'));
       description.append(el('h3',cue?.[4]?'Учебный пример описания':'Что оценить на МРТ'), el('p',cue?.[4]??diagrams[0].good));
       if (diagrams[0].trap) description.append(el('p', diagrams[0].trap, 'a274-trap'));
     }
@@ -271,21 +292,33 @@ function init() {
       support.append(el('summary','Что можно сказать о стабильности'),
         el('p','На статической МРТ опишите непрерывность и натяжение волокон, конгруэнтность, смещение и сочетанные травмы. Видимый разрыв сам по себе не устанавливает динамическую нестабильность. При клиническом подозрении сопоставьте с функциональными пробами и при необходимости с нагрузочными исследованиями.'),
         el('p','Если связка исчезает на одном срезе, проверьте соседние уровни и вторую плоскость. При неубедительной визуализации укажите ограничение оценки. Не устанавливайте полный разрыв по одному повышению сигнала.'));
-      review.append(support);
+      if(ligamentPhotos)review.append(support);
+      else {
+        for(const key of new Set([level,...family])){
+          const label=levels[key][2];
+          const anchor=link((['bursa','skin'].includes(key)?'Проекция · ':'Норма · ')+label+' ↗',normalURL(key,{ankleModule:page,ankleCase:id}));
+          anchor.dataset.normal=key;
+          review.append(anchor);
+        }
+        if(id==='g9')review.append(el('p','На исходном снимке Ach — ахиллово сухожилие, Sol — камбаловидная мышца, PL и PB — сухожилия длинной и короткой малоберцовых мышц. EHL и EDL — длинные разгибатели большого пальца и остальных пальцев, FDL — длинный сгибатель пальцев.'));
+        if(id==='g12')review.append(link('Проверить подошвенную пяточно-ладьевидную связку ↗','ankle-ligaments.html?case274=g13'));
+        if(id==='g15'||id==='g16')review.append(link('Сопутствующая травма латеральных связок ↗','ankle-ligaments.html?case274=lateral-complete'));
+      }
       if(id.startsWith('sinus-'))review.append(link('Межкостная связка в норме ↗',normalURL('itcl',{ankleModule:page,ankleCase:id})));
       card.append(review);
     }
     if (diagrams.length) {
       schemeSection.append(el('h3', 'Схема и ориентиры'));
-      const paired=page==='ankle-ligaments'&&['complete','partial','sprain','chronic'].includes(diagrams[0].id);
-      const choices=paired?[schemes.get('atfl'),...diagrams.filter(s=>s.id!=='atfl')]:diagrams;
+      const plates=pairedPlates(id,diagrams);
+      const paired=plates||page==='ankle-ligaments'&&['complete','partial','sprain','chronic'].includes(diagrams[0].id);
+      const choices=plates||(paired?[schemes.get('atfl'),...diagrams.filter(s=>s.id!=='atfl')]:diagrams);
       const renderPlate=scheme=>{
         const block=el('div',null,'a274-diagram');
         const folder = page === 'ankle-ligaments' ? 'ankle-ligaments' : 'hindfoot228';
         block.append(gallery(folder + '/' + scheme.id + '.svg', scheme.title, scheme.title + ' · учебная схема', null, 1));
         const legend = el('ol');
         scheme.legend.forEach((item,i)=>{
-          const li=el('li',item),ref=normalEntries[scheme.id]?.[i];
+          const li=el('li',item),ref=scheme.refs?.[i]??normalEntries[scheme.id]?.[i];
           if(ref)li.dataset.atlasId=ref;
           legend.append(li);
         });
@@ -294,7 +327,8 @@ function init() {
       };
       const box=el('div');
       if(choices.length>1){
-        const labels=choices.map((s,i)=>paired&&i<2?(i?'Патология':'Норма'):s.title);
+        const shortTitles={'td-map':'Карта','td-sheath':'Влагалище','hp-bursae':'Сумки'};
+        const labels=choices.map((s,i)=>paired&&i<2?(i?(id==='td-angle'?'Артефакт':'Патология'):'Норма'):shortTitles[s.id]||s.title);
         schemeSection.append(switcher(labels,paired?1:0,i=>box.replaceChildren(renderPlate(choices[i]))));
       }else box.append(renderPlate(choices[0]));
       schemeSection.append(box);
@@ -324,7 +358,7 @@ function init() {
       card.append(compare);
     }
     if(photo)shots.querySelector('figure').after(nav);
-    else card.prepend(nav);
+    else schemeSection.after(nav);
     const copyText=(caption,text)=>{
       const button=el('button',caption);
       button.onclick=async()=>{
@@ -350,6 +384,10 @@ function init() {
       const change=delta=>{
         current=(current+delta+frames.length)%frames.length;
         frames.forEach((f,i)=>f.hidden=i!==current);
+        offer(current);
+        for(const a of card.querySelectorAll('a[data-normal]')){
+          a.href=normalURL(a.dataset.normal,{ankleModule:page,ankleCase:id,shot:current});
+        }
         count.textContent=(current+1)+' / '+frames.length;
       };
       for(const [delta,label] of [[-1,'‹'],[1,'›']]){
@@ -375,6 +413,9 @@ function init() {
   const sources = el('details', null, 'a274-source');
   sources.append(el('summary', 'Источники снимков'),
     link('Gorbachova, 2020 · CC BY-NC-ND 4.0', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7571512/'));
+  if(page==='ankle-tendons'||page==='heel-pain'){
+    sources.append(link('Варианты нормы и имитаторы повреждений · AJR','https://doi.org/10.2214/ajr.161.3.8352117'));
+  }
   if (page === 'ankle-ligaments') {
     sources.append(
       link('Анатомия и повреждения связок · МР-обзор','https://pmc.ncbi.nlm.nih.gov/articles/PMC6319113/'),
