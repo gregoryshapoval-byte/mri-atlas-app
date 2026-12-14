@@ -1,3 +1,4 @@
+import {diagnostic} from './diagnostic-pairs.js';
 import {review as foldCase, following} from './clinical-review.js';
 import {entries} from './wrist-navigator-index.js';
 import {tfccAssessment} from './wrist-tfcc-injuries.js';
@@ -114,6 +115,13 @@ function present(t,resolve,image){
  const list=pairs[kind].split('|').map(x=>x.split(' ')).find(x=>x.includes(t.id));
  const peer=list&&resolve(list[(list.indexOf(t.id)+1)%list.length]);
  const axis=t.axis||axes[kind]||('Сопоставьте с темой «'+peer.title+'».');
+ const row=entries.find(x=>x.page===page&&x.topic===peer?.id);
+ // Some differential topics reuse exactly the same published panel.
+ const own=entries.find(x=>x.page===page&&x.topic===t.id)?.frames||[];
+ const unique=row?.frames.filter(f=>!f.normal&&!own.some(o=>o.src===f.src&&String(o.crop)===String(f.crop)))||[];
+ const ref=unique[0]||row?.frames.find(f=>f.normal);
+ diagnostic(document,{title:ref?.normal?'Анатомический ориентир · норма':peer?.title,
+  frame:ref,axis,limit:t.limit||t.trap});
  const context=t.tfcc?'Укажите локализацию дефекта, его глубину и состояние обоих локтевых прикреплений.':axis;
  summary.textContent=t.title;pick.open=false;bar.dataset.case=t.id;panel.hidden=true;brief.hidden=false;brief.replaceChildren();
  if(t.referenceOnly)brief.append(el('small','В подборке только снимки нормы'));

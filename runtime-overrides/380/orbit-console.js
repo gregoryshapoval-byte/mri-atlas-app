@@ -1,3 +1,4 @@
+import {diagnostic} from './diagnostic-pairs.js';
 import {review as foldCase, following} from './clinical-review.js';
 import {modules,material} from './orbit-navigator-materials.js';
 import {coneRoute} from './orbit-quick.js';
@@ -138,6 +139,7 @@ export function mountOrbit(){
   const choices=groups.flatMap(g=>g.includes(key)?g.filter(k=>k!==key):[]).map(k=>material(route(k)));
   const alt=choices.find(m=>m?.frames.length)||choices[0];
   peer=alt;compare.textContent=alt?'Сравнить · '+alt.title:'Отличия и ограничения';
+  diagnostic(document,{title:alt?.title,frame:alt?.frames[alt.leading]||alt?.frames[0],axis:topic.diff,limit:topic.limit});
   const lines=sentences(topic.diff),values=tips[key]||[sentences(topic.signs)[0],lines[0],lines[1]||sentences(topic.limit)[0]];
   brief.replaceChildren();
   ['Признак','Отличие','Ловушка'].forEach((label,i)=>{const row=node('div');row.append(node('b',label+' · '),values[i]);brief.append(row)});

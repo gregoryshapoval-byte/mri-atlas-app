@@ -8,7 +8,7 @@ import {cases as myoma} from './myoma-stage7-data.js';
 import {uterineCases,uterineSources} from './uterine281-data.js';
 import {differential as ec,targets as ecTargets} from './endometrial-stage8-data.js';
 import {differential as cc,targets as ccTargets} from './cervical-stage9-data.js';
-import {catalog as vagina} from './vaginal-stage10.js';
+import {catalog as vagina} from './vaginal-stage10-data.js';
 import {topics as anomalies} from './anomaly-stage11-data.js';
 import {floorTopics,fistTopics} from './floor-stage12-data.js';
 import {topics as post} from './female-post-stage13-data.js';

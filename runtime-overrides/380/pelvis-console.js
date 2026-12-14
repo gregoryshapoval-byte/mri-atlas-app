@@ -1,3 +1,5 @@
+import {cases as atlasCases,leadingFrame as leadFrame} from './male-pelvis-navigator-data.js';
+import {diagnostic,material} from './diagnostic-pairs.js';
 import {review as foldCase, following} from './clinical-review.js';
 import {originURL} from './pelvis-quick.js';
 const page=location.pathname.split('/').pop();
@@ -135,6 +137,11 @@ export function pelvicCase(host,c,kind,config={}){
  const sign=c.finding||c.sign||c.why||config.sign||c.title;
  const diff=c.boundary||c.check||c.rule||distinction;
  const caution=c.trap||c.limit||c.tip||trap;
+ const prefix=({primary:'p',rp:'pp',rt:'pp',comp:'pp',rect:'r',crt:'rr',postop:'rr',surveillance:'rr',bladder:'b',urethra:'u',fistula:'f',testis:'s',presacral:'sac'})[kind];
+ const target=({'rect/t3-mrf':'r-intramural-t2','postop/rec-02':'rr-anatomy-15','testis/epidermoid':'ext-seminoma'})[kind+'/'+c.id]||(peer&&prefix+'-'+peer.id);
+ const reference=target&&atlasCases.find(x=>x.id===target);
+ const ref=kind==='sinus'?peer?.frames?.[0]:reference&&material(atlasCases,target,leadFrame);
+ diagnostic(host,{title:reference?.title||peer?.title,frame:ref,axis:diff,limit:caution});
  const [description,end]=reportParts(config.report||c.report);
  const root=el('div'),head=el('div'),bar=el('div'),body=el('div'),title=el('span',config.label||context);
  root.className='pcStrip';root.dataset.case=c.id;root.dataset.kind=kind;

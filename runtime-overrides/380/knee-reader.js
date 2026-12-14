@@ -1,3 +1,4 @@
+import {diagnostic} from './diagnostic-pairs.js';
 import {rememberCase,favoriteButton} from './personal252.js';
 import {attachmentCard} from './knee-attachments.js';
 import {photo} from './knee-ligament-guide.js';
@@ -97,6 +98,12 @@ export function installReader(library){
   main.append(brief);
   const more=node('div');more.className='kMore';
   const peer=byId.get(c.peer||related.get(c.id));
+  const visibility={
+   'meniscus-ramp':'Ищите разрыв контура. Изолированная жидкость в завороте неспецифична.',
+   'meniscus-zip-lateral':'Проследите линию за местом слияния со связкой Врисберга.'
+  };
+  const fs=peer?.id==='subchondral-sif-on'&&peer.frames.find(f=>/T2 FS/.test(f.label));
+  diagnostic(main,{title:peer?.title,frame:c.peer&&(fs||peer?.frames[0]),axis:c.diff,limit:visibility[c.id]||c.trap});
   if(peer)more.append(action((c.peer?'Сравнить · ':'По теме · ')+peer.title,()=>open(peer)));
   const source=node('a','Открыть исходный раздел');source.href=c.route;more.append(source);
   const entry=rememberCase('knee-navigator.html#case='+c.id);

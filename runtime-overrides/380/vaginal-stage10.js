@@ -1,5 +1,5 @@
 import {femalePanel} from './female-console.js';
-import {dimensions,topics} from './vaginal-stage10-data.js';
+import {dimensions,catalog} from './vaginal-stage10-data.js';
 import {cysts} from './female-pelvis-clinical-data.js';
 import {media} from './female-pelvis-clinical-media.js';
 import {drawScheme} from './female-pelvis-clinical-schemes.js';
@@ -36,12 +36,7 @@ export function editableReport(description,conclusion=''){
  const wrap=el('div',null,'ec8-report'),area=el('textarea');area.rows=6;area.value=description+(conclusion?'\nЗаключение: '+conclusion:'');area.setAttribute('aria-label','Редактируемый учебный пример');const status=el('output');status.setAttribute('aria-live','polite');
  wrap.append(el('h4','Учебный пример · не данные пациентки'),area,button('Копировать',async()=>{try{await navigator.clipboard.writeText(area.value);status.textContent='Скопировано';}catch{area.focus();area.select();status.textContent='Выделено для ручного копирования';}}),status);return wrap;
 }
-export const catalog=topics.map(t=>{
- const c=cysts.find(c=>c.id===t.id);
- if(!c)return t;
- const m=media[t.id];
- return {...t,title:c.title,where:c.where,signs:c.check,trap:t.trap|| (t.id==='mullerian'?'МР-представление мюллеровой кисты может совпадать с кистой Гартнера. Единственный локальный пример в этой теме — УЗИ.':t.id==='diverticulum'?'Невидимая шейка не исключает дивертикул. Укажите численность, длину контакта, сложность, камни и солидные участки.':'Учитывайте локализацию, содержимое и наличие истинного усиливающегося солидного компонента; не устанавливайте гистотип по одному сигналу.'),panels:t.panels.map(p=>p.src===m.image?{...p,credit:m.credit+' · '+m.license,url:m.url,licenseUrl:m.licenseUrl,clue:m.caption}:p)};
-});
+export {catalog};
 const normals=[['AX','629-contraste_',18],['SAG','630-contraste_',35],['COR','631-contraste_',58]];
 export function normalLinks(id,frame){
  return normals.map(([label,series,f])=>link('Норма · '+label,'female-pelvis-mri.html?'+new URLSearchParams({series,frame:f,profile:'vagina',structure:'3492',returnVag:id,returnFrame:frame,pelvisOrigin:'female'})));

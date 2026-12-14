@@ -1,3 +1,5 @@
+import {gallery as comparisonFrames} from './comparison-frames.js';
+import {diagnostic,fromGallery} from './diagnostic-pairs.js';
 import {review as foldCase, following, revealReview} from './clinical-review.js';
 import {data as diffuseData} from './diffuse-liver-data.js';
 import {catalog} from './search252-catalog.js';
@@ -114,6 +116,12 @@ function resize(frame,profile,full){
 }
 function mount(card,id,figures,indices,menu=false){
  const row=rows[id],peer=row[6],key=(menu?'menu:':'case:')+id;
+ const reference=({hemangioma:'metastasis',metastasis:'hemangioma'})[id]||peer;
+ if(!menu){
+  const offer=fromGallery(comparisonFrames['liver-lesions'][reference],row[2],row[3]);
+  if(offer.frame&&reference==='metastasis')offer.frame.zoom=[.37,.47,1.35];
+  diagnostic(card,offer);
+ }
  const header=card.querySelector('h2,h3');
  const gallery=menu?el('div'):card.querySelector('.g283gallery');
  if(menu){header.after(gallery);gallery.append(...figures)}

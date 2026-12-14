@@ -1,3 +1,4 @@
+import {diagnostic} from './diagnostic-pairs.js';
 import {switcher} from './visual-links.js';
 import {review as foldCase} from './clinical-review.js';
 import {cues,updateCues,comparePanel} from './ankle-instability.js';
@@ -192,6 +193,12 @@ function init() {
     picker.value = selected.id;
     const {id, title, photo, panels, diagrams, conclusion} = selected;
     const cue=ligamentPhotos?cues[id]:null;
+    const groupIds='lateral-complete g8 g6 partial sprain chronic|syndesmosis-anterior g7 avulsion synd-normal|deltoid-deep-partial deltoid-superficial-partial deltoid-normal|g13 spring-normal|sinus-contact sinus-injury|g10 achilles-partial td-postop|g16 g15 g17|g12 g9|r2a r2cd olt-iib r2e r2f g4|g5 g1|lavery3 im-pm|im-anterior im-al im-am|g14 g13|g19 hp-fascia|g10 hp-haglund|hp-stress g20'
+      .split('|').map(s=>s.split(' ')).find(ids=>ids.includes(id)&&ids.some(k=>k!==id&&findCase(k)?.photo?.file));
+    const other=groupIds?.filter(k=>k!==id).map(findCase).find(item=>item?.photo?.file);
+    const panel=other?.panels?.[0];
+    diagnostic(section,{title:other?.title,axis:cue?.[1],limit:cue?.[3]||photo?.trap||diagrams?.[0]?.trap,
+      frame:other&&{file:other.photo.file,box:panel?.box,label:panel?.label,method:panel?.sequence||other.photo.sequence}});
     if(cue){
       updateCues(id);
       requestAnimationFrame(()=>{if(picker.value===id)updateCues(id)});

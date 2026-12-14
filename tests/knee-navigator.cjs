@@ -47,7 +47,7 @@ const go = path => page.goto(web + path);
   }
   return [frames.length,issues];
  });
- assert.deepEqual(audit,[243,[]]);
+ assert.deepEqual(audit,[244,[]]);
  }
  const fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
  assert.ok(await fit());

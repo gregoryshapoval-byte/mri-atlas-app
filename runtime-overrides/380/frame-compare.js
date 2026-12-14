@@ -1,3 +1,4 @@
+import {diagnosticBar,brainReference} from './diagnostic-pairs.js';
 import {matchPlates,focusView} from './visual-links.js';
 import {installWork} from './work-position.js';
 // Store only local atlas references and viewport geometry. No raster copies, input fields or reports.
@@ -99,7 +100,7 @@ small{font-size:12px;color:#b1c7d7}.warn{color:#f9d99d}
 function shadow(host){
  const root=host.attachShadow({mode:'open'});root.append(make('style',css));return root;
 }
-function compare(frames=pair){
+function compare(frames=pair,axis=''){
  const host=make('atlas-pair');document.body.append(host);
  const root=shadow(host),dlg=make('dialog'),top=make('div'),name=make('div'),stage=make('div'),bar=make('div');
  root.append(dlg);dlg.setAttribute('aria-label','Сравнение кадров А и Б');
@@ -128,6 +129,12 @@ function compare(frames=pair){
  function draw(){
   const f=frames[i],W=stage.clientWidth,H=stage.clientHeight,w=Math.min(W,H*f.ratio),h=w/f.ratio;
   if(!W||!H)return;
+  if(f.focus){
+   const [cx,cy,z]=f.focus;
+   f.z=clamp(z,1,5);
+   f.x=(.5-cx)*w*f.z/W;f.y=(.5-cy)*h*f.z/H;
+   delete f.focus;
+  }
   const dx=Math.max(0,(w*f.z-W)/2),dy=Math.max(0,(h*f.z-H)/2);
   f.x=clamp(f.x,-dx/W,dx/W);f.y=clamp(f.y,-dy/H,dy/H);
   layers.forEach((box,j)=>{box.hidden=j!==i;top.children[j].setAttribute('aria-pressed',String(j===i))});
@@ -142,6 +149,11 @@ function compare(frames=pair){
  bar.children[1].title='Сбросить масштаб текущего кадра';
  const warning=make('small','Кадры могут быть из разных исследований. Масштаб условный.');warning.className='warn';
  dlg.append(top,name,stage,bar,warning,make('small','Исходные изображения без интерактивных меток. Для перемещения увеличьте кадр.'));
+ if(axis){
+  const guide=dlg.lastElementChild;
+  guide.textContent=axis;
+  guide.style.cssText='max-height:4.2em;overflow:auto;color:#a8e8dd;font-size:14px';
+ }
  stage.onpointerdown=e=>{if(!e.isPrimary)return;stage.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,frames[i].x,frames[i].y]};
  stage.onpointermove=e=>{if(!drag||!e.isPrimary)return;frames[i].x=drag[2]+(e.clientX-drag[0])/stage.clientWidth;frames[i].y=drag[3]+(e.clientY-drag[1])/stage.clientHeight;draw()};
  stage.onlostpointercapture=()=>drag=null;
@@ -203,6 +215,8 @@ function mount(stage){
   host.unwatch=()=>watch.disconnect();
  }
  host.addEventListener('click',e=>e.stopPropagation());
+ const suggest=stage.closest('#viewers')?null:diagnosticBar(root,stage,take,compare,allowed);
+ host.suggest=suggest;
  const update=()=>{
   select.textContent=pair.length?'Выбрать Б':'Запомнить А';
   select.title=pair.length?'А · '+pair[0].title:'Зафиксировать этот кадр для сравнения';
@@ -270,6 +284,8 @@ function install(){
   if(!ready&&controls.size&&document.readyState!=='loading')ready=compact();
   checkWork();
   matchPlates();
+  brainReference();
+  for(const {host} of controls)if(!host.hidden)host.suggest?.();
  }
  const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(scan)}};
  const observer=new MutationObserver(records=>{
@@ -278,6 +294,7 @@ function install(){
  });
  observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','href']});
  document.addEventListener('load',e=>{if(e.target.matches?.('img,image'))schedule()},true);
+ document.addEventListener('atlas-reference',schedule);
  document.addEventListener('toggle',schedule,true);
  document.addEventListener('change',schedule);
  window.addEventListener('resize',schedule);
@@ -321,7 +338,9 @@ function compact(){
   toggle.textContent=open?'Свернуть выбор и справку ↑':page==='orads-mri'?'Расчёт O-RADS и справка ↓':'Выбор и справка ↓';
  }
  const reveal=n=>{if(n&&intro.some(el=>el.contains(n)))set(true)};
- set(false);
+ const params=new URLSearchParams(location.search);
+ const requestedGuide=page==='orads-mri'&&!params.has('ovcase')&&['cat252','cat','oradsCase252'].some(k=>params.has(k));
+ set(requestedGuide);
  function hash(){
   const n=document.getElementById(location.hash.slice(1));
   if(n?.closest('[data-intro14]')){reveal(n);n.scrollIntoView()}

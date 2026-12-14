@@ -1,3 +1,5 @@
+import {labrumVisibility,levels as visibilityLevels} from './shoulder-visibility-data.js';
+import {diagnostic} from './diagnostic-pairs.js';
 import {review as foldCase, following} from './clinical-review.js';
 import {shoulderRoute} from './shoulder-quick.js';
 const $=s=>document.querySelector(s);
@@ -207,6 +209,12 @@ export function shoulderConsole(kind,c,cases,frame,extra={}){
  const sign=kind==='labrum'&&frame?.note?frame.note:c.sign||c.conclusion;
  const trap=c.trap||c.tip||c.visibility;
  const diff=specifics[kind+'/'+c.id]||groupAxis[kind+'/'+c.group]||axis[kind];
+ const ref=peer?.frames?.find(f=>f.mode==='mri')||peer?.frames?.[0];
+ const assessment=kind==='labrum'&&labrumVisibility[({'slap-curve':'slap2','slap-branch':'slap2','slap-detachment':'slap2','recess-pd':'recess'})[c.id]||c.id];
+ diagnostic(root,{title:peer?.title,axis:diff,method,
+  grade:assessment&&({limited:'Ограничено',conditional:'Условно',visible:'Обычно видно',variant:'Вариант'})[assessment.level],
+  limit:assessment?[visibilityLevels[assessment.level],assessment.sign,assessment.limit].filter(Boolean).join(' · '):extra.limit||trap,
+  frame:ref&&{...ref,zoom:kind==='labrum'&&peer.id==='recess-pd'?[.36,.41,1.35]:ref.zoom,file:ref.src||(kind==='labrum'?'labrum267/'+ref.file:ref.file),method:ref.mode==='mra'?'МР-артрография':ref.method}});
  brief.replaceChildren();
  if(method&&!empty&&method!=='МРТ')brief.append(create('small',method));
  if(empty)brief.append(create('strong',' Клинического кадра нет · учебный разбор'));

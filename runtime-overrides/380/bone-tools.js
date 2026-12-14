@@ -1,3 +1,5 @@
+import {gallery as comparisonFrames} from './comparison-frames.js';
+import {diagnostic,fromGallery} from './diagnostic-pairs.js';
 import {review as foldCase, following, revealReview} from './clinical-review.js';
 import {catalog} from './search252-catalog.js';
 // Store only atlas links. Never persist free text or patient data.
@@ -231,6 +233,12 @@ export function essentials(anchor) {
   if(related)document.body.classList.add('boneQuick');
   return group=>{
     const key=(group.module||page)+'/'+group.id;
+    const references=relatedSets.find(s=>s.includes(key))||[];
+    const reference=references.filter(k=>k!==key).map(k=>{
+      const [mod,id]=k.split('/');
+      return comparisonFrames['bone-'+mod]?.[id];
+    }).find(Boolean);
+    diagnostic(document,fromGallery(reference,cues[key]?.split('|')[1],group.limit||group.pitfall));
     related?.(group.id);
     panel.open=false;
     lead.replaceChildren();

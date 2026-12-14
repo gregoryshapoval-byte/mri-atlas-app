@@ -56,7 +56,7 @@ try {
   const clinical = page.locator('a[href="perianal-cases.html?case252=vo-high#cases"]:visible').first();
   assert(await clinical.count());
   await first.scrollIntoViewIfNeeded();
-  await first.evaluate(link => window.scrollBy(0, link.getBoundingClientRect().top - 70));
+  await first.evaluate(link => window.scrollBy({top:link.getBoundingClientRect().top - 70,behavior:'instant'}));
   const scroll = await page.evaluate(() => window.scrollY);
   await first.click();
   await page.locator('.trainingOverlay[data-variant="vo-high"]').first().waitFor();

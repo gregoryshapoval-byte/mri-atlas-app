@@ -337,6 +337,10 @@ if (fragment==='#ov-borderline') {
 } else if (fragment==='#real' || (!fragment && cases.has(params.get('ovcase')))) {
   target = $('#real');
 } else if (fragment==='#ov-guide' || ((!fragment || fragment==='#score') && Object.hasOwn(categoryCases,requestedCategory))) {
+  if(fragment==='#score'){
+    oldScheme.open=true;
+    document.querySelector('#categoryChoices [data-category="'+guideScore+'"]').click();
+  }
   target = $('#ov-guide');
 }
 if (target) {
