@@ -1,6 +1,6 @@
 # MRIAtlas 4.7 / 307
 
-[GE MR Breast · 4/12](review/breast-station.md) — выбор ROI и сравнение фаз. Следующий этап 5.
+[GE MR Breast · 5/12](review/breast-station.md) — практическое применение MSI, PEI и SER. Следующий этап 6.
 
 [МЖ · рабочая станция](review/breast-station.md). Учебный GE Volume Viewer с шестью вкладками, цветовые карты, практикум ROI, 11 клинических кадров. Дополнение к Б1 после выпуска 4.7. Очередь продолжается с Б3.
 

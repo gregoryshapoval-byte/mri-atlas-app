@@ -42,3 +42,10 @@ main:has(#map:not([hidden]),#dwi:not([hidden])) .geStart{display:none}
 #geCompare{font-variant-numeric:tabular-nums}
 #geCompare .row{margin:6px 0}
 #gePhases button{min-width:0}
+#geKinds{display:grid;grid-template-columns:repeat(3,1fr)}
+#geScale{font-variant-numeric:tabular-nums;margin:6px 0}
+#geScale i{display:block;height:8px;border-radius:4px;margin:4px 0}
+#geCaution{color:#ffdf92}
+#geWork svg{display:block;width:100%;max-width:430px;background:#050a10;fill:#edf4fa;font:11px system-ui}
+#geTiming{width:100%;margin-top:7px}
+#geQuick{width:100%;margin:6px 0;background:#98e3d6;color:#10212c;font-weight:650}

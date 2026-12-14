@@ -1,3 +1,4 @@
+import {kinetics} from './breast-station-ge-math.js';
 const el = id => document.getElementById('ge'+id);
 const tabs = ['MR Breast (MR General Review)','MR Breast Dynamic','Subtraction N-1','SER','MR Breast Functional Maps','Water/Fat/IP/OP'];
 const guides = [
@@ -16,7 +17,8 @@ const signals = [
  [748,750,743,751,767,743,788,769]
 ];
 const hints = ['После раннего пика сигнал снижается. Сравни с Б в том же узле.','Сигнал продолжает расти. Одна ROI не отражает неоднородность всего узла.','В центре усиления нет. Измерь стенку.','Сосуд даёт резкий пик. Проследи его ход и исключи из ROI.','Автомасштаб растягивает колебания. Даже на пике прирост всего около 5,3 %.'];
-const times=signals[0].map((_,i)=>55*i);
+const regular=signals[0].map((_,i)=>55*i);
+let times=regular;
 const bolus=10;
 const letters = 'АБВГД';
 let second,zoom,stale,mode,phase,zone,computed,green,rock,timer,step;
@@ -69,20 +71,73 @@ function compare(s,error){
  'Меняется только ранняя точка. Прирост '+(s[2]-s[0])+' → '+(s[3]-s[0])+', поздний остаётся '+(s[7]-s[0])+'. '+(zone===0?'Фаза 4 уже после пика.':zone===3?'Обе точки после пика сосуда.':'Обе точки на подъёме.'));
  el('Points').textContent=error||['Pre','In','Out'].map(k=>k+' '+num(k)+' · S '+s[num(k)-1]).join(' / ');
 }
-function metric(s,kind){
- const late=num('Out')-1;
- // Educational slope, uniform 55 s intervals. No vendor scaling.
- if(kind==='MSI')return Math.max(0,...s.slice(1,late+1).map((v,i)=>(v-s[i])/55));
- if(kind==='SER')return ratio(s,num('In')-1,late);
- const y=s.map(v=>Math.max(0,v-s[0]));
- return y.slice(1,late+1).reduce((a,v,i)=>a+(y[i]+v)*27.5,0);
+const cards={
+ MSI:['Максимальная скорость нарастания','Выбери ROI там, где сигнал растёт быстрее всего.','На ранних фазах исключи сосуд и смещение.','Быстрый подъём сам по себе не доказывает злокачественность.',6,'усл. ед./с'],
+ PEI:['Суммарное усиление','Оцени, насколько сильно и долго ткань усиливалась.','Сверь длительность серии и позднюю фазу.','Одинаковая площадь бывает у разных кривых. Вымывание по ней не определить.',60000,'усл. ед.·с'],
+ SER:['Отношение раннего прироста к позднему','При положительных приростах SER > 1 означает снижение между точками.','Сверь пик, позднюю фазу и всю кривую.','SER > 1 сам по себе не доказывает вымывание по критериям BI-RADS.',3,'без единиц']
+};
+let kind='SER';
+function measures(s){return kinetics(s,times,num('In')-1,num('Out')-1)}
+function metric(s,k){return measures(s)[k]}
+const tint=f=>'hsl('+(225-174*Math.min(1,Math.max(0,f)))+' 85% 48%)';
+const kinds=Object.keys(cards).map(k=>button('Kinds',k,()=>{kind=k;draw()}));
+const fmt=(v,k)=>v==null?'—':v.toFixed(k==='PEI'?0:2);
+function mapNotes(s,error){
+ el('Maps').hidden=mode!==3&&mode!==4;
+ if(el('Maps').hidden)return;
+ const [name,use,check,limit,max,unit]=cards[kind],m=measures(s);
+ kinds.forEach(b=>b.setAttribute('aria-pressed',b.textContent===kind));
+ el('Practical').innerHTML='<p><b>'+name+'</b> · '+use+'</p><p><b>Проверить</b> · '+check+'</p><p>'+limit+'</p>';
+ const val=m[kind],visible=computed&&!error;
+ el('Quick').hidden=visible;
+ el('Quick').textContent=error?'К выбору фаз':'Compute · '+['Pre','In','Out'].map(num).join('/');
+ const ramp=Array.from({length:7},(_,i)=>tint(i/6)).join(',');
+ el('Scale').innerHTML='<b>ROI '+letters[zone]+' · '+kind+' '+(visible?fmt(val,kind):'—')+'</b> · '+unit+
+   '<i style="background:linear-gradient(to right,'+ramp+')"></i>0 → '+max+' и выше · синий → жёлтый';
+ el('Caution').textContent=error||(!computed?'':
+   [val===null?m.issue:'',zone===4?'Слабое усиление фона. Отношение чувствительно к шуму.':'',
+    zone===3?'Сосуд. Не переноси кинетику на узел.':''].filter(Boolean).join(' '));
+ const j=m.segment,a=num('In')-1,b=num('Out')-1;
+ let note='';
+ if(visible&&val!==null){
+   if(kind==='MSI')note=j?'Самый крутой подъём между фазами '+j+' и '+(j+1)+'. ('+s[j]+' − '+s[j-1]+') / '+(times[j]-times[j-1])+' с = '+fmt(val,kind):'Восходящих отрезков нет.';
+   if(kind==='PEI')note='Площадь выше S₀ от 0 до '+times[b]+' с. Складываем площади трапеций над исходным уровнем, учитывая пересечения и длительность каждого интервала.';
+   if(kind==='SER')note='Фазы 1/'+(a+1)+'/'+(b+1)+'. ('+s[a]+' − '+s[0]+') / ('+s[b]+' − '+s[0]+') = '+fmt(val,kind);
+ }
+ el('Work').innerHTML=(visible?'<svg viewBox="0 0 200 116" role="img" aria-label="Кривая '+kind+'">'+graph(s,kind)+'</svg><p>'+note+'</p>':'')+
+   'Учебная шкала. Серый цвет означает отсутствие расчёта. При пропуске внутри интервала модель не строит карты. Алгоритм и шкалы конкретной версии GE могут отличаться.';
 }
-function graph(s){
+el('Quick').onclick=()=>{
+ if(el('Compute').disabled){
+   tabButtons[3].click();
+   el('Ranges').scrollIntoView({block:'center'});
+ }else el('Compute').click();
+};
+el('Work').onclick=e=>{
+ const point=e.target.closest('[data-point]');
+ if(point){phase=Number(point.dataset.point);draw()}
+};
+el('Timing').onclick=()=>{
+ const irregular=el('Timing').getAttribute('aria-pressed')!=='true';
+ el('Timing').setAttribute('aria-pressed',irregular);
+ times=irregular?[0,65,95,160,225,270,330,385]:regular;
+ changePoints({});
+};
+function graph(s,focus){
  const lo=Math.min(...s),hi=Math.max(lo+1,...s);
- const x=i=>39+i*21,y=v=>92-68*(v-lo)/(hi-lo);
- return '<path stroke="#60738a" fill="none" d="M39 17V92H190"/><text x="1" y="26">'+hi+'</text><text x="1" y="94">'+lo+'</text><text x="36" y="111">0</text><text x="119" y="111">385000 ms</text>'+
- '<polyline stroke="#afe7ff" stroke-width="2" fill="none" points="'+s.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>'+
- s.map((v,i)=>'<circle data-point="'+i+'" cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i===phase?5:3)+'" fill="'+(i===phase?'#ffc85e':mode===3&&[1,num('In'),num('Out')].includes(i+1)?'#56daba':'white')+'"/>').join('');
+ const tx=t=>39+147*t/times[times.length-1],x=i=>tx(times[i]),y=v=>92-68*(v-lo)/(hi-lo);
+ const m=measures(s),j=m.segment,chosen=[0,num('In')-1,num('Out')-1];
+ let highlight='';
+ if(focus==='PEI')highlight=m.polygons.map(points=>'<polygon fill="#28786d" points="'+points.map(([t,h])=>tx(t)+','+y(h+s[0])).join(' ')+'"/>').join('');
+ if(focus==='MSI'&&j)highlight='<path stroke="#ffb632" stroke-width="6" d="M'+x(j-1)+' '+y(s[j-1])+'L'+x(j)+' '+y(s[j])+'"/>';
+ return '<path stroke="#60738a" fill="none" d="M39 17V92H190"/><text x="1" y="26">'+hi+'</text><text x="1" y="94">'+lo+'</text><text x="36" y="111">0</text><text x="144" y="111">'+times[times.length-1]+' с</text>'+
+ highlight+'<polyline stroke="#afe7ff" stroke-width="2" fill="none" points="'+s.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>'+
+ s.map((v,i)=>{
+   const key=chosen.includes(i);
+   const color=focus?(focus==='SER'&&key?'#ffbf3e':'#c3d5e0'):i===phase?'#ffc85e':mode===3&&key?'#56daba':'white';
+   return '<circle data-point="'+i+'" cx="'+x(i)+'" cy="'+y(v)+'" r="'+(focus?key&&focus==='SER'?5:2:i===phase?5:3)+'" fill="'+color+'"/>'+
+     (focus==='SER'&&key?'<text x="'+x(i)+'" y="'+(y(v)-9)+'" text-anchor="middle">'+(i+1)+'</text>':'');
+ }).join('');
 }
 function anatomy(i,kind){
  const map=['MSI','SER','PEI'].includes(kind);
@@ -93,9 +148,9 @@ function anatomy(i,kind){
  return '<path d="'+shape+'" fill="#243242" stroke="#7990a0" stroke-width="2"/>'+
  signals.map((s,j)=>{
  const v=map?metric(s,kind):kind==='SUB'?s[i]-s[0]:s[i];
- const f=Math.min(1,Math.max(0,v/({MSI:6,SER:3,PEI:60000,SUB:200}[kind]||400)));
+ const f=Math.min(1,Math.max(0,v/(map?cards[kind][4]:kind==='SUB'?200:400)));
  const marked=mode===3&&!map&&green&&v>=num('Low')&&v<=num('High');
- const color=marked?'#19a968':v===null?'#202934':map||kind==='color'?'hsl('+(225-174*f)+' 85% 48%)':'hsl(0 0% '+(12+84*f)+'%)';
+ const color=marked?'#19a968':v===null?'#202934':map||kind==='color'?tint(f):'hsl(0 0% '+(12+84*f)+'%)';
  const [x,y]=coords[j];
  return '<g data-roi="'+j+'"><circle cx="'+x+'" cy="'+y+'" r="'+(j===zone?9:6)+'" fill="'+color+'" stroke="'+(j===zone?'#ffcd53':'#9eb1c6')+'" stroke-width="'+(j===zone?3:1)+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" stroke="black" stroke-width="2" paint-order="stroke">'+letters[j]+'</text></g>';
  }).join('');
@@ -112,7 +167,7 @@ function draw(){
  el('Green').setAttribute('aria-pressed',green);
  el('Green').textContent=green?'Скрыть диапазон':'Показать диапазон';
  el('Rock').setAttribute('aria-pressed',rock);
- el('Result').textContent=error||(computed?'SER '+(metric(s,'SER')?.toFixed(2)??'—')+' · PEI '+metric(s,'PEI')+' усл. ед. × с':'Выбери точки и нажми Compute.');
+ el('Result').textContent=error||(computed?'SER '+(metric(s,'SER')?.toFixed(2)??'—')+' · PEI '+fmt(metric(s,'PEI'),'PEI')+' · MSI '+fmt(metric(s,'MSI'),'MSI'):'Выбери точки и нажми Compute.');
  if(green&&num('Low')>num('High'))el('Result').textContent+=' Границы маски перепутаны.';
  const pane=(title,svg)=>({title,svg});
  const mapped=k=>pane('Axial '+k+(computed?' · '+(metric(s,k)?.toFixed(k==='PEI'?0:2)??'—'):''),anatomy(phase,k));
@@ -146,12 +201,16 @@ function draw(){
    if(zoom>=0&&zoom!==i)return;
    const b=button('Panes',title,e=>{
      const hit=e.target.closest('[data-roi],[data-point]');
+     const mapName=title.split(' ')[1];
+     if(Object.hasOwn(cards,mapName))kind=mapName;
      if(hit){
        stop();
        if(hit.hasAttribute('data-roi'))el('Zone').selectedIndex=zone=Number(hit.dataset.roi);
        else phase=Number(hit.dataset.point);
-     }else if(second){second=false;zoom=-1}
-     else zoom=zoom===i?-1:i;
+     }else if(second){second=false;zoom=-1;kind='MSI'}
+     else {
+       zoom=zoom===i?-1:i;
+     }
      draw();
    });
    b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 200 116" aria-hidden="true">'+svg+'</svg>');
@@ -159,18 +218,19 @@ function draw(){
    b.dataset.frame=i;
  });
  if(active)grid.firstChild.focus({preventScroll:true});
+ mapNotes(s,error);
  el('Compare').hidden=mode!==3;
  if(mode===3)compare(s,error);
  el('Readout').textContent='ROI '+letters[zone]+' · rank '+n+'/8 · '+(phase?'Ph '+phase+'/7':'до болюса')+
  ' · '+times[phase]*1000+' мс ('+times[phase]+' с от старта) · '+Math.abs(times[phase]-bolus)+(phase?' с после начала введения':' с до введения')+' · S '+s[phase]+' · Δ '+((s[phase]/s[0]-1)*100).toFixed(1)+' %'+(mode===2?' · SUB '+(s[phase]-s[0]):'');
  if(study){
-   el('Readout').textContent='Левая МЖ · '+slice+' · фаза '+n+'/8 · '+phase*55+' с от старта серии';
+   el('Readout').textContent='Левая МЖ · '+slice+' · фаза '+n+'/8 · '+times[phase]+' с от старта серии';
    el('Guide').innerHTML=steps[mode]+'<p>Проверь метку L, срез, время от введения, подавление жира и совпадение контуров. Название вкладки задаёт раскладку. Серию определяй по подписи окна.</p>';
    if(training)el('Guide').insertAdjacentHTML('beforeend','<details><summary>Что изменилось на исходниках?</summary>'+studyAnswer()+'</details>');
    return;
  }
  if(mode===3)el('Readout').textContent+=' · '+(green?'Зелёный диапазон MR Units включён. ':'')+'Жёлтая — просмотр, бирюзовые — точки SER.';
- el('Guide').innerHTML='<b>'+tabs[mode]+'</b><p>'+guides[mode]+'</p><p>'+hints[zone]+'</p>';
+ el('Guide').innerHTML='<b>'+tabs[mode]+'</b><p>'+guides[mode]+'</p>'+(mode===3?'':'<p>'+hints[zone]+'</p>');
 }
 function stop(){
  clearInterval(timer);
@@ -187,6 +247,7 @@ function play(){
 }
 function reset(){
  stop();
+ times=regular;kind='SER';el('Timing').setAttribute('aria-pressed',false);el('Explain').open=false;el('Compare').querySelector('details').open=false;
  task=2;brief();second=stale=false;zoom=-1;mode=3;phase=4;zone=0;step=1;rock=green=computed=false;
  el('Zone').selectedIndex=0;
  el('Speed').value=3;
@@ -197,7 +258,7 @@ function reset(){
 el('Zone').onchange=e=>{zone=e.target.selectedIndex;draw()};
 el('Compute').onclick=()=>{computed=true;second=stale=false;zoom=-1;draw()};
 el('First').onclick=()=>{second=false;zoom=-1;draw()};
-el('Second').onclick=()=>{second=true;zoom=-1;draw()};
+el('Second').onclick=()=>{kind='MSI';second=true;zoom=-1;draw()};
 el('Green').onclick=()=>{green=!green;draw()};
 el('Play').onclick=()=>timer?stop():play();
 el('Rock').onclick=()=>{rock=!rock;draw()};
