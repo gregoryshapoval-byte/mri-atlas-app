@@ -33,6 +33,7 @@ async function prepare(f,title,allowed){
  const W=img.naturalWidth,H=img.naturalHeight;
  const label=String(f.label||f.caption||'').replace(/^([A-ZА-Я]) · /,'панель $1 · ');
  const out={src,title:[title,f.method,label].filter(Boolean).join(' · '),ratio:W/H,box:[.5,.5,1,1],matrix:[1,0,0,1],x:0,y:0,z:1};
+ if(f.marks)out.marks=f.marks;
  if(Array.isArray(f.zoom)&&f.zoom.length===3&&f.zoom.every(Number.isFinite)&&
     f.zoom.slice(0,2).every(v=>v>=0&&v<=1))out.focus=f.zoom;
  if(f.ratio&&f.matrix)return {...out,ratio:f.ratio,box:f.box,matrix:f.matrix};

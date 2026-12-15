@@ -10,7 +10,7 @@ const origin = 'https://appassets.androidplatform.net';
 const web = origin + '/assets/';
 const types = {
  '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
- '.json': 'application/json', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+ '.json': 'application/json', '.gif': 'image/gif', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
  '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml',
 };
 const browser = await chromium.launch({
@@ -79,7 +79,7 @@ async function checkFrame(frame) {
 }
 
 let cases = 0;
-let mriFrames = 0;
+let imageFrames = 0;
 for (const module of ['ankle-ligaments', 'ankle-tendons', 'talar-olt', 'ankle-impingement', 'heel-pain']) {
  await page.setViewportSize({width: module === 'ankle-ligaments' ? 320 : 393, height: 800});
  await open(module + '.html');
@@ -110,7 +110,7 @@ for (const module of ['ankle-ligaments', 'ankle-tendons', 'talar-olt', 'ankle-im
     if (count) assert.ok((await scheme.boundingBox()).y > (await shots.last().boundingBox()).y);
    }
    cases++;
-   mriFrames += count;
+   imageFrames += count;
   }
  }
 }
@@ -147,4 +147,4 @@ assert.match(await page.locator('.searchResults').innerText(), /Передняя
 
 assert.deepEqual(errors, []);
 await browser.close();
-console.log(cases + ' ankle cases and ' + mriFrames + ' MRI frames verified');
+console.log(cases + ' ankle cases and ' + imageFrames + ' image frames verified');

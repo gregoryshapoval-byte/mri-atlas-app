@@ -14,6 +14,7 @@ export const levels = {
  tib:[20,9483,'Задняя большеберцовая · сухожилие'],ant:[15,9482,'Передняя большеберцовая · сухожилие'],flex:[20,9485,'Длинный сгибатель большого пальца'],digits:[20,9486,'Длинный сгибатель пальцев'],ext:[15,9493,'Длинный разгибатель большого пальца'],ed:[15,9481,'Длинный разгибатель пальцев'],
  upper:[23,2357,'Верхний удерживатель малоберцовых сухожилий'],lower:[28,2358,'Нижний удерживатель малоберцовых сухожилий'],tunnel:[22,2355,'Удерживатель сгибателей'],up:[8,2354,'Верхний удерживатель разгибателей'],down:[22,2356,'Нижний удерживатель разгибателей'],
  soleus:[5,2305,'Камбаловидная мышца'],hallux:[36,2314,'Мышца, отводящая большой палец'],little:[39,2321,'Мышца, отводящая мизинец'],
+ superficial:[13,7456,'Промежуточный тыльный кожный нерв'],
  nerve:[16,7461,'Большеберцовый нерв'],med:[23,7469,'Медиальный подошвенный нерв'],lat:[23,7472,'Латеральный подошвенный нерв'],sural:[12,7465,'Икроножный нерв'],fib:[12,7458,'Глубокий малоберцовый нерв'],
  midFacet:[66,1365,'Средняя фасетка пяточной кости'],rearFacet:[62,1740,'Подтаранный сустав'],
  navBone:[108,1370,'Ладьевидная кость'],
@@ -43,6 +44,10 @@ const cases={
  g19:['fascia'],'hp-fascia':['fascia'],'hp-haglund':['bursa'],'hp-stress':['heel'],g20:['med']
 };
 export function normalKey(page,id,i=0){
+ if(page==='ankle-impingement'){
+  const level={stieda:'post',tibial:'nerve',medial:'med',lateral:'lat',baxter:'little',common:'fib','deep-fib':'fib','super-fib':'superficial',sural:'sural',arthritis:'anterior',tgct:'dome',bodies:'sub',mass:'fascia',g13:i?'spring':'sinus'};
+  if(level[id])return level[id];
+ }
  if(page==='talar-olt'){
   const keys={g1:'head',r2cd:'axBlock',r2e:'sagBlock',r2f:'sagBlock',ossicle:'post',navicular:'navBone',
    reactive:'heel',stress:'heel',ankleOA:'sagBlock',bridge:'midFacet',subOA:'rearFacet',anteriorBridge:'navBone',

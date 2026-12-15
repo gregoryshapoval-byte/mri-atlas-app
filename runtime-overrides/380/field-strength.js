@@ -81,6 +81,7 @@ const groups={
 };
 // Use the current case key only. Suggested B titles and answer text never affect A.
 function resolve(page,id){
+ if(page==='ankle-impingement'&&/^(tibial|medial|lateral|baxter|common|deep-fib|super-fib|sural)$/.test(id))return 'nerve';
  if(page==='knee-navigator'){
   if(/^meniscus-ramp/.test(id))return 'ramp';
   if(/^meniscus-zip/.test(id))return 'zip';

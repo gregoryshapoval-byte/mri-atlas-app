@@ -1,9 +1,11 @@
+import {installFields} from './ankle-fields.js';
 import {levels,normalURL} from './ankle-guide.js';
 const params=new URLSearchParams(location.search);
 const origin={};
 for(const name of ['ankleModule','ankleCase','shot'])if(params.has(name))origin[name]=params.get(name);
-const groupNames={atfl:'Связки · оба прикрепления',ach:'Сухожилия',upper:'Удерживатели',soleus:'Мышцы',nerve:'Нервы',midFacet:'Кости и фасция',anterior:'Завороты и сумки · проекции'};
+const groupNames={atfl:'Связки · оба прикрепления',ach:'Сухожилия',upper:'Удерживатели',soleus:'Мышцы',superficial:'Нервы',midFacet:'Кости и фасция',anterior:'Завороты и сумки · проекции'};
 export function footAtlas(labels){
+ installFields(labels);
  labels.footModes=labels.masksInPoints=true;
  for(const slice of Object.values(labels.slices)){
   slice.points=slice.points.filter(p=>!(p.structure===277&&p.x<0));
@@ -31,7 +33,7 @@ export function footAtlas(labels){
   }
  }
  const hint=document.createElement('p');
- hint.textContent='На 1,5 Т прослеживайте пучок на соседних срезах в двух плоскостях. Точка отмечает ориентир. Границы энтезиса не сегментированы. ≈ обозначает ожидаемую проекцию.';
+ hint.textContent='На 1,5 Т прослеживайте пучок на соседних срезах в двух плоскостях. Точка отмечает ориентир. Пунктир у нерва — область поиска, не граница ствола. Границы энтезиса не сегментированы. ≈ обозначает ожидаемую проекцию.';
  guide.append(hint);
  const ref=document.createElement('a');ref.href='https://pmc.ncbi.nlm.nih.gov/articles/PMC6319113/';ref.textContent='Анатомия связок · обзор МРТ';guide.append(ref);
  document.querySelector('#viewers').before(guide);

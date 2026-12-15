@@ -9,7 +9,7 @@ const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
 const allowed=src=>{
  try{
   const url=new URL(src,location.href);
-  return url.origin===location.origin&&url.pathname.startsWith(new URL('.',location.href).pathname)&&/\.(jpe?g|png|webp|avif)$/i.test(url.pathname);
+  return url.origin===location.origin&&url.pathname.startsWith(new URL('.',location.href).pathname)&&(/\.(jpe?g|png|webp|avif)$/i.test(url.pathname)||url.pathname.endsWith('/ankle-console/lav1.gif'));
  }catch{return false}
 };
 let pair=[];
@@ -82,8 +82,10 @@ function capture(im,stage){
  // Only retain local geometry belonging to this exact captured frame. Transform
  // both crop and landmarks from the same screen coordinates, without SVG markup.
  const marks=[];
- if(im instanceof SVGImageElement&&im.ownerSVGElement.matches('.nerveWindow svg,svg#reference')){
-  for(const node of im.ownerSVGElement.querySelectorAll('polygon,polyline')){
+ const sourceOverlay=im instanceof SVGImageElement&&im.ownerSVGElement.matches('.nerveWindow svg,svg#reference')?
+  im.ownerSVGElement:im.closest('.a274-frame')?.querySelector('.jointField');
+ if(sourceOverlay&&getComputedStyle(sourceOverlay).display!=='none'){
+  for(const node of sourceOverlay.querySelectorAll('polygon,polyline')){
    const matrix=node.getScreenCTM(),color=node.getAttribute('stroke');
    if(!matrix||!/^#[0-9a-f]{6}$/i.test(color))continue;
    const pts=Array.from(node.points,p=>p.matrixTransform(matrix)).map(p=>[(p.x-l)/W,(p.y-t)/H]);
@@ -270,7 +272,7 @@ function mount(stage){
  const take=()=>{
   const im=active(),frame=im&&capture(im,im.closest('.bWindow')||stage);
   if(!frame){select.textContent='Дождитесь загрузки';return}
-  frame.cue=frame.marks.length?'Область поиска на срезе нормы. Ход нерва показан условно.':frameCue(stage);
+  frame.cue=im.closest('.a274-frame')?frameCue(stage):frame.marks.length?'Область поиска на срезе нормы. Ход нерва показан условно.':frameCue(stage);
   return frame;
  };
  const single=button('На весь экран',()=>{const f=take();if(f)compare([f])});

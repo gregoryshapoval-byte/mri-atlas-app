@@ -63,3 +63,9 @@ main .a274-chooser select{
  background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%;
  background-size:5px 5px;background-repeat:no-repeat
 }
+.jointField{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.jointCaption{font-size:13px;line-height:1.28;color:#b8e4ed;padding:3px 0 6px;min-height:2.56em}
+.a274-case .jointJump,.a274-case .jointToggle{min-height:44px;width:100%;margin:3px 0}
+.jointCaption:has(.jointJump){display:grid;grid-template-columns:1fr 90px;align-items:center;gap:6px;min-height:3.84em}
+.a274-case .jointJump{padding:4px;font-size:13px;color:#8fefd8!important;border-color:#488f88!important}
+.a274-source a{display:block;overflow-wrap:anywhere}
