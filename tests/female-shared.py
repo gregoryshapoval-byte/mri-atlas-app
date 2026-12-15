@@ -7,7 +7,7 @@ with h['serve']() as url,h['sync_playwright']() as pw:
  errors=[];p.on('pageerror',lambda e: errors.append(str(e)))
  p.goto(url+'region.html?area=pelvis')
  p.locator('#cards nav a[href*="female-pelvis"]').first.click()
- assert p.locator('.pelvicStart a').first.wait_for() is None
+ assert p.locator('.pelvicStart .qGrid button').first.wait_for() is None
  p.goto(url+'female-pelvis-clinical.html?vagcase=skene#cysts');p.wait_for_selector('[data-fc="vag-skene"]')
  assert not p.locator('#previousStudies').evaluate('e=>e.open')
  assert 'caseMyoma' in p.locator('main nav a[href*="fibroids"]').first.get_attribute('href')

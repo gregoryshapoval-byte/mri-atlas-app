@@ -18,7 +18,7 @@ with helpers['serve']() as url,helpers['sync_playwright']() as pw:
   a=p.locator('.areaMatches a').first
   assert target in a.get_attribute('href'),(text,a.get_attribute('href'))
   return a
- go('region.html?area=male-pelvis');p.wait_for_selector('.pelvicStart a')
+ go('region.html?area=male-pelvis');p.wait_for_selector('.pelvicStart .qGrid button')
  for name,dest in [('PI-RADS','esur-pz3'),('Паркс','aly-1'),('наружное отверстие','aly-1'),('VI-RADS','vi3'),('VI-RADS 4','vi4'),('PI-RADS 4','esur-pz4'),('изменение стенки','underfill'),('рак прямой кишки','t3b-depth'),('изменение ложа','anatomy-15'),('копчиковый ход','tract')]:
   search(name,dest)
  search('ограничение диффузии','finding=restriction').click()
@@ -27,11 +27,12 @@ with helpers['serve']() as url,helpers['sync_playwright']() as pw:
  p.fill('#query','zzzzzzzz');p.locator('#results button').first.click()
  assert not p.input_value('#query')
  print('search and navigator')
- go('region.html?area=male-pelvis');p.fill('#moduleSearch','');p.locator('.pelvicStart a').first.click();card('esur-pz3')
+ go('region.html?area=male-pelvis');p.fill('#moduleSearch','');p.locator('.pelvicStart .qGrid button').first.click();p.locator('.qSheet a[href*="case338=esur-pz3"]').first.click();card('esur-pz3')
  p.click('.primary4-paging button:last-child')
  src=p.get_attribute('.primary4-viewport img','src');assert 'frame=1' in p.url
  tab(2);p.locator('.pcBody a').first.click();card('esur-pz4')
  p.go_back(wait_until='domcontentloaded');card('esur-pz3');assert p.get_attribute('.primary4-viewport img','src')==src
+ if not p.locator(".primary4-jumps a").first.is_visible():p.locator("button.review13:visible").first.click()
  p.locator('.primary4-jumps a').first.click()
  a=p.locator('a[href*="case338=esur-pz3"]').first
  assert 'frame=1' in a.get_attribute('href')
@@ -49,6 +50,7 @@ with helpers['serve']() as url,helpers['sync_playwright']() as pw:
   assert 'pelvisOrigin='+sex in p.url
   p.go_back(wait_until='domcontentloaded');card('vi3')
   assert 'frame=1' in p.url
+  if not p.locator(".u9normal a").first.is_visible():p.locator("button.review13:visible").first.click()
   p.locator('.u9normal a').first.click()
   a=p.locator('a[href*="urinaryCase=vi3"]').first
   assert 'pelvisOrigin='+sex in a.get_attribute('href') and 'frame=1' in a.get_attribute('href')

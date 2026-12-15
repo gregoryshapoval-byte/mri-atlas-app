@@ -8,9 +8,15 @@ with h['serve']() as url,h['sync_playwright']() as pw:
   p=b.new_page(viewport=dict(width=width,height=height));p.set_default_timeout(9000)
   errors=[];p.on('pageerror',lambda e: errors.append(str(e)))
   menu=url+'region.html?area=female-pelvis'
-  p.goto(menu);p.wait_for_selector('.pelvicStart a')
-  paths=p.locator('.pelvicStart a').evaluate_all('(as)=>as.map(a=>a.href)')
-  assert len(paths)==6
+  p.goto(menu)
+  tiles=p.locator('.pelvicStart .qGrid button')
+  tiles.first.wait_for()
+  assert tiles.count()==12
+  paths=[]
+  for slot,target in [(1,'caseAdeno=diffuse'),(0,'caseMyoma=typical'),(4,'ovcase=endo'),(9,'endocase=esur-rectum'),(3,'ucase281=cc-6'),(11,'postCase=cuff-recurrence')]:
+   tiles.nth(slot).click()
+   paths.append(p.locator(f'.qSheet a[href*="{target}&"]').first.evaluate('a=>a.href'))
+   p.locator('.qSheet [aria-label="Закрыть"]').click()
   for term,part in [('узел миометрия','caseMyoma=typical'),('аденомиома','adenomyoma'),('высокий сигнал на T1','ovcase=endo'),('изменение параметрия','cc-6'),('рак шейки матки','cc-6'),('киста скина','skene'),('пролапс','floorCase'),('вульва','bartholin'),('рецидив в культе','cuff-recurrence')]:
    p.fill('#moduleSearch',term);u=p.locator('.areaMatches a').first.get_attribute('href')
    assert part in u,(term,u)
@@ -22,7 +28,7 @@ with h['serve']() as url,h['sync_playwright']() as pw:
    if not visible or y>=height:errors.append((id,top,y,visible))
    src=panel.evaluate("e=>e.nextElementSibling.querySelector('img').src")
    for i in [0,1,2]:
-    panel.locator('nav button').nth(i).click()
+    panel.locator('nav button').nth(i+1).click()
     if not i:panel.locator('a').first.wait_for()
     else:assert panel.locator('textarea').input_value()
     panel.locator('button').first.click()
@@ -31,6 +37,9 @@ with h['serve']() as url,h['sync_playwright']() as pw:
   p.locator('[data-filter="myometrium"]').evaluate('e=>e.click()')
   p.fill('#query','аденомиоз');p.wait_for_selector('#results article')
   p.locator('#results article a').filter(has_text='Открыть случай').first.click()
+  p.wait_for_selector("#returnNavigator14",state="attached")
+  p.wait_for_selector("button.intro14")
+  if p.locator("#returnNavigator14[data-intro14]").count():p.locator("button.intro14").first.click()
   p.locator('#returnNavigator14').click();p.wait_for_selector('#results article')
   assert p.input_value('#query')==''
   assert p.locator('[data-filter="myometrium"]').get_attribute('aria-pressed')=='true'
