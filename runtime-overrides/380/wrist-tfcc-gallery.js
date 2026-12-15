@@ -1,4 +1,6 @@
 import {tfccMethod,tfccCrop,tfccFocus} from './wrist-tfcc-injuries.js';
+// A direct preview takes precedence once. Later visits inside this viewer use the saved selection.
+let preview=new URLSearchParams(location.search).get('quickPhoto');
 const ns='http://www.w3.org/2000/svg';
 const el=(tag,text)=>{const v=document.createElement(tag);if(text)v.textContent=text;return v};
 export function mountTfccGallery(host,articles,photoIds,caseId,scope,legacy=false) {
@@ -16,6 +18,10 @@ export function mountTfccGallery(host,articles,photoIds,caseId,scope,legacy=fals
  host.append(selector,bar,status,empty,...items.map(x=>x.card),hint);
  const key='tfccStage4:'+caseId;
  let choice;try{choice=JSON.parse(sessionStorage.getItem(key)||'null')}catch{}
+ if(preview&&location.hash==='#'+caseId&&items.some(x=>x.id===preview)){
+  choice={id:preview,mode:items.find(x=>x.id===preview).kind==='native'?'native':'all'};
+  preview=null;
+ }
  let mode=legacy?'all':modes.some(x=>x[0]===choice?.mode)?choice.mode:'native';selector.value=mode;
  let current=choice?.id||'',full=!!choice?.full;
  const allowed=()=>items.filter(x=>mode==='all'||(x.kind==='native'&&(mode!=='1.5'||x.field===1.5)));

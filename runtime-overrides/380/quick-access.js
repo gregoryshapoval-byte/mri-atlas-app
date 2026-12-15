@@ -48,6 +48,8 @@ function styles(){
  .qSheet .qHead strong{font-size:16px;overflow-wrap:anywhere}
  .qSheet .qHead button{flex:none;width:44px;font-size:22px}
  .qSheet .qBody{padding:10px;display:grid;gap:8px}
+ .qSheet .qTool{display:flex;align-items:center;justify-content:space-between;min-height:44px;background:#1a3b46;border:1px solid #447782;border-radius:10px;padding-inline:12px;color:#a6f1e4;font-weight:600;text-decoration:none}
+ .qSheet .qTool::after{content:"→"}
  .qSheet .qRow{display:flex;align-items:center;gap:4px;min-width:0;border:1px solid #2c4658;border-radius:12px;background:#142835;padding:4px}
  .qSheet .qRow a{display:flex;flex:1;align-items:center;gap:9px;min-width:0;padding:0;background:none;color:#eef6fa;text-decoration:none;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
  .qSheet .qRow.qNormal{border-color:#326b69;background:#102e34}
@@ -176,22 +178,33 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,default
    try{history.replaceState(next,'')}catch{}
   }
  }
+ function knownTarget(state){
+  const group=groups.get(state?.key);
+  return !!(group&&state.url&&(group.action?.url===state.url||group.rows.some(row=>row.url===state.url)));
+ }
  function restore(){
   let state=history.state?.[positionKey];
   if(!state)try{
    const candidate=JSON.parse(sessionStorage.getItem(positionKey));
-   if(candidate&&document.referrer&&photos.has(candidate.url)&&
+   if(document.referrer&&knownTarget(candidate)&&
       new URL(document.referrer).pathname===new URL(candidate.url,location.href).pathname)state=candidate;
   }catch{}
   forget();
-  if(!prefs.closed&&groups.get(state?.key)?.rows.some(row=>row.url===state.url)){
+  if(!prefs.closed&&knownTarget(state)){
    cards(state.key,state.top,state.url);
   }
  }
  function cards(key,top=0,last){
   const group=groups.get(key),body=sheet(group.head);
+  if(group.action){
+   const {title,url}=group.action;
+   const link=el('a',title,'qTool');
+   link.href=url;
+   link.onclick=e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey)remember(key,url)};
+   body.append(link);
+  }
   if(group.note)body.append(el('div',group.note,'qNote'));
-  for(const {title:label,caption,url,file,crop,normal} of group.rows){
+  for(const {title:label,caption,url,file,crop,normal,flipY} of group.rows){
    const row=el('div','','qRow'),link=el('a'),photo=el('span','','qPhoto'),img=el('img'),desc=el('span',label);
    if(normal)row.classList.add('qNormal');
    if(last===url)row.classList.add('qLast');
@@ -201,6 +214,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,default
     const [w,h,x,y]=crop;
     img.style.cssText='width:'+100*w+'%;height:'+100*h+'%;left:'+(-100*x)+'%;top:'+(-100*y)+'%';
    }
+   if(flipY)photo.style.transform="scaleY(-1)";
    photo.append(img);desc.append(el('small',caption));link.append(photo,desc);
    const pinned=prefs.order.slice(0,prefs.size).includes(url);
    const pin=btn('',()=>chooseSlot(url,key));pin.append(icon(pinIcon));

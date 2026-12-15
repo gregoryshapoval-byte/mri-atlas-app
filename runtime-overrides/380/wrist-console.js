@@ -93,6 +93,7 @@ const style=`
  .wWork .wBrief~.patternView{display:flow-root;width:56%;box-sizing:border-box}
  .wWork .wBrief~.patternView .tfcc-gallery{padding:0!important}
  .wWork .wBrief~.patternView .tfcc-gallery select{min-height:32px;height:32px}
+ .wWork .tfcc-gallery article .wrist-photo-button{order:-1}
  
  .wWork .wBrief{float:left;width:43%;margin-right:1%}
  .wWork .wBrief+.panel,.wWork .wBrief+.patternView{display:flow-root;width:56%;box-sizing:border-box}
