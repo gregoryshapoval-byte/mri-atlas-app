@@ -29,7 +29,7 @@ try{
  assert.equal(await page.locator('#case306').inputValue(),'met-2-series');
  assert.match(await page.locator('.tumorFrameNav span').innerText(),/1 \/ 6/);
  await page.locator('.tumorCaseTools button').filter({hasText:'Схема'}).click();
- const posterior=page.locator('.tumorCaseStudy img[src$="met-posterior.svg"]');
+ const posterior=page.locator('.tumorCaseTools details[open] img[src$="met-posterior.svg"]');
  await posterior.waitFor({state:'visible'});
  await posterior.evaluate(img=>img.decode());
  assert.ok(await posterior.evaluate(img=>img.naturalWidth>0));

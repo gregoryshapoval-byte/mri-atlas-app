@@ -8,6 +8,19 @@ try{
   const context=await browser.newContext({viewport}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await context.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin!==origin)return route.abort();const f=path.resolve(root,'.'+decodeURIComponent(u.pathname).replace(/^\/assets/,''));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)){errors.push('Missing '+u.pathname);return route.fulfill({status:404,body:''});}await route.fulfill({status:200,contentType:mime[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)});});
   await page.goto(origin+'/assets/endometrial-cancer.html?ucase281=ec-4');
+  const expand = async selector => {
+   const collapsed=page.locator(selector+'[aria-expanded=false]:visible');
+   if(await collapsed.count())await collapsed.click();
+  };
+  const choices=async()=>{
+   await page.locator('.intro14:visible').waitFor();
+   await expand('.intro14');
+  };
+  const review=()=>expand('.review13');
+  const selectElbow=async (control,value)=>{
+   await choices();
+   await control.selectOption(value);
+  };
   const endometrialCase = page.locator('#u281-ec-4');
   await endometrialCase.waitFor();
   assert.equal(await page.locator('#ec-case-select').inputValue(),'ec-4');
@@ -25,9 +38,11 @@ try{
   await page.locator('#ec-zoom[open]').waitFor();
   await page.locator('#ec-zoom-image').evaluate(img=>img.decode());
   await page.locator('#ec-close').click();
+  await endometrialCase.locator('.review13').click();
   await endometrialCase.locator('.ec-worked summary').click();
   assert.match(await endometrialCase.locator('.ec-worked textarea').inputValue(),/9 мм.*13 мм/s);
   assert(await endometrialCase.locator('.ec-scheme svg').isVisible());
+  await choices();
   await page.locator('#ec-case-query').fill('zzzz');
   await page.locator('#ec-case-select:disabled').waitFor();
   await page.locator('#ec-case-reset').click();
@@ -72,9 +87,11 @@ try{
   await page.locator('.searchCard252 a').first().click();
   await page.waitForURL('**/perianal-cases.html?case252=maps-26#cases');
   assert.equal(await page.locator('#caseSelect').inputValue(),'maps-26');
+  await choices();
   await page.locator('#caseSearch').fill('подковообразный свищ');
   assert.equal(await page.locator('#caseSelect').inputValue(),'maps-26');
   assert.match(await page.locator('#realCase .perianalScanHint').innerText(),/соединение обеих сторон кпереди/);
+  await review();
   await page.getByRole('link',{name:'Условный пример описания и заключения →'}).click();
   await page.waitForURL('**/perianal-cases.html?example=anteriorHorseshoe#report');
   assert.match(await page.locator('#reportImpression').innerText(),/подковообразным распространением/);
@@ -129,7 +146,7 @@ try{
   ]) {
    await followupChoice.selectOption(id);
    const stages = followup.locator('.fistulaComparisonStages');
-   assert.equal(await stages.locator('section').count(),2);
+   assert.equal(await stages.locator(':scope > section').count(),2);
    assert.match(await followup.innerText(),pattern);
    const photos = stages.locator('.casePanelGallery img');
    assert.equal(await photos.count(),count);
@@ -345,12 +362,13 @@ try{
    try { await image.decode(); } catch { throw new Error('Cannot decode '+image.src); }
   })));
   for (const [pattern, photos, diagrams] of [['normal',2,1],['lateral',1,1],['lateral-partial',2,1],['lcl',3,2]]) {
-   await elbowCase.selectOption(pattern);
+   await selectElbow(elbowCase,pattern);
    assert.equal(await elbowCase.inputValue(),pattern);
    assert.equal(await elbowGallery.locator('img').count(),photos);
    await decodeElbowPhotos();
    assert.equal(await elbowFigure.locator('svg').count(),diagrams);
    assert(await elbowGallery.evaluate(gallery=>Boolean(gallery.compareDocumentPosition(document.querySelector('#patternFigure')) & Node.DOCUMENT_POSITION_FOLLOWING)));
+   await review();
    assert(await page.getByRole('heading',{name:'На рутинной 1,5 Т'}).isVisible());
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   }
@@ -360,42 +378,48 @@ try{
   await elbowZoom.getByRole('button',{name:'Закрыть'}).click();
   await elbowFigure.getByRole('button',{name:'Увеличить схему'}).last().click();
   await page.locator('#zoom[open] #closeZoom').click();
+  await review();
   await page.getByRole('button',{name:'К выбору примера ↑'}).click();
   assert(await elbowGroup.evaluate(select=>document.activeElement===select));
-  await elbowGroup.selectOption('elbow-medial');
+  await selectElbow(elbowGroup,'elbow-medial');
   assert.equal(await elbowCase.inputValue(),'medial-normal');
   assert.equal(await elbowCase.locator('option[value="lateral"]').count(),0);
   for (const [pattern, diagrams] of [['medial-normal',1],['medial',1],['medial-partial',1],['ucl-partial',2]]) {
-   await elbowCase.selectOption(pattern);
+   await selectElbow(elbowCase,pattern);
    assert.equal(await elbowCase.inputValue(),pattern);
    assert.equal(await elbowGallery.locator('img').count(),2);
    await decodeElbowPhotos();
    assert.equal(await elbowFigure.locator('svg').count(),diagrams);
    assert.doesNotMatch(await elbowFigure.innerText(),/\b(?:UCL|LUCL|RCL|PLRI)\b/);
+   await review();
    assert(await page.getByRole('heading',{name:'На рутинной 1,5 Т'}).isVisible());
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   }
-  await elbowCase.selectOption('medial-normal');
+  await selectElbow(elbowCase,'medial-normal');
+  await review();
+  await choices();
   await page.getByRole('link',{name:/Открыть серию нормы на уровне медиального/}).click();
   await page.getByText('Кадр 18 / 32',{exact:true}).waitFor();
   await page.getByRole('link',{name:'Вернуться к клиническому примеру'}).click();
   assert.equal(await elbowCase.inputValue(),'medial-normal');
   assert.equal(await elbowGroup.inputValue(),'elbow-medial');
-  await elbowGroup.selectOption('elbow-posterior');
-  await elbowCase.selectOption('triceps-partial');
+  await selectElbow(elbowGroup,'elbow-posterior');
+  await selectElbow(elbowCase,'triceps-partial');
   const elbowHint = page.locator('.patternView .scan-hint');
   await elbowHint.getByText('Что искать на 1,5 Т',{exact:true}).waitFor();
   assert.match(await elbowHint.innerText(),/поверхностный и глубокий слои/);
-  assert(await elbowHint.evaluate(hint=>hint.parentElement.previousElementSibling.classList.contains('elbow-lateral-photo')));
-  await elbowGroup.selectOption('elbow-other');
-  await elbowCase.selectOption('valgus');
+  assert(await elbowHint.evaluate(hint=>hint.parentElement.matches('.elbow-lateral-photo + figcaption, .elbow-lateral-photo + atlas-ab + figcaption')));
+  await selectElbow(elbowGroup,'elbow-other');
+  await selectElbow(elbowCase,'valgus');
   assert.equal(await elbowJumps.getByRole('button',{name:'Снимки'}).count(),0);
   assert.match(await elbowHint.innerText(),/заднемедиальный хрящ/);
-  await elbowGroup.selectOption('elbow-posterior');
-  await elbowCase.selectOption('triceps-partial');
+  await selectElbow(elbowGroup,'elbow-posterior');
+  await selectElbow(elbowCase,'triceps-partial');
   assert.equal(await elbowGallery.locator('img').count(),1);
   await decodeElbowPhotos();
   assert(await elbowFigure.locator('svg').isVisible());
+  await choices();
+  await review();
   await elbowJumps.getByRole('button',{name:'Схема'}).click();
   assert(await elbowFigure.evaluate(figure=>document.activeElement===figure));
   await elbowJumps.getByRole('button',{name:'Описание'}).click();
@@ -403,6 +427,8 @@ try{
   await elbowJumps.getByRole('button',{name:'Сравнить'}).click();
   await page.getByRole('link',{name:'Сравнить с полным разрывом →'}).click();
   assert.equal(await elbowCase.inputValue(),'triceps-full');
+  await review();
+  await choices();
   await page.getByRole('link',{name:/Открыть серию нормы на уровне прикрепления трицепса/}).click();
   await page.getByText('Кадр 19 / 33',{exact:true}).waitFor();
   await page.getByRole('link',{name:'Вернуться к клиническому примеру'}).click();
@@ -410,6 +436,8 @@ try{
   await page.locator('#tab3').click();
   assert(await page.locator('#panel3 .copy').first().isVisible());
   await page.goto(origin+'/assets/elbow-clinical.html?pattern240=normal#elbow-lateral');
+  await review();
+  await choices();
   await page.getByRole('link',{name:/Открыть серию нормы/}).click();
   await page.getByText('Кадр 19 / 32',{exact:true}).waitFor();
   await page.getByRole('link',{name:'Латеральный отдел · МРТ и схемы ↗'}).click();
@@ -429,6 +457,7 @@ try{
   assert.equal(await page.locator('#caseSelect').inputValue(),'t4b');
   assert(await rectalCase.locator('.rectal6-stage img').isVisible());
   assert.match(await rectalCase.locator('.rectal6-example').innerText(),/Условный пример описания и заключения.*cT4b/s);
+  await review();
   await rectalCase.getByRole('button',{name:'Открыть критерии →'}).click();
   assert.equal(await page.locator('#stage').inputValue(),'t4b');
   await page.locator('[data-tab=nodes]').click();
@@ -441,12 +470,14 @@ try{
   const rectalComparison = page.locator('.rectal-comparison[open]');
   await rectalComparison.waitFor();
   assert.equal(await page.locator('#postScenarioSelect').inputValue(),'complete');
-  assert.match(await rectalComparison.locator('summary').innerText(),/Полный ответ и остаточная опухоль/);
+  assert.match(await rectalComparison.locator(':scope > summary').innerText(),/Полный ответ и остаточная опухоль/);
   await rectalComparison.locator('.rectal-comparison-grid img').last().evaluate(image=>{
    image.loading='eager';
    return image.decode();
   });
   await rectalComparison.getByRole('link',{name:'Открыть случай →'}).click();
+  await page.waitForURL(/postCase=residual-dwi/);
+  await page.locator('.intro14[aria-expanded=false]').click();
   await page.locator('#postScenarioSelect:visible').waitFor();
   assert.equal(await page.locator('#postScenarioSelect').inputValue(),'residual-dwi');
   await page.goBack();
@@ -491,6 +522,7 @@ try{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
 
   await page.goto(origin+'/assets/prostate-cancer.html');
+  await choices();
   await page.getByRole('link',{name:'К оценке PI-RADS ↓'}).click();
   await page.locator('#calcZone').selectOption('TZ');
   await page.locator('#calcT2').selectOption('3');
@@ -512,6 +544,7 @@ try{
   assert.equal(await page.locator('#stage10PresacralTopics .p10-controls output').innerText(),'3 / 5');
   assert.match(await page.locator('#stage10PresacralTopics .p10-caption').innerText(),/T1 FS COR/);
   await page.goto(origin+'/assets/endometrial-cancer.html?ucase281=ec-4');
+  await choices();
   await page.getByRole('link',{name:'Критерии FIGO IB'}).click();
   await page.locator('#ec-stages:visible').waitFor();
   assert.equal(await page.locator('#ec-stage-select').inputValue(),'IB');
@@ -533,6 +566,7 @@ try{
   assert(await page.locator('#wrist-case').isVisible());
   await page.locator('#wrist-case').selectOption('ecu');
   assert.equal(await page.locator('#patternTitle').textContent(),'Локтевой разгибатель запястья · разрыв и нестабильность');
+  await review();
   await page.getByRole('button',{name:'К выбору примера ↑'}).click();
   assert(await wristGroup.evaluate(select=>select===document.activeElement));
 
@@ -558,7 +592,7 @@ try{
   await allWristMethods();
   assert.equal(await wristPhotos.count(),7);
   await decodeWrist();await checkWristViewport();
-  assert(await page.locator('#patternFigure svg').first().isVisible());
+  assert.equal(await page.locator('#patternFigure svg:visible').count(),1);
   assert(await page.locator('#wrist-case-photos').evaluate(photos=>Boolean(
    photos.compareDocumentPosition(document.getElementById('patternFigure')) & Node.DOCUMENT_POSITION_FOLLOWING
   )));
@@ -568,6 +602,7 @@ try{
   assert.equal(await wristPhotos.count(),7);
   assert((await wristPhotos.evaluateAll(images=>images.map(i=>i.getAttribute('href')))).includes('wrist316/fovea.webp'));
   assert((await wristPhotos.evaluateAll(images=>images.map(i=>i.getAttribute('href')))).includes('wrist-comparisons/druj-axial.webp'));
+  await review();
   await page.getByRole('link',{name:'Сравнить с корональным МР-срезом нормы →'}).click();
   await page.getByText('Кадр 12 / 20',{exact:true}).waitFor();
   const wristFirst = page.locator('#viewers').first();
@@ -645,9 +680,9 @@ try{
   await page.locator('.wPick > summary').filter({hasText:'Глубокий фовеальный отрыв'}).waitFor();
   if (viewport.width===393) {
    for (const [name,photos,schemes] of [
-    ['normal',3,3], ['recess',2,2], ['central',4,2], ['ulnar-attachment',7,3],
+    ['normal',3,3], ['recess',2,3], ['central',4,3], ['ulnar-attachment',7,4],
     ['palmer-1c',3,2], ['palmer-1d',2,2], ['split',2,2],
-    ['palmer-2a',3,2], ['palmer-2b',2,2], ['palmer-2c',4,2], ['palmer-2d',3,2], ['palmer-2e',6,2],
+    ['palmer-2a',3,2], ['palmer-2b',2,3], ['palmer-2c',4,3], ['palmer-2d',3,3], ['palmer-2e',6,3],
     ['sl-dorsal',3,3], ['sl-disi',2,2], ['lt-visi',2,2]
    ]) {
     await page.goto(origin+'/assets/wrist-clinical.html#'+name);
@@ -657,6 +692,7 @@ try{
     assert(await safeWristLinks(),name);
     await decodeWrist();await checkWristViewport();
     assert.equal(await page.locator('#patternFigure svg').count(),schemes,name);
+    await review();
     assert(await page.getByRole('heading',{name:'На рутинной 1,5 Т'}).isVisible());
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,name);
    }
@@ -690,6 +726,7 @@ try{
    }
    for (const [id,frame,structure] of [['carpal-tunnel','16 / 24',7334],['guyon-canal','16 / 24',9299]]) {
     await page.goto(origin+'/assets/wrist-clinical.html#'+id);
+    await review();
     await page.getByRole('link',{name:'Открыть выход канала с метками →'}).click();
     await page.getByText('Кадр '+frame,{exact:true}).waitFor();
     await wristOverlay.locator('g[data-structure="'+structure+'"] circle').first().waitFor();
@@ -705,6 +742,7 @@ try{
    assert(await safeWristLinks());
   }
   await page.goto(origin+'/assets/wrist-clinical.html#scaphoid-occult');
+  await review();
   const wristHint = page.locator('#wrist-case-photos ~ .scan-hint');
   await wristHint.getByText('Что искать на 1,5 Т',{exact:true}).waitFor();
   assert.match(await wristHint.innerText(),/линию перелома на Т1/);
@@ -729,11 +767,14 @@ try{
      Boolean(photos.compareDocumentPosition(document.getElementById('patternFigure')) & Node.DOCUMENT_POSITION_FOLLOWING)));
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,id);
     assert(await safeWristLinks(),id);
+    await review();
     await page.getByRole('button',{name:'К выбору примера ↑'}).click();
    }
   }
   await page.locator('.wrist-comparison-notes a[href="#wrist-synovitis"]').click();
   await page.waitForURL('**/wrist-clinical.html#wrist-synovitis');
+  await page.waitForFunction(()=>document.querySelector('#wrist-case')?.value==='wrist-synovitis');
+  await review();
   await page.getByRole('link',{name:'Открыть контрольный МР-срез нормы →'}).click();
   await page.getByText('Кадр 6 / 24',{exact:true}).waitFor();
   await wristOverlay.locator('g[data-structure="1126"] circle').first().waitFor();

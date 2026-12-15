@@ -277,7 +277,7 @@ body.atlasViewer.fistulaLessonOpen {
   margin: .3rem 0 0;
 }
 @media (orientation: landscape) and (max-height: 500px) {
-  .fistulaLessonOpen.atlasViewer #viewers { height: max(288px, 72dvh); }
+  .fistulaLessonOpen.atlasViewer #viewers { height: max(340px, 82dvh); }
 }
 @media (max-width: 650px) and (orientation: portrait) {
   .fistulaLessonOpen.atlasViewer #viewers.compare { height: max(640px, 85dvh); }

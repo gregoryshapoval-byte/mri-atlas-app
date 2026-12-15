@@ -39,6 +39,7 @@ export async function technicalBrowser(page, base) {
     }
     if(q==='Модик') await page.locator('#features:visible [data-feature="modic"][aria-pressed="true"]').waitFor({timeout:5000});
     if(q==='mrEMVI') {
+      await page.locator('.intro14[aria-expanded=false]').click();
       await page.locator('#caseSelect:visible').waitFor({timeout:5000});
       assert.equal(await page.locator('#caseSelect').inputValue(),'emvi');
     }

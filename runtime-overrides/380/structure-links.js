@@ -1,6 +1,6 @@
 // Reference images have their own coordinate system. Never draw on a published case.
 
-const page=location.pathname.split('/').pop().replace(/\.html$/,'');
+const page=(globalThis.location?.pathname||'').split('/').pop().replace(/\.html$/,'');
 const carpus=[1146,1148,1149,1106,1126,1151,1153,1154,1155];
 const topics={
  'shoulder-arthritis':[1060,1078,1618],'shoulder-hill-sachs':[1078,1060,1618],

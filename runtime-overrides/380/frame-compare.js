@@ -392,7 +392,7 @@ function install(){
  window.addEventListener('pageshow',()=>{read();refresh();schedule()});
  schedule();
 }
-if(typeof document!=='undefined'){
+if(typeof document!=='undefined'&&typeof document.addEventListener==='function'&&typeof window!=='undefined'&&typeof window.addEventListener==='function'){
  if(document.body)install();else document.addEventListener('DOMContentLoaded',install,{once:true});
 }
 

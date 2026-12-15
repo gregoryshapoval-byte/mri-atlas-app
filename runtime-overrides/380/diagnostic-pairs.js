@@ -47,7 +47,7 @@ async function prepare(f,title,allowed){
  }
  return out;
 }
-const route=location.pathname.split('/').pop().replace(/\.html$/,'');
+const route=(globalThis.location?.pathname||'').split('/').pop().replace(/\.html$/,'');
 const sectionProfile=fieldProfile(route);
 const generic={};
 function fieldNotes(more,field,profile,offer){
