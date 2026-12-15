@@ -1,3 +1,4 @@
+import {mountQuickAccess} from './quick-access.js';
 const routes=[
  ['Киари','chiari','chiari-1','опущение миндалин мозжечка мальформация арнольда chiari'],
  ['Желудочки ↑','csf-disorders','aqueduct1','расширение желудочков вентрикуломегалия окклюзионная гидроцефалия стеноз водопровода'],
@@ -138,184 +139,35 @@ const palette={
  nerve:['#f7d486','M2 14q4-9 10-3t10-3M2 18q5-9 10-3t10-3M8 3l3 5m2 9 3 5'],
  therapy:['#8cded3','M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2'],
  edema:['#8adceb','M12 2Q9 7 5 12a8 8 0 1 0 14 0ZM9 14q-1 4 4 4'],
- pin:['#ffd184','M14 3l7 7-3 1-4 5v4L4 10h4l5-4ZM9 15l-6 6']
 };
-const storageKey='atlas.brain.findings.v1';
-const defaults=()=>({order:findings.slice(0,12).map(f=>f[0]),size:12,closed:false});
-const groups=new Map(findings.map(([key,title,head,items])=>[key,{title,head,items}]));
-const photos=new Map();
-for(const [,,,items] of findings)for(const [label,caption,url] of items)photos.set(url,{title:label,head:caption,url});
-function read(){
- try{
-  const s=JSON.parse(localStorage.getItem(storageKey));
-  if([6,9,12].includes(s?.size)&&typeof s.closed==='boolean'&&s.order?.length===12&&new Set(s.order).size===12&&s.order.every(k=>groups.has(k)||photos.has(k)))return s;
- }catch{}
- return defaults();
-}
-function icon(key){
- const [color,path]=palette[key]||palette.pin;
- const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
- const line=document.createElementNS(svg.namespaceURI,'path');
- line.setAttribute('d',path);svg.style.color=color;line.style.stroke=color;svg.append(line);
- for(const [k,v] of Object.entries({viewBox:'0 0 24 24',width:21,height:21,fill:'none',stroke:color,'stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))svg.setAttribute(k,v);
- return svg;
-}
-function el(tag,text,cls){
- const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;
-}
-function btn(text,action,cls){
- const b=el('button',text,cls);b.type='button';b.onclick=action;return b;
-}
-function styles(){
- if(document.getElementById('brainQuickStyles'))return;
- const s=el('style');s.id='brainQuickStyles';
- s.textContent=`
- #brainStart{display:block;grid-column:1/-1;min-width:0;width:100%;margin:0 0 3px}
- #brainStart .qGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
- #brainStart .qGrid[hidden]{display:none}
- #brainStart .qHead,.qSheet .qHead{display:flex;align-items:center;justify-content:space-between;gap:6px}
- #brainStart .qHead button,.qSheet button,#brainStart .qGrid>*{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;min-height:44px;padding:5px;gap:4px;color:#e5f1f7;background:#162e3b;border:1px solid #345464;border-radius:11px;font:600 14px/1.2 system-ui;cursor:pointer;touch-action:manipulation}
- #brainStart .qHead button{background:none;border:0;color:#90dfd4;padding:3px;font-size:13px}
- #brainStart .qHead button:first-child{color:#e0eaf1;font-size:15px}
- #brainStart .qGrid>*{position:relative;flex-direction:column;height:auto;min-height:67px;gap:3px;text-decoration:none;text-align:center;font-size:clamp(12px,3.4vw,14px);overflow-wrap:anywhere;text-wrap:balance;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
- #brainStart .qGrid>*:active,.qSheet button:active,.qSheet a:active{background:#235461}
- #brainStart .qGrid a svg{height:16px}
- dialog.qSheet{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;width:min(96vw,540px);max-width:96vw;max-height:90vh;max-height:90dvh;border:1px solid #416478;border-radius:17px;background:#0e1c28;color:#edf5f9;overflow:auto;overscroll-behavior:contain;font:14px/1.4 system-ui}
- .qSheet::backdrop{background:#020a11bf}
- .qSheet .qHead{position:sticky;top:0;background:#102330;border-bottom:1px solid #345464;z-index:1;padding:8px 11px}
- .qSheet .qHead strong{font-size:16px;overflow-wrap:anywhere}
- .qSheet .qHead button{flex:none;width:44px;font-size:22px}
- .qSheet .qBody{padding:10px;display:grid;gap:8px}
- .qSheet .qRow{display:flex;align-items:center;gap:4px;min-width:0;border:1px solid #2c4658;border-radius:12px;background:#142835;padding:4px}
- .qSheet .qRow a{display:flex;flex:1;align-items:center;gap:9px;min-width:0;padding:0;background:none;color:#eef6fa;text-decoration:none;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
- .qSheet .qRow small,.qSheet .qNote{display:block;color:#adc5d4;font:400 13px/1.35 system-ui}
- .qSheet small{margin-top:4px}
- .qSheet .qPhoto{position:relative;flex:none;width:clamp(65px,21vw,94px);aspect-ratio:1;overflow:hidden;background:black;border-radius:8px}
- .qSheet .qPhoto img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;padding:0;margin:0;border:0;border-radius:0}
- .qSheet .qRow button{flex:none;width:42px;background:none;border:none}
- .qSheet .qRow button[aria-pressed=false] svg path{stroke:#91afbe!important}
- .qSheet button[aria-pressed=true]{color:#94f1db;background:#20494c;border-color:#58c7b4}
- .qSheet .qRow .qName{flex:1;text-align:left;justify-content:flex-start;color:#e1f3f6;width:auto;overflow-wrap:anywhere}
- .qSheet .qSizes{display:flex;gap:6px}
- .qSheet .qSizes button{flex:1}
- .qSheet button:disabled{opacity:.3;cursor:default}
- .qSheet .qBody>button{justify-content:flex-start;gap:10px;padding:9px;text-align:left}
- @media(min-width:740px){#brainStart .qGrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
- `;
- document.head.append(s);
+const notes={
+ swan:'На амплитудном изображении кровь и кальций могут выглядеть одинаково. Сопоставьте с КТ или фазовыми данными с учётом полярности.',
+ dwi:'Проверьте снижение ИКД в том же участке. В части примеров представлено только DWI.',
+};
+
+// The anatomical point is verified on this exact T1 frame. Preview boxes are in source pixels.
+const landmarks={
+ white:[['Лучистый венец','ax',44,6881,302,299,238],['Мозолистое тело','sag',10,6642,204,174,268]],
+ vent:[['Передний рог бокового желудочка','ax',57,6671,267,220,266]],
+ atrophy:[['Гиппокамп','ax',80,6760,327,360,198]],
+ tonsil:[['Миндалина мозжечка','cor',106,6295,231,457,224]],
+ vessels:[['Средняя мозговая артерия','ax',80,4395,320,236,202]],
+ nerve:[['≈ V · корешок справа','ax',96,3490527,189,317,164],['≈ VII · внутренний слуховой проход справа','ax',102,3490748,162,336,154]]
+};
+function normal([title,series,frame,point,x,y,side]){
+ const plane={ax:'акс.',cor:'кор.',sag:'саг.'}[series];
+ return {title,caption:'Норма · T1 · '+plane+' '+frame,
+  url:'brain.html?'+new URLSearchParams({set:'multiplanar',series,frame,point}),
+  file:'brain-images/'+series+'-'+String(frame).padStart(3,'0')+'.jpg',
+  crop:[481/side,636/side,x/side-.5,y/side-.5]};
 }
 export function brainHome(host){
- styles();
- let prefs=read();
- const nav=el('nav'),head=el('div','','qHead'),grid=el('div','','qGrid'),status=el('small');
- nav.id='brainStart';nav.setAttribute('aria-label','Быстрый доступ по находке');
- status.setAttribute('role','status');
- const info=key=>groups.get(key)||photos.get(key);
- const fold=btn('',()=>{prefs.closed=!prefs.closed;save()});
- head.append(fold,btn('Настроить',()=>settings()));
- nav.append(head,grid,status);host.prepend(nav);
- function save(){
-  try{localStorage.setItem(storageKey,JSON.stringify(prefs));status.textContent=''}
-  catch{status.textContent='Настройки доступны только до обновления страницы.'}
-  draw();
- }
- function setSlot(index,key){
-  const old=prefs.order.indexOf(key);
-  if(old>=0)prefs.order[old]=prefs.order[index];
-  prefs.order[index]=key;save();
- }
- const dlg=el('dialog','','qSheet');
- dlg.setAttribute('aria-labelledby','qTitle');
- dlg.addEventListener('close',()=>{if(!dlg.open){dlg.remove();dlg.replaceChildren()}});
- dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
- function sheet(title,back){
-  const bar=el('div','','qHead'),name=el('strong',title),body=el('div','','qBody');
-  name.id='qTitle';
-  const close=btn('×',()=>dlg.close());close.setAttribute('aria-label','Закрыть');
-  if(back){const b=btn('‹',back);b.setAttribute('aria-label','Назад');bar.append(b)}
-  bar.append(name,close);dlg.replaceChildren(bar,body);
-  if(!dlg.open){document.body.append(dlg);dlg.showModal()}
-  dlg.scrollTop=0;return body;
- }
- function chooseSlot(key,groupKey){
-  const body=sheet('Куда закрепить?',()=>cards(groupKey));
-  body.append(el('div','Снимок откроется одним нажатием. Выберите кнопку для замены.','qNote'));
-  prefs.order.slice(0,prefs.size).forEach((item,i)=>{
-   body.append(btn((i+1)+' · '+info(item).title,()=>{setSlot(i,key);dlg.close()}));
-  });
- }
- function replace(index,fromSettings){
-  const body=sheet('Заменить · '+info(prefs.order[index]).title,fromSettings?()=>settings(index):null);
-  body.append(el('div','Если раздел уже на панели, кнопки поменяются местами. Чтобы закрепить снимок, нажмите на булавку у примера.','qNote'));
-  for(const [key,g] of groups){
-   const b=btn(g.head,()=>{setSlot(index,key);if(fromSettings)settings(index);else dlg.close()});
-   b.prepend(icon(key));b.setAttribute('aria-pressed',String(prefs.order[index]===key));body.append(b);
-  }
- }
- function settings(focus){
-  const body=sheet('Быстрый доступ'),sizes=el('div','','qSizes');
-  body.append(el('div','Количество кнопок','qNote'),sizes);
-  for(const n of [6,9,12]){
-   const b=btn(String(n),()=>{prefs.size=n;save();settings()});
-   b.setAttribute('aria-pressed',String(n===prefs.size));sizes.append(b);
-  }
-  body.append(el('div','Нажмите название для замены или переместите кнопку стрелками. На главном экране можно удерживать кнопку для замены.','qNote'));
-  prefs.order.slice(0,prefs.size).forEach((key,i)=>{
-   const row=el('div','','qRow'),name=btn((i+1)+' · '+info(key).title,()=>replace(i,true),'qName');
-   row.append(name);
-   for(const step of [-1,1]){
-    const b=btn(step<0?'↑':'↓',()=>{setSlot(i,prefs.order[i+step]);settings(i+step)});
-    b.setAttribute('aria-label',(step<0?'Выше · ':'Ниже · ')+info(key).title);
-    b.disabled=i+step<0||i+step>=prefs.size;row.append(b);
-   }
-   body.append(row);
-  });
-  body.append(btn('Вернуть стандартные 12 кнопок',()=>{prefs=defaults();save();dlg.close()}));
-  if(focus!=null)body.querySelectorAll('.qName')[focus]?.scrollIntoView({block:'center'});
- }
- function cards(key){
-  const group=groups.get(key),body=sheet(group.head);
-  if(key==='swan')body.append(el('div','На амплитудном изображении кровь и кальций могут выглядеть одинаково. Сопоставьте с КТ или фазовыми данными с учётом полярности.','qNote'));
-  if(key==='dwi')body.append(el('div','Проверьте снижение ИКД в том же участке. В части примеров представлено только DWI.','qNote'));
-  for(const [label,caption,url,file,crop] of group.items){
-   const row=el('div','','qRow'),link=el('a'),photo=el('span','','qPhoto'),img=el('img'),desc=el('span',label);
-   link.href=url;img.alt='';img.decoding='async';img.src=file;
-   if(crop){
-    const [w,h,x,y]=crop;
-    img.style.cssText='width:'+100*w+'%;height:'+100*h+'%;left:'+(-100*x)+'%;top:'+(-100*y)+'%';
-   }
-   photo.append(img);desc.append(el('small',caption));link.append(photo,desc);
-   const pinned=prefs.order.slice(0,prefs.size).includes(url);
-   const pin=btn('',()=>chooseSlot(url,key));pin.append(icon('pin'));
-   pin.setAttribute('aria-label',(pinned?'Переместить':'Закрепить')+' · '+label);
-   pin.setAttribute('aria-pressed',String(pinned));
-   row.append(link,pin);body.append(row);
-  }
- }
- function draw(){
-  fold.textContent=(prefs.closed?'▸ ':'▾ ')+'По находке';
-  fold.setAttribute('aria-expanded',String(!prefs.closed));
-  grid.hidden=prefs.closed;grid.replaceChildren();
-  prefs.order.slice(0,prefs.size).forEach((key,i)=>{
-   const g=info(key),tile=el(g.url?'a':'button');
-   if(g.url){tile.href=g.url;tile.title=g.head}else tile.type='button';
-   tile.append(icon(key),el('span',g.title));
-   let timer,x,y,held=false;
-   function stop(){clearTimeout(timer)}
-   tile.onpointerdown=e=>{
-    if(e.button!==0||!e.isPrimary)return;
-    held=false;x=e.clientX;y=e.clientY;stop();
-    timer=setTimeout(()=>{held=true;replace(i,false)},540);
-   };
-   tile.onpointermove=e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>9)stop()};
-   tile.onpointerup=tile.onpointercancel=tile.onpointerleave=stop;
-   tile.oncontextmenu=e=>e.preventDefault();
-   tile.onclick=e=>{
-    if(held){e.preventDefault();held=false;return}
-    if(!g.url)cards(key);
-   };
-   grid.append(tile);
-  });
- }
- draw();
+ return mountQuickAccess(host,{
+  area:'brain',id:'brainStart',
+  groups:findings.map(([key,title,head,rows])=>({
+   key,title,head,icon:palette[key],note:notes[key],
+   normal:(landmarks[key]||[]).map(normal),
+   items:rows.map(([title,caption,url,file,crop])=>({title,caption,url,file,crop}))
+  }))
+ });
 }
