@@ -1,3 +1,4 @@
+import {deltoidModel} from './deltoid3d.js';
 import {syncCase} from './personal252.js';
 import {joint,jointPlates,jointSources,jointFocus,model,reference,attachField,pairField} from './ankle-joint.js';
 import {tracks} from './ankle-fields.js';
@@ -518,6 +519,12 @@ function init() {
       foldCase(card,diagrams.length?schemeSection:shots,extras,id);
     }else if(diagrams.length){
       foldCase(card,schemeSection,[description,card.querySelector('#compare274'),card.querySelector('#ligReview')],id);
+    }
+    if(page==='ankle-ligaments' && id.startsWith('deltoid-')){
+      schemeSection.prepend(deltoidModel(id,shots,target=>{
+        show(findCase(target),true);
+        display.querySelector('#photos274').scrollIntoView({block:'start'});
+      }));
     }
     display.replaceChildren(card);
   }

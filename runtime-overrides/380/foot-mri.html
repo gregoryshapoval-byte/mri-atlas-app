@@ -26,4 +26,11 @@ if (['ankle-ligaments', 'ankle-tendons', 'talar-olt', 'ankle-impingement', 'heel
   back.textContent = '‹ К примеру';
   back.setAttribute('aria-label', 'Вернуться к клиническому примеру');
 }
+const delta=params.get('delta');
+if(module==='ankle-ligaments' && /^deltoid-(normal|deep-partial|superficial-partial)$/.test(selectedCase) && /^[0-5]-[01]$/.test(delta)){
+  const back=document.getElementById('foot-viewer-back');
+  back.hash='delta-'+delta;
+  back.textContent='‹ К 3D-схеме';
+  back.setAttribute('aria-label','Вернуться к пучку дельтовидной связки');
+}
 </script></body></html>

@@ -79,3 +79,18 @@ body:has(.a274) > header{gap:5px}
 body:has(.a274) > header a{min-width:0}
 body:has(.a274) #photos274 figure{scroll-margin-top:58px}
 body:has(.a274) > header [data-app-version]{flex:none;white-space:nowrap}
+
+.a274 .d3{margin:12px auto;max-width:530px;background:#0a1a28;color:#e4edf4;padding:10px;border:1px solid #335164;border-radius:16px;scroll-margin-top:78px;font:14px/1.4 system-ui}
+.d3 .scene{position:relative;background:radial-gradient(ellipse,#344959,#101f2e 72%);border-radius:12px;overflow:hidden}
+.d3 canvas{width:100%;height:auto;display:block;touch-action:none;cursor:grab}
+.d3 .scene small{position:absolute;top:7px;left:8px;color:#c2d7e6;pointer-events:none}
+.d3 .scene small+small{left:auto;right:8px}
+.d3 :is(.layers,.rotate,.atlas,.bands,.cases){display:flex;align-items:stretch;gap:5px;margin:7px 0;flex-wrap:wrap}
+.d3 .rotate{align-items:center;justify-content:space-between;color:#9ebaca}
+body .a274 .d3 :is(button,a){display:flex;align-items:center;justify-content:center;text-align:center;flex:1 1 auto;width:auto;min-width:0;min-height:42px;padding:5px;font:600 13px/1.2 system-ui;background:#172e40;border:1px solid #395569;border-radius:9px;color:#dfedf6;cursor:pointer}
+body .a274 .d3 .rotate button{flex:none}
+body .a274 .d3 .bands button{flex:1 1 43%;border-left:5px solid var(--band)}
+body .a274 .d3 [aria-pressed=true]{background:#244858;border-color:var(--band,#71e6d3);color:var(--band,#93f7df)}
+body .a274 .d3 .atlas a{color:#91eadb;text-decoration:none}
+.d3 .detail div{color:#acc9da;margin-top:6px}
+.d3 .cases button{flex-basis:26%!important}

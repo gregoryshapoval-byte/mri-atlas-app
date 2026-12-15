@@ -15,6 +15,10 @@ export function footAtlas(labels){
  const title=document.createElement('summary');
  title.textContent='Ориентиры и прикрепления';
  guide.append(title);
+ const delta=document.createElement('a');
+ delta.href='ankle-ligaments.html?case274=deltoid-normal#deltoid3d';
+ delta.textContent='Дельтовидная связка · 3D и разрывы ↗';
+ guide.append(delta);
  let group;
  for(const [key,[frame,id,name,note]] of Object.entries(levels)){
   if(groupNames[key]){
