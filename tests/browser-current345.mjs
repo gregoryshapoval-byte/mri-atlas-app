@@ -20,6 +20,8 @@ try{
   const selectElbow=async (control,value)=>{
    await choices();
    await control.selectOption(value);
+   // work-position.js folds the chooser on the next animation frame.
+   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>resolve())));
   };
   const endometrialCase = page.locator('#u281-ec-4');
   await endometrialCase.waitFor();
