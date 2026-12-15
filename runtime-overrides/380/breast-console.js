@@ -107,6 +107,15 @@ function viewer(id,grid){
  const key='breastFrame:'+id;
  let index=0,full=false;
  try{index=Number(sessionStorage.getItem(key))||0}catch{}
+ // Apply the preview once. Later visits restore the last frame as usual.
+ if(location.hash==='#'+id){
+  const u=new URL(location.href),n=Number(u.searchParams.get('quickPhoto'));
+  if(Number.isInteger(n)&&n>=1&&n<=figures.length){
+   index=n-1;
+   u.searchParams.delete('quickPhoto');
+   history.replaceState(history.state,'',u);
+  }
+ }
  if(!figures[index])index=0;
  const tools=el('div','','bTools'),count=el('span'),toggle=action('',()=>{full=!full;paint()});
  const caption=action('Подпись',()=>{caption.setAttribute('aria-expanded',String(caption.getAttribute('aria-expanded')!=='true'));paint()});

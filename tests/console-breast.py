@@ -21,12 +21,13 @@ with h['serve']() as base, h['sync_playwright']() as pw:
     assert p.locator('#implant-intracapsular-report p').nth(1).evaluate('n=>n.getBoundingClientRect().top<innerHeight')
     p.goto(menu)
     search.fill('')
+    p.locator('#breastHome summary').first.click()
     press('Имплант')
     press('Линии')
     press('Ещё признаки')
     press('Оболочка')
     assert p.locator('#breastHome .areaMatches > a').count()==2
-    assert p.locator('#breastHome details').count()==1
+    assert p.locator('#breastHome .areaMatches details').count()==1
     p.locator('#breastHome a[href$="#implant-intracapsular"]').click()
     p.locator('#implant-intracapsular nav').get_by_text('Отличия').click()
     p.locator('#implant-intracapsular .bCompare a').first.click()
