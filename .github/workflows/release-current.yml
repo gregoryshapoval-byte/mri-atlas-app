@@ -65,7 +65,7 @@ jobs:
           python3 tools/restore_signing_key.py
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;35.0.0'
           APKSIGNER_JAR="$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" bash build-apk.sh --prepared
-      - name: Install signed update from 4.12 on Android emulator
+      - name: Install signed update from 4.13 on Android emulator
         timeout-minutes: 15
         run: |
           set +e
@@ -73,12 +73,12 @@ jobs:
           result=$?
           set -e
           if [ "$result" != 0 ]; then
-            echo '::error::Upgrade from 4.12 has not passed; do not publish.'
+            echo '::error::Upgrade from 4.13 has not passed; do not publish.'
             exit "$result"
           fi
           printf '\n### Android update verification\n\n' >> review/release-current.md
           cat build/upgrade-check/status.txt >> review/release-current.md
-      - name: Publish ZIP and APK and verify both downloads
+      - name: Publish only the signed APK and verify download
         run: |
           tag="atlas-${ATLAS_VERSION}"
           if gh release view "$tag" >/dev/null 2>&1; then
@@ -91,15 +91,14 @@ jobs:
             release_args=(--latest)
           fi
           file="MRIAtlas-${ATLAS_VERSION}"
-          (cd build && zip -1 -X "$file.zip" "$file.apk" && unzip -t "$file.zip" && sha256sum "$file.apk" "$file.zip" | tee release-sha256.txt)
+          (cd build && unzip -tq "$file.apk" && sha256sum "$file.apk" | tee release-sha256.txt)
           printf '\n### SHA-256\n\n' >> review/release-current.md
           sed 's/^/    /' build/release-sha256.txt >> review/release-current.md
-          gh release create "$tag" "build/$file.zip" "build/$file.apk" --target "$GITHUB_SHA" --title "MRIAtlas ${ATLAS_VERSION}" --notes-file review/release-current.md "${release_args[@]}"
+          gh release create "$tag" "build/$file.apk" --target "$GITHUB_SHA" --title "MRIAtlas ${ATLAS_VERSION}" --notes-file review/release-current.md "${release_args[@]}"
           mkdir -p build/download-verification
           gh release download "$tag" --pattern "MRIAtlas-${ATLAS_VERSION}.apk" --dir build/download-verification
           cmp "build/MRIAtlas-${ATLAS_VERSION}.apk" "build/download-verification/MRIAtlas-${ATLAS_VERSION}.apk"
-          gh release download "$tag" --pattern "$file.zip" --dir build/download-verification
-          (cd build/download-verification && sha256sum -c ../release-sha256.txt && unzip "$file.zip" -d extracted && cmp "$file.apk" "extracted/$file.apk")
+          (cd build/download-verification && sha256sum -c ../release-sha256.txt)
           echo "Published and downloaded APK match: ${tag}" >> "$GITHUB_STEP_SUMMARY"
       - name: Record checks separately from the release
         if: always()

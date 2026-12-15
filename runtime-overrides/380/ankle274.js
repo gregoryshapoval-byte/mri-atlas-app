@@ -1,3 +1,4 @@
+import {syncCase} from './personal252.js';
 import {joint,jointPlates,jointSources,jointFocus,model,reference,attachField,pairField} from './ankle-joint.js';
 import {tracks} from './ankle-fields.js';
 import {bone,boneNormals,boneFocus,boneSources,bonePlates,sifNote,stability} from './ankle-bone.js';
@@ -229,7 +230,7 @@ function init() {
       const pair=ligamentPhotos&&pairs[id]?.[index];
       const peer=pair&&ligamentPhotos.get(pair[0]);
       const panel=peer?peer.panels[pair[1]]:other?.panels?.[0];
-      const normal=isBone?boneNormals[normalKey(page,id,index)]:!ligamentPhotos&&cue&&photo&&normals[heelCase||id==='achilles-partial'?'bursa':normalKey(page,id,index)];
+      const normal=id==='hp-stress'?boneNormals.heel:isBone?boneNormals[normalKey(page,id,index)]:!ligamentPhotos&&cue&&photo&&normals[heelCase||id==='achilles-partial'?'bursa':normalKey(page,id,index)];
       if(normal||peer){
         const reference=normal||{file:peer.file,box:panel.box,label:panel.label,method:panel.sequence||peer.sequence};
         const peerTitle=normal?'Норма · '+normal.label:panel.label;
@@ -250,12 +251,16 @@ function init() {
     }
     const draft=document.getElementById('clinicalDraft');
     if(draft)draft.hidden=true;
-    if (updateUrl) {
+    if (updateUrl || new URL(location.href).searchParams.get('case274')!==id) {
       const url = new URL(location.href);
       url.searchParams.set('case274', id);
-      url.hash = '';
+      if(updateUrl)url.hash = '';
       history.replaceState(history.state, '', url);
     }
+    syncCase();
+    const star=document.querySelector('[data-current-case]');
+    const header=document.querySelector('body > header');
+    if(star&&header&&!header.contains(star))header.append(star);
     status.textContent = title;
     const card = el('article', null, 'a274-case');
     card.id = 'case274-' + id;
@@ -384,6 +389,8 @@ function init() {
           anchor.dataset.normal=key;
           review.append(anchor);
         }
+        if(id==='g20')review.append(link('От ствола до подошвенных ветвей ↗','ankle-impingement.html?case274=tibial'));
+        if(id==='hp-stress')review.append(link('Обе зоны перелома целиком ↗','talar-olt.html?case274=stress'),link('Сравнить с отёком у энтезиса ↗','talar-olt.html?case274=reactive'));
         if(id==='g9')review.append(el('p','На исходном снимке Ach — ахиллово сухожилие, Sol — камбаловидная мышца, PL и PB — сухожилия длинной и короткой малоберцовых мышц. EHL и EDL — длинные разгибатели большого пальца и остальных пальцев, FDL — длинный сгибатель пальцев.'));
         if(id==='g12')review.append(link('Проверить подошвенную пяточно-ладьевидную связку ↗','ankle-ligaments.html?case274=g13'));
         if(id==='g15'||id==='g16')review.append(link('Сопутствующая травма латеральных связок ↗','ankle-ligaments.html?case274=lateral-complete'));
@@ -458,6 +465,9 @@ function init() {
     const actions=el('div',null,'a274-copy');
     actions.append(copyText(photo||cue?.[4]?'Копировать описание':'Копировать ориентиры',description.querySelector('p').textContent));
     if(conclusion)actions.append(copyText('Копировать заключение',conclusion));
+    if(!isBone&&!isJoint)actions.append(copyText('Пустой шаблон',ligamentPhotos?
+      'Связка и уровень ___. Волокна и прикрепления ___. Отёк ___. Сочетанные повреждения ___. Заключение ___.':
+      'Структура и уровень ___. Размеры ___. Сигнал и непрерывность ___. Смежные ткани и кость ___. Заключение ___.'));
     if(isBone){
       const template=group===0||['g5','cartilage'].includes(id)?
         'Блок таранной кости, отдел ___, треть ___. Дефект ___ × ___ мм, глубина ___ мм. Хрящ ___. Пластинка ___. Фрагмент ___, смещение ___. Интерфейс ___. Кисты ___. Отёк ___. Признаки нестабильности ___. Заключение ___.':
@@ -530,7 +540,8 @@ function init() {
     for(const [label,url] of jointSources)sources.append(link(label,url));
     sources.append(link('Gyftopoulos и Woertler, 2021 · CC BY 4.0', 'https://doi.org/10.1007/978-3-030-71281-5_8'));
   }
-  if(isBone)sources.append(el('p','Обозначения серий. AX — аксиально, COR — коронально, SAG — сагиттально, PD — протонная плотность, FS — подавление жира, STIR — инверсия-восстановление с коротким временем инверсии. Стрелки авторов встроены в рисунки.'));
+  if(page==='heel-pain')sources.append(link(...boneSources[0]));
+  if(!isJoint)sources.append(el('p','Обозначения серий. AX — аксиально, COR — коронально, SAG — сагиттально, PD — протонная плотность, FS — подавление жира, STIR — инверсия-восстановление с коротким временем инверсии. Стрелки авторов встроены в рисунки.'));
   if(isBone)for(const [title,url] of boneSources)sources.append(link(title,url));
   for (const src of config.sources ?? []) sources.append(link(src.title, src.url));
   section.append(sources);

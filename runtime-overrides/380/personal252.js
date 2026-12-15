@@ -8,7 +8,7 @@ export function getItems(kind){return read(kind).map(id=>byId.get(id));}export f
 export function toggleFavorite(id){if(!byId.has(id))return;const list=read('favorites');write('favorites',list.includes(id)?list.filter(x=>x!==id):[id,...list]);}export function clearRecent(){try{sessionStorage.removeItem('atlas-work-five-v1')}catch{}write('recent',[]);}
 // A viewer changes the frame and presentation parameters without changing the case.
 const positions='atlas-frame-v1:';
-const caseKeys=['case306','case338','urinaryCase','caseMyoma','caseAdeno','ovcase','labrum267','cuffCase','case','topic','postCase','case252','case270','testisCase','presacralCase','vagcase','floorCase'];
+const caseKeys=['case274','case306','case338','urinaryCase','caseMyoma','caseAdeno','ovcase','labrum267','cuffCase','case','topic','postCase','case252','case270','testisCase','presacralCase','vagcase','floorCase'];
 const local=catalog.filter(e=>e.url.split(/[?#]/)[0]===location.pathname.split('/').pop())
  .map(entry=>({entry,target:new URL(entry.url,location.href)}));
 function current() {
@@ -62,7 +62,7 @@ export function resumeURL(entry){
 export let currentEntry=current();
 rememberCase(currentEntry?.id);
 let lastURL;
-function syncCase(){
+export function syncCase(){
  if(lastURL===location.href)return;
  lastURL=location.href;
  const entry=current();

@@ -43,7 +43,7 @@ try{
   const {soft}=await import('./ankle-soft.js');
   return ['ankle-tendons','heel-pain'].flatMap(m=>ankleTopics[m].flatMap(([,rows])=>rows.filter(([k])=>soft[k]).map(([k])=>[m,k])));
  });
- assert.equal(routes.length,20);
+ assert.equal(routes.length,22);
  for(const [m,id] of routes){
   await open(m+'.html?case274='+id);
   await page.waitForSelector('#case274-'+id);
@@ -80,7 +80,7 @@ try{
    await page.locator('#clinicalKeys').getByText(label,{exact:true}).click();
    await page.locator({'Отличия':'#ligReview','Описание':'#notes274','Заключение':'#ankleConclusion'}[label]).waitFor();
   }
-  assert.equal(await page.locator('.a274-copy button').count(),2,id);
+  assert.equal(await page.locator('.a274-copy button').count(),3,id);
  }
  assert.deepEqual(errors,[]);
  console.log(routes.length,'soft tissue cases passed');

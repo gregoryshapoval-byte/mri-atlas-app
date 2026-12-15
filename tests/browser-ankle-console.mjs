@@ -96,6 +96,9 @@ for (const module of ['ankle-ligaments', 'ankle-tendons', 'talar-olt', 'ankle-im
    assert.equal(await card.count(), 1);
    assert.equal(await card.getAttribute('id'), 'case274-' + id);
    assert.ok(await card.locator('#notes274').innerText());
+   const star=page.locator('header [data-current-case]');
+   assert.equal(await star.getAttribute('data-favorite-id'),module+'.html?case274='+id);
+   assert.ok(await star.isVisible());
    assert.equal(new URL(page.url()).searchParams.get('case274'), id);
    const count = await shots.count();
    if (!count) assert.match(await card.innerText(), /Учебный пример со схемой/);

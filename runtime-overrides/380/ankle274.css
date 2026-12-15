@@ -69,3 +69,13 @@ main .a274-chooser select{
 .jointCaption:has(.jointJump){display:grid;grid-template-columns:1fr 90px;align-items:center;gap:6px;min-height:3.84em}
 .a274-case .jointJump{padding:4px;font-size:13px;color:#8fefd8!important;border-color:#488f88!important}
 .a274-source a{display:block;overflow-wrap:anywhere}
+
+body:has(.a274) > header [data-current-case]{
+ flex:none;min-width:44px;min-height:44px;padding:0;font-size:0;background:#183245;border:1px solid #456274;border-radius:12px;color:#a6e6da
+}
+body:has(.a274) > header [data-current-case]::before{content:'☆';font-size:23px}
+body:has(.a274) > header [data-current-case][aria-pressed=true]::before{content:'★';color:#ffd27b}
+body:has(.a274) > header{gap:5px}
+body:has(.a274) > header a{min-width:0}
+body:has(.a274) #photos274 figure{scroll-margin-top:58px}
+body:has(.a274) > header [data-app-version]{flex:none;white-space:nowrap}

@@ -1,4 +1,15 @@
 const groups=[
+ ["ankle-ligaments", "Снаружи", "Повреждены связки с обеих сторон", "g8", "Сочетанная травма латеральных и медиальных связок", "разрыв ПТМС дельтовидная связка"],
+ ["ankle-ligaments", "Снаружи", "Исчерченные волокна позади блока", "g6", "Сохранные латеральные связки", "норма ЗТМС PTFL"],
+ ["ankle-ligaments", "Выше сустава", "Дефект между костями голени", "syndesmosis-anterior", "Разрыв передней нижней межберцовой связки", "синдесмоз AITFL"],
+ ["ankle-ligaments", "Выше сустава", "Сохранные межберцовые пучки", "synd-normal", "Синдесмоз в норме", "поперечная связка"],
+ ["ankle-ligaments", "Изнутри", "Видны оба слоя", "deltoid-normal", "Дельтовидная связка в норме", "глубокий поверхностный"],
+ ["ankle-ligaments", "Изнутри", "Сохранена опора головки таранной кости", "spring-normal", "Подошвенная пяточно-ладьевидная связка в норме", "spring ligament"],
+ ["ankle-ligaments", "Снаружи", "Сужение пазухи при вальгусе", "sinus-contact", "Латеральное соударение и пазуха предплюсны", "пазуха предплюсны контакт"],
+ ["ankle-tendons", "Сзади", "Дефект части волокон у прикрепления", "achilles-partial", "Частичный разрыв ахиллова сухожилия", "инсерционный разрыв ахилла"],
+ ["ankle-tendons", "Сзади", "Утолщение сухожилия в зоне шва", "td-postop", "Ахиллово сухожилие после операции", "послеоперационные изменения повторный разрыв", true],
+ ["heel-pain", "Под пяткой", "Линия в пяточном бугре", "hp-stress", "Стрессовый перелом пяточной кости", "боль в пятке перегрузка"],
+
  ['ankle-ligaments','Снаружи','Часть волокон сохранена','partial','Частичный разрыв передней таранно-малоберцовой связки','частичный дефект ПТМС ATFL'],
  ['ankle-ligaments','Снаружи','Отёк без перерыва волокон','sprain','Повреждение без видимого разрыва','растяжение',true],
  ['ankle-ligaments','Снаружи','Утолщение после повторных травм','chronic','Рубцовые изменения','нестабильность рубец хроническая',true],
@@ -68,13 +79,19 @@ const groups=[
  ["talar-olt", "Отёк кости", "У переднего остеофита", "ankleOA", "Голеностопный артроз или конфликт", "остеоартроз отёк костного мозга"],
  ["talar-olt", "Отёк кости", "У латерального края фасетки", "subOA", "Подтаранный артроз или конфликт", "импинджмент отёк костного мозга"]
 ];
-const clean=s=>s.toLowerCase().replace(/ё/g,'е').split(/[^а-яa-z0-9]+/).filter(Boolean);
+const clean=s=>s.toLowerCase().replace(/хепп?ле/g,'hepple').replace(/(?:ii|ии|2)([аaбbв])(?=\s|$)/g,(_,s)=>'ii'+('аa'.includes(s)?'a':'b')).replace(/ё/g,'е').split(/[^а-яa-z0-9]+/).filter(Boolean);
+// A shared illustration can show a different finding from the one being taught.
+const context={
+ 'im-al':'МРТ нормы + схема','im-am':'МРТ нормы + схема','im-pm':'МРТ нормы + схема',
+ stieda:'Рентген + МРТ имитатора','olt-iib':'Схема + МРТ IIA',
+ ankleOA:'МРТ имитатора',subOA:'МРТ имитатора','super-fib':'МРТ + УЗИ'
+};
 export function ankleHits(q){
  const words=clean(q);
  return groups.filter(row=>words.every(w=>clean(row.slice(1,6).join(' ')).some(v=>v.startsWith(w)))).map(result);
 }
 function result([page,zone,sign,id,title,aliases,scheme]){
- return {title,url:page+'.html?case274='+id,kind:(scheme?'Схема':'МРТ')+' · '+sign};
+ return {title,url:page+'.html?case274='+id,kind:(context[id]||(scheme?'Схема':'МРТ'))+' · '+sign};
 }
 const paths=[
  'M11 5v10L5 22q-2 5 5 5h16q4-4-3-6l-4-5V5M11 14h8',
