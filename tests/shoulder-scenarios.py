@@ -7,8 +7,8 @@ with helpers['serve']() as url,helpers['sync_playwright']() as pw:
  p=b.new_page(viewport=dict(width=393,height=820));p.set_default_timeout(6000);errors=[]
  p.on('pageerror',lambda e: errors.append(str(e)))
  p.goto(url+'region.html?area=shoulder',wait_until='domcontentloaded')
- p.wait_for_selector('.shQuick a')
- print(p.locator('#cards .brainRow[href]').count(),p.locator('.shQuick a').count())
+ p.wait_for_selector('.shQuick .qGrid button')
+ print(p.locator('#cards .brainRow[href]').count(),p.locator('.shQuick .qGrid button').count())
  for term,target in [('киста у вырезки','case=distal'),('хилл сакс','bone=hill'),('Bankart','bankart-conventional'),('банкарт','bankart-conventional')]:
   p.fill('#moduleSearch',term)
   assert target in p.locator('.areaMatches a').first.get_attribute('href')
@@ -19,10 +19,10 @@ with helpers['serve']() as url,helpers['sync_playwright']() as pw:
  p.click('.shBar button:nth-child(4)');p.locator('.shPanel button').first.click()
  assert p.evaluate('window.copied')==p.input_value('.shPanel textarea') and '[' in p.evaluate('window.copied')
  p.go_back(wait_until='domcontentloaded');p.wait_for_selector('.areaMatches a');assert p.input_value('#moduleSearch')=='банкарт'
- p.fill('#moduleSearch','');p.click('.shQuick a:last-child');p.wait_for_selector('.nerveWindow svg')
+ p.fill('#moduleSearch','');p.click('.shQuick .qGrid button:has-text("Нервы и кисты")');p.click('.qSheet a[href*="case=distal"]');p.wait_for_selector('.nerveWindow svg')
  print(p.url,p.locator('.nerveWindow svg').first.bounding_box())
- p.click('.nerveWindow [data-op=mask]');p.click('.nerveWindow [data-op=mask]');p.click('#viewer .controls button:nth-of-type(2)');p.wait_for_selector('.nerveWindow svg')
- src=p.get_attribute('#viewer .images img','src');p.click('.shAction button:first-child');assert 'надостн' in p.inner_text('.shPanel');p.click('.shBar button:first-child');assert p.get_attribute('#viewer .images img','src')==src
+ p.locator('.nerveWindow button',has_text='Без меток').first.click();p.locator('.nerveWindow button',has_text='Подписи').first.click();p.click('#viewer .controls button:nth-of-type(2)');p.wait_for_selector('.nerveWindow svg')
+ src=p.get_attribute('#viewer .images img','src');p.click('.shBar button:nth-child(2)');assert 'надостн' in p.inner_text('.shPanel');p.click('.shBar button:first-child');assert p.get_attribute('#viewer .images img','src')==src
  p.click('.shBar button:nth-child(2)');p.click('.shPanel a');p.wait_for_selector('.nerveWindow svg')
  print(p.url);assert 'case=proximal' in p.url
  p.go_back(wait_until='domcontentloaded');p.wait_for_selector('.nerveWindow svg');assert p.get_attribute('#viewer .images img','src')==src

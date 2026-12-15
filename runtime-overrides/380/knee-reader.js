@@ -193,6 +193,10 @@ export function installReader(library){
   e.preventDefault();history.pushState({kFromList:true},'',a.href);sync();
  });
  dlg.oncancel=e=>{e.preventDefault();dlg.querySelector('.kHead button').click()};
+ // Only an explicit preview link selects its frame before the reader restores session state.
+ const requested=new URLSearchParams(location.search).get('quickFrame');
+ const target=location.hash.startsWith('#case=')&&byId.get(location.hash.slice(6));
+ if(target&&requested==='0'&&target.frames.length)index.set(target.id,0);
  window.addEventListener('hashchange',sync);sync();
 }
 // Findings and wording apply only to the named teaching cases.
