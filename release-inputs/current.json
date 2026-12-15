@@ -3104,6 +3104,7 @@
     "white-matter-console.js",
     "white-matter-console.css",
     "vascular-console.js",
+    "zabramski-view.js",
     "infection-console.js",
     "atrophy-csf-console.js",
     "brain-stage8-console.js",

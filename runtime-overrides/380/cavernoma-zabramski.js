@@ -55,14 +55,30 @@ section.addEventListener('click', event => {
   resetViewer();
 });
 
+const originals=document.createElement('details');
+const summary=document.createElement('summary');
+summary.textContent='Исходные иллюстрации по типам · масштаб и яркость';
+summary.style.cssText='padding:12px;color:#99dfd7;cursor:pointer';
+originals.append(summary);
+section.before(originals);
+originals.append(section);
+function revealOriginals(){
+  if(location.hash==='#zabramski-photos')originals.open=true;
+}
+revealOriginals();
+window.addEventListener('hashchange',revealOriginals);
 function showForPattern(pattern) {
   const controls = document.getElementById('gallery306');
-  if (controls && controls.nextElementSibling !== section) controls.after(section);
-  section.hidden = pattern !== 'cavernoma';
+  if (controls && controls.nextElementSibling !== originals) controls.after(originals);
+  originals.hidden = section.hidden = pattern !== 'cavernoma';
 }
 
 window.addEventListener('neuro306change', event => {
-  if (event.detail.page === 'vascular-malformations') showForPattern(event.detail.condition);
+  if(event.detail.page!=='vascular-malformations')return;
+  showForPattern(event.detail.condition);
+  if(articles.some(a=>a.dataset.zabramskiType===event.detail.zType)){
+    type.value=event.detail.zType;selectType();
+  }
 });
 const pattern = document.getElementById('condition306');
 if (pattern) showForPattern(pattern.value);

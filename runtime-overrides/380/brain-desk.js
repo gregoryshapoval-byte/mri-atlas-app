@@ -70,7 +70,7 @@ export function brainDesk(root,page,entry,index,shot,compare,cases,figure){
  }
  const panel=entry.panels[index],box=node('section');box.className='brainBrief';
  const [,diff,template]=sets.find(([keys])=>!keys||keys.split('|').includes(page));
- const cue=cues[entry.id]||[];
+ const cue=entry.difference?[null,entry.difference,entry.trap]:cues[entry.id]||[];
  const specific=entry.id==='chiari-1'&&index===1?'Сопоставьте нижние полюса обеих миндалин на корональном срезе.':entry.id==='pseudo'&&index===0?'Дооперационная МРТ. Уточните дату завершения лучевой терапии.':cue[0];
  const sign=panel.note||entry.note||entry.title;
  const rows=[specific||sign,cue[1]||diff,cue[2]||entry.trap||'Оценка ограничена опубликованными кадрами. Сверьте полный набор серий.'];

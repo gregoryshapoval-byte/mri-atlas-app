@@ -61,6 +61,7 @@ const reports={
 };
 export function vascularReport(page,entry){
  if(!isVascularPage(page))return null;
+ if(entry.report&&entry.zType)return entry.report;
  if(reports[entry.id])return reports[entry.id];
  return null;
 }

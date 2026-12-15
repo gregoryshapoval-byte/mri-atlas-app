@@ -1,3 +1,4 @@
+import {cavernomas,typeBar,typeScheme} from './zabramski-view.js';
 import {review as foldCase} from './clinical-review.js';
 import {brainDesk} from './brain-desk.js';
 import {isStage8Page,stage8Icon,stage8Comparisons,appendStage8Scheme} from './brain-stage8-console.js';
@@ -119,8 +120,19 @@ export function createFigures() {
     const caption = element('figcaption');
     caption.append(element('strong', label));
     if (panel.note) caption.append(element('p', panel.note));
-    control.addEventListener('click', () => zoom(panel, control, caption.cloneNode(true)));
-    result.append(control, caption);
+    let shown=panel;
+    if(panel.targeted){
+      const toggle=button('Весь кадр','zFull');
+      toggle.style.cssText='min-height:40px;padding:5px 12px;background:#163747;border:1px solid #477082;border-radius:9px;color:#a6f1e4;font:600 14px system-ui';
+      toggle.onclick=()=>{
+        shown=shown===panel?{...panel,box:null}:panel;
+        control.replaceChildren(shown===panel?scan:picture(shown));
+        toggle.textContent=shown===panel?'Весь кадр':'К очагу';
+      };
+      result.append(control,toggle,caption);
+    }
+    control.addEventListener('click', () => zoom(shown, control, caption.cloneNode(true)));
+    if(!panel.targeted)result.append(control, caption);
     if (overlay) result.append(overlay);
     return result;
   }
@@ -185,7 +197,8 @@ export function createPatternReading(reference, criteria) {
 }
 
 export function mountViewer(root, page, config, comparisons = []) {
-  const { conditions, cases, conditionAliases = {}, featuredCases = {}, relatedCases = {} } = config;
+  const cases=page==="vascular-malformations"?cavernomas(config.cases):config.cases;
+  const { conditions, conditionAliases = {}, featuredCases = {}, relatedCases = {} } = config;
   const hasScans = id => cases.some(entry => belongs(entry, id) && entry.panels.length);
   const { figure, zoom } = createFigures();
   root.classList.add('neuro-view-viewer');
@@ -305,6 +318,9 @@ export function mountViewer(root, page, config, comparisons = []) {
   let selectedPanel=0;
 
   function showCase(entry,restorePanel=false,requestedPanel) {
+    if(page==='vascular-malformations')typeBar(controls,entry,cases,id=>{
+      query.value='';pattern.value='cavernoma';update(id,false,0);save();
+    });
     current = entry;
     if(!entry)brainDesk(root,page,null);
     selectedPanel=entry&&Number.isInteger(requestedPanel)&&requestedPanel>=0&&requestedPanel<entry.panels.length?requestedPanel:entry&&restorePanel?casePanelFromLocation(entry):0;
@@ -315,7 +331,7 @@ export function mountViewer(root, page, config, comparisons = []) {
     shot.replaceChildren();
     metadata.replaceChildren();
     context.textContent = entry?.phase || '';
-    context.hidden = !context.textContent;
+    context.hidden = Boolean(entry?.zType) || !context.textContent;
     series.hidden = true;
     if (!entry) {if(whiteMatter&&!query.value.trim())appendWhiteMatterScheme(metadata,page,null,pattern.value);if(vascular&&!query.value.trim())appendVascularScheme(metadata,page,null,pattern.value);if(infection&&!query.value.trim())appendInfectionScheme(metadata,null,pattern.value);if(stage7&&!query.value.trim())appendStage7Scheme(metadata,page,null,pattern.value);if(stage8&&!query.value.trim())appendStage8Scheme(metadata,page,null,pattern.value,config.stage8Figures);return;}
     shot.id = 'n306-case-' + entry.id;
@@ -341,7 +357,7 @@ export function mountViewer(root, page, config, comparisons = []) {
     const review = metadata.querySelector('details > summary');
     if (review) review.textContent = 'Что видно на снимках';
     const scheme = fold('Учебная схема');
-    const schemeOk=(infection&&appendInfectionScheme(scheme,entry,pattern.value))||(whiteMatter&&appendWhiteMatterScheme(scheme,page,entry,pattern.value))||(tumor&&appendTumorScheme(scheme,entry.schemePage||page,entry.schemeCondition||entry.condition,entry))||(stage8&&config.stage8Figures?.[entry.condition]&&appendStage8Scheme(scheme,page,entry,pattern.value,config.stage8Figures))||appendCaseScheme(scheme, 'neuro', entry.schemeCondition||entry.condition, entry.schemePage||page)||(vascular&&appendVascularScheme(scheme,page,entry,pattern.value))||(stage7&&appendStage7Scheme(scheme,page,entry,pattern.value))||(stage8&&appendStage8Scheme(scheme,page,entry,pattern.value,config.stage8Figures));
+    const schemeOk=typeScheme(scheme,entry)||(infection&&appendInfectionScheme(scheme,entry,pattern.value))||(whiteMatter&&appendWhiteMatterScheme(scheme,page,entry,pattern.value))||(tumor&&appendTumorScheme(scheme,entry.schemePage||page,entry.schemeCondition||entry.condition,entry))||(stage8&&config.stage8Figures?.[entry.condition]&&appendStage8Scheme(scheme,page,entry,pattern.value,config.stage8Figures))||appendCaseScheme(scheme, 'neuro', entry.schemeCondition||entry.condition, entry.schemePage||page)||(vascular&&appendVascularScheme(scheme,page,entry,pattern.value))||(stage7&&appendStage7Scheme(scheme,page,entry,pattern.value))||(stage8&&appendStage8Scheme(scheme,page,entry,pattern.value,config.stage8Figures));
     if(tumor){const timeline=isFollowupPage(page)?makeFollowupTimeline(entry,figure,index=>{showPanel(index,true);shot.scrollIntoView({block:'start'});}):null;metadata.prepend(makeCaseTools(page,entry,{scheme:schemeOk?scheme:null,comparison:comparisonBlocks[0],timeline,reference:()=>root.querySelector('.brainPatternReading'),readIndex:()=>selectedPanel}));}
     else if(schemeOk){scheme.open=true;metadata.prepend(scheme)}
     if (entry.source || entry.original || entry.license) metadata.append(credit(entry));
@@ -362,12 +378,14 @@ export function mountViewer(root, page, config, comparisons = []) {
 
   function notify() {
     window.dispatchEvent(new CustomEvent('neuro306change', {
-      detail: { page, condition: pattern.value, caseId: current?.id || 'all' }
+      detail: { page, condition: pattern.value, caseId: current?.id || 'all', zType:current?.zType }
     }));
   }
 
   function update(wanted,restorePanel=false,requestedPanel) {
-    const scoped = cases.filter(entry => belongs(entry, pattern.value));
+    const alias=cases.find(e=>e.aliasOf && e.id===wanted);
+    if(alias){wanted=alias.aliasOf;requestedPanel=alias.aliasPanel;}
+    const scoped = cases.filter(entry => !entry.aliasOf && belongs(entry, pattern.value));
     const searchTerm = normalize(query.value);
     visibleCases = scoped.filter(entry => !searchTerm || normalize([
       entry.title, entry.phase, entry.note, entry.trap, entry.authors,
@@ -416,6 +434,11 @@ export function mountViewer(root, page, config, comparisons = []) {
       .map(canonical).find(valid);
     if (linked && (!id || !belongs(linked, id))) id = linked.condition;
     let wanted = linked?.id;
+    const type=searchParams.get('zabramski');
+    if(!wanted&&page==='vascular-malformations'&&type&&(!id||id==='cavernoma')){
+      const target=cases.find(e=>e.zType===type);
+      if(target){wanted=target.id;id='cavernoma';}
+    }
     if (page === 'epilepsy' && [anchor, ...searchParams.values()].includes('DNET · пациентка 20 лет')) {
       id = 'leat';
       wanted = 'PMC8813621-F7';
@@ -428,6 +451,10 @@ export function mountViewer(root, page, config, comparisons = []) {
   function save() {
     const url = new URL(location.href);
     url.searchParams.set('condition306', pattern.value);
+    if(page==='vascular-malformations'){
+      if(current?.zType&&current.zType!=='?')url.searchParams.set('zabramski',current.zType);
+      else url.searchParams.delete('zabramski');
+    }
     if (page === 'brain-oncology247' && pattern.value !== 'all') url.searchParams.set('topic', pattern.value);
     if (current) {url.searchParams.set('case306', current.id);url.searchParams.set('panel306',String(selectedPanel+1));}
     else {url.searchParams.delete('case306');url.searchParams.delete('panel306');}
@@ -435,6 +462,13 @@ export function mountViewer(root, page, config, comparisons = []) {
     history.replaceState(history.state, '', url);
   }
 
+  if(page==='vascular-malformations')document.getElementById('zabramski-type')?.addEventListener('change',event=>{
+    const target=cases.find(e=>e.zType===event.target.value);
+    if(!target||target.zType===current?.zType)return;
+    const hash=location.hash;
+    query.value='';pattern.value='cavernoma';update(target.id,false,0);save();
+    if(hash==='#zabramski-photos')history.replaceState(history.state,'',hash);
+  });
   pattern.addEventListener('change', () => {
     query.value = '';
     update();
