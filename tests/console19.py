@@ -54,3 +54,15 @@ with h['serve']() as base,h['sync_playwright']() as pw:
  p.wait_for_function("document.querySelector('.f18 [role=status]').innerText.includes('Скопировано')")
  assert p.evaluate('navigator.clipboard.readText()')=='Текст\nДополнение'
  print('3 OK',flush=True)
+ p.goto(base+'knee-sif.html')
+ p.locator('#formLink18').wait_for()
+ assert p.locator('#clinicalKeys button,#atlasTasks button').filter(has_text='Измерения').count()==1
+ before=p.evaluate('scrollY')
+ p.locator('#clinicalKeys').get_by_text('Описание').click()
+ p.locator('#reading19').click()
+ assert abs(p.evaluate('scrollY')-before)<100
+ print('4 OK',flush=True)
+ for name,target in [('Измерения','anatomy325'),('Отличия','compare325')]:
+  p.locator('#clinicalKeys').get_by_text(name,exact=True).click()
+  p.wait_for_function('id=>{const n=document.getElementById(id);return n.offsetWidth&&Math.abs(n.getBoundingClientRect().top)<200}',arg=target)
+ assert not errors,errors

@@ -138,8 +138,8 @@ with sync_playwright() as pw:
     }""",html)
     for w,h in [(320,640),(360,800),(393,852),(852,393)]:
         p.set_viewport_size(dict(width=w,height=h))
-        assert p.evaluate('inspectTasks()')==32
-        print(w,'clinical actions',32)
+        assert p.evaluate('inspectTasks()')==30  # Two SIF targets remain in the sticky bar only (console19).
+        print(w,'clinical actions',30)
     # Navigate to a blank destination and back. A fresh document must recover
     # its actual selected topic from history, independently of the image files.
     back=browser.new_page(viewport=dict(width=320,height=640),has_touch=True)

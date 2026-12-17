@@ -90,7 +90,7 @@ const taskTargets={
  'endometrial-cancer':[['Инвазия','ec8-assessment'],['FIGO','ec-stages'],['Примеры','ec-reports']],
  'orads-mri':[['Оценка','score'],['Критерии','ov-guide'],['Шаблон','report280']],
  'breast-mri':[['BI-RADS','birads'],['Циферблат','breastClock'],['Шаблоны','report']],
- 'knee-sif':[['Измерения','anatomy325'],['Критерии','compare325'],['Шаблоны','reports325']],
+ 'knee-sif':[['Шаблоны','reports325']],
  cartilage:[['Размеры','anatomy326'],['Шкалы','compare326'],['Шаблоны','reports326']],
  virads:[['Критерии','u9rules'],['Сравнение','compare'],['Ловушки','pitfalls']]
 };
@@ -118,7 +118,7 @@ function taskLinks(page,title){
  title.after(nav);
  byId('formLink18')?.joinTasks?.(nav);
  const target=location.hash.slice(1);
- if(rows.some(([,id])=>id===target)&&page!=='endometrial-cancer'){
+ if((rows.some(([,id])=>id===target)||page==='knee-sif'&&['compare325','anatomy325'].includes(target))&&page!=='endometrial-cancer'){
   requestAnimationFrame(()=>{
    const dest=byId(target);
    if(dest&&location.hash==='#'+target)goTo(dest,byId('clinicalKeys')||nav);
@@ -127,9 +127,40 @@ function taskLinks(page,title){
 }
 // Only reviewed destinations. Keep the existing draft and all original report anchors.
 const reviewed19=new Set('acl-postop adenomyosis after-treatment ankle-impingement ankle-ligaments ankle-tendons atrophy biceps-tendon bladder-urethra bone-guide bone-lesions bone-marrow bone-protocol bone-ssr brachial-plexus-mri brain brain-3d brain-clinical299 brain-cysts brain-infections brain-metastases-module brain-mimics331 brain-oncology247 brain-trauma brain-tumor-cases brain-tumors breast-birads breast-bpe breast-implants breast-mimics breast-mri breast-postop breast-real breast-response breast-staging breast-station cartilage cerebral-arteries cervical-cancer chiari collateral-ligaments cruciate-ligaments csf-disorders cuff demyelination dural-av-fistula endometrial-cancer endometriosis epilepsy female-pelvis-clinical female-pelvis-mri female-pelvis-navigator female-post-treatment fibroids foot-arthritis foot-mri foot-nerves foot-stress glioma-followup hand-mri head-ct heel-pain knee knee-3d knee-arthritis knee-bursae knee-mri knee-navigator knee-nerves knee-sif knee-tissues ligaments male-pelvis-mri male-pelvis-navigator male-urethra morton-neuroma moyamoya306 mullerian-anomalies neurofibromatosis nvc310 optic-pathway orads-mri orbit-apex orbit-globe orbit-inflammation orbit-lacrimal orbit-muscles orbit-navigator orbit-protocol orbit-tumors orbit-vascular orbits-anatomy pacns306 patella-atlas pelvic-prolapse pelvis-stress perianal-cases perianal-mri peritoneum-spaces pilonidal-sinus presacral-masses prostate-adt prostate-cancer prostate-comparisons prostate-recurrence rcvs306 rectal-cancer rectal-post-treatment sacroiliitis shoulder shoulder-hill-sachs shoulder-instability shoulder-labrum shoulder-labrum-model shoulder-mri shoulder-navigator shoulder-stage7 shoulder-stage8 shoulder-stage9 small-vessel stroke talar-olt testis-benign toxic-hypoxic vascular-malformations vascular-mimics306 venous-aneurysm-sah virads wrist-arthritis-atlas wrist-bone-atlas wrist-cartilage-atlas wrist-clinical wrist-druj wrist-instability wrist-interosseous wrist-mass-atlas wrist-mri wrist-navigator wrist-nerve-atlas wrist-nerves wrist-tendon-atlas wrist-tfcc-normal'.split(' '));
+// One temporary return point for long jumps within this document. No storage.
+function returnToReading19(){
+ let back,token=0;
+ const clear=()=>{token++;back?.remove();back=null};
+ document.addEventListener('change',e=>{if(e.target.matches('select')&&!e.target.closest('dialog'))clear()});
+ window.addEventListener('pagehide',clear);
+ document.addEventListener('click',e=>{
+  const item=e.target.closest('#clinicalKeys button,#atlasTasks button,main a[href^="#"]');
+  if(!item||item.closest('dialog')||item.id==='formLink18'||item.closest('[hidden]'))return;
+  const top=scrollY;
+  if(document.documentElement.scrollHeight<3*innerHeight)return;
+  if(back)return;
+  const ticket=++token;
+  const anchor=document.elementFromPoint(innerWidth/2,innerHeight*.45);
+  const before=anchor?.getBoundingClientRect().top;
+  setTimeout(()=>{
+   if(ticket!==token||Math.abs(scrollY-top)<innerHeight*.8||document.querySelector('dialog[open]'))return;
+   const b=control('↶ К месту чтения',()=>{
+    const shift=anchor?.isConnected&&anchor.getClientRects().length?
+     anchor.getBoundingClientRect().top-before:top-scrollY;
+    clear();
+    window.scrollTo({top:Math.abs(scrollY+shift-top)<innerHeight?scrollY+shift:top,behavior:'instant'});
+    item.focus({preventScroll:true});
+   });
+   b.id='reading19';back=b;
+   b.style.cssText='position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:18;padding:8px 12px;min-height:44px;width:auto;border-radius:12px;border:1px solid #61938f;background:#153844;color:#b7f4e5;font:600 14px system-ui';
+   document.body.append(b);
+  },320);
+ },true);
+}
 export function installClinicalKeys(){
  const main=document.querySelector('main'),title=main?.querySelector('h1'),page=location.pathname.split('/').pop().replace(/\.html$/,'');
  if(!main||!title||byId('clinicalKeys'))return;
+ if(reviewed19.has(page))returnToReading19();
  taskLinks(page,title);
  const scope=document.body.dataset.scope271;
  const family=scope?.endsWith('-arthritis')?'inflammatory-arthritis':scope?.endsWith('-stress')?'stress-fractures':scope?.endsWith('-nerves')?'tunnel-neuropathies':null;
