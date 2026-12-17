@@ -83,6 +83,18 @@ function styles(){
  .qSheet .qSizes button{flex:1}
  .qSheet button:disabled{opacity:.3;cursor:default}
  .qSheet .qBody>button{justify-content:flex-start;gap:10px;padding:9px;text-align:left}
+ .qSheet .qBody>button.qCompareButton{display:grid;gap:2px;color:#a1eddd;border:1px solid #417973;background:#153b40;line-height:1.3}
+ .qSheet .qCompareButton small{font-weight:400;color:#deeff5;margin:0}
+ .qSheet .qCompare18{display:grid;gap:7px;min-width:0}
+ .qSheet .qCompare18 .qRow{flex-wrap:wrap;gap:6px}
+ .qSheet .qCompare18 .qRow a{flex-direction:column;align-items:flex-start;gap:3px;overflow-wrap:anywhere;min-height:44px}
+ .qSheet .qCompare18 .qRow a>small{color:#92e5d8}
+ .qSheet .qCompare18 .qRow button:first-child{padding:0;position:relative;border:2px solid transparent}
+ .qSheet .qCompare18 .qRow button[aria-pressed=true]{border-color:#85e6ce}
+ .qSheet .qCompare18 .qRow button:first-child::after{content:'＋';position:absolute;bottom:0;right:0;background:#0d1e2bcb;border-radius:4px;padding:2px;color:white}
+ .qSheet .qCompare18 .qPhoto{display:block;width:clamp(74px,25vw,122px)}
+ .qSheet .qCompare18 .atlasCite{flex-basis:100%}
+ .qSheet .qZoom18 .qPhoto{width:min(100%,52vh);margin:0 auto 5px}
  @media(min-width:740px){.atlasQuick .qGrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
  `;
  document.head.append(s);
@@ -103,6 +115,35 @@ const findingQuestions={
  'female-pelvis':{cervix:'Где видны изменения?',myoma:'Как узел связан с полостью и серозой?',lining:'Где проходит граница с миометрием?',cyst:'Как выглядят содержимое и стенка?',solid:'Как выглядит солидный компонент?'}
 };
 
+const comparisons18={
+ "brain/white":["Лакуна или расширенное периваскулярное пространство?", "small-vessel.html?case306=lacune", "small-vessel.html?case306=pvs"],
+ "brain/ring":["Как выглядит стенка и где ограничена диффузия?", "brain-infections.html?case306=abscess-gd", "brain-infections.html?case306=gbm-gd", "brain-infections.html?case306=tdl-gd"],
+ "brain/vent":["Где расширены ликворные пространства?", "csf-disorders.html?case306=aqueduct1", "csf-disorders.html?case306=nph", "csf-disorders.html?case306=exvacuo"],
+ "orbits/nerve":["Изменён нерв или его оболочки?", "optic-pathway.html?topic=optic-neuritis&frame=2", "optic-pathway.html?topic=perineuritis&frame=1", "orbit-tumors.html?topic=sheath-meningioma&frame=3"],
+ "orbits/muscles":["Брюшко, сухожилие или соседние ткани?", "orbit-muscles.html?topic=ted&frame=1", "orbit-muscles.html?topic=myositis&frame=2", "orbit-inflammation.html?topic=igg4&frame=1"],
+ "orbits/mass":["Как выглядит узел в орбите?", "orbit-vascular.html?topic=cvm&frame=1", "orbit-tumors.html?topic=schwannoma&frame=2", "orbit-tumors.html?topic=lymphoma&frame=3"],
+ "wrist/disc":["Карман, центральный дефект или дегенерация?", "wrist-clinical.html?quickPhoto=recess#recess", "wrist-clinical.html?quickPhoto=borstel-11#central", "wrist-clinical.html?quickPhoto=mixed-disc#palmer-2c"],
+ "wrist/side":["Где повреждено локтевое прикрепление?", "wrist-clinical.html?quickPhoto=nevalainen-1a#ulnar-attachment", "wrist-clinical.html?quickPhoto=complete-ulnar#fovea", "wrist-clinical.html?quickPhoto=styloid#styloid"],
+ "wrist/synovia":["Жидкость или утолщённая синовия?", "wrist-arthritis-atlas.html#effusion", "wrist-arthritis-atlas.html#synovitis"],
+ "shoulder/cuff":["Сохраняются ли непрерывные волокна?", "cuff.html?cuffCase=tendinosis&cuffFrame=0", "cuff.html?cuffCase=articular&cuffFrame=0", "cuff.html?cuffCase=full&cuffFrame=0"],
+ "shoulder/labrum":["Вариант строения или повреждение губы?", "shoulder-labrum.html?labrum267=recess-pd&mode=mri&frame=0", "shoulder-labrum.html?labrum267=buford-pd&mode=mri&frame=0", "shoulder-labrum.html?labrum267=slap-curve&mode=mri&frame=0"],
+ "shoulder/tendon":["Что видно в сухожилии длинной головки бицепса?", "biceps-tendon.html?case=tendinopathy&frame=0", "biceps-tendon.html?case=partial&frame=0", "biceps-tendon.html?case=complete&frame=0"],
+ "foot/deltoid":["Дельтовидная связка сохранена или повреждён один из слоёв?", "ankle-ligaments.html?case274=deltoid-normal", "ankle-ligaments.html?case274=deltoid-deep-partial", "ankle-ligaments.html?case274=deltoid-superficial-partial"],
+ "foot/achilles":["Часть волокон сохранена или есть диастаз?", "ankle-tendons.html?case274=achilles-partial", "ankle-tendons.html?case274=g10"],
+ "foot/cartilage":["Хрящ, субхондральный перелом или отделение фрагмента?", "talar-olt.html?case274=r2a", "talar-olt.html?case274=r2cd", "talar-olt.html?case274=r2e"],
+ "knee/meniscus":["Как ориентирована линия разрыва?", "knee-navigator.html?quickFrame=0#case=meniscus-horizontal", "knee-navigator.html?quickFrame=0#case=meniscus-longitudinal", "knee-navigator.html?quickFrame=0#case=meniscus-radial"],
+ "knee/cross":["Разрыв ПКС или мукоидная дегенерация?", "knee-navigator.html?quickFrame=0#case=cruciate-acl-partial", "knee-navigator.html?quickFrame=0#case=cruciate-acl-complete", "knee-navigator.html?quickFrame=0#case=cruciate-acl-mucoid"],
+ "knee/line":["SIFK, SIF-ON или системный остеонекроз?", "knee-navigator.html?quickFrame=0#case=subchondral-sifk", "knee-navigator.html?quickFrame=0#case=subchondral-sif-on", "knee-navigator.html?quickFrame=0#case=subchondral-avn"],
+ "breast/mass":["Каковы контуры и структура узла?", "breast-real.html?quickPhoto=1#fibroadenoma", "breast-real.html?quickPhoto=1#invasive-mass", "breast-mimics.html?quickPhoto=1#papilloma"],
+ "breast/rim":["Что находится в центре и по периферии?", "breast-mimics.html?quickPhoto=2#abscess", "breast-mimics.html?quickPhoto=1#rim-cancer", "breast-postop.html?quickPhoto=2#enhancing-fat-necrosis"],
+ "breast/implant":["Складка или нарушение целостности импланта?", "breast-implants.html?quickPhoto=1#implant-folds", "breast-implants.html?quickPhoto=1#implant-intracapsular", "breast-implants.html?quickPhoto=1#implant-extracapsular"],
+ "female-pelvis/junction":["Локальное утолщение, аденомиома или сокращение?", "adenomyosis.html?pelvisOrigin=female&caseAdeno=focal&frame=0", "adenomyosis.html?pelvisOrigin=female&caseAdeno=adenomyoma&frame=0", "adenomyosis.html?pelvisOrigin=female&caseAdeno=contraction&frame=0"],
+ "female-pelvis/lining":["Что деформирует полость матки?", "endometrial-cancer.html?pelvisOrigin=female&ecdiff=polyp&diffFrame=0#ec8-differential", "endometrial-cancer.html?pelvisOrigin=female&ecdiff=hyperplasia&diffFrame=0#ec8-differential", "endometrial-cancer.html?pelvisOrigin=female&ecdiff=fibroid&diffFrame=0#ec8-differential"],
+ "female-pelvis/dwi":["Как выглядят солидные образования миометрия?", "fibroids.html?pelvisOrigin=female&caseMyoma=cellular&frame=1", "fibroids.html?pelvisOrigin=female&caseMyoma=lms&frame=1"],
+ "male-pelvis/pz":["Как соотносятся форма очага, диффузия и усиление?", "prostate-cancer.html?pelvisOrigin=male&case338=esur-pz4&frame=0#real338", "prostate-cancer.html?pelvisOrigin=male&case338=esur-pz2&frame=0#real338", "prostate-cancer.html?pelvisOrigin=male&case338=focal-prostatitis&frame=0#real338"],
+ "male-pelvis/tz":["Каковы форма узла и границы капсулы?", "prostate-cancer.html?pelvisOrigin=male&case338=TZ-2&frame=0#real338", "prostate-cancer.html?pelvisOrigin=male&case338=TZ-3&frame=0#real338", "prostate-cancer.html?pelvisOrigin=male&case338=TZ-4&frame=0#real338"],
+ "male-pelvis/crt":["Что осталось в зоне опухоли после лечения?", "rectal-post-treatment.html?pelvisOrigin=male&postCase=fibrosis&frame=1#cases", "rectal-post-treatment.html?pelvisOrigin=male&postCase=complete&frame=1#cases", "rectal-post-treatment.html?pelvisOrigin=male&postCase=residual-dwi&frame=2#cases"],
+};
 function findingTopics(group,routes){
  const available=new Set(group.items.map(r=>r.url)),topics=[];
  function add(title,rows,color,hint){
@@ -228,8 +269,8 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
 
  // The history entry restores a browser Back even if the WebView rebuilt the page.
  // Session state also covers the area's explicit header link from a clinical case.
- function remember(key,url,section,fromAll,direct=false){
-  const state={key,url,top:dlg.scrollTop,topic:section?.title,fromAll,direct};
+ function remember(key,url,section,fromAll,direct=false,compare=false){
+  const state={key,url,top:dlg.scrollTop,topic:section?.title,fromAll,direct,compare};
   try{history.replaceState({...history.state,[positionKey]:state},'')}catch{}
   try{sessionStorage.setItem(positionKey,JSON.stringify(state))}catch{}
  }
@@ -253,10 +294,59 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
   }catch{}
   forget();
   if((!prefs.closed||state?.fromAll)&&knownTarget(state)){
+   if(state.compare&&compareCases(state.key,state.fromAll,state.url,state.top))return;
    const selection=groups.get(state.key).topics?.find(t=>t.title===state.topic&&
     (t.rows?.includes(state.url)||t.links?.some(a=>a.url===state.url)));
    cards(state.key,state.top,state.url,selection,state.fromAll,state.direct);
   }
+ }
+ // Keep the actual case URLs, crops and orientation of the regional examples.
+ function choicesFor(key){
+  const group=groups.get(key),preset=comparisons18[area+'/'+key];
+  if(!preset||!group)return [];
+  const rows=preset.slice(1).map(url=>group.rows.find(r=>r.url===url));
+  return rows.every(Boolean)?rows:[];
+ }
+ function compareCases(key,fromAll,last,top=0){
+  const rows=choicesFor(key);
+  if(!rows.length)return false;
+  const body=sheet('Сравнение · '+groups.get(key).title,()=>cards(key,0,null,null,fromAll));
+  const box=el('div','','qCompare18');
+  box.append(el('strong',comparisons18[area+'/'+key][0]));
+  const zoom=el('div','','qZoom18');
+  zoom.hidden=true;
+  const toggles=[];
+  function photo(r){
+   const frame=el('span','','qPhoto'),img=el('img');img.src=r.file;img.alt=r.title;
+   if(r.flipY)frame.style.transform='scaleY(-1)';
+   if(r.crop){
+    const [w,h,x,y]=r.crop;
+    img.style.cssText='width:'+100*w+'%;height:'+100*h+'%;left:'+(-100*x)+'%;top:'+(-100*y)+'%';
+   }
+   frame.append(img);return frame;
+  }
+  for(const r of rows){
+   const item=el('div','','qRow'),open=el('a'),caption=el('span',r.title);
+   if(r.caption&&r.caption!==r.title)caption.append(el('small',r.caption));
+   if(r.badge)caption.append(el('small',r.badge,'qBadge'));
+   open.href=r.url;open.append(caption,el('small','Открыть случай →'));
+   open.onclick=()=>remember(key,r.url,null,fromAll,false,true);
+   const toggle=btn('',()=>{
+    const active=toggle.getAttribute('aria-pressed')!=='true';
+    for(const b of toggles)b.setAttribute('aria-pressed',String(active&&toggle===b));
+    zoom.replaceChildren();zoom.hidden=!active;
+    if(active){
+     zoom.append(photo(r),el('strong',r.title));
+     zoom.scrollIntoView({block:'nearest'});
+    }
+   });
+   toggle.append(photo(r));toggle.setAttribute('aria-label','Увеличить · '+r.title);
+   toggle.setAttribute('aria-pressed','false');toggles.push(toggle);
+   if(last===r.url)item.classList.add('qLast');
+   item.append(toggle,open);box.append(item);
+  }
+  box.append(zoom);body.append(box);dlg.scrollTop=top;
+  return true;
  }
  function cards(key,top=0,last,topic,fromAll=false,direct=false){
   const group=groups.get(key);
@@ -275,6 +365,10 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
    group.links.forEach(jump);dlg.scrollTop=top;return;
   }
   if(group.topics&&!section){
+   if(choicesFor(key).length){
+    const compare=btn('Сравнить варианты',()=>compareCases(key,fromAll),'qCompareButton');
+    compare.append(el('small',comparisons18[area+'/'+key][0]));body.append(compare);
+   }
    if(group.action)jump(group.action);
    const tiles=el('div','','qTopics');
    for(const t of group.topics){
