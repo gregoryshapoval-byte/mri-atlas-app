@@ -32,3 +32,14 @@ test({skin:''},'не определена');
 test({span:'12'},'Проверьте');
 test({span:'90'},'cT2');
 console.log('Breast guide OK');
+
+for(const term of ['часы','циферблат','по часам','локализация'])assert.equal(search(term)[0].url,'breast-mri.html#breastClock');
+assert.match(read('breast-mri.html'),/id="breastClock"><h3>Часы и сторона пациента<\/h3><div id="clockFigure"/);
+const code=read('breast232.js');
+const route=code.slice(code.indexOf('function openReferenceTab()'),code.indexOf("tab('patterns');\nopenReferenceTab();"));
+const go=Function('location','tabs','tab','$','requestAnimationFrame','document',route+'\nreturn openReferenceTab') ;
+const visited=[];
+for(const hash of ['#breastClock','#lexicon','#birads']){
+ go({hash},['lexicon','birads'].map(tab=>({dataset:{tab}})),id=>visited.push(id),id=>({hidden:false,scrollIntoView:()=>visited.push(id)}),fn=>fn(),{readyState:'complete'})();
+}
+assert.deepEqual(visited,['lexicon','#breastClock','lexicon','birads']);

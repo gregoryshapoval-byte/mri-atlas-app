@@ -51,10 +51,12 @@ add('bpe',[
  ['fgt','Фиброгландулярная ткань','Оцените количество ткани на T1','Степень усиления оцените отдельно','Большой объём ткани не означает выраженный фон','levels','фон','fgt']
 ]);
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').trim();
+const clockLink={title:'Локализация по часам',url:'breast-mri.html#breastClock',kind:'Циферблат · правая и левая железа'};
 export function breastHits(query){
  const q=norm(query);
  const study={title:'УЦ МЖ · Учебный центр GE',url:'breast-station.html#geLearn',kind:'Уроки'};
  const extra=q&&q.split(/\s+/).every(w=>'уц мж учебный центр обучение уроки ge volume viewer mr breast молочные железы roi карты msi pei ser субтракция практикум'.includes(w))?[study]:[];
+ if(/циферблат|час(?:ы|ам|ах|ов)?(?:\s|$)|локализац/.test(q))extra.unshift(clockLink);
  if(/стадир|распростран|^tnm$|^ct$/.test(q))extra.push({title:'Рак МЖ · оценить местное распространение',url:'breast-staging.html#breastT',kind:'Стадирование'});
  return extra.concat(Object.values(cases).filter(c=>{
    const text=norm([c.title,c.sign,c.aliases,...c.tags].join(' '));
@@ -83,6 +85,13 @@ export function breastHome(host){
   caption.textContent=hint;caption.style.cssText='font:400 12px/1.35 system-ui;color:#c1d8e1;margin-top:3px';
   a.append(caption);school.append(a);
  }
+ const clock=document.createElement('a');
+ clock.href=clockLink.url;
+ clock.style.cssText='grid-column:1/-1;display:flex;align-items:center;gap:10px;box-sizing:border-box;min-height:48px;padding:8px 12px;border:1px solid #456581;background:#172d40;color:#e3f3ff;border-radius:12px;font:650 15px/1.3 system-ui;text-decoration:none';
+ clock.innerHTML='<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#90d5f9" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg>';
+ const label=document.createElement('span'),arrow=document.createElement('span');
+ label.textContent=clockLink.title;arrow.textContent='›';arrow.style.cssText='margin-left:auto;color:#8ce4d5;font-size:22px';
+ clock.append(label,arrow);school.append(clock);
  panel.nav.prepend(school);
  const key='breastFilters1';
  let state={tags:[],compact:false,more:false};

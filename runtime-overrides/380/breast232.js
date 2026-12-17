@@ -119,6 +119,16 @@ $('#patternFigure').onclick=()=>zoom(selected.label,pattern(selected));$('#impla
 $('#clockFigure').innerHTML=clock();choices();select(selected);selectImplant(selectedImplant);selectCategory(data.categories[0]);kinetics();
 function openReferenceTab() {
  const id = location.hash.slice(1);
+ if(id==='breastClock'){
+  tab('lexicon');
+  const reveal=()=>{
+   if(location.hash==='#breastClock'&&!$('#lexicon').hidden)
+    $('#breastClock').scrollIntoView({block:'center',behavior:'instant'});
+  };
+  requestAnimationFrame(reveal);
+  if(document.readyState!=='complete')window.addEventListener('load',()=>requestAnimationFrame(reveal),{once:true});
+  return;
+ }
  if (tabs.some(button => button.dataset.tab === id)) tab(id);
 }
 tab('patterns');
