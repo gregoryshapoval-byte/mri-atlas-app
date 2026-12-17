@@ -5,7 +5,7 @@ const read=name=>readFileSync(new URL('../runtime-overrides/380/'+name+'.js',imp
 const f=Function(read('cervical-stage9')+'\nreturn cervicalEstimate')();
 const groups=Function('location',read('pelvis-quick')+'\nreturn femaleFindings()')({href:'https://local/region.html'});
 const c=groups.find(g=>g.key==='cervix');
-assert.equal(c.topics.length,6);
+assert.deepEqual(c.topics.map(t=>t.title),['Нормальная анатомия','Доброкачественные изменения','Как различить?','Строма и параметрий','Свод и влагалище','Соседние органы','После лечения','Лимфоузлы']);
 assert.ok(c.action.url.includes('stageGuide=1'));
 const urls=c.topics.flatMap(t=>t.rows||[]);
 for(const r of [...c.normal,...c.items])assert.ok(urls.includes(r.url),r.url);

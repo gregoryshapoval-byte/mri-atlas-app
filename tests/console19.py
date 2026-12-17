@@ -66,3 +66,23 @@ with h['serve']() as base,h['sync_playwright']() as pw:
   p.locator('#clinicalKeys').get_by_text(name,exact=True).click()
   p.wait_for_function('id=>{const n=document.getElementById(id);return n.offsetWidth&&Math.abs(n.getBoundingClientRect().top)<200}',arg=target)
  assert not errors,errors
+ p.goto(base+'index.html')
+ for w,hgt in [(320,640),(360,800),(393,852),(412,915),(852,393)]:
+  p.set_viewport_size(dict(width=w,height=hgt))
+  p.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+  if hgt<760:p.evaluate("window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})")
+  assert p.locator('.areaCard').count()==18
+  bounds=p.evaluate("""()=>{
+   const dock=document.querySelector('.homeDock359').getBoundingClientRect().top;
+   const cards=[...document.querySelectorAll('.areaCard')];
+   const last=cards.at(-1).getBoundingClientRect();
+   return [last.bottom,dock,cards.filter(c=>c.scrollWidth>c.clientWidth+1||c.offsetHeight<44).map(c=>c.innerText)]
+  }""")
+  print(w,bounds,flush=True)
+  assert bounds[0]<=bounds[1] and not bounds[2]
+ p.set_viewport_size(dict(width=360,height=480))
+ assert results('Хеппл 3')
+ p.locator('.searchCard252 a').first.tap()
+ p.wait_for_url('**/talar-olt.html*')
+ assert not errors,errors
+ print('6 OK')
