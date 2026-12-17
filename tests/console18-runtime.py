@@ -47,7 +47,7 @@ with h['serve']() as url,h['sync_playwright']() as pw:
     n+=1
    d.locator('[aria-label="Закрыть"]').first.click()
   print(area,n,flush=True)
-  assert n==3,area
+  assert n==(6 if area=='foot' else 5),area
   comparisons+=n
  print(comparisons,'groups',photos,'previews',flush=True)
  b.close()
