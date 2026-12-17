@@ -417,7 +417,7 @@ function compact(){
    intro.push(prev);
   }
  }
- if(page==='rectal-cancer')intro.push(...document.querySelectorAll('.rectal-heading > :not(h1)'));
+ if(page==='rectal-cancer')intro.push(...document.querySelectorAll('.rectal-heading > :not(h1,#atlasTasks,#formLink18,#clinicalKeys,#clinicalBrief)'));
  if(!intro.length)return true;
  const first=intro.at(-1),toggle=button('',()=>set(toggle.getAttribute('aria-expanded')==='false'));
  toggle.className='intro14';

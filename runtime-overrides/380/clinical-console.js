@@ -113,9 +113,10 @@ function taskLinks(page,title){
  if(!nav.childElementCount)return;
  document.head.append(make('style',`
  #atlasTasks{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0;grid-column:1/-1}
- #atlasTasks button{flex:1 1 60px;min-width:0;min-height:44px;padding:4px 2px;white-space:normal;overflow-wrap:anywhere;cursor:pointer;background:#16323d;color:#a6eee0;border:1px solid #33586a;border-radius:10px;font:600 clamp(12px,3.3vw,14px)/1.2 system-ui}
+ #atlasTasks button{flex:1 1 65px;min-width:0;min-height:44px;padding:4px 2px;white-space:normal;overflow-wrap:anywhere;cursor:pointer;background:#16323d;color:#a6eee0;border:1px solid #33586a;border-radius:10px;font:600 clamp(12px,3.3vw,14px)/1.2 system-ui}
  `));
  title.after(nav);
+ byId('formLink18')?.joinTasks?.(nav);
  const target=location.hash.slice(1);
  if(rows.some(([,id])=>id===target)&&page!=='endometrial-cancer'){
   requestAnimationFrame(()=>{

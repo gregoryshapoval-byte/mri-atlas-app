@@ -40,13 +40,14 @@ function remember(){
 function historyButton(parent){
  const host=create('atlas-recent'),root=host.attachShadow({mode:'open'});
  const btn=create('button'),dlg=create('dialog'),head=create('div'),list=create('div'),exit=create('button','Закрыть');
- btn.type=exit.type='button';btn.title='Последние патологии';btn.setAttribute('aria-label',btn.title);
+ const regional=location.pathname.endsWith('/region.html')&&['brain','orbits','shoulder','wrist','foot','knee','breast','female-pelvis','male-pelvis'].includes(new URLSearchParams(location.search).get('area'));
+ btn.type=exit.type='button';btn.title=regional?'Последние случаи во всех областях':'Последние патологии';btn.setAttribute('aria-label',btn.title);
  btn.innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5v5h5M3 10a9 9 0 1 1 2 8M12 7v5l3 2"/></svg>';
  dlg.setAttribute('aria-label',btn.title);head.append(create('strong',btn.title),exit);dlg.append(head,list);
  root.append(create('style',`
  :host{display:inline-flex;flex:0 0 auto;align-self:center;vertical-align:middle;font:14px/1.35 system-ui}
  button,a{border:1px solid #395769;background:#152d3e;color:#a1e9dd;border-radius:10px;cursor:pointer;font:inherit;padding:7px}
- button{display:grid;place-items:center;min-width:38px;min-height:38px}
+ button{display:grid;place-items:center;min-width:${regional?44:38}px;min-height:${regional?44:38}px}
  dialog{color:#e7f4fa;background:#0b1824;border:1px solid #416578;border-radius:16px;width:min(85vw,420px);margin:auto;padding:13px;max-height:80dvh}
  dialog::backdrop{background:#03090ed9}dialog>div:first-child{display:flex;align-items:center;justify-content:space-between}
  a{display:block;text-decoration:none;margin-top:7px;overflow-wrap:anywhere;font-weight:600;padding:10px}

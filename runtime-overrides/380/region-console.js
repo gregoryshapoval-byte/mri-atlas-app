@@ -57,7 +57,7 @@ export function regionalSearch(region,items,input,host){
    const b=text('button',label);b.type='button';controls.set(id,b);bar.append(b);
    b.onclick=()=>{mode=mode===id?'':id;limit=8;input.value='';input.dispatchEvent(new Event('input'))};
  }
- add('favorites','★ Избранное');add('recent','Последние 5');
+ add('favorites','★ Избранное');add('recent',document.body.classList.contains('compactRegion18')?'Недавние здесь':'Последние 5');
  const clear=text('button','Очистить');clear.type='button';bar.append(clear);
  clear.onclick=()=>{input.value='';mode='';input.dispatchEvent(new Event('input'));input.focus()};
  input.addEventListener('input',e=>{if(e.isTrusted||input.value){mode='';limit=8}});

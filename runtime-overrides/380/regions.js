@@ -383,6 +383,43 @@ function renderGroupedMenu() {
   if(area==='foot'&&!term){search.placeholder='Диагноз или признак…';ankleMenu(host,brainRow)}
   if(area==='knee'&&!term){search.placeholder='Корень, ПКС, отёк, SIFK…';kneeHome(host)}
 }
+const compactRegions18=['brain','orbits','shoulder','wrist','foot','knee','breast','female-pelvis','male-pelvis'];
+if(compactRegions18.includes(area)){
+ const header=document.querySelector('.menuHeader'),brand=header?.querySelector('.appBrand');
+ const heading=document.getElementById('heading');
+ if(brand&&heading){
+  document.body.classList.add('compactRegion18');
+  brand.replaceWith(heading);
+  const css=document.createElement('style');
+  css.textContent=`
+  .compactRegion18 .menuHeader{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:4px 12px}
+  .compactRegion18 .menuHeader .backPill{min-height:44px;min-width:44px;box-sizing:border-box;justify-content:center}
+  .compactRegion18 .menuHeader .backPill span{display:none}
+  .compactRegion18 #heading{flex:1;min-width:0;margin:0;text-align:center;font:700 clamp(16px,5vw,21px)/1.15 system-ui;overflow-wrap:anywhere}
+  .compactRegion18 .regionHeading,.compactRegion18 .sectionLine:has(#sectionCount:empty),.compactRegion18 .areaMatches:empty{display:none}
+  .compactRegion18 .menuMain{padding-top:6px}
+  .compactRegion18 .moduleSearch{margin:0 0 5px;min-height:44px}
+  .compactRegion18 .areaShortcuts{margin:0 0 4px;gap:4px}
+  .compactRegion18 .areaShortcuts button{flex:1 1 auto;padding:5px;font-size:13px}
+  .compactRegion18 #cards .consoleRoutes{margin:0;gap:4px}
+  .compactRegion18 #cards .consoleRoutes summary{display:flex;align-items:center;padding:5px 8px;line-height:1.2}
+  .compactRegion18 #cards .consoleRoutes summary::after{content:'＋';color:#88c9bf;margin-left:auto}
+  .compactRegion18 #cards .consoleRoutes details[open] summary::after{content:'−'}
+  .compactRegion18 #cards .consoleRoutes details{min-width:0}
+  .compactRegion18 .atlasQuick .qGrid>*{min-height:60px;padding:4px;gap:2px;line-height:1.15}
+  .compactRegion18 .atlasQuick .qGrid svg{width:21px;height:21px}
+  .compactRegion18 .atlasQuick :is(.fpDirect,.kTop,#breastSchool) a{min-height:44px!important;display:flex!important;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:5px!important;font-size:13px!important}
+  .compactRegion18 .atlasQuick :is(.fpDirect,.kTop,#breastSchool) small{display:none!important}
+  .compactRegion18 #breastSchool a:last-child{justify-content:flex-start;padding-inline:12px!important}
+  .compactRegion18 .atlasQuick :is(.fpDirect,.kTop,#breastSchool){margin-bottom:0!important}
+  @media(min-width:700px){
+    .compactRegion18 #cards .consoleRoutes details{flex:1 1 20%}
+    .compactRegion18 #cards .consoleRoutes details[open]{flex-basis:100%}
+  }`;
+  document.head.append(css);
+ }
+}
+
 const directSearch=r&&!bones?regionalSearch(r,groupedItems,search,host):null;
 // Keep links bound to the catalogue, including the original return parameters.
 const quickPaths=[
@@ -661,6 +698,7 @@ function consoleLinks(host,region,term){
   const block=document.createElement('details'),head=document.createElement('summary');
   head.textContent=name;block.append(head);
   for(const [label,url,aliases='',scope] of rows){
+   if(!term&&region.id==='breast'&&url==='breast-mri.html#breastClock'&&host.querySelector?.('#breastSchool'))continue;
    if(scope?!scope.split(' ').includes(region.id):!pages.has(url.split(/[?#]/)[0]))continue;
    if(term){
     const index=clinicalQueries([name,label,aliases].join(' ')).map(norm);
@@ -701,7 +739,7 @@ function render(){
   mountQuickAccess(host,{area,groups:regionalFindings(r)});
  }
  consoleLinks(host,r,search.value.trim());
- if(!search.value.trim()&&["brain", "breast", "female-pelvis", "foot", "knee", "male-pelvis", "orbits", "shoulder", "wrist"].includes(area)){
+ if(!search.value.trim()&&compactRegions18.includes(area)){
   const section=[...host.querySelectorAll('.consoleRoutes details')].find(d=>d.querySelector('summary').textContent==='Описания');
   if(section){
    const b=document.createElement('button');b.type='button';b.setAttribute('aria-haspopup','dialog');

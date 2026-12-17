@@ -1518,10 +1518,38 @@ export function installForms(page){
    page==='shoulder-labrum'?({ 'slap-curve':'slap','bankart-conventional':'labrum'})[q.get('labrum267')]:
    knee?.id;
   openForms(knee?rows.map(f=>f.id===key?knee:f):rows,entry,key);
+  const legacy=entry.legacyTemplates;
+  if(legacy){
+   const dlg=document.querySelector('dialog.f18[open]');
+   dlg.querySelector('.fBody').append(button('Все шаблоны раздела',()=>{
+    dlg.addEventListener('close',()=>legacy.click(),{once:true});
+    dlg.close();
+   }));
+  }
  });
  entry.id='formLink18';entry.setAttribute('aria-haspopup','dialog');
  entry.style.cssText='display:block;cursor:pointer;grid-column:1/-1;min-height:44px;max-width:100%;padding:6px 10px;white-space:normal;color:#a5e8dc;background:#17323f;border:1px solid #39616c;border-radius:10px;font:600 14px system-ui;margin:4px 0';
- const anchor=main.querySelector('#atlasTasks')||main.querySelector('#topic')?.closest('label')||main.querySelector('h1');
+ entry.joinTasks=nav=>{
+  const legacy=[...nav.children].find(b=>b!==entry&&/^Шаблоны?$/.test(b.textContent));
+  if(legacy){entry.legacyTemplates=legacy;legacy.remove()}
+  entry.textContent=legacy?'Шаблоны':'Шаблон';
+  if(page==='prostate-cancer'){
+   for(const [b,name] of [...nav.children].map((b,i)=>[b,['PSAD','PI-RADS','Стадия','Примеры'][i]])){
+    if(!name||b===entry)continue;
+    b.setAttribute('aria-label',b.textContent);b.title=b.textContent;b.textContent=name;
+   }
+  }
+  entry.setAttribute('aria-label','Шаблоны по находке');
+  entry.style.cssText='cursor:pointer;min-height:44px';
+  nav.append(entry);
+  if(nav.childElementCount===5){
+   nav.style.display='grid';nav.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';
+   for(const b of nav.children){b.style.fontSize='clamp(11px,3vw,13px)';b.style.paddingInline='1px'}
+  }
+ };
+ const nav=main.querySelector('#atlasTasks');
+ if(nav){entry.joinTasks(nav);return}
+ const anchor=main.querySelector('#topic')?.closest('label')||main.querySelector('h1');
  if(anchor&&!anchor.closest('details,[hidden],template,dialog'))anchor.after(entry);
  else main.prepend(entry);
 }
