@@ -27,6 +27,7 @@ with h['serve']() as url,h['sync_playwright']() as pw:
    assert p.locator('.qSheet').evaluate('d=>d.scrollWidth<=d.clientWidth')
    close()
   tiles.first.click()
+  if area=='breast':p.locator('.qTopics button').first.click()
   link=p.locator('.qSheet .qRow a').last
   link.scroll_into_view_if_needed()
   p.wait_for_timeout(240)
@@ -54,6 +55,19 @@ with h['serve']() as url,h['sync_playwright']() as pw:
     p.locator('.qSheet .qBody button').last.click()
     close()
    tiles.nth(i%12).click()
+   if area=='breast':
+    topics=p.locator('.qTopics button')
+    assert topics.count()>0
+    for j in range(topics.count()):
+     topics.nth(j).click()
+     entries=p.locator('.qSheet .qRow a').evaluate_all("""async links=>Promise.all(links.map(async a=>{
+      const img=a.querySelector('img');await img.decode();return [a.href,img.src]}))""")
+     assert entries
+     for href,src in entries:
+      assert paths.setdefault(href,src)==src
+     p.locator('.qSheet [aria-label="Назад"]').click()
+    close()
+    continue
    assert p.locator('.qSheet .qRow').first.evaluate('e=>e.classList.contains("qNormal")')==(area=='orbits' and i not in (7,8,11)),(area,i)
    entries=p.locator('.qSheet .qRow a').evaluate_all("""async links=>Promise.all(links.map(async a=>{
     const img=a.querySelector('img');await img.decode();return [a.href,img.src]}))""")
@@ -61,6 +75,7 @@ with h['serve']() as url,h['sync_playwright']() as pw:
     assert paths.setdefault(href,src)==src
    close()
   tiles.first.click()
+  if area=='breast':p.locator('.qTopics button').first.click()
   pinned=p.locator('.qRow a').last.get_attribute('href')
   p.locator('.qRow button').last.click()
   p.locator('.qSheet .qBody button').first.click()

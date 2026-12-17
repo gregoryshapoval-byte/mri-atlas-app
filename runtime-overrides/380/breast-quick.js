@@ -52,10 +52,14 @@ add('bpe',[
 ]);
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').trim();
 export function breastHits(query){
- return Object.values(cases).filter(c=>{
+ const q=norm(query);
+ const study={title:'УЦ МЖ · Учебный центр GE',url:'breast-station.html#geLearn',kind:'Уроки'};
+ const extra=q&&q.split(/\s+/).every(w=>'уц мж учебный центр обучение уроки ge volume viewer mr breast молочные железы roi карты msi pei ser субтракция практикум'.includes(w))?[study]:[];
+ if(/стадир|распростран|^tnm$|^ct$/.test(q))extra.push({title:'Рак МЖ · оценить местное распространение',url:'breast-staging.html#breastT',kind:'Стадирование'});
+ return extra.concat(Object.values(cases).filter(c=>{
    const text=norm([c.title,c.sign,c.aliases,...c.tags].join(' '));
    return norm(query).split(/\s+/).every(w=>text.includes(w));
- });
+ }));
 }
 const labels={узел:'Узел',нме:'Немассовое усиление',фон:'Фон',линия:'Линии',ободок:'Ободок',жидкость:'Жидкость',имплант:'Имплант',операция:'После операции',терапия:'После терапии',стадия:'Стадирование',сегмент:'Сегмент',оболочка:'Оболочка',силикон:'Силикон',жир:'Жир',сосок:'Сосок',кожа:'Кожа',неровный:'Неровные края',чёткий:'Чёткий контур',деформация:'Деформация',динамика:'Динамика',остаток:'Остаточное усиление'};
 export function breastHome(host){
@@ -66,11 +70,20 @@ export function breastHome(host){
  summary.style.cssText='padding:13px 10px;color:#a7f2e3;cursor:pointer;font-weight:600';
  filters.style.cssText='border:1px solid #335661;border-radius:12px;margin-bottom:8px';
  filters.append(summary,row,out);
- const station=document.createElement('a');
- station.href='breast-station.html';station.textContent='GE Volume Viewer · карты и ROI →';
- station.style.cssText='display:block;padding:11px 9px;margin:0 0 9px;border:1px solid #47726f;background:#14343c;color:#a7f2e3;border-radius:12px;font-size:15px';
- box.append(filters,station);host.prepend(box);
- mountQuickAccess(host,{area:'breast',groups:findings()});
+ box.append(filters);host.prepend(box);
+ const panel=mountQuickAccess(host,{area:'breast',groups:findings()});
+ const school=document.createElement('div');
+ school.id='breastSchool';
+ school.style.cssText='display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:7px;grid-column:1/-1;margin-bottom:6px';
+ for(const [hash,title,hint] of [['geLearn','УЦ МЖ · Учебный центр','Уроки GE и мой прогресс'],['ge','Практикум GE','Карты и ROI']]){
+  const a=document.createElement('a'),caption=document.createElement('small');
+  a.href='breast-station.html#'+hash;a.textContent=title+' ↗';
+  a.style.cssText='display:flex;flex-direction:column;justify-content:center;min-height:54px;padding:8px 10px;overflow-wrap:anywhere;border:1px solid #47726f;background:#14343c;color:#a7f2e3;border-radius:12px;font:650 15px/1.3 system-ui;text-decoration:none';
+  if(hash==='ge')a.style.background='#172d40';
+  caption.textContent=hint;caption.style.cssText='font:400 12px/1.35 system-ui;color:#c1d8e1;margin-top:3px';
+  a.append(caption);school.append(a);
+ }
+ panel.nav.prepend(school);
  const key='breastFilters1';
  let state={tags:[],compact:false,more:false};
  try{state=JSON.parse(sessionStorage.getItem(key))||state}catch{}
@@ -197,7 +210,6 @@ function findings(){
  };
  return [
   {key:"mass",title:"Узел",head:"Узловое образование",icon:["#77decd","M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9 10a3 3 0 1 0 6 0a3 3 0 1 0-6 0"],
-   action:{"title":"Внутри или вне конуса · навигатор","url":"orbit-navigator.html?compartment=mass&pattern=cone"},
    items:[casesByFrame["fibroadenoma"],casesByFrame["invasive-mass"],casesByFrame["papilloma"],casesByFrame["adenosis:2"],casesByFrame["rim-cancer"],casesByFrame["enhancing-fat-necrosis"]]},
   {key:"nme",title:"Усиление без узла",head:"Немассовое усиление · NME",icon:["#8ebffd","M3 12L20 3M3 12L20 21M7 12H10M13 10H16M13 14H16M19 8H21M19 16H21"],
    items:[casesByFrame["segmental-dcis"],casesByFrame["linear-idc"],casesByFrame["clumped-ilc"],casesByFrame["linear-inflammation"],casesByFrame["adenosis:2"],casesByFrame["residual-dcis:2"]]},
@@ -206,14 +218,12 @@ function findings(){
   {key:"rim",title:"Ободок",head:"Периферическое усиление",icon:["#e6a1cb","M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0"],
    items:[casesByFrame["abscess:2"],casesByFrame["abscess:3"],casesByFrame["rim-cancer"],casesByFrame["enhancing-fat-necrosis:2"],casesByFrame["seroma:2"]]},
   {key:"diffusion",title:"DWI / ИКД",head:"Диффузия · DWI и карты ИКД",icon:["#b2a1ff","M6 3V20L2 16M6 20L10 16M18 21V4L14 8M18 4L22 8"],
-   action:{"title":"Сопоставление серий в GE","url":"breast-station.html"},
    items:[casesByFrame["fibroadenoma:3"],casesByFrame["fibroadenoma:4"],casesByFrame["invasive-mass:3"],casesByFrame["invasive-mass:4"],casesByFrame["linear-idc:2"],casesByFrame["linear-idc:3"],casesByFrame["linear-inflammation:2"],casesByFrame["linear-inflammation:3"],casesByFrame["clumped-ilc:2"],casesByFrame["clumped-ilc:3"]]},
   {key:"bpe",title:"Фон",head:"Фоновое усиление и количество ткани",icon:["#89dce9","M3 19H21M5 15V12M10 15V9M15 15V6M20 15V3"],
-   action:{"title":"Практикум GE · карты и ROI","url":"breast-station.html"},
    items:[casesByFrame["levels"],casesByFrame["levels:2"],casesByFrame["levels:3"],casesByFrame["levels:4"],casesByFrame["fgt"],casesByFrame["fgt:2"],casesByFrame["fgt:3"],casesByFrame["fgt:4"],casesByFrame["radiation"]]},
   {key:"duct",title:"Протоки",head:"Протоки и сосково-ареолярный комплекс",icon:["#77decd","M2 12H8L19 3M8 12H22M8 12L19 21M14 7L21 8M14 17L21 16"],
    items:[casesByFrame["papilloma"],casesByFrame["papilloma:2"],casesByFrame["linear-idc"],casesByFrame["linear-inflammation"],casesByFrame["nipple"],casesByFrame["nipple:2"]]},
-  {key:"spread",title:"Границы",head:"Протяжённость, кожа и грудная стенка",icon:["#8ebffd","M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15M6 12H18"],
+  {key:"spread",title:"Стадирование",head:"Протяжённость, кожа и грудная стенка",icon:["#8ebffd","M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15M6 12H18"],
    items:[casesByFrame["extent"],casesByFrame["extent:2"],casesByFrame["nipple:2"],casesByFrame["skin"],casesByFrame["skin:2"],casesByFrame["skin:3"],casesByFrame["posterior"],casesByFrame["posterior:2"],casesByFrame["posterior:3"]]},
   {key:"nodes",title:"Лимфоузлы",head:"Регионарные лимфоузлы",icon:["#f5c276","M4 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0M14 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0M7 9L12 15L17 10M12 15V22"],
    items:[casesByFrame["nodes"],casesByFrame["nodes:2"],casesByFrame["nodes:3"],casesByFrame["nodes:4"]]},
@@ -225,5 +235,41 @@ function findings(){
    items:[casesByFrame["implant-folds"],casesByFrame["implant-intracapsular"],casesByFrame["implant-extracapsular"],casesByFrame["implant-seroma"]]},
   {key:"fat",title:"Жир",head:"Жировой некроз и послеоперационные изменения",icon:["#77decd","M3 8a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 15a5 5 0 1 0 10 0a5 5 0 1 0-10 0"],
    items:[casesByFrame["fat-necrosis"],casesByFrame["fat-necrosis:2"],casesByFrame["fat-necrosis:3"],casesByFrame["enhancing-fat-necrosis"],casesByFrame["enhancing-fat-necrosis:2"],casesByFrame["enhancing-fat-necrosis:3"]]}
- ];
+ ].map(group=>organizeBreast(group,casesByFrame));
+}
+
+const tasks={
+ mass:['Оценить находку по BI-RADS','breast-mri.html#birads',
+  ['Чёткий контур','Форма и края','fibroadenoma'],['Неровные края','Карцинома и её имитация','invasive-mass enhancing-fat-necrosis'],['По ходу протока','Внутрипротоковый узел','papilloma'],['Ободок','Периферическое усиление','rim-cancer'],['Локальное усиление','Аденоз','adenosis:2']],
+ nme:['Описать распределение и усиление','breast-mri.html#lexicon',
+  ['Сегментарное','По направлению к соску','segmental-dcis'],['Линейное','Опухоль или воспаление','linear-idc linear-inflammation'],['Сгруппированное','Внутренний рисунок','clumped-ilc'],['Локальное','Аденоз','adenosis:2'],['После лечения','Остаточное усиление','residual-dcis:2']],
+ liquid:['Проверить паттерн','breast-mri.html#patterns',
+  ['Киста','Сравнить серии','cysts cysts:2'],['В ложе операции','Серома','seroma seroma:2'],['С воспалением','Содержимое и стенка','abscess abscess:2'],['Вокруг импланта','Периимплантная жидкость','implant-seroma']],
+ rim:['Проверить на субтракции','breast-station.html#map',
+  ['Абсцесс','Стенка и субтракция','abscess:2 abscess:3'],['Опухоль','Усиление по периферии','rim-cancer'],['После операции','Жировой некроз и серома','enhancing-fat-necrosis:2 seroma:2']],
+ diffusion:['Как сопоставить DWI и ИКД','breast-station.html#dwi',
+  ['Узел с чётким контуром','Фиброаденома','fibroadenoma:3 fibroadenoma:4'],['Неправильный узел','Инвазивная карцинома','invasive-mass:3 invasive-mass:4'],['Линейное усиление','Опухоль и воспаление','linear-idc:2 linear-idc:3 linear-inflammation:2 linear-inflammation:3'],['Сгруппированное усиление','Дольковая карцинома','clumped-ilc:2 clumped-ilc:3']],
+ bpe:['Проверить выбор фазы и карты','breast-station.html#read',
+  ['Фоновое усиление','BPE · четыре степени','levels levels:2 levels:3 levels:4'],['Количество ткани','FGT · категории A–D','fgt fgt:2 fgt:3 fgt:4'],['После облучения','Изменения фона','radiation']],
+ duct:['Описание по BI-RADS','breast-mri.html#lexicon',
+  ['Узел в протоке','Папиллома','papilloma papilloma:2'],['Линейное усиление','Опухоль или воспаление','linear-idc linear-inflammation'],['Сосок и ареола','Две плоскости','nipple nipple:2']],
+ spread:['Оценить местную категорию T','breast-staging.html#breastT',
+  ['Размах опухоли','Размер и отдельный очаг','extent extent:2'],['Сосок и ареола','Сагиттальная реконструкция','nipple:2'],['Кожа','Контакт и вовлечение','skin skin:2 skin:3'],['Грудная стенка','Отличить от поражения мышцы','posterior posterior:2 posterior:3']],
+ nodes:['Оценить распространённость','breast-staging.html#breastT',
+  ['Аксиальная серия','Локализация узла','nodes'],['Корональные срезы','Сопоставить уровни','nodes:2 nodes:3'],['Дополнительный кадр','Постконтрастная T1','nodes:4']],
+ post:['Сопоставить раннюю фазу и SUB','breast-station.html#map',
+  ['Рубец','Деформация ложа','scar scar:2'],['Жидкость','Серома','seroma'],['Жировой некроз','С усилением и без него','fat-necrosis enhancing-fat-necrosis:2'],['После облучения','Изменения ткани','radiation'],['Подозрение на рецидив','Сравнить кадры','recurrence:2 recurrence:3']],
+ response:['Как поставить ROI','breast-station.html#roi',
+  ['Усиление исчезло','До и после лечения','complete complete:2'],['Уменьшилось','Три исследования','partial partial:2 partial:3'],['Сохраняется','Остаточная DCIS','residual-dcis residual-dcis:2 residual-dcis:3'],['Ложное впечатление','Сравнить раннюю и позднюю фазы','false-residual false-residual:2 false-residual:3']],
+ implant:['Оценить целостность импланта','breast-mri.html#implants',
+  ['Складка или разрыв?','Сопоставить линии оболочки','implant-folds implant-intracapsular'],['За капсулой','Силикон','implant-extracapsular'],['Жидкость','Периимплантная серома','implant-seroma']],
+ fat:['Сопоставить серии','breast-station.html#modes',
+  ['Жир в зоне реконструкции','Сравнить три кадра','fat-necrosis fat-necrosis:2 fat-necrosis:3'],['Неровные края','Жировой некроз с усилением','enhancing-fat-necrosis enhancing-fat-necrosis:2 enhancing-fat-necrosis:3']]
+};
+function organizeBreast(group,frames){
+ const [title,url,...topics]=tasks[group.key];
+ const colors=['#7be1d4','#88bdf3','#ffcc8c','#eda9c8','#c7b5ff'];
+ return {...group,action:{title,url},topics:topics.map(([title,hint,keys],i)=>({
+  title,hint,color:colors[i],rows:keys.split(' ').map(k=>frames[k].url)
+ }))};
 }

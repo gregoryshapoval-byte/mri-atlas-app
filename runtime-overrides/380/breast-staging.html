@@ -18,6 +18,64 @@
 <main>
 <h1>Местное стадирование рака молочной железы на МРТ</h1>
 <p>Предоперационная оценка до лечения. Опишите основную опухоль, размах подозрительного усиления, дополнительные находки, вовлечение соседних структур и регионарные лимфоузлы.</p>
+<details id="breastT" class="card299">
+<summary>Оценить местную категорию T</summary>
+<p>До лечения, при подтверждённом инвазивном раке. Оценка по AJCC 8 с учётом клиники. Для чистого DCIS и оценки ответа на терапию этот расчёт не подходит.</p>
+<form id="btForm" autocomplete="off">
+<label>Наибольший инвазивный очаг, мм<input name="size" type="number" step="any" min="0" inputmode="decimal" placeholder="Максимальный размер"></label>
+<label>Общий размах изменений, мм<input name="span" type="number" step="any" min="0" inputmode="decimal" placeholder="Для описания"></label>
+<details><summary>Как измерить?</summary>При нескольких раздельных очагах используйте размер крупнейшего инвазивного очага. Размеры не суммируйте. Если инвазивную часть нельзя отделить от немассового усиления, оставьте первое поле пустым. <a href="#extent">Снимки и схема</a></details>
+<label>Инвазия грудной стенки<select name="wall"><option value="">Не оценено</option><option value="no">Не выявлена</option><option value="muscle">Только грудная мышца</option><option value="yes">Есть инвазия грудной стенки</option><option value="?">Сомнительно</option></select></label>
+<details><summary>Какие структуры проверить?</summary>Рёбра, межрёберные мышцы, переднюю зубчатую мышцу. Одного контакта или вовлечения большой грудной мышцы недостаточно для T4a. <a href="#posterior">Сравнить на снимках</a></details>
+<label>Клиническое поражение кожи<select name="skin"><option value="">Нет данных осмотра</option><option value="no">Критериев нет</option><option value="yes">Есть изъязвление, сателлиты или отёк</option><option value="?">Сомнительно</option></select></label>
+<details><summary>Как оценить кожу?</summary>Учитывайте опухолевое изъязвление, макроскопические сателлиты кожи той же железы или опухолевый отёк типа лимонной корки. Контакт, утолщение на МРТ и изолированная инвазия дермы сами по себе недостаточны. <a href="#skin">Открыть примеры</a></details>
+<label>Воспалительный рак<select name="infl"><option value="">Нет клинических данных</option><option value="no">Клинических критериев нет</option><option value="yes">Клинически установлен</option><option value="?">Подозрение</option></select></label>
+<p>Воспалительный рак нельзя установить только по МРТ.</p>
+<label>Регионарные узлы<select name="nodes"><option>Не оценены</option><option>Без подозрительных изменений</option><option>Подозрительные</option><option>Неопределённые</option></select></label>
+<a href="#nodes">Посмотреть лимфоузлы</a>
+<output aria-live="polite" id="btResult"></output>
+<button type="button" id="btCopy">Копировать</button> <button type="reset">Новый случай</button>
+<small id="btMsg" role="status"></small>
+</form>
+<p>Категории N, M и итоговую стадию определяют отдельно. <a href="https://www.cancer.gov/types/breast/hp/breast-treatment-pdq">Критерии AJCC · NCI, таблица 2</a></p>
+</details>
+<style>
+#breastT{padding:14px;background:#102633;color:#e8f3fa;border:1px solid #34706e;border-radius:14px;margin:12px 0;scroll-margin-top:70px}
+#breastT summary,#breastT a{cursor:pointer;color:#92e5d6;padding:10px 0;font-weight:600}
+#breastT label,#breastT output{display:block;margin:14px 0 4px}
+#breastT input,#breastT select,#breastT button{box-sizing:border-box;min-height:44px;background:#183847;color:#edf7ff;border:1px solid #477185;border-radius:9px;font-size:16px;padding:8px;max-width:100%}
+#breastT input,#breastT select{display:block;width:100%;margin-top:5px}
+#breastT output{background:#123e40;padding:12px;white-space:pre-line;user-select:text;margin-bottom:12px}
+</style>
+<script type="module">
+const form=document.querySelector('#btForm'),out=document.querySelector('#btResult'),msg=document.querySelector('#btMsg');
+function estimate(){
+ const {size,span,wall,skin,infl,nodes}=Object.fromEntries(new FormData(form));
+ const d=Number(size),valid=d>1&&Number.isFinite(d);
+ const band=!valid?'':d<=5?'T1a':d<=10?'T1b':d<=20?'T1c':d<=50?'T2':'T3';
+ const partial=[wall,skin,infl].some(v=>!v||v==='?');
+ const category=infl==='yes'?'T4d':partial?'':wall==='yes'?(skin==='yes'?'T4c':'T4a'):skin==='yes'?'T4b':band;
+ const error=!form.checkValidity()||(size&&d<=0)||(span&&(+span<=0||+span<d));
+ msg.textContent='';
+ out.textContent=error?'Проверьте размеры. Общий размах не может быть меньше крупнейшего очага.':[
+ category?'Ориентировочная категория c'+category:'Категория T не определена.',
+ partial&&infl!=='yes'?'Уточните неоценённые или сомнительные признаки.':'',
+ size?'Крупнейший инвазивный очаг — '+size+' мм.':'Размер инвазивного компонента не указан.',
+ size&&d<=1?'Микроинвазию определяют гистологически.':'',
+ !category&&band?'Только по размеру — '+band+'.':'',
+ span?'Общий размах — '+span+' мм.':'',
+ ...['wall','skin','infl'].map(k=>form.elements[k].parentElement.firstChild.textContent+' — '+form.elements[k].selectedOptions[0].textContent.toLowerCase()+'.'),
+ 'Регионарные узлы — '+nodes.toLowerCase()+'.'
+ ].filter(Boolean).join('\n');
+}
+form.oninput=estimate;form.onreset=()=>queueMicrotask(estimate);form.onsubmit=e=>e.preventDefault();
+document.querySelector('#btCopy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(out.textContent);msg.textContent='Скопировано'}
+ catch{const r=document.createRange();r.selectNodeContents(out);const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='Текст выделен для копирования'}
+};
+function openT(){if(location.hash==='#breastT')document.querySelector('#breastT').open=true}
+addEventListener('hashchange',openT);openT();estimate();
+</script>
 <nav class="staging-nav" aria-label="Разделы">
 <a href="#extent">Размер и размах</a><a href="#additional">Дополнительные очаги</a><a href="#nipple">Сосок</a><a href="#skin">Кожа</a><a href="#posterior">Грудная стенка</a><a href="#nodes">Лимфоузлы</a><a href="#staging-report">Шаблон протокола</a>
 </nav>
