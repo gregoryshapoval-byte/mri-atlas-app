@@ -125,6 +125,8 @@ function taskLinks(page,title){
   });
  }
 }
+// Only reviewed destinations. Keep the existing draft and all original report anchors.
+const reviewed19=new Set('acl-postop adenomyosis after-treatment ankle-impingement ankle-ligaments ankle-tendons atrophy biceps-tendon bladder-urethra bone-guide bone-lesions bone-marrow bone-protocol bone-ssr brachial-plexus-mri brain brain-3d brain-clinical299 brain-cysts brain-infections brain-metastases-module brain-mimics331 brain-oncology247 brain-trauma brain-tumor-cases brain-tumors breast-birads breast-bpe breast-implants breast-mimics breast-mri breast-postop breast-real breast-response breast-staging breast-station cartilage cerebral-arteries cervical-cancer chiari collateral-ligaments cruciate-ligaments csf-disorders cuff demyelination dural-av-fistula endometrial-cancer endometriosis epilepsy female-pelvis-clinical female-pelvis-mri female-pelvis-navigator female-post-treatment fibroids foot-arthritis foot-mri foot-nerves foot-stress glioma-followup hand-mri head-ct heel-pain knee knee-3d knee-arthritis knee-bursae knee-mri knee-navigator knee-nerves knee-sif knee-tissues ligaments male-pelvis-mri male-pelvis-navigator male-urethra morton-neuroma moyamoya306 mullerian-anomalies neurofibromatosis nvc310 optic-pathway orads-mri orbit-apex orbit-globe orbit-inflammation orbit-lacrimal orbit-muscles orbit-navigator orbit-protocol orbit-tumors orbit-vascular orbits-anatomy pacns306 patella-atlas pelvic-prolapse pelvis-stress perianal-cases perianal-mri peritoneum-spaces pilonidal-sinus presacral-masses prostate-adt prostate-cancer prostate-comparisons prostate-recurrence rcvs306 rectal-cancer rectal-post-treatment sacroiliitis shoulder shoulder-hill-sachs shoulder-instability shoulder-labrum shoulder-labrum-model shoulder-mri shoulder-navigator shoulder-stage7 shoulder-stage8 shoulder-stage9 small-vessel stroke talar-olt testis-benign toxic-hypoxic vascular-malformations vascular-mimics306 venous-aneurysm-sah virads wrist-arthritis-atlas wrist-bone-atlas wrist-cartilage-atlas wrist-clinical wrist-druj wrist-instability wrist-interosseous wrist-mass-atlas wrist-mri wrist-navigator wrist-nerve-atlas wrist-nerves wrist-tendon-atlas wrist-tfcc-normal'.split(' '));
 export function installClinicalKeys(){
  const main=document.querySelector('main'),title=main?.querySelector('h1'),page=location.pathname.split('/').pop().replace(/\.html$/,'');
  if(!main||!title||byId('clinicalKeys'))return;
@@ -196,8 +198,10 @@ export function installClinicalKeys(){
  jump('Отличия',()=>details||brief);
  const nativeReport=()=>main.querySelector('.n306-report,.u9report,#realCase .report,.report269');
  if(protocol||nativeReport())jump('Описание',()=>nativeReport()||protocol||draft);
+ else if(reviewed19.has(page))jump('Описание',()=>draft);
  else jump('Шаблон',()=>draft);
- if(protocol||nativeReport())jump('Вывод',()=>draft);
+ if(reviewed19.has(page))jump('Заключение',()=>draft);
+ else if(protocol||nativeReport())jump('Вывод',()=>draft);
  bar.style.gridTemplateColumns='repeat('+bar.childElementCount+',minmax(0,1fr))';
 }
 // Specialised viewers keep their own case-dependent guidance. Resolve the

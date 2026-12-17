@@ -36,3 +36,21 @@ with h['serve']() as base,h['sync_playwright']() as pw:
  assert all('ankle-' not in a for a in results('ATFL'))
  p.locator('#searchArea252').select_option('')
  print('2 OK',flush=True)
+ p.context.grant_permissions(['clipboard-read','clipboard-write'])
+ p.goto(base+'ankle-ligaments.html?case274=deltoid-deep-partial')
+ p.locator('#clinicalKeys').get_by_text('Заключение').click()
+ for enabled in [False,True,False]:
+  p.get_by_label('Включить в копию',exact=False).set_checked(enabled)
+  p.locator('[data-conclusion19]').click()
+  p.wait_for_function("document.querySelector('[data-conclusion19]').innerText==='Скопировано'")
+  assert ('Реактивный отёк' in p.evaluate('navigator.clipboard.readText()'))==enabled
+ p.goto(base+'prostate-cancer.html')
+ p.locator('#formLink18').click()
+ p.locator('.edit19 button').last.click()
+ p.get_by_label('Заключение',exact=True).fill('Текст')
+ p.get_by_label('Добавить сопутствующие',exact=False).check()
+ p.get_by_label('Сопутствующие изменения',exact=True).fill('Дополнение')
+ p.locator('.fCopy button').last.click()
+ p.wait_for_function("document.querySelector('.f18 [role=status]').innerText.includes('Скопировано')")
+ assert p.evaluate('navigator.clipboard.readText()')=='Текст\nДополнение'
+ print('3 OK',flush=True)

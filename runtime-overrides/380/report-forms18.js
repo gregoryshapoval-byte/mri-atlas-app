@@ -1432,8 +1432,8 @@ dialog.f18::backdrop{background:#010710ca}
 .f18 details{margin:10px 0;border:0;padding:0;background:transparent}
 .f18 summary{display:list-item}
 .f18 details[open] summary{margin-bottom:10px}
-.f18 .fCopy{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
-.f18 .fCopy button{flex:1}
+.f18 .edit19,.f18 .fCopy{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+.f18 .edit19 button,.f18 .fCopy button{flex:1}
 .f18 [role=status]{color:#a6e5de;font:14px system-ui}
 .f18 small{display:block;color:#c3d6e0;line-height:1.4;margin:8px 0}
 `;
@@ -1486,15 +1486,50 @@ export function openForms(rows,opener,initial,criteria=false){
    field.oninput=()=>{fields[key]=field.value;status.textContent=''};
    inputs[key]=field;editor.append(element('b',title),field);
   }
+  // Only a physician-entered addition may supplement the blank conclusion.
+  const extra=element('textarea'),toggle=element('input'),label=element('label');
+  toggle.type='checkbox';toggle.checked=!!fields.includeExtra;
+  label.style.cssText='display:flex;align-items:center;gap:8px;min-height:44px';
+  label.append(toggle,'Добавить сопутствующие изменения в заключение');
+  extra.rows=2;extra.autocomplete='off';extra.value=fields.extra||'';
+  extra.placeholder='Только подтверждённые изменения';
+  extra.setAttribute('aria-label','Сопутствующие изменения');
+
+  toggle.onchange=()=>{
+   fields.includeExtra=toggle.checked;
+   if(toggle.checked)editor.append(extra);else extra.remove();status.textContent='';
+   if(toggle.checked)extra.focus();
+  };
+  extra.oninput=()=>{fields.extra=extra.value;status.textContent=''};
+  editor.append(label);if(toggle.checked)editor.append(extra);
+  const editLinks=element('div');editLinks.className='edit19';
+  for(const [key,name] of [['description','Описание'],['conclusion','Заключение']]){
+   editLinks.append(button(name,()=>{
+    editor.open=true;
+    inputs[key].focus({preventScroll:true});inputs[key].scrollIntoView({block:'center'});
+   }));
+  }
   async function copy(key){
-   const value=inputs[key].value.trim();
+   let value=inputs[key].value.trim();
+   if(key==='conclusion'&&toggle.checked){
+    if(!extra.value.trim()){editor.open=true;extra.focus();status.textContent='Заполните сопутствующие изменения или снимите отметку';return}
+    if(value)value+='\n'+extra.value.trim();
+   }
    if(!value){status.textContent='Поле пустое';editor.open=true;inputs[key].focus();return}
    try{await navigator.clipboard.writeText(value);status.textContent='Скопировано'+(/…|\[/.test(value)?' · остались незаполненные поля':'')}
-   catch{editor.open=true;inputs[key].focus();inputs[key].select();status.textContent='Скопируйте выделенный текст вручную.'}
+   catch{
+    editor.open=true;
+    let field=inputs[key];
+    if(key==='conclusion'&&toggle.checked){
+     field=element('textarea');field.readOnly=true;field.value=value;field.setAttribute('aria-label','Текст для копирования');
+     status.replaceChildren('Скопируйте выделенный текст вручную.',field);
+    }else status.textContent='Скопируйте выделенный текст вручную.';
+    field.focus();field.select();
+   }
   }
   actions.append(button('Описание',()=>copy('description')),button('Заключение',()=>copy('conclusion')));
   review.open=criteria;
-  content.append(element('b',f.title),...(criteria?[review,sample]:[sample,review]),element('b','Копировать шаблон'),actions,status,editor);
+  content.append(element('b',f.title),element('small','Редактировать пустой шаблон'),editLinks,...(criteria?[review,sample]:[sample,review]),element('b','Копировать шаблон'),actions,status,editor);
  }
  select.onchange=()=>render(rows.find(f=>f.id===select.value));
  const first=rows.length===1?rows[0]:rows.find(f=>f.id===initial);
