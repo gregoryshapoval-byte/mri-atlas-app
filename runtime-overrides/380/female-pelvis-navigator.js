@@ -14,6 +14,12 @@ let selected=(Array.isArray(saved.selected)?saved.selected:[]).filter((id,i,a)=>
 let visibleLimit=Math.max(12,Math.min(cases.length||12,Number(saved.visibleLimit)||12));
 let frames=saved.frames&&typeof saved.frames==='object'?saved.frames:{},opened=Array.isArray(saved.opened)?saved.opened:[0,1],scroll=Number.isFinite(saved.scroll)?saved.scroll:0;
 $('query').value='';$('picturesOnly').checked=saved.picturesOnly===true;
+const routeParams=new URLSearchParams(location.search);
+const focusKeys=(routeParams.get('focus')||'').split(',').filter(k=>labels.has(k));
+if(focusKeys.length){
+ selection=filters.map(([,items])=>items.map(([k])=>k).filter(k=>focusKeys.includes(k)));
+ absent.clear();scroll=0;opened=selection.flatMap((a,i)=>a.length?[i]:[]);visibleLimit=12;$('picturesOnly').checked=false;
+}
 function remember(){try{sessionStorage.setItem(key,JSON.stringify({selection,absent:[...absent],selected,frames,opened,visibleLimit,picturesOnly:$('picturesOnly').checked,scroll:window.scrollY}))}catch{}}
 const skipped=new Set(),tri=new Map();const groups=[];for(const [i,[name,items]] of filters.entries()){
  const d=el('details',undefined,'filter');d.open=opened.includes(i)||items.some(([id])=>absent.has(id)||selection[i].includes(id));const summary=el('summary',name),chips=el('div',undefined,'chips');d.append(summary,chips);groups.push([d,summary]);
@@ -88,4 +94,74 @@ function renderResults(){
 }
 function render(){renderActiveCriteria(activeCriteria,filters,selection,absent,(i,id)=>{selection[i]=selection[i].filter(x=>x!==id);absent.delete(id);skipped.clear();visibleLimit=12;render()});let count=0;for(const [i,[d,s]] of groups.entries()){const n=selection[i].length+filters[i][1].filter(([id])=>absent.has(id)).length;count+=n;s.textContent=filters[i][0]+(n?' · '+n:'');for(const b of d.querySelectorAll('button')){b.setAttribute('aria-pressed',String(selection[i].includes(b.dataset.filter)));if(i<2&&b.dataset.filter){const ctx=i===0?[b.dataset.filter]:selection[0],loc=i===1?[b.dataset.filter]:selection[1];b.textContent=labels.get(b.dataset.filter)+' · '+indexCorpus.count(ctx,loc)}}}for(const [id,select] of tri){select.value=absent.has(id)?'absent':selection.flat().includes(id)?'present':'unknown';select.dataset.state=select.value;}$('selectedCount').textContent='Выбрано: '+count;comparison();renderResults();remember()}
 $('query').oninput=()=>{visibleLimit=12;render()};$('picturesOnly').onchange=()=>{visibleLimit=12;render()};$('clearCompare').onclick=()=>{selected=[];render()};$('reset').onclick=()=>{selection=filters.map(()=>[]);visibleLimit=12;absent.clear();skipped.clear();$('query').value='';$('picturesOnly').checked=false;render()};
-window.addEventListener('pagehide',remember);window.addEventListener('scroll',remember,{passive:true});render();window.scrollTo(0,scroll);requestAnimationFrame(()=>window.scrollTo(0,scroll));
+window.addEventListener('pagehide',remember);window.addEventListener('scroll',remember,{passive:true});render();window.scrollTo(0,scroll);requestAnimationFrame(()=>{
+ if(routeParams.get('school')==='1')mountFemaleSchool();
+ else window.scrollTo(0,scroll);
+});
+
+function mountFemaleSchool(){
+ const host=el('section',undefined,'panel'),body=el('div'),alert=el('small'),style=el('style');
+ host.id='fpSchool';
+ style.textContent=`
+ #fpSchool .studyGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #fpSchool button,#fpSchool a{box-sizing:border-box;font:600 15px/1.3 system-ui;text-align:left;overflow-wrap:anywhere;white-space:normal;display:block;width:100%;margin:4px 0;padding:10px;min-height:44px;background:#183847;color:#e3f3ff;border-radius:12px;border:1px solid #477185;text-decoration:none}
+ #fpSchool .studyGrid button{border-top:3px solid #72c6c1}
+ #fpSchool .studyGrid small{display:block;color:#a8e8d9;margin-top:6px}
+ #fpSchool .studyPhoto{background:black;display:flex;justify-content:center;align-items:center;padding:0;overflow:hidden;--image-height:44vh}
+ #fpSchool .studyPhoto>img{max-width:100%;max-height:44vh;object-fit:contain}
+ #fpSchool .studyPhoto .crop{display:block;position:relative;overflow:hidden;width:100%}
+ #fpSchool .crop img{position:absolute;max-width:none;max-height:none}
+ #fpSchool .studyNext{background:#154944;color:#a7f2e3}
+ #fpSchool .studyRetry{color:#ffd39e}
+ `;
+ document.querySelector('main header').after(host);host.append(style,body,alert);
+ const storage='female.study.v1',available=cases.filter(c=>c.frames.some(f=>f.method==='МРТ'));
+ let progress={};
+ try{const x=JSON.parse(localStorage.getItem(storage));if(x&&typeof x==='object'&&!Array.isArray(x))progress=x}catch{}
+ const decks=filters[0][1].map(([key,title])=>({title,items:available.filter(c=>c.context===key)})).filter(d=>d.items.length);
+ function menu(){
+  const grid=el('div',undefined,'studyGrid'),retry=available.filter(c=>progress[c.id]===-1);
+  body.replaceChildren(el('h2','УЦ женского таза'),el('p','Самопроверка · освоено '+available.filter(c=>progress[c.id]===1).length+' из '+available.length));
+  if(retry.length)body.append(btn('Повторить сложные случаи · '+retry.length,()=>lesson({title:'Повторение',items:retry},0),'studyRetry'));
+  for(const d of decks){
+   const b=btn(d.title,()=>lesson(d,Math.max(0,d.items.findIndex(c=>progress[c.id]!==1))));
+   b.append(el('small',d.items.filter(c=>progress[c.id]===1).length+' / '+d.items.length));grid.append(b);
+  }
+  body.append(grid,link('К подбору по признакам','female-pelvis-navigator.html'));
+  host.scrollIntoView({block:'start'});
+ }
+ function lesson(deck,i,show=false,start){
+  const c=deck.items[i],indices=c.frames.map((f,j)=>f.method==='МРТ'?j:-1).filter(j=>j>=0);
+  let pos=Math.max(0,indices.indexOf(start??leadingFrame(c))),full=false;
+  const title=el('h3',deck.title+' · '+(i+1)+' / '+deck.items.length),pic=btn('',()=>{full=!full;draw()},'studyPhoto'),info=el('small'),nav=el('div',undefined,'studyGrid'),answer=el('div');
+  pic.setAttribute('aria-label','Переключить прицельный и полный кадр');
+  const step=n=>{pos+=n;full=false;draw()};
+  const prev=btn('‹ Предыдущий',()=>step(-1)),next=btn('Следующий ›',()=>step(1));nav.append(prev,next);
+  body.replaceChildren(btn('‹ Все темы',menu),title,el('p','Определите локализацию и ведущий признак. Сформулируйте заключение, затем сравните с разбором.'),pic,info,nav,answer);
+  function mark(value){
+   progress[c.id]=value;
+   try{localStorage.setItem(storage,JSON.stringify(progress))}catch{alert.textContent='Прогресс сохранён только до закрытия страницы.'}
+   if(i+1<deck.items.length)lesson(deck,i+1);else menu();
+  }
+  function draw(){
+   const index=indices[pos],f=c.frames[index];pic.replaceChildren();
+   renderImage({...f,label:show?f.label:'Учебный МР-срез'},pic,true,full);
+   info.textContent='МР-кадр '+(pos+1)+' / '+indices.length+' · нажмите для смены масштаба';
+   nav.hidden=indices.length<2;nav.style.display=nav.hidden?'none':'grid';prev.disabled=pos===0;next.disabled=pos===indices.length-1;
+   answer.replaceChildren();
+   if(!show){answer.append(btn('Показать разбор',()=>{show=true;draw();answer.scrollIntoView({block:'nearest'})},'studyNext'));return}
+   answer.append(el('h3',c.title),el('p',f.label),el('p',c.description));
+   if(c.trap)answer.append(el('strong','Ловушка'),el('p',c.trap));
+   const dest=new URL(c.dest(actualIndex(f,index)),location.href);
+   dest.searchParams.set('fpStudy',c.id);
+   dest.searchParams.set('studyIndex',String(index));
+   const a=link('Открыть клинический случай',dest.pathname.split('/').pop()+dest.search+dest.hash);
+   a.onclick=()=>history.replaceState({...history.state,study:{id:c.id,index}},'');
+   answer.append(a,provenance(f),btn('Узнал · дальше',()=>mark(1),'studyNext'),btn('Повторить позже',()=>mark(-1),'studyRetry'));
+  }
+  history.replaceState({...history.state,study:null},'');draw();host.scrollIntoView({block:'start'});
+ }
+ const previous=history.state?.study||{id:routeParams.get('resume'),index:Number(routeParams.get('frame'))},d=decks.find(d=>d.items.some(c=>c.id===previous?.id));
+ if(routeParams.has('resume'))history.replaceState(history.state,'','female-pelvis-navigator.html?school=1');
+ if(d)lesson(d,d.items.findIndex(c=>c.id===previous.id),true,previous.index);else menu();
+}

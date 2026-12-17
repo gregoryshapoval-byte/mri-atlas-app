@@ -29,6 +29,9 @@ export function originURL(path,origin){
 }
 const norm=v=>v.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]+/g,' ').trim();
 const women=[
+ ['УЦ женского таза','female-pelvis-navigator.html?school=1','учебный центр уроки обучение самопроверка женский таз'],
+ ['Миома · определить тип FIGO','fibroids.html#myomaGuide','узел матки миома фиго классификация миометрий'],
+ ['O-RADS MRI · оценка придатков','orads-mri.html#score','орадс о радс orads яичники киста солидная ткань'],
  ['Аденомиоз','adenomyosis.html?caseAdeno=diffuse','переходная зона утолщение jz'],
  ['Узел миометрия','fibroids.html?caseMyoma=typical','миома лейомиома узел матки миометрий figo'],
  ['Эндометриома','orads-mri.html?ovcase=endo&frame=2#real','высокий сигнал на t1 т1 яичник придатки жир кровь дермоид о радс o rads'],
@@ -36,7 +39,7 @@ const women=[
  ['Рак шейки матки','cervical-cancer.html?stageGuide=1#ccGuide','стадирование figo ршм изменение параметрия параметрий инвазия'],
  ['Рецидив в культе','female-post-treatment.html?postCase=cuff-recurrence','культя влагалища после операции'],
  ['Аденомиома и миома','adenomyosis.html?caseAdeno=adenomyoma','очаговый аденомиоз'],
- ['Рак эндометрия','endometrial-cancer.html?ucase281=ec-2#real281','инвазия миометрия эндометрий'],
+ ['Рак эндометрия','endometrial-cancer.html#ec8-assessment','инвазия миометрия эндометрий'],
  ['Киста Скина и дивертикул','female-pelvis-clinical.html?vagcase=skene#cysts','парауретральная область уретра влагалище'],
  ['Киста бартолиновой железы','female-pelvis-clinical.html?vagcase=bartholin#cysts','вульва вход влагалище'],
  ['Перегородка и двурогая матка','mullerian-anomalies.html?anomaly=septate','аномалия матки'],
@@ -227,12 +230,12 @@ function femaleFindings(){
  };
  const examples={
   "myoma-typical":shot("Типичный фиброзный узел","Косая AX T2","fibroids.html?pelvisOrigin=female&caseMyoma=typical&frame=0","myoma-stage7/esur3.jpg",[4.47967,3.22464,0.26869,0.02747]),
-  "myoma-figo-1":shot("FIGO 1 · Субмукозный, <50% интрамурально","AX T2","fibroids.html?pelvisOrigin=female&caseMyoma=figo-1&frame=0","myoma-stage7/esur4.jpg",[3.99743,1.16279,2.7885,0.06977]),
-  "myoma-figo-3":shot("FIGO 3 · Контакт с эндометрием","SAG T2","fibroids.html?pelvisOrigin=female&caseMyoma=figo-3&frame=0","myoma-stage7/umd-fig5.png",[7.93308,6.33688,1.37,2.36837]),
-  "myoma-figo-4":shot("FIGO 4 · Интрамуральный","SAG T2","fibroids.html?pelvisOrigin=female&caseMyoma=figo-4&frame=0","myoma-stage7/esur4.jpg",[4.04446,1.17647,1.38208,0.0]),
-  "myoma-figo-6":shot("FIGO 6 · Субсерозный, <50% интрамурально","Косая AX T2","fibroids.html?pelvisOrigin=female&caseMyoma=figo-6&frame=0","myoma-stage7/esur4.jpg",[4.14191,1.20482,0.0576,0.0]),
-  "myoma-figo-7":shot("FIGO 7 · Субсерозный на ножке","SAG T2","fibroids.html?pelvisOrigin=female&caseMyoma=figo-7&frame=0","myoma-stage7/esur5.jpg",[2.26226,1.14943,0.14943,0.01724]),
-  "myoma-figo-2-5":shot("FIGO 2-5 · Гибридный 2–5","SAG T2","fibroids.html?pelvisOrigin=female&caseMyoma=figo-2-5&frame=0","myoma-stage7/umd-fig5.png",[6.4598,5.16003,5.15379,3.77002]),
+  "myoma-figo-1":shot("Субмукозный, <50% интрамурально","AX T2 · FIGO 1","fibroids.html?pelvisOrigin=female&caseMyoma=figo-1&frame=0","myoma-stage7/esur4.jpg",[3.99743,1.16279,2.7885,0.06977]),
+  "myoma-figo-3":shot("Контакт с эндометрием","SAG T2 · FIGO 3","fibroids.html?pelvisOrigin=female&caseMyoma=figo-3&frame=0","myoma-stage7/umd-fig5.png",[7.93308,6.33688,1.37,2.36837]),
+  "myoma-figo-4":shot("Интрамуральный","SAG T2 · FIGO 4","fibroids.html?pelvisOrigin=female&caseMyoma=figo-4&frame=0","myoma-stage7/esur4.jpg",[4.04446,1.17647,1.38208,0.0]),
+  "myoma-figo-6":shot("Субсерозный, <50% интрамурально","Косая AX T2 · FIGO 6","fibroids.html?pelvisOrigin=female&caseMyoma=figo-6&frame=0","myoma-stage7/esur4.jpg",[4.14191,1.20482,0.0576,0.0]),
+  "myoma-figo-7":shot("Субсерозный на ножке","SAG T2 · FIGO 7","fibroids.html?pelvisOrigin=female&caseMyoma=figo-7&frame=0","myoma-stage7/esur5.jpg",[2.26226,1.14943,0.14943,0.01724]),
+  "myoma-figo-2-5":shot("Гибридный 2–5","SAG T2 · FIGO 2-5","fibroids.html?pelvisOrigin=female&caseMyoma=figo-2-5&frame=0","myoma-stage7/umd-fig5.png",[6.4598,5.16003,5.15379,3.77002]),
   "myoma-cystic":shot("Кистозная дегенерация","SAG T2","fibroids.html?pelvisOrigin=female&caseMyoma=cystic&frame=0","myoma-stage7/esur1.jpg",[3.51725,4.8303,0.23853,1.7025]),
   "myoma-cellular":shot("Клеточная лейомиома · гистология","Косая AX T2","fibroids.html?pelvisOrigin=female&caseMyoma=cellular&frame=0","myoma-stage7/esur3.jpg",[3.84695,2.76918,0.12129,1.73793]),
   "myoma-lms":shot("Лейомиосаркома · гистология","AX T2","fibroids.html?pelvisOrigin=female&caseMyoma=lms&frame=0","myoma-stage7/esur3.jpg",[5.67214,4.08303,0.41606,1.45506]),
@@ -247,10 +250,10 @@ function femaleFindings(){
   "ec-polyp":shot("Эндометриальный полип","T2 SAG","endometrial-cancer.html?pelvisOrigin=female&ecdiff=polyp&diffFrame=0#ec8-differential","endometrial-stage8/latif2021-fig3.png",[5.22361,5.54041,0.68139,0.40164]),
   "ec-hyperplasia":shot("Гиперплазия и рак · сопоставление","Т2","endometrial-cancer.html?pelvisOrigin=female&ecdiff=hyperplasia&diffFrame=0#ec8-differential","endometrial-lessons/esr-hyperplasia.png",[4.1018,2.62874,0.00599,0.15269]),
   "ec-fibroid":shot("Подслизистая миома · деформация полости","Т2","endometrial-cancer.html?pelvisOrigin=female&ecdiff=fibroid&diffFrame=0#ec8-differential","endometrial-lessons/esr-pitfalls.png",[6.85,4.77,2.075,0.92]),
-  "stage-ec-2":shot("Рак эндометрия · IA2","T2 sagittal","endometrial-cancer.html?pelvisOrigin=female&ucase281=ec-2&frame=0#real281","uterine281/ec-2-A.jpg",[1.27102,1.25,0.17364,0.0]),
-  "stage-ec-4":shot("Рак эндометрия · IB","T2 sagittal","endometrial-cancer.html?pelvisOrigin=female&ucase281=ec-4&frame=0#real281","uterine281/ec-4-A.jpg",[1.38889,1.57543,0.25,0.19319]),
-  "stage-ec-6":shot("Рак эндометрия · IIA","T2 sagittal","endometrial-cancer.html?pelvisOrigin=female&ucase281=ec-6&frame=0#real281","uterine281/ec-6-A.jpg",[1.13636,1.15405,0.09091,0.10011]),
-  "stage-ec-nodes":shot("Рак эндометрия · IIIC1ii","T2 axial","endometrial-cancer.html?pelvisOrigin=female&ucase281=ec-nodes&frame=4#real281","uterine281/ec-nodes-E.jpg",[1.4313,1.1236,0.21565,0.1236]),
+  "stage-ec-2":shot("Инвазия менее половины миометрия","T2 sagittal","endometrial-cancer.html?pelvisOrigin=female&ucase281=ec-2&frame=0#real281","uterine281/ec-2-A.jpg",[1.27102,1.25,0.17364,0.0]),
+  "stage-ec-4":shot("Инвазия не менее половины миометрия","T2 sagittal","endometrial-cancer.html?pelvisOrigin=female&ucase281=ec-4&frame=0#real281","uterine281/ec-4-A.jpg",[1.38889,1.57543,0.25,0.19319]),
+  "stage-ec-6":shot("Инвазия стромы шейки","T2 sagittal","endometrial-cancer.html?pelvisOrigin=female&ucase281=ec-6&frame=0#real281","uterine281/ec-6-A.jpg",[1.13636,1.15405,0.09091,0.10011]),
+  "stage-ec-nodes":shot("Поражение тазовых лимфоузлов","T2 axial","endometrial-cancer.html?pelvisOrigin=female&ucase281=ec-nodes&frame=4#real281","uterine281/ec-nodes-E.jpg",[1.4313,1.1236,0.21565,0.1236]),
   "cc-tunnel":shot("Tunnel cluster","T2 oblique axial","cervical-cancer.html?pelvisOrigin=female&ccdiff=tunnel&diffFrame=0#cc9-diff","cervical-stage9/fig20.png",[2.78046,2.55031,0.23897,0.18354]),
   "cc-gas":shot("Аденокарцинома желудочного типа (GAS)","T2 oblique axial","cervical-cancer.html?pelvisOrigin=female&ccdiff=gas&diffFrame=0#cc9-diff","cervical-stage9/fig21.png",[2.42276,2.21138,0.10434,0.11111]),
   "stage-cc-3":shot("Рак шейки · IB1","T2 sagittal","cervical-cancer.html?pelvisOrigin=female&ucase281=cc-3&frame=0#real281","uterine281/cc-3-a.jpg",[1.47059,1.84481,0.07353,0.58844]),
@@ -356,13 +359,14 @@ function femaleFindings(){
   {key:"vag",title:"Влагалище",head:"Влагалище и парауретральная область",icon:["#7be1d4","M3 11Q12 20 21 11M4 16Q12 24 20 16M12 3V12M9 9L12 12L15 9"],
    normal:[atlas["fornix"],atlas["levator"]],
    items:[examples["vag-skene"],examples["vag-diverticulum"],examples["vag-gartner"],examples["vag-bartholin"],examples["vag-inclusion"],examples["vag-vaginal-endo"]]}
- ];
+ ].map(g=>organizeFemale(g,examples));
 }
 
 export function pelvicHome(host,female=false){
  const area=female?'female-pelvis':'male-pelvis';
  const panel=mountQuickAccess(host,{area,groups:female?femaleFindings():maleFindings()});
  panel.nav.classList.add('pelvicStart');
+ if(female)femaleShortcuts(panel.nav);
 }
 
 function cervixTopics(a,e){
@@ -389,4 +393,93 @@ function cervixTopics(a,e){
   {title:'После лечения',hint:'Ответ, остаточная опухоль, рецидив',color:'#cba6f6',rows:byId('post-complete:1','post-residual:2','post-cervix-recurrence','post-radiation-edema')},
   {title:'Лимфоузлы',hint:'Карта и примеры метастазов',color:'#f4bf81',links:[{title:'Карта лимфоузлов таза',url:'female-pelvis-mri.html?nodes=all&series=629-contraste_&frame=9'},example('Запирательный узел слева','9'),example('Парааортальные узлы','10')]}
  ];
+}
+
+const femaleRoutes={
+ myoma:['Определить тип миомы по расположению','fibroids.html#myomaGuide',
+ ['Со стороны полости','Выступание или контакт с эндометрием','myoma-figo-1 myoma-figo-3'],
+ ['В толще стенки','Сравнить с аденомиомой','myoma-figo-4 myoma-typical adeno-adenomyoma'],
+ ['Снаружи матки','Широкое основание или ножка','myoma-figo-6 myoma-figo-7'],
+ ['Обе поверхности','Гибридный узел','myoma-figo-2-5'],
+ ['Неоднородный узел','Дегенерация и солидная ткань','myoma-cystic myoma-cellular myoma-lms']],
+ junction:['Сопоставить изменения миометрия','@myometrium',
+ ['Утолщение зоны','Диффузное или очаговое','adeno-diffuse adeno-focal'],
+ ['Локальная деформация','Сравнить с повторным срезом','adeno-contraction adeno-contraction:1'],
+ ['Узел в стенке','Аденомиома или сочетание с миомой','adeno-adenomyoma adeno-combined-myoma'],
+ ['Яркие включения','Кровоизлияния','adeno-hemorrhagic'],
+ ['Наружный миометрий','Изменения со стороны серозы','adeno-external']],
+ lining:['Оценить глубину инвазии и распространение','endometrial-cancer.html#ec8-assessment',
+ ['Образование полости','Полип или подслизистая миома','ec-polyp ec-fibroid'],
+ ['Утолщение эндометрия','Гиперплазия и рак','ec-hyperplasia'],
+ ['Инвазия миометрия','Сравнить глубину относительно 50%','stage-ec-2 stage-ec-4'],
+ ['Распространение на шейку','Строма шейки','stage-ec-6'],
+ ['Тазовые лимфоузлы','Случай и карта групп','stage-ec-nodes',[['Карта лимфоузлов таза','female-pelvis-mri.html?nodes=all&series=629-contraste_&frame=9']]]],
+ cyst:['Оценить образование по O-RADS MRI','orads-mri.html#score',
+ ['Кровь или жир','Эндометриома и тератома','ov-endo ov-dermoid-confirmed'],
+ ['Многокамерное','Муцинозные образования','ov-mucinous'],
+ ['Вокруг яичника','Инклюзионная киста','ov-inclusion'],
+ ['Трубчатое','Жидкость, кровь или гной','ov-hydrosalpinx ov-hematosalpinx ov-pyosalpinx']],
+ solid:['Оценить солидную ткань по O-RADS MRI','orads-mri.html#score',
+ ['Низкий сигнал на T2','Фиброзная ткань','ov-fibroma'],
+ ['Кривая усиления','Динамика и ловушки','ov-clearcell-dce:1 ov-borderline-dce:1'],
+ ['Опухоли яичника','Сравнить морфологию','ov-dysgerminoma ov-serous-highgrade'],
+ ['Вторичное поражение','Метастазы в яичники','ov-metastasis']],
+ t1:['Сопоставить T1 и T1 с жироподавлением','@t1,t1fs',
+ ['Сигнал сохраняется','До и после жироподавления','ov-endo:1 ov-endo'],
+ ['Сигнал подавляется','Жировой компонент','ov-dermoid-confirmed:1 ov-dermoid-confirmed:2'],
+ ['Труба или связка','Кровь вне яичника','ov-hematosalpinx:2 endo-esur-usl-blood:2'],
+ ['Миометрий','Аденомиоз и изменения узла','adeno-hemorrhagic:1 myoma-hemorrhage']],
+ t2:['Подобрать примеры с низким T2','@dark',
+ ['В яичнике','Фиброма','ov-fibroma'],
+ ['В матке','Миома и аденомиома','myoma-typical adeno-adenomyoma'],
+ ['За маткой','Крестцово-маточные связки и кишка','endo-esur-usl-cor endo-esur-rectum']],
+ dwi:['Сопоставить диффузию с другими признаками','@dwi,adc',
+ ['Клеточная миома','DWI и карта ИКД','myoma-cellular:1 myoma-cellular:2'],
+ ['Подозрительный узел матки','Лейомиосаркома · пара серий','myoma-lms:1 myoma-lms:2'],
+ ['Содержимое трубы','Воспалительный имитатор','ov-pyosalpinx:2 ov-pyosalpinx:3'],
+ ['Солидная ткань яичника','Серозная карцинома','ov-serous-highgrade:4 ov-serous-highgrade:5']],
+ endo:['Уточнить локализацию эндометриоза','@endo',
+ ['Яичники','Эндометриомы и спайки','endo-esur-ovaries'],
+ ['За шейкой','Связки и ректовагинальная перегородка','endo-esur-usl-blood endo-esur-rvs'],
+ ['Кишечник','Один или несколько узлов','endo-esur-rectum endo-esur-multibowel'],
+ ['Мочевые пути','Пузырь и мочеточник','endo-esur-bladder endo-ureter'],
+ ['Боковая стенка','Седалищная вырезка','endo-nerve-sciatic']],
+ adhesions:['Оценить задний отдел таза','@endo,rectum',
+ ['Сближение яичников','Сравнить срезы','endo-kissing endo-kissing:2'],
+ ['Отграниченная жидкость','Инклюзионная киста','ov-inclusion'],
+ ['Деформация за маткой','Перегородка и прямая кишка','endo-esur-rvs endo-esur-rectum']],
+ post:['Открыть карту после лечения','female-post-treatment.html#post-map',
+ ['Ответ на лечение','Полный ответ и остаточная опухоль','post-complete:1 post-residual:2 post-residual:3'],
+ ['Новый узел','Культя влагалища или сохранённая шейка','post-cuff-recurrence post-cervix-recurrence'],
+ ['После облучения','Отёк и остаточная ткань','post-radiation-edema'],
+ ['Осложнения','Свищ и перелом крестца','post-fistula post-fracture']],
+ vag:['Уточнить локализацию образования','@vaginal',
+ ['Около уретры','Киста железы Скина или дивертикул','vag-skene vag-diverticulum'],
+ ['Стенка влагалища','Киста Гартнера и киста включения','vag-gartner vag-inclusion'],
+ ['Преддверие влагалища','Бартолинова железа','vag-bartholin'],
+ ['Задний свод','Эндометриоз','vag-vaginal-endo']]
+};
+function organizeFemale(g,ex){
+ if(g.key==='cervix')return g;
+ const [title,path,...parts]=femaleRoutes[g.key];
+ const url=path.startsWith('@')?'female-pelvis-navigator.html?focus='+path.slice(1):originURL(path,'female');
+ const topics=parts.map(([title,hint,keys,links=[]],i)=>({
+  title,hint,color:['#88bdf3','#ffcc8c','#eda9c8','#c7b5ff','#89dce9'][i],
+  rows:keys.split(' ').map(k=>ex[k].url),links:links.map(([title,url])=>({title,url}))
+ }));
+ if(g.normal.length)topics.unshift({title:'Норма на МРТ',hint:g.normal.map(r=>r.title).join(' · '),color:'#7be1d4',rows:g.normal.map(r=>r.url)});
+ return {...g,topics,action:{title,url}};
+}
+function femaleShortcuts(nav){
+ const box=document.createElement('div');box.className='fpDirect';
+ box.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:8px';
+ for(const [name,hint,url] of [['УЦ женского таза','Учебный центр · МР-срезы','female-pelvis-navigator.html?school=1'],['Навигатор','Подобрать по признакам','female-pelvis-navigator.html']]){
+  const a=document.createElement('a'),caption=document.createElement('small');
+  a.href=url;a.textContent=name;caption.textContent=hint;
+  a.style.cssText='display:block;background:#172d40;color:#e3f3ff;border:1px solid #446075;border-radius:12px;padding:11px 9px;text-decoration:none;font:650 15px/1.25 system-ui;overflow-wrap:anywhere';
+  if(!box.children.length)a.style.cssText+=';background:#14343c;color:#a7f2e3;border-color:#47726f';
+  caption.style.cssText='display:block;color:#bfd6e2;font:400 12px/1.35 system-ui;margin-top:4px';
+  a.append(caption);box.append(a);
+ }
+ nav.prepend(box);
 }
