@@ -566,7 +566,12 @@ const consoleRoutes=[
   ['Белое вещество · Fazekas, пример','small-vessel.html?case306=dwmh2','фазекас'],
   ['Манжета · Goutallier, пример','cuff.html?cuffCase=goutallier&cuffFrame=0','гуталье'],
   ['После шва · Sugaya, пример','shoulder-stage9.html?case=sugaya-i&frame=0','сугая'],
-  ['Блок таранной кости · Hepple, пример','talar-olt.html?case274=r2a','хеппл хеппле']
+  ['Блок таранной кости · Hepple, пример','talar-olt.html?case274=r2a','хеппл хеппле'],
+  ["Глиома после лечения · RANO 2.0", "glioma-followup.html?desk18=followup-context#followup-context", "рано контекст", "brain"],
+  ["Манжета · Patte, Goutallier, Lafosse", "cuff.html?desk18=cs3-scales#cs3-scales", "патте гуталье лафосс ретракция", "shoulder"],
+  ["Надколенник · Wiberg", "patella-atlas.html?desk18=wiberg#wiberg", "виберг", "knee"],
+  ["Свищи · Parks, St James и Garg", "perianal-cases.html?desk18=stage8Classification#stage8Classification", "парки паркс джеймс гарг", "male-pelvis female-pelvis"],
+  ["Межкостные связки · Geissler и EWAS, справочно", "wrist-clinical.html#geissler", "гейслер евас", "wrist"]
  ]],
  ['Измерения и критерии',[
   ['Шейка матки · три размера и строма','cervical-cancer.html#cc9-map','измерить ршм'],
@@ -582,7 +587,24 @@ const consoleRoutes=[
   ['Печень · применимость и категории LI-RADS','liver.html#li-rads','лирадс гцр'],
   ['SIFK · что измерить','knee-sif.html#anatomy325','субхондральный перелом sonk'],
   ['Хрящ · глубина и размеры дефекта','cartilage.html#anatomy326','хондральный'],
-  ['ТФХК · разрыв или вариант нормы','wrist-clinical.html#check','tfcc']
+  ['ТФХК · разрыв или вариант нормы','wrist-clinical.html#check','tfcc'],
+  ["Желудочки · индекс Эванса", "csf-disorders.html?case306=evans", "вентрикуломегалия evans нтг", "brain"],
+  ["Каллозальный угол", "csf-disorders.html?case306=angle", "угол мозолистого тела desh нтг", "brain"],
+  ["DESH · борозды у свода", "csf-disorders.html?case306=vertex", "деш нтг", "brain"],
+  ["Глазодвигательные мышцы · толщина и симметрия", "orbit-muscles.html?topic=ted&desk18=muscleChecks#muscleChecks", "орбитопатия размеры", "orbits"],
+  ["Неврит зрительного нерва · отличия", "optic-pathway.html?topic=optic-neuritis&desk18=diff#diff", "периневрит", "orbits"],
+  ["Верхушка орбиты · компрессия", "orbit-apex.html?topic=compression&desk18=diff#diff", "зрительный нерв", "orbits"],
+  ["Манжета · глубина, протяжённость и ретракция", "cuff.html?desk18=cs3-scales#cs3-scales", "надостная сухожилие", "shoulder"],
+  ["Хилл–Сакс · оценка дефекта", "shoulder-hill-sachs.html#panel", "hill sachs on track off track", "shoulder"],
+  ["Дистальный лучелоктевой сустав · положение", "wrist-druj.html#position", "дллс druj", "wrist"],
+  ["Высота надколенника по Caton–Deschamps и глубина блока", "patella-atlas.html?desk18=pfMeasures#pfMeasures", "катон дешам дисплазия", "knee"],
+  ["Высота надколенника по Insall–Salvati", "patella-atlas.html?desk18=insall-salvati#insall-salvati", "инсалл сальвати", "knee"],
+  ["Расстояние TT–TG", "patella-atlas.html?desk18=pfTT#pfTT", "бугристость борозда тт тг", "knee"],
+  ["После пластики ПКС · каналы", "acl-postop.html?desk18=tunnels#tunnels", "туннели трансплантат", "knee"],
+  ["Свищи · контроль после лечения", "perianal-cases.html?desk18=stage8Followup#stage8Followup", "рецидив динамика", "male-pelvis female-pelvis"],
+  ["Простата на фоне АДТ · динамика", "prostate-adt.html?desk18=dynamics#dynamics", "гормонотерапия гт", "male-pelvis"],
+  ["Эндометриоз · карта распространения", "endometriosis.html?desk18=location#location", "esur эндометриоз локализация", "female-pelvis"],
+  ["Ответ на лечение · сопоставление МРТ", "breast-response.html?desk18=reading#reading", "нахт динамика", "breast"]
  ]],
  ['Описания',[
   ['Эндометрий · примеры и заключения','endometrial-cancer.html#ec-reports'],
@@ -597,7 +619,18 @@ const consoleRoutes=[
   ['Молочная железа · шаблон стадирования','breast-staging.html#staging-report','мж'],
   ['SIFK · шаблоны','knee-sif.html#reports325','sonk'],
   ['Хрящ · шаблоны','cartilage.html#reports326'],
-  ['Запястье · шаблоны заключения','wrist-clinical.html#report','тфхк tfcc']
+  ['Запястье · шаблоны заключения','wrist-clinical.html#report','тфхк tfcc'],
+  ["Глиома после лечения · чек-лист и примеры", "glioma-followup.html?desk18=report#report", "контроль глиобластома", "brain"],
+  ["Зрительный нерв · неврит", "optic-pathway.html?topic=optic-neuritis&desk18=report#report", "неврит", "orbits"],
+  ["Мышцы · тиреоидная орбитопатия", "orbit-muscles.html?topic=ted&desk18=report#report", "эндокринная офтальмопатия", "orbits"],
+  ["Верхушка орбиты · компрессия", "orbit-apex.html?topic=compression&desk18=report#report", "нерв", "orbits"],
+  ["Манжета · пример описания и заключения", "cuff.html?cuffCase=full&desk18=cs3-description#cs3-description", "разрыв надостная", "shoulder"],
+  ["Надколенник · структурированное описание", "patella-atlas.html?desk18=pfReport#pfReport", "вывих", "knee"],
+  ["После пластики ПКС · описание и заключение", "acl-postop.html?desk18=report#report", "трансплантат", "knee"],
+  ["Перианальный свищ · описание и заключение", "perianal-cases.html?desk18=report#report", "свищ анальный", "male-pelvis female-pelvis"],
+  ["Эндометриоз · чек-лист и примеры", "endometriosis.html?desk18=report#report", "эндометриоз", "female-pelvis"],
+  ["Ответ на лечение · шаблон", "breast-response.html?desk18=response-report#response-report", "нахт", "breast"],
+  ["Импланты · шаблон", "breast-implants.html?desk18=implant-report#implant-report", "силикон разрыв", "breast"]
  ]]
 ];
 function consoleLinks(host,region,term){
@@ -613,8 +646,8 @@ function consoleLinks(host,region,term){
  for(const [name,rows] of consoleRoutes){
   const block=document.createElement('details'),head=document.createElement('summary');
   head.textContent=name;block.append(head);
-  for(const [label,url,aliases=''] of rows){
-   if(!pages.has(url.split(/[?#]/)[0]))continue;
+  for(const [label,url,aliases='',scope] of rows){
+   if(scope?!scope.split(' ').includes(region.id):!pages.has(url.split(/[?#]/)[0]))continue;
    if(term){
     const index=clinicalQueries([name,label,aliases].join(' ')).map(norm);
     if(!queries.some(words=>words.length&&index.some(s=>words.every(w=>s.includes(w)))))continue;

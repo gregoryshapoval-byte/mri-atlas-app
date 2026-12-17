@@ -3716,7 +3716,8 @@
     "pelvis-navigator-console.js",
     "msk-navigator-console.js",
     "orbit-navigator-materials.js",
-    "atlas-references.js"
+    "atlas-references.js",
+    "console18-jump.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
