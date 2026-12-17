@@ -79,9 +79,53 @@ function addDraft(draft,data,title){
  if(document.body.hasAttribute('data-report-tools'))shell.append(control('В конструктор',e=>openReport251(description+'\nЗаключение: '+conclusion,title,e.currentTarget)));
  draft.append(shell,status,fallback);
 }
+// Named destinations only. Never expose an answer from a quiz or clone a report.
+const taskTargets={
+ 'prostate-recurrence':[['PI-RR','assessment'],['Критерии','criteria'],['Шаблон','report']],
+ 'prostate-cancer':[['Плотность ПСА','primaryVolume'],['PI-RADS','assessment'],['Стадирование','primaryStaging'],['Примеры','reportCards']],
+ 'rectal-cancer':[['Глубина','localStage'],['Узлы','nodeTool'],['EMVI','emviTool'],['Шаблон','report']],
+ 'cervical-cancer':[['Размеры','cc9-map'],['FIGO','ccGuide'],['Черновик','cc9-draft']],
+ 'endometrial-cancer':[['Инвазия','ec8-assessment'],['FIGO','ec-stages'],['Примеры','ec-reports']],
+ 'orads-mri':[['Оценка','score'],['Критерии','ov-guide'],['Шаблон','report280']],
+ 'breast-mri':[['BI-RADS','birads'],['Циферблат','breastClock'],['Шаблоны','report']],
+ 'knee-sif':[['Измерения','anatomy325'],['Критерии','compare325'],['Шаблоны','reports325']],
+ cartilage:[['Размеры','anatomy326'],['Шкалы','compare326'],['Шаблоны','reports326']],
+ virads:[['Критерии','u9rules'],['Сравнение','compare'],['Ловушки','pitfalls']]
+};
+function taskLinks(page,title){
+ const rows=taskTargets[page];
+ if(!rows||byId('atlasTasks'))return;
+ const nav=make('nav');nav.id='atlasTasks';nav.setAttribute('aria-label','Инструменты раздела');
+ for(const [label,id] of rows){
+  if(!byId(id))continue;
+  const jump=()=>{
+   const dest=byId(id);if(!dest)return;
+   // This viewer switches its own sections on hashchange.
+   if(page==='endometrial-cancer'&&location.hash!=='#'+id){
+    location.hash=id;return;
+   }
+   goTo(dest,byId('clinicalKeys')||nav);
+  };
+  nav.append(control(label,jump));
+ }
+ if(!nav.childElementCount)return;
+ document.head.append(make('style',`
+ #atlasTasks{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0;grid-column:1/-1}
+ #atlasTasks button{flex:1 1 60px;min-width:0;min-height:44px;padding:4px 2px;white-space:normal;overflow-wrap:anywhere;cursor:pointer;background:#16323d;color:#a6eee0;border:1px solid #33586a;border-radius:10px;font:600 clamp(12px,3.3vw,14px)/1.2 system-ui}
+ `));
+ title.after(nav);
+ const target=location.hash.slice(1);
+ if(rows.some(([,id])=>id===target)&&page!=='endometrial-cancer'){
+  requestAnimationFrame(()=>{
+   const dest=byId(target);
+   if(dest&&location.hash==='#'+target)goTo(dest,byId('clinicalKeys')||nav);
+  });
+ }
+}
 export function installClinicalKeys(){
  const main=document.querySelector('main'),title=main?.querySelector('h1'),page=location.pathname.split('/').pop().replace(/\.html$/,'');
  if(!main||!title||byId('clinicalKeys'))return;
+ taskLinks(page,title);
  const scope=document.body.dataset.scope271;
  const family=scope?.endsWith('-arthritis')?'inflammatory-arthritis':scope?.endsWith('-stress')?'stress-fractures':scope?.endsWith('-nerves')?'tunnel-neuropathies':null;
  const shared={'cartilage-legacy':'cartilage','cruciate-ligaments':'ligaments','collateral-ligaments':'ligaments'};

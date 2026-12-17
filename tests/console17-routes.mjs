@@ -31,3 +31,47 @@ for(const [area,term,target] of [['female-pelvis','ршм','stageGuide=1'],['fem
 assert.equal(draw('knee','несуществующая').length,0);
 assert.equal(draw('female-pelvis','PI-RADS').length,0);
 console.log(labels.size,'routes in',regions.filter(r=>draw(r.id).length).length,'regions');
+const html=name=>readFileSync(new URL('../runtime-overrides/380/'+name+'.html',import.meta.url),'utf8');
+const ids=new Map();
+document.getElementById=id=>ids.get(id);
+document.querySelectorAll=()=>[];
+let current,landed,review;
+const title={after:n=>{current=n}};
+const location={hash:''};
+const clinical=Function('document','location','requestAnimationFrame','getComputedStyle','revealReview',
+ read('clinical-console')+'\nreturn {taskLinks,taskTargets}')(document,location,fn=>fn(),()=>({position:'static'}),n=>{review=n});
+let checked=0;
+for(const [page,rows] of Object.entries(clinical.taskTargets)){
+ const source=html(page);
+ assert.ok(source.includes('app-tools251.js'));
+ ids.clear();
+ for(const [,id] of rows){
+  assert.ok(source.includes('id="'+id+'"')||id==='ccGuide'&&read('cervical-stage9').includes("host.id='ccGuide'"),page+'#'+id);
+  const own={id,style:{},tagName:'DETAILS',getAttribute:()=>null,scrollIntoView(){landed=id}};
+  if(id==='primaryStaging'){
+   const panel={hidden:true,getAttribute:()=> 'tab-report'};
+   ids.set('tab-report',{click(){panel.hidden=false}});
+   own.parentElement=panel;
+  }
+  ids.set(id,own);
+ }
+ location.hash='';
+ clinical.taskLinks(page,title);
+ assert.equal(current.children.length,rows.length);
+ for(const [i,[label,id]] of rows.entries()){
+  const b=current.children[i];assert.equal(b.textContent,label);
+  b.onclick();
+  if(page==='endometrial-cancer'){assert.equal(location.hash,id);location.hash='#'+id;b.onclick()}
+  assert.equal(landed,id);assert.equal(review,ids.get(id));assert.ok(review.open);
+  if(review.parentElement)assert.equal(review.parentElement.hidden,false);
+  checked++;
+ }
+}
+let anchors=0;
+for(const [,rows] of consoleRoutes)for(const [,url] of rows){
+ const [page,hash]=url.split('#');
+ const name=page.split('.')[0];
+ if(!hash||hash==='ccGuide'||!Object.keys(clinical.taskTargets).concat(['breast-staging','liver','wrist-clinical','rectal-post-treatment','fibroids']).includes(name.replace('.html','')))continue;
+ assert.ok(html(name.replace('.html','')).includes('id="'+hash+'"'),url);anchors++;
+}
+console.log({checked,anchors});

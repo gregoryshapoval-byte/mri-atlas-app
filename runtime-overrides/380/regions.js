@@ -540,6 +540,7 @@ const consoleRoutes=[
   ['Шейка матки · FIGO','cervical-cancer.html?stageGuide=1#ccGuide','ршм фиго'],
   ['Эндометрий · FIGO 2023','endometrial-cancer.html#ec-stages','фиго тело матки'],
   ['Придатки · распространение','orads-mri.html#spread-stage4','яичники'],
+  ['Простата · местное распространение','prostate-cancer.html?tab252=report#primaryStaging','epe svi'],
   ['Молочная железа · категория T','breast-staging.html#breastT','tnm размер'],
   ['Молочная железа · лимфоузлы','breast-staging.html#nodes','tnm'],
   ['Прямая кишка · глубина инвазии и MRF','rectal-cancer.html?tab252=staging#staging','рпк mrt crm фасция'],
@@ -564,6 +565,37 @@ const consoleRoutes=[
   ['Манжета · Goutallier, пример','cuff.html?cuffCase=goutallier&cuffFrame=0','гуталье'],
   ['После шва · Sugaya, пример','shoulder-stage9.html?case=sugaya-i&frame=0','сугая'],
   ['Блок таранной кости · Hepple, пример','talar-olt.html?case274=r2a','хеппл хеппле']
+ ]],
+ ['Измерения и критерии',[
+  ['Шейка матки · три размера и строма','cervical-cancer.html#cc9-map','измерить ршм'],
+  ['Эндометрий · глубина инвазии','endometrial-cancer.html#ec8-assessment','миометрий'],
+  ['Придатки · критерии O-RADS MRI','orads-mri.html#ov-guide','орадс яичники'],
+  ['Простата · объём и плотность ПСА','prostate-cancer.html#primaryVolume','псад psad калькулятор'],
+  ['Простата после лечения · критерии PI-RR','prostate-recurrence.html#criteria','рецидив'],
+  ['Прямая кишка после лечения · критерии','rectal-post-treatment.html#criteria','рпк'],
+  ['Прямая кишка · экстрамуральная глубина','rectal-cancer.html?tab252=staging#localStage','рпк mrt'],
+  ['Прямая кишка · оценка лимфоузла','rectal-cancer.html?tab252=nodes#nodeTool','рпк mrn'],
+  ['Молочная железа · размах и размер очага','breast-staging.html#extent','мж'],
+  ['Молочная железа · циферблат и кинетика','breast-mri.html#breastClock','мж'],
+  ['Печень · применимость и категории LI-RADS','liver.html#li-rads','лирадс гцр'],
+  ['SIFK · что измерить','knee-sif.html#anatomy325','субхондральный перелом sonk'],
+  ['Хрящ · глубина и размеры дефекта','cartilage.html#anatomy326','хондральный'],
+  ['ТФХК · разрыв или вариант нормы','wrist-clinical.html#check','tfcc']
+ ]],
+ ['Описания',[
+  ['Эндометрий · примеры и заключения','endometrial-cancer.html#ec-reports'],
+  ['Шейка матки · черновик по измерениям','cervical-cancer.html#cc9-draft','ршм'],
+  ['Придатки · шаблон','orads-mri.html#report280','орадс яичники'],
+  ['Простата · примеры','prostate-cancer.html?tab252=report#reportCards','пирадс'],
+  ['Простата после лечения · шаблон','prostate-recurrence.html#report','рецидив'],
+  ['Прямая кишка после лечения · примеры заключений','rectal-post-treatment.html#report','рпк'],
+  ['Прямая кишка · шаблон','rectal-cancer.html?tab252=report#report','рпк'],
+  ['Молочная железа · пример описания размера','breast-staging.html#extent-report','мж'],
+  ['Молочная железа · пример описания узлов','breast-staging.html#nodes-report','мж'],
+  ['Молочная железа · шаблон стадирования','breast-staging.html#staging-report','мж'],
+  ['SIFK · шаблоны','knee-sif.html#reports325','sonk'],
+  ['Хрящ · шаблоны','cartilage.html#reports326'],
+  ['Запястье · шаблоны заключения','wrist-clinical.html#report','тфхк tfcc']
  ]]
 ];
 function consoleLinks(host,region,term){
@@ -602,9 +634,9 @@ function consoleLinks(host,region,term){
   const style=document.createElement('style');style.id='consoleRoutesStyle';
   style.textContent=`
   #cards .consoleRoutes{display:flex;flex-wrap:wrap;gap:5px;grid-column:1/-1;width:100%;margin:4px 0}
-  #cards .consoleRoutes details{min-width:0;flex:1 1 125px;margin:0;padding:0;border:1px solid #33586a;background:#132936;border-radius:10px}
+  #cards .consoleRoutes details{min-width:0;flex:1 1 42%;margin:0;padding:0;border:1px solid #33586a;background:#132936;border-radius:10px}
   #cards .consoleRoutes details[open]{flex-basis:100%}
-  #cards .consoleRoutes :is(summary,a){box-sizing:border-box;cursor:pointer;min-height:44px;padding:12px 8px;color:#99e5d7;font:600 14px/1.35 system-ui;overflow-wrap:anywhere}
+  #cards .consoleRoutes :is(summary,a){box-sizing:border-box;cursor:pointer;min-height:44px;padding:12px 8px;color:#99e5d7;font:600 clamp(12px,3.35vw,14px)/1.35 system-ui;overflow-wrap:anywhere}
   #cards .consoleRoutes a{display:block;color:#e3edf6;border-top:1px solid #33586a;text-decoration:none}
   #cards .consoleRoutes a[aria-current]{background:#214354}
   `;document.head.append(style);
