@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const read=name=>readFileSync(new URL('../runtime-overrides/380/'+name+'.js',import.meta.url),'utf8').replace(/^import .*$/gm,'').replace(/export /g,'');
 const f=Function(read('cervical-stage9')+'\nreturn cervicalEstimate')();
-const groups=Function(read('pelvis-quick')+'\nreturn femaleFindings()')();
+const groups=Function('location',read('pelvis-quick')+'\nreturn femaleFindings()')({href:'https://local/region.html'});
 const c=groups.find(g=>g.key==='cervix');
 assert.equal(c.topics.length,6);
 assert.ok(c.action.url.includes('stageGuide=1'));
