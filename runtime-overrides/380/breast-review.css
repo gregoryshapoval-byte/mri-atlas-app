@@ -88,3 +88,15 @@ main .bCase .bWindow img{display:block;width:100%;height:100%;object-fit:contain
 .bTools button:first-child:last-of-type,.bTools button:first-child:nth-last-child(2){font-size:14px}
 .bCase .bCompare{grid-template-columns:minmax(0,1fr) auto}
 .bCompare .atlasFavorite252{grid-column:1/-1}
+
+#nmeExamples{scroll-margin-top:80px;margin:8px 0}
+.nmePair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.nmePair a{display:block;background:#11232e;border-radius:12px;color:#dae8ed;text-decoration:none;padding:6px;font-size:14px;line-height:1.35}
+.nmePair strong{color:#ffd49b}
+.nmePair span{display:grid;place-items:center;overflow:hidden;aspect-ratio:1;background:black;margin:6px 0}
+.nmePair img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+#nmeExamples summary{padding:10px 0;cursor:pointer;color:#9be9db}
+
+body:has(#tab-patterns) .tabs{top:56px;flex-wrap:nowrap}
+#caseTitle,#patternFigure,#patterns,#nmeExamples{scroll-margin-top:130px}
+#patternFigure:has(+ #nmeExamples)~.hint{display:none}
