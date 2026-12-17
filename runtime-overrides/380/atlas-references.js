@@ -260,7 +260,7 @@ export function referenceIds(text='',url='',scope=false){
 function node(tag,text,cls){
  const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;
 }
-function showReference(ids,opener){
+export function showReference(ids,opener){
  const dialog=node('dialog',null,'atlasCitation');
  dialog.setAttribute('aria-label','Основание и редакция');
  const header=node('header'),close=node('button','Закрыть');
@@ -302,6 +302,10 @@ for(const [id,doc] of Object.entries(documents))if(!linked.has(doc[6]))linked.se
 function install(){
  if(document.getElementById('atlasSourceStyle'))return;
  const style=node('style',styles);style.id='atlasSourceStyle';document.head.append(style);
+ const page18=location.pathname.split('/').pop().replace(/\.html$/,'');
+ if(["after-treatment", "breast-implants", "breast-mimics", "breast-mri", "breast-real", "breast-response", "breast-staging", "cartilage", "cervical-cancer", "cruciate-ligaments", "csf-disorders", "cuff", "endometrial-cancer", "endometriosis", "glioma-followup", "knee-navigator", "knee-sif", "ligaments", "optic-pathway", "orads-mri", "orbit-apex", "orbit-muscles", "perianal-cases", "perianal-mri", "prostate-cancer", "prostate-recurrence", "rectal-cancer", "shoulder-hill-sachs", "shoulder-instability", "shoulder-labrum", "shoulder-navigator", "small-vessel", "virads", "wrist-clinical", "wrist-druj", "wrist-interosseous", "wrist-navigator"].includes(page18)){
+  import('./report-forms18.js').then(m=>m.installForms(page18));
+ }
  const records=new WeakMap();
  function update(target){
   if(!target.isConnected||target.closest('.atlasCitation,.atlasCite,svg,template,.qPhoto,pre,code,textarea,select,[contenteditable=true]'))return;

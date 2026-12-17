@@ -67,8 +67,10 @@ function addDraft(draft,data,title){
  const shell=make('div'),status=make('div'),fallback=make('textarea');
  status.setAttribute('role','status');fallback.readOnly=true;fallback.hidden=true;
  fallback.setAttribute('aria-label','Текст для ручного копирования');
- const description='[Область, сторона и локализация]. [Основные МР-признаки и размеры по показаниям]. [Сопутствующие изменения]. [Ограничения исследования].';
- const conclusion='МР-картина [изменения, локализация]. [Дифференциальный ряд и степень уверенности по показаниям].';
+ let description='[Область, сторона и локализация]. [Основные МР-признаки и размеры по показаниям]. [Сопутствующие изменения]. [Ограничения исследования].';
+ let conclusion='МР-картина [изменения, локализация]. [Дифференциальный ряд и степень уверенности по показаниям].';
+ // Existing copy and report-constructor actions use the same topic-specific blank.
+ draft.useForm18=fields=>{description=fields.description;conclusion=fields.conclusion};
  const copy=async value=>{
    fallback.hidden=true;
    try{await navigator.clipboard.writeText(value);status.textContent='Шаблон скопирован'}

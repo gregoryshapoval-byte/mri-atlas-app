@@ -410,7 +410,7 @@ function compact(){
  const intro=[];
  for(let n=target;n&&n!==document.body;n=n.parentElement){
   for(let prev=n.previousElementSibling;prev;prev=prev.previousElementSibling){
-   if(prev.matches('header,script,style,dialog,h1,summary,main,.clinicalKeys,#clinicalKeys,#clinicalBrief,.clinicalBrief,.review13,atlas-ab,.caseChoices,#caseChoices,.liver-case-filters,.pcOptions,.pcStrip,.fcStrip,.bBrief,.hepBrief,.bTools,.bViewer,.pcOld,[data-compact13],.tabs,.sectionTabs,.rectal-tabs,.atlasTools251,.ovNav,.eyebrow,.pcBar,.fcBar')||
+   if(prev.matches('#formLink18,#atlasTasks,header,script,style,dialog,h1,summary,main,.clinicalKeys,#clinicalKeys,#clinicalBrief,.clinicalBrief,.review13,atlas-ab,.caseChoices,#caseChoices,.liver-case-filters,.pcOptions,.pcStrip,.fcStrip,.bBrief,.hepBrief,.bTools,.bViewer,.pcOld,[data-compact13],.tabs,.sectionTabs,.rectal-tabs,.atlasTools251,.ovNav,.eyebrow,.pcBar,.fcBar')||
     prev.querySelector('h1,atlas-ab')||!prev.offsetHeight)continue;
    if(prev.matches('#perianalFollowupChoice,label[for=perianalFollowupChoice]'))continue;
    if(prev.matches('select,label')&&prev.parentElement.querySelector(':scope > select:only-of-type')&&!prev.parentElement.querySelector('input'))continue;

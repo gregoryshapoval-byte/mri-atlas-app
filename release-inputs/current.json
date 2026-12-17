@@ -3717,7 +3717,8 @@
     "msk-navigator-console.js",
     "orbit-navigator-materials.js",
     "atlas-references.js",
-    "console18-jump.js"
+    "console18-jump.js",
+    "report-forms18.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

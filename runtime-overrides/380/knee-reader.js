@@ -1,3 +1,4 @@
+import {blankForm,kneeForm,openForms} from './report-forms18.js';
 import {diagnostic} from './diagnostic-pairs.js';
 import {rememberCase,favoriteButton} from './personal252.js';
 import {attachmentCard} from './knee-attachments.js';
@@ -164,7 +165,8 @@ export function installReader(library){
    }
    if(mode>=2){
     const value=mode===2?c.report:c.conclusion;
-    const blank=mode===2?'[Правый / левый] коленный сустав. '+templates[c.zone]:'МР-признаки [изменения, сторона, структура, локализация, степень уверенности].';
+    const form=kneeForm(c.id);
+    const blank=form?blankForm(form)[mode===2?'description':'conclusion']:mode===2?'[Правый / левый] коленный сустав. '+templates[c.zone]:'МР-признаки [изменения, сторона, структура, локализация, степень уверенности].';
     const msg=node('p'),area=node('textarea');area.value=blank;area.readOnly=true;area.rows=4;
     area.setAttribute('aria-label','Пустой шаблон');msg.setAttribute('role','status');
     detail.append(node('h3',mode===2?'Описание':'Заключение'),
@@ -174,6 +176,7 @@ export function installReader(library){
        try{await navigator.clipboard.writeText(blank);msg.textContent='Пустой шаблон скопирован'}
        catch{area.focus();area.select();msg.textContent='Скопируйте выделенный текст.'}
       }),msg);
+    if(form)detail.append(action('Если есть сомнения · что проверить',e=>openForms([form],e.currentTarget)));
    }
    body.scrollTop=0;
   };
