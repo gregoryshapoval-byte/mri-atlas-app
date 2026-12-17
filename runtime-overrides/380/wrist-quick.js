@@ -151,5 +151,74 @@ const findings=[
   items:[examples["mass-atlas:post-release"],examples["mass-atlas:post-tfcc"],examples["mass-atlas:post-sl"]]}
 ];
 export function wristHome(host){
- mountQuickAccess(host,{area:'wrist',groups:findings});
+ mountQuickAccess(host,{routes:findingRoutes,area:'wrist',groups:findings});
 }
+
+// Match stable destinations, independent of gallery order.
+const findingRoutes={
+ disc:[
+  ["Прикрепление и карман","wrist-tfcc-normal.html#disc","wrist-clinical.html?quickPhoto=recess#recess"],
+  ["Центральный или краевой дефект","wrist-clinical.html?quickPhoto=borstel-11#central","wrist-clinical.html?quickPhoto=radial-avulsion#palmer-1d"],
+  ["Износ и перфорация","wrist-clinical.html?quickPhoto=impaction-wear#palmer-2b","wrist-clinical.html?quickPhoto=mixed-disc#palmer-2c","wrist-clinical.html?quickPhoto=borstel-14#palmer-2d"]
+ ],
+ side:[
+  ["Где повреждён ТФХК","wrist-clinical.html?quickPhoto=nevalainen-1a#ulnar-attachment","wrist-clinical.html?quickPhoto=complete-ulnar#fovea","wrist-clinical.html?quickPhoto=styloid#styloid","wrist-clinical.html?quickPhoto=borstel-13#palmer-1c"],
+  ["Щель или подвывих сухожилия","wrist-clinical.html?quickPhoto=split#split","wrist-tendon-atlas.html#ecu-subsheath"],
+  ["Изменения костей","wrist-cartilage-atlas.html#ulnar-impaction"]
+ ],
+ joint:[
+  ["Положение головки","wrist-druj.html#position","wrist-druj.html#dorsal"],
+  ["Дефект ТФХК","wrist-druj.html#tfcc"],
+  ["Сухожилие и влагалище","wrist-druj.html#ecu","wrist-druj.html#synovitis"]
+ ],
+ cross:[
+  ["Ладьевидно-полулунная","wrist-interosseous.html#sl-dorsal","wrist-interosseous.html#sl-complete"],
+  ["Полулунно-трёхгранная","wrist-interosseous.html#lt-volar","wrist-interosseous.html#lt-tear"],
+  ["Тыльная межзапястная и локтево-трёхгранная","wrist-instability.html#dorsal-ic","wrist-instability.html#ulnocarpal"]
+ ],
+ tilt:[
+  ["Измерить углы","wrist-instability.html#angles","wrist-instability.html#disi"],
+  ["Межкостные связки","wrist-interosseous.html#sl-complete","wrist-interosseous.html#lt-tear"],
+  ["Артроз и коллапс","wrist-cartilage-atlas.html#slac","wrist-cartilage-atlas.html#snac"]
+ ],
+ tendon:[
+  ["Утолщение и жидкость","wrist-tendon-atlas.html#de-quervain","wrist-tendon-atlas.html#intersection-proximal","wrist-tendon-atlas.html#intersection-distal"],
+  ["Перерыв или расщепление","wrist-tendon-atlas.html#epl-rupture","wrist-tendon-atlas.html#ecu-split"],
+  ["Смещение сухожилия","wrist-tendon-atlas.html#ecu-subsheath","wrist-tendon-atlas.html#ecu-position"]
+ ],
+ nerve:[
+  ["Срединный нерв","wrist-nerve-atlas.html#carpal-tunnel","wrist-nerve-atlas.html#median-measure"],
+  ["Канал Гийона","wrist-nerve-atlas.html#guyon-normal","wrist-nerve-atlas.html#guyon-zone2"],
+  ["Денервация мышц","wrist-nerve-atlas.html#thenar-fat","wrist-nerve-atlas.html#ulnar-denervation"]
+ ],
+ bone:[
+  ["Линия или отрыв","wrist-bone-atlas.html#occult-scaphoid","wrist-bone-atlas.html#triquetral","wrist-bone-atlas.html#hamate-hook"],
+  ["Несращение","wrist-bone-atlas.html#nonunion"],
+  ["Усиление фрагмента","wrist-bone-atlas.html#viable","wrist-bone-atlas.html#partial","wrist-bone-atlas.html#avascular"]
+ ],
+ edema:[
+  ["Отёк и линия перелома","wrist-bone-atlas.html#occult-scaphoid","wrist-arthritis-atlas.html#osteitis"],
+  ["Субхондральные изменения","wrist-bone-atlas.html#impaction","wrist-cartilage-atlas.html#geodes"],
+  ["Низкий сигнал на T1","wrist-bone-atlas.html#kienbock"]
+ ],
+ cartilage:[
+  ["С локтевой стороны","wrist-cartilage-atlas.html#ulnar-impaction"],
+  ["Коллапс запястья","wrist-cartilage-atlas.html#slac","wrist-cartilage-atlas.html#snac"],
+  ["Субхондральные кисты","wrist-cartilage-atlas.html#geodes"]
+ ],
+ synovia:[
+  ["Выпот или синовит","wrist-arthritis-atlas.html#effusion","wrist-arthritis-atlas.html#synovitis"],
+  ["Отёк и эрозии","wrist-arthritis-atlas.html#osteitis","wrist-arthritis-atlas.html#erosion"],
+  ["Оценка в динамике","wrist-arthritis-atlas.html#ra"]
+ ],
+ cyst:[
+  ["Тыл или ладонь","wrist-mass-atlas.html#dorsal","wrist-mass-atlas.html#volar"],
+  ["Внутри кости","wrist-mass-atlas.html#intraosseous"],
+  ["В канале Гийона","wrist-mass-atlas.html#guyon"]
+ ],
+ post:[
+  ["Карпальный канал","wrist-mass-atlas.html#post-release"],
+  ["Диск ТФХК","wrist-mass-atlas.html#post-tfcc"],
+  ["Межкостные интервалы","wrist-mass-atlas.html#post-sl"]
+ ]
+};

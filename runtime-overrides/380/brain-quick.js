@@ -162,7 +162,7 @@ function normal([title,series,frame,point,x,y,side]){
   crop:[481/side,636/side,x/side-.5,y/side-.5]};
 }
 export function brainHome(host){
- return mountQuickAccess(host,{
+ return mountQuickAccess(host,{routes:findingRoutes,
   area:'brain',id:'brainStart',
   groups:findings.map(([key,title,head,rows])=>({
    key,title,head,icon:palette[key],note:notes[key],
@@ -171,3 +171,78 @@ export function brainHome(host){
   }))
  });
 }
+
+// Match stable destinations, independent of gallery order.
+const findingRoutes={
+ white:[
+  ["Сливающиеся очаги","small-vessel.html?case306=dwmh2","small-vessel.html?case306=pvh3"],
+  ["У желудочков и в мозолистом теле","demyelination.html?case306=ms-pv","demyelination.html?case306=ms-callosal"],
+  ["Полости с сигналом ликвора","small-vessel.html?case306=lacune","small-vessel.html?case306=pvs"]
+ ],
+ dwi:[
+  ["Кора и смежные зоны","stroke.html?case306=series-watershed&panel306=3","brain-clinical299.html?case306=cjd-real"],
+  ["Полость или солидная ткань","brain-infections.html?case306=abscess-dwi","brain-infections.html?case306=lymphoma-dwi"],
+  ["В цистерне","brain-cysts.html?case306=epid-dwi"],
+  ["Край резекции","glioma-followup.html?case306=completion-postop-ischemia"]
+ ],
+ swan:[
+  ["Точечные фокусы","small-vessel.html?case306=cmb1","small-vessel.html?case306=cmb2","vascular-malformations.html?case306=series-ccm4"],
+  ["Крупный очаг или ободок","vascular-malformations.html?case306=series-ccm2&panel306=2","stroke.html?case306=acute-4","glioneuronal.html?case306=exp34-plnty&panel306=2"],
+  ["Поверхность мозга и вены","vascular-malformations.html?case306=ccm2-posterior&panel306=3","vascular-malformations.html?case306=dva-gre"],
+  ["В инфаркте или опухоли","stroke.html?case306=ht-gre","stroke.html?case306=met-gre"]
+ ],
+ mass:[
+  ["Вне вещества мозга","meningioma.html?case306=PMC3948902-Fig9"],
+  ["В полушариях","cns-lymphoma.html?case306=pcnsl&panel306=2","glioblastoma.html?case306=gbm-genu"],
+  ["В мозжечке","brain-metastases.html?case306=met-2-01"],
+  ["В области седла","sellar.html?case306=exp34-pitnet-macro"]
+ ],
+ ring:[
+  ["Замкнутое кольцо","brain-infections.html?case306=abscess-gd","brain-infections.html?case306=gbm-gd"],
+  ["Незамкнутое кольцо","brain-infections.html?case306=tdl-gd"],
+  ["Узел с отёком","brain-metastases.html?case306=met-1-01"],
+  ["Иммунодефицит","brain-infections.html?case306=toxo-gd"]
+ ],
+ enhance:[
+  ["Солидный узел","cns-lymphoma.html?case306=pcnsl&panel306=2"],
+  ["Оболочки и борозды","meningioma.html?case306=PMC3948902-Fig6","brain-infections.html?case306=completion-meningitis&panel306=2"],
+  ["Сосудистый рисунок","vascular-malformations.html?case306=dva-t1","vascular-malformations.html?case306=avm-contrast"]
+ ],
+ vent:[
+  ["Как измерить","csf-disorders.html?case306=evans","csf-disorders.html?case306=angle"],
+  ["Сравнить с бороздами","csf-disorders.html?case306=nph","csf-disorders.html?case306=exvacuo"],
+  ["Уровень блока","csf-disorders.html?case306=aqueduct1"],
+  ["Вокруг желудочков","csf-disorders.html?case306=edema1"]
+ ],
+ atrophy:[
+  ["Асимметрия гиппокампов","atrophy.html?case306=mta-asym0"],
+  ["Борозды и желудочки","atrophy.html?case306=gca2","csf-disorders.html?case306=exvacuo"],
+  ["Задние отделы","atrophy.html?case306=pa2"]
+ ],
+ tonsil:[
+  ["Как измерить","chiari.html?case306=chiari-measure-b"],
+  ["Сирингомиелия и положение задвижки","chiari.html?case306=chiari-1","chiari.html?case306=chiari-15a"],
+  ["Другие причины смещения","chiari.html?case306=chiari-sih&panel306=2","chiari.html?case306=chiari-iih-12"]
+ ],
+ vessels:[
+  ["Клубок и питающие сосуды","vascular-malformations.html?case306=avm-native","vascular-malformations.html?case306=davf-1"],
+  ["Венозные структуры","vascular-malformations.html?case306=dva-t1","venous-aneurysm-sah.html?case306=lateral-1"],
+  ["Выпячивание или воронка","venous-aneurysm-sah.html?case306=aneurysm","venous-aneurysm-sah.html?case306=infundibulum"]
+ ],
+ nerve:[
+  ["Тройничный нерв","nvc310.html?case306=v-contact-fiesta","nvc310.html?case306=v-indentation"],
+  ["Лицевой нерв","nvc310.html?case306=vii-contact","nvc310.html?case306=vii-deformity"],
+  ["Без симптомов","nvc310.html?case306=asym-indent"]
+ ],
+ therapy:[
+  ["Усиление в динамике","glioma-followup.html?case306=pseudo&panel306=2","glioma-followup.html?case306=progression&panel306=2"],
+  ["Изменения после облучения","glioma-followup.html?case306=completion-radiation-necrosis&panel306=2","glioma-followup.html?case306=completion-mixed"],
+  ["У края полости","glioma-followup.html?case306=completion-postop-ischemia"],
+  ["После бевацизумаба","glioma-followup.html?case306=completion-pseudoresponse"]
+ ],
+ edema:[
+  ["Белое вещество и опухоль","brain-metastases.html?case306=met-1-10","meningioma.html?case306=PMC3948902-Fig16"],
+  ["Задняя черепная ямка","brain-metastases.html?case306=met-2-10"],
+  ["У стенок желудочков","csf-disorders.html?case306=edema1"]
+ ]
+};

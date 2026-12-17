@@ -186,7 +186,7 @@ export function ankleMenu(host,row){
  try{filter.value=sessionStorage.getItem('ankle-filter')||'';saved=sessionStorage.getItem('ankle-zone');panel.open=sessionStorage.getItem('ankle-open')==='true'}catch{}
  select(options.has(saved)?saved:'Снаружи');
  panel.ontoggle=()=>{try{sessionStorage.setItem('ankle-open',String(panel.open))}catch{}};
- mountQuickAccess(host,{area:'foot',groups:findings});
+ mountQuickAccess(host,{routes:findingRoutes,area:'foot',groups:findings});
 }
 
 // Local frame crops use the viewer's orientation and original source coordinates.
@@ -332,3 +332,75 @@ const findings=[
   normal:[landmarks["rearFacet"],landmarks["sinus"]],
   items:[examples["b:bridge"],examples["b:anteriorBridge"],examples["l:sinus-contact"],examples["j:g14"]]}
 ];
+
+// Match stable destinations, independent of gallery order.
+const findingRoutes={
+ cross:[
+  ["Сохранность волокон","ankle-ligaments.html?case274=g6","ankle-ligaments.html?case274=partial"],
+  ["Дефект связки","ankle-ligaments.html?case274=lateral-complete","ankle-ligaments.html?case274=lateral-complete#shot-2"],
+  ["Травма с двух сторон","ankle-ligaments.html?case274=g8"]
+ ],
+ deltoid:[
+  ["Сравнить слои","ankle-ligaments.html?case274=deltoid-normal"],
+  ["Глубокий слой","ankle-ligaments.html?case274=deltoid-deep-partial"],
+  ["Поверхностный слой","ankle-ligaments.html?case274=deltoid-superficial-partial"],
+  ["Сочетанная травма","ankle-ligaments.html?case274=g8"]
+ ],
+ joint:[
+  ["Пучки сохранены","ankle-ligaments.html?case274=synd-normal"],
+  ["Дефект или отёк","ankle-ligaments.html?case274=syndesmosis-anterior","ankle-ligaments.html?case274=g7"]
+ ],
+ achilles:[
+  ["Частичный дефект","ankle-tendons.html?case274=achilles-partial"],
+  ["Диастаз волокон","ankle-tendons.html?case274=g10"],
+  ["У прикрепления","heel-pain.html?case274=g10"]
+ ],
+ tendon:[
+  ["Расщепление или диастаз","ankle-tendons.html?case274=g16","ankle-tendons.html?case274=g17"],
+  ["Смещение сухожилий","ankle-tendons.html?case274=g15"],
+  ["Добавочная мышца","ankle-tendons.html?case274=g9"]
+ ],
+ arch:[
+  ["Изменено сухожилие","ankle-tendons.html?case274=g12"],
+  ["Опора головки таранной кости","ankle-ligaments.html?case274=spring-normal","ankle-ligaments.html?case274=g13#shot-1"],
+  ["Встречный отёк","ankle-impingement.html?case274=g14"]
+ ],
+ cartilage:[
+  ["Хрящ и подлежащая кость","talar-olt.html?case274=r2a","talar-olt.html?case274=r2cd","talar-olt.html?case274=cartilage"],
+  ["Положение фрагмента","talar-olt.html?case274=r2e","talar-olt.html?case274=r2f","talar-olt.html?case274=g5"],
+  ["Кисты под дефектом","talar-olt.html?case274=g4"]
+ ],
+ edema:[
+  ["Под суставной поверхностью","talar-olt.html?case274=g1","talar-olt.html?case274=cartilage"],
+  ["После травмы","talar-olt.html?case274=bruise"],
+  ["Линии в костях стопы","talar-olt.html?case274=navicular","talar-olt.html?case274=stress"],
+  ["Извилистая граница","talar-olt.html?case274=infarct"],
+  ["У прикрепления","talar-olt.html?case274=reactive"]
+ ],
+ heel:[
+  ["Подошвенная фасция","heel-pain.html?case274=g19","talar-olt.html?case274=reactive"],
+  ["В пяточном бугре","heel-pain.html?case274=hp-stress"],
+  ["Прикрепление ахилла","heel-pain.html?case274=g10"],
+  ["Атрофия мышц","ankle-impingement.html?case274=baxter#shot-3"]
+ ],
+ conflict:[
+  ["Спереди","ankle-impingement.html?case274=im-anterior"],
+  ["Сзади","ankle-impingement.html?case274=lavery3"],
+  ["Латеральный контакт","ankle-impingement.html?case274=g14","ankle-ligaments.html?case274=sinus-contact"]
+ ],
+ nerve:[
+  ["Киста рядом с нервом","heel-pain.html?case274=g20","ankle-impingement.html?case274=tibial#shot-4","ankle-impingement.html?case274=sural#shot-3"],
+  ["Нерв и его ветви","ankle-impingement.html?case274=medial#shot-3","ankle-impingement.html?case274=common#shot-3"],
+  ["Денервация","ankle-impingement.html?case274=lateral#shot-3","ankle-impingement.html?case274=baxter#shot-3"],
+  ["Где искать компрессию","ankle-impingement.html?case274=deep-fib#shot-3","ankle-impingement.html?case274=super-fib#shot-3"]
+ ],
+ synovia:[
+  ["Утолщение синовии","ankle-impingement.html?case274=arthritis","ankle-impingement.html?case274=tgct"],
+  ["Тела или объёмная ткань","ankle-impingement.html?case274=bodies","ankle-impingement.html?case274=mass"],
+  ["Киста в канале","heel-pain.html?case274=g20"]
+ ],
+ ankle:[
+  ["Костная перемычка","talar-olt.html?case274=bridge","talar-olt.html?case274=anteriorBridge"],
+  ["Пазуха и контакт костей","ankle-ligaments.html?case274=sinus-contact","ankle-impingement.html?case274=g14"]
+ ]
+};

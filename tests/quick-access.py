@@ -30,7 +30,9 @@ with h['serve']() as url,h['sync_playwright']() as pw:
  assert p.evaluate("JSON.parse(localStorage['atlas.fixture.findings.v1']).closed")
  p.evaluate("k=>localStorage.removeItem(k)",key)
  home()
+ p.set_viewport_size(dict(width=640,height=280))
  tiles.nth(2).click()
+ p.locator('.qTopics button').first.click()
  link=p.locator('.qSheet .qRow a').last
  link.scroll_into_view_if_needed();p.wait_for_timeout(240)
  y=p.locator('.qSheet').evaluate('d=>d.scrollTop')
@@ -39,7 +41,9 @@ with h['serve']() as url,h['sync_playwright']() as pw:
  p.wait_for_selector('.qSheet[open]')
  assert abs(p.locator('.qSheet').evaluate('d=>d.scrollTop')-y)<5
  close()
+ p.set_viewport_size(dict(width=360,height=800))
  tiles.first.click()
+ p.locator('.qTopics button').first.click()
  p.locator('.qNormal a').first.click()
  p.wait_for_selector('.pointPopup:visible')
  p.locator('a.viewerBack[href="region.html?area=brain"]').first.click()
@@ -53,10 +57,16 @@ with h['serve']() as url,h['sync_playwright']() as pw:
    p.locator('.qSheet .qBody button').last.click()
    close()
   tiles.nth(i%12).click()
-  for a,img in p.locator('.qSheet .qRow a').evaluate_all('as=>as.map(a=>[a.href,a.querySelector("img").src])'):
-   if a in pairs:assert pairs[a]==img
-   if 'brain.html?' in a:normals[a]=img
-   else:pairs[a]=img
+  topics=p.locator('.qTopics button')
+  assert topics.count()>=2
+  for j in range(topics.count()):
+   topics.nth(j).click()
+   assert p.locator('.qSheet .qRow a').count()
+   for a,img in p.locator('.qSheet .qRow a').evaluate_all('as=>as.map(a=>[a.href,a.querySelector("img").src])'):
+    if a in pairs:assert pairs[a]==img
+    if 'brain.html?' in a:normals[a]=img
+    else:pairs[a]=img
+   p.locator('.qSheet [aria-label="Назад"]').click()
   close()
  assert len(normals)==8 and len(pairs)==68
  points={'6881':'Лучистый венец','6642':'Тело мозолистого тела','6671':'передний рог','6760':'Гиппокамп','6295':'Миндалина мозжечка','4395':'Средняя мозговая артерия','3490527':'Тройничный нерв','3490748':'Лицевой нерв'}

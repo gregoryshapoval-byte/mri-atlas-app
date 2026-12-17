@@ -175,7 +175,7 @@ const groups=[
   items:[cases["other:cartilage"],cases["other:oa"],cases["other:loose"],cases["other:effusion"],cases["other:ra"],cases["other:tgct"]]}
 ];
 export function shoulderHome(host){
- const panel=mountQuickAccess(host,{area:'shoulder',groups});
+ const panel=mountQuickAccess(host,{routes:findingRoutes,area:'shoulder',groups});
  panel.nav.classList.add('shQuick');
  const style=document.createElement('style');style.textContent=`
  #shoulderStart .qGrid>*{padding-inline:2px}
@@ -186,3 +186,80 @@ export function shoulderHome(host){
  panel.nav.append(style);
  host.classList.add('shRegion');
 }
+
+// Match stable destinations, independent of gallery order.
+const findingRoutes={
+ cuff:[
+  ["Утолщение сухожилия","cuff.html?cuffCase=tendinosis&cuffFrame=0"],
+  ["Частичный дефект","cuff.html?cuffCase=articular&cuffFrame=0","cuff.html?cuffCase=bursal&cuffFrame=0","cuff.html?cuffCase=intrasubstance&cuffFrame=0"],
+  ["Полный дефект и ретракция","cuff.html?cuffCase=full&cuffFrame=0","cuff.html?cuffCase=patte3&cuffFrame=0"],
+  ["Расслоение","cuff.html?cuffCase=isp-layer&cuffFrame=0"],
+  ["Подлопаточная мышца","cuff.html?cuffCase=ssc-part&cuffFrame=0","cuff.html?cuffCase=ssc-full&cuffFrame=0"]
+ ],
+ tendon:[
+  ["Утолщение","biceps-tendon.html?case=tendinopathy&frame=0"],
+  ["Дефект волокон","biceps-tendon.html?case=partial&frame=0","biceps-tendon.html?case=complete&frame=0"],
+  ["Смещение и стабилизаторы","biceps-tendon.html?case=pulley-lesion&frame=0","biceps-tendon.html?case=subluxation&frame=0","biceps-tendon.html?case=dislocation&frame=0"]
+ ],
+ labrum:[
+  ["Варианты нормы","shoulder-labrum.html?labrum267=recess-pd&mode=mri&frame=0","shoulder-labrum.html?labrum267=buford-pd&mode=mri&frame=0"],
+  ["Линия у якоря бицепса","shoulder-labrum.html?labrum267=slap-curve&mode=mri&frame=0","shoulder-labrum.html?labrum267=slap-branch&mode=mri&frame=0"],
+  ["Передний край","shoulder-labrum.html?labrum267=bankart-conventional&mode=mri&frame=0","shoulder-labrum.html?labrum267=glad-conventional&mode=mri&frame=0"],
+  ["Задний край","shoulder-labrum.html?labrum267=reverse-bankart&mode=mri&frame=0"],
+  ["Рядом киста","shoulder-labrum.html?labrum267=cyst&mode=mri&frame=0"]
+ ],
+ instability:[
+  ["Передняя нестабильность","shoulder-labrum.html?labrum267=bankart-conventional&mode=mri&frame=0","shoulder-instability.html?bone=hill&frame=0","shoulder-instability.html?bone=bony&frame=0"],
+  ["Задняя нестабильность","shoulder-labrum.html?labrum267=reverse-bankart&mode=mri&frame=0","shoulder-instability.html?bone=reverse&frame=0","shoulder-labrum.html?labrum267=polpsa-example&mode=mri&frame=0"],
+  ["Отрыв связки","shoulder-labrum.html?labrum267=gagl-example&mode=mri&frame=0"]
+ ],
+ bone:[
+  ["Вдавление головки","shoulder-instability.html?bone=hill&frame=0","shoulder-instability.html?bone=reverse&frame=0"],
+  ["Край гленоида","shoulder-instability.html?bone=bony&frame=0"],
+  ["Большой бугорок","shoulder-stage8.html?case=fracture&frame=0"],
+  ["Суставная поверхность","shoulder-stage8.html?case=osteochondral&frame=0","shoulder-stage8.html?case=on&frame=0"]
+ ],
+ edema:[
+  ["После травмы","shoulder-stage8.html?case=fracture&frame=0","shoulder-instability.html?bone=hill&frame=0"],
+  ["В головке плеча","shoulder-stage8.html?case=on&frame=0"],
+  ["В области АКС","shoulder-stage7.html?case=osteo&frame=0","shoulder-stage7.html?case=sprain&frame=0"]
+ ],
+ ac:[
+  ["Норма или отёк","shoulder-stage7.html?case=ac-normal&frame=0","shoulder-stage7.html?case=sprain&frame=0"],
+  ["Разрыв связок","shoulder-stage7.html?case=ac-tear&frame=0","shoulder-stage7.html?case=cc-partial&frame=0","shoulder-stage7.html?case=cc-tear&frame=0"],
+  ["Остеолиз или артроз","shoulder-stage7.html?case=osteo&frame=0","shoulder-stage7.html?case=oa&frame=0"],
+  ["Подозрение на инфекцию","shoulder-stage7.html?case=ac-septic&frame=0"]
+ ],
+ capsule:[
+  ["Где изменена капсула","shoulder-stage7.html?case=axillary&frame=0","shoulder-stage7.html?case=interval&frame=0","shoulder-stage7.html?case=anterior&frame=0"],
+  ["Отличить от травмы","shoulder-stage7.html?case=mimic&frame=0","shoulder-stage7.html?case=hagl&frame=0"]
+ ],
+ cyst:[
+  ["Под акромионом","shoulder-stage7.html?case=sas&frame=0","biceps-tendon.html?case=subacromial&frame=0"],
+  ["У клювовидного отростка","shoulder-stage7.html?case=subcoracoid&frame=0","shoulder-stage7.html?case=subscap&frame=0"],
+  ["Заворот и влагалище бицепса","shoulder-stage7.html?case=recess&frame=0","shoulder-stage8.html?case=bicepsfluid&frame=0"]
+ ],
+ muscle:[
+  ["Объём и жировая инфильтрация","cuff.html?cuffCase=tangent&cuffFrame=0","cuff.html?cuffCase=goutallier&cuffFrame=0"],
+  ["Денервация","shoulder-stage8.html?case=axillary&frame=0","shoulder-stage8.html?case=plexus&frame=0"],
+  ["После шва манжеты","shoulder-stage9.html?case=muscle&frame=0"]
+ ],
+ nerve:[
+  ["Надлопаточный нерв","shoulder-stage8.html?case=distal&frame=0","shoulder-stage8.html?case=proximal&frame=0"],
+  ["Подмышечный нерв","shoulder-stage8.html?case=axillary&frame=0","shoulder-stage8.html?case=mrn&frame=0"],
+  ["Несколько мышц","shoulder-stage8.html?case=plexus&frame=0"],
+  ["Киста у губы","shoulder-labrum.html?labrum267=cyst&mode=mri&frame=0"]
+ ],
+ post:[
+  ["Толщина и целостность манжеты","shoulder-stage9.html?case=sugaya-i&frame=0","shoulder-stage9.html?case=sugaya-iii&frame=0","shoulder-stage9.html?case=sugaya-v&frame=0"],
+  ["Повторный разрыв","shoulder-stage9.html?case=retear&frame=0","shoulder-stage9.html?case=slap-retear&frame=0"],
+  ["После стабилизации","shoulder-stage9.html?case=bankart-retear&frame=0"],
+  ["Тенодез бицепса","shoulder-stage9.html?case=tenodesis&frame=0"],
+  ["Смещение фиксатора","shoulder-stage9.html?case=hardware&frame=0"]
+ ],
+ cartilage:[
+  ["Дефект хряща и артроз","shoulder-stage8.html?case=cartilage&frame=0","shoulder-stage8.html?case=oa&frame=0"],
+  ["Тела или выпот","shoulder-stage8.html?case=loose&frame=0","shoulder-stage8.html?case=effusion&frame=0"],
+  ["Разрастание синовии","shoulder-stage8.html?case=ra&frame=0","shoulder-stage8.html?case=tgct&frame=0"]
+ ]
+};

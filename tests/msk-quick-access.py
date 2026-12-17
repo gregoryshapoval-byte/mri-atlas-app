@@ -28,7 +28,7 @@ with h['serve']() as url,h['sync_playwright']() as pw:
    assert p.locator('.qSheet').evaluate('d=>d.scrollWidth<=d.clientWidth')
    close()
   tiles.first.click()
-  if area=='knee':p.locator('.qTopics button').nth(1).click()
+  p.locator('.qTopics button').nth(1).click()
   link=p.locator('.qSheet .qRow a').last
   link.scroll_into_view_if_needed()
   p.wait_for_timeout(240)
@@ -47,28 +47,20 @@ with h['serve']() as url,h['sync_playwright']() as pw:
     p.locator('.qSheet .qBody button').last.click()
     close()
    tiles.nth(i%12).click()
-   if area=='knee':
-    topics=p.locator('.qTopics button')
-    assert topics.count()>=3
-    for j in range(topics.count()):
-     topics.nth(j).click()
-     if j==0:p.wait_for_selector('.qSheet .qRow.qNormal')
-     entries=p.locator('.qSheet .qRow a').evaluate_all("""async links=>Promise.all(links.map(async a=>{
-      const img=a.querySelector('img');await img.decode();return [a.href,img.src]}))""")
-     assert entries
-     for href,src in entries:
-      assert paths.setdefault(href,src)==src
-     p.locator('.qSheet [aria-label="Назад"]').click()
-    close()
-    continue
-   p.wait_for_selector('.qSheet .qRow.qNormal')
-   entries=p.locator('.qSheet .qRow a').evaluate_all("""async links=>Promise.all(links.map(async a=>{
-    const img=a.querySelector('img');await img.decode();return [a.href,img.src]}))""")
-   for href,src in entries:
-    assert paths.setdefault(href,src)==src
+   topics=p.locator('.qTopics button')
+   assert topics.count()>=3
+   for j in range(topics.count()):
+    topics.nth(j).click()
+    if j==0:p.wait_for_selector('.qSheet .qRow.qNormal')
+    entries=p.locator('.qSheet .qRow a').evaluate_all("""async links=>Promise.all(links.map(async a=>{
+     const img=a.querySelector('img');await img.decode();return [a.href,img.src]}))""")
+    assert entries
+    for href,src in entries:
+     assert paths.setdefault(href,src)==src
+    p.locator('.qSheet [aria-label="Назад"]').click()
    close()
   tiles.first.click()
-  if area=='knee':p.locator('.qTopics button').nth(1).click()
+  p.locator('.qTopics button').nth(1).click()
   pinned=p.locator('.qRow a').last.get_attribute('href')
   p.locator('.qRow button').last.click()
   p.locator('.qSheet .qBody button').first.click()

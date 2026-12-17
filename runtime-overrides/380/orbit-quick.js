@@ -184,5 +184,73 @@ function findings(){
 }
 
 export function orbitHome(host){
- mountQuickAccess(host,{area:'orbits',id:'orbitStart',groups:findings()});
+ mountQuickAccess(host,{routes:findingRoutes,area:'orbits',id:'orbitStart',groups:findings()});
 }
+
+// Match stable destinations, independent of gallery order.
+const findingRoutes={
+ nerve:[
+  ["Изменён сигнал нерва","optic-pathway.html?topic=optic-neuritis&frame=2","optic-pathway.html?topic=ms-pattern&frame=1","optic-pathway.html?topic=mog-pattern&frame=1","optic-pathway.html?topic=aqp4-pattern&frame=2"],
+  ["Утолщены оболочки","optic-pathway.html?topic=perineuritis&frame=1","orbit-tumors.html?topic=sheath-meningioma&frame=3"],
+  ["Объёмное расширение нерва","orbit-tumors.html?topic=glioma&frame=2"]
+ ],
+ mass:[
+  ["Ограниченный узел","orbit-vascular.html?topic=cvm&frame=1","orbit-tumors.html?topic=schwannoma&frame=2","orbit-tumors.html?topic=neurofibroma&frame=1"],
+  ["Кистозный очаг","orbit-tumors.html?topic=dermoid&frame=1","orbit-tumors.html?topic=epidermoid&frame=1"],
+  ["Опухолевая инфильтрация","orbit-tumors.html?topic=lymphoma&frame=3","orbit-tumors.html?topic=metastasis&frame=1","orbit-tumors.html?topic=rms&frame=1"]
+ ],
+ muscles:[
+  ["Увеличение мышц и активность процесса","orbit-muscles.html?topic=ted&frame=1","orbit-muscles.html?topic=ted&frame=2","orbit-muscles.html?topic=activity&frame=1","orbit-muscles.html?topic=activity&frame=2"],
+  ["Воспалительные изменения","orbit-muscles.html?topic=myositis&frame=2","orbit-inflammation.html?topic=igg4&frame=1"]
+ ],
+ fat:[
+  ["До или за перегородкой","orbit-inflammation.html?topic=preseptal&frame=1","orbit-inflammation.html?topic=cellulitis&frame=1","orbit-inflammation.html?topic=cellulitis&frame=2"],
+  ["Инфильтрация клетчатки","orbit-inflammation.html?topic=idiopathic&frame=1","orbit-inflammation.html?topic=sclerosing&frame=1","orbit-inflammation.html?topic=igg4&frame=1"]
+ ],
+ apex:[
+  ["Сдавление нерва","orbit-apex.html?topic=compression&frame=1","orbit-apex.html?topic=compression&frame=3"],
+  ["Распространение инфекции","orbit-apex.html?topic=fungal-apex&frame=1","orbit-apex.html?topic=infection&frame=1"],
+  ["Кавернозный синус и опухоль","orbit-apex.html?topic=meningioma&frame=1","orbit-apex.html?topic=thrombosis&frame=1"]
+ ],
+ tear:[
+  ["Увеличение железы","orbit-lacrimal.html?topic=dacryoadenitis&frame=1","orbit-lacrimal.html?topic=igg4&frame=1"],
+  ["Узел в железе","orbit-lacrimal.html?topic=lymphoma&frame=3","orbit-lacrimal.html?topic=pleomorphic&frame=5","orbit-lacrimal.html?topic=adenoid-cystic&frame=1","orbit-lacrimal.html?topic=carcinoma&frame=1"],
+  ["Слёзный мешок","orbit-lacrimal.html?topic=dacryocystocele&frame=1"]
+ ],
+ globe:[
+  ["Узел сосудистой оболочки","orbit-globe.html?topic=melanoma&frame=1","orbit-globe.html?topic=melanoma&frame=2","orbit-globe.html?topic=melanoma&frame=3","orbit-globe.html?topic=choroid-metastasis&frame=1"],
+  ["Сетчатка и склера","orbit-globe.html?topic=retinal-detachment&frame=1","orbit-globe.html?topic=scleritis&frame=1"],
+  ["Аномалии развития","orbit-globe.html?topic=coloboma&frame=1"]
+ ],
+ veins:[
+  ["Артериовенозный сброс","orbit-vascular.html?topic=ccf&frame=1","orbit-vascular.html?topic=ccf&frame=2","orbit-vascular.html?topic=avm&frame=1"],
+  ["Тромбоз или кровоизлияние","orbit-vascular.html?topic=cs-thrombosis&frame=1","orbit-vascular.html?topic=thrombosed-vm&frame=1"],
+  ["Кистозные полости","orbit-vascular.html?topic=lymphatic&frame=1","orbit-vascular.html?topic=vlm&frame=1"],
+  ["Сосудистый узел у ребёнка","orbit-vascular.html?topic=hemangioma&frame=1"]
+ ],
+ dwi:[
+  ["Сравнить опухоли","orbit-tumors.html?topic=dlbcl&frame=4","orbit-lacrimal.html?topic=pleomorphic&frame=3"],
+  ["Сравнить воспалительные изменения","orbit-inflammation.html?topic=myositis&frame=2","orbit-inflammation.html?topic=igg4&frame=3","orbit-inflammation.html?topic=sclerosing&frame=3"]
+ ],
+ infect:[
+  ["Глубина воспаления","orbit-inflammation.html?topic=preseptal&frame=2","orbit-inflammation.html?topic=cellulitis&frame=1"],
+  ["Полость с жидкостью","orbit-inflammation.html?topic=abscess&frame=1","orbit-inflammation.html?topic=abscess&frame=2"],
+  ["Осложнения","orbit-inflammation.html?topic=complications&frame=1"],
+  ["Инвазия из пазух","orbit-inflammation.html?topic=fungal&frame=1","orbit-inflammation.html?topic=fungal&frame=2"]
+ ],
+ child:[
+  ["Внутриглазная опухоль","orbit-globe.html?topic=retinoblastoma&frame=1","orbit-globe.html?topic=rb-invasion&frame=5","orbit-globe.html?topic=trilateral&frame=1"],
+  ["Имитаторы опухоли","orbit-globe.html?topic=coats&frame=1","orbit-globe.html?topic=pfv&frame=1"],
+  ["Вне глазного яблока","orbit-globe.html?topic=pediatric-extraocular&frame=1","orbit-tumors.html?topic=glioma&frame=3"]
+ ],
+ enhance:[
+  ["Фазы накопления","orbit-vascular.html?topic=cvm&frame=4","orbit-vascular.html?topic=cvm&frame=5","orbit-vascular.html?topic=cvm&frame=6"],
+  ["Вокруг нерва","orbit-tumors.html?topic=sheath-meningioma&frame=3"],
+  ["В глазном яблоке","orbit-globe.html?topic=melanoma&frame=3"],
+  ["В слёзной железе","orbit-lacrimal.html?topic=pleomorphic&frame=5"]
+ ],
+ chiasm:[
+  ["Проследить зрительный путь","optic-pathway.html?topic=chiasm&frame=1","optic-pathway.html?topic=tracts&frame=1"],
+  ["Изменён сигнал или калибр","optic-pathway.html?topic=aqp4-pattern&frame=2","orbit-tumors.html?topic=glioma&frame=6"]
+ ]
+};

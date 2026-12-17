@@ -1,3 +1,4 @@
+import {mountQuickAccess} from './quick-access.js';
 import {ankleMenu} from './ankle-menu.js';
 import {breastHome} from './breast-quick.js';
 import {brainHome} from './brain-quick.js';
@@ -380,7 +381,116 @@ function renderGroupedMenu() {
   if(area==='knee'&&!term){search.placeholder='Корень, ПКС, отёк, SIFK…';kneeHome(host)}
 }
 const directSearch=r&&!bones?regionalSearch(r,groupedItems,search,host):null;
-function render(){renderArea();directSearch?.()}
+// Keep links bound to the catalogue, including the original return parameters.
+const quickPaths=[
+ "M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0",
+ "M4 3q14 6 8 18M20 3l-8 9M6 17l6-5",
+ "M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4",
+ "M12 2Q5 11 5 15a7 7 0 1 0 14 0Q19 11 12 2Z",
+ "M9 5a3 3 0 1 0-4 4l10 10a3 3 0 1 0 4-4L9 5Z",
+ "M12 3v18M3 12h18M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0",
+ "M3 12h5l3-7 3 14 3-7h4",
+ "M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10",
+ "M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"
+];
+const regionalRoutes={
+ 'temporal-bone':[
+  ["Очаг в ВСП","vestibular.html","facial-nerve-temporal.html#iac-mri-anatomy","temporal-bone-conflicts.html"],
+  ["Лабиринт","temporal-bone.html#labyrinth-lesion","temporal-bone.html#labyrinth-high-t1","temporal-bone.html#labyrinth-postop","temporal-bone-ciss.html"],
+  ["Верхушка пирамиды","temporal-bone.html#petrous-apex","temporal-bone-infection.html"],
+  ["Среднее ухо","middle-ear-cholesteatoma.html#residual","temporal-bone-infection.html","middle-ear-cholesteatoma.html#middle-ear-protocol"],
+  ["Лицевой нерв","facial-nerve-temporal.html#geniculate-differential","temporal-bone-conflicts.html","facial-nerve-temporal.html#iac-mri-anatomy"],
+  ["Водопровод","endolymphatic-sac-tumor.html#vestibular-aqueduct","endolymphatic-sac-tumor.html#sac-case"],
+  ["После операции","middle-ear-cholesteatoma.html#residual","temporal-bone.html#labyrinth-postop"],
+  ["Норма","temporal-bone-ct.html","temporal-bone-t1.html","temporal-bone-fiesta.html","temporal-bone-ciss.html"],
+  ["Протоколы","temporal-bone.html#protocol","middle-ear-cholesteatoma.html#middle-ear-protocol"]
+ ],
+ 'spine':[
+  ["Диск и корешок","disc-nerve.html","schizas.html"],
+  ["Стеноз","schizas.html"],
+  ["Спинной мозг","spinal-cord.html","tethered-cord.html","dural-av-fistula.html?branch=spine"],
+  ["Отёк позвонка","spine-stress.html","spinal-infection.html","bone-marrow.html?from=spine"],
+  ["Очаг в кости","bone-lesions.html?from=spine","bone-marrow.html?from=spine"],
+  ["Крестец и КПС","sacroiliitis.html?from=spine","castellvi.html","pilonidal-sinus.html?from=spine"],
+  ["Инфекция","spinal-infection.html"],
+  ["Сосуды","dural-av-fistula.html?branch=spine"],
+  ["Норма","spine-mri.html"]
+ ],
+ 'face-neck':[
+  ["Узел на шее","neck-nodes.html","neck-spaces.html"],
+  ["Слюнная железа","salivary-glands.html"],
+  ["Масса шеи","neck-spaces.html","neck-nodes.html","salivary-glands.html"],
+  ["Орбита","region.html?area=orbits","orbits-optic.html"],
+  ["Височная кость","region.html?area=temporal-bone","middle-ear-cholesteatoma.html","temporal-bone.html","facial-nerve-temporal.html","endolymphatic-sac-tumor.html"],
+  ["Норма","face-neck-mri.html","temporal-bone-ct.html"]
+ ],
+ 'elbow':[
+  ["Бицепс","biceps-elbow.html?from=elbow"],
+  ["Нерв","elbow-nerves.html"],
+  ["Синовит","elbow-arthritis.html"],
+  ["Очаг в кости","bone-lesions.html?from=elbow","bone-marrow.html?from=elbow"],
+  ["МР-примеры","elbow-clinical.html"],
+  ["Норма","elbow-mri.html"]
+ ],
+ 'hip':[
+  ["Суставная губа","hip-impingement.html"],
+  ["Головка бедра","osteonecrosis.html","hip-stress.html","bone-marrow.html?from=hip"],
+  ["Сухожилия","hip-tendons.html"],
+  ["Отёк кости","hip-stress.html","bone-marrow.html?from=hip","osteonecrosis.html"],
+  ["Очаг в кости","bone-lesions.html?from=hip"],
+  ["Нерв","hip-nerves.html"],
+  ["Синовит","hip-arthritis.html"],
+  ["3D-ракурсы","hip-mri.html?set=vascular"],
+  ["Норма","hip-mri.html"]
+ ],
+ 'abdomen':[
+  ["Очаг печени","liver.html"],
+  ["Протоки","biliary-mrcp.html","pancreas.html"],
+  ["Очаг в ПЖ","pancreas.html"],
+  ["Селезёнка","spleen.html"],
+  ["Очаг в почке","kidneys.html"],
+  ["Надпочечник","adrenals.html"],
+  ["За брюшиной","retroperitoneum.html","adrenals.html","kidneys.html"],
+  ["Брюшина","peritoneum-spaces.html","retroperitoneum.html"],
+  ["Норма на КТ","abdomen-ct.html"]
+ ],
+ 'upper-limb':[
+  ["Мягкие ткани","soft-tissue-tumors.html"],
+  ["Нерв","tunnel-neuropathies.html?from=upper-limb"],
+  ["Очаг в кости","bone-lesions.html?from=upper-limb"],
+  ["Костный мозг","bone-marrow.html?from=upper-limb"],
+  ["Норма","upper-limb-mri.html"]
+ ],
+ 'lower-limb':[
+  ["Мягкие ткани","soft-tissue-tumors.html"],
+  ["Нерв","tunnel-neuropathies.html?from=lower-limb"],
+  ["Очаг в кости","bone-lesions.html?from=lower-limb"],
+  ["Отёк кости","bone-marrow.html?from=lower-limb","stress-fractures.html?from=lower-limb"],
+  ["Норма","lower-limb-mri.html"]
+ ]
+};
+function regionalFindings(region){
+ const joints={'upper-limb':['shoulder','elbow','wrist'],'lower-limb':['hip','knee','foot']}[region.id];
+ const items=new Map(region.items.map(item=>[item.url,item]));
+ const colors=['#8de1cc','#92befa','#f7cb92','#e9acd6','#9edcdb','#f5b69d'];
+ const shortcuts=(regionalRoutes[region.id]||[]).map(([title,...urls],i)=>({
+  key:urls[0]+'|'+title,title,icon:[colors[i%colors.length],quickPaths[i]],
+  links:urls.map(url=>items.get(url)).filter(Boolean)
+ })).filter(g=>g.links.length);
+ if(joints){
+  const links=joints.map(id=>regions.find(r=>r.id===id)).filter(Boolean)
+   .map(r=>({title:r.name,url:'region.html?area='+r.id}));
+  shortcuts.unshift({key:'joints',title:'Суставы',links,icon:[colors[5],quickPaths[7]]});
+ }
+ return shortcuts;
+}
+function render(){
+ renderArea();
+ if(!search.value.trim()&&regionalRoutes[area]){
+  mountQuickAccess(host,{area,groups:regionalFindings(r)});
+ }
+ directSearch?.();
+}
 function renderArea(){host.replaceChildren();if(groupedMenu){renderGroupedMenu();return}
 if(area==='pelvis'&&!search.value.trim()){
  const choices=document.createElement('nav');choices.setAttribute('aria-label','Перейти в обновлённый раздел');

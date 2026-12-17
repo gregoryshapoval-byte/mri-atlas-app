@@ -182,6 +182,15 @@ export function work(host,brainRow,icon,render){
    return true;
  }
  root.append(el('div',prompts[mode],'lead'),link('Не пропустить · перелом, деструкция, мягкотканная масса','bone-spread.html#solid'));
+ const related={
+  signs:[['Сравнить паттерны','patterns'],['Нормальный сигнал','normal']],
+  lesion:[['Псевдоочаг','mimics'],['Киста','cysts'],['Матрикс','cartilage']],
+  swelling:[['Перелом','fractures'],['Инфекция','infection'],['Под хрящом','subchondral']],
+  plate:[['Суставная поверхность','subchondral'],['Линия перелома','fractures']],
+  signal:[['Красный мозг','red'],['Диффузные изменения','diffuse'],['Множественные очаги','multiple']],
+  danger:[['Распространение','spread'],['Первичная опухоль','primary'],['Множественные очаги','multiple']]
+ };
+ if(related[mode])root.append(row(...related[mode].map(([label,id])=>link(label,'bone-'+id+'.html'))));
  const selected=state.selected||={}, pair=state.pair||[];
  let folded=!!state.folded;
  const filtersBox=el('div'),contextBox=el('details'),toggle=btn('Признаки',()=>{folded=!folded;layout();persist()});

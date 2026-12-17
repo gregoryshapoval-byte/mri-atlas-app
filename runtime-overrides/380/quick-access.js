@@ -45,7 +45,7 @@ function styles(){
  dialog.qSheet{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;width:min(96vw,540px);max-width:96vw;max-height:90vh;max-height:90dvh;border:1px solid #416478;border-radius:17px;background:#0e1c28;color:#edf5f9;overflow:auto;overscroll-behavior:contain;font:14px/1.4 system-ui}
  dialog.qSheet.qGuide{width:min(100vw,640px);max-width:100vw;height:100vh;height:100dvh;max-height:100%;border:0;border-radius:0}
  .qSheet .qTopics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .qSheet .qTopics button{align-items:flex-start;flex-direction:column;text-align:left;padding:12px;min-height:96px;border-top:3px solid var(--tone)}
+ .qSheet .qTopics button{overflow-wrap:anywhere;min-width:0;align-items:flex-start;flex-direction:column;text-align:left;padding:12px;min-height:96px;border-top:3px solid var(--tone)}
  .qSheet .qTopics small{font-weight:400;color:#bed3df}
  .qSheet.qGuide .qTool{min-height:58px;font-size:16px;gap:8px}
  .qSheet .qBadge{color:#ffda99;font-size:12px;margin-left:auto}
@@ -80,14 +80,29 @@ function styles(){
 
 // A group has a stable key, title, optional head/icon/note and arrays of normal and clinical entries.
 // Each entry provides title, caption, url, file and an optional [width,height,left,top] in preview units.
-export function mountQuickAccess(host,{area,id=area+'Start',groups:input,defaultSize,heading='По находке'}){
+function findingTopics(group,routes){
+ const available=new Set(group.items.map(r=>r.url)),topics=[];
+ function add(title,rows,color,hint){
+  if(rows.length)topics.push({title,rows,color,hint:hint||rows.length+' '+(rows.length===1?'пример':rows.length<5?'примера':'примеров')});
+ }
+ add('Норма на МРТ',(group.normal||[]).map(r=>r.url),'#83decb','Анатомические ориентиры');
+ const colors=['#8fc5ff','#ffcd88','#dfadef','#ffa899','#8ed8de'];
+ for(const [i,[title,...urls]] of routes.entries()){
+  add(title,urls.filter(url=>available.delete(url)),colors[i%colors.length]);
+ }
+ add('Другие примеры',[...available],'#b4c8db');
+ return topics;
+}
+
+export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,defaultSize,heading='По находке'}){
  const groups=new Map(),photos=new Map();
  for(const group of input){
   const {key,title,head=title,normal=[],items=[]}=group;
   if(!key||!title||groups.has(key))continue;
   const rows=[...normal.map(row=>({...row,normal:true})),...items].filter(r=>r?.title&&r.url&&r.file);
-  if(!rows.length)continue;
-  groups.set(key,{...group,head,rows});
+  if(!rows.length&&!group.links?.length)continue;
+  const topics=group.topics||(routes?.[key]&&findingTopics(group,routes[key]));
+  groups.set(key,{...group,head,rows,topics});
   for(const row of rows)if(!photos.has(row.url))photos.set(row.url,row);
  }
  activePanels.get(host)?.destroy();
@@ -187,7 +202,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,default
  }
  function knownTarget(state){
   const group=groups.get(state?.key);
-  return !!(group&&state.url&&(group.action?.url===state.url||group.topics?.some(t=>t.links?.some(a=>a.url===state.url))||group.rows.some(row=>row.url===state.url)));
+  return !!(group&&state.url&&(group.action?.url===state.url||group.links?.some(a=>a.url===state.url)||group.topics?.some(t=>t.links?.some(a=>a.url===state.url))||group.rows.some(row=>row.url===state.url)));
  }
  function restore(){
   let state=history.state?.[positionKey];
@@ -209,6 +224,10 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,default
   function jump({title,url}){
    const a=el('a',title,'qTool');a.href=url;
    a.onclick=()=>remember(key,url);body.append(a);
+  }
+  if(group.links?.length){
+   dlg.classList.add('qGuide');
+   group.links.forEach(jump);return;
   }
   if(group.topics&&!section){
    if(group.action)jump(group.action);
@@ -259,8 +278,8 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,default
   fold.setAttribute('aria-expanded',String(!prefs.closed));
   grid.hidden=prefs.closed;grid.replaceChildren();
   prefs.order.slice(0,prefs.size).forEach((key,i)=>{
-   const g=info(key),tile=el(g.url?'a':'button');
-   if(g.url){tile.href=g.url;tile.title=g.caption}else tile.type='button';
+   const g=info(key),direct=g.links?.length===1?g.links[0]:null,tile=el(g.url||direct?'a':'button');
+   if(direct){tile.href=direct.url;tile.title=direct.title}else if(g.url){tile.href=g.url;tile.title=g.caption}else tile.type='button';
    tile.append(icon(g.url?pinIcon:g.icon),el('span',g.title));
    let timer,x,y,held=false;
    function stop(){clearTimeout(timer)}
@@ -274,7 +293,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,default
    tile.oncontextmenu=e=>e.preventDefault();
    tile.onclick=e=>{
     if(held){e.preventDefault();held=false;return}
-    if(!g.url)cards(key);
+    if(!g.url&&!direct)cards(key);
    };
    grid.append(tile);
   });
