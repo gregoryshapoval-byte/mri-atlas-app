@@ -28,7 +28,7 @@ for(const g of api.groups){
 }
 assert.equal(urls.size,100);
 assert.equal(api.groups.length,13);
-assert.equal(api.groups.flatMap(g=>g.topics).length,67);
+assert.equal(api.groups.flatMap(g=>g.topics).length,69);
 assert.ok(api.pelvicHits('УЦ','female-pelvis')[0].url.includes('school=1'));
 assert.ok(api.pelvicHits('рак эндометрия','female-pelvis')[0].url.includes('#ec8-assessment'));
 const host=new Element('main');
@@ -40,7 +40,8 @@ for(const tile of tiles){
  tile.onclick({});
  const dlg=document.body.children[0],count=dlg.byClass('qTopics')[0].children.length;
  for(let j=0;j<count;j++){
-  dlg.byClass('qTopics')[0].children[j].onclick();
+  const tileEntry=dlg.byClass('qTopics')[0].children[j];
+  (tileEntry.className==='qFast'?tileEntry.children[1]:tileEntry).onclick();
   assert.ok(dlg.find(x=>x.href).length);
   dlg.byClass('qHead')[0].children[0].onclick();
  }

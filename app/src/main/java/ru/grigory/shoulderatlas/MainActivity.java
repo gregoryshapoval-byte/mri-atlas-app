@@ -24,6 +24,12 @@ public class MainActivity extends Activity {
   web.addJavascriptInterface(new Object(){@JavascriptInterface public void setImmersive(boolean enabled){runOnUiThread(()->{if(Build.VERSION.SDK_INT>=30){android.view.WindowInsetsController c=getWindow().getInsetsController();if(c!=null){c.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);if(enabled)c.hide(WindowInsets.Type.systemBars());else c.show(WindowInsets.Type.systemBars());}}else{getWindow().getDecorView().setSystemUiVisibility(enabled?5894:0);}});}},"AtlasNative");
   web.setWebChromeClient(new WebChromeClient());
   web.setWebViewClient(new WebViewClient(){
+   @Override public void onPageFinished(WebView view,String url){
+    super.onPageFinished(view,url);
+    if(url!=null&&url.startsWith("https://"+HOST+"/assets/")){
+     view.evaluateJavascript("if(location.origin==='https://"+HOST+"' && !document.getElementById('atlasSourceStyle')){import('/assets/atlas-references.js')}",null);
+    }
+   }
    @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest request){
     Uri u=request.getUrl();
     if(!"https".equals(u.getScheme())||!HOST.equals(u.getHost()))return blocked();
@@ -40,7 +46,7 @@ public class MainActivity extends Activity {
   web.loadUrl("https://"+HOST+"/assets/index.html");
  }
  private WebResourceResponse blocked(){return new WebResourceResponse("text/plain","UTF-8",403,"Forbidden",Collections.emptyMap(),new ByteArrayInputStream(new byte[0]));}
- @Override public void onBackPressed(){web.evaluateJavascript("(()=>{const d=document.querySelector('dialog[open]');if(d){d.close();return true;}if(window.exitAtlasFullscreen&&window.exitAtlasFullscreen())return true;return false;})()",value->{if(!"true".equals(value)){if(web.canGoBack())web.goBack();else finish();}});}
+ @Override public void onBackPressed(){web.evaluateJavascript("(()=>{const d=document.querySelector('dialog.atlasCitation[open]')||document.querySelector('dialog[open]');if(d){const b=d.querySelector('.qHead .qBack');if(b)b.click();else d.close();return true;}if(window.exitAtlasFullscreen&&window.exitAtlasFullscreen())return true;return false;})()",value->{if(!"true".equals(value)){if(web.canGoBack())web.goBack();else finish();}});}
  @Override protected void onPause(){web.onPause();web.pauseTimers();super.onPause();}
  @Override protected void onResume(){super.onResume();if(web!=null){web.onResume();web.resumeTimers();}}
  @Override protected void onDestroy(){if(web!=null){web.stopLoading();web.destroy();}super.onDestroy();}

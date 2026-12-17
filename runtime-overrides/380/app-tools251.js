@@ -1,3 +1,4 @@
+import './atlas-references.js';
 import {installPersonal252} from './personal252.js';
 import {APP_VERSION} from './app-version-data.js';import {openReport251,installReport251} from './report251.js';
 for(const n of document.querySelectorAll('header span'))if(/^MRI\s*Atlas\s*[· ]\s*\d/i.test(n.textContent.trim()))n.dataset.appVersion='';

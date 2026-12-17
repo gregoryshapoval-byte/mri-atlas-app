@@ -1,3 +1,4 @@
+import './atlas-references.js';
 import {mountQuickAccess} from './quick-access.js';
 import {ankleMenu} from './ankle-menu.js';
 import {breastHome} from './breast-quick.js';
@@ -469,14 +470,63 @@ const regionalRoutes={
   ["Норма","lower-limb-mri.html"]
  ]
 };
+// The first line describes the observation. The second keeps the destination visible.
+const findingLabels={
+ 'vestibular.html':'Узел в проходе или мостомозжечковом углу',
+ 'temporal-bone-conflicts.html':'Петля сосуда у нерва',
+ 'facial-nerve-temporal.html':'Утолщение по ходу лицевого нерва',
+ 'temporal-bone-infection.html':'Воспаление или жидкость в ячейках',
+ 'temporal-bone.html#labyrinth-lesion':'Узел внутри лабиринта',
+ 'temporal-bone.html#labyrinth-high-t1':'Высокий T1 до контрастирования',
+ 'middle-ear-cholesteatoma.html#residual':'Подозрение на остаточную ткань',
+ 'disc-nerve.html':'Выпячивание диска или контакт с корешком',
+ 'schizas.html':'Сужен центральный канал',
+ 'tethered-cord.html':'Низкое положение конуса',
+ 'spinal-cord.html':'Очаг или изменение сигнала спинного мозга',
+ 'dural-av-fistula.html':'Расширенные сосуды вокруг спинного мозга',
+ 'spinal-infection.html':'Изменены диск и замыкательные пластинки',
+ 'spine-stress.html':'Снижение высоты или линия перелома',
+ 'sacroiliitis.html':'Субхондральный отёк у КПС',
+ 'castellvi.html':'Переходный позвонок',
+ 'pilonidal-sinus.html':'Ход в мягких тканях над копчиком',
+ 'neck-nodes.html':'Образование похоже на лимфоузел',
+ 'neck-spaces.html':'Нужно определить пространство шеи',
+ 'salivary-glands.html':'Очаг связан со слюнной железой',
+ 'bone-marrow.html':'Изменение сигнала без чёткой границы',
+ 'bone-lesions.html':'Виден отдельный очаг',
+ 'osteonecrosis.html':'Дугообразная граница в головке',
+ 'hip-stress.html':'Линейный низкий сигнал на фоне отёка',
+ 'biliary-mrcp.html':'Изменены желчные протоки',
+ 'pancreas.html':'Изменён панкреатический проток или паренхима',
+ 'peritoneum-spaces.html':'Жидкость или узлы по брюшине',
+ 'retroperitoneum.html':'Источник образования за брюшиной неясен',
+ 'kidneys.html':'Образование связано с почкой',
+ 'adrenals.html':'Очаг в проекции надпочечника',
+ 'stress-fractures.html':'Полоса низкого сигнала или перегрузка'
+};
+const tileLabels={
+ 'Узел на шее':'Лимфоузел','Масса шеи':'Глубокая масса','Сосуды':'Сосуды у спинного мозга',
+ 'Водопровод':'Водопровод преддверия','Очаг в ПЖ':'Очаг в поджелудочной',
+ 'Суставная губа':'Губа и импинджмент','За брюшиной':'Масса за брюшиной',
+ 'Нерв':'Нерв и мышцы','Мягкие ткани':'Узел в мягких тканях'
+};
 function regionalFindings(region){
  const joints={'upper-limb':['shoulder','elbow','wrist'],'lower-limb':['hip','knee','foot']}[region.id];
  const items=new Map(region.items.map(item=>[item.url,item]));
  const colors=['#8de1cc','#92befa','#f7cb92','#e9acd6','#9edcdb','#f5b69d'];
  const shortcuts=(regionalRoutes[region.id]||[]).map(([title,...urls],i)=>({
-  key:urls[0]+'|'+title,title,icon:[colors[i%colors.length],quickPaths[i]],
-  links:urls.map(url=>items.get(url)).filter(Boolean)
+  key:urls[0]+'|'+title,title:tileLabels[title]||title,icon:[colors[i%colors.length],quickPaths[i]],
+  links:urls.map(url=>items.get(url)).filter(Boolean).map(item=>{
+   const label=findingLabels[item.url]||findingLabels[item.url.split('?')[0]];
+   return label?{...item,title:label,detail:item.title}:item;
+  })
  })).filter(g=>g.links.length);
+ if(region.id==='elbow'){
+  for(const [key,title,hash] of [['outside','Снаружи','lateral'],['inside','Изнутри','medial'],['injury','После травмы','trauma']]){
+   const i=shortcuts.length;
+   shortcuts.push({key,title,icon:[colors[i%6],quickPaths[i]],links:[{title,url:'elbow-clinical.html#elbow-'+hash}]});
+  }
+ }
  if(joints){
   const links=joints.map(id=>regions.find(r=>r.id===id)).filter(Boolean)
    .map(r=>({title:r.name,url:'region.html?area='+r.id}));

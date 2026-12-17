@@ -3715,7 +3715,8 @@
     "brain-nav-console-data.js",
     "pelvis-navigator-console.js",
     "msk-navigator-console.js",
-    "orbit-navigator-materials.js"
+    "orbit-navigator-materials.js",
+    "atlas-references.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

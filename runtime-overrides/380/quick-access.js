@@ -1,4 +1,4 @@
-// MRIAtlas 1.5. Only configuration supplied by the area module provides navigation targets.
+// MRIAtlas 1.7. Only configuration supplied by the area module provides navigation targets.
 const pinIcon=['#ffd184','M14 3l7 7-3 1-4 5v4L4 10h4l5-4ZM9 15l-6 6'];
 const groupIcon=['#8ce0d4','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'];
 const activePanels=new WeakMap();
@@ -46,6 +46,16 @@ function styles(){
  dialog.qSheet.qGuide{width:min(100vw,640px);max-width:100vw;height:100vh;height:100dvh;max-height:100%;border:0;border-radius:0}
  .qSheet .qTopics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .qSheet .qTopics button{overflow-wrap:anywhere;min-width:0;align-items:flex-start;flex-direction:column;text-align:left;padding:12px;min-height:96px;border-top:3px solid var(--tone)}
+ .atlasQuick .qAll{border:0;background:transparent;color:#91e6d5;font:600 14px system-ui;min-height:44px;width:100%}
+ .qSheet .qFast{display:flex;flex-direction:column;min-width:0;background:#162e3b;border:1px solid #345464;border-top:3px solid var(--tone);border-radius:11px}
+ .qSheet .qFast>a{display:flex;flex:1;align-items:center;gap:6px;min-height:62px;padding:8px;color:#edf6fb;text-decoration:none;font:600 14px/1.2 system-ui;overflow-wrap:anywhere}
+ .qSheet .qFast .qPhoto{width:clamp(34px,10vw,52px);height:auto;border-radius:6px}
+ .qSheet .qFast button{border:0;border-top:1px solid #345464;min-height:44px;font-size:12px;padding:6px 8px;color:#94e6d6;align-items:center;text-align:center}
+ .qSheet .qFast.qLast,.qSheet .qTool.qLast{outline:2px solid #83dccf}
+ .qSheet .qChoices{display:grid;gap:7px}
+ .qSheet .qChoices button{justify-content:flex-start;padding:10px 12px}
+ .qSheet .qTool{gap:6px;overflow-wrap:anywhere}
+ .qSheet .qTool small{display:block;color:#c3d4dd;font-weight:400;margin:4px 0}
  .qSheet .qTopics small{font-weight:400;color:#bed3df}
  .qSheet.qGuide .qTool{min-height:58px;font-size:16px;gap:8px}
  .qSheet .qBadge{color:#ffda99;font-size:12px;margin-left:auto}
@@ -80,6 +90,19 @@ function styles(){
 
 // A group has a stable key, title, optional head/icon/note and arrays of normal and clinical entries.
 // Each entry provides title, caption, url, file and an optional [width,height,left,top] in preview units.
+// Lead with an observation when the name of the finding alone is ambiguous.
+const findingQuestions={
+ brain:{white:'Где лежат очаги и сливаются ли они?',dwi:'Какая часть очага ограничивает диффузию?',swan:'Какие форма и распределение фокусов?',mass:'Где эпицентр образования?',ring:'Как выглядит кольцо усиления?',enhance:'Что накапливает контраст?',vent:'Как изменены борозды и ликворные пути?',atrophy:'Где преобладает потеря объёма?',tonsil:'Что ещё смещено?',vessels:'Как выглядит сосуд?',nerve:'Есть ли деформация нерва?',therapy:'Что изменилось на контрольной МРТ?',edema:'Где расположен отёк?'},
+ orbits:{nerve:'Изменён сам нерв или его оболочки?',mass:'Узел, киста или инфильтрация?',muscles:'Как изменены мышцы?',fat:'Где проходит граница инфильтрации?',apex:'Что происходит у верхушки орбиты?',tear:'Изменена железа или слёзный мешок?',globe:'Какая оболочка вовлечена?',veins:'Что видно в сосудистой структуре?',dwi:'С чем сравнить ограничение диффузии?',infect:'Как далеко распространяется процесс?',child:'Где расположен очаг?',enhance:'Где накапливается контраст?',chiasm:'На каком уровне изменён зрительный путь?'},
+ shoulder:{cuff:'Непрерывны ли волокна сухожилия?',tendon:'Изменена структура или положение сухожилия?',labrum:'У какого края губы видна линия?',instability:'В каком направлении произошло смещение?',ac:'Изменены связки или концы костей?',nerve:'Какие мышцы изменены?',post:'Какая структура была восстановлена?'},
+ wrist:{disc:'Где дефект диска?',side:'Что изменено с локтевой стороны?',joint:'Изменено положение головки или мягкие ткани?',cross:'Какой межкостный промежуток изменён?',nerve:'Где изменён нерв или мышцы?',bone:'Есть линия перелома или отдельный фрагмент?',cyst:'Где расположена киста?'},
+ foot:{deltoid:'Какой слой связки изменён?',cross:'Сохраняется ли непрерывность волокон?',cartilage:'Что видно в хряще и под ним?',achilles:'На каком уровне прерваны волокна?',nerve:'Виден нерв, причина компрессии или денервация?',heel:'Где расположен очаг?',ankle:'Есть перемычка или контакт костей?'},
+ knee:{meniscus:'Как проходит линия и есть ли смещение?',root:'Что видно у прикрепления корня?',cartilage:'Сохранён ли хрящ над костью?',line:'Что видно под суставной поверхностью?',cyst:'С какой структурой связана жидкость?'},
+ breast:{mass:'Как выглядят контуры узла?',nme:'Как распределяется усиление?',post:'Что изменилось в зоне операции?',response:'Что осталось в ложе опухоли?'},
+ 'male-pelvis':{pirads:'В какой зоне расположен очаг?',pirr:'Какое лечение проводилось?',mrf:'Что видно в мезоректуме?',fistula:'Как ход связан со сфинктерами?',rectum:'Где виден наружный край опухоли?'},
+ 'female-pelvis':{cervix:'Где видны изменения?',myoma:'Как узел связан с полостью и серозой?',lining:'Где проходит граница с миометрием?',cyst:'Как выглядят содержимое и стенка?',solid:'Как выглядит солидный компонент?'}
+};
+
 function findingTopics(group,routes){
  const available=new Set(group.items.map(r=>r.url)),topics=[];
  function add(title,rows,color,hint){
@@ -88,7 +111,10 @@ function findingTopics(group,routes){
  add('Норма на МРТ',(group.normal||[]).map(r=>r.url),'#83decb','Анатомические ориентиры');
  const colors=['#8fc5ff','#ffcd88','#dfadef','#ffa899','#8ed8de'];
  for(const [i,[title,...urls]] of routes.entries()){
-  add(title,urls.filter(url=>available.delete(url)),colors[i%colors.length]);
+  const rows=urls.filter(url=>available.delete(url));
+  const names=rows.map(u=>group.items.find(r=>r.url===u)?.title).filter(Boolean);
+  const hint=names.length>1&&names.join(' · ').length<=62?names.join(' · '):null;
+  add(title,rows,colors[i%colors.length],hint);
  }
  add('Другие примеры',[...available],'#b4c8db');
  return topics;
@@ -122,7 +148,18 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
  const info=key=>groups.get(key)||photos.get(key);
  const fold=btn('',()=>{prefs.closed=!prefs.closed;save()});
  head.append(fold,btn('Настроить',()=>settings()));
- nav.append(head,grid,status);host.prepend(nav);
+ const all=btn('Все находки',allFindings,'qAll');
+ nav.append(head,grid,all,status);host.prepend(nav);
+ function allFindings(){
+  const body=sheet('Все находки');
+  const list=el('div','','qChoices');
+  for(const g of groups.values()){
+   const only=g.links?.length===1?g.links[0]:null;
+   if(only){const a=el('a',g.title,'qTool');a.href=only.url;list.append(a);continue}
+   const b=btn(g.head,()=>cards(g.key,0,null,null,true));b.prepend(icon(g.icon));list.append(b);
+  }
+  body.append(list);
+ }
  function save(){
   try{localStorage.setItem(storageKey,JSON.stringify(prefs));status.textContent=''}
   catch{status.textContent='Настройки доступны только до обновления страницы.'}
@@ -138,19 +175,22 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
  dlg.setAttribute('aria-labelledby',titleId);
  dlg.addEventListener('close',()=>{if(!dlg.open){dlg.remove();dlg.replaceChildren()}});
  dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+ let previous;
+ dlg.addEventListener('cancel',e=>{if(previous){e.preventDefault();previous()}});
  function sheet(title,back){
+  previous=back;
   dlg.classList.remove('qGuide');
   const bar=el('div','','qHead'),name=el('strong',title),body=el('div','','qBody');
   name.id=titleId;
   const close=btn('×',()=>dlg.close());close.setAttribute('aria-label','Закрыть');
-  if(back){const b=btn('‹',back);b.setAttribute('aria-label','Назад');bar.append(b)}
+  if(back){const b=btn('‹',back,'qBack');b.setAttribute('aria-label','Назад');bar.append(b)}
   bar.append(name,close);dlg.replaceChildren(bar,body);
   if(!dlg.open){document.body.append(dlg);dlg.showModal()}
   dlg.scrollTop=0;return body;
  }
- function chooseSlot(key,groupKey){
+ function chooseSlot(key,groupKey,topic,fromAll){
   const top=dlg.scrollTop;
-  const body=sheet('Куда закрепить?',()=>cards(groupKey,top,key));
+  const body=sheet('Куда закрепить?',()=>cards(groupKey,top,key,topic,fromAll));
   body.append(el('div','Снимок откроется одним нажатием. Выберите кнопку для замены.','qNote'));
   prefs.order.slice(0,prefs.size).forEach((item,i)=>{
    body.append(btn((i+1)+' · '+info(item).title,()=>{setSlot(i,key);dlg.close()}));
@@ -188,8 +228,8 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
 
  // The history entry restores a browser Back even if the WebView rebuilt the page.
  // Session state also covers the area's explicit header link from a clinical case.
- function remember(key,url){
-  const state={key,url,top:dlg.scrollTop};
+ function remember(key,url,section,fromAll,direct=false){
+  const state={key,url,top:dlg.scrollTop,topic:section?.title,fromAll,direct};
   try{history.replaceState({...history.state,[positionKey]:state},'')}catch{}
   try{sessionStorage.setItem(positionKey,JSON.stringify(state))}catch{}
  }
@@ -212,47 +252,72 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
       new URL(document.referrer).pathname===new URL(candidate.url,location.href).pathname)state=candidate;
   }catch{}
   forget();
-  if(!prefs.closed&&knownTarget(state)){
-   cards(state.key,state.top,state.url);
+  if((!prefs.closed||state?.fromAll)&&knownTarget(state)){
+   const selection=groups.get(state.key).topics?.find(t=>t.title===state.topic&&
+    (t.rows?.includes(state.url)||t.links?.some(a=>a.url===state.url)));
+   cards(state.key,state.top,state.url,selection,state.fromAll,state.direct);
   }
  }
- function cards(key,top=0,last,topic){
+ function cards(key,top=0,last,topic,fromAll=false,direct=false){
   const group=groups.get(key);
-  const section=topic||group.topics?.find(t=>last&&(t.rows?.includes(last)||t.links?.some(a=>a.url===last)));
-  const body=sheet(section?.title||group.head,section?()=>cards(key):null);
+  const section=direct?null:topic||group.topics?.find(t=>last&&(t.rows?.includes(last)||t.links?.some(a=>a.url===last)));
+  const prompt=findingQuestions[area]?.[key];
+  const body=sheet(section?.title||(prompt?group.title+' · '+prompt:group.head),section?()=>cards(key,0,null,null,fromAll):fromAll?allFindings:null);
   if(group.topics)dlg.classList.add('qGuide');
-  function jump({title,url}){
+  function jump({title,url,detail}){
    const a=el('a',title,'qTool');a.href=url;
-   a.onclick=()=>remember(key,url);body.append(a);
+   if(detail){const label=el('span',title);label.append(el('small',detail));a.replaceChildren(label)}
+   if(url===last)a.classList.add('qLast');
+   a.onclick=()=>remember(key,url,section,fromAll);body.append(a);
   }
   if(group.links?.length){
    dlg.classList.add('qGuide');
-   group.links.forEach(jump);return;
+   group.links.forEach(jump);dlg.scrollTop=top;return;
   }
   if(group.topics&&!section){
    if(group.action)jump(group.action);
    const tiles=el('div','','qTopics');
    for(const t of group.topics){
-    const b=btn(t.title,()=>cards(key,0,null,t));
+    const preview=()=>cards(key,0,null,t,fromAll);
+    const photo=t.rows?.length===1&&!t.links?.length&&group.rows.find(r=>r.url===t.rows[0]);
+    if(photo){
+     const box=el('div','','qFast'),open=el('a'),img=el('img'),frame=el('span','','qPhoto');
+     box.style.setProperty('--tone',t.color);
+     img.src=photo.file;img.alt='';img.decoding='async';
+     open.setAttribute('aria-label',t.title+' · открыть снимок');
+     if(photo.flipY)frame.style.transform='scaleY(-1)';
+     if(photo.crop){
+      const [w,h,x,y]=photo.crop;
+      img.style.cssText='width:'+100*w+'%;height:'+100*h+'%;left:'+(-100*x)+'%;top:'+(-100*y)+'%';
+     }
+     frame.append(img);open.dataset.citationText=photo.title+' '+(photo.caption||'');open.href=photo.url;open.append(frame,el('span',t.title));
+     open.onclick=()=>remember(key,photo.url,t,fromAll,true);
+     if(last===photo.url)box.classList.add('qLast');
+     const more=btn('Детали и закрепление',preview);
+     more.setAttribute('aria-label',t.title+' · детали и закрепление');
+     box.append(open,more);tiles.append(box);continue;
+    }
+    const b=btn(t.title,preview);
     b.style.setProperty('--tone',t.color);b.append(el('small',t.hint));tiles.append(b);
    }
-   body.append(tiles);return;
+   body.append(tiles);dlg.scrollTop=top;return;
   }
   if(section)for(const a of section.links||[])jump(a);
   if(!section&&group.action){
    const {title,url}=group.action;
    const link=el('a',title,'qTool');
    link.href=url;
-   link.onclick=e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey)remember(key,url)};
+   link.onclick=e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey)remember(key,url,section,fromAll)};
    body.append(link);
   }
+  if(section?.hint&&!/^\d+ пример/.test(section.hint))body.append(el('div',section.hint,'qNote'));
   if(group.note)body.append(el('div',group.note,'qNote'));
   for(const {title:label,caption,url,file,crop,normal,flipY,badge} of group.rows){
    if(section&&!section.rows?.includes(url))continue;
    const row=el('div','','qRow'),link=el('a'),photo=el('span','','qPhoto'),img=el('img'),desc=el('span',label);
    if(normal)row.classList.add('qNormal');
    if(last===url)row.classList.add('qLast');
-   link.onclick=e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey)remember(key,url)};
+   link.onclick=e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey)remember(key,url,section,fromAll)};
    link.href=url;img.alt='';img.decoding='async';img.src=file;
    if(crop){
     const [w,h,x,y]=crop;
@@ -261,7 +326,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
    if(flipY)photo.style.transform="scaleY(-1)";
    photo.append(img);desc.append(el('small',caption));link.append(photo,desc);if(badge)link.append(el('span',badge,'qBadge'));
    const pinned=prefs.order.slice(0,prefs.size).includes(url);
-   const pin=btn('',()=>chooseSlot(url,key));pin.append(icon(pinIcon));
+   const pin=btn('',()=>chooseSlot(url,key,section,fromAll));pin.append(icon(pinIcon));
    pin.setAttribute('aria-label',(pinned?'Переместить':'Закрепить')+' · '+label);
    pin.setAttribute('aria-pressed',String(pinned));
    row.append(link,pin);body.append(row);
@@ -276,6 +341,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
  function draw(){
   fold.textContent=(prefs.closed?'▸ ':'▾ ')+heading;
   fold.setAttribute('aria-expanded',String(!prefs.closed));
+  all.hidden=!prefs.closed&&[...groups.keys()].every(k=>prefs.order.slice(0,prefs.size).includes(k));
   grid.hidden=prefs.closed;grid.replaceChildren();
   prefs.order.slice(0,prefs.size).forEach((key,i)=>{
    const g=info(key),direct=g.links?.length===1?g.links[0]:null,tile=el(g.url||direct?'a':'button');

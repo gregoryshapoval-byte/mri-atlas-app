@@ -1,3 +1,4 @@
+import './atlas-references.js';
 // Use the active topic's original fields. No inference from image content or free text.
 const id=name=>document.getElementById(name);
 const make=(tag,label='')=>{const el=document.createElement(tag);el.textContent=label;return el};

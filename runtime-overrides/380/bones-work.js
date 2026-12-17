@@ -184,11 +184,11 @@ export function work(host,brainRow,icon,render){
  root.append(el('div',prompts[mode],'lead'),link('Не пропустить · перелом, деструкция, мягкотканная масса','bone-spread.html#solid'));
  const related={
   signs:[['Сравнить паттерны','patterns'],['Нормальный сигнал','normal']],
-  lesion:[['Псевдоочаг','mimics'],['Киста','cysts'],['Матрикс','cartilage']],
-  swelling:[['Перелом','fractures'],['Инфекция','infection'],['Под хрящом','subchondral']],
+  lesion:[['Похоже на норму','mimics'],['Жидкостный сигнал','cysts'],['Хрящевой матрикс','cartilage']],
+  swelling:[['Линия перелома','fractures'],['Отёк и воспаление','infection'],['Под хрящом','subchondral']],
   plate:[['Суставная поверхность','subchondral'],['Линия перелома','fractures']],
-  signal:[['Красный мозг','red'],['Диффузные изменения','diffuse'],['Множественные очаги','multiple']],
-  danger:[['Распространение','spread'],['Первичная опухоль','primary'],['Множественные очаги','multiple']]
+  signal:[['Островки красного мозга','red'],['Диффузные изменения','diffuse'],['Множественные очаги','multiple']],
+  danger:[['Выход за кортикальный слой','spread'],['Первичная опухоль','primary'],['Множественные очаги','multiple']]
  };
  if(related[mode])root.append(row(...related[mode].map(([label,id])=>link(label,'bone-'+id+'.html'))));
  const selected=state.selected||={}, pair=state.pair||[];

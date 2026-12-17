@@ -39,7 +39,8 @@ for(const [area,file,expression] of [
   const dlg=document.body.children.at(-1);
   assert.equal(dlg.byClass('qTopics')[0].children.length,topics.length);
   for(const [i,t] of topics.entries()){
-   dlg.byClass('qTopics')[0].children[i].onclick();
+   const tileEntry=dlg.byClass('qTopics')[0].children[i];
+  (tileEntry.className==='qFast'?tileEntry.children[1]:tileEntry).onclick();
    assert.deepEqual(dlg.find(x=>x.href).map(x=>x.href).sort(),[...t.rows].sort());
    dlg.byClass('qHead')[0].children[0].onclick();
    count++;
@@ -56,7 +57,7 @@ let shortcuts=0;
 for(const area of Object.keys(routes)){
  const r=regions.find(r=>r.id===area),groups=regionalFindings(r),host=new Element('main');
  if(area.endsWith('-limb'))assert.equal(groups[0].links.length,3);
- assert.deepEqual(new Set(groups.filter(g=>g.key!=='joints').flatMap(g=>g.links.map(a=>a.url))),new Set(r.items.map(a=>a.url)),area);
+ assert.deepEqual(new Set(groups.filter(g=>g.key!=='joints').flatMap(g=>g.links.map(a=>a.url.split('#elbow-')[0]))),new Set(r.items.map(a=>a.url)),area);
  mountQuickAccess(host,{area,groups});
  const tiles=host.byClass('qGrid')[0].children;
  assert.equal(tiles.length,groups.length);

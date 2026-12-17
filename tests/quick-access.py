@@ -32,7 +32,7 @@ with h['serve']() as url,h['sync_playwright']() as pw:
  home()
  p.set_viewport_size(dict(width=640,height=280))
  tiles.nth(2).click()
- p.locator('.qTopics button').first.click()
+ p.locator('.qTopics button:not(.atlasCiteBtn)').first.click()
  link=p.locator('.qSheet .qRow a').last
  link.scroll_into_view_if_needed();p.wait_for_timeout(240)
  y=p.locator('.qSheet').evaluate('d=>d.scrollTop')
@@ -43,7 +43,7 @@ with h['serve']() as url,h['sync_playwright']() as pw:
  close()
  p.set_viewport_size(dict(width=360,height=800))
  tiles.first.click()
- p.locator('.qTopics button').first.click()
+ p.locator('.qTopics button:not(.atlasCiteBtn)').first.click()
  p.locator('.qNormal a').first.click()
  p.wait_for_selector('.pointPopup:visible')
  p.locator('a.viewerBack[href="region.html?area=brain"]').first.click()
@@ -57,7 +57,7 @@ with h['serve']() as url,h['sync_playwright']() as pw:
    p.locator('.qSheet .qBody button').last.click()
    close()
   tiles.nth(i%12).click()
-  topics=p.locator('.qTopics button')
+  topics=p.locator('.qTopics button:not(.atlasCiteBtn)')
   assert topics.count()>=2
   for j in range(topics.count()):
    topics.nth(j).click()

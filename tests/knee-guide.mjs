@@ -37,7 +37,8 @@ for(const tile of tiles){
  tile.onclick({});
  const dlg=document.body.children[0],count=dlg.byClass('qTopics')[0].children.length;
  for(let j=0;j<count;j++){
-  dlg.byClass('qTopics')[0].children[j].onclick();
+  const tileEntry=dlg.byClass('qTopics')[0].children[j];
+  (tileEntry.className==='qFast'?tileEntry.children[1]:tileEntry).onclick();
   assert.ok(dlg.find(x=>x.href?.includes('knee-')).length);
   dlg.byClass('qHead')[0].children[0].onclick();
  }

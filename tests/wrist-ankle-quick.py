@@ -28,7 +28,7 @@ with h['serve']() as url,h['sync_playwright']() as pw:
    assert p.locator('.qSheet').evaluate('d=>d.scrollWidth<=d.clientWidth')
    close()
   tiles.first.click()
-  p.locator('.qTopics button').nth(2 if area=='wrist' else 1).click()
+  p.locator('.qTopics button:not(.atlasCiteBtn)').nth(2 if area=='wrist' else 1).click()
   link=p.locator('.qSheet .qRow a').last
   p.locator('.qSheet').evaluate('d=>d.scrollTop=d.scrollHeight')
   p.wait_for_timeout(240)
@@ -63,7 +63,7 @@ with h['serve']() as url,h['sync_playwright']() as pw:
     p.locator('.qSheet .qBody button').last.click()
     close()
    tiles.nth(i%12).click()
-   topics=p.locator('.qTopics button')
+   topics=p.locator('.qTopics button:not(.atlasCiteBtn)')
    assert topics.count()>=3
    for j in range(topics.count()):
     topics.nth(j).click()
@@ -76,9 +76,9 @@ with h['serve']() as url,h['sync_playwright']() as pw:
     p.locator('.qSheet [aria-label="Назад"]').click()
    close()
   tiles.first.click()
-  p.locator('.qTopics button').nth(1).click()
+  p.locator('.qTopics button:not(.atlasCiteBtn)').nth(1).click()
   pinned=p.locator('.qRow a').last.get_attribute('href')
-  p.locator('.qRow button').last.click()
+  p.locator('.qRow button[aria-pressed]').last.click()
   p.locator('.qSheet .qBody button').first.click()
   p.reload()
   tiles.first.wait_for()
