@@ -359,7 +359,7 @@ const topics={
 mass:['Узел · форма и контур','Сначала оцените силуэт, затем весь край на ранней фазе. Даже короткий нечёткий участок важен.',
 'Овал|Дольчатая|Круглая|Неправильная|Чёткий край|Нечёткий участок|Спикулы|Радиальный рубец',
 '49 Дольчатый, граница чёткая|53 Неправильная форма|51 Фиброаденома · T2|55 Карцинома · T2|23 Спикулы при аденозе|28 Жировой некроз',
-'Спикулы возможны и при доброкачественных изменениях. Радиальный рубец на схеме показан как деформация с лучами. Снимок аденоза иллюстрирует другую причину сходной картины.',
+'Спикулы возможны и при доброкачественных изменениях. Радиальный рубец на схеме показан как деформация с лучами. Сопоставьте два случая радиального рубца с аденозом.',
 'Узел [форма], края [характер], размеры [три оси] мм. На T2 [гиперинтенсивный / без равномерно высокого сигнала]. На участке [локализация] граница нечёткая.',9975519],
 inside:['Узел · усиление','Проверьте, где сохраняется слабый сигнал внутри узла. Тёмная перегородка пересекает узел, при ободковом усилении слабее усиливается центр.',
 'Однородное|Неоднородное|Тёмные перегородки|Толстый ободок',
@@ -379,7 +379,7 @@ texture:['NME · внутренний рисунок','Сравнивайте у
 background:['Фон и NME','Сначала сравните обе железы на первой постконтрастной фазе. Сопоставьте усиление с распределением железистой ткани.',
 'Симметричный фон|Асимметричный фон|Регионарное NME|Сегментарное NME',
 '34 После облучения слева|35 Та же асимметрия · SUB|62 Сегментарное NME|9 Минимальное BPE|8 Слабое|10 Умеренное|7 Выраженное',
-'После облучения фон может быть слабее на стороне лечения. Уточните, формирует ли усиление самостоятельную область, отличимую от фона. Последние четыре панели показывают разные исследования.',
+'После облучения фон может быть слабее на стороне лечения. Уточните, формирует ли усиление самостоятельную область, отличимую от фона. Четыре степени BPE показаны на разных исследованиях.',
 'Фоновое паренхиматозное усиление [степень], асимметричное, менее выражено слева.',9975519],
 duct:['Проток · содержимое или узел','На T2 проследите проток. При высоком исходном T1-сигнале проверьте прирост на совмещённых pre/post и субтракции.',
 'Эктазия · T2|Кровь / белок · T1|Содержимое · SUB|Узел · SUB',
@@ -394,7 +394,7 @@ surface:['Сосок и кожа','Оцените расстояние до со
 nodes:['Лимфоузлы · морфология','Сопоставьте толщину коры по окружности, сохранность жировых ворот и симметрию с противоположной стороной.',
 'Тонкая кора|Диффузное утолщение|Локальное выбухание|Ворота не видны',
 '78 Уровень I|79 Уровни I–II|80 Уровни II–III|81 Парастернальный узел',
-'Равномерное утолщение возможно при реактивных изменениях. Фокальное выбухание и потеря ворот повышают подозрение. Все приведённые снимки демонстрируют подозрительные узлы. Реактивный вариант дан на схеме.',
+'Равномерное утолщение возможно при реактивных изменениях. Фокальное выбухание и потеря ворот повышают подозрение. Сравните нормальный интрамаммарный узел и патологические аксиллярные узлы. Реактивный вариант показан на схеме.',
 'Слева на уровне [ ] определяются [ ] узлов с [морфология коры и ворот].',9454572],
 levels:['Аксилла и грудная стенка','На первой схеме слева латеральная сторона. Голубая полоса обозначает малую грудную мышцу. I латеральнее, II позади, III медиальнее её медиального края.',
 'Латерально → медиально|Контакт|В мышце|Глубже мышцы',
@@ -424,7 +424,7 @@ response:['После терапии · форма ответа','Сопоста
 risk:['BI-RADS · контроль или биопсия','Сопоставьте исходные изображения и контроль. Укажите конкретный признак, из-за которого меняется тактика.',
 'Овал с чётким краем|Новый нечёткий край|Спикулы|Толстый ободок',
 '5 Исходно · категория 3|6 Рост через два года|0 Категория 4A · аксиально|1 Тот же узел · сагиттально|2 Категория 5|3 Киста · T2|4 Киста · после КУ',
-'Для BI-RADS 3 важны показания и исходный риск. Классическая ситуация — впервые выполненный скрининг высокого риска с типичным вероятно доброкачественным узлом. Рост или ухудшение морфологии требуют пересмотра. Стабильный случай доступен в публикации, рис. 3.',
+'Для BI-RADS 3 важны показания и исходный риск. Классическая ситуация — впервые выполненный скрининг высокого риска с типичным вероятно доброкачественным узлом. Рост или ухудшение морфологии требуют пересмотра.',
 'По сравнению с [дата] узел увеличился, контур стал неровным. BI-RADS 4. Рекомендована морфологическая верификация.',9549780],
 ge:['GE · от серии к ROI','Сначала сопоставьте T2, DCE, DWI и ИКД одного узла. Затем сравните клинические случаи и отдельно проверьте влияние ROI на учебной кривой.',
 'Солидный компонент|Край и фон',
@@ -468,6 +468,436 @@ const routes={
  fibroadenoma:'mass','invasive-mass':'inside','segmental-dcis':'distribution','linear-idc':'distribution','linear-inflammation':'distribution','clumped-ilc':'texture',papilloma:'duct',adenosis:'mass',abscess:'inside','rim-cancer':'inside',nipple:'surface',skin:'surface',posterior:'levels',scar:'bed',radiation:'background','fat-necrosis':'bed','enhancing-fat-necrosis':'bed',recurrence:'bed',complete:'response',partial:'response','residual-dcis':'response','false-residual':'response',cysts:'risk','follow-up':'risk',biopsy:'risk',cancer:'risk',ge:'ge',birads:'risk'
 };
 export const topicFor=id=>id.startsWith('implant-')?'implant':routes[id];
+const evidence=[
+ [
+  "pmc4841862-2.jpg",
+  "texture distribution",
+  "Clumped · субтракция B",
+  "В левой железе на панели B между стрелками видны глыбки усиления разного размера. Сегментарное NME соответствует DCIS. На A показана отдельная инвазивная опухоль.",
+  "Cho",
+  2,
+  "10.5812/iranjradiol.30909",
+  "by-nc/4.0",
+  "Copyright © 2016, Tehran University of Medical Sciences and Iranian Society of Radiology",
+  [
+   77,
+   23,
+   6,
+   7
+  ]
+ ],
+ [
+  "pmc4841862-3.jpg",
+  "texture distribution",
+  "Clustered-ring · срезы B и C",
+  "На двух соседних субтракциях в левой железе видны мелкие кольца с тёмными центрами. Фокальное NME соответствует DCIS. На A показан рак противоположной железы.",
+  "Cho",
+  3,
+  "10.5812/iranjradiol.30909",
+  "by-nc/4.0",
+  "Copyright © 2016, Tehran University of Medical Sciences and Iranian Society of Radiology",
+  [
+   52,
+   42,
+   4,
+   7
+  ]
+ ],
+ [
+  "pmc10959584-2.jpg",
+  "texture distribution",
+  "Кольца · увеличение на вставке",
+  "Слева внизу на панели a — две субтракции. Во вставке увеличена группа колец. Сегментарное NME, инвазивная протоковая карцинома.",
+  "Ahmadinejad",
+  2,
+  "10.1155/2024/6661849",
+  "by/4.0",
+  "Copyright © 2024 Nasrin Ahmadinejad et al.",
+  [
+   13,
+   83,
+   5,
+   9
+  ]
+ ],
+ [
+  "pmc10959584-3.jpg",
+  "texture distribution",
+  "Глыбки · две плоскости",
+  "Аксиальная и сагиттальная МРТ демонстрируют сегментарное глыбчатое усиление. Инвазивная протоковая карцинома с DCIS.",
+  "Ahmadinejad",
+  3,
+  "10.1155/2024/6661849",
+  "by/4.0",
+  "Copyright © 2024 Nasrin Ahmadinejad et al.",
+  null
+ ],
+ [
+  "pmc10959584-1.jpg",
+  "distribution texture background",
+  "Фокальное NME",
+  "Вверху на двух субтракциях отмечено неоднородное фокальное усиление. При верификации — фиброзно-кистозные изменения.",
+  "Ahmadinejad",
+  1,
+  "10.1155/2024/6661849",
+  "by/4.0",
+  "Copyright © 2024 Nasrin Ahmadinejad et al.",
+  null
+ ],
+ [
+  "pmc9118420-2.jpg",
+  "distribution background",
+  "Регионарное NME · динамика",
+  "A и B — исходное усиление. Через шесть месяцев на C и D оно менее выражено. Биопсия не проводилась.",
+  "de Faria Castro Fleury",
+  2,
+  "10.1177/11782234221095897",
+  "by-nc/4.0",
+  "© The Author(s) 2022",
+  null
+ ],
+ [
+  "pmc8792128-1.jpg",
+  "distribution background ge",
+  "Диффузное NME · DCIS",
+  "В левой железе диффузное усиление. Сопоставьте DCE, цветовую карту и MIP. Цветовая карта взята из публикации, её нельзя пересчитать по снимку.",
+  "Sharma",
+  1,
+  "10.7759/cureus.20752",
+  "by/3.0",
+  "Copyright © 2021, Sharma et al.",
+  null
+ ],
+ [
+  "pmc9975519-7.jpg",
+  "distribution duct background",
+  "Линейное NME · мастит",
+  "Поздняя T1 FS и соответствующая субтракция. В левой железе линейное усиление. Биопсия выявила фиброзно-кистозные изменения с перидуктальным маститом.",
+  "Jones",
+  7,
+  "10.1259/bjr.20220280",
+  "by/4.0",
+  "© 2022 The Authors. Published by the British Institute of Radiology",
+  null
+ ],
+ [
+  "pmc13266119-1.jpg",
+  "mass inside risk",
+  "Нечёткий край и чёткий контур",
+  "A — неправильная форма, нечёткие края и неоднородное усиление. B — дольчатый узел с чёткими краями и тёмными перегородками. Это разные образования.",
+  "Kim",
+  1,
+  "10.3348/jksr.2026.0042",
+  "by-nc/4.0",
+  "Copyrights © 2026 The Korean Society of Radiology",
+  null
+ ],
+ [
+  "pmc13266119-2.jpg",
+  "mass inside risk",
+  "Спикулы и дольчатая форма",
+  "A — лучи отходят от краёв карциномы. B — дольчатое образование с чётким контуром и однородным усилением.",
+  "Kim",
+  2,
+  "10.3348/jksr.2026.0042",
+  "by-nc/4.0",
+  "Copyrights © 2026 The Korean Society of Radiology",
+  null
+ ],
+ [
+  "pmc13266119-3.jpg",
+  "inside mass",
+  "Толстый ободок · рак",
+  "На ранней субтракции в правой железе на 12 часах виден узел неправильной формы с толстым усиливающимся ободком.",
+  "Kim",
+  3,
+  "10.3348/jksr.2026.0042",
+  "by-nc/4.0",
+  "Copyrights © 2026 The Korean Society of Radiology",
+  null
+ ],
+ [
+  "pmc13266119-4.jpg",
+  "risk inside mass",
+  "Фиброаденома · T1 и T2",
+  "A — чётко отграниченный овальный узел с неоднородным усилением. B — высокий сигнал на T2 FS. Диагноз установлен при биопсии.",
+  "Kim",
+  4,
+  "10.3348/jksr.2026.0042",
+  "by-nc/4.0",
+  "Copyrights © 2026 The Korean Society of Radiology",
+  null
+ ],
+ [
+  "pmc9975519-11.jpg",
+  "mass risk",
+  "Радиальный рубец · два случая",
+  "a–c — небольшой узел, заметный после контрастирования. На d у другой пациентки видна деформация с поздним усилением.",
+  "Jones",
+  11,
+  "10.1259/bjr.20220280",
+  "by/4.0",
+  "© 2022 The Authors. Published by the British Institute of Radiology · d — Sarah Vinnicombe",
+  null
+ ],
+ [
+  "pmc9975519-6.jpg",
+  "bed inside risk",
+  "Киста с усилением стенки",
+  "Сопоставьте жидкостный сигнал на T2, постконтрастную T1 и субтракцию. Оцените отдельно содержимое и стенку кисты.",
+  "Jones",
+  6,
+  "10.1259/bjr.20220280",
+  "by/4.0",
+  "© 2022 The Authors. Published by the British Institute of Radiology",
+  null
+ ],
+ [
+  "pmc11933581-4.jpg",
+  "duct",
+  "Папиллома · проток на T1 и T2",
+  "d — расширенный проток на T1. На e в жидкости лучше различим тёмный солидный компонент. На f и g ему соответствует линейное усиление.",
+  "Pitarch",
+  4,
+  "10.1186/s13244-025-01947-1",
+  "by/4.0",
+  "© The Author(s) 2025",
+  null
+ ],
+ [
+  "pmc8792128-6.jpg",
+  "surface extent",
+  "Опухоль и кожа",
+  "На панели a пунктирная стрелка показывает утолщение и усиление кожи над опухолью правой железы.",
+  "Sharma",
+  6,
+  "10.7759/cureus.20752",
+  "by/3.0",
+  "Copyright © 2021, Sharma et al.",
+  null
+ ],
+ [
+  "pmc8792128-8.jpg",
+  "surface background",
+  "Воспалительный рак",
+  "Панель a — увеличение левой железы, диффузный отёк и утолщение кожи на STIR. Сопоставьте с клиническими признаками.",
+  "Sharma",
+  8,
+  "10.7759/cureus.20752",
+  "by/3.0",
+  "Copyright © 2021, Sharma et al.",
+  null
+ ],
+ [
+  "pmc9454572-3.jpg",
+  "levels nodes",
+  "Уровни I–III · T2",
+  "Границы уровней показаны относительно малой грудной мышцы на аксиальном срезе.",
+  "Di Paola",
+  3,
+  "10.3390/cancers14174270",
+  "by/4.0",
+  "© 2022 by the authors.",
+  null
+ ],
+ [
+  "pmc13266119-5.jpg",
+  "nodes levels",
+  "Ворота и группы лимфоузлов",
+  "A и B — нормальный интрамаммарный узел. C и D — изменённые подмышечные узлы I и II уровней. E и F — поражение грудной стенки и парастернальный узел.",
+  "Kim",
+  5,
+  "10.3348/jksr.2026.0042",
+  "by-nc/4.0",
+  "Copyrights © 2026 The Korean Society of Radiology",
+  null
+ ],
+ [
+  "pmc9454572-6.jpg",
+  "nodes",
+  "Кора, ворота и некроз",
+  "Сравните форму и структуру узлов. На d — неоднородное усиление, на e — центральный некроз, на f — перифокальный отёк.",
+  "Di Paola",
+  6,
+  "10.3390/cancers14174270",
+  "by/4.0",
+  "© 2022 by the authors.",
+  null
+ ],
+ [
+  "pmc9454572-7.jpg",
+  "nodes ge",
+  "Лимфоузел · DWI и ИКД",
+  "Сопоставьте отмеченный стрелкой патологический узел на DWI и карте ИКД. Оцените морфологию на анатомических сериях.",
+  "Di Paola",
+  7,
+  "10.3390/cancers14174270",
+  "by/4.0",
+  "© 2022 by the authors.",
+  null
+ ],
+ [
+  "pmc13266119-7.jpg",
+  "extent ge",
+  "Дополнительная находка",
+  "Стрелкой показано дополнительное усиление рядом с известной опухолью. Сопоставьте его с общим размахом и планируемой зоной вмешательства.",
+  "Kim",
+  7,
+  "10.3348/jksr.2026.0042",
+  "by-nc/4.0",
+  "Copyrights © 2026 The Korean Society of Radiology",
+  null
+ ],
+ [
+  "pmc4877348-6.jpg",
+  "implant",
+  "Радиальные складки",
+  "a — корональная T2 FS. На b в режиме выделения силикона проследите складку от оболочки.",
+  "Wong",
+  6,
+  "10.1007/s13244-016-0482-9",
+  "by/4.0",
+  "© The Author(s) 2016",
+  null
+ ],
+ [
+  "pmc4877348-9.jpg",
+  "implant",
+  "Субкапсулярная линия",
+  "На силикон-селективной серии линия идёт почти параллельно фиброзной капсуле. Обратите внимание на стрелку.",
+  "Wong",
+  9,
+  "10.1007/s13244-016-0482-9",
+  "by/4.0",
+  "© The Author(s) 2016",
+  null
+ ],
+ [
+  "pmc4877348-10.jpg",
+  "implant",
+  "Замочная скважина и капля",
+  "Маленькая стрелка в левой железе — листки оболочки разделены силиконом. Большая стрелка справа — листки соприкасаются у входа в складку.",
+  "Wong",
+  10,
+  "10.1007/s13244-016-0482-9",
+  "by/4.0",
+  "© The Author(s) 2016",
+  null
+ ],
+ [
+  "pmc4877348-11.jpg",
+  "implant",
+  "Лингвини",
+  "Слева внутри импланта видны множественные волнистые линии спавшейся оболочки.",
+  "Wong",
+  11,
+  "10.1007/s13244-016-0482-9",
+  "by/4.0",
+  "© The Author(s) 2016",
+  null
+ ],
+ [
+  "pmc4877348-13.jpg",
+  "implant",
+  "Силикон вне капсулы",
+  "На силикон-селективной серии свободный силикон определяется за пределами капсулы справа.",
+  "Wong",
+  13,
+  "10.1007/s13244-016-0482-9",
+  "by/4.0",
+  "© The Author(s) 2016",
+  null
+ ],
+ [
+  "pmc9739275-1.jpg",
+  "response levels",
+  "Сегментарное NME до и после",
+  "До лечения усиление достигает грудной мышцы без признаков её инвазии. Сравните исходные a, b с контрольными c, d.",
+  "Panico",
+  1,
+  "10.3390/cancers14235786",
+  "by/4.0",
+  "© 2022 by the authors.",
+  null
+ ],
+ [
+  "pmc9739275-2.jpg",
+  "response surface",
+  "Фрагментация после лечения",
+  "a и b — исходная опухоль справа с втяжением кожи. На c и d после терапии сохраняются раздельные участки усиления. Оцените весь размах.",
+  "Panico",
+  2,
+  "10.3390/cancers14235786",
+  "by/4.0",
+  "© 2022 by the authors.",
+  null
+ ],
+ [
+  "pmc8531154-2.jpg",
+  "risk ge",
+  "После BI-RADS 3 · на МРТ категория 2",
+  "Исходно узел наблюдали как вероятно доброкачественный. На МРТ нет ограничения диффузии, усиление слабое. Сопоставьте T1, T2, ИКД, субтракции и карту накопления.",
+  "Hernández",
+  2,
+  "10.1186/s13244-021-01098-z",
+  "by/4.0",
+  "© The Author(s) 2021",
+  null
+ ],
+ [
+  "pmc8531154-6.jpg",
+  "risk ge",
+  "BI-RADS 4 · растущий узел",
+  "Нет ограничения диффузии, кривая с плато. Рост узла стал основанием для биопсии. Гистологически подтверждена фиброаденома.",
+  "Hernández",
+  6,
+  "10.1186/s13244-021-01098-z",
+  "by/4.0",
+  "© The Author(s) 2021",
+  null
+ ],
+ [
+  "pmc8531154-8.jpg",
+  "risk ge",
+  "BI-RADS 5 · карцинома",
+  "Оцените спикулы, снижение ИКД и вымывание на отсроченной фазе. В нижнем ряду — ранняя и поздняя субтракции и карта накопления. Подтверждён инвазивный протоковый рак.",
+  "Hernández",
+  8,
+  "10.1186/s13244-021-01098-z",
+  "by/4.0",
+  "© The Author(s) 2021",
+  null
+ ],
+ [
+  "pmc9975519-1.jpg",
+  "bed",
+  "После операции и облучения",
+  "Два случая после органосохраняющего лечения. В первом проследите жидкость в полости серомы, отёк и утолщение кожи, затем оцените контрастирование стенки.",
+  "Jones",
+  1,
+  "10.1259/bjr.20220280",
+  "by/4.0",
+  "© 2022 The Authors. Published by the British Institute of Radiology",
+  null
+ ],
+ [
+  "pmc9975519-4.jpg",
+  "bed",
+  "Реконструкция лоскутом DIEP",
+  "Два примера реконструкции лоскутом на перфорантах глубокой нижней надчревной артерии. На T1 FS после контрастирования сравните форму железы и распределение железистой ткани.",
+  "Jones",
+  4,
+  "10.1259/bjr.20220280",
+  "by/4.0",
+  "© 2022 The Authors. Published by the British Institute of Radiology",
+  null
+ ]
+];
+const firstPanel=frames.length;
+const credits=n=>{
+ const [, , ,note,author,num,doi,lic,credit]=evidence[n-firstPanel];
+ return `<p>${note}</p><details><summary>Источник и лицензия</summary><small>${author} и соавт. · рис. ${num} · ${credit}<br>Оригинальная иллюстрация, подпись на русском языке. <a href="https://doi.org/${doi}">DOI ${doi} ↗</a><br><a href="https://creativecommons.org/licenses/${lic}/">CC ${lic.toUpperCase().replace('/',' ')} ↗</a></small></details>`;
+};
 const reading={
  mass:[4115714,'Форма и спикулы · рис. 8–20'],
  inside:[4115714,'Однородное и неоднородное усиление · рис. 8 и 17'],
@@ -493,7 +923,7 @@ button[aria-pressed=true]{border-color:#75dbca;background:#204842;color:white}
 main{padding:12px}p{margin:0 0 12px}h3{font-size:16px;color:#ffce94;margin:16px 0 8px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media(min-width:650px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
-figure{margin:0;background:#132535;border-radius:12px;overflow:hidden;padding-bottom:8px}
+summary{cursor:pointer;color:#94ebdf;min-height:36px}details{overflow-wrap:anywhere}.ref p{margin-top:6px}figure:has(details[open]){grid-column:1/-1}figure{margin:0;background:#132535;border-radius:12px;overflow:hidden;padding-bottom:8px}
 figcaption,.ref{display:block;padding:5px 7px;font-size:14px}
 svg,img{display:block;width:100%}
 .tiles figure{text-align:center}
@@ -516,6 +946,10 @@ const q=s=>root.querySelector(s),box=q('dialog'),main=q('main'),menu=q('select')
 for(const [id,t] of Object.entries(topics))menu.add(new Option(t[0],id));
 let zooming=false,previous=0,mask=false;
 const roi={49:[19,64,10,12],53:[81,51,10,13],47:[64,47,10,9],62:[46,57,15,17],27:[57,39,10,10],74:[51,43,18,19],25:[46,84,16,10],26:[47,86,12,9],41:[34,52,15,17],42:[34,52,15,17],78:[85,53,9,9],85:[32,73,14,11],71:[70,32,9,12],58:[16,47,10,13]};
+for(const [file,keys,title,,,,,,,area] of evidence){
+ const n=frames.push(['breast-evidence/'+file,null])-1;
+ if(area)roi[n]=area;
+}
 function marker(n){
  if(!roi[n]||!mask)return '';
  const [x,y,w,h]=roi[n];
@@ -526,14 +960,15 @@ function showImage(n,title){
  main.hidden=true;menu.disabled=true;q('#close').textContent='Назад';
  const view=document.createElement('section');
  view.style.padding='10px';
- view.innerHTML=`<b>${title}</b><div class="bar">${[1,2,4].map(z=>`<button data-scale="${z}">×${z}</button>`).join('')}${roi[n]?'<button id="area">Зона поиска</button>':''}</div><div class="large"><div><img alt="${title}" src="${frames[n][0]}">${marker(n)}</div></div><small>Увеличенный кадр можно перемещать. Пунктир обозначает область поиска, контур образования не размечен.</small><a href="${frames[n][1]}">Исходная карточка и публикация</a>`;
+ view.innerHTML=`<b>${title}</b><div class="bar">${[1,2,4].map(z=>`<button data-scale="${z}">×${z}</button>`).join('')}${roi[n]?'<button id="area">Зона поиска</button>':''}</div><div class="large"><div><img alt="${title}" src="${frames[n][0]}">${marker(n)}</div></div><small>Увеличенный кадр можно перемещать. ${roi[n]?'Пунктир обозначает область поиска.':''}</small>${n>=firstPanel?credits(n):'<a href="'+frames[n][1]+'">Исходная карточка и публикация</a>'}`;
  box.append(view);box.scrollTop=0;
  const pan=view.querySelector('.large'),wrap=pan.firstChild;
  function scale(z){wrap.style.width=z*100+'%';const [x,y]=roi[n]||[50,50];pan.scrollLeft=pan.scrollWidth*x/100-pan.clientWidth/2;pan.scrollTop=pan.scrollHeight*y/100-pan.clientHeight/2}
  view.querySelectorAll('[data-scale]').forEach(b=>b.onclick=()=>scale(+b.dataset.scale));
  const b=view.querySelector('#area');
  if(b)b.onclick=()=>{mask=!mask;wrap.querySelector('svg')?.remove();wrap.insertAdjacentHTML('beforeend',marker(n));b.setAttribute('aria-pressed',mask)};
- wrap.firstChild.onload=()=>scale(roi[n]?2:1);
+ if(n===firstPanel+2)pan.style.maxHeight='39dvh';const initial=()=>scale(n===firstPanel+2?4:roi[n]?2:1);
+ if(wrap.firstChild.complete)initial();else wrap.firstChild.onload=initial;
 }
 function back(){
  if(!zooming){box.close();return}
@@ -561,15 +996,18 @@ function render(key){
  const url=source==='nme'?'https://www.uclahealth.org/departments/radiology/education/breast-imaging-teaching-resources/birads/breast-mri-findings-non-mass-enhancement-nme':'https://pmc.ncbi.nlm.nih.gov/articles/PMC'+source+'/';
  menu.value=key;
  const extra=reading[key],peer=related[key];
+ const local=evidence.flatMap((row,i)=>row[1].split(' ').includes(key)?[(firstPanel+i)+' '+row[2]]:[]);
+ const gallery=local.concat(photos.split('|'));
  main.innerHTML=`<div class="bar"><button id="toPhotos">К снимкам ↓</button>${key==='ge'?'<button id="toPractice">К ROI ↓</button>':''}${peer?'<button id="toPeer">'+topics[peer][0]+'</button>':''}</div><p>${lead}</p><div class="grid tiles">${labels.split('|').map((s,i)=>`<figure>${tile(key,i)}<figcaption>${s}</figcaption></figure>`).join('')}</div>
- <h3 id="photos" style="scroll-margin-top:70px">МРТ · нажмите для увеличения</h3><div class="grid">${photos.split('|').map(pair=>{
+ <h3 id="photos" style="scroll-margin-top:70px">МРТ · нажмите для увеличения</h3><div class="grid">${gallery.map(pair=>{
  const n=parseInt(pair),label=pair.slice(pair.indexOf(' ')+1);
- return `<figure><button class="mr" data-img="${n}"><img alt="${label}" src="${frames[n][0]}"></button><figcaption>${label}</figcaption><a class="ref" href="${frames[n][1]}">Разбор и источник</a></figure>`
+ return `<figure><button class="mr" data-img="${n}"><img alt="${label}" src="${frames[n][0]}"></button><figcaption>${label}</figcaption>${n>=firstPanel?'<details class="ref"><summary>Разбор</summary>'+credits(n)+'</details>':'<a class="ref" href="'+frames[n][1]+'">Разбор и источник</a>'}</figure>`
  }).join('')}</div><h3>Как различить</h3><p>${note}</p><div id="practice"></div><aside><b>Пример описания</b><br>${report}</aside>
+ <details><summary>Литература и рекомендации</summary>
  ${extra?'<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC'+extra[0]+(key==='risk'?'':'/')+'">'+extra[1]+' ↗</a></p>':''}
  ${key==='mass'?'<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9975519/">Радиальный рубец · рис. 11 ↗</a></p>':''}
  <p><a href="${url}">${source==='nme'?'UCLA · примеры NME (редакция 2013)':'Клиническая публикация с иллюстрациями'} ↗</a></p>
- <a href="https://www.radiologyofindiana.com/wp-content/uploads/2026/02/BI-RADS-Summary-Form-MRI.pdf">ACR BI-RADS v2025 · лексикон МРТ ↗</a><small>Схемы условные. Серии разных случаев нельзя сопоставлять как фазы одного исследования. Внешние источники требуют интернета.</small>`;
+ <a href="https://www.radiologyofindiana.com/wp-content/uploads/2026/02/BI-RADS-Summary-Form-MRI.pdf">ACR BI-RADS v2025 · лексикон МРТ ↗</a><small>Схемы условные. Серии разных случаев нельзя сопоставлять как фазы одного исследования. Для перехода к публикациям нужен интернет. Снимки хранятся в приложении.</small></details>`;
  main.querySelectorAll('[data-img]').forEach(b=>b.onclick=()=>showImage(+b.dataset.img,b.firstChild.alt));
  q('#toPhotos').onclick=()=>q('#photos').scrollIntoView({block:'start'});
  if(peer)q('#toPeer').onclick=()=>render(peer);
@@ -587,6 +1025,11 @@ box.addEventListener('click',event=>{
  if(a.href===location.href)document.getElementById(a.hash.slice(1))?.scrollIntoView();
 });
 menu.onchange=()=>render(menu.value);
+export function openNme(which){
+ openAtlas('texture');
+ const n=firstPanel+which;
+ showImage(n,evidence[which][2]);
+}
 export function openAtlas(key){
  if(!topics[key])return;
  if(!host.isConnected)document.body.append(host);

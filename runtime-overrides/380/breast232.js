@@ -1,4 +1,4 @@
-import {chart,entry,topicFor} from './breast-atlas.js';
+import {chart,entry,topicFor,openNme} from './breast-atlas.js';
 function compareAt(id,key){
  const h=document.getElementById(id);
  h.parentNode.querySelector('.breastAtlasEntry')?.remove();
@@ -39,15 +39,14 @@ function nmeExamples(show){
  panel=document.createElement('section');
  panel.id='nmeExamples';
  panel.innerHTML=`<div class="nmePair">
- <a href="breast-real.html?quickPhoto=1#clumped-ilc"><strong>Clumped</strong>
- <span><img src="breast-real/clumped-ilc-sub.webp" alt="Аксиальная T1-субтракция, дольковая карцинома" style="transform:scale(4.2);transform-origin:69% 46%"></span>Сливающиеся глыбки разного размера</a>
- <a href="breast-real.html?quickPhoto=1#segmental-dcis"><strong>Clustered-ring</strong>
- <span><img src="breast-real/segmental-dcis-post.webp" alt="Сагиттальная T1 с подавлением жира после контрастирования, DCIS" style="transform:scale(3.45);transform-origin:46% 63%"></span>Мелкие кольца рядом с глыбками</a>
- </div><p class="hint">Нажмите на снимок для увеличения и разбора. Слева аксиальная субтракция, справа сагиттальная T1 FS после контрастирования. Справа оба рисунка сочетаются.</p>
- <details><summary>Ещё две субтракции · UCLA ↗</summary>
- <p>Yu и Chalfant, UCLA Health · открываются в интернете</p>
- <p><a href="https://www.uclahealth.org/sites/default/files/styles/max_width_016000_640/public/images/MRI_NME_fig3.jpg?itok=yVUJh_gP">Рис. 3 · Clumped, линейное NME ↗</a></p>
- <p><a href="https://www.uclahealth.org/sites/default/files/styles/max_width_016000_640/public/images/MRI_NME_fig2.jpg?itok=E6wSYrFc">Рис. 2 · Clustered-ring, сегментарное NME ↗</a></p></details>`;
+ <button type="button"><strong>Clumped</strong>
+ <span><img src="breast-evidence/pmc4841862-2.jpg" alt="Глыбки усиления на субтракции B" style="transform:scale(4.4);transform-origin:85% 34%"></span>Яркие глыбки</button>
+ <button type="button"><strong>Clustered-ring</strong>
+ <span><img src="breast-evidence/pmc4841862-3.jpg" alt="Мелкие кольца на субтракции B" style="transform:scale(4.8);transform-origin:52% 46%"></span>Тёмные центры</button>
+ </div><p class="hint">Два случая DCIS · аксиальные субтракции. Нажмите для просмотра всей иллюстрации. Справа сравните соседние срезы B и C.</p>
+ <button type="button" style="width:100%">Кольца · увеличенный фрагмент</button>
+ <small>Cho и соавт. · рис. 2 и 3 · CC BY-NC 4.0</small>`;
+ panel.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>openNme(i));
  $('#patternFigure').after(panel);
 }
 
