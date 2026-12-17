@@ -43,6 +43,12 @@ function styles(){
  .atlasQuick .qGrid>*:active,.qSheet button:active,.qSheet a:active{background:#235461}
  .atlasQuick .qGrid a svg{height:16px}
  dialog.qSheet{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;width:min(96vw,540px);max-width:96vw;max-height:90vh;max-height:90dvh;border:1px solid #416478;border-radius:17px;background:#0e1c28;color:#edf5f9;overflow:auto;overscroll-behavior:contain;font:14px/1.4 system-ui}
+ dialog.qSheet.qGuide{width:min(100vw,640px);max-width:100vw;height:100vh;height:100dvh;max-height:100%;border:0;border-radius:0}
+ .qSheet .qTopics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .qSheet .qTopics button{align-items:flex-start;flex-direction:column;text-align:left;padding:12px;min-height:96px;border-top:3px solid var(--tone)}
+ .qSheet .qTopics small{font-weight:400;color:#bed3df}
+ .qSheet.qGuide .qTool{min-height:58px;font-size:16px;gap:8px}
+ .qSheet .qBadge{color:#ffda99;font-size:12px;margin-left:auto}
  .qSheet::backdrop{background:#020a11bf}
  .qSheet .qHead{position:sticky;top:0;background:#102330;border-bottom:1px solid #345464;z-index:1;padding:8px 11px}
  .qSheet .qHead strong{font-size:16px;overflow-wrap:anywhere}
@@ -118,6 +124,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,default
  dlg.addEventListener('close',()=>{if(!dlg.open){dlg.remove();dlg.replaceChildren()}});
  dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
  function sheet(title,back){
+  dlg.classList.remove('qGuide');
   const bar=el('div','','qHead'),name=el('strong',title),body=el('div','','qBody');
   name.id=titleId;
   const close=btn('×',()=>dlg.close());close.setAttribute('aria-label','Закрыть');
@@ -128,7 +135,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,default
  }
  function chooseSlot(key,groupKey){
   const top=dlg.scrollTop;
-  const body=sheet('Куда закрепить?',()=>cards(groupKey,top));
+  const body=sheet('Куда закрепить?',()=>cards(groupKey,top,key));
   body.append(el('div','Снимок откроется одним нажатием. Выберите кнопку для замены.','qNote'));
   prefs.order.slice(0,prefs.size).forEach((item,i)=>{
    body.append(btn((i+1)+' · '+info(item).title,()=>{setSlot(i,key);dlg.close()}));
@@ -180,7 +187,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,default
  }
  function knownTarget(state){
   const group=groups.get(state?.key);
-  return !!(group&&state.url&&(group.action?.url===state.url||group.rows.some(row=>row.url===state.url)));
+  return !!(group&&state.url&&(group.action?.url===state.url||group.topics?.some(t=>t.links?.some(a=>a.url===state.url))||group.rows.some(row=>row.url===state.url)));
  }
  function restore(){
   let state=history.state?.[positionKey];
@@ -194,9 +201,26 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,default
    cards(state.key,state.top,state.url);
   }
  }
- function cards(key,top=0,last){
-  const group=groups.get(key),body=sheet(group.head);
-  if(group.action){
+ function cards(key,top=0,last,topic){
+  const group=groups.get(key);
+  const section=topic||group.topics?.find(t=>last&&(t.rows?.includes(last)||t.links?.some(a=>a.url===last)));
+  const body=sheet(section?.title||group.head,section?()=>cards(key):null);
+  if(group.topics)dlg.classList.add('qGuide');
+  function jump({title,url}){
+   const a=el('a',title,'qTool');a.href=url;
+   a.onclick=()=>remember(key,url);body.append(a);
+  }
+  if(group.topics&&!section){
+   if(group.action)jump(group.action);
+   const tiles=el('div','','qTopics');
+   for(const t of group.topics){
+    const b=btn(t.title,()=>cards(key,0,null,t));
+    b.style.setProperty('--tone',t.color);b.append(el('small',t.hint));tiles.append(b);
+   }
+   body.append(tiles);return;
+  }
+  if(section)for(const a of section.links||[])jump(a);
+  if(!section&&group.action){
    const {title,url}=group.action;
    const link=el('a',title,'qTool');
    link.href=url;
@@ -204,7 +228,8 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,default
    body.append(link);
   }
   if(group.note)body.append(el('div',group.note,'qNote'));
-  for(const {title:label,caption,url,file,crop,normal,flipY} of group.rows){
+  for(const {title:label,caption,url,file,crop,normal,flipY,badge} of group.rows){
+   if(section&&!section.rows?.includes(url))continue;
    const row=el('div','','qRow'),link=el('a'),photo=el('span','','qPhoto'),img=el('img'),desc=el('span',label);
    if(normal)row.classList.add('qNormal');
    if(last===url)row.classList.add('qLast');
@@ -215,7 +240,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,default
     img.style.cssText='width:'+100*w+'%;height:'+100*h+'%;left:'+(-100*x)+'%;top:'+(-100*y)+'%';
    }
    if(flipY)photo.style.transform="scaleY(-1)";
-   photo.append(img);desc.append(el('small',caption));link.append(photo,desc);
+   photo.append(img);desc.append(el('small',caption));link.append(photo,desc);if(badge)link.append(el('span',badge,'qBadge'));
    const pinned=prefs.order.slice(0,prefs.size).includes(url);
    const pin=btn('',()=>chooseSlot(url,key));pin.append(icon(pinIcon));
    pin.setAttribute('aria-label',(pinned?'Переместить':'Закрепить')+' · '+label);

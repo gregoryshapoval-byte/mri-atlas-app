@@ -33,7 +33,7 @@ const women=[
  ['Узел миометрия','fibroids.html?caseMyoma=typical','миома лейомиома узел матки миометрий figo'],
  ['Эндометриома','orads-mri.html?ovcase=endo&frame=2#real','высокий сигнал на t1 т1 яичник придатки жир кровь дермоид о радс o rads'],
  ['Глубокий эндометриоз','endometriosis.html?endocase=esur-rectum&tab=cases','кишка эндометриоз компартменты прямая кишка'],
- ['Рак шейки матки','cervical-cancer.html?ucase281=cc-6#real281','ршм изменение параметрия параметрий инвазия'],
+ ['Рак шейки матки','cervical-cancer.html?stageGuide=1#ccGuide','стадирование figo ршм изменение параметрия параметрий инвазия'],
  ['Рецидив в культе','female-post-treatment.html?postCase=cuff-recurrence','культя влагалища после операции'],
  ['Аденомиома и миома','adenomyosis.html?caseAdeno=adenomyoma','очаговый аденомиоз'],
  ['Рак эндометрия','endometrial-cancer.html?ucase281=ec-2#real281','инвазия миометрия эндометрий'],
@@ -324,9 +324,11 @@ function femaleFindings(){
   {key:"lining",title:"Эндометрий",head:"Эндометрий и глубина инвазии",icon:["#ffc985","M4 5C9 2 15 2 20 5L14 13V20H10V13ZM12 6V12"],
    normal:[atlas["endo"],atlas["myo"]],
    items:[examples["ec-polyp"],examples["ec-hyperplasia"],examples["ec-fibroid"],examples["stage-ec-2"],examples["stage-ec-4"],examples["stage-ec-6"],examples["stage-ec-nodes"]]},
-  {key:"cervix",title:"Шейка матки",head:"Шейка матки и параметрий",icon:["#eaa8d4","M5 5Q12 11 19 5M7 7V16Q12 22 17 16V7M10 14H14"],
-   normal:[atlas["cervix"],atlas["param"]],
-   items:[examples["cc-tunnel"],examples["cc-gas"],examples["stage-cc-3"],examples["stage-cc-6"],examples["stage-cc-6:1"],examples["stage-cc-7"],examples["stage-cc-8"],examples["stage-cc-bladder"],examples["stage-cc-edema"]]},
+  {key:"cervix",title:"Шейка матки",
+   action:{title:'Определить стадию рака шейки матки',url:'cervical-cancer.html?pelvisOrigin=female&stageGuide=1#ccGuide'},
+   topics:cervixTopics(atlas,examples),head:"Шейка матки и параметрий",icon:["#eaa8d4","M5 5Q12 11 19 5M7 7V16Q12 22 17 16V7M10 14H14"],
+   normal:[atlas["cervix"],atlas["param"],atlas.fornix],
+   items:[examples["cc-tunnel"],examples["cc-gas"],examples["stage-cc-3"],examples["stage-cc-6"],examples["stage-cc-6:1"],examples["stage-cc-7"],examples["stage-cc-8"],examples["stage-cc-bladder"],examples["stage-cc-edema"],examples["post-complete:1"],examples["post-residual:2"],examples["post-cervix-recurrence"],examples["post-radiation-edema"]]},
   {key:"cyst",title:"Киста",head:"Кистозные образования придатков",icon:["#9cdaca","M12 2C10 6 5 10 5 15A7 7 0 0 0 19 15C19 10 14 6 12 2ZM8 14Q8 17 11 18"],
    normal:[atlas["ovary"],atlas["tube"]],
    items:[examples["ov-endo"],examples["ov-dermoid-confirmed"],examples["ov-mucinous"],examples["ov-inclusion"],examples["ov-hydrosalpinx"],examples["ov-hematosalpinx"],examples["ov-pyosalpinx"]]},
@@ -361,4 +363,30 @@ export function pelvicHome(host,female=false){
  const area=female?'female-pelvis':'male-pelvis';
  const panel=mountQuickAccess(host,{area,groups:female?femaleFindings():maleFindings()});
  panel.nav.classList.add('pelvicStart');
+}
+
+function cervixTopics(a,e){
+ const byId=(...ids)=>ids.map(id=>e[id].url);
+ const diff=(title,id)=>({title,url:'cervical-cancer.html?pelvisOrigin=female&ccdiff='+id+'#cc9-diff'});
+ const example=(title,id)=>({title,url:'cervical-cancer.html?pelvisOrigin=female&ucase281=cc-'+id+'#real281'});
+ const labels={
+  '3':['В пределах шейки · 15 мм','IB1*'],'6':['Выход в оба параметрия','IIB'],
+  '6:1':['Параметрий на косоаксиальной T2','IIB'],'7':['Нижняя треть влагалища','IIIA'],
+  '8':['Обструкция мочеточника · проверить почку','IIIB?'],
+  bladder:['Вовлечение мочевого пузыря','IVA?'],edema:['Отёк стенки пузыря без доказанной инвазии','']
+ };
+ for(const [id,[title,badge]] of Object.entries(labels)){
+  const item=e['stage-cc-'+id];Object.assign(item,{title,badge});
+  if(id==='3')item.caption='* Размерный диапазон при подтверждённой IB';
+  if(id==='6:1')item.caption='Сравнить с сохранной стромой';
+ }
+ e['cc-tunnel'].title='Группа эндоцервикальных кист';
+ return [
+  {title:'Нормальная анатомия',hint:'Шейка, свод, параметрий',color:'#7be1d4',rows:[a.cervix.url,a.param.url,a.fornix.url]},
+  {title:'Доброкачественные изменения',hint:'Кисты, полип, миома',color:'#88bdf3',links:[diff('Наботовы кисты','nabothian'),diff('Полип','polyp'),diff('Миома шейки','myoma'),diff('Цервицит','cervicitis')],rows:byId('cc-tunnel')},
+  {title:'Как различить?',hint:'Кисты или опухоль',color:'#ffd184',links:[diff('Дольковая гиперплазия желёз','legh'),diff('Шейка или тело матки?','origin')],rows:byId('cc-tunnel','cc-gas')},
+  {title:'Рак шейки матки',hint:'Примеры распространения',color:'#f59a9f',rows:byId(...Object.keys(labels).map(id=>'stage-cc-'+id)),links:[example('Сохранная наружная строма · 28 мм','4'),example('Деформация свода · 45 мм','5'),example('Инвазия стенки влагалища','vagina'),diff('Прямая кишка · критерии','rectum')]},
+  {title:'После лечения',hint:'Ответ, остаточная опухоль, рецидив',color:'#cba6f6',rows:byId('post-complete:1','post-residual:2','post-cervix-recurrence','post-radiation-edema')},
+  {title:'Лимфоузлы',hint:'Карта и примеры метастазов',color:'#f4bf81',links:[{title:'Карта лимфоузлов таза',url:'female-pelvis-mri.html?nodes=all&series=629-contraste_&frame=9'},example('Запирательный узел слева','9'),example('Парааортальные узлы','10')]}
+ ];
 }

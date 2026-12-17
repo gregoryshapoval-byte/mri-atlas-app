@@ -49,6 +49,7 @@ function scheme(type){
  const marks={normal:'',cyst:'<circle cx="85" cy="54" r="13" fill="#8cdeed"/><circle cx="137" cy="104" r="16" fill="#8cdeed"/>',multi:'<g fill="#8cdeed"><circle cx="90" cy="53" r="10"/><circle cx="113" cy="53" r="5"/><circle cx="127" cy="65" r="6"/><circle cx="142" cy="47" r="12"/><circle cx="108" cy="69" r="5"/></g>',infil:'<path d="M106 36Q155 30 169 57L186 82L158 96L173 116Q125 130 107 91Z" fill="#ff9a6d"/><circle cx="143" cy="58" r="8" fill="#8cdeed"/>',inflammation:'<ellipse cx="110" cy="81" rx="45" ry="36" stroke="#eb977a" stroke-width="12" fill="none"/>',polyp:'<path d="M101 42L108 68" stroke="#eb977a" stroke-width="5"/><ellipse cx="111" cy="84" rx="14" ry="21" fill="#eb977a"/>',solid:'<ellipse cx="135" cy="80" rx="27" ry="30" fill="#172733" stroke="#c7d2e0"/>',blood:'<path d="M125 115L155 123L163 143L123 140Z" fill="#6b4057"/><circle cx="146" cy="132" r="5" fill="#ffa6ad"/>'};
  f.innerHTML='<svg viewBox="0 0 220 168" role="img" aria-label="Условная схема шейки">'+base+marks[type]+'<text x="110" y="160" text-anchor="middle" font-size="11" fill="#e5e9ef">Условная схема · не МРТ</text></svg>';return f;
 }
+const caseLabels={'cc-3':'Опухоль 15 мм','cc-4':'Сохранная наружная строма · 28 мм','cc-5':'Деформация свода · 45 мм','cc-6':'Выход в оба параметрия','cc-7':'Нижняя треть влагалища','cc-8':'Опухолевая обструкция мочеточника','cc-9':'Запирательный узел слева','cc-10':'Парааортальные узлы','cc-12':'Подозрение на костные метастазы','cc-vagina':'Инвазия стенки влагалища','cc-bladder':'Подозрение на инвазию слизистой пузыря','cc-edema':'Буллёзный отёк стенки пузыря'};
 const worked={
  'cc-3':['В передней губе шейки определяется опухолевый очаг около 15 мм, умеренно гиперинтенсивный на T2, с высоким сигналом на DWI и низким ADC. Оценить наружную строму и остальные зоны по полному исследованию.','МР-картина небольшой опухоли шейки. Размерный диапазон IB1 при подтверждённой инвазии >5 мм и ограничении шейкой.'],
  'cc-4':['Эндоцервикальное образование длиной 28 мм. Наружное низкосигнальное стромальное кольцо прослеживается на косоаксиальной T2.','Опухоль шейки с сохранённым наружным стромальным контуром; размерный диапазон IB2 при ограничении шейкой.'],
@@ -69,11 +70,12 @@ function mount(){
  const zoom=(src,label,caption)=>{$('u281zoomStage').textContent=label;$('u281zoomImage').src=src;$('u281zoomImage').alt=label;$('u281zoomText').textContent=caption;dialog.showModal();};
  $('u281close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
  const opt=(value,label)=>{const o=el('option',label);o.value=value;return o;};
+ mountGuide({cases,zoom,q});
  for(const v of new Set(cases.map(c=>c.stage)))filter.append(opt(v,v));
  function renderCase(start=0){
   const c=cases.find(c=>c.id===select.value);root.replaceChildren();if(!c){root.append(el('p','Нет примеров по фильтру.'));return;}
   const a=el('article',null,'u281case');a.id='u281-'+c.id;const refs=el('div',null,'ec8-controls');
-  a.append(el('h3',c.stage),el('p',c.basis,'u281basis'),frameViewer(c.panels,{start,zoom,original:c.original,onFrame:i=>refs.replaceChildren(...normalLinks(c.id,i))}));
+  a.append(el('h3',(caseLabels[c.id]||'Пример')+' · '+c.stage),el('p',c.basis,'u281basis'),frameViewer(c.panels,{start,zoom,original:c.original,onFrame:i=>refs.replaceChildren(...normalLinks(c.id,i))}));
   const viewer=a.querySelector('.ec8-viewer');femalePanel('stage',c,viewer,viewer,{report:worked[c.id]?.[0],conclusion:worked[c.id]?.[1]});
   appendUterineScheme(a,c);a.append(el('h4','Ключевые признаки'),el('p',c.why),el('h4','Ограничения и ловушки'),el('p',c.limit,'trap'),refs);
   const source=uterineSources[c.source];a.append(link(source.authors+' · рис. '+c.figure+' · '+source.license,source.url));
@@ -84,7 +86,7 @@ function mount(){
  }
  function update(preferred=select.value,start=0){
   const term=query.value.trim().toLowerCase(),list=cases.filter(c=>(!filter.value||c.stage===filter.value)&&(!term||[c.stage,c.why,c.limit,...c.panels.map(p=>p.clue)].join(' ').toLowerCase().includes(term)));
-  select.replaceChildren(...list.map(c=>opt(c.id,c.stage+' · '+c.why)));if(list.some(c=>c.id===preferred))select.value=preferred;
+  select.replaceChildren(...list.map(c=>opt(c.id,(caseLabels[c.id]||c.why)+' · '+c.stage)));if(list.some(c=>c.id===preferred))select.value=preferred;
   $('u281count').textContent='Примеров: '+list.length+' из '+cases.length+' · кадров: '+list.reduce((n,c)=>n+c.panels.length,0);renderCase(start);
  }
  query.oninput=filter.onchange=()=>update();select.onchange=()=>renderCase();$('u281reset').onclick=()=>{query.value=filter.value='';update();};
@@ -102,4 +104,149 @@ function mount(){
  for(const a of document.querySelectorAll('a[href="#u281reference"]'))a.onclick=()=>{$('u281reference').open=true;};
  if(q.has('ucase281'))requestAnimationFrame(()=>root.scrollIntoView({block:'start'}));
 }
+
+
+// FIGO 2018 corrected thresholds, ESGO/ESTRO/ESP imaging update, Table 1.
+// https://pmc.ncbi.nlm.nih.gov/articles/PMC10886638/
+const guideFields=[
+ ['p','Инвазия параметрия','На T2 поперёк канала ищите узловой выход за наружную строму, спикулы, охват сосудов. Истончение кольца и постбиопсийный отёк сами по себе недостаточны.',['4','6'],['Справа','Слева','С обеих сторон']],
+ ['v','Стенка влагалища','На сагиттальной и поперечной T2 проследите прерывание тёмной стенки. Отличайте растяжение свода. Отметьте самый нижний уровень инвазии.',['5','vagina','7'],['Только верхние ⅔','До нижней трети']],
+ ['w','Стенка таза','Оцените внутреннюю запирательную, грушевидную мышцы, леватор, подвздошные сосуды и кости. Ищите прямую инфильтрацию или охват сосудов. Близости к стенке недостаточно.',[]],
+ ['h','Гидронефроз или нефункционирующая почка из-за опухоли','Проследите мочеточник до опухоли, проверьте почки и исключите другую причину обструкции. Изолированный гидроуретер недостаточен. Если почки не вошли в поле, используйте другие исследования или оставьте «Не оценено».',['8','10']],
+ ['b','Слизистая мочевого пузыря','Ищите непрерывный опухолевый компонент до слизистой с выступанием в просвет. Контакт и буллёзный отёк не доказывают инвазию. Для формального IVA нужна верификация.',['edema','bladder'],['Вероятна по МРТ','Подтверждена биопсией']],
+ ['r','Слизистая прямой кишки','На сагиттальной и аксиальной T2 проследите непрерывность опухоли до слизистой. Исчезновение жировой прослойки и поражение мышечного слоя недостаточны. Уточните эндоскопически с биопсией.',[],['Вероятна по МРТ','Подтверждена биопсией']],
+ ['x','Прямой выход за пределы малого таза','Укажите непрерывное распространение первичной опухоли за границу истинного таза. Поражение тела матки само по себе стадию не повышает. Отдельные метастазы укажите ниже.',[]],
+ ['n','Метастазы в тазовых лимфоузлах','Оцените запирательные, подвздошные и пресакральные станции. Укажите сторону, короткую ось, округление, некроз и контур. Одной рестрикции недостаточно.',['9'],['По визуализации']],
+ ['a','Метастазы в парааортальных узлах','Проверьте забрюшинные узлы до почечных сосудов. При неполном охвате не исключайте поражение по МРТ таза.',['10'],['По визуализации']],
+ ['m','Отдалённые метастазы','Учитывайте все доступные исследования, включая внеполостные очаги и нерегионарные узлы. Только МРТ малого таза не позволяет установить M0.',['12'],['Выявлены']]
+];
+export function cervicalEstimate(s){
+ const yes=k=>Number(s[k])>0;
+ const pending=guideFields.filter(([k])=>s[k]==null||s[k]===''||s[k]==='?').map(([k])=>k);
+ const d=Number(s.mm),valid=Number.isFinite(d)&&d>0;
+ const mucosa=['b','r'].some(k=>+s[k]===2);
+ const suspect=!mucosa&&!yes('x')&&(yes('b')||yes('r'));
+ const localPending=pending.some(k=>'pvwhbrx'.includes(k));
+ let [t,f,why]=mucosa||yes('x')||suspect?['T4','IVA',yes('x')?'Выход за пределы малого таза':'Вовлечение слизистой'+(suspect?' требует подтверждения':' подтверждено')]:
+ yes('w')||yes('h')?['T3b','IIIB',yes('w')?'Инвазия стенки таза':'Опухолевая обструкция с поражением почки']:
+ +s.v===2?['T3a','IIIA','Нижняя треть влагалища']:
+ yes('p')?['T2b','IIB','Инвазия параметрия '+['','справа','слева','с обеих сторон'][s.p]]:
+ yes('v')?['T2a'+(!valid?'':d<=40?'1':'2'),'IIA'+(!valid?'':d<=40?'1':'2'),'Верхние ⅔ влагалища без инвазии параметрия']:
+ localPending?['','','Завершите оценку местного распространения']:
+ ['T1b'+(!valid?'':d<=20?'1':d<=40?'2':'3'),'IB'+(!valid?'':d<=20?'1':d<=40?'2':'3'),'Ограничение шейкой. Только размерная группа при подтверждённой IB'];
+ if(localPending&&t.startsWith('T2a')&&pending.includes('p')){t='';f='';why='Верхние ⅔ влагалища. Уточните параметрий'}
+ const node=yes('a')?'IIIC2r':yes('n')?'IIIC1r':'';
+ const figo=yes('m')?'IVB':suspect||localPending?'':t==='T4'?f:node||f;
+ const result=yes('m')?'FIGO IVB · отдалённые метастазы':
+ pending.length||suspect?'FIGO не определена': 'Ориентировочно FIGO '+figo+(figo.startsWith('IB')?' при подтверждённой IB':'');
+ const local=t?(suspect?'Подозрение на ':localPending?'Выявленный критерий ':'')+'mr'+t+' · местный критерий '+f+(suspect?'?':''):'Локальная категория не определена';
+ return {result,local,why,node,pending,valid};
+}
+
+function mountGuide({cases,zoom,q}){
+ const host=el('details');host.id='ccGuide';
+ const css=el('style');css.textContent=`
+ #ccGuide{background:#10222f;color:#e3eff4;border:1px solid #367272;border-radius:16px;margin:12px 0;padding:12px;scroll-margin-top:68px}
+ #ccGuide summary{cursor:pointer;color:#8ce4d5;font-weight:650;padding:10px 0}
+ #ccGuide>summary{font-size:18px}
+ #ccGuide .cgLine{border-top:1px solid #315060;padding:11px 0;min-width:0}
+ #ccGuide .cgLine>details>summary{font-size:14px}
+ #ccGuide select,#ccGuide input,#ccGuide textarea,#ccGuide button{box-sizing:border-box;min-height:44px;background:#193747;color:#eff8ff;border:1px solid #477185;border-radius:10px;padding:8px;font-size:16px;max-width:100%}
+ #ccGuide select,#ccGuide input,#ccGuide textarea{display:block;width:100%;margin-top:6px}
+ #ccGuide button[aria-pressed=true]{border-color:#72e5c7;color:#97f5dc;background:#125349}
+ #ccGuide button{margin:4px 5px 4px 0;cursor:pointer}
+ #ccGuide .cgResult{background:#123a3c;border-radius:12px;padding:12px;color:#b1f5df;white-space:pre-line;overflow-wrap:anywhere;margin:10px 0}
+ #ccGuide .cgPending{color:#ffd59e;font-size:14px}
+ #ccGuide label{display:block;font-weight:600}
+ #ccGuide .cgLine[data-state=yes]{border-left:3px solid #f5b77e;padding-left:9px}
+ #ccGuide .cgLine[data-state=no]{border-left:3px solid #63cdb6;padding-left:9px}
+ #ccGuide .cgLine[data-state=maybe]{border-left:3px solid #dcaef5;padding-left:9px}
+ `;
+ document.head.append(css);
+ const heading=el('summary','Определить стадию рака шейки матки');
+ host.append(heading,el('p','Первичное стадирование видимой инвазивной опухоли до лечения. IA определяют гистологически. Для узлов учитывается визуализация, данные морфологии имеют приоритет.'));
+ document.querySelector('main h1').after(host);
+ host.open=q.has('stageGuide')||location.hash==='#ccGuide';
+ const size=el('input'),label=el('label','Максимальный размер опухоли, мм');
+ size.type='number';size.min='0.1';size.step='any';size.inputMode='decimal';size.placeholder='Из трёх измерений';
+ label.append(size);host.append(label);
+ const status=el('div',null,'cgResult'),list=el('div'),result=el('div',null,'cgResult'),missing=el('div',null,'cgPending'),draft=el('textarea'),controls={};
+ status.setAttribute('aria-live','polite');
+ const go=button('К заключению ↓',()=>result.scrollIntoView({block:'center'}));
+ host.append(status,go,list);
+ const titles={'3':'Опухоль 15 мм','4':'Сохранная строма','5':'Растяжение свода','6':'Выход в параметрий','7':'Нижняя треть','8':'Мочеточник','9':'Тазовый узел','10':'Парааортальные узлы','12':'Костные очаги',vagina:'Инвазия влагалища',edema:'Отёк',bladder:'Слизистая пузыря'};
+ function compare(parent,ids,key){
+  const area=el('div'),tabs=el('div'),normal=differential.find(c=>c.id==='normal');
+  parent.append(tabs,area);
+  function show(id){
+   const c=id==='normal'?normal:cases.find(v=>v.id==='cc-'+id);
+   if(!c)return;
+   for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.which===id));
+   area.replaceChildren(el('strong',titles[id]||'Норма'),frameViewer(c.panels,{zoom,original:c.original,start:id==='6'?1:0}));
+   if(c===normal){
+    area.append(scheme('normal'),el('p',c.finding));
+    const map=el('details');map.append(el('summary','Открыть анатомическую разметку'));
+    map.ontoggle=()=>{
+     if(!map.open||map.querySelector('iframe'))return;
+     const frame=el('iframe');frame.title='Анатомический атлас · шейка и параметрий';
+     frame.style.cssText='width:100%;height:62vh;border:0';
+     frame.src='female-pelvis-mri.html?profile=cervix&'+(key==='p'?'series=631-contraste_&frame=59&structure=3476':'series=630-contraste_&frame=34&structure=3466');
+     map.append(frame);
+    };
+    area.append(map);
+   }
+   else{
+    appendUterineScheme(area,c);area.append(el('p',c.why),el('p',c.limit,'trap'));
+    const src=uterineSources[c.source];if(src)area.append(link(src.authors+' · рис. '+c.figure+' · '+src.license,src.url));
+   }
+  }
+  for(const id of ['normal',...ids]){
+   const b=button(titles[id]||'Норма',()=>show(id));b.dataset.which=id;tabs.append(b);
+  }
+  show(key==='p'?'6':ids[0]);
+ }
+ for(const [k,name,hint,ids,positive=['Да']] of guideFields){
+  if(k==='p'||k==='n'||k==='m')list.append(el('h3',k==='p'?'Местное распространение':k==='n'?'Регионарные лимфоузлы':'Отдалённое распространение'));
+  const line=el('div',null,'cgLine'),l=el('label',name),s=el('select'),help=el('details');
+  controls[k]=s;
+  for(const [v,title] of [['','Не оценено'],['0','Не выявлено'],...positive.map((t,i)=>[String(i+1),t]),['?','Сомнительно']]){
+   const o=el('option',title);o.value=v;s.append(o);
+  }
+  help.append(el('summary','Как определить?'),el('p',hint));
+  if(!ids.length){
+   const ref=differential.find(c=>c.id===(k==='r'?'rectum':'normal'));
+   help.append(el('p','Отдельного подтверждённого примера в этой подсказке нет.','ec-note'));
+   if(k==='r')help.append(scheme(ref.scheme));
+  }
+  if(ids.length)help.addEventListener('toggle',()=>{if(help.open&&!help.dataset.ready){help.dataset.ready='1';compare(help,ids,k)}});
+  l.append(s);line.append(l,help);list.append(line);
+  s.onchange=refresh;
+ }
+ const copy=button('Копировать',async()=>{try{await navigator.clipboard.writeText(draft.value);feedback.textContent='Скопировано'}catch{draft.focus();draft.select();feedback.textContent='Текст выделен для копирования'}});
+ const feedback=el('div'),reset=button('Новый случай',()=>{
+  size.value='';for(const s of Object.values(controls))s.value='';
+  for(const d of list.querySelectorAll('details'))d.open=false;
+  refresh();heading.scrollIntoView({block:'center'});
+ });
+ draft.rows=12;draft.readOnly=true;draft.setAttribute('aria-label','Описание и заключение');
+ host.append(el('h3','Описание и заключение'),result,missing,draft,copy,reset,feedback,link('Критерии FIGO · ESGO/ESTRO/ESP, таблица 1','https://pmc.ncbi.nlm.nih.gov/articles/PMC10886638/'));
+ function refresh(){
+  const state={mm:size.value},lines=[],todo=[];
+  for(const [k,name] of guideFields){
+   const s=controls[k],v=state[k]=s.value;
+   s.parentElement.parentElement.dataset.state=v==='0'?'no':v==='?'?'maybe':v?'yes':'';
+   if(!v||v==='?')todo.push(name);
+   lines.push(name+' — '+s.options[s.selectedIndex].textContent.toLowerCase()+'.');
+  }
+  const r=cervicalEstimate(state);
+  const output=[r.local,r.why,r.node?'Узловой критерий '+r.node+(state.n==='1'&&r.pending.includes('a')?' · парааортальные узлы требуют оценки':''):'',r.result].filter(Boolean).join('\n');
+  status.textContent=(guideFields.length-r.pending.length)+' из '+guideFields.length+' оценено · '+r.local+'\n'+r.result;
+  result.textContent=output;
+  missing.textContent=todo.length?'Уточнить — '+todo.join(', '):'';
+  draft.value=['Первичное стадирование рака шейки матки.',r.valid?'Максимальный размер '+state.mm+' мм.':'Размер не определён.',...lines,'','Заключение',output].join('\n');
+  feedback.textContent='';
+ }
+ size.oninput=refresh;refresh();
+}
+
 if(typeof document!=='undefined')mount();
