@@ -1,0 +1,318 @@
+knee	Частичный разрыв ПКС	knee-navigator.html#case=cruciate-acl-partial
+knee	частичное повреждение ПКС	knee-navigator.html#case=cruciate-acl-partial
+knee	неполный разрыв передней крестообразной связки	knee-navigator.html#case=cruciate-acl-partial
+knee	разрыв ПКС	knee-navigator.html#case=cruciate-acl-partial
+knee	Полный разрыв ПКС	knee-navigator.html#case=cruciate-acl-complete
+knee	тотальный разрыв ПКС	knee-navigator.html#case=cruciate-acl-complete
+knee	полный разрыв передней крестообразной связки	knee-navigator.html#case=cruciate-acl-complete
+knee	разрыв ПКС	knee-navigator.html#case=cruciate-acl-complete
+knee	Частичный разрыв ЗКС	knee-navigator.html#case=cruciate-pcl-partial
+knee	частичное повреждение ЗКС	knee-navigator.html#case=cruciate-pcl-partial
+knee	неполный разрыв ЗКС	knee-navigator.html#case=cruciate-pcl-partial
+knee	Частичный разрыв МКС	knee-navigator.html#case=collateral-mcl-partial
+knee	повреждение медиальной коллатеральной связки	knee-navigator.html#case=collateral-mcl-partial
+knee	неполный разрыв МКС	knee-navigator.html#case=collateral-mcl-partial
+knee	Задний корень медиального мениска	knee-navigator.html#case=meniscus-posterior-root-three-planes
+knee	разрыв заднего корня медиального мениска	knee-navigator.html#case=meniscus-posterior-root-three-planes
+knee	отрыв заднего корня	knee-navigator.html#case=meniscus-posterior-root-three-planes
+knee	дефект корня мениска	knee-navigator.html#case=meniscus-posterior-root-three-planes
+knee	RAMP	knee-navigator.html#case=meniscus-ramp
+knee	рамп повреждение	knee-navigator.html#case=meniscus-ramp
+knee	менискокапсулярное повреждение	knee-navigator.html#case=meniscus-ramp
+knee	разрыв менискокапсулярного соединения	knee-navigator.html#case=meniscus-ramp
+knee	Ручка лейки	knee-navigator.html#case=meniscus-bucket-handle
+knee	разрыв по типу ручки лейки	knee-navigator.html#case=meniscus-bucket-handle
+knee	смещенный фрагмент мениска	knee-navigator.html#case=meniscus-bucket-handle
+knee	ZIP	knee-navigator.html#case=meniscus-zip-lateral
+knee	zip lesion	knee-navigator.html#case=meniscus-zip-lateral
+knee	зип повреждение	knee-navigator.html#case=meniscus-zip-lateral
+knee	SIFK	knee-navigator.html#case=subchondral-sifk
+knee	недостаточностный перелом мыщелка	knee-navigator.html#case=subchondral-sifk
+knee	субхондральный перелом колена	knee-navigator.html#case=subchondral-sifk
+knee	SIF-ON	knee-navigator.html#case=subchondral-sif-on
+knee	субхондральный перелом с остеонекрозом	knee-navigator.html#case=subchondral-sif-on
+knee	сиф он	knee-navigator.html#case=subchondral-sif-on
+knee	Вывих надколенника	knee-navigator.html#case=motion-6
+knee	латеральный вывих надколенника	knee-navigator.html#case=motion-6
+knee	вывих пателлы	knee-navigator.html#case=motion-6
+knee	Киста Бейкера	knee-navigator.html#case=spaces-0
+knee	подколенная киста	knee-navigator.html#case=spaces-0
+knee	киста подколенной ямки	knee-navigator.html#case=spaces-0
+knee	Синдром циклопа	knee-navigator.html#case=post-node
+knee	циклоп после пластики ПКС	knee-navigator.html#case=post-node
+knee	узел циклоп	knee-navigator.html#case=post-node
+knee	Дефект хряща	cartilage.html#anatomy326
+knee	повреждение хряща	cartilage.html#anatomy326
+knee	измерить дефект хряща	cartilage.html#anatomy326
+knee	хондральный дефект	cartilage.html#anatomy326
+knee	Outerbridge	cartilage.html#compare326
+knee	аутербридж	cartilage.html#compare326
+knee	степень хондромаляции	cartilage.html#compare326
+knee	SIFK описание	knee-sif.html#reports325
+knee	шаблон SIFK	knee-sif.html#reports325
+knee	как описать SIFK	knee-sif.html#reports325
+shoulder	Bankart	shoulder-labrum.html?labrum267=bankart-conventional&mode=mri&frame=0
+shoulder	повреждение Банкарта	shoulder-labrum.html?labrum267=bankart-conventional&mode=mri&frame=0
+shoulder	разрыв передненижней губы	shoulder-labrum.html?labrum267=bankart-conventional&mode=mri&frame=0
+shoulder	SLAP	shoulder-labrum.html?labrum267=slap-curve&mode=mri&frame=0
+shoulder	разрыв верхней губы	shoulder-labrum.html?labrum267=slap-curve&mode=mri&frame=0
+shoulder	слап повреждение	shoulder-labrum.html?labrum267=slap-curve&mode=mri&frame=0
+shoulder	Hill Sachs	shoulder-instability.html?bone=hill&frame=0
+shoulder	Хилл Сакс	shoulder-instability.html?bone=hill&frame=0
+shoulder	дефект Хилла Сакса	shoulder-instability.html?bone=hill&frame=0
+shoulder	Спиногленоидальная вырезка	shoulder-stage8.html?case=distal&frame=0
+shoulder	изолированный отек подостной мышцы	shoulder-stage8.html?case=distal&frame=0
+shoulder	киста спиногленоидальной вырезки	shoulder-stage8.html?case=distal&frame=0
+shoulder	Вырезка лопатки	shoulder-stage8.html?case=proximal&frame=0
+shoulder	киста вырезки лопатки	shoulder-stage8.html?case=proximal&frame=0
+shoulder	отек надостной и подостной мышц	shoulder-stage8.html?case=proximal&frame=0
+shoulder	Остеолиз ключицы	shoulder-stage7.html?case=osteo&frame=0
+shoulder	остеолиз дистального конца ключицы	shoulder-stage7.html?case=osteo&frame=0
+shoulder	остеолиз АКС	shoulder-stage7.html?case=osteo&frame=0
+shoulder	Артроз АКС	shoulder-stage7.html?case=oa&frame=0
+shoulder	остеоартроз АКС	shoulder-stage7.html?case=oa&frame=0
+shoulder	артроз акромиально ключичного сочленения	shoulder-stage7.html?case=oa&frame=0
+shoulder	Адгезивный капсулит	shoulder-stage7.html?case=axillary&frame=0
+shoulder	замороженное плечо	shoulder-stage7.html?case=axillary&frame=0
+shoulder	капсулит плечевого сустава	shoulder-stage7.html?case=axillary&frame=0
+shoulder	Полнослойный разрыв манжеты	cuff.html?cuffCase=full&cuffFrame=0
+shoulder	полнослойный разрыв надостной мышцы	cuff.html?cuffCase=full&cuffFrame=0
+shoulder	сквозной разрыв манжеты	cuff.html?cuffCase=full&cuffFrame=0
+shoulder	Goutallier	cuff.html?cuffCase=goutallier&cuffFrame=0
+shoulder	жировая инфильтрация манжеты	cuff.html?cuffCase=goutallier&cuffFrame=0
+shoulder	гуталье	cuff.html?cuffCase=goutallier&cuffFrame=0
+wrist	Центральная перфорация ТФХК	wrist-clinical.html#central
+wrist	центральный разрыв TFCC	wrist-clinical.html#central
+wrist	Palmer 1A	wrist-clinical.html#central
+wrist	Фовеальный отрыв ТФХК	wrist-clinical.html#fovea
+wrist	разрыв фовеального прикрепления	wrist-clinical.html#fovea
+wrist	глубокий пучок TFCC	wrist-clinical.html#fovea
+wrist	Palmer	wrist-clinical.html#palmer
+wrist	классификация Пальмера	wrist-clinical.html#palmer
+wrist	типы повреждения ТФХК	wrist-clinical.html#palmer
+wrist	Atzei	wrist-clinical.html#atzei
+wrist	классификация Атцей	wrist-clinical.html#atzei
+wrist	атцей	wrist-clinical.html#atzei
+wrist	Нестабильность ДЛЛС	wrist-druj.html#position
+wrist	дистальный лучелоктевой сустав	wrist-druj.html#position
+wrist	подвывих головки локтевой кости	wrist-druj.html#position
+wrist	Карпальный канал	wrist-nerve-atlas.html#carpal-tunnel
+wrist	синдром запястного канала	wrist-nerve-atlas.html#carpal-tunnel
+wrist	компрессия срединного нерва	wrist-nerve-atlas.html#carpal-tunnel
+wrist	Канал Гийона	wrist-nerve-atlas.html#guyon-normal
+wrist	локтевой нерв на запястье	wrist-nerve-atlas.html#guyon-normal
+wrist	нерв в канале Гийона	wrist-nerve-atlas.html#guyon-normal
+wrist	Болезнь де Кервена	wrist-tendon-atlas.html#de-quervain
+wrist	теносиновит первого канала	wrist-tendon-atlas.html#de-quervain
+wrist	де кервен	wrist-tendon-atlas.html#de-quervain
+brain	Глиома	brain-tumors.html
+brain	глиальные опухоли	brain-tumors.html
+brain	опухоль головного мозга	brain-tumors.html
+brain	Метастазы	brain-metastases-module.html
+brain	метастазы в головной мозг	brain-metastases-module.html
+brain	мтс головного мозга	brain-metastases-module.html
+brain	Перифокальный отёк при метастазе	brain-metastases.html?case306=met-1-10
+brain	отек	brain-metastases.html?case306=met-1-10
+brain	отек белого вещества	brain-metastases.html?case306=met-1-10
+brain	перифокальный отек	brain-metastases.html?case306=met-1-10
+brain	Интерстициальный отёк	csf-disorders.html?case306=edema1
+brain	отек	csf-disorders.html?case306=edema1
+brain	перивентрикулярный отек	csf-disorders.html?case306=edema1
+brain	трансэпендимальный отек	csf-disorders.html?case306=edema1
+brain	Нормотензивная гидроцефалия	csf-disorders.html?case306=nph
+brain	НТГ	csf-disorders.html?case306=nph
+brain	DESH	csf-disorders.html?case306=nph
+brain	Киари	chiari.html?case306=chiari-1
+brain	опущение миндалин мозжечка	chiari.html?case306=chiari-1
+brain	мальформация Арнольда Киари	chiari.html?case306=chiari-1
+brain	Fazekas	small-vessel.html?case306=dwmh2
+brain	лейкоареоз	small-vessel.html?case306=dwmh2
+brain	фазекас 2	small-vessel.html?case306=dwmh2
+brain	Рассеянный склероз	demyelination.html?case306=ms-pv
+brain	РС	demyelination.html?case306=ms-pv
+brain	перивентрикулярные очаги демиелинизации	demyelination.html?case306=ms-pv
+brain	Дуральная АВ фистула	dural-av-fistula.html
+brain	ДАВФ	dural-av-fistula.html
+brain	дуральная артериовенозная фистула	dural-av-fistula.html
+brain	Псевдопрогрессирование	glioma-followup.html?case306=pseudo&panel306=2
+brain	глиома после лечения	glioma-followup.html?case306=pseudo&panel306=2
+brain	прогрессирование или лучевые изменения	glioma-followup.html?case306=pseudo&panel306=2
+orbits	Неврит зрительного нерва	optic-pathway.html?topic=optic-neuritis&frame=2
+orbits	ретробульбарный неврит	optic-pathway.html?topic=optic-neuritis&frame=2
+orbits	оптический неврит	optic-pathway.html?topic=optic-neuritis&frame=2
+orbits	Периневрит	optic-pathway.html?topic=perineuritis
+orbits	периневрит зрительного нерва	optic-pathway.html?topic=perineuritis
+orbits	усиление оболочек зрительного нерва	optic-pathway.html?topic=perineuritis
+orbits	Эндокринная офтальмопатия	orbit-muscles.html?topic=ted
+orbits	тиреоидная орбитопатия	orbit-muscles.html?topic=ted
+orbits	утолщение глазодвигательных мышц	orbit-muscles.html?topic=ted
+orbits	Орбитальный миозит	orbit-muscles.html?topic=myositis
+orbits	миозит прямой мышцы	orbit-muscles.html?topic=myositis
+orbits	миозит орбиты	orbit-muscles.html?topic=myositis
+orbits	Менингиома оболочки зрительного нерва	orbit-tumors.html?topic=sheath-meningioma
+orbits	менингиома зрительного нерва	orbit-tumors.html?topic=sheath-meningioma
+orbits	ONSM	orbit-tumors.html?topic=sheath-meningioma
+orbits	Каротидно кавернозное соустье	orbit-vascular.html?topic=ccf
+orbits	ККС	orbit-vascular.html?topic=ccf
+orbits	расширение верхней глазной вены	orbit-vascular.html?topic=ccf
+orbits	Флегмона орбиты	orbit-inflammation.html?topic=cellulitis
+orbits	орбитальный целлюлит	orbit-inflammation.html?topic=cellulitis
+orbits	воспаление клетчатки орбиты	orbit-inflammation.html?topic=cellulitis
+orbits	Дакриоаденит	orbit-lacrimal.html?topic=dacryoadenitis
+orbits	воспаление слезной железы	orbit-lacrimal.html?topic=dacryoadenitis
+orbits	увеличение слезной железы	orbit-lacrimal.html?topic=dacryoadenitis
+male-pelvis	PI-RADS	prostate-cancer.html#assessment
+male-pelvis	РПЖ	prostate-cancer.html#assessment
+male-pelvis	рак простаты	prostate-cancer.html#assessment
+male-pelvis	рак предстательной железы	prostate-cancer.html#assessment
+male-pelvis	Плотность ПСА	prostate-cancer.html#primaryVolume
+male-pelvis	PSAD	prostate-cancer.html#primaryVolume
+male-pelvis	объем простаты	prostate-cancer.html#primaryVolume
+male-pelvis	плотность PSA	prostate-cancer.html#primaryVolume
+male-pelvis	Стадирование РПЖ	prostate-cancer.html?tab252=report#primaryStaging
+male-pelvis	экстрапростатическое распространение	prostate-cancer.html?tab252=report#primaryStaging
+male-pelvis	инвазия семенных пузырьков	prostate-cancer.html?tab252=report#primaryStaging
+male-pelvis	PI-RR	prostate-recurrence.html#assessment
+male-pelvis	рецидив рака простаты	prostate-recurrence.html#assessment
+male-pelvis	рецидив РПЖ	prostate-recurrence.html#assessment
+male-pelvis	Простата на фоне гормонотерапии	prostate-adt.html?case338=adt-response&frame=3#real338
+male-pelvis	РПЖ после ГТ	prostate-adt.html?case338=adt-response&frame=3#real338
+male-pelvis	андрогенная депривация	prostate-adt.html?case338=adt-response&frame=3#real338
+pelvis	Стадирование РПК	rectal-cancer.html?tab252=staging#staging
+pelvis	рак прямой кишки	rectal-cancer.html?tab252=staging#staging
+pelvis	мезоректальная фасция	rectal-cancer.html?tab252=staging#staging
+pelvis	MRF	rectal-cancer.html?tab252=staging#staging
+pelvis	mrT3b	rectal-cancer.html?case252=t3b-depth&tab252=cases&frame=0#cases
+pelvis	mr T3b	rectal-cancer.html?case252=t3b-depth&tab252=cases&frame=0#cases
+pelvis	РПК T3b	rectal-cancer.html?case252=t3b-depth&tab252=cases&frame=0#cases
+pelvis	прямая кишка T3b	rectal-cancer.html?case252=t3b-depth&tab252=cases&frame=0#cases
+pelvis	EMVI	rectal-cancer.html?tab252=nodes#emviTool
+pelvis	венозная инвазия РПК	rectal-cancer.html?tab252=nodes#emviTool
+pelvis	mrEMVI	rectal-cancer.html?tab252=nodes#emviTool
+pelvis	Лимфоузлы РПК	rectal-cancer.html?tab252=nodes#nodeTool
+pelvis	мезоректальные лимфоузлы	rectal-cancer.html?tab252=nodes#nodeTool
+pelvis	узлы мезоректума	rectal-cancer.html?tab252=nodes#nodeTool
+pelvis	Рестадирование РПК	rectal-post-treatment.html#classifications
+pelvis	mrTRG	rectal-post-treatment.html#classifications
+pelvis	РПК после ХЛТ	rectal-post-treatment.html#classifications
+pelvis	VI-RADS	virads.html#u9rules
+pelvis	рак мочевого пузыря	virads.html#u9rules
+pelvis	вирадс	virads.html#u9rules
+pelvis	Межсфинктерный свищ	perianal-cases.html?case252=aly-1&frame=0#cases
+pelvis	интерсфинктерный свищ	perianal-cases.html?case252=aly-1&frame=0#cases
+pelvis	свищ Parks	perianal-cases.html?case252=aly-1&frame=0#cases
+female-pelvis	Рак шейки матки	cervical-cancer.html?stageGuide=1#ccGuide
+female-pelvis	РШМ	cervical-cancer.html?stageGuide=1#ccGuide
+female-pelvis	FIGO шейка матки	cervical-cancer.html?stageGuide=1#ccGuide
+female-pelvis	Рак эндометрия	endometrial-cancer.html#ec-stages
+female-pelvis	FIGO 2023	endometrial-cancer.html#ec-stages
+female-pelvis	рак тела матки	endometrial-cancer.html#ec-stages
+female-pelvis	Инвазия миометрия	endometrial-cancer.html#ec8-assessment
+female-pelvis	глубина инвазии миометрия	endometrial-cancer.html#ec8-assessment
+female-pelvis	измерить инвазию миометрия	endometrial-cancer.html#ec8-assessment
+female-pelvis	Миома	fibroids.html#myomaGuide
+female-pelvis	тип миомы FIGO	fibroids.html#myomaGuide
+female-pelvis	лейомиома матки	fibroids.html#myomaGuide
+female-pelvis	O-RADS MRI	orads-mri.html#score
+female-pelvis	образование придатков	orads-mri.html#score
+female-pelvis	опухоль яичника	orads-mri.html#score
+female-pelvis	Аденомиоз	adenomyosis.html?caseAdeno=diffuse
+female-pelvis	диффузный аденомиоз	adenomyosis.html?caseAdeno=diffuse
+female-pelvis	утолщение переходной зоны матки	adenomyosis.html?caseAdeno=diffuse
+female-pelvis	Эндометриома	orads-mri.html?ovcase=endo&frame=2#real
+female-pelvis	эндометриоидная киста	orads-mri.html?ovcase=endo&frame=2#real
+female-pelvis	эндометриома яичника	orads-mri.html?ovcase=endo&frame=2#real
+female-pelvis	Глубокий эндометриоз	endometriosis.html?endocase=esur-rectum&tab=cases
+female-pelvis	эндометриоз кишки	endometriosis.html?endocase=esur-rectum&tab=cases
+female-pelvis	инфильтративный эндометриоз	endometriosis.html?endocase=esur-rectum&tab=cases
+breast	Стадирование РМЖ	breast-staging.html#breastT
+breast	рак молочной железы	breast-staging.html#breastT
+breast	РМЖ	breast-staging.html#breastT
+breast	TNM МЖ	breast-staging.html#breastT
+breast	Кинетика	breast-mri.html#lexicon
+breast	кривая накопления контраста	breast-mri.html#lexicon
+breast	кинетика усиления	breast-mri.html#lexicon
+breast	Циферблат	breast-mri.html#breastClock
+breast	локализация по часам	breast-mri.html#breastClock
+breast	условный циферблат	breast-mri.html#breastClock
+breast	BI-RADS	breast-mri.html#birads
+breast	бирадс	breast-mri.html#birads
+breast	категории BI-RADS	breast-mri.html#birads
+breast	Лимфоузлы МЖ	breast-staging.html#nodes
+breast	подмышечные лимфоузлы	breast-staging.html#nodes
+breast	аксильные лимфоузлы	breast-staging.html#nodes
+breast	Размер опухоли МЖ	breast-staging.html#extent
+breast	размах поражения	breast-staging.html#extent
+breast	измерение опухоли молочной железы	breast-staging.html#extent
+breast	BI-RADS 0	breast-mri.html?birads=0#birads
+breast	BIRADS0	breast-mri.html?birads=0#birads
+breast	би радс 0	breast-mri.html?birads=0#birads
+breast	BI-RADS 1	breast-mri.html?birads=1#birads
+breast	BIRADS1	breast-mri.html?birads=1#birads
+breast	би радс 1	breast-mri.html?birads=1#birads
+breast	BI-RADS 2	breast-mri.html?birads=2#birads
+breast	BIRADS2	breast-mri.html?birads=2#birads
+breast	би радс 2	breast-mri.html?birads=2#birads
+breast	BI-RADS 3	breast-mri.html?birads=3#birads
+breast	BIRADS3	breast-mri.html?birads=3#birads
+breast	би радс 3	breast-mri.html?birads=3#birads
+breast	BI-RADS 4	breast-mri.html?birads=4#birads
+breast	BIRADS4	breast-mri.html?birads=4#birads
+breast	би радс 4	breast-mri.html?birads=4#birads
+breast	BI-RADS 4A	breast-mri.html?birads=4A#birads
+breast	BIRADS4A	breast-mri.html?birads=4A#birads
+breast	би радс 4A	breast-mri.html?birads=4A#birads
+breast	BI-RADS 4B	breast-mri.html?birads=4B#birads
+breast	BIRADS4B	breast-mri.html?birads=4B#birads
+breast	би радс 4B	breast-mri.html?birads=4B#birads
+breast	BI-RADS 4C	breast-mri.html?birads=4C#birads
+breast	BIRADS4C	breast-mri.html?birads=4C#birads
+breast	би радс 4C	breast-mri.html?birads=4C#birads
+breast	BI-RADS 5	breast-mri.html?birads=5#birads
+breast	BIRADS5	breast-mri.html?birads=5#birads
+breast	би радс 5	breast-mri.html?birads=5#birads
+breast	BI-RADS 6	breast-mri.html?birads=6#birads
+breast	BIRADS6	breast-mri.html?birads=6#birads
+breast	би радс 6	breast-mri.html?birads=6#birads
+female-pelvis	O-RADS 2	orads-mri.html?cat252=2#ov-guide
+female-pelvis	ORADS2	orads-mri.html?cat252=2#ov-guide
+female-pelvis	о радс 2	orads-mri.html?cat252=2#ov-guide
+female-pelvis	O-RADS 3	orads-mri.html?cat252=3#ov-guide
+female-pelvis	ORADS3	orads-mri.html?cat252=3#ov-guide
+female-pelvis	о радс 3	orads-mri.html?cat252=3#ov-guide
+female-pelvis	O-RADS 4	orads-mri.html?cat252=4#ov-guide
+female-pelvis	ORADS4	orads-mri.html?cat252=4#ov-guide
+female-pelvis	о радс 4	orads-mri.html?cat252=4#ov-guide
+female-pelvis	O-RADS 5	orads-mri.html?cat252=5#ov-guide
+female-pelvis	ORADS5	orads-mri.html?cat252=5#ov-guide
+female-pelvis	о радс 5	orads-mri.html?cat252=5#ov-guide
+male-pelvis	PI-RR 1	prostate-recurrence.html?case338=rp-low-1&frame=0#real338
+male-pelvis	PIRR1	prostate-recurrence.html?case338=rp-low-1&frame=0#real338
+male-pelvis	пи рр 1	prostate-recurrence.html?case338=rp-low-1&frame=0#real338
+male-pelvis	PI-RR 2	prostate-recurrence.html?case338=rp-low-2&frame=0#real338
+male-pelvis	PIRR2	prostate-recurrence.html?case338=rp-low-2&frame=0#real338
+male-pelvis	пи рр 2	prostate-recurrence.html?case338=rp-low-2&frame=0#real338
+male-pelvis	PI-RR 3	prostate-recurrence.html?case338=rp-low-3&frame=0#real338
+male-pelvis	PIRR3	prostate-recurrence.html?case338=rp-low-3&frame=0#real338
+male-pelvis	пи рр 3	prostate-recurrence.html?case338=rp-low-3&frame=0#real338
+male-pelvis	PI-RR 4	prostate-recurrence.html?case338=pirr-6&frame=4#real338
+male-pelvis	PIRR4	prostate-recurrence.html?case338=pirr-6&frame=4#real338
+male-pelvis	пи рр 4	prostate-recurrence.html?case338=pirr-6&frame=4#real338
+male-pelvis	PI-RR 5	prostate-recurrence.html?case338=pirr-5&frame=5#real338
+male-pelvis	PIRR5	prostate-recurrence.html?case338=pirr-5&frame=5#real338
+male-pelvis	пи рр 5	prostate-recurrence.html?case338=pirr-5&frame=5#real338
+pelvis	VI-RADS 1	virads.html?urinaryCase=vi1&frame=0#examples
+pelvis	VIRADS1	virads.html?urinaryCase=vi1&frame=0#examples
+pelvis	ви радс 1	virads.html?urinaryCase=vi1&frame=0#examples
+pelvis	VI-RADS 2	virads.html?urinaryCase=vi2&frame=0#examples
+pelvis	VIRADS2	virads.html?urinaryCase=vi2&frame=0#examples
+pelvis	ви радс 2	virads.html?urinaryCase=vi2&frame=0#examples
+pelvis	VI-RADS 3	virads.html?urinaryCase=vi3&frame=0#examples
+pelvis	VIRADS3	virads.html?urinaryCase=vi3&frame=0#examples
+pelvis	ви радс 3	virads.html?urinaryCase=vi3&frame=0#examples
+pelvis	VI-RADS 4	virads.html?urinaryCase=vi4&frame=0#examples
+pelvis	VIRADS4	virads.html?urinaryCase=vi4&frame=0#examples
+pelvis	ви радс 4	virads.html?urinaryCase=vi4&frame=0#examples
+pelvis	VI-RADS 5	virads.html?urinaryCase=vi5&frame=0#examples
+pelvis	VIRADS5	virads.html?urinaryCase=vi5&frame=0#examples
+pelvis	ви радс 5	virads.html?urinaryCase=vi5&frame=0#examples

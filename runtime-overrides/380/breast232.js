@@ -130,6 +130,11 @@ function openReferenceTab() {
   return;
  }
  if (tabs.some(button => button.dataset.tab === id)) tab(id);
+ if(id==='birads'){
+  const score=new URLSearchParams(location.search).get('birads');
+  const row=data.categories.find(c=>c[0]===score);
+  if(row)selectCategory(row);
+ }
 }
 tab('patterns');
 openReferenceTab();

@@ -1,5 +1,5 @@
 import {searchEntries} from './search252-data.js';
-import {prepare, search, normalize, isBonePage} from './search252-core.js';
+import {prepare, search, normalize, directCases, isBonePage} from './search252-core.js';
 import {getItems, resumeURL, favoriteButton, clearRecent, storageAvailable} from './personal252.js';
 
 const entries = prepare(searchEntries);
@@ -50,14 +50,14 @@ function searchCard(entry, query) {
   card.className = 'searchCard252';
   const link = document.createElement('a');
   link.href = destination(view==='all'?entry.url:resumeURL(entry));
-  link.dataset.searchEntry = entry.id;
+  if(entry.id)link.dataset.searchEntry = entry.id;
   const title = document.createElement('h3');
   title.textContent = entry.title;
   const type = document.createElement('p');
   type.className = 'searchMeta252';
   type.textContent = entry.kind + (entry.area ? ' · ' + entry.area : '');
   link.append(title, type);
-  if (query) {
+  if (query && entry.text) {
     const snippet = document.createElement('p');
     snippet.className = 'searchSnippet252';
     const text = entry.text || '';
@@ -68,14 +68,23 @@ function searchCard(entry, query) {
       + (text.length > offset + 190 ? ' …' : '');
     link.append(snippet);
   }
-  card.append(link, favoriteButton(entry));
+  card.append(link);
+  if(entry.id)card.append(favoriteButton(entry));
   return card;
 }
 
 function render() {
   const query = input.value.trim();
   const personal = view === 'all' ? null : getItems(view).map(entry => byId.get(entry.id)).filter(Boolean);
-  const found = query ? search(personal || entries, query, kind.value, area.value) : personal || [];
+  let found = query ? search(personal || entries, query, kind.value, area.value) : personal || [];
+  if(query&&!personal&&kind.value==='all'&&!area.value){
+    const hits=directCases(query);
+    if(hits.length){
+      const byUrl=new Map(found.map(e=>[e.url,e]));
+      const seen=new Set(hits.map(e=>e.url));
+      found=[...hits.map(e=>byUrl.get(e.url)||{...e,area:'',text:''}),...found.filter(e=>!seen.has(e.url))];
+    }
+  }
   const showResults = Boolean(query) || view !== 'all';
   root.hidden = !showResults;
   const technical = byElementId('technical253');
