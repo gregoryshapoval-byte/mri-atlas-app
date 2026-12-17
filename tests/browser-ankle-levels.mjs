@@ -123,8 +123,14 @@ try {
   await page.locator('.areaMatches a[href*="lateral-complete"]').click();
   await page.waitForSelector('#case274-lateral-complete');
   await page.locator('#clinicalKeys').getByText('Шаблон').click();
-  await page.locator('#clinicalDraft button').first().click();
-  await page.waitForFunction(()=>document.querySelector('#clinicalDraft [role=status]').textContent);
+  const form=page.locator('dialog.f18[open]');
+  assert.match(await form.locator('textarea').first().inputValue(),/Связка и прикрепление/);
+  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>window.copied=text}}));
+  await form.locator('.fCopy button').first().click();
+  await page.waitForFunction(()=>document.querySelector('dialog.f18[open] [role=status]').textContent.includes('Скопировано'));
+  assert.equal(await page.evaluate(()=>window.copied),await form.locator('textarea').first().inputValue());
+  await form.locator('.fTop button').click();
+  assert.equal(await page.locator('#ankle-case').inputValue(),'lateral-complete');
  }
  assert.deepEqual(errors,[]);
 } finally {await browser.close()}

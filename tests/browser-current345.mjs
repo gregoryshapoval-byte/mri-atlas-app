@@ -343,7 +343,7 @@ try{
   assert.equal(await zabramski.inputValue(),'IV');
 
   await page.goto(origin+'/assets/region.html?area=elbow');
-  await page.locator('a[href="elbow-clinical.html"]').click();
+  await page.locator('a.sectionCard[href="elbow-clinical.html"]').click();
   const elbowGroup = page.getByLabel('Раздел',{exact:true});
   const elbowCase = page.getByLabel('Пример',{exact:true});
   assert.equal(await elbowGroup.inputValue(),'elbow-lateral');

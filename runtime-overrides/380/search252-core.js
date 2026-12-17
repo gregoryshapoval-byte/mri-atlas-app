@@ -138,8 +138,11 @@ export function search(entries, query, kind = 'all', area = '') {
     const exactAlias = entry.nAliases.includes(normalized);
     const matches = terms.map(term => wordScore(entry, term));
     if (!exactAlias && matches.includes(0)) return [];
+    // In these reviewed modules the curated alias leads to the comparison or
+    // classification. Keep older single examples in the same results below it.
+    const aliasWeight=/^(wrist-clinical|wrist-interosseous|perianal-mri)\.html[?#]/.test(entry.url)?600:400;
     const score = matches.reduce((total, match) => total + match, 0)
-      + (entry.nTitle === normalized ? 500 : 0) + (exactAlias ? 400 : 0) + (entry.kind === 'Паттерн' ? 2 : 0);
+      + (entry.nTitle === normalized ? 500 : 0) + (exactAlias ? aliasWeight : 0) + (entry.kind === 'Паттерн' ? 2 : 0);
     return [{...entry, score}];
   }).sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, 'ru'));
   // Keep both legacy IDs for saved items. Only collapse identical destinations after ranking.
@@ -294,7 +297,8 @@ const shortcuts18 = [
   ["male-pelvis", "prostate-cancer.html#assessment", "PI-RADS", "РПЖ", "рак простаты", "рак предстательной железы"],
   ["male-pelvis", "prostate-cancer.html#primaryVolume", "Плотность ПСА", "PSAD", "объем простаты", "плотность PSA"],
   ["male-pelvis", "prostate-cancer.html?tab252=report#primaryStaging", "Стадирование РПЖ", "экстрапростатическое распространение", "инвазия семенных пузырьков"],
-  ["male-pelvis", "prostate-recurrence.html#assessment", "PI-RR", "рецидив рака простаты", "рецидив РПЖ"],
+  ["male-pelvis", "prostate-recurrence.html", "PI-RR"],
+  ["male-pelvis", "prostate-recurrence.html#assessment", "Критерии PI-RR", "PI-RR", "рецидив рака простаты", "рецидив РПЖ"],
   ["male-pelvis", "prostate-adt.html?case338=adt-response&frame=3#real338", "Простата на фоне гормонотерапии", "РПЖ после ГТ", "андрогенная депривация"],
   ["pelvis", "rectal-cancer.html?tab252=staging#staging", "Стадирование РПК", "рак прямой кишки", "мезоректальная фасция", "MRF"],
   ["pelvis", "rectal-cancer.html?case252=t3b-depth&tab252=cases&frame=0#cases", "mrT3b", "mr T3b", "РПК T3b", "прямая кишка T3b"],

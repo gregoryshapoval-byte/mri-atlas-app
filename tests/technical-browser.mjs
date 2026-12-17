@@ -7,8 +7,8 @@ export async function technicalBrowser(page, base) {
   const first=page.locator('.searchCard252 a').first();
   await page.goto(home);
   for (const [q,scope,target] of [
-    ['тарзальный канал','Голеностоп и стопа','foot-nerves.html#topic271-tarsal'],
-    ['нерв Бакстера','Голеностоп и стопа','foot-nerves.html#topic271-baxter'],
+    ['тарзальный канал','Голеностоп и стопа','ankle-impingement.html?case274=tibial#shot-4'],
+    ['нерв Бакстера','Голеностоп и стопа','ankle-impingement.html?case274=baxter#shot-3'],
     ['передний тарзальный канал','Голеностоп и стопа','foot-nerves.html#topic271-deep-fibular'],
     ['мералгия','Тазобедренный сустав','hip-nerves.html#topic271-meralgia'],
     ['кубитальный канал','Локтевой сустав','elbow-nerves.html#topic271-cubital'],
@@ -32,6 +32,7 @@ export async function technicalBrowser(page, base) {
         const el=document.querySelector(selector.startsWith('#topic271-') ? selector+' h3' : selector);
         return el && el.getBoundingClientRect().top<innerHeight && el.getBoundingClientRect().bottom>0;
       },hash,{timeout:6000});
+      if(hash.startsWith('#shot-')) await page.locator(hash+' img').first().evaluate(im=>im.decode());
       if(hash==='#clinicalPair'){
         assert.match(await page.locator('#clinicalPair option:checked').first().textContent(),/Бейкера/);
         await page.locator('#clinicalPair img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));

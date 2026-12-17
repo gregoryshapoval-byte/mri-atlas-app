@@ -472,7 +472,7 @@ function init() {
     const form=ankleForm(page,id);
     if(form){
       const blank=blankForm(form);
-      actions.append(copyText('Пустой шаблон',blank.description+'\nЗаключение. '+blank.conclusion));
+      actions.append(copyText('Пустой шаблон',blank.description.replaceAll('[…]','___')+'\nЗаключение. '+blank.conclusion));
     }
     description.append(actions);
     if(form){
@@ -532,6 +532,8 @@ function init() {
           jump.textContent=current<track.length?'Пример':'Норма';
           frames[current].querySelector('.jointCaption').append(jump);
         }
+        const image=frames[current].querySelector('img');
+        if(image)image.loading='eager';
         offer(current);
         const frameLink=frames[current].querySelector('a[aria-label^="Срез нормы"]');
         if(frameLink){
