@@ -65,3 +65,20 @@ for(const [title,body]of data.reports){const card=document.createElement('articl
 {const sector=new URLSearchParams(location.search).get('sector');if(sector&&sectorData.sectors.some(s=>s.id===sector)){activate(el('tab-zones'));sectorSelection(sector);}}
 
 {const tool=new URLSearchParams(location.search).get('tool');const target=tool==='quality'?['scanning','primaryQuality']:tool==='volume'?['report','primaryVolume']:null;if(target){activate(el('tab-'+target[0]));el(target[1]).open=true;requestAnimationFrame(()=>el(target[1]).scrollIntoView({block:'start'}));}}
+
+if(location.hash==='#assessment'){
+ const selectedZone=new URLSearchParams(location.search).get('scoreZone');
+ activate(el('tab-lesions'));
+ if(selectedZone==='PZ'||selectedZone==='TZ'){
+  el('calcZone').value=selectedZone;
+  score(selectedZone);calculate();
+ }
+ const panel=el('assessment');
+ panel.open=true;
+ const hint=document.createElement('p');
+ hint.className='hint';hint.textContent='Указаны стартовые баллы. Выберите значения для своего очага.';
+ panel.querySelector('summary').after(hint);
+ const reveal=()=>{if(panel.open&&location.hash==='#assessment')panel.scrollIntoView({block:'start'})};
+ requestAnimationFrame(reveal);
+ if(document.readyState!=='complete')window.addEventListener('load',()=>requestAnimationFrame(reveal),{once:true});
+}

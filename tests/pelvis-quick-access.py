@@ -26,17 +26,18 @@ with h['serve']() as url,h['sync_playwright']() as pw:
    assert p.locator('.qSheet').evaluate('d=>d.scrollWidth<=d.clientWidth')
    close()
   if area=="male-pelvis":
-   for slot,selector in [(5,"#primaryVolume[open]"),(9,"#followup"),(11,".viewerTop"),(2,"#results article")]:
+   for slot,selector in [(0,"#assessment[open]"),(1,"#assessment[open]"),(2,"#assessment[open]"),(5,"#primaryVolume[open]"),(9,"#results article"),(11,".viewerTop"),(6,"#staging:not([hidden])"),(8,"#classifications:not([hidden])"),(10,"#u9rules")]:
     tiles.nth(slot).click()
     p.locator(".qSheet .qTool").click()
     p.wait_for_selector(selector,state="attached")
-    if slot==2:assert "ADC" in p.inner_text(".pconsole-active")
+    if slot in (0,1):assert p.input_value('#calcZone')==('PZ' if slot==0 else 'TZ')
+    if slot==9:assert "Сфинктеры" in p.inner_text(".pconsole-active")
     if slot==11:assert "nodes=all" in p.url
     p.go_back()
     p.wait_for_selector(".qSheet[open] .qTool")
     close()
   tiles.first.click()
-  if area=='female-pelvis':p.locator('.qTopics button').nth(1).click()
+  p.locator('.qTopics button').nth(1).click()
   link=p.locator('.qSheet .qRow a').last
   link.scroll_into_view_if_needed()
   p.wait_for_timeout(240)
@@ -55,28 +56,20 @@ with h['serve']() as url,h['sync_playwright']() as pw:
     p.locator('.qSheet .qBody button').last.click()
     close()
    tiles.nth(i%12).click()
-   if area=='female-pelvis':
-    topics=p.locator('.qTopics button')
-    assert topics.count()>=3
-    for j in range(topics.count()):
-     topics.nth(j).click()
-     if j==0 and i!=8:p.wait_for_selector('.qSheet .qRow.qNormal')
-     entries=p.locator('.qSheet .qRow a').evaluate_all("""async links=>Promise.all(links.map(async a=>{
-      const img=a.querySelector('img');await img.decode();return [a.href,img.src]}))""")
-     assert entries or p.locator('.qSheet .qTool').count()
-     for href,src in entries:
-      assert paths.setdefault(href,src)==src
-     p.locator('.qSheet [aria-label="Назад"]').click()
-    close()
-    continue
-   assert p.locator('.qSheet .qRow').first.evaluate('e=>e.classList.contains("qNormal")')==(area!='female-pelvis' or i!=8),(area,i)
-   entries=p.locator('.qSheet .qRow a').evaluate_all("""async links=>Promise.all(links.map(async a=>{
-    const img=a.querySelector('img');await img.decode();return [a.href,img.src]}))""")
-   for href,src in entries:
-    assert paths.setdefault(href,src)==src
+   topics=p.locator('.qTopics button')
+   assert topics.count()>=3
+   for j in range(topics.count()):
+    topics.nth(j).click()
+    if j==0 and (area=='male-pelvis' or i!=8):p.wait_for_selector('.qSheet .qRow.qNormal')
+    entries=p.locator('.qSheet .qRow a').evaluate_all("""async links=>Promise.all(links.map(async a=>{
+     const img=a.querySelector('img');await img.decode();return [a.href,img.src]}))""")
+    assert entries or p.locator('.qSheet .qTool').count()
+    for href,src in entries:
+     assert paths.setdefault(href,src)==src
+    p.locator('.qSheet [aria-label="Назад"]').click()
    close()
   tiles.first.click()
-  if area=='female-pelvis':p.locator('.qTopics button').nth(1).click()
+  p.locator('.qTopics button').nth(1).click()
   pinned=p.locator('.qRow a').last.get_attribute('href')
   p.locator('.qRow button').last.click()
   p.locator('.qSheet .qBody button').first.click()

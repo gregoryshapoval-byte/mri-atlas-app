@@ -1,8 +1,15 @@
 import {mountQuickAccess} from './quick-access.js';
 // Canonical clinical routes. Keep the pelvis of origin on shared pages.
 const cases=[
- ['PI-RADS · периферическая зона','prostate-cancer.html?case338=esur-pz3&frame=0#real338','пи радс pirads простата первичное исследование pz периферическая зона',1],
- ['PI-RADS · переходная зона','prostate-cancer.html?case338=TZ-3&frame=0#real338','пи радс pirads простата tz переходная зона',1],
+ ['PI-RADS · оценить очаг','prostate-cancer.html#assessment','пи радс pirads простата калькулятор',1],
+ ['Плотность ПСА','prostate-cancer.html#primaryVolume','пса псад psad объем простаты плотность калькулятор',1],
+ ['PI-RR · оценить рецидив','prostate-recurrence.html#assessment','pi rr pirr рецидив простаты после лечения',1],
+ ['VI-RADS · оценить инвазию','virads.html#u9rules','вирадс virads мышечный слой',1],
+ ['Прямая кишка · оценить глубину инвазии','rectal-cancer.html?tab252=staging#staging','рпк рак прямой кишки стадирование mrt mrf crm фасция',1],
+ ['Оценить EMVI и лимфоузлы','rectal-cancer.html?tab252=nodes#nodes','emvi mremvi рпк венозная инвазия',1],
+ ['Ход свища относительно сфинктеров','male-pelvis-navigator.html?finding=fistula','перианальный свищ сфинктеры parks паркс',1],
+ ['PI-RADS · периферическая зона','prostate-cancer.html?scoreZone=PZ#assessment','пи радс pirads простата первичное исследование pz периферическая зона',1],
+ ['PI-RADS · переходная зона','prostate-cancer.html?scoreZone=TZ#assessment','пи радс pirads простата tz переходная зона',1],
  ['Ограничение диффузии · простата','male-pelvis-navigator.html?finding=restriction','низкий adc высокий dwi ограничение диффузии простата',1],
  ['После простатэктомии · PI-RR','prostate-recurrence.html?case338=pirr-6&frame=4#real338','ложе простаты после операции рпэ рецидив анастомоз pi rr',1],
  ['После облучения простаты · PI-RR','prostate-recurrence.html?case338=pirr-3&frame=4#real338','после лучевой терапии лт рецидив простаты',1],
@@ -166,6 +173,26 @@ function maleFindings(){
   "u-fistula-abscess":shot("Пенильный и промежностный абсцесс","SAG T2","male-urethra.html?pelvisOrigin=male&urinaryCase=fistula-abscess&frame=0#examples","urinary-stage9/abscess-b.jpg"),
   "u-anastomosis":shot("Рубцовое сужение после РПЭ","SAG T2","male-urethra.html?pelvisOrigin=male&urinaryCase=anastomosis&frame=0#examples","urinary-stage9/vua-a.jpg")
  };
+ const captions={
+  'p-TZ-2':['Преимущественно инкапсулированный узел','PI-RADS 2'],
+  'p-TZ-3':['Неоднородная ткань с нечёткими границами','PI-RADS 3'],
+  'p-TZ-4':['Линзовидный очаг','PI-RADS 4'],
+  'p-TZ-5':['Обширный неинкапсулированный очаг','PI-RADS 5'],
+  'p-PZ-1':['Нет фокальных изменений на диффузии','PI-RADS 1'],
+  'p-esur-pz2':['Клиновидное изменение без раннего усиления','PI-RADS 2'],
+  'p-esur-pz3':['Фокус на DWI без раннего усиления','PI-RADS 3'],
+  'p-esur-pz4':['Ограничение диффузии и очаговое усиление','PI-RADS 4'],
+  'p-PZ-5':['Протяжённое ограничение диффузии','PI-RADS 5'],
+  'r-intramural-t2':['Инвазия мышечной оболочки','T2'],
+  'r-t4a-peritoneum':['Инвазия брюшины','T4a'],
+  'r-t4b-vesicles':['Инвазия семенных пузырьков','T4b']
+ };
+ for(const [id,[title,badge]] of Object.entries(captions))Object.assign(examples[id],{title,badge});
+ for(let i=1;i<=5;i++){
+  const row=examples['b-vi'+i];
+  row.title=row.title.split(' · ')[1];row.title=row.title[0].toUpperCase()+row.title.slice(1);
+  row.badge='VI-RADS '+i;
+ }
  return [
   {key:"pz",title:"ПЗ простаты",head:"Периферическая зона простаты",icon:["#7be1d4","M3 12a9 8 0 1 0 18 0a9 8 0 1 0-18 0M6 12Q12 23 18 12"],
    normal:[atlas["pz"]],
@@ -174,7 +201,6 @@ function maleFindings(){
    normal:[atlas["tz"]],
    items:[examples["p-TZ-2"],examples["p-TZ-3"],examples["p-TZ-4"],examples["p-TZ-5"],examples["p-bph"],examples["p-tz-cancer"],examples["p-normal-9"]]},
   {key:"pirads",title:"PI-RADS",head:"PI-RADS · категории и имитаторы",icon:["#ffc985","M3 19H21M5 15V11M10 15V8M15 15V5M20 15V3"],
-   action:{"title":"Подбор по ограничению диффузии","url":"male-pelvis-navigator.html?finding=restriction"},
    normal:[atlas["pz"],atlas["tz"]],
    items:[examples["p-PZ-1"],examples["p-esur-pz2"],examples["p-esur-pz3:1"],examples["p-dce-upgrade"],examples["p-PZ-5"],examples["p-TZ-3"],examples["p-TZ-4"],examples["p-normal-8"],examples["p-svi"],examples["p-svi-hemorrhage"]]},
   {key:"dce",title:"Усиление",head:"Динамическое контрастирование простаты",icon:["#eaa8d4","M2 19L6 18L10 5L14 9L22 12M2 3V21H22"],
@@ -184,7 +210,6 @@ function maleFindings(){
    normal:[atlas["base"],atlas["neck"],atlas["vesicles"]],
    items:[examples["pp-rp-scar"],examples["pp-rp-low-1"],examples["pp-rp-low-2"],examples["pp-rp-low-3"],examples["pp-pirr-6"],examples["pp-pirr-5"],examples["pp-rp-anastomosis"],examples["pp-rt-change"],examples["pp-pirr-3"],examples["pp-adt-response"]]},
   {key:"psad",title:"Плотность ПСА",head:"Плотность ПСА и размеры простаты",icon:["#efad96","M5 3H19V21H5ZM8 6H16V10H8ZM9 14H10M14 14H15M9 17H10M14 17H15"],
-   action:{"title":"Открыть калькулятор плотности ПСА","url":"prostate-cancer.html?pelvisOrigin=male#primaryVolume"},
    normal:[atlas["ax"],atlas["sag"],atlas["cor"]],
    items:[examples["p-bph"],examples["p-TZ-3"],examples["p-esur-pz3"]]},
   {key:"rectum",title:"Прямая кишка",head:"Прямая кишка · местное распространение",icon:["#7be1d4","M6 3C20 3 4 14 11 21M12 3C26 4 10 15 17 21M9 10L16 12"],
@@ -197,21 +222,94 @@ function maleFindings(){
    normal:[atlas["rectum"]],
    items:[examples["fibrosis"],examples["rr-complete"],examples["rr-residual-dwi:1"],examples["rr-residual-dwi:2"],examples["rr-ww-scar"],examples["rr-ww-node"],examples["rr-ww-deposits"],examples["rr-anatomy-15"],examples["rr-rec-07"],examples["rr-comp-05"]]},
   {key:"fistula",title:"Свищи",head:"Перианальные свищи и затёки",icon:["#eaa8d4","M5 3V9L17 21M19 3V9L7 21M9 3V7L20 18"],
-   action:{"title":"Динамика после лечения","url":"perianal-cases.html?pelvisOrigin=male#followup"},
    normal:[atlas["ias"],atlas["eas"],atlas["fossa"]],
    items:[examples["f-aly-1"],examples["f-aly-2"],examples["f-aly-3"],examples["f-aly-4"],examples["f-aly-5"],examples["f-arkenbosch-1"],examples["f-arkenbosch-2"],examples["f-aly-6"]]},
   {key:"bladder",title:"Мочевой пузырь",head:"Мочевой пузырь · VI-RADS",icon:["#9cdaca","M4 6C1 16 8 17 10 18V21M20 6C23 16 16 17 14 18V21M4 6Q12 2 20 6M7 12Q12 15 17 12"],
    normal:[atlas["bladder"],atlas["neck"]],
    items:[examples["b-vi1"],examples["b-vi2"],examples["b-vi3"],examples["b-vi4"],examples["b-vi5"],examples["b-pitfall3"],examples["b-extra1dce"]]},
   {key:"nodes",title:"Лимфоузлы",head:"Лимфоузлы и депозиты",icon:["#efad96","M6 3a4 4 0 1 0 .1 0M16 12a4 4 0 1 0 .1 0M15 5a3 3 0 1 0 .1 0M7 11L12 15"],
-   action:{"title":"Карта лимфоузлов таза","url":"male-pelvis-mri.html?nodes=all&series=312-contraste_&frame=10"},
    normal:[atlas["nodes"],atlas["meso"]],
    items:[examples["r-lateral"],examples["r-reactive"],examples["r-deposit"],examples["rr-ww-node"],examples["pp-lymphocele"]]},
   {key:"urethra",title:"Уретра",head:"Уретра и анастомоз",icon:["#7be1d4","M3 11Q12 20 21 11M4 16Q12 24 20 16M12 3V12M9 9L12 12L15 9"],
    normal:[atlas["urethra"],atlas["neck"]],
    items:[examples["u-stricture"],examples["u-anastomosis-scar"],examples["u-fistula-abscess"],examples["u-anastomosis"],examples["pp-rp-anastomosis"]]}
- ];
+ ].map(group=>maleMenu(group,examples));
 }
+
+const malePaths={
+ pz:['Оценить PI-RADS · периферическая зона','prostate-cancer.html?scoreZone=PZ#assessment',
+ ['Клиновидное изменение','Форма и раннее усиление','p-esur-pz2'],
+ ['Фокус на DWI','Сравнить выраженность и протяжённость','p-esur-pz3 p-esur-pz4 p-PZ-5'],
+ ['Воспаление или опухоль','Диффузный процесс и очаговые изменения','p-diffuse-prostatitis p-focal-prostatitis p-pz-cancer']],
+ tz:['Оценить PI-RADS · переходная зона','prostate-cancer.html?scoreZone=TZ#assessment',
+ ['Округлый узел','Контуры и стромальная гиперплазия','p-bph p-TZ-2'],
+ ['Нечёткие границы','Неоднородная ткань на T2','p-TZ-3'],
+ ['Линзовидный очаг','Сравнить форму и протяжённость','p-TZ-4 p-TZ-5 p-tz-cancer'],
+ ['Спереди низкий T2','Фибромускулярная строма','p-normal-9']],
+ pirads:['Оценить очаг по PI-RADS','prostate-cancer.html#assessment',
+ ['Периферическая зона','DWI, ИКД и раннее усиление','p-PZ-1 p-esur-pz2 p-esur-pz3:1 p-dce-upgrade p-PZ-5',[['Подбор по ограничению диффузии','male-pelvis-navigator.html?finding=restriction']]],
+ ['Переходная зона','Морфология на T2','p-TZ-3 p-TZ-4',[['Оценить очаг переходной зоны','prostate-cancer.html?scoreZone=TZ#assessment']]],
+ ['У основания простаты','Центральная зона и имитаторы','p-normal-8'],
+ ['Семенные пузырьки','Инвазия или кровоизлияние','p-svi p-svi-hemorrhage']],
+ dce:['Сопоставить раннее усиление и DWI','prostate-station.html#cases',
+ ['Нет раннего фокуса','Сопоставление серий','p-esur-pz3:3'],
+ ['Есть ранний фокус','Связь с категорией по DWI','p-esur-pz4:3 p-dce-upgrade'],
+ ['Имитатор опухоли','Очаговый простатит','p-focal-prostatitis:3']],
+ pirr:['Оценить рецидив по PI-RR','prostate-recurrence.html#assessment',
+ ['Ложе после удаления простаты','Рубец и малоподозрительные изменения','pp-rp-scar pp-rp-low-1 pp-rp-low-2'],
+ ['Очаг в ложе','Неопределённый и подозрительный очаги','pp-rp-low-3 pp-pirr-6 pp-pirr-5'],
+ ['У анастомоза','Местный рецидив','pp-rp-anastomosis'],
+ ['После облучения','Постлучевые изменения и рецидив','pp-rt-change pp-pirr-3'],
+ ['Гормонотерапия','Отдельная оценка ответа','pp-adt-response']],
+ psad:['Рассчитать плотность ПСА','prostate-cancer.html#primaryVolume',
+ ['Узел переходной зоны','Гиперплазия и неоднородный узел','p-bph p-TZ-3'],
+ ['Фокус на периферии','Сомнительная находка на DWI','p-esur-pz3']],
+ rectum:['Оценить глубину инвазии и категорию mrT','rectal-cancer.html?tab252=staging#staging',
+ ['В пределах стенки','Полиповидная опухоль и мышечный слой','r-early-t1 r-intramural-t2'],
+ ['Выход в мезоректум','Измерение глубины за мышечной оболочкой','r-t3b-depth'],
+ ['Брюшина или соседний орган','Различить пути распространения','r-t4a-peritoneum r-t4b-vesicles'],
+ ['Низкая опухоль','Сфинктеры и леватор','r-low-ias r-low-eas']],
+ mrf:['Оценить мезоректальную фасцию','rectal-cancer.html?tab252=staging#staging',
+ ['Опухоль у фасции','Вовлечение фасции и граница с леватором','r-t3d-mrf r-mucin-fatplane'],
+ ['Опухоль по ходу вены','Экстрамуральная венозная инвазия','r-emvi-vessels r-emvi-vessels:2',[['Оценить EMVI по шкале 0–4','rectal-cancer.html?tab252=nodes#nodes']]],
+ ['Узел в мезоректуме','Депозит или лимфоузел','r-deposit']],
+ crt:['Оценить ответ на лечение','rectal-post-treatment.html#classifications',
+ ['В зоне первичной опухоли','Фиброз и полный ответ','fibrosis rr-complete'],
+ ['Остаточный очаг','Сопоставить DWI и карту ИКД','rr-residual-dwi:1 rr-residual-dwi:2'],
+ ['Наблюдение без операции на прямой кишке','Рубец и динамика узла','rr-ww-scar rr-ww-node'],
+ ['Подозрение на рецидив','Внепросветный и пресакральный очаги','rr-ww-deposits rr-rec-07'],
+ ['После операции','Фиброз ложа и свищ','rr-anatomy-15 rr-comp-05']],
+ fistula:['Определить ход относительно сфинктеров','male-pelvis-navigator.html?finding=fistula',
+ ['Между сфинктерами','Основной ход и полость','f-aly-1 f-aly-2'],
+ ['Через наружный сфинктер','Ход и межсфинктерная ветвь','f-aly-4'],
+ ['Распространение вверх','Слепая ветвь и тазовое дно','f-aly-3 f-aly-5'],
+ ['После лечения','Дренирование, сетон и фиброз','f-arkenbosch-1 f-arkenbosch-2',[['Сравнить до и после лечения','perianal-cases.html#followup']]],
+ ['В межъягодичной складке','Пилонидальный синус','f-aly-6']],
+ bladder:['Оценить мышечную инвазию по VI-RADS','virads.html#u9rules',
+ ['Мышечный слой сохранён','Сравнить основание опухоли','b-vi1 b-vi2'],
+ ['Граница сомнительна','Неопределённая инвазия и ловушка','b-vi3 b-pitfall3'],
+ ['Подозрение на инвазию','Мышца и выход за стенку','b-vi4 b-vi5'],
+ ['Контрастирование','Раннее усиление · отдельный случай','b-extra1dce']],
+ nodes:['Карта лимфоузлов таза','male-pelvis-mri.html?nodes=all&series=312-contraste_&frame=10',
+ ['Мезоректальные и боковые','Станции и морфология','r-lateral r-reactive',[['Оценить лимфоузел','rectal-cancer.html?tab252=nodes#nodes']]],
+ ['Неровный контур','Лимфоузел или депозит','r-deposit'],
+ ['После лечения','Динамика узла и лимфоцеле','rr-ww-node pp-lymphocele']],
+ urethra:['Подобрать по локализации в уретре','male-pelvis-navigator.html?finding=urethra',
+ ['Сужение просвета','Бульбарная стриктура и анастомоз','u-stricture u-anastomosis'],
+ ['Ткань у анастомоза','Рубец или местный рецидив','u-anastomosis-scar pp-rp-anastomosis'],
+ ['Периуретральная жидкость','Абсцесс промежности','u-fistula-abscess']]
+};
+function maleMenu(group,examples){
+ const [title,path,...parts]=malePaths[group.key];
+ const target=url=>url.startsWith('male-pelvis-')?url:originURL(url,'male');
+ const topics=[{title:'Норма на МРТ',hint:group.key==='psad'?'Три плоскости':group.normal.map(r=>r.title).join(' · '),color:'#7be1d4',rows:group.normal.map(r=>r.url)}];
+ parts.forEach(([title,hint,ids,links=[]],i)=>{
+  topics.push({title,hint,color:['#88bdf3','#ffcc8c','#eda9c8','#c7b5ff','#89dce9'][i],
+   rows:ids.split(' ').map(id=>examples[id].url),links:links.map(([title,url])=>({title,url:target(url)}))});
+ });
+ return {...group,action:{title,url:target(path)},topics};
+}
+
 function femaleFindings(){
  const atlas={
   "body":shot("Тело матки","Атлас · Сагиттальная T2 · 10","female-pelvis-mri.html?series=630-contraste_&frame=34&structure=3458","female-pelvis-mri-images/630-contraste_-0034.jpg",[1.85185,1.96057,0.07621,0.44223]),

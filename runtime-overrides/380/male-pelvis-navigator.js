@@ -15,9 +15,11 @@ let visibleLimit=Math.max(12,Math.min(cases.length||12,Number(saved.visibleLimit
 let frames=saved.frames&&typeof saved.frames==='object'?saved.frames:{},opened=Array.isArray(saved.opened)?saved.opened:[0,1],scroll=Number.isFinite(saved.scroll)?saved.scroll:0;
 $('query').value='';$('picturesOnly').checked=saved.picturesOnly===true;
 function remember(){try{sessionStorage.setItem(key,JSON.stringify({selection,absent:[...absent],selected,frames,opened,visibleLimit,picturesOnly:$('picturesOnly').checked,scroll:window.scrollY}))}catch{}}
-if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('finding')==='restriction'){
- selection=filters.map((g,i)=>i===0?['primary']:i===1?['prostate']:i===3?['restriction']:[]);
- absent.clear();scroll=0;opened=[0,1,3];$('picturesOnly').checked=false;
+const entryFinding=typeof location==='undefined'?null:new URLSearchParams(location.search).get('finding');
+const entryFilters=new Map([['restriction',['primary','prostate','restriction']],['fistula',['fistula','anal']],['urethra',['urethra']]]);
+if(entryFilters.has(entryFinding)){
+ selection=filters.map(([,items])=>items.map(([id])=>id).filter(id=>entryFilters.get(entryFinding).includes(id)));
+ absent.clear();scroll=0;opened=selection.flatMap((values,i)=>values.length?[i]:[]);$('picturesOnly').checked=false;
  const url=new URL(location.href);url.searchParams.delete('finding');history.replaceState(history.state,'',url);
 }
 const skipped=new Set(),tri=new Map();const groups=[];for(const [i,[name,items]] of filters.entries()){
