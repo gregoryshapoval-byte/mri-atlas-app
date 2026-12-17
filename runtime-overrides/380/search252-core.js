@@ -63,7 +63,21 @@ function searchText(value) {
 
 // Keep original spelling for specialised case pickers and expand only whole phrases.
 // Use whole queries only. Qualifiers, prior surgery and negations must not be stripped.
+export function queryPrompt(value){
+ const key=searchText(value);
+ if(['свищ','свищи'].includes(key))return 'Где проходит свищ?';
+ if(['разрыв atfl','разрыв птмс','птмс','atfl'].includes(key))return 'ПТМС · сравните степень повреждения';
+ if(key==='неврит')return 'Зрительный нерв · сначала МР-примеры, затем справочные материалы';
+ return '';
+}
 const routes19=[
+ ['orbits','Орбиты','optic-pathway.html?topic=optic-neuritis&frame=2','Зрительный нерв · неврит, МР-примеры',['неврит','неврит зрительного нерва']],
+ ['pelvis','Малый таз','perianal-mri.html','Перианальный свищ · ход и сфинктеры',['свищ','свищи']],
+ ['pelvis','Малый таз','perianal-cases.html?variant=anovaginal&pelvisOrigin=female#vaginal','Ановагинальный свищ',['свищ','свищи']],
+ ['pelvis','Малый таз','perianal-cases.html?variant=rectovaginal&pelvisOrigin=female#vaginal','Ректовагинальный свищ',['свищ','свищи']],
+ ['pelvis','Малый таз','rectal-post-treatment.html?scenario=postoperative&postCase=comp-04&postCompare=1#cases','После операции · зона анастомоза',['свищ','свищи']],
+ ['foot','Голеностоп и стопа','ankle-ligaments.html?case274=partial','ПТМС · частичный разрыв',['разрыв ATFL','разрыв ПТМС','ATFL','ПТМС']],
+ ['foot','Голеностоп и стопа','ankle-ligaments.html?case274=lateral-complete','Полный разрыв латеральных связок',['разрыв ATFL','разрыв ПТМС','ATFL','ПТМС']],
  ['spine','Позвоночник','disc-nerve.html','Диски и корешки · локализация грыжи',
   ['парамедианная грыжа','парамедианная грыжа диска','парамедиальная грыжа','парамедианная протрузия','парамедианная экструзия','грыжа парамедианная','субартикулярная грыжа','парацентральная грыжа']],
  ['spine','Позвоночник','disc-nerve.html','Смежная тема · фасеточные суставы и латеральный рецессус',
@@ -72,8 +86,9 @@ const routes19=[
   ['триангулярный фиброхрящ','треугольный фиброхрящ','треугольный фиброзно хрящевой комплекс','триангулярный фиброхрящевой комплекс']],
  ['wrist','Кисть и запястье','wrist-clinical.html','ТФХК · повреждения и имитаторы',
   ['триангулярный фиброхрящ','треугольный фиброхрящ','повреждение триангулярного фиброхряща','разрыв триангулярного фиброхряща']],
-];
+].map(([id,area,url,title,keys])=>[id,area,url,title,keys.map(searchText)]);
 export function routesForQuery(value,scope=''){
+ if(['male-pelvis','female-pelvis'].includes(scope))scope='pelvis';
  const key=searchText(value);
  const ligament=/^(?:нет (?:признаков )?разрыв |без (?:признаков )?разрыв )(пкс|зкс)$|^(пкс|зкс) (?:целая|сохранена|без разрыв|не повреждена)$/.exec(key);
  if(ligament){
@@ -81,7 +96,7 @@ export function routesForQuery(value,scope=''){
   const name=ligament[1]||ligament[2];
   return [{title:name.toUpperCase()+' · сравнить с нормой',kind:'Анатомический ориентир',area:'Коленный сустав',url:'knee-navigator.html#case=cruciate-'+(name==='пкс'?'acl':'pcl')+'-normal',normalOnly:true}];
  }
- return routes19.filter(([id,area,,,aliases])=>(!scope||scope===area||scope===id)&&aliases.some(a=>searchText(a)===key))
+ return routes19.filter(([id,area,,,aliases])=>(!scope||scope===area||scope===id)&&aliases.includes(key))
    .map(([,area,url,title])=>({area,url,title,kind:'Быстрый переход'}));
 }
 export function clinicalQueries(value) {

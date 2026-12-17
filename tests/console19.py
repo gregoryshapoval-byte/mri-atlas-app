@@ -26,3 +26,13 @@ with h['serve']() as base,h['sync_playwright']() as pw:
  assert 'knee-navigator.html#case=cruciate-acl-normal' not in results('нет разрыва ПКС после операции')
  assert not errors,errors
  print('1 OK',flush=True)
+ assert results('неврит')[0].startswith('optic-pathway.html?topic=optic-neuritis')
+ assert results('свищ')[0]=='perianal-mri.html'
+ assert 'Где проходит свищ?' in p.locator('body').inner_text()
+ assert 'rectovaginal' in results('ректовагинальный свищ')[0]
+ assert [r.split('=')[-1] for r in results('разрыв ATFL')[:2]]==['partial','lateral-complete']
+ assert 'lateral-complete' in results('полный разрыв ATFL')[0]
+ p.locator('#searchArea252').select_option(label='Коленный сустав')
+ assert all('ankle-' not in a for a in results('ATFL'))
+ p.locator('#searchArea252').select_option('')
+ print('2 OK',flush=True)

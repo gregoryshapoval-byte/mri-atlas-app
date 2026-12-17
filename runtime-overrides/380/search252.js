@@ -1,5 +1,5 @@
 import {searchEntries} from './search252-data.js';
-import {prepare, search, normalize, routesForQuery, directCases, isBonePage} from './search252-core.js';
+import {prepare, search, normalize, queryPrompt, routesForQuery, directCases, isBonePage} from './search252-core.js';
 import {getItems, resumeURL, favoriteButton, clearRecent, storageAvailable} from './personal252.js';
 
 const entries = prepare(searchEntries);
@@ -86,9 +86,11 @@ function render() {
       found=[...hits.map(e=>byUrl.get(e.url)||{...e,area:'',text:''}),...found.filter(e=>!seen.has(e.url))];
     }
   }
+  let prompt='';
   if(query&&!personal&&kind.value==='all'){
     const routes=routesForQuery(query,area.value);
     if(routes.length){
+      prompt=queryPrompt(query);
       const linked=routes.map(r=>({...found.find(e=>e.url===r.url),...r,text:''}));
       found=routes[0].normalOnly?linked:[...linked,...found.filter(e=>!routes.some(r=>r.url===e.url))];
     }
@@ -108,6 +110,12 @@ function render() {
   filters.hidden = !query;
   status.textContent = (query ? 'Найдено: ' : view === 'favorites' ? 'Избранное: ' : 'Недавно открытые: ') + found.length;
   list.replaceChildren(...found.slice(0, limit).map(entry => searchCard(entry, query)));
+  if(prompt){
+    const label=document.createElement('h3');
+    label.textContent=prompt;
+    label.style.cssText='font-size:15px;color:#94e6d8;margin:6px 0';
+    list.prepend(label);
+  }
   if (showResults && !found.length) {
     const empty = document.createElement('p');
     empty.className = 'searchEmpty252';
