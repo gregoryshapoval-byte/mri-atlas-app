@@ -25,8 +25,9 @@ export const normalizeKnee=s=>s.toLowerCase().replaceAll('ё','е').replace(/[-�
 export const caseLink=id=>'knee-navigator.html#case='+id;
 export function kneeHits(term){
  const words=normalizeKnee(term).split(/\s+/);
- return quick.filter(([,name,aliases])=>words.every(w=>normalizeKnee(name+' '+aliases).includes(w)))
- .map(([id,title])=>({title,url:caseLink(id),kind:'Снимки'}));
+ const extra=words.every(w=>'уц колено колена коленный сустав уроки обучение учебный центр самопроверка тренажер'.includes(w))?[{title:'УЦ колена · Учебный центр',url:schoolUrl,kind:'Самопроверка'}]:[];
+ return extra.concat(quick.filter(([,name,aliases])=>words.every(w=>normalizeKnee(name+' '+aliases).includes(w)))
+ .map(([id,title])=>({title,url:caseLink(id),kind:'Снимки'})));
 }
 
 // Keep the regional menu independent of the full diagnostic libraries.
@@ -168,6 +169,88 @@ const groups=[
   normal:[atlas["98:1277"]],
   items:[cases["focal-0"],cases["focal-1"],cases["focal-2"],cases["focal-3"],cases["focal-4"],cases["focal-5"],cases["focal-6"]]}
 ];
+
+// IDs reference the same scan objects as the pinned shortcuts.
+const paths={
+ meniscus:['meniscus','Уточнить тип повреждения',
+ ['Линия в мениске','Горизонтальная, продольная или радиальная','meniscus-horizontal meniscus-longitudinal meniscus-radial'],
+ ['Смещённый фрагмент','Лоскут или «ручка лейки»','meniscus-horizontal-flap meniscus-bucket-handle'],
+ ['Задний рог у капсулы','Медиально · Ramp, латерально · ZIP','meniscus-ramp meniscus-zip-lateral'],
+ ['Корень и экструзия','Проверить прикрепление','meniscus-posterior-root-three-planes meniscus-extrusion']],
+ root:['meniscus','Проверить корень и смещение',
+ ['Дефект прикрепления','Три плоскости и отрыв','meniscus-posterior-root-three-planes meniscus-root-avulsion'],
+ ['Мениск смещён за край плато','Измерение экструзии','meniscus-extrusion'],
+ ['Отёк плато','Связь с повреждением корня','subchondral-sifk-root']],
+ cross:['cruciate','Оценить непрерывность волокон',
+ ['Передняя крестообразная','Частичный и полный разрыв','cruciate-acl-partial cruciate-acl-complete'],
+ ['Утолщение ПКС','Мукоидная дегенерация','cruciate-acl-mucoid'],
+ ['Костный фрагмент','Отрыв в месте прикрепления','cruciate-acl-avulsion'],
+ ['Задняя крестообразная','Сравнить степень повреждения','cruciate-pcl-partial cruciate-pcl-complete']],
+ sides:['collateral','Оценить связки и углы сустава',
+ ['Медиально','Отёк, частичный или полный разрыв','collateral-mcl-edema collateral-mcl-partial collateral-mcl-full'],
+ ['Дистальное смещение','Отношение к гусиной лапке','collateral-stener'],
+ ['Латерально','Малоберцовая коллатеральная связка','collateral-lcl-partial'],
+ ['Заднелатеральный угол','Подколенный комплекс и сочетанная травма','collateral-popliteus collateral-multi']],
+ cartilage:['cartilage','Определить глубину дефекта',
+ ['Сохранён слой хряща','Поверхностный или глубокий дефект','cartilage-shallow cartilage-deep'],
+ ['Дефект до кости','Сравнить с глубоким частичным','cartilage-deep cartilage-full'],
+ ['Жидкость под хрящом','Расслоение и лоскут','cartilage-delamination'],
+ ['Изменена и кость','Остеохондральный очаг','cartilage-ocd']],
+ edema:['subchondral','Разобрать субхондральные изменения',
+ ['Под суставной поверхностью','Недостаточностный перелом и корень','subchondral-sif-early subchondral-sifk-root'],
+ ['Географический контур','Аваскулярный некроз','subchondral-avn'],
+ ['После вывиха','Паттерн травмы надколенника','motion-6'],
+ ['Отдельный очаг','Энхондрома и имитаторы','focal-0']],
+ line:['subchondral','Сопоставить линию, зону низкого сигнала и коллапс',
+ ['Тонкая линия','Недостаточностный перелом · SIFK','subchondral-sifk'],
+ ['Широкая тёмная зона','До деформации поверхности','subchondral-pd-zone subchondral-early-on subchondral-on-pd2025'],
+ ['Деформация поверхности','Перелом с остеонекрозом · SIF-ON','subchondral-sif-on'],
+ ['Имитаторы','Аваскулярный некроз и дефект хряща','subchondral-avn subchondral-cartilage']],
+ patella:['motion','Проверить стабилизаторы надколенника',
+ ['После вывиха','Стабилизаторы и хрящ','motion-6 cartilage-dislocation'],
+ ['Дефект хряща','Хондропатия и полнослойный дефект','cartilage-patella-chondropathy cartilage-patella-full'],
+ ['Нижний полюс','Связка надколенника','motion-1']],
+ tendon:['motion','Проверить разгибательный аппарат',
+ ['Выше надколенника','Сухожилие четырёхглавой мышцы','motion-0'],
+ ['Ниже надколенника','Связка надколенника','motion-1'],
+ ['Сзади и латерально','Подколенная и двуглавая мышцы','motion-2 motion-3']],
+ cyst:['spaces','Уточнить локализацию жидкости',
+ ['В подколенной ямке','Киста Бейкера или заворот','spaces-0 spaces-4'],
+ ['У головки малоберцовой кости','Внутри нерва или рядом','nerves-0 nerves-1'],
+ ['Спереди','Пре- и инфрапателлярная сумки','spaces-1 spaces-2'],
+ ['Медиально','Гусиная лапка','spaces-3']],
+ synovia:['inflammation','Оценить выпот и синовиальную оболочку',
+ ['Внутри сустава','Выпот и контрастирование синовии','inflammation-0 inflammation-1'],
+ ['Вне сустава','Периартикулярная жидкость','inflammation-2'],
+ ['Линейная структура','Супрапателлярная складка','spaces-5']],
+ post:['post','Уточнить вид операции и изменения',
+ ['Трансплантат ПКС','Сохранность и разрыв','post-intact post-tear'],
+ ['Ограничено разгибание','Узел «циклоп» и конфликт с крышей','post-node post-roof'],
+ ['Жидкость в канале','Киста большеберцового канала','post-cyst'],
+ ['После шва мениска','Репарация или повторный разрыв','post-repair post-retear'],
+ ['После пластики хряща','Мозаичная пластика','post-mosaic']],
+ bone:['focal','Сопоставить костные очаги',
+ ['Хрящевой очаг','Энхондрома и имитаторы','focal-0'],
+ ['В эпифизе','Хондробластома и гигантоклеточная опухоль','focal-1 focal-2'],
+ ['Небольшой очаг','Остеоид-остеома и абсцесс','focal-3 focal-4'],
+ ['У суставной поверхности','Ганглий и остеохондральный дефект','focal-5 focal-6']]
+};
+const schoolUrl='knee-navigator.html?school=1';
+function organize(g){
+ const [zone,title,...parts]=paths[g.key];
+ const colors=['#8ebefa','#ffc77c','#efb3db','#a8a2ff','#89dce9'];
+ const normal=g.normal.map(x=>x.url);
+ if(g.key==='cartilage')normal.push(cases['cartilage-normal'].url);
+ const topics=[{title:'Норма на МРТ',hint:g.key==='root'?'Костный ориентир':g.normal.map(x=>x.title).join(' · '),color:'#7be1d4',rows:normal}];
+ const items=new Set(g.items);
+ parts.forEach(([title,hint,keys],i)=>{
+  const rows=keys.split(' ').map(k=>{items.add(cases[k]);return cases[k].url});
+  const links=g.key==='cyst'&&keys.includes('nerves-0')?[{title:'Проверить ход нерва',url:'knee-navigator.html?zone=nerves#search'}]:[];
+  topics.push({title,hint,rows,color:colors[i],links});
+ });
+ return {...g,items:[...items],topics,action:{title,url:'knee-navigator.html?zone='+zone+'#search'}};
+}
+
 export function kneeHome(host){
  const box=document.createElement('section');
  box.className='kQuick';
@@ -176,8 +259,11 @@ export function kneeHome(host){
  #kneeStart .qGrid>*{padding-inline:2px}
  .kQuick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;grid-column:1/-1}
  .kQuick a,.kQuick+details > summary{box-sizing:border-box;display:flex;align-items:center;min-height:44px;background:#172b3a;color:#dceffa;padding:7px 10px;font:600 14px/1.2 system-ui;border:1px solid #335364;border-radius:11px;text-decoration:none;overflow-wrap:anywhere;cursor:pointer}
- .kQuick a:first-of-type,.kQuick+details{grid-column:1/-1}
- .kQuick a:first-of-type{background:#83dfcf;color:#0b2430;justify-content:center}
+ .kQuick+details{grid-column:1/-1}
+ #kneeStart .kTop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:8px}
+ #kneeStart .kTop a{background:#172d40;color:#e3f3ff;border:1px solid #446075;border-radius:12px;padding:11px 9px;text-decoration:none;font:650 15px/1.25 system-ui;overflow-wrap:anywhere}
+ #kneeStart .kTop a:first-child{background:#14343c;color:#a7f2e3;border-color:#47726f}
+ #kneeStart .kTop small{display:block;color:#bfd6e2;font:400 12px/1.35 system-ui;margin-top:4px}
  .kQuick a:active{border-color:#82dfcf}
 
  .kQuick+details > summary{margin:6px 0;color:#9be5d9}
@@ -187,14 +273,100 @@ export function kneeHome(host){
  `;
  box.append(style);
  function link(name,url){const a=document.createElement('a');a.textContent=name;a.href=url;box.append(a)}
- link('Подобрать по признакам','knee-navigator.html');
+
  link('Норма · МРТ','knee-mri.html');link('3D · ориентиры','knee-3d.html?set=vascular');
  link('Протокол 1,5 Т','knee-navigator.html#scan');link('Черновик','knee-navigator.html#report');
  const all=document.createElement('details'),head=document.createElement('summary');
  head.textContent='Все разделы и исходные материалы';
  all.append(head,...host.children);host.append(box,all);
- mountQuickAccess(host,{area:'knee',groups});
+ const panel=mountQuickAccess(host,{area:'knee',groups:groups.map(organize)});
+ const shortcuts=document.createElement('div');shortcuts.className='kTop';
+ for(const [name,hint,url] of [['УЦ колена','Учебный центр · МР-срезы',schoolUrl],['Навигатор','Подобрать по признакам','knee-navigator.html']]){
+  const a=document.createElement('a'),caption=document.createElement('small');
+  a.href=url;a.textContent=name;caption.textContent=hint;a.append(caption);shortcuts.append(a);
+ }
+ panel.nav.prepend(shortcuts);
  const key='knee-full-menu';
  try{all.open=sessionStorage.getItem(key)==='1'}catch{}
  all.ontoggle=()=>{try{sessionStorage.setItem(key,all.open?'1':'0')}catch{}};
+}
+
+export function installKneeSchool(library){
+ const data=new Map(library.map(c=>[c.id,c]));
+ const lessons=groups.map(g=>({title:g.title,items:g.items.map(r=>r.url.split('#case=')[1])}));
+ const ids=Object.keys(cases),key='atlas.knee.school.v1';
+ let progress={};
+ try{const p=JSON.parse(localStorage.getItem(key));if(p&&typeof p==='object'&&!Array.isArray(p))progress=p}catch{}
+ const node=(tag,text='')=>{const n=document.createElement(tag);n.textContent=text;return n};
+ const button=(label,fn)=>{const b=node('button',label);b.type='button';b.onclick=fn;return b};
+ const school=node('section'),style=node('style'),content=node('div'),warning=node('small');
+ school.id='kneeSchool';
+ style.textContent=`
+ #kneeSchool{padding:10px;background:#10222f;border:1px solid #345866;border-radius:14px;color:#e5f5ff;margin:8px 0 18px}
+ #kneeSchool .ksGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #kneeSchool button,#kneeSchool a{display:block;width:100%;box-sizing:border-box;padding:10px;min-height:44px;font:600 15px/1.3 system-ui;text-align:left;border-radius:11px;background:#183847;border:1px solid #466477;color:#ecf6fa;white-space:normal;overflow-wrap:anywhere;margin:4px 0;text-decoration:none}
+ #kneeSchool a,#kneeSchool button[data-mark=right]{background:#134540;color:#aff2db;border-color:#65d5b6}
+ #kneeSchool button[data-mark=wrong]{background:#513039;color:#ffcfc4;border-color:#d99481}
+ #kneeSchool button:disabled{opacity:1}
+ #kneeSchool small{display:block;color:#b9d1de;margin:4px 0}
+ #kneeSchool .ksPhoto{width:100%;max-width:510px;margin:auto;aspect-ratio:1;position:relative;overflow:hidden;background:black;border:0;padding:0}
+ #kneeSchool .ksPhoto img{position:absolute;object-fit:contain;max-width:none;max-height:none;inset:0;padding:0;margin:0}
+ #kneeSchool p{line-height:1.45}
+ `;
+ document.querySelector('main h1').after(school);
+ school.append(style,content,warning);
+ function menu(){
+  const score=ids.filter(id=>progress[id]===1).length,retry=ids.filter(id=>progress[id]===-1);
+  const grid=node('div');grid.className='ksGrid';
+  content.replaceChildren(node('h2','УЦ колена · самопроверка'),node('p','Верно с последней попытки · '+score+' из '+ids.length));
+  if(retry.length)content.append(button('Повторить ошибки · '+retry.length,()=>lesson({title:'Повторение',items:retry},0)));
+  for(const entry of lessons){
+   const {title,items}=entry;
+   const b=button(title,()=>lesson(entry,Math.max(0,items.findIndex(id=>progress[id]!==1))));
+   b.append(node('small',items.filter(id=>progress[id]===1).length+' / '+items.length));grid.append(b);
+  }
+  content.append(grid,node('small','Один и тот же случай в двух темах учитывается один раз. Ниже доступен диагностический навигатор.'));
+  if(!location.hash)school.scrollIntoView({block:'start'});
+ }
+ function lesson(entry,i){
+  const {title,items}=entry,id=items[i],photo=cases[id],c=data.get(id);
+  const frame=node('button'),img=node('img'),choices=node('div'),answer=node('div');
+  frame.type='button';frame.className='ksPhoto';frame.setAttribute('aria-label','Переключить прицельный и полный кадр');
+  img.alt='Учебный МР-срез';img.src=photo.file;
+  let full=false;
+  function scale(){
+   const [w,h,x,y]=full?[1,1,0,0]:photo.crop;
+   img.style.cssText='width:'+100*w+'%;height:'+100*h+'%;left:'+(-100*x)+'%;top:'+(-100*y)+'%';
+  }
+  frame.onclick=()=>{full=!full;scale()};scale();frame.append(img);
+  content.replaceChildren(button('‹ Все темы',menu),node('h3',title+' · '+(i+1)+' / '+items.length),frame,
+   node('small','Оцените выделенный участок. Нажатие показывает исходную иллюстрацию, где могут быть другие примеры. Выберите подходящий разбор. Окончательный диагноз по одному кадру не устанавливают.'),choices,answer);
+  const pool=lessons.includes(entry)?items:lessons.find(g=>g.items.includes(id)).items;
+  const distance=x=>Math.abs(pool.indexOf(x)-pool.indexOf(id));
+  const options=[id,...pool.filter(x=>cases[x].file!==photo.file).sort((a,b)=>distance(a)-distance(b)).slice(0,2)];
+  for(let j=options.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[options[k],options[j]]=[options[j],options[k]]}
+  function reveal(pick){
+   const ok=pick===id;
+   for(const b of choices.children){
+    b.disabled=true;
+    if(b.dataset.id===id)b.dataset.mark='right';
+    else if(b.dataset.id===pick)b.dataset.mark='wrong';
+   }
+   if(pick){
+    progress[id]=ok?1:-1;
+    try{localStorage.setItem(key,JSON.stringify(progress))}catch{warning.textContent='Прогресс доступен только на этой странице.'}
+   }
+   const a=node('a','Открыть полный разбор →');a.href='#case='+id;
+   answer.append(node('h3',(ok?'Верно · ':'Разбор · ')+photo.title),node('small',photo.caption));
+   if(c)answer.append(node('strong','Признак'),node('p',c.sign),node('strong','Ловушка'),node('p',c.trap));
+   answer.append(a,i+1<items.length?button('Следующий срез →',()=>lesson(entry,i+1)):button('К темам и результатам',menu));
+   answer.scrollIntoView({block:'nearest'});
+  }
+  for(const option of options){
+   const b=button(cases[option].title,()=>reveal(option));b.dataset.id=option;choices.append(b);
+  }
+  choices.append(button('Показать разбор без оценки',()=>reveal(null)));
+  school.scrollIntoView({block:'start'});
+ }
+ menu();
 }

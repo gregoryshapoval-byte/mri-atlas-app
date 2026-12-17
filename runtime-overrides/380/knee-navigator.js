@@ -1,5 +1,5 @@
 import {installReader,caseDetails} from './knee-reader.js';
-import {quick,normalizeKnee,caseLink} from './knee-quick.js';
+import {installKneeSchool,quick,normalizeKnee,caseLink} from './knee-quick.js';
 import {createComparisonViewer} from './navigator-compare.js';
 import {compareObservations,observationSelect} from './navigator-common.js';
 import * as profiles from './knee-profiles.js';
@@ -121,7 +121,10 @@ let chosen=Array.isArray(saved.ids)?library.filter(c=>saved.ids.includes(c.id)).
 const zone=$('zone'),query=$('query');
 zone.add(new Option('Все разделы',''));
 for(const [id,title] of Object.entries(zones))zone.add(new Option(title,id));
-zone.value=Object.hasOwn(zones,saved.zone)?saved.zone:'';
+const params=new URLSearchParams(location.search);
+const requestedZone=params.get('zone');
+zone.value=Object.hasOwn(zones,requestedZone)?requestedZone:Object.hasOwn(zones,saved.zone)?saved.zone:'';
+if(Object.hasOwn(zones,requestedZone))saved.observations={};
 function save(){try{sessionStorage.setItem(storage,JSON.stringify({ids:chosen.map(c=>c.id),zone:zone.value,observations}))}catch{}}
 let observations={},limit=6;
 function controls(){
@@ -267,3 +270,8 @@ $('reset').onclick=()=>{
 controls();render();show();
 
 installReader(library);
+if(params.get('school')==='1')installKneeSchool(library);
+if(Object.hasOwn(zones,requestedZone)&&location.hash==='#search'){
+ $('features').open=!$('features').hidden;
+ requestAnimationFrame(()=>$('search').scrollIntoView({block:'start'}));
+}
