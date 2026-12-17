@@ -534,12 +534,91 @@ function regionalFindings(region){
  }
  return shortcuts;
 }
+// Only expose destinations belonging to the current regional catalogue.
+const consoleRoutes=[
+ ['Стадирование',[
+  ['Шейка матки · FIGO','cervical-cancer.html?stageGuide=1#ccGuide','ршм фиго'],
+  ['Эндометрий · FIGO 2023','endometrial-cancer.html#ec-stages','фиго тело матки'],
+  ['Придатки · распространение','orads-mri.html#spread-stage4','яичники'],
+  ['Молочная железа · категория T','breast-staging.html#breastT','tnm размер'],
+  ['Молочная железа · лимфоузлы','breast-staging.html#nodes','tnm'],
+  ['Прямая кишка · глубина инвазии и MRF','rectal-cancer.html?tab252=staging#staging','рпк mrt crm фасция'],
+  ['Прямая кишка · узлы и EMVI','rectal-cancer.html?tab252=nodes#nodes','рпк mrn'],
+  ['Прямая кишка · после лечения','rectal-post-treatment.html#classifications','рпк рестадирование']
+ ]],
+ ['Классификации',[
+  ['Миома · тип FIGO','fibroids.html#myomaGuide','фиго'],
+  ['Придатки · O-RADS MRI','orads-mri.html#score','орадс яичники'],
+  ['Простата · PI-RADS','prostate-cancer.html#assessment','пирадс'],
+  ['Простата после лечения · PI-RR','prostate-recurrence.html#assessment','рецидив'],
+  ['Мочевой пузырь · VI-RADS','virads.html#u9rules','вирадс'],
+  ['Молочная железа · BI-RADS','breast-mri.html#birads','бирадс'],
+  ['BI-RADS · примеры 2–5','breast-birads.html','бирадс'],
+  ['Костный очаг · Bone-RADS','bone-ssr.html','бонрадс'],
+  ['ТФХК · Palmer','wrist-clinical.html#palmer','пальмер tfcc'],
+  ['ТФХК · Atzei, топография','wrist-clinical.html#atzei','атцей tfcc'],
+  ['Хрящ · модифицированная Outerbridge','cartilage.html#compare326','аутербридж'],
+  ['Стеноз · Schizas','schizas.html','шизас'],
+  ['Переходный позвонок · Castellvi','castellvi.html','кастеллви'],
+  ['Белое вещество · Fazekas, пример','small-vessel.html?case306=dwmh2','фазекас'],
+  ['Манжета · Goutallier, пример','cuff.html?cuffCase=goutallier&cuffFrame=0','гуталье'],
+  ['После шва · Sugaya, пример','shoulder-stage9.html?case=sugaya-i&frame=0','сугая'],
+  ['Блок таранной кости · Hepple, пример','talar-olt.html?case274=r2a','хеппл хеппле']
+ ]]
+];
+function consoleLinks(host,region,term){
+ const pages=new Set(region.items.map(i=>i.url.split(/[?#]/)[0]));
+ const origin=region.id==='female-pelvis'?withFemalePelvisOrigin:region.id==='male-pelvis'?withMalePelvisOrigin:url=>url;
+ const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]/g,'');
+ const words=term.split(/\s+/).map(norm).filter(Boolean);
+ const nav=document.createElement('nav');
+ nav.className='consoleRoutes';nav.setAttribute('aria-label','Задачи у консоли');
+ const key='consoleRoutes:'+region.id;
+ let saved='';
+ try{saved=sessionStorage.getItem(key)||''}catch{}
+ for(const [name,rows] of consoleRoutes){
+  const block=document.createElement('details'),head=document.createElement('summary');
+  head.textContent=name;block.append(head);
+  for(const [label,url,aliases=''] of rows){
+   if(!pages.has(url.split(/[?#]/)[0]))continue;
+   const index=norm([name,label,aliases].join(' '));
+   if(!words.every(w=>index.includes(w)))continue;
+   const a=document.createElement('a');a.textContent=label;a.href=origin(url);
+   a.onclick=()=>{try{sessionStorage.setItem(key,url)}catch{}};
+   if(saved===url){block.open=true;a.setAttribute('aria-current','location')}
+   block.append(a);
+  }
+  if(block.childElementCount===1)continue;
+  if(term)block.open=true;
+  block.ontoggle=()=>{
+   if(term)return;
+   if(!block.open){if(block.querySelector('[aria-current]'))try{sessionStorage.removeItem(key)}catch{} return}
+   for(const other of nav.children)if(other!==block)other.open=false;
+  };
+  nav.append(block);
+ }
+ if(!nav.childElementCount)return;
+ if(!document.getElementById('consoleRoutesStyle')){
+  const style=document.createElement('style');style.id='consoleRoutesStyle';
+  style.textContent=`
+  #cards .consoleRoutes{display:flex;flex-wrap:wrap;gap:5px;grid-column:1/-1;width:100%;margin:4px 0}
+  #cards .consoleRoutes details{min-width:0;flex:1 1 125px;margin:0;padding:0;border:1px solid #33586a;background:#132936;border-radius:10px}
+  #cards .consoleRoutes details[open]{flex-basis:100%}
+  #cards .consoleRoutes :is(summary,a){box-sizing:border-box;cursor:pointer;min-height:44px;padding:12px 8px;color:#99e5d7;font:600 14px/1.35 system-ui;overflow-wrap:anywhere}
+  #cards .consoleRoutes a{display:block;color:#e3edf6;border-top:1px solid #33586a;text-decoration:none}
+  #cards .consoleRoutes a[aria-current]{background:#214354}
+  `;document.head.append(style);
+ }
+ if(term)document.getElementById('noModules').hidden=true;
+ host.prepend(nav);
+}
 function render(){
  renderArea();
  if(!search.value.trim()&&regionalRoutes[area]){
   mountQuickAccess(host,{area,groups:regionalFindings(r)});
  }
  directSearch?.();
+ consoleLinks(host,r,search.value.trim());
 }
 function renderArea(){host.replaceChildren();if(groupedMenu){renderGroupedMenu();return}
 if(area==='pelvis'&&!search.value.trim()){
