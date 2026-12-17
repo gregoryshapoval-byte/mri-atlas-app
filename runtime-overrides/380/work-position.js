@@ -92,8 +92,9 @@ function save(){
  write(positionKey(entry.url),data);
  if(entry.url!==current()&&!one('#kReader[open]'))write(positionKey(current()),data);
 }
-function restore(data){
- if(!Array.isArray(data?.choices))return;
+function restore(data,dest){
+ // A newer deep link can arrive between pageshow and the first animation frame.
+ if(current()!==dest||!Array.isArray(data?.choices))return;
  for(const [s,v] of data.choices){
   if(![...groupPicks,...casePicks,'#frame','#wrist-case-photos select'].includes(s))continue;
   const n=one(s);
@@ -109,6 +110,7 @@ function restore(data){
   if(n.textContent.trim()==='Весь кадр'&&/прицел|област|приблиз|фокус|фрагмент|увелич|деталь/i.test(data.full?.[i]||''))n.click();
  });
  requestAnimationFrame(()=>{
+  if(current()!==dest)return;
   if(Number.isFinite(data.scroll))window.scrollTo({top:data.scroll,behavior:'instant'});
   const body=one('#kReader[open] .kBody');if(body&&Number.isFinite(data.body))body.scrollTop=data.body;
  });
@@ -163,7 +165,7 @@ export function installWork(){
   }
   if(!loaded&&first('atlas-ab')&&!one('#viewers')){
    loaded=true;
-   requestAnimationFrame(()=>{if(saved)restore(saved);remember()});
+   requestAnimationFrame(()=>{if(saved)restore(saved,dest);remember()});
   }
  }
  document.addEventListener('change',e=>requestAnimationFrame(()=>{fold(e.target);remember()}),true);

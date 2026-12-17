@@ -732,7 +732,9 @@ try{
     await page.getByRole('link',{name:'Открыть выход канала с метками →'}).click();
     await page.getByText('Кадр '+frame,{exact:true}).waitFor();
     await wristOverlay.locator('g[data-structure="'+structure+'"] circle').first().waitFor();
-    await page.getByRole('link',{name:'Вернуться к клиническому примеру'}).click();
+    const returnToCase=page.getByRole('link',{name:'Вернуться к клиническому примеру'});
+    assert.equal(await returnToCase.getAttribute('href'),'wrist-clinical.html#'+id);
+    await returnToCase.click();
     await page.waitForURL('**/wrist-clinical.html#'+id);
    }
    await page.goto(origin+'/assets/wrist-mri.html');
