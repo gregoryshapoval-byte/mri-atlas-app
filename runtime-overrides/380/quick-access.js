@@ -32,6 +32,9 @@ function styles(){
  if(document.getElementById('atlasQuickStyles'))return;
  const s=el('style');s.id='atlasQuickStyles';
  s.textContent=`
+ .menu19 .qGrid svg,.menu19 .qChoices svg,.menu19 .qTopics svg{background:#101d2b;border-radius:25%;box-sizing:border-box;padding:2px;flex:none}
+ .menu19 .qTopics button>svg{width:26px;height:26px}
+ .menu19 .qTopics button:has(>svg){gap:5px}
  .atlasQuick{display:block;grid-column:1/-1;min-width:0;width:100%;margin:0 0 3px}
  .atlasQuick .qGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
  .atlasQuick .qGrid[hidden]{display:none}
@@ -231,6 +234,8 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
   prefs.order[index]=key;save();
  }
  const dlg=el('dialog','','qSheet');
+ const unified=Object.keys(comparisons18).some(k=>k.startsWith(area+'/'));
+ if(unified){nav.classList.add('menu19');dlg.classList.add('menu19')}
  const titleId=id+'Title';
  dlg.setAttribute('aria-labelledby',titleId);
  dlg.addEventListener('close',()=>{if(!dlg.open){dlg.remove();dlg.replaceChildren()}});
@@ -411,6 +416,11 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
      box.append(open,more);tiles.append(box);continue;
     }
     const b=btn(t.title,preview);
+    if(unified){
+     const path=/^Норма/.test(t.title)?'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8 12l3 3 5-6':
+       /Другие примеры/.test(t.title)?'M3 4h14v12H3ZM7 20h14V8M5 13l4-4 3 3 2-2 2 2':group.icon?.[1]||groupIcon[1];
+     b.prepend(icon([t.color||group.icon?.[0]||'#93cfff',path]));
+    }
     b.style.setProperty('--tone',t.color);b.append(el('small',t.hint));tiles.append(b);
    }
    body.append(tiles);dlg.scrollTop=top;return;

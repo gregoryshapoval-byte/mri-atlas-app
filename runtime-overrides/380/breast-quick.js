@@ -79,7 +79,7 @@ export function breastHome(host){
  school.style.cssText='display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:7px;grid-column:1/-1;margin-bottom:6px';
  for(const [hash,title,hint] of [['geLearn','УЦ МЖ · Учебный центр','Уроки GE и мой прогресс'],['ge','Практикум GE','Карты и ROI']]){
   const a=document.createElement('a'),caption=document.createElement('small');
-  a.href='breast-station.html#'+hash;a.textContent=title+' ↗';
+  a.href='breast-station.html#'+hash;a.textContent=title;
   a.style.cssText='display:flex;flex-direction:column;justify-content:center;min-height:54px;padding:8px 10px;overflow-wrap:anywhere;border:1px solid #47726f;background:#14343c;color:#a7f2e3;border-radius:12px;font:650 15px/1.3 system-ui;text-decoration:none';
   if(hash==='ge')a.style.background='#172d40';
   caption.textContent=hint;caption.style.cssText='font:400 12px/1.35 system-ui;color:#c1d8e1;margin-top:3px';

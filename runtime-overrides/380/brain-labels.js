@@ -1,4 +1,4 @@
-import {makeBrainMenuIcon} from './brain-menu-icons.js';
+import {makeBrainMenuIcon,anatomyGlyph19} from './brain-menu-icons.js';
 import {brainRasterPlan,brainRasterOpacity,BrainFieldCache} from './brain-raster-plan.js';
 import {majorBrainCategory,majorBrainPath,majorBrainChildren,majorBrainLabel,majorBrainFilterPath,majorBrainTarget,sourceStructureIds,sourceStructureEntries,groupMajorPoints} from './brain-major-menu.js';
 import {softTissueRoots,softTissueIds,newSoftTissueIds,softTissueGroupFor,softTissueFrame,softTissueDetailVisible,drawHeadSoftTissueFields} from './head-soft-tissue-menu.js';
@@ -27,7 +27,7 @@ import {setupBlocks,syncBlocks,catalogMenu,catalogSearch} from './wrist-catalog.
 import {wristLabels} from './wrist-viewer.js';
 import {decodedImage,LatestFrame} from './brain-frame-cache.js';
 import {visiblePoints,screenLayout,distinctReviewPoints} from './brain-screen-labels.js';
-import {anatomyGroupIcon} from './anatomy-icons.js';
+import {anatomyGroupIcon,anatomyIconKey} from './anatomy-icons.js';
 const NS='http://www.w3.org/2000/svg';
 const brainAnatomyGroups = [
  {id:'hemispheres', name:'Доли и кора', filters:[976,...corticalLobes,977]},
@@ -754,6 +754,10 @@ export class AnnotationLayer{
    }else if(overview && isSkullSpaceGroup(f.id)){const swatch=document.createElement('span');swatch.style.cssText='width:.8rem;height:.8rem;border-radius:50%;flex:0 0 .8rem;margin-inline-end:.5rem;background:'+f.color;open.append(swatch);
    }else if(overview && isHeadMuscleFilter(f.id)){const swatch=document.createElement('span');swatch.style.cssText='width:.8rem;height:.8rem;border-radius:50%;flex:0 0 .8rem;margin-inline-end:.5rem;background:#CF9BFF';open.append(swatch);
    }else if(overview && isNerveFilter(f.id)){const swatch=document.createElement('span');swatch.style.cssText='width:.8rem;height:.8rem;border-radius:50%;flex:0 0 .8rem;margin-inline-end:.5rem;background:#FFE34B';open.append(swatch);
+   }else if(!overview&&['foot-mri','wrist-mri','hand-mri','shoulder-mri','knee-mri','male-pelvis-mri','female-pelvis-mri','orbits-anatomy','breast-mri'].includes(document.body.dataset.module)){
+    const glyph=anatomyGlyph19(anatomyIconKey(f,this.v.series.module),f.name);
+    glyph.style.cssText='display:block;flex:0 0 27px;width:27px;height:27px;margin-inline-end:6px';
+    open.append(glyph);
    }else if(!overview){
     const im=document.createElement('img');im.src=anatomyGroupIcon(f,this.v.series.module);
     im.alt='';im.width=40;im.height=40;im.decoding='async';open.append(im);

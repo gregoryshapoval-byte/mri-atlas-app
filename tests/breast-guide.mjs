@@ -37,9 +37,12 @@ for(const term of ['часы','циферблат','по часам','локал
 assert.match(read('breast-mri.html'),/id="breastClock"><h3>Часы и сторона пациента<\/h3><div id="clockFigure"/);
 const code=read('breast232.js');
 const route=code.slice(code.indexOf('function openReferenceTab()'),code.indexOf("tab('patterns');\nopenReferenceTab();"));
-const go=Function('location','tabs','tab','$','requestAnimationFrame','document',route+'\nreturn openReferenceTab') ;
+const go=Function('location','tabs','tab','$','requestAnimationFrame','document','data','selectCategory',route+'\nreturn openReferenceTab') ;
 const visited=[];
 for(const hash of ['#breastClock','#lexicon','#birads']){
- go({hash},['lexicon','birads'].map(tab=>({dataset:{tab}})),id=>visited.push(id),id=>({hidden:false,scrollIntoView:()=>visited.push(id)}),fn=>fn(),{readyState:'complete'})();
+ go({hash},['lexicon','birads'].map(tab=>({dataset:{tab}})),id=>visited.push(id),id=>({hidden:false,scrollIntoView:()=>visited.push(id)}),fn=>fn(),{readyState:'complete'},{categories:[['4']]},()=>assert.fail('Empty category'))();
 }
 assert.deepEqual(visited,['lexicon','#breastClock','lexicon','birads']);
+const selected=[];
+go({hash:'#birads',search:'?birads=4'},[{dataset:{tab:'birads'}}],id=>selected.push(id),()=>null,fn=>fn(),{readyState:'complete'},{categories:[['3'],['4']]},row=>selected.push(row[0]))();
+assert.deepEqual(selected,['birads','4']);

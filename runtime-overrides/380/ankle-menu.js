@@ -107,8 +107,8 @@ const paths=[
  'M16 4Q6 16 6 20a10 9 0 0 0 20 0Q26 16 16 4ZM11 21q0 3 4 3'
 ];
 function icon(i){
- const color=['347C6C','6651A9','426FA6','A05844','826339','87557A','287685','495F7D','8A5673','356E8A'][i];
- return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#'+color+'"/><path d="'+paths[i]+'" stroke="white" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+ const color=['77decd','c3a7f3','92bcff','f4ac87','ffd38b','f5a1ce','72dbed','98bff1','ffda72','77c7f6'][i];
+ return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="12" fill="#101d2b"/><path transform="scale(1.5)" d="'+paths[i]+'" stroke="#'+color+'" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
 }
 export function ankleMenu(host,row){
  const rows=[...host.children];

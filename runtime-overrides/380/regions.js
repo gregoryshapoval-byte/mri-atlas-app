@@ -132,8 +132,27 @@ const sectionMenuIcons = new Map([
  ['brain-clinical299.html#tumor-adult','tumor-adult'],
  ['brain-clinical299.html#tumor-other','tumor-other']
 ]);
+// All main rows share the silhouette and stroke used by the brain menu.
+const rowPaths19={
+ 'breast-mri':['#7fdaca','M9 25Q18 12 33 16Q43 17 38 31Q24 41 9 25ZM18 23a5 5 0 1 0 10 0a5 5 0 1 0-10 0M31 23l4 3m-5 3 2 3'],
+ 'breast-real':['#a8c6ff','M8 12h32v24H8ZM13 18h3m-3 6h3m-3 6h3M22 22a6 6 0 1 0 12 0a6 6 0 1 0-12 0'],
+ 'breast-bpe':['#f8a8c7','M7 26Q13 9 31 13Q43 18 38 30Q24 40 7 26ZM16 24h2m5-5h2m4 6h2m-9 4h2'],
+ 'breast-implants':['#b59cef','M8 27Q13 11 28 11Q43 11 40 28Q28 44 8 27ZM14 26Q20 13 31 17Q39 20 34 27Q25 34 14 26Z'],
+ 'breast-postop':['#ffbf82','M9 32L37 12M14 21l7 10m0-15 7 10m0-15 7 10'],
+ 'breast-mimics':['#76d9bf','M6 25a10 10 0 1 0 20 0a10 10 0 1 0-20 0M22 25a10 10 0 1 0 20 0a10 10 0 1 0-20 0'],
+ 'breast-staging':['#98b9ff','M8 9v30h32M14 32v-6h5v6m4 0V20h5v12m4 0V12h5v20'],
+ 'breast-response':['#8be4cc','M8 18a9 9 0 1 0 18 0a9 9 0 1 0-18 0M31 33a5 5 0 1 0 10 0a5 5 0 1 0-10 0M16 34h9l-4-4m4 4-4 4'],
+ 'breast-birads':['#ffd18a','M24 13Q16 7 7 11v25q9-4 17 2 8-6 17-2V11q-9-4-17 2v25M12 18h7m10 0h7M12 24h7m10 0h7'],
+ 'morton-neuroma':['#ffd676','M24 39V24M24 20L13 9M24 20L34 9M18 24a6 6 0 1 0 12 0a6 6 0 1 0-12 0'],
+ 'foot-nerves':['#ffda72','M23 8v16L12 34v6m11-16 12 10v6M23 24v16M13 10l10 8 10-8'],
+ 'foot-stress':['#f9ac86','M15 8v11l8 4-7 4v13M32 8v10l-8 4 8 6v12'],
+ 'foot-arthritis':['#eaa5b4','M12 8l2 10q10 5 20 0l2-10M12 40l2-10q10-5 20 0l2 10M7 22l5 3m29-3-5 3'],
+ 'bone-marrow':['#87d7ed','M16 9h16v30H16ZM21 14v20m6-20v20'],
+ 'bone-lesions':['#d2a4f6','M14 8q6 16 0 32M34 8q-6 16 0 32M19 24a5 5 0 1 0 10 0a5 5 0 1 0-10 0']
+};
 function brainIcon(key) {
-  const [color,drawing] = (area==='bones' ? boneIcons[key] : area==='knee' ? kneeIcons[key] : area==='orbits' ? orbitsIcons[key] : area==='wrist' ? wristIcons[key] : area==='shoulder' ? shoulderIcons[key] : area==='male-pelvis' ? malePelvisIcons[key] : area==='female-pelvis' ? femalePelvisIcons[key] : undefined) ?? brainIcons[key];
+  const preset=rowPaths19[key];
+  const [color,drawing] = preset?[preset[0],'<path d="'+preset[1]+'"/>']:(area==='bones' ? boneIcons[key] : area==='knee' ? kneeIcons[key] : area==='orbits' ? orbitsIcons[key] : area==='wrist' ? wristIcons[key] : area==='shoulder' ? shoulderIcons[key] : area==='male-pelvis' ? malePelvisIcons[key] : area==='female-pelvis' ? femalePelvisIcons[key] : undefined) ?? brainIcons[key];
   return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="12" fill="#101d2b"/><g color="'+color+'" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</g></svg>');
 }
 const temporalBoneGroups = [
@@ -266,7 +285,9 @@ function brainRow(tag, {title, description, thumb, url}) {
   }
   const icon = document.createElement('img');
   const sectionIcon = illustratedMenu ? menuSectionIcons.get(url) : undefined;
-  icon.src = sectionIcon ? brainIcon(sectionIcon) : thumb;
+  const name=url?.split(/[?#]/)[0].replace(/\.html$/,'');
+  icon.src = sectionIcon ? brainIcon(sectionIcon) :
+    (area==='breast'||area==='foot')&&rowPaths19[name]?brainIcon(name):thumb;
   icon.alt = '';
   icon.loading = 'lazy';
   const text = document.createElement('span');
@@ -295,6 +316,7 @@ if (bones) {
     #cards.bonesCompact .brainRowDescription { font-size:12px; line-height:1.3; margin-top:3px }
     #cards.bonesCompact .brainRowDescription:empty { display:none }
     #cards.bonesCompact .boneShortcuts { display:grid; grid-template-columns:1fr 1fr; gap:7px }
+    #cards.bonesCompact [data-glyph19]::before{content:'';display:inline-block;width:21px;height:21px;background:var(--glyph19) center/contain no-repeat;margin-right:4px;vertical-align:middle}
     #cards.bonesCompact .boneShortcuts .brainRow { display:flex; justify-content:center; padding:6px; min-height:44px; text-align:center; color:#8ce4d6 }
     #cards.bonesCompact .boneShortcuts .brainRowTitle { font-size:13px; color:inherit }
     #cards.bonesCompact .boneShortcuts :is(img,.brainRowDescription,.brainRowChevron) { display:none }
@@ -398,6 +420,12 @@ if(compactRegions18.includes(area)){
   .compactRegion18 #heading{flex:1;min-width:0;margin:0;text-align:center;font:700 clamp(16px,5vw,21px)/1.15 system-ui;overflow-wrap:anywhere}
   .compactRegion18 .regionHeading,.compactRegion18 .sectionLine:has(#sectionCount:empty),.compactRegion18 .areaMatches:empty{display:none}
   .compactRegion18 .menuMain{padding-top:6px}
+  #cards [data-glyph19]::before{content:'';display:inline-block;background:var(--glyph19) center/contain no-repeat;width:21px;height:21px;flex:0 0 21px;margin-right:5px;vertical-align:middle}
+  #cards .consoleRoutes [data-glyph19]:not(summary){padding-left:8px}
+  #cards .atlasQuick.menu19 .qGrid svg{width:25px;height:25px}
+  #cards .brainRow>img{width:44px;height:44px;object-fit:contain;border-radius:11px}
+  .compactRegion18 #breastSchool a[data-glyph19]{flex-direction:row!important;line-height:1.25}
+  .compactRegion18 .menuMain>.areaShortcuts [data-glyph19]::before{content:'';display:inline-block;vertical-align:middle;width:20px;height:20px;margin-right:4px;background:var(--glyph19) center/contain no-repeat}
   .compactRegion18 .moduleSearch{margin:0 0 5px;min-height:44px}
   .compactRegion18 .areaShortcuts{margin:0 0 4px;gap:4px}
   .compactRegion18 .areaShortcuts button{flex:1 1 auto;padding:5px;font-size:13px}
@@ -733,6 +761,33 @@ function consoleLinks(host,region,term){
  if(term)document.getElementById('noModules').hidden=true;
  host.prepend(nav);
 }
+// Only decorate navigation, never clinical images, anatomical swatches or example crops.
+const taskIcons19=[
+ [/стадир|tnm|figo/i,'#ffb57a','M4 27V7M4 27H28M9 22V17H12V22M16 22V12H19V22M23 22V6H26V22'],
+ [/измер|размер|угол|плотност/i,'#8cc8ff','M4 21L21 4L28 11L11 28ZM10 15L14 19M15 10L18 13M20 5L24 9'],
+ [/описан|заключен|шаблон/i,'#86e4cf','M7 4H20L25 9V28H7ZM19 4V10H25M12 15H21M12 20H21M12 24H17'],
+ [/недав|последние/i,'#b0cbff','M5 10A12 12 0 1 1 5 21M5 5V11H11M16 9V16L21 19'],
+ [/навигатор|протокол/i,'#8bded7','M4 16a12 12 0 1 0 24 0a12 12 0 1 0-24 0M22 10L18 18L10 22L14 14Z'],
+ [/практикум/i,'#8cc8ff','M4 5H28V23H4ZM10 28H22M16 23V28M7 16H11L14 10L18 19L21 14H25'],
+ [/учебн|^уц/i,'#beb2ff','M3 12L16 5L29 12L16 19ZM8 16V23Q16 28 24 23V16M28 13V23'],
+ [/циферблат/i,'#fcaaaf','M4 16a12 12 0 1 0 24 0a12 12 0 1 0-24 0M16 5V9M16 23V27M5 16H9M23 16H27M16 16L22 10'],
+ [/нерв|денервац/i,'#ffda72','M16 4V15L7 24V28M16 14L24 20V28M16 15V27M10 5L16 10L22 5'],
+ [/отёк|отек/i,'#81ceff','M16 4Q5 16 6 20a10 9 0 0 0 20 0Q27 16 16 4ZM11 21q0 3 4 3'],
+ [/./,'#c6b0ff','M5 6H10V11H5ZM5 14H10V19H5ZM5 22H10V27H5ZM14 8H27M14 16H27M14 24H27']
+];
+function decorate19(){
+ if(!compactRegions18.includes(area)&&!bones)return;
+ const selector='.consoleRoutes :is(summary,a,button),.areaShortcuts>button,.kTop a,.fpDirect a,#breastSchool a,.bonesCompact .row a,details>a:not(.brainRow)';
+ for(const n of [...host.querySelectorAll(selector),...document.querySelectorAll('.compactRegion18 .menuMain>.areaShortcuts>button')]){
+  if(n.querySelector('img,svg')||n.closest('.areaMatches')||n.dataset.glyph19)continue;
+  const label=n.textContent.trim();
+  if(!label||label.includes('Избранное')||label==='Очистить')continue;
+  const parent=n.closest('details')?.querySelector('summary')?.textContent||'';
+  const [,color,path]=taskIcons19.find(([re])=>re.test(label+' '+parent));
+  const uri='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#101d2b"/><path d="'+path+'" stroke="'+color+'" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  n.dataset.glyph19='';n.style.setProperty('--glyph19','url("'+uri+'")');
+ }
+}
 function render(){
  renderArea();
  if(!search.value.trim()&&regionalRoutes[area]){
@@ -753,6 +808,7 @@ function render(){
   }
  }
  directSearch?.();
+ decorate19();
 }
 function renderArea(){host.replaceChildren();if(groupedMenu){renderGroupedMenu();return}
 if(area==='pelvis'&&!search.value.trim()){

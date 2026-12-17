@@ -1,3 +1,4 @@
+import {makeBrainMenuIcon} from './brain-menu-icons.js';
 import {orbitProfiles} from './orbits-anatomy-profiles.js';
 import {orbitalGroups,orbitalDefinitions} from './orbits-menu.js';
 const names={ax:'Аксиальная',cor:'Корональная',sag:'Сагиттальная'};
@@ -24,7 +25,13 @@ function render(){
  for(const [id,title,,ids]of orbitalGroups){
   const relevant=ids.filter(i=>!q||normalize(title).includes(q)||normalize(byId.get(i).name+' '+(alias.get(i)||'')).includes(q));
   if(!relevant.length)continue;
-  const group=el('details');group.open=!!q||open.has(id);group.append(el('summary',title),links(byId.get(id)));
+  const group=el('details');group.open=!!q||open.has(id);const header=el('summary',title);
+  const glyph=makeBrainMenuIcon(id);
+  if(glyph){
+   glyph.style.cssText='display:inline-block;vertical-align:middle;margin-right:7px;width:27px;height:27px';
+   header.prepend(glyph);
+  }
+  group.append(header,links(byId.get(id)));
   group.addEventListener('toggle',()=>{if(q||!group.isConnected)return;group.open?open.add(id):open.delete(id);save();});
   for(const i of relevant){const p=byId.get(i),a=el('div');a.className='orbitPart';a.append(el('h2',p.name),links(p));group.append(a);}
   host.append(group);

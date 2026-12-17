@@ -79,6 +79,9 @@ export function brainMenuIconSpec(key){
 }
 export function makeBrainMenuIcon(key){
  const spec=brainMenuIconSpec(key);if(!spec)return null;
+ return drawMenuGlyph(spec);
+}
+function drawMenuGlyph(spec){
  const svg=document.createElementNS(NS,'svg');
  for(const [k,v]of Object.entries({viewBox:'0 0 32 32',class:'brainMenuGlyph','aria-hidden':'true',focusable:'false','data-icon':spec.kind}))svg.setAttribute(k,v);
  const tile=document.createElementNS(NS,'rect');
@@ -90,4 +93,44 @@ export function makeBrainMenuIcon(key){
   svg.append(p);
  }
  return svg;
+}
+
+// Shared 32-unit anatomy glyphs. Shape identifies the group, never a mask.
+const symbols19={
+ vein:['#76b5ff','M16 28V10L9 4M16 10L23 4M16 20L7 13M16 20L25 13M12 24L16 21L20 24'],
+ fascia:['#d8abf7','M5 10Q13 3 27 9M5 15Q13 8 27 14M5 20Q13 13 27 19M5 25Q13 18 27 24'],
+ male:['#8abcf7','M6 19a7 7 0 1 0 14 0a7 7 0 1 0-14 0M18 14L27 5M19 5H27V13'],
+ urethra:['#8cdbc2','M7 5Q7 13 14 14V27M25 5Q25 13 18 14V27M11 5H21'],
+ 'prostate-zones':['#8dc8ff','M4 16a12 9 0 1 0 24 0a12 9 0 1 0-24 0M9 14a7 5 0 1 0 14 0a7 5 0 1 0-14 0M16 10V25'],
+ digestive:['#f4bb83','M6 24V9Q6 6 10 6H23Q27 6 27 11V20Q27 23 22 23H16V28M11 19V12H21V17H16'],
+ 'pelvic-floor':['#c6a6ed','M4 9Q16 28 28 9M4 15Q16 33 28 15M16 5V14M13 11L16 14L19 11'],
+ bone:['#b6d6ef','M10 6C5 2 1 9 7 12L20 25C23 32 31 26 26 22C31 17 25 12 21 18L14 11C18 6 13 2 10 6Z'],
+ joint:['#6fdaca','M9 4L8 12Q16 16 24 12L23 4M8 28L9 20Q16 16 23 20L24 28M9 16H23'],
+ ligament:['#ffbf79','M7 5L24 27M11 5L28 27M25 5L8 27M21 5L4 27'],
+ tendon:['#99c8ff','M8 5Q21 13 10 27M13 5Q26 13 15 27M18 5Q31 13 20 27'],
+ muscle:['#f897aa','M5 27L9 21Q6 10 21 9L27 4M6 28L12 24Q24 26 24 12L28 6M11 21L21 12M14 22L22 14'],
+ nerve:['#f5da79','M15 4V15L7 23V28M15 14L24 20V27M15 15V27M10 5L15 10L22 5'],
+ vessel:['#ff92a2','M10 27Q19 16 14 4M15 13L25 6M16 17L24 22M14 10L7 7M12 22L6 18'],
+ organ:['#80dfbf','M6 17C4 6 12 5 16 9C21 4 28 7 26 17Q24 24 16 25Q8 24 6 17ZM16 25V29'],
+ pelvis:['#bfa4ef','M13 13Q6 2 4 9Q2 14 9 18Q12 29 16 25Q20 29 23 18Q30 14 28 9Q26 2 19 13M13 13L16 19L19 13Z'],
+ uterus:['#f9a6c4','M12 11Q16 8 20 11Q23 16 18 21V27H14V21Q9 15 12 11ZM12 12Q2 3 5 15M20 12Q30 3 27 15M5 18H8M24 18H27'],
+ prostate:['#9ebcfc','M5 16Q5 8 16 9Q27 8 27 16Q26 24 16 25Q6 24 5 16ZM16 5V27M10 12Q16 22 22 12'],
+ ring:['#baafff','M5 16a11 9 0 1 0 22 0a11 9 0 1 0-22 0M11 16a5 4 0 1 0 10 0a5 4 0 1 0-10 0'],
+ layers:['#71d5ce','M4 11L16 5L28 11L16 17ZM5 16L16 22L27 16M5 21L16 27L27 21'],
+ node:['#80dfbc','M17 5C5 6 4 17 7 23S19 27 20 20C19 14 29 16 26 9Q23 4 17 5ZM12 20Q10 12 19 11'],
+ eye:['#7cccf8','M3 16Q16 0 29 16Q16 32 3 16ZM11 16a5 5 0 1 0 10 0a5 5 0 1 0-10 0']
+};
+export function anatomyGlyph19(key,name){
+ const kind=/нерв|сплетен/i.test(name)?'nerve':
+  Object.hasOwn(symbols19,key)?key:
+  /ligament|collateral|interosseous|palmar|dorsal/.test(key)?'ligament':
+  /sheath|tendon|insertion/.test(key)?'tendon':
+  /disc|labrum|tfcc|capsule|bursa|recess/.test(key)?'ring':
+  /artery|vein|sinus/.test(key)?'vessel':/plexus|nerve/.test(key)?'nerve':
+  /compartments/.test(key)?'muscle':
+  key==='female'?'uterus':key==='urinary'?'organ':
+  /pelv/.test(key)?'pelvis':/bone|radius|ulna|hand|forearm|sacrum|vertebra/.test(key)?'bone':
+  /глаз|орбит/.test(name.toLowerCase())?'eye':'layers';
+ const [color,d]=symbols19[kind];
+ return drawMenuGlyph({kind,color,paths:[d]});
 }
