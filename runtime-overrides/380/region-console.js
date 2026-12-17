@@ -7,7 +7,7 @@ import {wristHits} from './wrist-quick.js';
 import {shoulderHits} from './shoulder-quick.js';
 import {kneeHits} from './knee-quick.js';
 import {catalog} from './search252-catalog.js';
-import {prepare,search,normalize} from './search252-core.js';
+import {prepare,search,normalize,clinicalQueries} from './search252-core.js';
 import {getItems,resumeURL} from './personal252.js';
 import {withMalePelvisOrigin} from './male-pelvis-navigation.js';
 import {withFemalePelvisOrigin} from './female-pelvis-navigation.js';
@@ -75,14 +75,10 @@ export function regionalSearch(region,items,input,host){
    }else{
      index??=prepare(entries.map(e=>({...e,text:canonical([e.title,...(e.aliases||[])].join(' '))})));
      results=search(index,query);
-     if(region.id==='breast')results=[...breastHits(input.value),...results];
-     if(region.id==='brain')results=[...brainHits(input.value),...results];
-     if(region.id==='orbits')results=[...orbitHits(input.value),...results.filter(e=>!e.url.startsWith('orbits-optic.html'))];
-     if(pelvis)results=[...pelvicHits(input.value,region.id),...results];
-     if(region.id==="wrist")results=[...wristHits(input.value),...results];
-     if(region.id==="shoulder")results=[...shoulderHits(input.value),...results];
-     if(region.id==='foot')results=[...ankleHits(input.value),...results];
-     if(region.id==="knee")results=[...kneeHits(input.value),...results];
+     const lookup={breast:breastHits,brain:brainHits,orbits:orbitHits,wrist:wristHits,
+       shoulder:shoulderHits,foot:ankleHits,knee:kneeHits}[region.id]||(pelvis?pelvicHits:null);
+     if(region.id==='orbits')results=results.filter(e=>!e.url.startsWith('orbits-optic.html'));
+     if(lookup)results=[...clinicalQueries(input.value).flatMap(q=>lookup(q,region.id)),...results];
    }
    const seen=new Set([...host.querySelectorAll('a[href]')].filter(a=>!a.closest('details:not([open])')).map(a=>a.getAttribute('href')));
    const direct=results.filter(e=>{const dest=href(e.url);if(!mode&&seen.has(dest))return false;seen.add(dest);return true});

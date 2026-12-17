@@ -12,9 +12,9 @@ class Element {
 const document={head:new Element(),createElement:t=>new Element(t),getElementById:()=>({})};
 const memory=new Map(),storage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)};
 const code=read('regions').split('const consoleRoutes=')[1].split('function render(){')[0];
-const {regions,consoleLinks,consoleRoutes}=Function('document','sessionStorage',
+const {regions,consoleLinks,consoleRoutes}=Function('document','sessionStorage','clinicalQueries',
  ['anatomy-regions','male-pelvis-navigation','female-pelvis-navigation'].map(read).join('\n')+
- '\nconst consoleRoutes='+code+'\nreturn {regions,consoleLinks,consoleRoutes}')(document,storage);
+ '\nconst consoleRoutes='+code+'\nreturn {regions,consoleLinks,consoleRoutes}')(document,storage,Function(read('search252-core')+'\nreturn clinicalQueries')());
 function draw(area,q=''){
  const host=new Element();
  consoleLinks(host,regions.find(r=>r.id===area),q);

@@ -1,4 +1,5 @@
 import './atlas-references.js';
+import {clinicalQueries} from './search252-core.js';
 import {mountQuickAccess} from './quick-access.js';
 import {ankleMenu} from './ankle-menu.js';
 import {breastHome} from './breast-quick.js';
@@ -309,7 +310,7 @@ function renderGroupedMenu() {
     search.placeholder = 'Найти диагноз или признак';
     document.querySelector('#crumb').hidden = true;
     if (term) {
-      const hits = bones.find(term);
+      const hits = [...new Map(clinicalQueries(term).flatMap(q=>bones.find(q)).map(i=>[i.url,i])).values()];
       count.textContent = String(hits.length);
       empty.hidden = hits.length > 0;
       host.append(...hits.map(item=>brainRow('a',item)));
@@ -326,7 +327,8 @@ function renderGroupedMenu() {
   const query = term.toLocaleLowerCase('ru').replace(/ё/g,'е');
   const matchingGroups = illustratedMenu && query ? groupedMenu.filter(g=>g.title?.toLocaleLowerCase('ru').replace(/ё/g,'е').includes(query)) : [];
   const groupMatches = new Set(matchingGroups.flatMap(g=>g.urls));
-  const results = groupedItems.filter(item => matches(item, term) || groupMatches.has(item.url))
+  const variants=clinicalQueries(term);
+  const results = groupedItems.filter(item => !term || variants.some(q=>matches(item,q)) || groupMatches.has(item.url))
     .filter(item=>area!=='orbits'||!item.url.startsWith('orbits-optic.html'));
   const byUrl = new Map(results.map(item => [item.url, item]));
   if (illustratedMenu && !bones) document.querySelector('#regionDescription').textContent = area==='knee' ? '3D-ракурсы, МР-анатомия и клинические разборы' : ['male-pelvis','female-pelvis'].includes(area) ? 'МР-анатомия, лимфоузлы и клиническая диагностика' : 'МР-анатомия, диагностический навигатор и клинические модули';
@@ -602,7 +604,7 @@ function consoleLinks(host,region,term){
  const pages=new Set(region.items.map(i=>i.url.split(/[?#]/)[0]));
  const origin=region.id==='female-pelvis'?withFemalePelvisOrigin:region.id==='male-pelvis'?withMalePelvisOrigin:url=>url;
  const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]/g,'');
- const words=term.split(/\s+/).map(norm).filter(Boolean);
+ const queries=clinicalQueries(term).map(q=>q.split(/\s+/).map(norm).filter(Boolean));
  const nav=document.createElement('nav');
  nav.className='consoleRoutes';nav.setAttribute('aria-label','Задачи у консоли');
  const key='consoleRoutes:'+region.id;
@@ -613,8 +615,10 @@ function consoleLinks(host,region,term){
   head.textContent=name;block.append(head);
   for(const [label,url,aliases=''] of rows){
    if(!pages.has(url.split(/[?#]/)[0]))continue;
-   const index=norm([name,label,aliases].join(' '));
-   if(!words.every(w=>index.includes(w)))continue;
+   if(term){
+    const index=clinicalQueries([name,label,aliases].join(' ')).map(norm);
+    if(!queries.some(words=>words.length&&index.some(s=>words.every(w=>s.includes(w)))))continue;
+   }
    const a=document.createElement('a');a.textContent=label;a.href=origin(url);
    a.onclick=()=>{try{sessionStorage.setItem(key,url)}catch{}};
    if(saved===url){block.open=true;a.setAttribute('aria-current','location')}
@@ -649,8 +653,8 @@ function render(){
  if(!search.value.trim()&&regionalRoutes[area]){
   mountQuickAccess(host,{area,groups:regionalFindings(r)});
  }
- directSearch?.();
  consoleLinks(host,r,search.value.trim());
+ directSearch?.();
 }
 function renderArea(){host.replaceChildren();if(groupedMenu){renderGroupedMenu();return}
 if(area==='pelvis'&&!search.value.trim()){
@@ -663,7 +667,8 @@ if(area==='pelvis'&&!search.value.trim()){
  }
  host.append(choices)
 }
-const items=r.items.filter(i=>matches(i,search.value));count.textContent=items.length+' / '+r.items.length;empty.hidden=!!items.length;for(const g of groupItems(items)){const section=document.createElement('section');section.className='moduleGroup';section.dataset.group=g.id;const h=document.createElement('h2');h.className='moduleGroupTitle';h.textContent=g.title;const n=document.createElement('span');n.textContent=g.items.length;h.append(n);const d=document.createElement('p');d.className='moduleGroupDescription';d.textContent=g.description;const grid=document.createElement('div');grid.className='sectionCards';grid.append(...g.items.map(card));section.append(h,d,grid);host.append(section)}}
+const variants=clinicalQueries(search.value);
+const items=r.items.filter(i=>!search.value.trim()||variants.some(q=>matches(i,q)));count.textContent=items.length+' / '+r.items.length;empty.hidden=!!items.length;for(const g of groupItems(items)){const section=document.createElement('section');section.className='moduleGroup';section.dataset.group=g.id;const h=document.createElement('h2');h.className='moduleGroupTitle';h.textContent=g.title;const n=document.createElement('span');n.textContent=g.items.length;h.append(n);const d=document.createElement('p');d.className='moduleGroupDescription';d.textContent=g.description;const grid=document.createElement('div');grid.className='sectionCards';grid.append(...g.items.map(card));section.append(h,d,grid);host.append(section)}}
 if(r){document.title=r.name+' · MRIAtlas';document.querySelector('#regionImage').src=illustratedMenu?menuIcon(area+'-header'):r.image;search.addEventListener('input',()=>{saveBrainMenu();render()});render()}else{document.querySelector('#regionImage').hidden=true;search.parentElement.hidden=true;count.textContent='0';empty.hidden=true}
 
 if(r?.id==='knee')document.body.classList.add('knee272-menu');
