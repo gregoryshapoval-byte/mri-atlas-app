@@ -1,3 +1,4 @@
+import {entry,topicFor} from './breast-atlas.js';
 import {gallery as comparisonFrames} from './comparison-frames.js';
 import {diagnostic,fromGallery} from './diagnostic-pairs.js';
 import {review as foldCase, following, revealReview} from './clinical-review.js';
@@ -189,6 +190,9 @@ for(const id of Object.keys(views)){
  else [...nav.children].forEach((a,i)=>a.textContent=['Снимки','Схема',quiz?'Ответ':'Описание'][i]);
  nav.before(brief(prompts[id]||[c.sign,c.diff,c.trap]));
  viewers.set(card,viewer(id,grid));
+ const comparisonKey=topicFor(id);
+ if(quiz)entry(card.querySelector('.case-answer summary'),comparisonKey);
+ else if(comparisonKey)entry(nav,comparisonKey);
  if(!quiz&&c)diagnostic(card,{...fromGallery(comparisonFrames.breast[c.peer],c.diff,c.trap),caseId:id,sign:c.sign,peerSign:cases[c.peer]?.sign});
  const tools=grid.nextElementSibling;
  if(quiz){

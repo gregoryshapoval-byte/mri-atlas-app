@@ -1,3 +1,9 @@
+import {chart,entry,topicFor} from './breast-atlas.js';
+function compareAt(id,key){
+ const h=document.getElementById(id);
+ h.parentNode.querySelector('.breastAtlasEntry')?.remove();
+ entry(h.nextElementSibling?.matches('.bClinical')?h.nextElementSibling:h,key);
+}
 import {cases} from './breast-quick.js';
 import {categoryExamples} from './breast-birads-examples.js';
 import {data} from './breast-mri-data.js';
@@ -46,40 +52,23 @@ function nmeExamples(show){
 }
 
 function pattern(c){
+ if(!c.category&&['nodes','extent','response','duct','postop','bpe','segment','linear','mass','infection'].includes(c.id))return chart(topicFor(c.id));
  if(c.id==='rings')return nmeDiagram();
  let s=breast(),label='Схема локализации и морфологии',extra='';const orange='#efab88',yellow='#e3c884',purple='#9e8bbf';
- if(c.id==='bpe'){for(let i=0;i<32;i++){const x=155+(i%8)*27,y=145+Math.floor(i/8)*45;s+=circle(x,y,5+(i%3)*2,orange)}label='BPE: распределённое усиление';extra='Оценить уровень и симметрию'}
  if(c.id==='cyst'){s+=circle(280,220,56,'#62aabd','#b6dbe5',2)+circle(280,220,60,'none',orange,3);label='Киста: содержимое без усиления';extra='Тонкий гладкий край допустим'}
  if(c.id==='fibro'){s+=`<ellipse cx="278" cy="224" rx="78" ry="48" fill="${purple}" stroke="${orange}" stroke-width="4"/>`+path('M237 192 Q258 226 241 255 M295 179 Q279 224 305 266','none','#17232d',7);label='Узел: овал и тёмные перегородки';extra='Совокупность признаков, не один T2'}
  if(c.id==='fat'){s+=circle(280,220,64,yellow,orange,4)+path('M247 197 Q285 182 316 220 M245 248 Q278 231 316 246','none','#a88d60',3);label='Макроскопический жир';extra='Подтвердить подавление на FS'}
- if(['mass','extent','response'].includes(c.id)){
+ if(c.id==='mass'){
   s+=path('M240 164 L263 180 L294 159 L310 187 L344 204 L324 230 L341 264 L301 271 L283 297 L262 269 L224 278 L223 242 L205 219 L228 199Z',purple,orange,5);
   for(let i=0;i<12;i++){const a=i*Math.PI/6,x=278+Math.cos(a)*78,y=226+Math.sin(a)*68;s+=path(`M${x} ${y} L${278+Math.cos(a)*96} ${226+Math.sin(a)*86}`,'none',orange,2)}
-  if(c.id==='extent'){s+=circle(377,182,17,purple,orange,3)+path('M345 170 L365 170','none',yellow,2);label='Индексный рак и отдельная находка';extra='Расстояние и влияние на тактику'}
-  else if(c.id==='response'){s+=path('M262 203 L273 215 L285 203','none','#aef3d9',6);label='Остаточное усиление и клипса';extra='МР-ответ не равен pCR'}
-  else{label='Неправильный узел / спикулы';extra='Морфология + DCE + клиника'}
+  label='Неправильный узел / спикулы';extra='Морфология + DCE + клиника';
  }
- if(['linear','segment'].includes(c.id)){
-  if(c.id==='segment')s+=path('M436 228 L178 126 Q153 225 184 325Z','#a8796855',orange,2);
-  if(c.id==='linear')s+=path('M425 232 L344 223 L288 186 M344 223 L282 249 L226 259','none',orange,10);
-  else for(let i=0;i<18;i++){const x=185+(i%6)*35,y=165+Math.floor(i/6)*58+(i%2)*7;if(c.id==='segment'&&Math.abs(y-228)>(436-x)/258*100-12)continue;s+=circle(x,y,8+(i%3)*3,orange,orange,1)}
-  label=c.id==='segment'?'Сегментарное NME: вершина к соску':'Линейное / ветвящееся NME';extra='Распределение и рисунок — отдельно';
- }
- if(c.id==='duct'){s+=path('M429 230 L345 229 L279 201','none',yellow,18)+circle(351,229,15,purple,orange,5);label='Содержимое протока и солидный узел';extra='T1 до контраста + субтракция'}
- if(c.id==='nodes'){s+=`<ellipse cx="235" cy="207" rx="56" ry="32" fill="${purple}" stroke="${orange}" stroke-width="3"/>`+path('M209 202 Q241 179 256 210 Q238 225 213 214Z',yellow)+circle(358,254,41,purple,orange,6);label='Узлы: морфология, кора и ворота';extra='Положения узлов здесь условные'}
- if(c.id==='infection'){s+=circle(280,220,97,'#a084bd44')+circle(280,220,56,'#62aabd',orange,12);label='Полость, стенка и перифокальный отёк';extra='Гной может ограничивать диффузию'}
- if(c.id==='postop'){s+=circle(280,220,66,'#62aabd',orange,3)+path('M160 284 L361 165','none','#c5b3ca',4)+circle(330,180,17,purple,orange,5);label='Послеоперационная зона';extra='Новый узловой компонент — оценить'}
  return svg(txt(label,280,37,21)+s+txt(extra,280,415,19,'#9adfce'),c.label)}
-function implant(c){let s=`<ellipse cx="280" cy="226" rx="191" ry="142" fill="#213d49" stroke="#71c9bb" stroke-width="5"/><ellipse cx="280" cy="226" rx="169" ry="122" fill="#647b95" stroke="#d0dfe3" stroke-width="4"/>`;
- if(c.id==='folds')s+=path('M127 182 Q221 237 130 267 M426 185 Q360 237 428 264','none','#14242f',7);
- if(c.id==='intra'){for(let i=0;i<4;i++)s+=path(`M150 ${172+i*32} Q220 ${120+i*40} 283 ${195+i*23} Q335 ${247+i*12} 406 ${180+i*32}`,'none','#14242f',7)}
- if(c.id==='extra'){s+=path('M434 199 L470 179 Q515 176 510 220 Q500 248 458 244Z','#95add0','#bbd1e3',3)+circle(480,286,17,'#95add0')+circle(508,265,10,'#95add0')}
- if(c.id==='seroma'){s+=`<ellipse cx="280" cy="226" rx="183" ry="134" fill="none" stroke="#62c7e0" stroke-width="14"/><ellipse cx="280" cy="226" rx="169" ry="122" fill="#647b95" stroke="#d0dfe3" stroke-width="4"/>`+circle(389,126,31,'#b595bc','#efab88',5)}
- return svg(txt(c.label,280,38,22)+s+txt('Оболочка ≠ фиброзная капсула',280,417,19,'#9adfce'),c.label)}
+function implant(){return chart('implant')}
 function clock(){let s=txt('Вид спереди · сторона пациента',280,35,21);for(const [x,title]of [[150,'ПРАВАЯ · R'],[410,'ЛЕВАЯ · L']]){s+=circle(x,210,100,'#284a50','#86c6c0',3)+circle(x,210,12,'#dda996')+path(`M${x-83} 210 L${x+83} 210 M${x} 127 L${x} 293`,'none','#648e91',2)+txt(title,x,80,20)+txt('12',x,106,20)+txt('6',x,334,20)+txt('9',x-116,216,20)+txt('3',x+116,216,20)}s+=txt('Медиально: R 3 ч · L 9 ч',280,386,20,'#9adfce');return svg(s,'Часы правой и левой железы',560,420)}
 function graph(v){if(!v.valid)return svg(txt('Проверьте исходные данные',280,145,23),'Ошибка расчёта',560,270);const vals=[Number($('#s0').value),Number($('#se').value),Number($('#sl').value)],max=Math.max(...vals)*1.15,pts=vals.map((v,i)=>[90+i*190,215-v/max*170]);let s=path('M65 40 L65 220 L510 220','none','#637d8d',2)+txt('Сигнал ROI',110,27,17);s+=path('M'+pts.map(p=>p.join(' ')).join(' L'),'none','#75dfc4',5);for(let i=0;i<3;i++)s+=circle(...pts[i],6,'#f3b998')+txt(['До','Ранняя','Поздняя'][i],pts[i][0],252,18);return svg(s,'Кривая сигнала: '+v.delayed,560,275)}
 let selected=data.patterns[0],group='Все',selectedImplant=data.implants[0];
-function select(c){clinicalLink(c.id,"caseTitle");selected=c;$('#caseGroup').textContent=c.group;$('#caseTitle').textContent=c.label;for(const k of ['look','key','trap'])$('#'+k).textContent=c[k];$('#patternFigure').innerHTML=pattern(c);nmeExamples(c.id==='rings');$('#reportCase').textContent=c.label;$('#selectedReport').textContent=c.report;for(const b of document.querySelectorAll('[data-case]'))b.setAttribute('aria-pressed',String(b.dataset.case===c.id))}
+function select(c){clinicalLink(c.id,"caseTitle");compareAt('caseTitle',topicFor(c.id));selected=c;$('#caseGroup').textContent=c.group;$('#caseTitle').textContent=c.label;for(const k of ['look','key','trap'])$('#'+k).textContent=c[k];$('#patternFigure').innerHTML=pattern(c);nmeExamples(c.id==='rings');$('#reportCase').textContent=c.label;$('#selectedReport').textContent=c.report;for(const b of document.querySelectorAll('[data-case]'))b.setAttribute('aria-pressed',String(b.dataset.case===c.id))}
 function choices(){const q=$('#search').value.toLowerCase().replace(/ё/g,'е');const found=data.patterns.filter(c=>(group==='Все'||group===c.group)&&Object.values(c).join(' ').toLowerCase().replace(/ё/g,'е').includes(q));$('#empty').hidden=found.length>0;$('#choices').replaceChildren(...found.map(c=>{const b=document.createElement('button');b.type='button';b.dataset.case=c.id;b.textContent=c.label;b.setAttribute('aria-pressed',String(c.id===selected.id));b.onclick=()=>{select(c);$('#caseTitle').scrollIntoView({block:'start'})};return b}))}
 for(const g of ['Все',...new Set(data.patterns.map(c=>c.group))]){const b=document.createElement('button');b.type='button';b.textContent=g;b.setAttribute('aria-pressed',String(g===group));b.onclick=()=>{group=g;for(const n of $('#groups').children)n.setAttribute('aria-pressed',String(n===b));choices()};$('#groups').append(b)}$('#search').oninput=choices;
 function categoryDiagram(key, title) {
@@ -111,7 +100,7 @@ function categoryDiagram(key, title) {
   return svg('<g transform="translate(13 20) scale(.56)">'+tissue+'</g>'
     +'<g transform="translate(547 20) scale(-.56 .56)">'+tissue+'</g>',title,560,285);
  }
- if (['fat','fibro','mass'].includes(key)) return pattern({id:key,label:title});
+ if (['fat','fibro','mass'].includes(key)) return pattern({id:key,label:title,category:true});
  if (!Object.hasOwn(pictures,key)) throw new Error('Unknown BI-RADS diagram: '+key);
  return svg(breast()+pictures[key],title,560,425);
 }
@@ -140,7 +129,7 @@ function renderCategoryExamples(category) {
 
 function selectCategory(c){$('#categoryBadge').textContent=c[0];$('#categoryBadge').dataset.value=c[0];$('#categoryTitle').textContent='BI-RADS '+c[0]+' · '+c[1];$('#categoryRisk').textContent=c[2];$('#categoryText').textContent=c[3];renderCategoryExamples(c[0]);for(const b of document.querySelectorAll('button[data-category]'))b.setAttribute('aria-pressed',String(b.dataset.category===c[0]))}
 for(const c of data.categories){const b=document.createElement('button');b.type='button';b.dataset.category=c[0];b.textContent=c[0];b.onclick=()=>selectCategory(c);$('#categoryChoices').append(b)}
-function selectImplant(c){clinicalLink(c.id,"implantTitle");selectedImplant=c;$('#implantTitle').textContent=c.label;for(const [id,key]of [['implantLook','look'],['implantKey','key'],['implantTrap','trap']])$('#'+id).textContent=c[key];$('#implantFigure').innerHTML=implant(c);for(const b of document.querySelectorAll('[data-implant]'))b.setAttribute('aria-pressed',String(b.dataset.implant===c.id))}
+function selectImplant(c){clinicalLink(c.id,"implantTitle");compareAt('implantTitle','implant');selectedImplant=c;$('#implantTitle').textContent=c.label;for(const [id,key]of [['implantLook','look'],['implantKey','key'],['implantTrap','trap']])$('#'+id).textContent=c[key];$('#implantFigure').innerHTML=implant(c);for(const b of document.querySelectorAll('[data-implant]'))b.setAttribute('aria-pressed',String(b.dataset.implant===c.id))}
 for(const c of data.implants){const b=document.createElement('button');b.type='button';b.dataset.implant=c.id;b.textContent=c.label;b.onclick=()=>selectImplant(c);$('#implantChoices').append(b)}
 function cards(target,items,copy=false){for(const [title,text]of items){const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p');a.className='card';h.textContent=title;p.textContent=text;if(copy)p.className='reportText';a.append(h,p);if(copy){const b=document.createElement('button');b.type='button';b.textContent='Копировать';b.onclick=()=>copyText(text);a.append(b)}$(target).append(a)}}
 async function copyText(text){try{await navigator.clipboard.writeText(text);$('#copyStatus').textContent='Скопировано';$('#fallback').hidden=true;$('#fallbackLabel').hidden=true}catch{$('#fallback').value=text;$('#fallback').hidden=false;$('#fallbackLabel').hidden=false;$('#fallback').focus();$('#fallback').select();$('#copyStatus').textContent='Выделено для ручного копирования'}}
@@ -158,7 +147,12 @@ function openReferenceTab() {
  if(id==='nmeExamples'){
   tab('patterns');
   select(data.patterns.find(c=>c.id==='rings'));
-  requestAnimationFrame(()=>$('#caseTitle').scrollIntoView({block:'start'}));
+  const revealPair=()=>{
+   if(location.hash==='#nmeExamples'&&selected.id==='rings'&&!$('#patterns').hidden)
+    $('#caseTitle').scrollIntoView({block:'start',behavior:'instant'});
+  };
+  requestAnimationFrame(revealPair);
+  if(document.readyState!=='complete')window.addEventListener('load',()=>requestAnimationFrame(revealPair),{once:true});
   return;
  }
  if(id==='breastClock'){
@@ -178,6 +172,7 @@ function openReferenceTab() {
   if(row)selectCategory(row);
  }
 }
+entry($('#categoryTitle'),'risk');
 tab('patterns');
 openReferenceTab();
 window.addEventListener('hashchange', openReferenceTab);
@@ -189,7 +184,8 @@ function clinicalLink(key,heading){
  const title=$('#'+heading);
  let a=title.nextElementSibling;
  if(!a.matches('.bClinical')){a=document.createElement('a');a.className='bClinical';title.after(a)}
- if(key==='rings'){a.textContent='Сравнить два МР-примера ↓';a.href='#nmeExamples';return}
+ a.hidden=key==='rings';
+ if(a.hidden){a.removeAttribute('href');a.textContent='';return}
  if(!target){
   a.textContent=key==='cyst'?'Практикум BI-RADS':'По теме · немассовое усиление';
   a.href=key==='cyst'?'breast-birads.html':'breast-real.html#nme';

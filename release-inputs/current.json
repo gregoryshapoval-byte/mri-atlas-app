@@ -3718,7 +3718,8 @@
     "orbit-navigator-materials.js",
     "atlas-references.js",
     "console18-jump.js",
-    "report-forms18.js"
+    "report-forms18.js",
+    "breast-atlas.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
