@@ -62,6 +62,28 @@ function searchText(value) {
 }
 
 // Keep original spelling for specialised case pickers and expand only whole phrases.
+// Use whole queries only. Qualifiers, prior surgery and negations must not be stripped.
+const routes19=[
+ ['spine','Позвоночник','disc-nerve.html','Диски и корешки · локализация грыжи',
+  ['парамедианная грыжа','парамедианная грыжа диска','парамедиальная грыжа','парамедианная протрузия','парамедианная экструзия','грыжа парамедианная','субартикулярная грыжа','парацентральная грыжа']],
+ ['spine','Позвоночник','disc-nerve.html','Смежная тема · фасеточные суставы и латеральный рецессус',
+  ['фасеточный синдром','фасеточная артропатия','дугоотростчатые суставы','фасеточные суставы','спондилоартроз']],
+ ['wrist','Кисть и запястье','wrist-tfcc-normal.html','ТФХК · нормальная анатомия',
+  ['триангулярный фиброхрящ','треугольный фиброхрящ','треугольный фиброзно хрящевой комплекс','триангулярный фиброхрящевой комплекс']],
+ ['wrist','Кисть и запястье','wrist-clinical.html','ТФХК · повреждения и имитаторы',
+  ['триангулярный фиброхрящ','треугольный фиброхрящ','повреждение триангулярного фиброхряща','разрыв триангулярного фиброхряща']],
+];
+export function routesForQuery(value,scope=''){
+ const key=searchText(value);
+ const ligament=/^(?:нет (?:признаков )?разрыв |без (?:признаков )?разрыв )(пкс|зкс)$|^(пкс|зкс) (?:целая|сохранена|без разрыв|не повреждена)$/.exec(key);
+ if(ligament){
+  if(scope&&!['knee','Коленный сустав'].includes(scope))return [];
+  const name=ligament[1]||ligament[2];
+  return [{title:name.toUpperCase()+' · сравнить с нормой',kind:'Анатомический ориентир',area:'Коленный сустав',url:'knee-navigator.html#case=cruciate-'+(name==='пкс'?'acl':'pcl')+'-normal',normalOnly:true}];
+ }
+ return routes19.filter(([id,area,,,aliases])=>(!scope||scope===area||scope===id)&&aliases.some(a=>searchText(a)===key))
+   .map(([,area,url,title])=>({area,url,title,kind:'Быстрый переход'}));
+}
 export function clinicalQueries(value) {
   const raw=normalize(value), canonical=searchText(raw);
   if(!raw)return [];

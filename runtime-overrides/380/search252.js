@@ -1,5 +1,5 @@
 import {searchEntries} from './search252-data.js';
-import {prepare, search, normalize, directCases, isBonePage} from './search252-core.js';
+import {prepare, search, normalize, routesForQuery, directCases, isBonePage} from './search252-core.js';
 import {getItems, resumeURL, favoriteButton, clearRecent, storageAvailable} from './personal252.js';
 
 const entries = prepare(searchEntries);
@@ -84,6 +84,13 @@ function render() {
       const byUrl=new Map(found.map(e=>[e.url,e]));
       const seen=new Set(hits.map(e=>e.url));
       found=[...hits.map(e=>byUrl.get(e.url)||{...e,area:'',text:''}),...found.filter(e=>!seen.has(e.url))];
+    }
+  }
+  if(query&&!personal&&kind.value==='all'){
+    const routes=routesForQuery(query,area.value);
+    if(routes.length){
+      const linked=routes.map(r=>({...found.find(e=>e.url===r.url),...r,text:''}));
+      found=routes[0].normalOnly?linked:[...linked,...found.filter(e=>!routes.some(r=>r.url===e.url))];
     }
   }
   const showResults = Boolean(query) || view !== 'all';

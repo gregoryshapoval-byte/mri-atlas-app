@@ -7,7 +7,7 @@ import {wristHits} from './wrist-quick.js';
 import {shoulderHits} from './shoulder-quick.js';
 import {kneeHits} from './knee-quick.js';
 import {catalog} from './search252-catalog.js';
-import {prepare,search,normalize,clinicalQueries,directCases} from './search252-core.js';
+import {prepare,search,normalize,clinicalQueries,routesForQuery,directCases} from './search252-core.js';
 import {getItems,resumeURL} from './personal252.js';
 import {withMalePelvisOrigin} from './male-pelvis-navigation.js';
 import {withFemalePelvisOrigin} from './female-pelvis-navigation.js';
@@ -80,7 +80,8 @@ export function regionalSearch(region,items,input,host){
      if(region.id==='orbits')results=results.filter(e=>!e.url.startsWith('orbits-optic.html'));
      const exact=directCases(input.value,region.id);
      const related=lookup?clinicalQueries(input.value).flatMap(q=>lookup(q,region.id)):[];
-     results=[...exact,...related,...results];
+     const routes=routesForQuery(input.value,region.id);
+     results=routes[0]?.normalOnly?routes:[...routes,...exact,...related,...results];
    }
    const seen=new Set([...host.querySelectorAll('a[href]')].filter(a=>!a.closest('details:not([open])')).map(a=>a.getAttribute('href')));
    const direct=results.filter(e=>{const dest=href(e.url);if(!mode&&seen.has(dest))return false;seen.add(dest);return true});
