@@ -182,7 +182,11 @@ export function installClinicalKeys(){
    jump('Отличия',()=>byId('ligReview')||details||brief);
    jump('Описание',()=>byId('notes274'));
    jump('Заключение',()=>byId('ankleConclusion')||byId('notes274'));
-   jump('Шаблон',()=>draft);
+   bar.append(control('Шаблон',()=>{
+     const current=byId('report274');
+     if(current)current.click();
+     else{draft.hidden=false;goTo(draft,bar)}
+   }));
    bar.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';
    return;
  }

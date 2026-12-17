@@ -55,9 +55,9 @@ with sync_playwright() as pw:
          if(!kneeForm('cruciate-acl-complete').conclusion.includes('полного разрыва')||
             !kneeForm('cruciate-acl-partial').conclusion.includes('частичного разрыва'))throw Error('ACL');
          const {documents}=await import('./atlas-references.js');
-         const regions=['brain','orbits','knee','wrist','shoulder','breast','male-pelvis','female-pelvis'];
+         const regions=['foot','brain','orbits','knee','wrist','shoulder','breast','male-pelvis','female-pelvis'];
          if(new Set(regions.flatMap(forRegion)).size!==forms.length)throw Error('missing form');
-         if(forRegion('foot').length||forRegion('spine').length)throw Error('scope');
+         if(forRegion('foot').length!==19||forRegion('spine').length)throw Error('scope');
          for(const f of forms){
           if(!f.doubt||!f.limit||f.refs.some(id=>!documents[id])||!blankForm(f).conclusion.startsWith('['))throw Error(f.id);
           openForms([f],null);
@@ -73,7 +73,7 @@ with sync_playwright() as pw:
          }
          return forms.length;
         }"""))
-    for name in ['ankle-ligaments','spine-mri','hip-mri','elbow-clinical']:
+    for name in ['spine-mri','hip-mri','elbow-clinical']:
         p.goto('https://atlas.test/'+name+'.html')
         assert not p.locator('#formLink18').count()
     assert not errors,errors

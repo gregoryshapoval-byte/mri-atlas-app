@@ -566,7 +566,7 @@ const consoleRoutes=[
   ['Белое вещество · Fazekas, пример','small-vessel.html?case306=dwmh2','фазекас'],
   ['Манжета · Goutallier, пример','cuff.html?cuffCase=goutallier&cuffFrame=0','гуталье'],
   ['После шва · Sugaya, пример','shoulder-stage9.html?case=sugaya-i&frame=0','сугая'],
-  ['Блок таранной кости · Hepple, пример','talar-olt.html?case274=r2a','хеппл хеппле'],
+  ['Блок таранной кости · Hepple I–V','talar-olt.html?case274=r2a#hepple274','хеппл хеппле OLT','foot'],
   ["Глиома после лечения · RANO 2.0", "glioma-followup.html?desk18=followup-context#followup-context", "рано контекст", "brain"],
   ["Манжета · Patte, Goutallier, Lafosse", "cuff.html?desk18=cs3-scales#cs3-scales", "патте гуталье лафосс ретракция", "shoulder"],
   ["Надколенник · Wiberg", "patella-atlas.html?desk18=wiberg#wiberg", "виберг", "knee"],
@@ -574,6 +574,13 @@ const consoleRoutes=[
   ["Межкостные связки · Geissler и EWAS, справочно", "wrist-clinical.html#geissler", "гейслер евас", "wrist"]
  ]],
  ['Измерения и критерии',[
+  ['Связки · дефект и ретракция','ankle-ligaments.html?case274=lateral-complete#criteria274','птмс atfl cfl','foot'],
+  ['Синдесмоз · объём повреждения','ankle-ligaments.html?case274=g7#criteria274','aitfl межберцовые','foot'],
+  ['Блок таранной кости · дефект и стабильность','talar-olt.html?case274=g5#criteria274','olt hepple','foot'],
+  ['Ахилл · уровень и диастаз','ankle-tendons.html?case274=g10#criteria274','ахиллово сухожилие','foot'],
+  ['Малоберцовые сухожилия · длина расщепления','ankle-tendons.html?case274=g16#criteria274','сплит','foot'],
+  ['Подошвенный апоневроз · толщина','heel-pain.html?case274=hp-fascia#criteria274','фасциит','foot'],
+  ['Тарзальный канал · уровень компрессии','ankle-impingement.html?case274=tibial#criteria274','нерв','foot'],
   ['Шейка матки · три размера и строма','cervical-cancer.html#cc9-map','измерить ршм'],
   ['Эндометрий · глубина инвазии','endometrial-cancer.html#ec8-assessment','миометрий'],
   ['Придатки · критерии O-RADS MRI','orads-mri.html#ov-guide','орадс яичники'],
@@ -607,6 +614,13 @@ const consoleRoutes=[
   ["Ответ на лечение · сопоставление МРТ", "breast-response.html?desk18=reading#reading", "нахт динамика", "breast"]
  ]],
  ['Описания',[
+  ['Латеральные связки · разрыв','ankle-ligaments.html?case274=lateral-complete#report274','птмс atfl','foot'],
+  ['Дельтовидная связка · глубокий слой','ankle-ligaments.html?case274=deltoid-deep-partial#report274','медиальная','foot'],
+  ['Ахиллово сухожилие · полный разрыв','ankle-tendons.html?case274=g10#report274','ахилл','foot'],
+  ['Остеохондральное повреждение · блок таранной кости','talar-olt.html?case274=g5#report274','olt hepple','foot'],
+  ['Задний импинджмент','ankle-impingement.html?case274=lavery3#report274','треугольная кость','foot'],
+  ['Невропатия нерва Бакстера','ankle-impingement.html?case274=baxter#report274','денервация','foot'],
+  ['Подошвенная фасциопатия','heel-pain.html?case274=hp-fascia#report274','фасциит','foot'],
   ['Эндометрий · примеры и заключения','endometrial-cancer.html#ec-reports'],
   ['Шейка матки · черновик по измерениям','cervical-cancer.html#cc9-draft','ршм'],
   ['Придатки · шаблон','orads-mri.html#report280','орадс яичники'],
@@ -687,7 +701,7 @@ function render(){
   mountQuickAccess(host,{area,groups:regionalFindings(r)});
  }
  consoleLinks(host,r,search.value.trim());
- if(!search.value.trim()&&["brain", "breast", "female-pelvis", "knee", "male-pelvis", "orbits", "shoulder", "wrist"].includes(area)){
+ if(!search.value.trim()&&["brain", "breast", "female-pelvis", "foot", "knee", "male-pelvis", "orbits", "shoulder", "wrist"].includes(area)){
   const section=[...host.querySelectorAll('.consoleRoutes details')].find(d=>d.querySelector('summary').textContent==='Описания');
   if(section){
    const b=document.createElement('button');b.type='button';b.setAttribute('aria-haspopup','dialog');

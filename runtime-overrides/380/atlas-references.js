@@ -1,5 +1,15 @@
 // [edition label, year, status, authors, Russian scope, publication title, primary link]
 export const documents={
+ tunnel22:["Тарзальный канал","2022","R","Авторы обзора в Skeletal Radiology","Визуализация большеберцового нерва и причин компрессии в тарзальном канале.","An update on imaging of tarsal tunnel syndrome","https://pubmed.ncbi.nlm.nih.gov/35562562/"],
+ ap21:["APKASS · синдесмоз","2021","C","APKASS","Диагностика хронической травмы дистального межберцового синдесмоза. Часть 1.","APKASS Consensus Statement on Chronic Syndesmosis Injury, Part 1: Clinical Manifestation, Radiologic Examination, Diagnosis Criteria, Classification, and Nonoperative Treatment","https://doi.org/10.1177/23259671211021057"],
+ dg24:["DGOU · хирургия","2024","S","DGOU","Хирургическое лечение остеохондральных повреждений таранной кости. Помогает понять значение покрытия и костного дефекта для планирования лечения.","Operative management of osteochondral lesions of the talus: 2024 recommendations of the working group Clinical Tissue Regeneration of the German Society of Orthopedics and Traumatology (DGOU)","https://pubmed.ncbi.nlm.nih.gov/38457916/"],
+ ssrInf:["SSR · инфекция","2021","S","SSR","Терминология МРТ при подозрении на инфекцию опорно-двигательной системы. Применяется при соответствующей клинической задаче.","MRI nomenclature for musculoskeletal infection","https://pubmed.ncbi.nlm.nih.gov/34145466/"],
+ ankMR:["МРТ голеностопа и стопы","2020","R","Т. Горбачёва","Обзор МР-анатомии, признаков повреждения и диагностических ловушек. Примеры формулировок составлены для атласа.","Magnetic resonance imaging of the ankle and foot","https://pubmed.ncbi.nlm.nih.gov/33101556/"],
+ synd16:["ESSKA-AFAS · синдесмоз","2016","C","ESSKA, AFAS","Диагностика острой изолированной травмы межберцового синдесмоза. Для хронических и сочетанных травм применимость ограничена.","Classification and diagnosis of acute isolated syndesmotic injuries: ESSKA-AFAS consensus and guidelines","https://pubmed.ncbi.nlm.nih.gov/26704800/"],
+ per18:["ESSKA-AFAS · сухожилия","2018","C","ESSKA, AFAS","Экспертный консенсус по патологии сухожилий малоберцовых мышц.","The ESSKA-AFAS international consensus statement on peroneal tendon pathologies","https://pubmed.ncbi.nlm.nih.gov/29767272/"],
+ dgou:["DGOU · блок таранной кости","2023","S","DGOU","Рекомендации рабочей группы по остеохондральным повреждениям таранной кости. OLT — остеохондральное повреждение таранной кости. Таблица 5 содержит стадии Hepple.","Etiology, Classification, Diagnostics, and Conservative Management of Osteochondral Lesions of the Talus. 2023 Recommendations of the Working Group Clinical Tissue Regeneration of the German Society of Orthopedics and Traumatology","https://doi.org/10.1177/19476035231161806"],
+ ner23:["Компрессия нервов","2023","R","Kumar и соавторы","Иллюстрированный обзор туннельных невропатий нижней конечности, уровней поражения и мышечной денервации.","Nerve entrapment syndromes of the lower limb: a pictorial review","https://pubmed.ncbi.nlm.nih.gov/37782348/"],
+ imp17:["Импинджмент","2017","R","Berman и соавторы","Обзор визуализации различных вариантов соударения в области голеностопного сустава.","Ankle impingement syndromes: an imaging review","https://pubmed.ncbi.nlm.nih.gov/27885856/"],
  pi:["PI-RADS v2.1","2019","S","ACR, ESUR, AdMeTech","Система описания и оценки МРТ простаты. Для первичной оценки очага до лечения.","Prostate Imaging Reporting and Data System Version 2.1: 2019 Update of Prostate Imaging Reporting and Data System Version 2","https://pubmed.ncbi.nlm.nih.gov/30898406/"],
  rr:["PI-RR","2021","C","Международная группа PI-RR","Система оценки местного рецидива рака простаты после простатэктомии или лучевой терапии.","Prostate Magnetic Resonance Imaging for Local Recurrence Reporting (PI-RR): International Consensus -based Guidelines on Multiparametric Magnetic Resonance Imaging for Prostate Cancer Recurrence after Radiation Therapy and Radical Prostatectomy","https://pubmed.ncbi.nlm.nih.gov/33582104/"],
  esurp:["ESUR","2024","S","ESUR","Практические рекомендации по выбору шкалы при МРТ простаты в зависимости от клинической задачи.","ESR Essentials: using the right scoring system in prostate MRI-practice recommendations by ESUR","https://pubmed.ncbi.nlm.nih.gov/38780764/"],
@@ -154,6 +164,10 @@ const aliases={
  "https://doi.org/10.1136/ijgc-2023-004429": "ccgo"
 };
 const bodies={
+ APKASS:'Азиатско-Тихоокеанское общество хирургии коленного сустава, артроскопии и спортивной медицины',
+ ESSKA:'Европейское общество спортивной травматологии, хирургии коленного сустава и артроскопии',
+ AFAS:'Секция голеностопного сустава и стопы ESSKA',
+ DGOU:'Немецкое общество ортопедии и травматологии',
  EAU:'Европейская ассоциация урологов',ESMO:'Европейское общество медицинской онкологии',AJCC:'Американский объединённый комитет по раку',
  EURACAN:'Европейская референсная сеть по редким солидным опухолям взрослых',
  GENTURIS:'Европейская референсная сеть по наследственным синдромам предрасположенности к опухолям',
@@ -298,6 +312,12 @@ dialog.atlasCitation .citationTitle,dialog.atlasCitation .citationFoot{font-size
 const cardSelector='.qRow,.qFast,.qTool,.brainRow,article,.card,.caseCard,.case-card,.clinicalCard,.patternCard,.ruleCard,.case,.finding,.clinicalKey,.cgLine,.clinical-card,.case-card-body,.moduleCard,.infoCard,.rule-card,.findingCard,.clinical-case,.criteriaCard,.reportCard,.resultCard,.algorithmCard,.caseBlock,.lessonCard,.caseText,.caseInfo,.scoreResult,.referenceCard,[data-reference],[data-guideline]';
 const selector=cardSelector+',main h1,main h2,main h3,main summary,#ccGuide>summary,main .criteria,main .reference,main .guideline,main .classification,main .recommendation,a[href^="https://"]';
 const linked=new Map(Object.entries(aliases));
+for(const key of ['ap21','dg24','ssrInf','tunnel22','ankMR','synd16','per18','dgou','ner23','imp17'])linked.set(documents[key][6],key);
+linked.set('https://pmc.ncbi.nlm.nih.gov/articles/PMC8221687/','ap21');
+linked.set('https://pmc.ncbi.nlm.nih.gov/articles/PMC8789645/','ssrInf');
+linked.set('https://pmc.ncbi.nlm.nih.gov/articles/PMC11213759/','soft');
+linked.set('https://esskajournals.onlinelibrary.wiley.com/doi/full/10.1007/s00167-018-4971-x','per18');
+linked.set('https://pmc.ncbi.nlm.nih.gov/articles/PMC7571512/','ankMR');
 for(const [id,doc] of Object.entries(documents))if(!linked.has(doc[6]))linked.set(doc[6],id);
 function install(){
  if(document.getElementById('atlasSourceStyle'))return;
@@ -309,6 +329,8 @@ function install(){
  const records=new WeakMap();
  function update(target){
   if(!target.isConnected||target.closest('.atlasCitation,.atlasCite,svg,template,.qPhoto,pre,code,textarea,select,[contenteditable=true]'))return;
+  // The case controls carry explicit, case-specific references on ankle pages.
+  if(document.querySelector('.ankTasks') && target.matches('main h1,#clinicalBrief summary'))return;
   const sourceLink=target.matches('a[href^="https://"]');
   if(sourceLink&&target.parentElement?.closest(cardSelector)&&!target.parentElement.closest(cardSelector).querySelector(cardSelector))return;
   const isHeading=target.matches('h1,h2,h3,summary');

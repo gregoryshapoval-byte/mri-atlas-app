@@ -1,3 +1,5 @@
+import {ankleForm,blankForm,openForms} from './report-forms18.js';
+import './atlas-references.js';
 import {deltoidModel} from './deltoid3d.js';
 import {syncCase} from './personal252.js';
 import {joint,jointPlates,jointSources,jointFocus,model,reference,attachField,pairField} from './ankle-joint.js';
@@ -282,7 +284,8 @@ function init() {
     if (diagrams.length) nav.append(link('Схема', '#scheme274'));
 
     if (neighbors.length > 1) nav.append(link('Сравнить', '#compare274'));
-    nav.append(normalLink(id));
+    const normalAction=normalLink(id);
+    nav.append(normalAction);
 
     if (photo) {
       const note = isJoint?joint[id][5]:teaching?cue[4]:isBone&&id==='r2cd'?'В медиальном отделе блока таранной кости остеохондральное повреждение с субхондральным переломом и прилежащим костномозговым отёком.':id === 'g10' && page === 'heel-pain' ? photoNotes[page] :
@@ -466,19 +469,51 @@ function init() {
     const actions=el('div',null,'a274-copy');
     actions.append(copyText(photo||cue?.[4]?'Копировать описание':'Копировать ориентиры',description.querySelector('p').textContent));
     if(conclusion)actions.append(copyText('Копировать заключение',conclusion));
-    if(!isBone&&!isJoint)actions.append(copyText('Пустой шаблон',ligamentPhotos?
-      'Связка и уровень ___. Волокна и прикрепления ___. Отёк ___. Сочетанные повреждения ___. Заключение ___.':
-      'Структура и уровень ___. Размеры ___. Сигнал и непрерывность ___. Смежные ткани и кость ___. Заключение ___.'));
-    if(isBone){
-      const template=group===0||['g5','cartilage'].includes(id)?
-        'Блок таранной кости, отдел ___, треть ___. Дефект ___ × ___ мм, глубина ___ мм. Хрящ ___. Пластинка ___. Фрагмент ___, смещение ___. Интерфейс ___. Кисты ___. Отёк ___. Признаки нестабильности ___. Заключение ___.':
-        'Кость и отдел ___. Распределение сигнала на Т1 и сериях с подавлением жира ___. Линия и контур ___. Суставные поверхности ___. Сопутствующие изменения ___. Заключение ___.';
-      actions.append(copyText('Пустой шаблон',template));
+    const form=ankleForm(page,id);
+    if(form){
+      const blank=blankForm(form);
+      actions.append(copyText('Пустой шаблон',blank.description+'\nЗаключение. '+blank.conclusion));
     }
-    if(isJoint)actions.append(copyText('Пустой шаблон',track?
-      'Нерв ___. Уровень относительно ветвления ___. Калибр и сигнал ___. Окружающая ткань ___. Изменённые и сохранные мышцы ___. Ограничения ___. Заключение ___.':
-      'Отдел ___. Локализация и размеры ___. Сигнал и контрастирование ___. Суставные поверхности и синовия ___. Смежные структуры ___. Заключение ___.'));
     description.append(actions);
+    if(form){
+      const tools=el('div',null,'ankTasks');
+      tools.dataset.reference=form.refs.join(' ');
+      if(id==='arthritis')tools.dataset.reference+=' ssrInf';
+      if(id==='tibial'||id==='g20')tools.dataset.reference+=' tunnel22';
+      const source=description.querySelector('p').textContent;
+      const sample={...form,title,refs:tools.dataset.reference.split(' '),description:source,
+        conclusion:conclusion||'На представленных срезах убедительного нарушения непрерывности оцениваемых волокон не видно.'};
+      sample.method=[cue?.[3],form.id==='foot-olt'?stability:null].filter(Boolean).join(' ');
+      sample.notice=photo&&!learning&&!teaching?'Описание текущего примера. В шаблон данные примера не переносятся.':'Учебный вариант. Сверьте с собственным исследованием.';
+      if(teaching)sample.title='Hepple IIB · учебная схема. На сравнительной МРТ — IIA';
+      if(learning)sample.title=title+' · учебная ситуация, кадры для сравнения';
+      const action=(key,label,run)=>{
+        const b=el('button',label);b.type='button';b.id=key;b.onclick=()=>run(b);tools.append(b);
+      };
+      action('report274','Описание и заключение',b=>openForms([sample],document.activeElement?.closest('#clinicalKeys button')||b));
+      action('criteria274',track?'Что проверить':'Измерения',b=>openForms([sample],b,null,true));
+      if(form.id==='foot-olt'){
+        const stages=el('div',null,'ankStages');
+        stages.hidden=true;
+        for(const [key,text] of [
+          ['r2a','I · только хрящ'],
+          ['r2cd','IIA · хрящ, субхондральный перелом и отёк'],
+          ['olt-iib','IIB · тот же перелом без отёка (схема, МРТ для сравнения — IIA)'],
+          ['r2e','III · фрагмент отделён, остаётся в ложе'],
+          ['r2f','IV · отделённый фрагмент смещён'],
+          ['g4','V · субхондральная киста']]){
+          const a=link(text,'talar-olt.html?case274='+key);
+          if(id===key)a.setAttribute('aria-current','page');
+          stages.append(a);
+        }
+        action('hepple274','Hepple I–V',b=>{
+          stages.hidden=!stages.hidden;b.setAttribute('aria-expanded',String(!stages.hidden));
+        });
+        tools.lastChild.setAttribute('aria-expanded','false');
+        tools.append(stages);
+      }
+      card.prepend(tools);
+    }
     if(photo){
       const frames=[...shots.querySelectorAll(':scope > figure')];
       const pager=el('div',null,'a274-pager');
@@ -498,6 +533,11 @@ function init() {
           frames[current].querySelector('.jointCaption').append(jump);
         }
         offer(current);
+        const frameLink=frames[current].querySelector('a[aria-label^="Срез нормы"]');
+        if(frameLink){
+          normalAction.href=frameLink.href;
+          normalAction.setAttribute('aria-label',frameLink.getAttribute('aria-label'));
+        }
         for(const a of card.querySelectorAll('a[data-normal]')){
           a.href=normalURL(a.dataset.normal,{ankleModule:page,ankleCase:id,shot:current});
         }
@@ -564,6 +604,10 @@ function init() {
     else if (!display.firstChild) show(findCase(url.searchParams.get('case274')) ?? allCases[0]);
     if (hash === 'reference274' || [...url.searchParams.keys()].some(key => key !== 'case274' && key !== 'from')) old.open = true;
     const target = document.getElementById(hash);
+    if (target && display.contains(target) && ['criteria274','report274','hepple274'].includes(hash)){
+      history.replaceState(history.state,'',location.pathname+location.search);
+      target.click();
+    }
     if (target && old.contains(target)) old.open = true;
     if (directCase) target?.scrollIntoView();
     if (/^shot-\d+$/.test(hash)&&target){

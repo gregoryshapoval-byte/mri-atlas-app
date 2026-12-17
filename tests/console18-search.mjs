@@ -13,7 +13,11 @@ for(const [area,query,url] of rows){
   assert.equal(new Set(matches.map(r=>r.url)).size,matches.length);
  }
 }
-assert.ok(queries.size>=300);
+assert.ok(queries.size>=500);
+assert.deepEqual(directCases('Бакстер','knee'),[]);
+assert.deepEqual(directCases('нерв Бакстера','knee'),[]);
+assert.equal(directCases('разрыв ахилла','foot').length,2);
+for(const q of ['Hepple VI','Hepple 0','нет разрыва ПТМС','без разрыва ахилла'])assert.deepEqual(directCases(q),[]);
 for(const bad of ['нет разрыва ПКС','без признаков РПЖ','BI-RADS 7','PI-RR 6','О-RADS 9','PI-RADS 40','PI-RADS 4 после РПЭ'])assert.deepEqual(directCases(bad),[]);
 assert.equal(directCases('PI-RADS 4','female-pelvis').length,0);
 assert.equal(directCases('Разрыв ПКС','knee').length,2);

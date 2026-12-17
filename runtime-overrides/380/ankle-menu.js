@@ -123,7 +123,7 @@ export function ankleMenu(host,row){
  choices.style.cssText='display:grid;gap:6px';
  const filter=document.createElement('input');
  filter.type='search';filter.placeholder='Уточнить признак…';filter.setAttribute('aria-label','Уточнить признак');
- filter.style.cssText='box-sizing:border-box;width:100%;padding:10px;border-radius:10px;background:#10212f;color:white;border:1px solid #476372;margin-bottom:8px;font:inherit';
+ filter.style.cssText='box-sizing:border-box;width:100%;min-height:44px;padding:10px;border-radius:10px;background:#10212f;color:white;border:1px solid #476372;margin-bottom:8px;font:inherit';
  panel.append(zones,filter,choices);
  const edema=document.createElement('details');
  edema.style.gridColumn='1/-1';
@@ -135,7 +135,7 @@ export function ankleMenu(host,row){
   const a=document.createElement('a');
   a.href=result(entry).url;
   a.textContent=entry[2]+' → '+entry[4];
-  a.style.cssText='display:block;color:#bce9e7;padding:12px 6px;border-bottom:1px solid #345160';
+  a.style.cssText='display:block;box-sizing:border-box;min-height:44px;color:#bce9e7;padding:12px 6px;border-bottom:1px solid #345160';
   edema.append(a);
  }
  const quick=(title,desc,number,match)=>{
@@ -145,7 +145,7 @@ export function ankleMenu(host,row){
   for(const entry of groups.filter(g=>g[0]==='ankle-impingement'&&match(g))){
    const a=document.createElement('a');
    a.href=result(entry).url;a.textContent=entry[4];
-   a.style.cssText='display:block;color:#bce9e7;padding:13px 6px;border-bottom:1px solid #345160';
+   a.style.cssText='display:block;box-sizing:border-box;min-height:44px;color:#bce9e7;padding:13px 6px;border-bottom:1px solid #345160';
    menu.append(a);
   }
   return menu;
@@ -179,7 +179,7 @@ export function ankleMenu(host,row){
  const options=new Set(groups.map(g=>g[1]));
  for(const name of options){
   const button=document.createElement('button');button.textContent=name;
-  button.style.cssText='padding:10px;border:1px solid #476372;border-radius:12px;color:white;font:inherit';
+  button.style.cssText='min-height:44px;padding:10px;border:1px solid #476372;border-radius:12px;color:white;font:inherit';
   button.onclick=()=>select(name);zones.append(button);
  }
  let saved;

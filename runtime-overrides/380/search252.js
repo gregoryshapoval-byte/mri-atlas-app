@@ -77,8 +77,9 @@ function render() {
   const query = input.value.trim();
   const personal = view === 'all' ? null : getItems(view).map(entry => byId.get(entry.id)).filter(Boolean);
   let found = query ? search(personal || entries, query, kind.value, area.value) : personal || [];
-  if(query&&!personal&&kind.value==='all'&&!area.value){
-    const hits=directCases(query);
+  const foot=area.value==='Голеностоп и стопа';
+  if(query&&!personal&&kind.value==='all'&&(!area.value||foot)){
+    const hits=directCases(query,foot?'foot':undefined);
     if(hits.length){
       const byUrl=new Map(found.map(e=>[e.url,e]));
       const seen=new Set(hits.map(e=>e.url));
