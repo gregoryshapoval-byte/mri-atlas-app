@@ -162,6 +162,7 @@ export class AnnotationLayer{
   this.modeBar=document.createElement('div');this.modeBar.className='labelModes';this.modeBar.setAttribute('role','group');this.modeBar.setAttribute('aria-label','Режим меток');
   for(const [mode,title,fields]of ((this.data.shoulderStage2||this.data.pelvicProfileModes||this.data.wristProfileModes||this.data.footModes||this.data.kneeNerveModes)?[['labels','Подписи'],['points','Точки + поля',true],['pointsPlain',this.data.wristProfileModes?'Только точки':'Точки без полей',false],['off','Без меток']]:[['labels','Подписи'],['points','Только точки'],['off','Без меток']])){const b=document.createElement('button');b.textContent=title;b.dataset.mode=mode;b.onclick=()=>this.setMode(mode==='pointsPlain'?'points':mode,fields);this.modeBar.append(b)}
   this.v.el.querySelector('.panelHead').after(this.modeBar);
+  this.data.biceps?.setup(this);
   if(this.data.segmentControls){const b=document.createElement('button');b.className='segmentToggle';b.textContent='Сегменты печени';b.onclick=()=>{const enabled=this.masks&&this.active().has(4);this.masks=!enabled;this.active().add(4);if(!enabled)this.on=true;this.syncSwitches();this.render()};this.v.el.querySelector('.controls').append(b);this.segmentToggle=b;}
 
   this.popup=document.createElement('div');this.popup.className='pointPopup';this.popup.hidden=true;this.popup.setAttribute('role','status');
@@ -179,9 +180,9 @@ export class AnnotationLayer{
    }
   }
  }
- setMode(mode,showMasks){this.fieldSelection=null;this.on=mode!=='off';this.names=mode==='labels';this.markers=mode!=='off';if(this.data.masksInPoints&&this.on)this.masks=showMasks??true;this.selected=null;this.syncSwitches();this.render()}
+ setMode(mode,showMasks){this.lhbt?.stop();this.fieldSelection=null;this.on=mode!=='off';this.names=mode==='labels';this.markers=mode!=='off';if(this.data.masksInPoints&&this.on)this.masks=showMasks??true;this.selected=null;this.syncSwitches();this.render()}
  updateModeButtons(){if(this.segmentToggle)this.segmentToggle.setAttribute('aria-pressed',String(this.on&&this.masks&&this.active().has(4)));const mode=!this.on?'off':this.names?'labels':(this.data.shoulderStage2||this.data.pelvicProfileModes||this.data.wristProfileModes||this.data.footModes||this.data.kneeNerveModes)&&!this.masks?'pointsPlain':'points';for(const b of this.modeBar?.children||[])b.setAttribute('aria-pressed',String(b.dataset.mode===mode));this.v.el.dataset.labelMode=mode}
- slice(frame,series=this.v.series){return annotationSlice(this.data,series,frame)}
+ slice(frame,series=this.v.series){const a=annotationSlice(this.data,series,frame);return this.data.biceps?.slice(a,series,frame)??a}
  filters(){return this.data.filters[this.v.series.module]||[]}
  active(){const mod=this.v.series.module;if(!this.enabled.has(mod)){const fs=this.filters();this.enabled.set(mod,new Set(fs.filter(f=>(this.data.useSourceDefaults||mod==='cerveau'||mod.startsWith('vascular'))?f.default:(!f.parent && (f.id===1001 || f.id!==4490 && /Желудочки|Доли/.test(f.name)))).map(f=>f.id)));if(mod==='brain3dmri')for(const id of this.data.atlasDefaultFilters??[])this.enabled.get(mod).add(id)}return this.enabled.get(mod)}
  syncSwitches(){this.updateModeButtons();if(this.segmentToggle)this.segmentToggle.setAttribute('aria-pressed',String(this.on&&this.masks&&this.active().has(4)));for(const key of ['show','names','masks','markers','regionOnly'])this.controls.querySelector('.'+key).checked=this[key==='show'?'on':key]}
@@ -833,7 +834,9 @@ export class AnnotationLayer{
  transform(){this.scene.style.transform=this.v.img.style.transform;this.scene.style.filter=this.v.img.style.filter;this.drawOverlay()}
  drawOverlay(){
   if(!this.overlay)return;const v=this.v,f=this.displayedFrame;if(!f)return;const a=this.slice(f,this.displayedSeries||v.series);this.overlay.dataset.frame=f.src;const w=v.stage.clientWidth||360,h=v.stage.clientHeight||500;
-  this.overlay.replaceChildren();this.overlay.setAttribute('viewBox',`0 0 ${w} ${h}`);this.overlay.hidden=!this.on;this.overlay.style.display=this.on?'block':'none';this.labelPager.hidden=true;drawTraining(this,this.displayedSeries||v.series,f,w,h);if(!this.on){this.popup.hidden=true;this.info.textContent='';return;}
+  this.overlay.replaceChildren();this.overlay.setAttribute('viewBox',`0 0 ${w} ${h}`);this.overlay.hidden=!this.on;this.overlay.style.display=this.on?'block':'none';this.labelPager.hidden=true;
+  if(this.data.biceps?.draw(this,this.displayedSeries||v.series,f,w,h))return;
+  drawTraining(this,this.displayedSeries||v.series,f,w,h);if(!this.on){this.popup.hidden=true;this.info.textContent='';return;}
   drawPerianalOrientation(this.overlay,this.data,this.displayedSeries||v.series,f,v,w,h);
   const compare=this.fieldComparison && this.data.interactiveFields && canCompareFields(this.displayedSeries||v.series);const fieldFilters=this.filters();const active=compare?compareFieldSelection(this.active()):this.active(),seen=new Set();const atlasLabels=new Set(this.masks?(a?.points||[]).filter(p=>p.atlasLabel).map(p=>p.structure):[]);
   if(this.data.skullSpaceFields)drawSkullBaseSpaces(this,f,v,w,h);
@@ -874,7 +877,7 @@ export class AnnotationLayer{
    const title=document.createElement('strong');
    title.textContent=selected.fullName||selected.name;
    this.popupText.replaceChildren(title);
-   const detail=this.data.structureNotes?.[selected.structure];
+   const detail=selected.segmentNote||this.data.structureNotes?.[selected.structure];
    const origin=selected.approximate?'≈ Учебный ориентир ожидаемого хода или прикрепления.':'Исходная метка атласа.';
    const paragraphs=this.data.wristLandmarks
     ? [origin,detail].filter(Boolean)
@@ -897,7 +900,7 @@ export class AnnotationLayer{
   }
   const interactive=this.data.interactiveFields && !f.crop;
   const compare=interactive && this.fieldComparison && canCompareFields(series);
-  const {active,forSlice:masksFor}=brainRasterPlan(this.data,this.active(),{interactive,compare,showMasks:this.on&&(this.names||this.data.masksInPoints)&&this.masks,maskChoices:this.maskChoices,hidden:this.hiddenStructures});
+  const {active,forSlice:masksFor}=brainRasterPlan(this.data,this.active(),{interactive,compare,showMasks:!this.lhbt?.enabled&&this.on&&(this.names||this.data.masksInPoints)&&this.masks,maskChoices:this.maskChoices,hidden:this.hiddenStructures});
   const masks=masksFor(a);
   const fieldKey=interactive&&masks.length?[...active].sort((a,b)=>a-b).join(',')+'|':'';
   const key=fieldKey+(compare?'compare|':'')+f.src+(f.crop?'|crop:'+f.crop.join(','):'')+'|'+masks.map(m=>(m.cacheKey||m.src)+(m.onlyStructures?':'+[...m.onlyStructures].join(','):'')).join('|');

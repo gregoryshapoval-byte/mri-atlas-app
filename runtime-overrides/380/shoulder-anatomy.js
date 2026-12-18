@@ -58,6 +58,7 @@ function make(tag, label) {
 // Shoulder-only presentation. The underlying source coordinates and identifiers are retained.
 export function configureShoulderStage2(data,extra){
  addCorridors(data,extra);
+ data.biceps={setup:bicepsSetup,slice:bicepsSlice,draw:bicepsOverlay};
  const approximate=new Set(extra.approximateSourceIds||[]);
  data.masksInPoints=true;
  data.shoulderStage2=true;
@@ -147,4 +148,156 @@ function renderShoulderGuide(layer, box) {
   const line=make('p');line.append(a);refs.append(line);
  }
  section.append(refs);box.append(section);
+}
+
+
+// Long head of biceps, source coordinates (458 × 554). Each reviewed cut is
+// independent. Do not copy the PD landmarks to the paired T1 or other planes.
+import {projectPoint as projectBiceps} from './brain-screen-labels.js';
+const parts=[
+ ['Якорь','#E5A4FF','Верхняя губа и надсуставной бугорок. Здесь начинается сухожилие. Граница отдельных пучков прикрепления условна.'],
+ ['Внутрисуставной ход','#5BDEFA','Горизонтальный отдел над головкой плечевой кости. На косой сагиттальной PD ищите его под надостным сухожилием, у поверхности хряща.'],
+ ['Поворот · pulley','#FFCC63','В ротаторном интервале сухожилие меняет направление. Удерживающий комплекс образуют верхняя суставно-плечевая и клювовидно-плечевая связки с прилежащими волокнами манжеты. Отмечена зона поворота, а не отдельные связки.'],
+ ['Вход в борозду','#7CE6B3','У верхнего края малого бугорка. Сопоставьте положение сухожилия с верхними волокнами подлопаточной мышцы.'],
+ ['В борозде','#FF997B','Вертикальный внесуставной отдел между бугорками. На поперечном срезе ищите тёмный овал сухожилия внутри влагалища.'],
+ ['Нижний отдел','#B2B9FF','Продолжение сухожилия у нижнего края борозды. Проследите его дистально к мышце. Точная граница мышечно-сухожильного перехода в этой серии не размечена.']
+];
+// Part, anchor x/y, optional in-plane course. Frame numbers are local, one-based.
+const track={
+ '656-contraste_dp':{
+  13:[[0,221,290]],
+  14:[[2,137,237],[1,170,238]],
+  15:[[2,129,234],[3,125,240]],
+  16:[[3,122,232]],17:[[3,122,232]],18:[[3,122,232]],
+  19:[[4,125,232]],20:[[4,126,232]],21:[[4,129,231]],22:[[4,129,232]],
+  23:[[4,131,231]],24:[[4,132,231]],25:[[4,134,230]],26:[[4,135,230]],
+  27:[[4,137,230]],28:[[5,137,230]],29:[[5,141,229]],30:[[5,139,232]],
+  31:[[5,139,232]],32:[[5,138,233]],33:[[5,138,233]]
+ },
+ '657-contraste_dp':{
+  6:[[3,261,166]],7:[[2,256,142]],8:[[2,262,126]],9:[[2,262,126],[4,243,210],[5,255,273]],
+  10:[[2,262,124],[3,236,158],[4,237,201]],11:[[1,262,123],[2,244,137],[3,231,162]],
+  12:[[1,262,122]],13:[[1,262,121]],14:[[1,262,120]],15:[[1,265,121]],
+  16:[[1,269,122]],17:[[1,272,123]],18:[[1,276,124]],
+  19:[[0,276,125]],20:[[0,276,126]],21:[[0,276,128]]
+ },
+ '658-contraste_dp':{
+  14:[[5,85,294,[[88,271],[85,294],[79,321]]]],
+  15:[[0,158,130],[1,129,126],[4,76,216],[5,80,277,[[80,250],[80,277],[76,310]]]],
+  16:[[0,163,139],[1,124,122],[2,80,136],[3,68,164],[4,71,211,[[68,180],[69,195],[71,211],[76,228]]],[5,80,268,[[79,246],[80,268],[79,291]]]],
+  17:[[2,66,149],[1,122,124],[0,162,139]]
+ }
+};
+const targets={'656-contraste_dp':[13,14,14,16,22,29],'657-contraste_dp':[19,14,10,10,10,9],'658-contraste_dp':[16,16,16,16,16,15]};
+function bicepsRows(series,frame){
+ const cuts=track[series?.id];
+ return cuts&&frame?cuts[series.frames.indexOf(frame)+1]:null;
+}
+function bicepsSlice(slice,series,frame){
+ const rows=bicepsRows(series,frame);
+ if(!rows||!slice?.points)return slice;
+ return {...slice,points:slice.points.map(p=>{
+  if(p.structure!==9344)return p;
+  const distance=r=>Math.hypot(r[1]-p.x,r[2]-p.y);
+  const [i,x,y]=rows.reduce((a,b)=>distance(a)<=distance(b)?a:b), [name,color,segmentNote]=parts[i];
+  return {...p,x,y,name:'Длинная головка бицепса · '+name,shortName:'Бицепс · '+name,color,preserveColor:true,segmentNote};
+ })};
+}
+function bicepsSetup(layer){
+ const viewer=layer.v;
+ const bar=make('div');bar.className='lhbtCourse';
+ const toggle=make('button','Бицепс · сегменты'),select=make('select');
+ toggle.type='button';toggle.setAttribute('aria-pressed','false');
+ select.setAttribute('aria-label','Перейти к отделу сухожилия длинной головки бицепса');
+ select.add(new Option('К отделу…',''));
+ parts.forEach(([label],i)=>select.add(new Option((i+1)+' · '+label,String(i))));
+ bar.append(toggle,select);layer.modeBar.after(bar);
+ const state=layer.lhbt={bar,toggle,select,enabled:false,part:null};
+ function sync(){
+  bar.hidden=!track[viewer.series.id];select.hidden=!state.enabled;
+  toggle.textContent=state.enabled?'× Бицепс':'Бицепс · сегменты';
+  toggle.setAttribute('aria-pressed',String(state.enabled));
+ }
+ function stop(){
+  state.enabled=false;state.part=null;select.value='';sync();
+ }
+ state.stop=stop;
+ const go=part=>{
+  const frame=targets[viewer.series.id]?.[part];if(!frame)return;
+  state.part=part;select.value=String(part);
+  viewer.move(frame-1,false);
+  const row=track[viewer.series.id][frame].find(r=>r[0]===part);
+  const f=viewer.series.frames[frame-1],w=viewer.stage.clientWidth,h=viewer.stage.clientHeight;
+  const point=projectBiceps({x:row[1],y:row[2]},f,{...viewer,x:0,y:0},w,h);
+  viewer.x=w/2-point.sx;viewer.y=h/2-point.sy;viewer.transform();
+ };
+ toggle.onclick=()=>{
+  if(state.enabled){stop();layer.render();return}
+  state.enabled=true;state.part=null;layer.selected=layer.fieldSelection=null;
+  sync();
+  if(!track[viewer.series.id]?.[viewer.index+1])go(2);
+  layer.render();
+ };
+ select.onchange=()=>{if(select.value!=='')go(+select.value)};
+ layer.controls?.addEventListener('click',e=>{if(state.enabled&&e.target.closest('button,input,select')){stop();layer.render()}},true);
+ viewer.select.addEventListener('change',()=>{
+  if(!track[viewer.series.id])stop();
+  else if(state.enabled)go(state.part??2);
+  sync();
+ });
+ sync();
+}
+function bicepsOverlay(layer,series,frame,w,h){
+ const state=layer.lhbt;
+ if(!state)return false;
+ state.bar.hidden=!track[layer.v.series.id];
+ if(!state.enabled||!track[series.id])return false;
+ layer.overlay.hidden=false;layer.overlay.style.display='block';
+ layer.popup.hidden=true;layer.info.textContent='';
+ const rows=bicepsRows(series,frame)||[];
+ const ns='http://www.w3.org/2000/svg';
+ function svg(tag,attrs,label){
+  const n=document.createElementNS(ns,tag);
+  for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+  if(label)n.textContent=label;
+  layer.overlay.append(n);return n;
+ }
+ const project=([x,y])=>projectBiceps({x,y},frame,layer.v,w,h);
+ const current=rows.find(r=>r[0]===state.part)||rows[0];
+ if(current&&series===layer.v.series&&frame===series.frames[layer.v.index])state.part=current[0];
+ state.select.value=current?String(current[0]):'';
+ const points=rows.map(([i,x,y,path])=>({i,...project([x,y]),path})).filter(p=>p.sx>3&&p.sx<w-3&&p.sy>3&&p.sy<h-3);
+ if(!points.length){
+  svg('text',{x:w/2,y:24,fill:'white',stroke:'#081820','stroke-width':4,'paint-order':'stroke','font-size':12,'text-anchor':'middle'},rows.length?'Метка за краем · выберите отдел':'Вне разметки · выберите отдел');
+  return true;
+ }
+ const mid=points.reduce((s,p)=>s+p.sx,0)/points.length;
+ const right=mid<w/2;
+ const sorted=points.sort((a,b)=>a.sy-b.sy);
+ const gap=Math.min(34,(h-40)/Math.max(1,points.length-1));
+ let last=0;
+ for(const [idx,p] of sorted.entries()){
+  const [label,color,note]=parts[p.i],selected=p.i===current[0];
+  const y=last=Math.min(h-18-gap*(points.length-1-idx),Math.max(18,last+gap,p.sy));
+  const x=right?w-7:7;
+  const group=svg('g',{'data-lhbt':p.i,role:'button',tabindex:0,'aria-label':label,style:'pointer-events:auto;cursor:pointer'});
+  const put=(tag,attrs,text)=>group.append(svg(tag,attrs,text));
+  const text=(p.i+1)+' · '+label;
+  const width=Math.min(w*.46,15+text.length*6.6);
+  const edge=right?x-width:x+width;
+  if(p.path)put('polyline',{points:p.path.map(xy=>{const a=project(xy);return a.sx+','+a.sy}).join(' '),fill:'none',stroke:color,'stroke-width':3,opacity:0.72,'stroke-dasharray':'4 3'});
+  put('line',{x1:p.sx,y1:p.sy,x2:edge,y2:y,stroke:color,'stroke-width':1.2,'stroke-dasharray':'4 3'});
+  put('circle',{cx:p.sx,cy:p.sy,r:9,fill:'transparent'});
+  put('circle',{cx:p.sx,cy:p.sy,r:selected?6:4,stroke:color,'stroke-width':2,fill:'none'});
+  put('rect',{x:right?edge:x,y:y-13,width,height:26,rx:7,fill:'#091923','fill-opacity':.91,stroke:selected?color:'none'});
+  put('text',{x:right?x-5:x+5,y:y+4,'text-anchor':right?'end':'start',fill:color,'font-size':12,'font-weight':600,...(text.length*7>width-10?{textLength:width-10,lengthAdjust:'spacingAndGlyphs'}:{})},text);
+  const describe=e=>{
+   e.stopPropagation();state.part=p.i;state.select.value=String(p.i);
+   layer.drawOverlay?.();
+   layer.popupText.replaceChildren(make('strong','Сухожилие длинной головки бицепса · '+label),make('p',note),make('small','Учебный ориентир. Границы отделов условны.'));
+   layer.popup.style.borderColor=color;layer.popup.hidden=false;
+  };
+  group.onclick=describe;group.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')describe(e)};
+ }
+ return true;
 }
