@@ -370,12 +370,12 @@ function nerve5(id){
  row.style.cssText='display:flex;gap:4px;flex-wrap:wrap;margin:7px 0';
  function control(name,fn){const b=h('button',name);b.type='button';b.style.cssText='min-height:40px;padding:5px 9px;border-radius:8px;background:#26455c;color:white;border:1px solid #48657b;font-size:13px';b.onclick=fn;row.append(b);return b}
  let key=start,series=[],index=0,token=0,show=true,zoom=false,marked=[];
- const clinical=h('div');box.insertBefore(clinical,peer);
+ const clinical=h('div');
  const prev=control('‹ Срез',()=>paint(index-1)),next=control('Срез ›',()=>paint(index+1)),mark=control('Метка',()=>{show=!show;paint(index)}),scale=control('×2',()=>{zoom=!zoom;paint(index)}),back=control('‹ Метка',()=>paint(marked.filter(i=>i<index).pop())),forward=control('Метка ›',()=>paint(marked.find(i=>i>index)));
  const ax=h('div','Норма · аксиальная PD FS · от плеча к предплечью');ax.style.cssText='font-size:12px;color:#b9cddd;margin:6px 0';
  more.append(h('summary','Где искать компрессию и что вне поля'),why,limit,h('p','PD FS и T2 FS — отёк мышц, T1 — объём и жировое замещение. Изолированный высокий сигнал нерва неспецифичен. Сопоставьте калибр, фасцикулы, мышечный паттерн и данные ЭНМГ.'));
  for(const a of [full,peer])a.style.cssText='display:block;color:#9be0ff;padding:8px 0';
- box.append(h('strong','Проследить нерв'),nerve,muscle,tip,path,ax,layout,caption,row,full,more,peer,h('strong','Пример ниже · '+comparisons[id].button+' ↓'));
+ box.append(h('strong','Проследить нерв'),nerve,muscle,tip,path,ax,layout,caption,row,full,more,clinical,peer,h('strong','Пример ниже · '+comparisons[id].button+' ↓'));
  gallery.prepend(box);
  function point(pts){
   const ids={u:[7343],m:[7334],a:[7337,7334],r:[7354,9371],s:[9372,7354],p:[7360,9371,7354]}[key];
