@@ -72,3 +72,45 @@ export function regionalGuide(area){
  }
  return {pins:resolve(plan.pins),groups:plan.groups.map(g=>({...g,links:resolve(g.links)})).filter(g=>g.links.length)};
 }
+
+// Keep reporting modules off the startup path. Drafts never enter history or storage.
+const workspaces=new Map();
+export function addWork(host,area,group){
+ const id=area+'/'+(group.key||group.title);
+ const wrapper=document.createElement('div'),bar=document.createElement('div');
+ wrapper.className='regionalWork';bar.style.cssText='display:flex;gap:6px;padding:5px 8px';
+ wrapper.append(bar);host.append(wrapper);
+ let mode='',pending=false;
+ wrapper.restorePhoto=()=>open('photos');
+ async function open(next){
+  if(pending)return;
+  mode=mode===next?'':next;
+  for(const b of bar.children){
+   b.setAttribute('aria-expanded',b.dataset.mode===mode);
+   b.style.background=b.dataset.mode===mode?'#165551':'#173444';
+  }
+  let item=workspaces.get(id);
+  if(!mode){if(item?.holder.parentElement===wrapper)item.holder.hidden=true;return}
+  pending=true;
+  try{
+   if(!item){
+    const {mountWork}=await import('./console-work.js');
+    if(!wrapper.isConnected)return;
+    const holder=document.createElement('div');wrapper.append(holder);
+    const select=mountWork(holder,area,group,mode);
+    if(!select)throw Error(id);
+    workspaces.set(id,{holder,select});
+   }else{
+    item.holder.hidden=false;wrapper.append(item.holder);item.select(mode);
+   }
+   if(bar.getBoundingClientRect().top>innerHeight*.45)bar.scrollIntoView({block:'center'});
+  }catch(e){console.error(e);bar.append('Не удалось открыть раздел')}
+  finally{pending=false}
+ }
+ for(const [key,text] of [['photos','МР-снимки'],['report','Описание']]){
+  const b=document.createElement('button');b.type='button';b.textContent=text;b.dataset.mode=key;
+  b.setAttribute('aria-expanded','false');
+  b.style.cssText='flex:1;min-height:44px;background:#173444;color:#a8e7dd;border:1px solid #396274;border-radius:10px;font:600 15px system-ui;margin:0';
+  b.onclick=()=>open(key);bar.append(b);
+ }
+}

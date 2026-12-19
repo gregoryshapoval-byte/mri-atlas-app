@@ -1,4 +1,4 @@
-import {regionalGuide} from './regional-guide.js';
+import {regionalGuide,addWork} from './regional-guide.js';
 import {guideRows} from './guide-data419.js';
 import {regions} from './anatomy-regions.js';
 import {normalize,clinicalQueries,directCases} from './search252-core.js';
@@ -32,7 +32,7 @@ export function mountGuide(before,area=''){
  .guidePair419{display:grid;grid-template-columns:minmax(0,1fr) 32%;gap:4px;margin-bottom:4px}
  .guidePair419 #openGuide419{margin:0;padding:6px 9px;gap:5px;font-size:14px}
  .guidePair419 #openGuide419 svg{display:none}
- #guide419[data-find] :is(input,select){display:none}
+ #guide419[data-find] header :is(input,select){display:none}
  #openGuide419[hidden]{display:none}
  #openGuide419 span{margin-left:auto;font-size:19px}
  #guide419{background:#101b25;border:1px solid #374f5c;border-radius:18px;padding:0;width:min(620px,96vw);max-width:96vw;max-height:92dvh;overflow:auto;overscroll-behavior:contain}
@@ -74,7 +74,7 @@ export function mountGuide(before,area=''){
  const dialog=document.createElement('dialog');dialog.id='guide419';dialog.setAttribute('aria-label','Схемы и классификации');
  dialog.innerHTML='<header><div>Схемы и классификации<button type="button" aria-label="Закрыть">✕</button></div><input type="search" aria-label="Поиск схемы" placeholder="Киста почки, FIGO, ПИРАДС 4…"><select aria-label="Анатомическая область"></select></header><section></section>';
  document.body.append(dialog);
- const field=dialog.querySelector('input'),scope=dialog.querySelector('select'),list=dialog.querySelector('section');
+ const field=dialog.querySelector('header input'),scope=dialog.querySelector('select'),list=dialog.querySelector('section');
  if(area)scope.add(new Option('В разделе · '+names.get(area),'here'));
  scope.add(new Option('Все области',''));
  for(const [id,name] of names)if(guideRows.some(r=>r[0]===id))scope.add(new Option(name,id));
@@ -84,17 +84,17 @@ export function mountGuide(before,area=''){
   const keys=scope.value==='here'?[area,...related[area]||[]]:scope.value?[scope.value]:[...new Set(guideRows.map(r=>r[0]))];
   list.replaceChildren();
   const seen=new Set();
-  function group(label,rows){
+  function group(label,rows,branch){
    let head=false;
    for(const {url,title} of rows){
     if(seen.has(target(url)))continue;
     seen.add(target(url));
-    if(!head){const h=document.createElement('h3');h.textContent=label;list.append(h);head=true}
+    if(!head){const h=document.createElement('h3');h.textContent=label;list.append(h);if(branch)addWork(list,area,branch);head=true}
     const link=document.createElement('a');link.href=url;link.textContent=title;list.append(link);
    }
   }
   if(findings){
-   for(const g of plan.groups){seen.clear();group(g.title,g.links)}
+   for(const g of plan.groups){seen.clear();group(g.title,g.links,g)}
    dialog.scrollTop=0;return;
   }
   if(showRecent&&!query&&!scope.value){
@@ -132,16 +132,28 @@ export function mountGuide(before,area=''){
  }
  button.onclick=()=>openGuide(false);
  list.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
-  save([field.value,scope.value,dialog.scrollTop,list.querySelector("h3")?.textContent==="Недавно открывали",findings]);
+  const photo=a.closest('[data-frame]'),view=photo?.querySelector('.viewport419');
+  const position=view?[...list.querySelectorAll('.regionalWork')].indexOf(a.closest('.regionalWork')):-1;
+  save([field.value,scope.value,dialog.scrollTop,list.querySelector("h3")?.textContent==="Недавно открывали",findings,
+   view?[position,Number(photo.dataset.frame),Number(photo.dataset.zoom),view.scrollLeft,view.scrollTop]:null]);
+  if(view)return;
   try{
    const url=a.getAttribute('href');
    const item=index.some(r=>r.url===url)?url:{url,query:normalize(field.value)};
    const old=JSON.parse(localStorage.getItem('recentGuide419')||'[]');
    localStorage.setItem('recentGuide419',JSON.stringify([item,...old.filter(x=>(x?.url||x)!==url)].slice(0,3)));
   }catch{}});
- window.addEventListener('pageshow',()=>{
+ window.addEventListener('pageshow',async()=>{
   const state=history.state?.guide419;
   if(!Array.isArray(state)||dialog.open)return;
   [field.value,scope.value]=state;openGuide(state[4],state[3],state[2]);
+  if(findings&&Array.isArray(state[5])){
+   const [index,frame,zoom,x,y]=state[5],wrap=list.querySelectorAll('.regionalWork')[index];
+   if(!wrap)return;
+   await wrap.restorePhoto();
+   const photo=wrap.querySelector('[data-frame]');
+   photo?.querySelectorAll('.row419:first-child button')[frame]?.click();
+   photo?.restoreView?.(zoom,x,y);dialog.scrollTop=state[2];
+  }
  });
 }

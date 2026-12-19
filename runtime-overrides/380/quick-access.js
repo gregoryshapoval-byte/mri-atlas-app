@@ -1,4 +1,4 @@
-import {regionalGuide} from './regional-guide.js';
+import {regionalGuide,addWork} from './regional-guide.js';
 // MRIAtlas 1.7. Only configuration supplied by the area module provides navigation targets.
 const pinIcon=['#ffd184','M14 3l7 7-3 1-4 5v4L4 10h4l5-4ZM9 15l-6 6'];
 const groupIcon=['#8ce0d4','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'];
@@ -441,6 +441,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
    const box=el('details'),label=el('summary','С чем сравнить · '+group.branch.title);
    label.style.cssText='padding:12px 6px;min-height:44px;box-sizing:border-box;color:#92e2d5;cursor:pointer';
    box.append(label);body.append(box);
+   addWork(box,area,group.branch);
    for(const {title,url} of group.branch.links){
     const a=el('a',title,'qTool');a.href=url;
     if(url===last){box.open=true;a.classList.add('qLast')}

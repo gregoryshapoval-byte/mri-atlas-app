@@ -3875,6 +3875,8 @@
     "guide-focus419.js",
     "guide-panel419.js",
     "regional-guide.js",
+    "console-media.js",
+    "console-work.js",
     "guide-model419.js"
   ],
   "override_directory": "runtime-overrides/380",
