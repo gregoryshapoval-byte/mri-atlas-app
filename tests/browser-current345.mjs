@@ -413,6 +413,8 @@ try{
   assert(await elbowHint.evaluate(hint=>hint.parentElement.matches('.elbow-lateral-photo + figcaption, .elbow-lateral-photo + atlas-ab + figcaption')));
   await selectElbow(elbowGroup,'elbow-other');
   await selectElbow(elbowCase,'valgus');
+  await choices();
+  await review();
   assert.equal(await elbowJumps.getByRole('button',{name:'Снимки'}).count(),1);
   await decodeElbowPhotos();
   assert.match(await elbowGallery.locator('img').first().getAttribute('src'),/valg6\.jpg$/);
