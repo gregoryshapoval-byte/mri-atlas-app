@@ -1,0 +1,46 @@
+name: MRI Atlas 4.19 Android smoke test
+on:
+  push:
+    branches: [qa/android-419]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Prepare and verify 4.19
+        run: |
+          python3 tools/prepare_runtime.py
+          node tools/check_calculators419.mjs
+          python3 tools/restore_signing_key.py
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;35.0.0'
+          APKSIGNER_JAR="$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" bash build-apk.sh --prepared
+          sha256sum build/MRIAtlas-4.19.apk
+      - name: Clean install and update from 4.18
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          bash tools/check_android_upgrade.sh build/MRIAtlas-4.19.apk 319
+      - name: Keep verification output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-test-419
+          path: |
+            build/current-verification.json
+            build/upgrade-check/*.txt
+            build/upgrade-check/*.xml
+            build/upgrade-check/*.png
+          retention-days: 5
