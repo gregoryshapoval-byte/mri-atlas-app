@@ -83,7 +83,7 @@ export function regionalGuide(area){
 // Keep reporting modules off the startup path. Drafts never enter history or storage.
 const workspaces=new Map();
 const returnPoints=new WeakMap();
-window.addEventListener('pagehide',()=>{
+globalThis.window?.addEventListener?.('pagehide',()=>{
  for(const item of workspaces.values())item.holder.querySelector('[data-draft]')?.clearDraft();
 });
 export function addWork(host,area,group){
@@ -193,4 +193,4 @@ function protectDraft(event){
  window.addEventListener('popstate',close,options);
  try{history.pushState({...history.state,reference6:true},'',location.href)}catch{}
 }
-document.addEventListener('click',protectDraft,true);
+globalThis.document?.addEventListener?.('click',protectDraft,true);

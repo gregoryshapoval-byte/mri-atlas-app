@@ -26,7 +26,7 @@ for(const [id,query] of Object.entries(tumorPresets)){
   assert.ok(Object.values(presets).some(p=>p[key.slice(2)]===value),query);
  }
 }
-const anatomy=JSON.parse(read('app/src/main/assets/brain-data.json'));
+const anatomy=JSON.parse(read('build/runtime-assets/brain-data.json'));
 const targets=read('runtime-overrides/380/tumor-console.js');
 const wm=read('runtime-overrides/380/white-matter-console.js');
 assert.equal(catalog.regions.length,20);assert.equal(new Set(catalog.regions.map(r=>r.id)).size,20);

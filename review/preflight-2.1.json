@@ -1,0 +1,371 @@
+{
+  "version": "4.20",
+  "baseline": "993c3fdd20bef436171620be144010fb980ec913",
+  "environment": "Chromium 131, 393 × 820, local HTTP, fresh context per navigation",
+  "units": {
+    "ready": "DOMContentLoaded ms",
+    "load": "loadEventEnd ms",
+    "bytes": "decoded resource bytes excluding document",
+    "heap": "JS usedSize bytes after explicit GC before typing",
+    "queries": "synchronous input handler ms, excludes deferred index work"
+  },
+  "before": [
+    {
+      "page": "index.html",
+      "run": 0,
+      "ready": 7629,
+      "load": 7933,
+      "bytes": 8501638,
+      "requests": 34,
+      "nodes": 255,
+      "images": 0,
+      "heap": 21386804,
+      "queries": [
+        357.1,
+        256.5,
+        169,
+        216.2,
+        103.6,
+        232.3
+      ],
+      "errors": []
+    },
+    {
+      "page": "region.html?area=brain",
+      "run": 0,
+      "ready": 940,
+      "load": 941,
+      "bytes": 2332796,
+      "requests": 50,
+      "nodes": 484,
+      "images": 0,
+      "heap": 4325068,
+      "errors": []
+    },
+    {
+      "page": "brain-infections.html?condition306=abscess#neuro306",
+      "run": 0,
+      "ready": 2933,
+      "load": 3464,
+      "bytes": 5243445,
+      "requests": 68,
+      "nodes": 1195,
+      "images": 1,
+      "heap": 6951656,
+      "errors": []
+    },
+    {
+      "page": "prostate-cancer.html?case338=bcg-gp#real338",
+      "run": 0,
+      "ready": 2121,
+      "load": 2360,
+      "bytes": 2950112,
+      "requests": 82,
+      "nodes": 981,
+      "images": 2,
+      "heap": 5061096,
+      "errors": []
+    },
+    {
+      "page": "orads-mri.html?acute21=1#acute21",
+      "run": 0,
+      "ready": 2231,
+      "load": 2341,
+      "bytes": 2551551,
+      "requests": 61,
+      "nodes": 722,
+      "images": 1,
+      "heap": 4948628,
+      "errors": []
+    },
+    {
+      "page": "spine-guide.html?post21=disc#postop",
+      "run": 0,
+      "ready": 223,
+      "load": 275,
+      "bytes": 263146,
+      "requests": 8,
+      "nodes": 79,
+      "images": 1,
+      "heap": 952560,
+      "errors": []
+    },
+    {
+      "page": "index.html",
+      "run": 1,
+      "ready": 2325,
+      "load": 2335,
+      "bytes": 8501638,
+      "requests": 34,
+      "nodes": 255,
+      "images": 0,
+      "heap": 21387172,
+      "queries": [
+        47.6,
+        33.7,
+        22.9,
+        29.8,
+        11.1,
+        31.4
+      ],
+      "errors": []
+    },
+    {
+      "page": "region.html?area=brain",
+      "run": 1,
+      "ready": 598,
+      "load": 599,
+      "bytes": 2332796,
+      "requests": 50,
+      "nodes": 484,
+      "images": 0,
+      "heap": 4326472,
+      "errors": []
+    },
+    {
+      "page": "brain-infections.html?condition306=abscess#neuro306",
+      "run": 1,
+      "ready": 1377,
+      "load": 1583,
+      "bytes": 5243445,
+      "requests": 68,
+      "nodes": 1195,
+      "images": 1,
+      "heap": 6950576,
+      "errors": []
+    },
+    {
+      "page": "prostate-cancer.html?case338=bcg-gp#real338",
+      "run": 1,
+      "ready": 2286,
+      "load": 2566,
+      "bytes": 2950112,
+      "requests": 82,
+      "nodes": 981,
+      "images": 2,
+      "heap": 5060976,
+      "errors": []
+    },
+    {
+      "page": "orads-mri.html?acute21=1#acute21",
+      "run": 1,
+      "ready": 2271,
+      "load": 2780,
+      "bytes": 2551551,
+      "requests": 61,
+      "nodes": 722,
+      "images": 1,
+      "heap": 4951252,
+      "errors": []
+    },
+    {
+      "page": "spine-guide.html?post21=disc#postop",
+      "run": 1,
+      "ready": 291,
+      "load": 374,
+      "bytes": 263146,
+      "requests": 8,
+      "nodes": 79,
+      "images": 1,
+      "heap": 952560,
+      "errors": []
+    }
+  ],
+  "after": [
+    {
+      "page": "index.html",
+      "run": 0,
+      "ready": 2025,
+      "load": 2174,
+      "bytes": 1412375,
+      "requests": 33,
+      "nodes": 255,
+      "images": 0,
+      "heap": 4921904,
+      "queries": [
+        42.3,
+        13.7,
+        18.9,
+        12.6,
+        8.6,
+        16.8
+      ],
+      "errors": []
+    },
+    {
+      "page": "region.html?area=brain",
+      "run": 0,
+      "ready": 1377,
+      "load": 1583,
+      "bytes": 2016842,
+      "requests": 50,
+      "nodes": 484,
+      "images": 0,
+      "heap": 4358644,
+      "errors": []
+    },
+    {
+      "page": "brain-infections.html?condition306=abscess#neuro306",
+      "run": 0,
+      "ready": 2104,
+      "load": 2467,
+      "bytes": 4927491,
+      "requests": 68,
+      "nodes": 1195,
+      "images": 1,
+      "heap": 6978436,
+      "errors": []
+    },
+    {
+      "page": "prostate-cancer.html?case338=bcg-gp#real338",
+      "run": 0,
+      "ready": 1962,
+      "load": 2083,
+      "bytes": 2634158,
+      "requests": 82,
+      "nodes": 981,
+      "images": 2,
+      "heap": 5090204,
+      "errors": []
+    },
+    {
+      "page": "orads-mri.html?acute21=1#acute21",
+      "run": 0,
+      "ready": 1046,
+      "load": 1128,
+      "bytes": 2235597,
+      "requests": 61,
+      "nodes": 722,
+      "images": 1,
+      "heap": 4971164,
+      "errors": []
+    },
+    {
+      "page": "spine-guide.html?post21=disc#postop",
+      "run": 0,
+      "ready": 126,
+      "load": 201,
+      "bytes": 263146,
+      "requests": 8,
+      "nodes": 79,
+      "images": 1,
+      "heap": 952560,
+      "errors": []
+    },
+    {
+      "page": "index.html",
+      "run": 1,
+      "ready": 569,
+      "load": 577,
+      "bytes": 1412375,
+      "requests": 33,
+      "nodes": 255,
+      "images": 0,
+      "heap": 4921588,
+      "queries": [
+        14.5,
+        3.6,
+        4.5,
+        2.5,
+        4.5,
+        1.7
+      ],
+      "errors": []
+    },
+    {
+      "page": "region.html?area=brain",
+      "run": 1,
+      "ready": 710,
+      "load": 754,
+      "bytes": 2016842,
+      "requests": 50,
+      "nodes": 484,
+      "images": 0,
+      "heap": 4358816,
+      "errors": []
+    },
+    {
+      "page": "brain-infections.html?condition306=abscess#neuro306",
+      "run": 1,
+      "ready": 1151,
+      "load": 1274,
+      "bytes": 4927491,
+      "requests": 68,
+      "nodes": 1195,
+      "images": 1,
+      "heap": 6978108,
+      "errors": []
+    },
+    {
+      "page": "prostate-cancer.html?case338=bcg-gp#real338",
+      "run": 1,
+      "ready": 990,
+      "load": 1060,
+      "bytes": 2634158,
+      "requests": 82,
+      "nodes": 981,
+      "images": 2,
+      "heap": 5090112,
+      "errors": []
+    },
+    {
+      "page": "orads-mri.html?acute21=1#acute21",
+      "run": 1,
+      "ready": 1163,
+      "load": 1236,
+      "bytes": 2235597,
+      "requests": 61,
+      "nodes": 722,
+      "images": 1,
+      "heap": 4971676,
+      "errors": []
+    },
+    {
+      "page": "spine-guide.html?post21=disc#postop",
+      "run": 1,
+      "ready": 171,
+      "load": 211,
+      "bytes": 263146,
+      "requests": 8,
+      "nodes": 79,
+      "images": 1,
+      "heap": 952560,
+      "errors": []
+    }
+  ],
+  "apk419": {
+    "assets": 20846,
+    "html": 260,
+    "references": 4143,
+    "missing": [],
+    "duplicate_groups": 291,
+    "extra_copies": 728,
+    "repeated_packed_bytes": 13112898
+  },
+  "unsigned420": {
+    "assets": 20903,
+    "html": 263,
+    "references": 4179,
+    "missing": [],
+    "duplicate_groups": 291,
+    "extra_copies": 728,
+    "repeated_packed_bytes": 13112898
+  },
+  "browser": {
+    "regions": 19,
+    "widths": [
+      320,
+      384
+    ],
+    "pins": 57,
+    "links": 132,
+    "groups": 46,
+    "guide": 256,
+    "catalog": 3188,
+    "search_pairs": 95,
+    "clinical_home_hits": 95,
+    "clinical_guide_hits": 59,
+    "clinical_sample": 114,
+    "navigator_regression_modules": 13
+  }
+}

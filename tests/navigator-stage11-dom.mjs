@@ -7,6 +7,7 @@ class E{
  add(x){this.append(x)}
  replaceChildren(...xs){this.children=[];this.append(...xs)}
  insert(offset,node){assert(this.parent);const i=this.parent.children.indexOf(this);node.parent=this.parent;this.parent.children.splice(i+offset,0,node)}
+ insertBefore(node,ref){if(ref==null)this.append(node);else{assert.equal(ref.parent,this);ref.before(node)}return node}
  before(n){this.insert(0,n)}
  after(n){this.insert(1,n)}
  replaceWith(n){assert(this.parent);n.parent=this.parent;this.parent.children[this.parent.children.indexOf(this)]=n}
