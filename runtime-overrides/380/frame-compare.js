@@ -100,10 +100,9 @@ const css=`
 :host{color-scheme:dark;font:14px/1.3 system-ui;color:#e5f6fa}*{box-sizing:border-box}
 button{color:#d8f6f5;background:#162e40;border:1px solid #375667;border-radius:10px;font:600 14px/1.15 system-ui;min-width:40px;min-height:42px;padding:6px;cursor:pointer}
 button:focus-visible{outline:2px solid #8ce2d2}button[aria-pressed=true]{background:#86e1d1;color:#102433}
-button:disabled{opacity:.5}.line{display:flex;align-items:stretch;gap:4px;margin:2px 0;flex-wrap:wrap}.line button{flex:1 1 74px;font-size:13px;min-width:0;padding:3px;overflow-wrap:anywhere;text-wrap:balance}.line button:first-child{color:#98e6dc}.line button:nth-last-child(-n+2){flex:0 0 42px}
-.line button.jump{flex-basis:62px}
-.line:has(button:nth-last-child(2):not([hidden])) button:first-child{flex-basis:60px}
-.line:has(button:nth-last-child(2):not([hidden])) button:nth-last-child(3){flex-basis:61px}
+button:disabled{opacity:.5}.line{display:flex;align-items:stretch;gap:4px;margin:2px 0;flex-wrap:wrap}.line button{flex:1 1 74px;font-size:13px;min-width:0;padding:3px;overflow-wrap:anywhere;text-wrap:balance}.line button:first-child{color:#98e6dc}.line button.jump{flex-basis:70px}
+.top{flex-wrap:wrap}.top button{min-width:0;overflow-wrap:anywhere}
+.top button[data-frame]{font-size:13px;flex:1 1 36%;padding:4px}
 dialog{background:#0b1520;color:inherit;width:min(100%,850px);height:100dvh;max-height:100%;max-width:100%;border:0;padding:8px;margin:auto;overscroll-behavior:contain}
 dialog[open]{display:flex;flex-direction:column;gap:6px}dialog::backdrop{background:#03090df5}
 .top,.scale{display:flex;gap:5px}.top button:not(:last-child),.scale button{flex:1}
@@ -122,7 +121,7 @@ small{font-size:12px;color:#b1c7d7}.warn{color:#f9d99d}
 @media(orientation:landscape) and (min-width:520px), (max-height:500px){
  dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,32%,310px);grid-template-rows:auto minmax(2.6em,auto) auto auto minmax(2.6em,1fr) auto;gap:4px}
  .frame{grid-area:1/1/7/2;min-height:0}
- .top,.name,.scale,.marks,small{grid-column:2;min-width:0}
+ .top,.name,.scale,.marks,small,details{grid-column:2;min-width:0}
  .name{max-height:4em}.guide{max-height:none;min-height:0}
  .top button{font-size:12px;padding:3px;min-width:32px}.top button:nth-child(3){flex:1 0 54px}
  .warn{font-size:11px}
@@ -134,7 +133,7 @@ function shadow(host){
 function compare(frames=pair,axis=''){
  const host=make('atlas-pair');document.body.append(host);
  const root=shadow(host),dlg=make('dialog'),top=make('div'),name=make('div'),stage=make('div'),bar=make('div');
- root.append(dlg);dlg.setAttribute('aria-label','Сравнение кадров А и Б');
+ root.append(dlg);dlg.setAttribute('aria-label','Сопоставление снимков');
  if(frames.length===1)dlg.setAttribute('aria-label','Просмотр кадра');
  top.className='top';name.className='name';name.setAttribute('aria-live','polite');stage.className='frame';bar.className='scale';
  // Remember the single-frame zoom separately from both comparison slots.
@@ -148,7 +147,7 @@ function compare(frames=pair,axis=''){
   if(solo)try{sessionStorage.setItem(key,JSON.stringify({x:solo.x,y:solo.y,z:solo.z}))}catch{}
  }
  window.addEventListener('pagehide',storeView);
- let i=frames.length-1,drag=null,splitWanted=true,placing=false;
+ let i=axis?0:frames.length-1,drag=null,splitWanted=true,placing=false;
  const wide=matchMedia('(orientation: landscape) and (min-width: 520px)');
  const split=()=>!solo&&wide.matches&&splitWanted;
  const show=frames.map(f=>!!f.pin);
@@ -156,7 +155,7 @@ function compare(frames=pair,axis=''){
  const layers=frames.map((f,j)=>{
   const pane=make('div'),box=make('div'),im=make('img'),pin=make('span');
   pane.className='pane';box.className='crop';pin.className='pin';
-  pane.dataset.side=j?'Б':'А';pane.title=f.title;im.src=f.src;im.alt=f.title;
+  pane.dataset.side=f.role||String(j+1);pane.title=f.title;im.src=f.src;im.alt=f.title;
   const [cx,cy,w,h]=f.box;
   Object.assign(im.style,{left:cx*100+'%',top:cy*100+'%',width:w*100+'%',height:h*100+'%',transform:'translate(-50%,-50%) matrix('+f.matrix.join(',')+',0,0)'});
   box.append(im,pin);pane.append(box);stage.append(pane);panes.push(pane);pins.push(pin);
@@ -176,7 +175,7 @@ function compare(frames=pair,axis=''){
    }
    box.insertBefore(svg,pin);
   }
-  top.append(button(j?'Б':'А',()=>activate(j)));
+  const tab=button(f.role||('Кадр '+(j+1)),()=>activate(j));tab.dataset.frame=String(j);tab.title=f.title;top.append(tab);
   return box;
  });
  function activate(j){i=j;drag=null;placing=false;draw()}
@@ -210,7 +209,7 @@ function compare(frames=pair,axis=''){
    pins[j].hidden=!f.pin||!show[j];
    if(f.pin)Object.assign(pins[j].style,{left:f.pin[0]*100+'%',top:f.pin[1]*100+'%',transform:'translate(-50%,-50%) scale('+1/f.z+')'});
   });
-  const title=solo?current.title:(i?'Б':'А')+' · '+current.title;
+  const title=current.title;
   if(name.textContent!==title){name.textContent=title;name.scrollTop=0}
   bar.children[1].textContent=Math.round(current.z*100)+'%';
   bar.firstChild.disabled=current.z<=1;bar.lastChild.disabled=current.z>=5;
@@ -218,9 +217,9 @@ function compare(frames=pair,axis=''){
   mark.textContent=placing?'Отмена':current.pin?'Сдвинуть':'Метка';
   clearPin.hidden=!current.pin;
   const cue=current.cue||current.title;
-  const hint=show[i]?[(i?'Б':'А')+' · '+cue,current.pin?'Кольцо — ваша метка.':''].filter(Boolean).join(' '):'';
+  const hint=show[i]||current.role?[cue,current.pin?'Кольцо — ваша метка.':''].filter(Boolean).join(' '):'';
   const fallback=solo?'Увеличьте кадр для перемещения.':'Сверьте плоскость, серию и локализацию. Масштабы независимы.';
-  const words=placing?'Коснитесь нужного места на выбранном кадре.': [hint,axis].filter(Boolean).join(' • ')||fallback;
+  const words=placing?'Коснитесь нужного места на выбранном кадре.': [...new Set([axis,hint])].filter(Boolean).join(' • ')||fallback;
   if(guide.textContent!==words){guide.textContent=words;guide.scrollTop=0}
  }
  const zoom=k=>{const f=frames[i];f.z=k?clamp(f.z*k,1,5):1;draw()};
@@ -247,7 +246,20 @@ function compare(frames=pair,axis=''){
  const resize=new ResizeObserver(draw);resize.observe(stage);panes.forEach(n=>resize.observe(n));
  wide.addEventListener('change',draw);
  dlg.onclose=()=>{storeView();window.removeEventListener('pagehide',storeView);wide.removeEventListener('change',draw);resize.disconnect();host.remove();save()};
- if(solo){top.firstChild.hidden=true;warning.hidden=true;tools.hidden=true}
+ if(solo){
+  top.firstChild.hidden=true;warning.hidden=true;tools.hidden=true;
+  const manual=make('details'),summary=make('summary','Сопоставить вручную');
+  manual.style.cssText='min-width:0;max-height:36vh;overflow:auto';
+  summary.style.cssText='cursor:pointer;padding:9px;color:#b1c7d7';
+  const keep=button(pair.length?'Добавить второй кадр':'Сохранить первый кадр',()=>{
+   pair=[...pair.slice(0,1),JSON.parse(JSON.stringify(solo))];save();dlg.close();
+   if(pair.length===2)compare();
+  });
+  const reset=button('Очистить',()=>{pair=[];save();dlg.close()});
+  manual.append(summary,keep);if(pair.length===2)manual.append(button('Показать оба',()=>{dlg.close();compare()}));
+  if(pair.length)manual.append(reset);
+  guide.replaceWith(manual);manual.append(guide);
+ }
  dlg.showModal();draw();
 }
 const stages=[
@@ -265,25 +277,19 @@ function mount(stage){
   allowed(im.currentSrc||im.href?.baseVal||im.src)&&im.getBoundingClientRect().width>0);
  const old=mounted.get(stage);
  if(old?.isConnected){old.hidden=!active();return}
- if(!active()||stage.closest('dialog:not(#kReader),atlas-ab'))return;
+ if(!active()||stage.closest('dialog:not(#kReader),atlas-ab,.tendonAB'))return;
  const host=make('atlas-ab'),root=shadow(host),line=make('div');
  host.style.cssText='display:block;min-width:0;max-width:100%;grid-column:1/-1';
  line.className='line';root.append(line);
  const take=()=>{
   const im=active(),frame=im&&capture(im,im.closest('.bWindow')||stage);
-  if(!frame){select.textContent='Дождитесь загрузки';return}
+  if(!frame){single.textContent='Дождитесь загрузки';return}
+  single.textContent='На весь экран';
   frame.cue=im.closest('.a274-frame')?frameCue(stage):frame.marks.length?'Область поиска на срезе нормы. Ход нерва показан условно.':frameCue(stage);
   return frame;
  };
  const single=button('На весь экран',()=>{const f=take();if(f)compare([f])});
- const select=button('',()=>{
-  const f=take();if(!f)return;
-  pair=[...pair.slice(0,1),f];save();
-  if(pair.length===2)compare();
- });
- const open=button('А/Б',()=>compare()),clear=button('×',()=>{pair=[];save()});
- clear.title='Сбросить пару';clear.setAttribute('aria-label',clear.title);
- line.append(single,select,open,clear);
+ line.append(single);
  if(!stage.closest('#viewers')){
   let plate;
   const jump=button('Схема ↓',()=>{
@@ -295,7 +301,7 @@ function mount(stage){
   jump.className='jump';jump.hidden=true;
   jump.style.color='#92e5d6';
   host.pairPlate=n=>{plate=n;jump.hidden=!n};
-  line.insertBefore(jump,select);
+  line.append(jump);
   const watch=new IntersectionObserver(([entry])=>{
    jump.textContent=entry.boundingClientRect.bottom<innerHeight*.28?'Снимок ↑':'Схема ↓';
   },{threshold:[0,.25,.5,.75,1]});
@@ -305,24 +311,16 @@ function mount(stage){
  host.addEventListener('click',e=>e.stopPropagation());
  const suggest=stage.closest('#viewers')?null:diagnosticBar(root,stage,take,compare,allowed);
  host.suggest=suggest;
- const update=()=>{
-  select.textContent=pair.length?'Выбрать Б':'Запомнить А';
-  select.title=pair.length?'А · '+pair[0].title:'Зафиксировать этот кадр для сравнения';
-  open.hidden=pair.length!==2;clear.hidden=!pair.length;
- };
+ const update=()=>{single.textContent='На весь экран'};
  const anchor=stage.closest('.bViewer,.g283gallery')||stage.closest('button,a')||stage;
  const bar=anchor.nextElementSibling;
  if(stage.matches('#viewers .stage')){
   const header=stage.closest('.panel')?.querySelector('.panelHead');
   if(!header)return;
-  const menu=make('dialog'),exit=button('Закрыть',()=>menu.close());
-  menu.style.cssText='height:auto;width:min(94vw,420px);border-radius:14px';
-  menu.setAttribute('aria-label','Выбор кадров для сравнения');
-  const launch=button('А/Б',()=>menu.showModal());
+  const launch=button('⛶',()=>single.click());launch.setAttribute('aria-label','Открыть кадр на весь экран');
   launch.style.cssText='padding:2px;min-width:36px;font-size:12px';
-  menu.append(make('strong','Сравнение кадров'),line,exit);
-  line.addEventListener('click',e=>{if(e.target.closest('button'))menu.close()},true);
-  host.style.flex='0 0 38px';root.append(launch,menu);header.append(host);
+  host.style.flex='0 0 38px';root.append(launch);header.append(host);
+  line.hidden=true;line.style.display='none';
  }else if(bar?.matches('.bTools,.hepBar'))bar.after(host);
  else anchor.after(host);
  mounted.set(stage,host);controls.add({stage,host,update});update();
