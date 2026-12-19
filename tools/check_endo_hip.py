@@ -24,8 +24,8 @@ def go(n):
 p.set_default_timeout(3900)
 for k in ['roots','gluteal','sciatic','obturator','femoral','pudendal']:
  go('endometriosis.html?tab=cases&frame=1&endocase=nerve-'+k)
- p.wait_for_selector('.hipNerveLinks a')
- keys=p.locator('.hipNerveLinks a').evaluate_all('xs=>xs.map(x=>x.dataset.hip)')
+ p.wait_for_selector('.hipNerveLinks a[data-hip]')
+ keys=p.locator('.hipNerveLinks a[data-hip]').evaluate_all('xs=>xs.map(x=>x.dataset.hip)')
  assert keys, k
  print(k,keys)
  for key in keys:
@@ -36,7 +36,7 @@ for k in ['roots','gluteal','sciatic','obturator','femoral','pudendal']:
    assert p.locator('#planes button').count()==3
    for v in p.locator('#planes button').all():
     v.click();assert p.locator('#open').get_attribute('href').endswith({'s3':'7255','s4':'7256','plexus':'7428'}[key])
-  p.locator('#endoBridge a').first.click();p.wait_for_selector('.hipNerveLinks a')
+  p.get_by_role('link',name='К исходному случаю').click();p.wait_for_selector('.hipNerveLinks a[data-hip]')
   assert 'nerve-'+k in p.url and 'frame=1' in p.url,p.url
 
 b.close()

@@ -322,9 +322,70 @@ function jointMenu(id){
  groups.push({title:'Справочники по костям',description:'Костный мозг и очаговые образования',icon:'bone-marrow.html?from=knee',urls:[marrow,lesions]});
  return {groups,icons,labels};
 }
-const joint=jointMenu(area);
+const compact419={
+ abdomen:[
+ ['liver','Печень','Очаги, диффузные изменения, LI-RADS','печень'],
+ ['biliary-mrcp','Желчные протоки · МРХПГ','Стриктура, обструкция, ПСХ','ход'],
+ ['pancreas','Поджелудочная железа','Кисты, IPMN, солидные очаги, панкреатит','железа'],
+ ['kidneys','Почки','Bosniak и солидные образования','почка'],
+ ['adrenals','Надпочечники','Аденома, кровоизлияние, другие очаги','узел'],
+ ['spleen','Селезёнка','Очаговые и диффузные изменения','орган'],
+ ['retroperitoneum','Забрюшинное пространство','Локализация образования','зоны'],
+ ['peritoneum-spaces','Брюшина и фасции','Пространства и пути распространения','зоны'],
+ ['abdomen-ct','КТ · нормальная анатомия','Срезы и ориентиры','срезы']],
+ 'face-neck':[
+ ['neck-spaces','Пространства шеи','Откуда исходит образование','зоны'],
+ ['neck-nodes','Лимфоузлы шеи','Уровни и подозрительные признаки','узел'],
+ ['salivary-glands','Слюнные железы','Очаги и имитаторы','железа'],
+ ['face-neck-mri','МРТ · нормальная анатомия','Лицо, шея и лимфатические узлы','срезы'],
+ ['orbits-optic','Зрительные нервы','Орбиты и зрительный путь','ход'],
+ ['region.html?area=orbits','Атлас орбит','Диагностические разделы','орган'],
+ ['region.html?area=temporal-bone','Височная кость','Полное меню','кость'],
+ ['temporal-bone-ct','КТ височной кости','Норма','срезы',1],
+ ['middle-ear-cholesteatoma','Холестеатома после операции','Среднее ухо','кость',1],
+ ['temporal-bone','Внутреннее ухо','Верхушка пирамиды','орган',1],
+ ['facial-nerve-temporal','Лицевой нерв','Интратемпоральный ход','ход',1],
+ ['endolymphatic-sac-tumor','Опухоль эндолимфатического мешка','','узел',1]]
+};
+for(const id of ['upper-limb','lower-limb']){
+ const lower=id==='lower-limb';
+ compact419[id]=[
+ [id+'-mri','МРТ · нормальная анатомия',lower?'Бедро, голень и стопа':'Плечо, предплечье и кисть','срезы'],
+ ['tunnel-neuropathies','Туннельные невропатии','Ход нерва, компрессия, денервация','ход'],
+ ...(lower?[['stress-fractures','Стрессовые переломы','Усталостные и недостаточностные','кость']]:[]),
+ ['soft-tissue-tumors','Опухоли мягких тканей','Локализация и структура','узел'],
+ ['bone-marrow','Костный мозг','Распределение изменений сигнала','кость'],
+ ['bone-lesions','Очаги в костях','Матрикс и агрессивность','зоны']];
+}
+function organMenu(region){
+ const spec=compact419[region?.id];if(!spec)return null;
+ const paths={
+ 'печень':'M6 17Q13 7 28 12L42 16Q40 26 26 25L16 35Q6 39 6 30ZM24 12L21 28',
+ 'железа':'M5 26Q3 14 17 20Q27 21 37 14Q46 12 41 23Q35 29 22 28Q10 40 5 26ZM11 26L35 21',
+ 'почка':'M26 8C8 3 4 35 19 39Q31 42 27 30Q22 23 30 20Q37 12 26 8ZM27 23Q36 24 35 40',
+ 'зоны':'M8 11H40V37H8ZM8 24H40M24 11V37M13 18H19M30 30H35',
+ 'срезы':'M5 17L24 7L43 17L24 27ZM6 24L24 34L42 24M6 31L24 41L42 31',
+ 'кость':'M10 19C1 15 9 2 15 10C21 3 28 12 21 17L31 28C39 20 47 33 39 36C41 44 29 46 27 37Z',
+ 'ход':'M20 6Q16 18 24 24L24 42M27 6Q23 15 30 20L30 42M22 24L9 34M30 26L40 17',
+ 'узел':'M12 14A8 7 0 1 0 28 14A8 7 0 1 0 12 14M20 32A9 7 0 1 0 38 32A9 7 0 1 0 20 32',
+ 'орган':'M11 35Q5 23 16 11Q28 1 37 14Q42 22 32 28Q24 31 22 38Q15 44 11 35Z'};
+ const icons=new Map(),labels=new Map(),groups=[],fold=[];
+ for(const [name,title,description,key,sub] of spec){
+  const item=region.items.find(i=>i.url===name||i.url.split('.html')[0]===name);
+  if(!item)continue;
+  const url=item.url,icon='org-'+key;
+  brainIcons[icon]=[['#81daca','#acbafe','#edb988'][Object.keys(paths).indexOf(key)%3],'<path d="'+paths[key]+'"/>'];
+  icons.set(url,icon);labels.set(url,{title,description});
+  if(sub)fold.push(url);else groups.push({title,description,icon,urls:[url],direct:true});
+ }
+ if(fold.length)groups.push({title:'Височная кость · быстрые переходы',description:'КТ, ухо, лицевой нерв',icon:'org-кость',urls:fold});
+ brainIcons[region.id+'-header']=brainIcons[groups[0].icon];
+ return {groups,icons,labels};
+}
+
+const joint=organMenu(r)||jointMenu(area);
 const groupedMenu = joint ? joint.groups : area==='breast' ? [] : bones ? bones.groups : area === 'orbits' ? orbitsGroups : area === 'brain' ? brainGroups : area === 'wrist' ? wristGroups : area === 'shoulder' ? shoulderGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : area === 'knee' ? kneeGroups : null;
-const groupedItems = r ? [...new Map([...r.items, ...(area==='hip'?hipTopics:area==='spine'?spineTopics:[]), ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()].filter(item => area!=='shoulder' || item.url!=='shoulder-visibility.html') : [];
+const groupedItems = r ? [...new Map([...r.items, ...(area==='hip'?hipTopics:area==='spine'?spineTopics:[]), ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()] : [];
 const illustratedMenu = !!joint || ['brain','shoulder','male-pelvis','female-pelvis','wrist','orbits','knee','bones'].includes(area);
 const menuStateKey = 'mriatlas-'+area+'-menu-v1';
 const menuIcon = key => brainIcon(key);
@@ -349,7 +410,7 @@ function brainRow(tag, {title, description, thumb, url}) {
       area === 'female-pelvis' ? withFemalePelvisOrigin(url) : url;
   }
   const icon = document.createElement('img');
-  const sectionIcon = illustratedMenu ? menuSectionIcons.get(url) : undefined;
+  const sectionIcon = area==='shoulder'&&url==='shoulder-visibility.html'?'brain-header':illustratedMenu ? menuSectionIcons.get(url) : undefined;
   const name=url?.split(/[?#]/)[0].replace(/\.html$/,'');
   icon.src = sectionIcon ? brainIcon(sectionIcon) :
     (area==='breast'||area==='foot')&&rowPaths19[name]?brainIcon(name):thumb;
@@ -470,7 +531,7 @@ function renderGroupedMenu() {
   if(area==='foot'&&!term){search.placeholder='Диагноз или признак…';ankleMenu(host,brainRow)}
   if(area==='knee'&&!term){search.placeholder='Корень, ПКС, отёк, SIFK…';kneeHome(host)}
 }
-const compactRegions18=['spine','hip','elbow','brain','orbits','shoulder','wrist','foot','knee','breast','female-pelvis','male-pelvis'];
+const compactRegions18=[...Object.keys(compact419),'spine','hip','elbow','brain','orbits','shoulder','wrist','foot','knee','breast','female-pelvis','male-pelvis'];
 if(compactRegions18.includes(area)){
  const header=document.querySelector('.menuHeader'),brand=header?.querySelector('.appBrand');
  const heading=document.getElementById('heading');
@@ -513,6 +574,8 @@ if(compactRegions18.includes(area)){
  }
 }
 
+import {mountGuide} from './guide-panel419.js';
+if(r)mountGuide(document.querySelector('#moduleSearch').closest('label')||host.previousElementSibling,area);
 const directSearch=r&&!bones?regionalSearch(r,groupedItems,search,host):null;
 // Keep links bound to the catalogue, including the original return parameters.
 const quickPaths=[
@@ -625,7 +688,7 @@ const findingLabels={
 };
 const tileLabels={
  'Узел на шее':'Лимфоузел','Масса шеи':'Глубокая масса','Сосуды':'Сосуды у спинного мозга',
- 'Водопровод':'Водопровод преддверия','Очаг в ПЖ':'Очаг в поджелудочной',
+ 'Водопровод':'Водопровод преддверия','Очаг в ПЖ':'Очаг в ПЖ',
  'Суставная губа':'Губа и импинджмент','За брюшиной':'Масса за брюшиной',
  'Нерв':'Нерв и мышцы','Мягкие ткани':'Узел в мягких тканях'
 };
@@ -771,6 +834,7 @@ function consoleLinks(host,region,term){
  let saved='';
  try{saved=sessionStorage.getItem(key)||''}catch{}
  for(const [name,rows] of consoleRoutes){
+  if(name==='Классификации'&&!term)continue;
   const block=document.createElement('details'),head=document.createElement('summary');
   head.textContent=name;block.append(head);
   for(const [label,url,aliases='',scope] of rows){
@@ -845,7 +909,7 @@ function render(){
   mountQuickAccess(host,{area,groups:regionalFindings(r)});
  }
  consoleLinks(host,r,search.value.trim());
- if(!search.value.trim()&&compactRegions18.includes(area)){
+ if(!compact419[area]&&!search.value.trim()&&compactRegions18.includes(area)){
   const section=[...host.querySelectorAll('.consoleRoutes details')].find(d=>d.querySelector('summary').textContent==='Описания');
   if(section){
    const b=document.createElement('button');b.type='button';b.setAttribute('aria-haspopup','dialog');

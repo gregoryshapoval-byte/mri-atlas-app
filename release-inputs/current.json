@@ -1,6 +1,6 @@
 {
-  "version": "4.18",
-  "versionCode": 318,
+  "version": "4.19",
+  "versionCode": 319,
   "package": "ru.grigory.shoulderatlas.restored",
   "base": {
     "version": "3.80",
@@ -1498,7 +1498,31 @@
     "pelvic261.js",
     "home-icons.js",
     "menus.js",
-    "home359.css"
+    "home359.css",
+    "neck-spaces.html",
+    "neck-nodes.html",
+    "pancreas.html",
+    "salivary-glands.html",
+    "kidneys.html",
+    "disc-nerve.html",
+    "adrenals.html",
+    "biliary-mrcp.html",
+    "hip-impingement.html",
+    "tunnel-neuropathies.html",
+    "stress-fractures.html",
+    "home359.js",
+    "fibroids-model.html",
+    "wrist.html",
+    "shoulder.html",
+    "cuff-supraspinatus.html",
+    "cerebral-arteries.html",
+    "vestibular.html",
+    "small-vessel.html",
+    "retroperitoneum.html",
+    "moyamoya306.html",
+    "spleen.html",
+    "osteonecrosis.html",
+    "patellofemoral.html"
   ],
   "generated": [
     "app-version-data.js",
@@ -1930,7 +1954,6 @@
     "spine6/w3.jpg",
     "spine6/w30.jpg",
     "spine6/w31.jpg",
-
     "spine6/11.jpg",
     "spine6/12.jpg",
     "spine6/13.jpg",
@@ -3829,7 +3852,11 @@
     "breast-evidence/pmc8531154-6.jpg",
     "breast-evidence/pmc8531154-8.jpg",
     "breast-evidence/pmc9975519-1.jpg",
-    "breast-evidence/pmc9975519-4.jpg"
+    "breast-evidence/pmc9975519-4.jpg",
+    "guide-data419.js",
+    "guide-focus419.js",
+    "guide-panel419.js",
+    "guide-model419.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

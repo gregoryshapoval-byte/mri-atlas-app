@@ -97,6 +97,7 @@ function render() {
   }
   const showResults = Boolean(query) || view !== 'all';
   root.hidden = !showResults;
+  const guide=byElementId('openGuide419');if(guide)guide.hidden=showResults;
   const technical = byElementId('technical253');
   if (technical) technical.hidden = showResults;
   areaGrid.hidden = areaLine.hidden = showResults;

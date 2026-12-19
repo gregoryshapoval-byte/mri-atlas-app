@@ -152,7 +152,7 @@ export function ankleMenu(host,row){
  };
  rows[0].after(panel,edema,quick('Нервы и денервация','Ход нерва в норме → клинический пример',8,g=>g[1]==='Нервы'));
  const imp=host.querySelector('a[href="ankle-impingement.html"]');
- if(imp)imp.replaceWith(quick('Импинджменты и полость сустава','Завороты, синовия, тела и образования',5,g=>g[1]!=='Нервы'));
+ if(imp)imp.after(quick('Импинджменты и полость сустава','Завороты, синовия, тела и образования',5,g=>g[1]!=='Нервы'));
  function select(zone){
   for(const b of zones.children){
    b.setAttribute('aria-pressed',String(b.textContent===zone));
