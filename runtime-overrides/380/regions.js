@@ -261,6 +261,7 @@ const kneeIcons=Object.fromEntries(Object.entries(kneePaths).map(([key,path],i)=
 const kneeSectionIcons=new Map(kneeGroups.flatMap(g=>g.urls.map(url=>[url,url])));
 const bones = area === 'bones' && r ? boneMenu(r.items) : null;
 // One compact row per destination, with secondary references folded.
+const hipTopics=[{"url":"hip-findings.html#on","title":"Головка и шейка","description":"Остеонекроз, перелом, отёк и артроз","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#cam","title":"Геометрия сустава","description":"Угол α и латеральное покрытие","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#lab","title":"Губа и хрящ","description":"Циферблат, разрывы и дефекты","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"}];
 function jointMenu(id){
  if(!['hip','elbow'].includes(id))return null;
  const groups=[],icons=new Map(),labels=new Map();
@@ -283,7 +284,8 @@ function jointMenu(id){
   row('biceps-elbow.html?from=elbow','Дистальное сухожилие бицепса','Пучки, прикрепление и разрывы','knee-tissues.html');
  }else{
   row('hip-mri.html?set=vascular','3D-анатомия','Сосуды и пространственные ориентиры','knee-3d.html?set=vascular');
-  row('hip-impingement.html','Суставная губа и импинджмент','Конфликт бедренной кости и впадины','hip-rim');
+  hipTopics.forEach((v,i)=>row(v.url,v.title,v.description,['hip-head','knee-navigator.html','hip-rim'][i]));
+  row('hip-impingement.html','Импинджмент','Исходный раздел ТБС','hip-rim');
   row('osteonecrosis.html','Остеонекроз','Головка бедренной кости','hip-head');
   row('hip-stress.html','Стрессовые повреждения','Отёк кости и линия перелома','knee-sif.html');
   row('hip-tendons.html','Сухожилия и сумки','Ягодичные мышцы и большой вертел','knee-tissues.html');
@@ -298,7 +300,7 @@ function jointMenu(id){
 }
 const joint=jointMenu(area);
 const groupedMenu = joint ? joint.groups : area==='breast' ? [] : bones ? bones.groups : area === 'orbits' ? orbitsGroups : area === 'brain' ? brainGroups : area === 'wrist' ? wristGroups : area === 'shoulder' ? shoulderGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : area === 'knee' ? kneeGroups : null;
-const groupedItems = r ? [...new Map([...r.items, ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()].filter(item => area!=='shoulder' || item.url!=='shoulder-visibility.html') : [];
+const groupedItems = r ? [...new Map([...r.items, ...(area==='hip'?hipTopics:[]), ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()].filter(item => area!=='shoulder' || item.url!=='shoulder-visibility.html') : [];
 const illustratedMenu = !!joint || ['brain','shoulder','male-pelvis','female-pelvis','wrist','orbits','knee','bones'].includes(area);
 const menuStateKey = 'mriatlas-'+area+'-menu-v1';
 const menuIcon = key => brainIcon(key);
