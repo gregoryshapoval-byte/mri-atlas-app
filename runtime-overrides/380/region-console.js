@@ -76,7 +76,7 @@ export function regionalSearch(region,items,input,host){
      index??=prepare(entries.map(e=>({...e,text:canonical([e.title,...(e.aliases||[])].join(' '))})));
      results=search(index,query);
      const lookup={breast:breastHits,brain:brainHits,orbits:orbitHits,wrist:wristHits,
-       shoulder:shoulderHits,foot:ankleHits,knee:kneeHits}[region.id]||(pelvis?pelvicHits:null);
+       elbow:elbowHits,shoulder:shoulderHits,foot:ankleHits,knee:kneeHits}[region.id]||(pelvis?pelvicHits:null);
      if(region.id==='orbits')results=results.filter(e=>!e.url.startsWith('orbits-optic.html'));
      const exact=directCases(input.value,region.id);
      const related=lookup?clinicalQueries(input.value).flatMap(q=>lookup(q,region.id)):[];
@@ -101,4 +101,57 @@ export function regionalSearch(region,items,input,host){
    }
  }
  return render;
+}
+
+// Elbow home and regional search share the same clinical targets.
+export const elbowFindings=[
+ ['outside','Снаружи','Латеральная боль · сухожилие или связки?','боль снаружи латеральная латеральный надмыщелок эпикондилит теннисиста',[
+  ['lateral','Тендинопатия разгибателей','разгибатели'],['lateral-partial','Частичный разрыв разгибателей','разгибатели'],
+  ['lcl','Латеральные связки и ротационная нестабильность','lucl lcl plri заднелатеральная'],['normal','Норма · латеральный отдел']]],
+ ['inside','Изнутри','Медиальная боль · сгибатели или связка?','боль изнутри медиальная медиальный надмыщелок эпикондилит гольфиста',[
+  ['medial','Тендинопатия сгибателей','сгибатели'],['medial-partial','Частичный разрыв сгибателей','сгибатели'],
+  ['ucl-partial','Передний пучок локтевой коллатеральной связки','ucl мкл частичный разрыв'],
+  ['ucl-full','Полный разрыв локтевой коллатеральной связки','ucl мкл','Схема без отдельной серии МР-примеров'],
+  ['valgus','Вальгусная перегрузка','импинджмент заднемедиальный','Схема без отдельной серии МР-примеров'],['medial-normal','Норма · медиальный отдел']]],
+ ['front','Бицепс','Спереди · дистальное сухожилие бицепса','спереди передняя боль двуглавая мышца дистальный бицепс бицепса',[
+  ['biceps-tend','Бицепс · тендинопатия'],['biceps-partial','Бицепс · частичный разрыв'],['biceps-full','Бицепс · полный разрыв','ретракция'],
+  ['biceps-elbow.html?from=elbow','Раздельное повреждение пучков','длинная короткая головка'],
+  ['biceps-bursa','Двуглаволучевой бурсит'],['elbow-mri.html#distal-biceps-anatomy','Анатомия дистального бицепса']]],
+ ['back','Сзади','Сзади · трицепс или локтевая сумка?','сзади задняя боль локтевой отросток',[
+  ['triceps-partial','Трицепс · частичный разрыв','трицепса'],['triceps-full','Трицепс · полный разрыв','трицепса'],['olecranon','Локтевой бурсит','олекранон припухлость']]],
+ ['injury','Травма','После травмы · что повреждено?','после травмы падение',[
+  ['dislocation','Вывих и ужасная триада','головка лучевой кости'],['occult-fracture','Скрытый перелом или ушиб','отек костного мозга'],
+  ['anteromedial-coronoid','Переднемедиальная фасетка венечного отростка','перелом'],['posttraumatic-instability','Посттравматическая нестабильность'],['traumatic-cartilage','Травматический дефект хряща']]],
+ ['nerve','Нервы','Парестезии и денервация · уровень поражения','нерв невропатия нейропатия парестезии онемение',[
+  ['cubital-tunnel','Локтевой нерв · кубитальный канал','мизинец'],['posterior-interosseous','Задний межкостный нерв','pin лучевой фрозе'],
+  ['pronator-syndrome','Срединный нерв · синдром пронатора','круглый пронатор'],
+  ['anconeus-epitrochlearis','Добавочная локтевая мышца','anconeus epitrochlearis'],['elbow-denervation','Денервация мышц','атрофия'],
+  ['elbow-nerves.html','Обзор невропатий']]],
+ ['bone','Кость и хрящ','Субхондральный очаг или блокада','кость хрящ головочка',[
+  ['capitellar-ocd','Рассекающий остеохондрит','ocd кенига'],['panner-disease','Болезнь Паннера','panner'],['loose-body','Свободное тело','блокада'],
+  ['bone-marrow.html?from=elbow','Изменения костного мозга','отек'],['bone-lesions.html?from=elbow','Очаг в кости','образование']]],
+ ['joint','Синовия','Выпот и изменения синовиальной оболочки','синовия выпот',[
+  ['synovitis-arthritis','Синовит и артрит'],['synovial-chondromatosis','Синовиальный хондроматоз','свободные тела'],
+  ['tenosynovial-giant-cell-tumor','Теносиновиальная гигантоклеточная опухоль','tgct пвнс pvns гемосидерин'],['elbow-arthritis.html','Обзор артритов']]],
+ ['atlas','Норма','Нормальная МР-анатомия','анатомия норма срезы',[
+  ['elbow-mri.html','Норма на МРТ']]]
+].map(([key,title,head,terms,rows],i)=>({
+ key,title,head,icon:[['#7ce0cb','#91beff','#f6c889','#edabce','#beafff','#ffda72'][i%6],[
+ 'M10 3v6l-4 5 3 7M14 3v7l-4 5 3 6M3 9v8',
+ 'M14 3v6l4 5-3 7M10 3v7l4 5-3 6M21 9v8',
+ 'M6 3q-3 10 5 13l9 5M11 3q-4 8 3 10l7 4M10 15l6 1',
+ 'M7 3v8q0 7 12 9M12 3v8l8 5M4 13l2 5 4 3',
+ 'M5 3l5 8-4 2 6 8M12 3l5 6-4 3 6 8M3 7l3 1M18 5l3-2',
+ 'M10 3v10l-6 7M14 3v10l6 7M12 16v5M14 10l6-5',
+ 'M9 5a3 3 0 1 0-4 4l10 10a3 3 0 1 0 4-4L9 5Z',
+ 'M12 2Q5 11 5 15a7 7 0 1 0 14 0Q19 11 12 2ZM9 15q0 3 3 3',
+ 'M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0'
+ ][i]],
+ links:rows.map(([id,label,aliases='',detail])=>({title:label,detail,url:id.includes('.html')?id:'elbow-clinical.html?pattern240='+id,terms:[label,aliases,title,terms].join(' ')}))
+}));
+function elbowHits(query){
+ const words=canonical(query).split(/\s+/).filter(Boolean);
+ if(!words.length)return [];
+ return elbowFindings.flatMap(g=>g.links).filter(a=>words.every(w=>canonical(a.terms).split(' ').some(token=>token.startsWith(w))))
+  .map(a=>({title:a.title,url:a.url,kind:a.detail||'Локоть'}));
 }
