@@ -9,7 +9,7 @@ import {pelvicHome} from './pelvis-quick.js';
 import {wristHome} from './wrist-quick.js';
 import {shoulderHome} from './shoulder-quick.js';
 import {kneeHome} from './knee-quick.js';
-import {regionalSearch,elbowFindings} from './region-console.js';
+import {regionalSearch,elbowFindings,hipFindings} from './region-console.js';
 import {work} from './bones-work.js';
 import {boneMenu,boneIcons} from './bones-menu.js';
 import {orbitsGroups,orbitsIcons,orbitsSectionIcons} from './orbits-region-menu.js';
@@ -405,7 +405,7 @@ function renderGroupedMenu() {
   if(area==='foot'&&!term){search.placeholder='Диагноз или признак…';ankleMenu(host,brainRow)}
   if(area==='knee'&&!term){search.placeholder='Корень, ПКС, отёк, SIFK…';kneeHome(host)}
 }
-const compactRegions18=['elbow','brain','orbits','shoulder','wrist','foot','knee','breast','female-pelvis','male-pelvis'];
+const compactRegions18=['hip','elbow','brain','orbits','shoulder','wrist','foot','knee','breast','female-pelvis','male-pelvis'];
 if(compactRegions18.includes(area)){
  const header=document.querySelector('.menuHeader'),brand=header?.querySelector('.appBrand');
  const heading=document.getElementById('heading');
@@ -493,17 +493,7 @@ const regionalRoutes={
   ["Норма","face-neck-mri.html","temporal-bone-ct.html"]
  ],
  'elbow':[],
- 'hip':[
-  ["Суставная губа","hip-impingement.html"],
-  ["Головка бедра","osteonecrosis.html","hip-stress.html","bone-marrow.html?from=hip"],
-  ["Сухожилия","hip-tendons.html"],
-  ["Отёк кости","hip-stress.html","bone-marrow.html?from=hip","osteonecrosis.html"],
-  ["Очаг в кости","bone-lesions.html?from=hip"],
-  ["Нерв","hip-nerves.html"],
-  ["Синовит","hip-arthritis.html"],
-  ["3D-ракурсы","hip-mri.html?set=vascular"],
-  ["Норма","hip-mri.html"]
- ],
+ 'hip':[],
  'abdomen':[
   ["Очаг печени","liver.html"],
   ["Протоки","biliary-mrcp.html","pancreas.html"],
@@ -575,6 +565,7 @@ function regionalFindings(region){
  const joints={'upper-limb':['shoulder','elbow','wrist'],'lower-limb':['hip','knee','foot']}[region.id];
  const items=new Map(region.items.map(item=>[item.url,item]));
  const colors=['#8de1cc','#92befa','#f7cb92','#e9acd6','#9edcdb','#f5b69d'];
+ if(region.id==='hip')return hipFindings.map((g,i)=>({...g,icon:[colors[i%colors.length],quickPaths[i]]}));
  const shortcuts=(regionalRoutes[region.id]||[]).map(([title,...urls],i)=>({
   key:urls[0]+'|'+title,title:tileLabels[title]||title,icon:[colors[i%colors.length],quickPaths[i]],
   links:urls.map(url=>items.get(url)).filter(Boolean).map(item=>{
@@ -779,6 +770,7 @@ function decorate19(){
 function render(){
  renderArea();
  if(!search.value.trim()&&regionalRoutes[area]){
+  if(area==='hip')search.placeholder='Губа, отёк, вертел, сумка…';
   if(area==='elbow')search.placeholder='Бицепс, вывих, онемение, хрящ…';
   mountQuickAccess(host,{area,groups:regionalFindings(r)});
  }

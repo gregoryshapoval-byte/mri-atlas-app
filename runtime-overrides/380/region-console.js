@@ -76,7 +76,7 @@ export function regionalSearch(region,items,input,host){
      index??=prepare(entries.map(e=>({...e,text:canonical([e.title,...(e.aliases||[])].join(' '))})));
      results=search(index,query);
      const lookup={breast:breastHits,brain:brainHits,orbits:orbitHits,wrist:wristHits,
-       elbow:elbowHits,shoulder:shoulderHits,foot:ankleHits,knee:kneeHits}[region.id]||(pelvis?pelvicHits:null);
+       hip:hipHits,elbow:elbowHits,shoulder:shoulderHits,foot:ankleHits,knee:kneeHits}[region.id]||(pelvis?pelvicHits:null);
      if(region.id==='orbits')results=results.filter(e=>!e.url.startsWith('orbits-optic.html'));
      const exact=directCases(input.value,region.id);
      const related=lookup?clinicalQueries(input.value).flatMap(q=>lookup(q,region.id)):[];
@@ -154,4 +154,22 @@ function elbowHits(query){
  if(!words.length)return [];
  return elbowFindings.flatMap(g=>g.links).filter(a=>words.every(w=>canonical(a.terms).split(' ').some(token=>token.startsWith(w))))
   .map(a=>({title:a.title,url:a.url,kind:a.detail||'Локоть'}));
+}
+
+export const hipFindings=[
+ ["Головка и шейка",[["hip-stress.html","Отёк и линия перелома","стресс перелом шейки субхондральный sif"],["osteonecrosis.html","Остеонекроз головки","ангбк асептический некроз arco avn"],["bone-marrow.html?from=hip","Отёк костного мозга","транзиторный остеопороз"]]],
+ ["Губа и FAI",[["hip-impingement.html","Суставная губа и импинджмент","разрыв губы cam pincer фаи"]]],
+ ["Большой вертел",[["hip-tendons.html","Ягодичные сухожилия","тендинопатия средней малой ягодичной разрыв"],["hip-mri.html?series=632-contraste_dpfs&frame=28","Фасетки · аксиально","фасетка большого вертела"],["hip-mri.html?series=633-contraste_dpfs&frame=70","Фасетки · коронально","фасетка большого вертела"],["hip-mri.html?series=634-contraste_dpfs&frame=120","Фасетки · сагиттально","фасетка большого вертела"],["hip-tendons.html?case275=mak32","Жидкость в вертельных сумках","бурсит"]]],
+ ["Сумки",[["hip-mri.html#hip-bursae","Все сумки на МРТ","бурсит"],["hip-mri.html?series=632-contraste_dpfs&frame=22&structure=2423","Подвздошно-гребешковая сумка","сумка бурсит"],["hip-mri.html?series=634-contraste_dpfs&frame=110&structure=2424","Подсухожильная подвздошная сумка","сумка бурсит"],["hip-mri.html?series=633-contraste_dpfs&frame=78&structure=2422","Седалищная сумка","сумка бурсит"],["hip-mri.html?series=632-contraste_dpfs&frame=28&structure=2415","Сумка большой ягодичной мышцы","сумка бурсит"],["hip-mri.html?series=632-contraste_dpfs&frame=28&structure=2416","Сумка средней ягодичной мышцы","сумка бурсит"],["hip-mri.html?series=632-contraste_dpfs&frame=28&structure=2417","Сумка малой ягодичной мышцы","сумка бурсит"]]],
+ ["Сухожилия",[["hip-tendons.html","Сухожилия ТБС","хамстринг сухожилие тендиноз разрыв"]]],
+ ["Выпот",[["hip-arthritis.html","Синовит и артрит","воспаление"]]],
+ ["Нервы",[["hip-nerves.html","Туннельные невропатии","седалищный нерв"],["hip-nerves.html#topic271-meralgia","Парестетическая мералгия","рота бернгардта онемение"]]],
+ ["Очаг в кости",[["bone-lesions.html?from=hip","Очаг в кости","образование опухоль"]]],
+ ["Норма",[["hip-mri.html","МРТ в трёх плоскостях","анатомия"],["hip-mri.html?set=vascular","3D-ракурсы","3д сосуды"]]]
+].map(([title,rows],i)=>({key:'hip-'+i,title,links:rows.map(([url,label,aliases])=>({url,title:label,terms:[title,label,aliases].join(' ')}))}));
+function hipHits(query){
+ const words=canonical(query).split(/\s+/).filter(Boolean);
+ if(!words.length)return [];
+ return hipFindings.flatMap(g=>g.links).filter(a=>words.every(w=>canonical(a.terms).split(' ').some(token=>token.startsWith(w))))
+  .map(a=>({title:a.title,url:a.url,kind:a.detail||'ТБС'}));
 }
