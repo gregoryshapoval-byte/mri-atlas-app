@@ -2,16 +2,16 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:740px;background:#0e171f;color:#ecf4fa;font:16px/1.4 system-ui;padding:10px}
 nav,.line{display:flex;gap:6px;flex-wrap:wrap;align-items:center}nav{margin:6px 0}button,a,select,summary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#162933;color:#a6e9dc;border:1px solid #375563;border-radius:11px;padding:8px;font:inherit;cursor:pointer;text-decoration:none;max-width:100%}select{flex:1;min-width:0}option{color:white}button[aria-pressed=true]{color:#102a31;background:#99e5d6}h2{font-size:18px;margin:9px 0}p{margin:8px 0}small{display:block;color:#b8cbd8;margin:6px 0}article,details{margin:9px 0;padding:10px;border-radius:15px;background:#162631}summary{display:list-item}strong,output{color:#ffcd83}output{display:block;font-weight:650;font-size:18px}img,canvas,svg{display:block;max-width:100%;margin:auto}img,canvas{cursor:zoom-in;max-height:48vh;object-fit:contain;background:#05090c}svg{max-height:216px}input{width:100%;accent-color:#98e6d3;min-height:26px}textarea{width:100%;font:inherit;background:#101b22;color:white;padding:8px}dialog{background:#10232d;border:none;width:98vw;max-width:98vw;padding:6px}#pan{max-height:75vh;overflow:auto}#pan img{max-height:none;max-width:none}#planes button{font-size:14px;flex:1}#side,#lev{flex:1}#zone{flex:1.55}.split{display:grid;grid-template-columns:37% 61%;gap:2%;align-items:center}.split canvas{width:100%;max-height:48vh}.split small{text-align:center}.hint{border-left:3px solid #ffc679;padding-left:9px}.row{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px}#slide{position:relative}#slide canvas{width:100%}hr{border:0;border-top:1px solid #355060}
-</style>
-<nav><a href="region.html?area=spine">‹ Позвоночник</a><select id="topic" aria-label="Раздел"><option value="root">Диск и корешок</option><option value="cases">МР-примеры</option><option value="cerv">Шейный отдел</option><option value="thor">Грудной отдел</option><option value="lum">Поясничный отдел</option><option value="count">Нумерация и протокол</option><option value="stenosis">Поясничный стеноз</option><option value="neck">Шея · дегенеративные изменения</option><option value="chest">Грудной отдел · патология</option><option value="marrow">Отёк и очаг в позвонке</option><option value="trauma">Травма позвоночника</option><option value="tumor">Опухолевая компрессия</option></select></nav>
+[hidden]{display:none!important}#scheme9 svg{height:auto}#case9{min-width:0}#body9{overflow-wrap:anywhere}</style>
+<nav><a href="region.html?area=spine">‹ Позвоночник</a><select id="topic" aria-label="Раздел"><option value="root">Диск и корешок</option><option value="cases">МР-примеры</option><option value="cerv">Шейный отдел</option><option value="thor">Грудной отдел</option><option value="lum">Поясничный отдел</option><option value="count">Нумерация и протокол</option><option value="stenosis">Поясничный стеноз</option><option value="neck">Шея · дегенеративные изменения</option><option value="chest">Грудной отдел · патология</option><option value="marrow">Отёк и очаг в позвонке</option><option value="trauma">Травма позвоночника</option><option value="tumor">Опухолевая компрессия</option><option value="infection">Инфекция и воспаление</option><option value="cord">Очаг в спинном мозге</option><option value="tail">Конус и конский хвост</option></select></nav>
 <main></main><dialog><nav><button data-z="1">Весь кадр</button><button data-z="2">×2</button><button data-z="4">×4</button><button id="close">Закрыть</button></nav><div id="pan"><img alt="Увеличенный вид"></div></dialog>
 <script type="module">
 import {data} from './disc-nerve-data.js';
 const $=q=>document.querySelector(q),main=$('main'),topic=$('#topic'),pop=$('dialog'),pan=$('#pan');
-function scale(z){pan.firstChild.style.width=z*100+'%';pan.scrollTop=(pan.scrollHeight-pan.clientHeight)/2;pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)/2}
+function scale(z){if(pan.dataset.case)save(pan.dataset.case,z);pan.firstChild.style.width=z*100+'%';pan.scrollTop=(pan.scrollHeight-pan.clientHeight)/2;pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)/2}
 document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>scale(+b.dataset.z));
 $('#close').onclick=()=>pop.close();
-main.onclick=e=>{const el=e.target;if(el.matches('canvas,img')){pan.firstChild.onload=()=>scale(2);pan.firstChild.src=el.src||el.toDataURL();pop.showModal();if(pan.firstChild.complete)scale(2)}};
+main.onclick=e=>{const el=e.target;if(el.matches('canvas,img')){pan.dataset.case=el.dataset.zoom||'';const z=pan.dataset.case?read(pan.dataset.case,2):2;pan.firstChild.onload=()=>scale(z);pan.firstChild.src=el.src||el.toDataURL();pop.showModal();if(pan.firstChild.complete)scale(z)}};
 const opts=(a,v)=>a.map(([k,t])=>'<option value="'+k+'" '+(String(k)===String(v)?'selected':'')+'>'+t+'</option>').join('');
 const read=(key,d)=>JSON.parse(sessionStorage.getItem('spine6.'+key)||'null')??d,save=(key,v)=>sessionStorage.setItem('spine6.'+key,JSON.stringify(v));
 function slider(id,n,v){return '<div class="row"><button id="'+id+'L" aria-label="Назад">‹</button><input id="'+id+'" type="range" min="0" max="'+(n-1)+'" value="'+v+'" aria-label="Срез"><button id="'+id+'R" aria-label="Вперёд">›</button></div>'}
@@ -243,9 +243,101 @@ function tumor(){
  $('#resetScore').onclick=()=>{main.querySelectorAll('select').forEach(e=>e.value=0);update()};update();wire()
 }
 
+import {cordCases,infectionCases,sources} from './spine246-cases.js';
+import {data as inf} from './spinal-infection-data.js';
+import {figures as plates} from './spinal-infection-figures.js';
+import {data as neuro} from './spinal-cord-data.js';
+import {esurCases} from './endo-stage5-data.js';
+const pelvic=esurCases.find(x=>x.id==='nerve-roots');
+const sacral=[
+ ['S3–S4 и тазовый инфильтрат','nerve3','Аксиальные и сагиттальные T2. От переднего отверстия иди по передней ветви к грушевидной мышце. На T1 FS проверь геморрагические включения.',pelvic.finding,'Сравни калибр и пучки с другой стороной. Контакт не доказывает интраневральный рост. Седалищный нерв L4–S3 выходит обычно под грушевидной мышцей. Половой нерв S2–S4 огибает седалищную ость и входит в канал Алькока.','Bourg 2025 · рис. 3 · PMC12179019'],
+ ['Фиксация и терминальная нить','filar-lipoma','На сагиттальных T2 проверь нумерацию и уровень вершины конуса. На аксиальных T1 проследи нить между корешками.','Справа на МРТ виден жир терминальной нити. Слева два УЗ-среза.','Подтверди подавление жира. Оцени натяжение, положение конуса, полость и дизрафизм. Изолированная жировая нить не устанавливает синдром фиксации.','Hoodeshenas 2025 · рис. 6'],
+ ['Дизрафизм','lipomyelomeningocele','На T1 и T2 в двух плоскостях проследи жир от подкожной клетчатки через дефект дуги.','Липомиеломенингоцеле. Покажи переход липомы в нервную ткань относительно канала.','Ищи расщепление мозга, перегородку и дермальный синус. Опиши связь с дуральным мешком.','Hoodeshenas 2025 · рис. 3B–D'],
+ ['Эктазия или периневральная киста','dural-ectasia','На сагиттальных T2 различи диффузное расширение мешка и локальную полость по ходу корешка.','Пример эктазии. Оцени задние контуры тел и расширение отверстий.','Для кисты Тарлова на тонких аксиальных T2 ищи волокна по стенке или внутри, ремоделирование и смещение соседнего корешка. Размер сам по себе не объясняет симптомы.','Signorelli 2024 · рис. 2'],
+ ['Арахноидит или объёмный процесс','arachnoid-cyst','На смежных аксиальных T2 отличи слипание корешков от плавного оттеснения полостью.','На снимках арахноидальная киста имитирует пустой дуральный мешок.','При арахноидите возможны конгломераты или периферическая фиксация. При узле уточни связь с нитью (миксопапиллярная эпендимома) или корешком (шваннома), усиление и другие узлы.','Dos Santos 2025 · рис. 2']
+];
+function cordGuide(){
+ const fields=[['Компартмент','Неясно','Вещество мозга','Интрадурально вне мозга','Эпидурально'],['Длина T2','Не измерена','Менее 3 сегментов','3 сегмента и более'],['Поперечник','Неясно','Периферия','Центр','Серое вещество · H','Задние канатики','Передние рога'],['Калибр','Неясно','Сохранён','Расширен','Сдавлен'],['Усиление','Не оценено','Нет','Узел','Поперечная полоса','Субпиально','Перимедуллярные сосуды']];
+ const values=read('fields',fields.map(()=>0));
+ return fold('По находке · 5 признаков',fields.map(([l,...a],i)=>pick('field'+i,l,a,values[i])).join('')+'<p id="decision"></p><nav id="matches"></nav><button id="reset9">Сбросить признаки</button>')
+}
+function connectGuide(open){
+ const controls=Array.from({length:5},(_,i)=>$('#field'+i));
+ function refresh(){
+ const v=controls.map(x=>+x.value),[space,len,ax,size,ce]=v;
+ save('fields',v);
+ let note=[],hits=new Set();
+ const add=(msg,...ids)=>{note.push(msg);ids.forEach(i=>hits.add(i))};
+ if(space===3)add('Проверь кость, диск, жир и степень компрессии. Исключи абсцесс, гематому, опухоль.');
+ else if(space===2)add('Ликворная щель и смещение мозга. Широкое дуральное основание и хвост поддерживают менингиому, рост вдоль корешка через отверстие и кистозность — шванному. Признаки перекрываются.');
+ else{
+ if(size===3||ce===3)add('Сверь максимум стеноза с уплощением и полосой усиления чуть каудальнее.',7,14);
+ if(ce===5)add('Протяжённый отёк до конуса и извитые дорсальные сосуды требуют исключить дуральную фистулу. Для подтверждения нужна спинальная ангиография.',8,12);
+ if(ax===5||ax===3)add('При внезапном дефиците исключи инфаркт. DWI и ИКД на 1,5 Т подвержены искажениям, ранняя МРТ может быть отрицательной.',5);
+ if(ax===4)add('Симметричный трактовый сигнал — проверь дефицит B12 и меди, анамнез и другие проводящие пути.',6,4);
+ if(ce===4)add('Проверь дорсальное субпиальное и центральное усиление.',3);
+ if(size===2||ce===2)add('Расширение бывает и при миелите. Ищи стойкий солидный узел, кровь и полости. Для сиринкса характерен ликворный сигнал без усиливающегося узла. Проверь краниовертебральный переход.',10,9,11,13);
+ if(len===1||ax===1)add('Короткий периферический очаг совместим с РС. Сопоставь с головным мозгом.',0);
+ if(len===2||ax===2||ax===3)add('Центральный протяжённый очаг — сравни AQP4-NMOSD и MOGAD. H-паттерн и поражение конуса поддерживают MOGAD. Нужна клинико-серологическая корреляция.',1,2);
+ if(ce===1)add('Отсутствие усиления не исключает воспаление или ишемию.');
+ }
+ $('#decision').innerText=note.join('\n\n')||'Подтверди сигнал на SAG и AX T2. Сначала исключи внешнюю компрессию.';
+ const box=$('#matches');box.replaceChildren();
+ for(const i of hits){const b=document.createElement('button');b.textContent=cordCases[i].title;b.onclick=()=>open(i);box.append(b)}
+ if(space===3)box.innerHTML=goSpine('infection','Инфекция')+goSpine('tumor','Опухоль')+goSpine('trauma','Травма');
+ }
+ controls.forEach(x=>x.onchange=refresh);$('#reset9').onclick=()=>{controls.forEach(x=>x.value=0);refresh()};refresh()
+}
+function nine(key){
+ const cord=key==='cord',infection=key==='infection',tail=key==='tail';
+ const list=cord?cordCases:infection?infectionCases:sacral.map(([title,file,check,finding,trap,credit],i)=>({title,file,check,finding,trap,credit,layout:{panels:i?[{label:title}]:pelvic.panels}}));
+ const q=new URLSearchParams(location.search),origin=q.get('fromCase');
+ let index=read(key, infection?3:0);
+ if(tail&&origin==='nerve-roots'){index=0;save('tail0frame',Math.min(3,Math.max(0,parseInt(q.get('returnFrame'))||0)));history.replaceState(null,'',location.pathname+location.hash)}
+ if(tail&&q.has('hip')){index=0;history.replaceState(null,'',location.pathname+location.hash)}
+ main.innerHTML=(cord?cordGuide():'')+pick('case9','МР-пример',list.map(c=>c.title),index)+'<div id="body9"></div>';
+ const selector=$('#case9');
+ function open(i){
+ index=i;save(key,i);selector.value=i;
+ const c=list[i],state=key+i,panels=c.layout.panels,s=sources[c.source];
+ const pattern=cord?neuro.patterns.find(p=>p[0]===['ms','aqp4','mog','sarcoid','','ischemia','metabolic','compression','davf','tumor','tumor','hemangioblastoma','davf','cavernoma','compression'][i]):null;
+ const feature=infection?['modic','sterile','fracture','infection','tb','paraspinal','modic','schmorl'][i]:'';
+ let f=read(state+'frame',tail&&!i?2:0),normal=false;
+ const lead=tail?c.check:cord?'SAG T2 → AX T2 на максимуме изменений. '+(pattern?.[2]||'Проверь симметрию и соответствие проводящим путям.'):'SAG T1/STIR → AX T2. '+inf.features.find(x=>x.id===feature).good;
+ const links=cord?link('spinal-cord.html','Все паттерны')+link('dural-av-fistula.html?branch=spine','Дуральная фистула')+['ms-cord-sag','mog-cord-ax'].map((id,n)=>link('demyelination.html?condition306=myelitis&case306='+id+'&wmCompare='+(2+n)+'#white-matter-comparisons','ГМ · '+(n?'AX':'SAG'))).join('')+goSpine('neck','Стеноз'):infection?link('spinal-infection.html','Полный разбор')+link('sacroiliitis.html?from=spine','КПС')+goSpine('trauma','Перелом'):link('tethered-cord.html','Конус и оболочки')+goSpine('lum','Норма · поясница')+link('presacral-masses.html','Пресакральные образования');
+ const extra=infection?fold('Modic I или инфекция · DWI и эпидуральные ткани','<p>Неровные, но прослеживаемые пластинки и парные чёткие полосы высокого сигнала по краям отёка на DWI поддерживают Modic I. Размытая деструкция, жидкостный диск и паравертебральный компонент усиливают подозрение на инфекцию. На 1,5 Т проверь ИКД и геометрию EPI. Отсутствие «когтя» не доказывает инфекцию.</p><p>На T1 FS после контраста отличи диффузное усиление от полости с периферическим усилением. Укажи краниокаудальные границы и компрессию. При подозрении на эпидуральный абсцесс срочно сообщи клиницисту.</p>Patel 2014 · исследование DWI, не шкала.'+plates.claw)+fold('После операции',plates.postop+inf.features.find(x=>x.id==='postop').good+' Сопоставь со сроком, СРБ и динамикой. Раннее усиление неспецифично.')+fold('Аксиальный спондилоартрит и перелом','Косокорональные T1/STIR и косоаксиальные серии КПС. Ищи эрозии, жировую перестройку и анкилоз. Учитывай нагрузку, послеродовые изменения и конденсирующий остеит. Угловой отёк неспецифичен. При новой боли после травмы на фоне анкилоза исключи нестабильный перелом на КТ всего позвоночника, на МРТ проверь связки, гематому и мозг.'):cord?fold('Клиническая срочность и ограничения','При остром дефиците немедленно исключи компрессию и ишемию. Оценка по паттерну не заменяет критерии диагноза. На 1,5 Т перепроверь артефакты пульсации на ортогональной серии. Cacciaguerra 2022 · обзор. Lee 2020 · сравнение интрадуральных опухолей, PMC7259580.'):fold('Когда сообщить срочно','При острой тазовой дисфункции и седловидной анестезии немедленно оцени компрессию конуса и корешков. Критическую компрессию сообщи направившему врачу.');
+ const example=cord?'На уровне C4 в левом заднем канатике короткий очаг высокого сигнала T2 без расширения мозга.':infection?'L3–L4. Контуры пластинок неровные, прослеживаются. Паравертебральных коллекций нет.':i?'Конус на уровне L1. В терминальной нити участок жирового сигнала без утолщения.':'Справа спикулы параметрального инфильтрата контактируют с S3–S4 без убедительной деформации.';
+ $('#body9').innerHTML='<p>'+lead+'</p><canvas id="cut9" style="max-height:42vh;width:auto;height:auto"></canvas><small id="label9"></small><nav><button id="prev9">‹ Кадр</button><button id="full9"></button><button id="next9">Кадр ›</button></nav><small>'+(s?s.short+' · '+s.license+' · рис. '+c.figure:c.credit+' · CC BY 4.0')+' · фрагмент / оригинал</small><nav id="route9"></nav><nav><button id="norm9">Норма</button><button id="path9">Патология</button></nav><div id="scheme9"></div>'+panel('Разбор',c.finding+'<p><strong>'+c.trap+'</strong></p>')+extra+fold('Пример формулировки · отдельный случай',example)+copyBox(cord?'Уровень __. Компартмент __. Длина __. Поперечник __. Калибр __. Усиление __. Компрессия __.':infection?'Уровень __. Пластинки __. Диск __. Мягкие ткани __. Эпидуральный компонент от __ до __. Компрессия __.':'Конус __. Нить __. Корешки, уровень и сторона __. Оболочки __. Связь с нервом __. Денервация __.')+'<nav>'+links+'</nav>';
+ wire();
+ function scheme(n){
+ normal=n;$('#norm9').setAttribute('aria-pressed',n);$('#path9').setAttribute('aria-pressed',!n);
+ const base=infection?'<path d="M75 10h130v40H75zM75 78h130v40H75z" fill="#728fa1"/><rect x="76" y="54" width="128" height="20" rx="8" fill="#90dbd7"/>':tail?'<path d="M105 6Q105 52 140 65Q175 52 175 6M140 65V120M110 33L60 108M170 33L220 108M125 54L93 115M155 54L187 115" stroke="#90dbd7" stroke-width="5" fill="none"/>':'<ellipse cx="140" cy="64" rx="88" ry="54" fill="#54798b"/><path d="M106 34Q140 70 174 34L166 65Q197 100 149 77H131Q83 100 114 65Z" fill="#a0ccc9"/>';
+ const focus=cord?['M71 48L103 27L113 48Z','M102 39H178V88H102Z','M111 37V84M111 62H169M169 37V84','M98 103Q140 122 182 103M140 110V64','M70 52V80M210 52V80','M111 43V58M169 43V58','M122 95L140 73L158 95','M106 12H174','M46 96Q60 120 86 109','M100 45H154V86H100Z','M125 42H155V87H125Z','M130 94H150V103H130Z','M46 96Q60 120 86 109','M105 55H125V75H105Z','M106 12H174'][i]:['M163 62L195 112','M140 68V117','M140 65L176 92L166 112Z','M62 64Q55 123 140 120Q225 123 218 64','M125 75H155V102H125Z'][i];
+ $('#scheme9').innerHTML=(infection&&!n?plates[feature]:'<svg viewBox="0 0 280 128" width="300">'+base+(!n?'<path d="'+focus+'" stroke="#ffb16b" fill="#ffb16b" opacity=".85" stroke-width="9"/>':'')+'</svg>')+'<small>Схема · '+(cord?'AX, спереди сверху. '+['Периферия','Центр','Серое вещество','Субпиально','Боковые канатики','Передние рога','Задние канатики','Внешнее давление','Поверхностные сосуды','Эксцентричная масса','Центральная масса','Поверхностный узел','Поверхностные сосуды','Фокус крови','Внешнее давление'][i]:tail?'Конус, нить и корешки · фронтально':'Диско-позвонковый комплекс')+' · условный ориентир, не контур на МРТ</small>'
+ }
+ $('#norm9').onclick=()=>scheme(true);$('#path9').onclick=()=>scheme(false);scheme(false);
+ const image=new Image(),canvas=$('#cut9');
+ canvas.dataset.zoom=state+"zoom";
+ function paint(){
+ if(!canvas.isConnected)return;
+ const p=panels[f],whole=read(state+'whole',false)||!p.box;
+ save(state+'frame',f);$('#prev9').disabled=!f;$('#next9').disabled=f===panels.length-1;$('#full9').hidden=!p.box;$('#full9').textContent=whole?'Прицельно':'Весь снимок';
+ $('#label9').textContent=(f+1)+' / '+panels.length+' · '+p.label;
+ if(tail&&!i)$('#route9').innerHTML=['s3','s4','plexus','sci'].map((k,j)=>link('hip-soft.html?fromCase=nerve-roots&returnFrame='+f+'#'+k,['S3','S4','Сплетение','Седалищный'][j])).join('')+link('endometriosis.html?tab=cases&endocase=nerve-roots&frame='+f,'Эндометриоз · кадр '+(f+1));
+ if(!image.naturalWidth)return;
+ const [x,y,w,h]=whole?[0,0,image.naturalWidth,image.naturalHeight]:p.box;
+ canvas.width=w;canvas.height=h;canvas.dataset.ready="1";canvas.getContext('2d').drawImage(image,x,y,w,h,0,0,w,h)
+ }
+ image.onload=paint;image.onerror=()=>{if(canvas.isConnected)$('#label9').textContent='Снимок недоступен'};image.src=tail?(i?'tethered-cord/'+c.file+'.jpg':panels[0].src):'spine246/'+c.file;
+ $('#prev9').onclick=()=>{f--;paint()};$('#next9').onclick=()=>{f++;paint()};$('#full9').onclick=()=>{save(state+'whole',!read(state+'whole',false));paint()};paint()
+ }
+ selector.onchange=()=>open(+selector.value);if(cord)connectGuide(i=>{open(i);selector.scrollIntoView({block:'center'})});open(index)
+}
+
 function render(){
- serial++;const k=location.hash.slice(1);topic.value=['stenosis','neck','chest','marrow','trauma','tumor','cerv','thor','lum','count','cases'].includes(k)?k:'root';
+ serial++;const k=location.hash.slice(1);topic.value=['infection','cord','tail','stenosis','neck','chest','marrow','trauma','tumor','cerv','thor','lum','count','cases'].includes(k)?k:'root';
  switch(topic.value){
+ case 'infection':case 'cord':case 'tail':nine(k);break;
  case 'stenosis':stenosis();break;
  case 'neck':upperDisease(true);break;
  case 'chest':upperDisease(false);break;

@@ -82,6 +82,7 @@ function bridge(key){
  const link=(text,url)=>{const a=document.createElement('a');a.textContent=text;a.href=url;nav.append(a)};
  const back=/^nerve-(roots|sciatic|gluteal|obturator|femoral|pudendal)$/.test(origin);
  const url='endometriosis.html?tab=cases&endocase=';
+ if(rootNames[key]||key==='sci')link('Позвоночник · S3–S4','spine-guide.html?hip='+key+(origin==='nerve-roots'?'&fromCase=nerve-roots&returnFrame='+frame:'')+'#tail');
  if(back)link('‹ К исходному случаю',url+origin+'&frame='+(Number.isInteger(frame)&&frame>=0?frame:0));
  if(endoCases[key]&&origin!=='nerve-'+endoCases[key])link('Эндометриоз · '+(rootNames[key]?'S3–S4':'МР-пример'),url+'nerve-'+endoCases[key]);
  if(['sci','glut'].includes(key))link('S3–S4 и сплетение','#plexus');

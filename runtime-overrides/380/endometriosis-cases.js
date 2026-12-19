@@ -53,6 +53,9 @@ function addHipLinks(root,c){
   const a=make('a',label);a.dataset.hip=key;a.style.cssText='display:flex;align-items:center;min-height:44px;padding:6px 10px;box-sizing:border-box;color:#a6e9dc;border:1px solid #406071;background:#162832;border-radius:12px';
   a.href='hip-soft.html?fromCase='+c.id+'&returnFrame='+frame+'#'+key;nav.append(a);
  }
+ if(c.id==='nerve-roots'){
+  const a=make('a','Позвоночник · конус и S3–S4');a.href='spine-guide.html?fromCase=nerve-roots&returnFrame='+frame+'#tail';nav.append(a);
+ }
  root.append(nav);
 }
 function renderCase(){const c=selected,root=el('realCase');root.replaceChildren();root.append(make('p',`Случай ${cases.indexOf(c)+1} / ${cases.length} · ${c.group}`,'caseCount'),make('h3',c.title),make('p',c.series,'caseMeta'));
