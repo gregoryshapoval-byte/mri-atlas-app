@@ -205,13 +205,14 @@ export function shoulderConsole(kind,c,cases,frame,extra={}){
  summary.textContent=(kind==='cuff'?$('#cs3-groups [aria-pressed=true]')?.textContent+' · ':'')+c.title;
  bar.hidden=brief.hidden=false;panel.hidden=true;
  const candidate=pairings[kind].split('|').map(g=>g.split(' ')).find(ids=>ids.includes(c.id))||[];
- const peer=cases.find(x=>x.id===candidate[(candidate.indexOf(c.id)+1)%candidate.length]);
+ const normalId=candidate.find(id=>id!==c.id&&/(^|-)normal(-|$)/.test(id));
+ const peer=cases.find(x=>x.id===(normalId||candidate[(candidate.indexOf(c.id)+1)%candidate.length]));
  const sign=kind==='labrum'&&frame?.note?frame.note:c.sign||c.conclusion;
  const trap=c.trap||c.tip||c.visibility;
  const diff=specifics[kind+'/'+c.id]||groupAxis[kind+'/'+c.group]||axis[kind];
- const ref=peer?.frames?.find(f=>f.mode==='mri')||peer?.frames?.[0];
+ const ref=peer?.frames?.find(f=>f.mode==='mri'&&f.plane&&f.plane===frame?.plane)||peer?.frames?.find(f=>f.mode==='mri')||peer?.frames?.[0];
  const assessment=kind==='labrum'&&labrumVisibility[({'slap-curve':'slap2','slap-branch':'slap2','slap-detachment':'slap2','recess-pd':'recess'})[c.id]||c.id];
- diagnostic(root,{caseId:c.id,sign,peerSign:peer?.sign,title:peer?.title,axis:diff,method,
+ diagnostic(root,{caseId:c.id,normal:!!normalId,currentNormal:/(^|-)normal(-|$)/.test(c.id),sign,peerSign:peer?.sign,title:peer?.title,axis:diff,method,
   grade:assessment&&({limited:'Ограничено',conditional:'Условно',visible:'Обычно видно',variant:'Вариант'})[assessment.level],
   limit:assessment?[visibilityLevels[assessment.level],assessment.sign,assessment.limit].filter(Boolean).join(' · '):extra.limit||trap,
   frame:ref&&{...ref,zoom:kind==='labrum'&&peer.id==='recess-pd'?[.36,.41,1.35]:ref.zoom,file:ref.src||(kind==='labrum'?'labrum267/'+ref.file:ref.file),method:ref.mode==='mra'?'МР-артрография':ref.method}});
@@ -269,9 +270,9 @@ export function shoulderConsole(kind,c,cases,frame,extra={}){
  import('./personal252.js').then(m=>m.caseTools(root));
  root.querySelector('.shAction')?.remove();
  const anchor=root.querySelector('.images,.ls4-buttons,#cs3-caption,.inst5-images');
- if(anchor&&peer){
+ if(anchor&&peer&&(!ref||c.group==='nerve')){
   const row=create('div');row.className='shAction';
-  row.append(button('Сопоставить · '+peer.title,()=>show(1)));
+  if(!ref)row.append(button('Отличия и ограничения',()=>show(1)));
   if(c.group==='nerve')row.append(button('Уровень и мышцы',()=>jump($('#diagram'))));
   anchor.after(row);
  }
