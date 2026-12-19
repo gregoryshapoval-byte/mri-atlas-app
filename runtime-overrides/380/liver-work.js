@@ -120,7 +120,7 @@ function mount(card,id,figures,indices,menu=false){
  if(!menu){
   const offer=fromGallery(comparisonFrames['liver-lesions'][reference],row[2],row[3]);
   if(offer.frame&&reference==='metastasis')offer.frame.zoom=[.37,.47,1.35];
-  diagnostic(card,{...offer,caseId:id,sign:row[1],peerSign:rows[reference]?.[1]});
+  diagnostic(card,{...offer,noPair:['giant','sclerosed'].includes(id),caseId:id,sign:row[1],peerSign:rows[reference]?.[1]});
  }
  const header=card.querySelector('h2,h3');
  const gallery=menu?el('div'):card.querySelector('.g283gallery');
@@ -129,7 +129,7 @@ function mount(card,id,figures,indices,menu=false){
  const notes=brief(row.slice(1,4)),nav=el('nav','','hepNav'),bar=el('div','','hepBar');
  const compare=el('div','','hepCompare'),r=report(id);
  const same=id==='giant'||id==='sclerosed';
- compare.append(link((same?'Динамика · ':'Сравнить · ')+rows[peer][0],route(peer)),el('small',(same?'Тот же пациент':'Другой пример')+' · '+rows[peer][1]));
+ compare.append(link((same?'Динамика · ':'С чем перепутать? · ')+rows[peer][0],route(peer)),el('small',(same?'Тот же пациент':'Другой пример')+' · '+rows[peer][1]));
  if(['hcc','nodule','icc','hcc-dynamic','icc-hbp','cirrhosis'].includes(id)){
   compare.append(link('Когда применим LI-RADS','liver.html#li-rads'));
  }
