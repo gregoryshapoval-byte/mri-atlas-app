@@ -64,7 +64,7 @@ function highlightStructure(viewer,structure){
  viewer.ann.selected=point.structure;
  viewer.ann.filtersUI();
  viewer.ann.render();
- if(femalePelvis||footView){viewer.focusedStructure=structure;viewer.focusAnatomyPoint();}
+ if(femalePelvis||footView||moduleName==='hip-mri'){viewer.focusedStructure=structure;viewer.focusAnatomyPoint();}
 }
 function jumpToPelvisLandmark(seriesId,frame,structure){
  const viewer=panels[0];
@@ -136,7 +136,7 @@ class Viewer{
  move(i,sync=true){
   this.applyFrame(resolveSeriesFrame(data,moduleName,this.series,i));
   this.renderFrame();
-  if((femalePelvis||footView)&&this.focusedStructure!=null)this.focusAnatomyPoint();
+  if((femalePelvis||footView||moduleName==='hip-mri')&&this.focusedStructure!=null)this.focusAnatomyPoint();
   if(pelvicAtlas)pelvisPositions[this.series.id]=this.index;
   if(sync&&$('#link')?.checked)for(const p of panels)if(p!==this){
    if(zoneSeries(data,moduleName,this.series).includes(p.series)){

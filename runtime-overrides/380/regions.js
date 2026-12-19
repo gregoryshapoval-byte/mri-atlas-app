@@ -261,7 +261,7 @@ const kneeIcons=Object.fromEntries(Object.entries(kneePaths).map(([key,path],i)=
 const kneeSectionIcons=new Map(kneeGroups.flatMap(g=>g.urls.map(url=>[url,url])));
 const bones = area === 'bones' && r ? boneMenu(r.items) : null;
 // One compact row per destination, with secondary references folded.
-const hipTopics=[{"url":"hip-findings.html#on","title":"Головка и шейка","description":"Остеонекроз, перелом, отёк и артроз","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#cam","title":"Геометрия сустава","description":"Угол α и латеральное покрытие","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#lab","title":"Губа и хрящ","description":"Циферблат, разрывы и дефекты","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"}];
+const hipTopics=[{"url":"hip-findings.html#on","title":"Головка и шейка","description":"Остеонекроз, перелом, отёк и артроз","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#cam","title":"Геометрия сустава","description":"Угол α и латеральное покрытие","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#lab","title":"Губа и хрящ","description":"Циферблат, разрывы и дефекты","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-soft.html#med","title":"Фасетки и сумки","description":"Средняя и малая ягодичные мышцы","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-soft.html#ham","title":"Мышцы и энтезисы","description":"Хамстринги, приводящие и подвздошно-поясничная","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-soft.html#sci","title":"Ход нервов","description":"Уровень поражения и денервация","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-soft.html#ifi","title":"Седалищно-бедренный конфликт","description":"Квадратная мышца и два интервала","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"}];
 function jointMenu(id){
  if(!['hip','elbow'].includes(id))return null;
  const groups=[],icons=new Map(),labels=new Map();
@@ -284,7 +284,7 @@ function jointMenu(id){
   row('biceps-elbow.html?from=elbow','Дистальное сухожилие бицепса','Пучки, прикрепление и разрывы','knee-tissues.html');
  }else{
   row('hip-mri.html?set=vascular','3D-анатомия','Сосуды и пространственные ориентиры','knee-3d.html?set=vascular');
-  hipTopics.forEach((v,i)=>row(v.url,v.title,v.description,['hip-head','knee-navigator.html','hip-rim'][i]));
+  hipTopics.forEach((v,i)=>row(v.url,v.title,v.description,['hip-head','knee-navigator.html','hip-rim','knee-bursae.html','knee-tissues.html','knee-nerves.html','knee-sif.html'][i]));
   row('hip-impingement.html','Импинджмент','Исходный раздел ТБС','hip-rim');
   row('osteonecrosis.html','Остеонекроз','Головка бедренной кости','hip-head');
   row('hip-stress.html','Стрессовые повреждения','Отёк кости и линия перелома','knee-sif.html');
