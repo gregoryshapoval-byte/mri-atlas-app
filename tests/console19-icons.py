@@ -25,7 +25,12 @@ with h['serve']() as base,h['sync_playwright']() as pw:
    p.locator('.qGrid button').first.click()
    assert p.locator('.qTopics>button:not(:has(svg))').count()==0
    p.keyboard.press('Escape')
- for area in 'spine elbow hip abdomen face-neck temporal-bone lower-limb upper-limb'.split():
+ p.goto(base+'region.html?area=elbow')
+ p.locator('.menu19 .qGrid').wait_for()
+ assert p.locator('.menu19 .qGrid svg').count()==9
+ assert not p.locator('.menu19 .qGrid button:not(:has(svg))').count()
+ assert not p.locator('.consoleRoutes summary:not([data-glyph19])').count()
+ for area in 'spine hip abdomen face-neck temporal-bone lower-limb upper-limb'.split():
   p.goto(base+'region.html?area='+area)
   assert not p.locator('.menu19,[data-glyph19]').count()
  print(count,'rows',errors,flush=True)
