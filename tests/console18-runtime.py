@@ -22,8 +22,11 @@ with h['serve']() as url,h['sync_playwright']() as pw:
    p.locator('.qAll').click()
    d.locator('.qChoices button').nth(i).click()
    compare=d.locator('.qCompareButton')
-   if compare.count():
-    compare.click()
+   labels=compare.all_text_contents()
+   assert len(set(labels))==len(labels) and set(labels)<={'Норма / Патология','С чем перепутать?'},(area,i,labels)
+   if labels:n+=1
+   for mode in labels:
+    d.get_by_text(mode,exact=True).click()
     items=d.locator('.qCompare18 .qRow')
     size=items.count()
     assert 2<=size<=3,(area,i,size)
@@ -35,7 +38,7 @@ with h['serve']() as url,h['sync_playwright']() as pw:
      assert d.locator('.qZoom18 img').get_attribute('src')==img.get_attribute('src')
      photos+=1
     assert d.evaluate('el=>el.scrollWidth<=el.clientWidth+1'),(area,i)
-    if n==0:
+    if n==1 and mode==labels[0]:
      link=items.first.locator('a')
      dest=link.evaluate('a=>a.href')
      link.click()
@@ -44,7 +47,6 @@ with h['serve']() as url,h['sync_playwright']() as pw:
      p.go_back(wait_until='domcontentloaded')
      d.locator('.qCompare18 .qLast').wait_for()
     d.locator('.qBack').click()
-    n+=1
    d.locator('[aria-label="Закрыть"]').first.click()
   print(area,n,flush=True)
   assert n==(6 if area=='foot' else 5),area

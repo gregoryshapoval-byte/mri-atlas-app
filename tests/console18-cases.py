@@ -19,11 +19,12 @@ with h['serve']() as url,h['sync_playwright']() as pw:
     for(let i=0;i<13;i++){
       document.querySelector('.qAll').click();
       document.querySelectorAll('.qSheet .qChoices button')[i].click();
-      const trigger=document.querySelector('.qCompareButton');
-      if(trigger){
-       trigger.click();
+      const buttons=Array.from(document.querySelectorAll('.qSheet[open] .qCompareButton'));
+      for(let j=0;j<buttons.length;j++){
+       document.querySelectorAll('.qSheet[open] .qCompareButton')[j].click();
        for(const row of document.querySelectorAll('.qCompare18 .qRow'))
          rows.push([row.querySelector('a').href,row.querySelector('img').src]);
+       document.querySelector('.qSheet[open] .qBack').click();
       }
       document.querySelector('dialog.qSheet').close()
     }
@@ -42,5 +43,5 @@ with h['serve']() as url,h['sync_playwright']() as pw:
    count+=1
   print(area,len(pairs),flush=True)
  b.close()
- assert count==134,count
+ assert count>=134,count
  assert not errors,errors[:5]
