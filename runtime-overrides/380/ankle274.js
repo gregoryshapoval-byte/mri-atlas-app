@@ -69,7 +69,7 @@ function link(text, href) {
 }
 
 function frame(file, label, box, lazy = false) {
-  const viewport = el('span', null, 'a274-frame');
+  const viewport = el('span', null, 'a274-frame a274-loading');
   const img = el('img');
   const error = el('span', 'Снимок не загрузился. Повторите выбор примера.', 'a274-image-error');
   error.hidden = true;
@@ -81,7 +81,7 @@ function frame(file, label, box, lazy = false) {
     viewport.style.aspectRatio = box[2] + '/' + box[3];
   }
   function failed() {
-    viewport.classList.add('a274-failed');
+    viewport.classList.replace('a274-loading', 'a274-failed');
     img.hidden = true;
     error.hidden = false;
   }
@@ -98,7 +98,7 @@ function frame(file, label, box, lazy = false) {
       img.style.width = (img.naturalWidth / width * 100) + '%';
       img.style.height = (img.naturalHeight / height * 100) + '%';
     }
-    viewport.classList.add('a274-ready');
+    viewport.classList.replace('a274-loading', 'a274-ready');
   }, {once: true});
   viewport.append(img, error);
   img.src = file;
