@@ -1,6 +1,6 @@
 # Позвоночник · план 19.12.2026
 
-[10 этапов ревизии](docs/spine-10-stages.md). Этапы 1–9 внедрены. Следующий шаг — этап 10, послеоперационные изменения и итоговая проверка. Проверка после подготовки ресурсов — python tools/check_spine_console.py и python tools/check_spine9.py с Playwright и Chromium. Ограничения разметки см. в плане. Автозапуск отключён.
+[10 этапов ревизии](docs/spine-10-stages.md). Реализованы этапы 1–10. После подготовки ресурсов запустить tools/check_spine_console.py, tools/check_spine9.py и tools/check_spine10.py с Playwright и Chromium. До выпуска проверить Android WebView и клиническую разметку. Автозапуск отключён.
 
 # Эндометриоз ↔ ТБС · 19.12.2026
 

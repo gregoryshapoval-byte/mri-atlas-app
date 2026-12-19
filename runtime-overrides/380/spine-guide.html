@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:auto;max-width:740px;background:#0e171f;color:#ecf4fa;font:16px/1.4 system-ui;padding:10px}
 nav,.line{display:flex;gap:6px;flex-wrap:wrap;align-items:center}nav{margin:6px 0}button,a,select,summary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#162933;color:#a6e9dc;border:1px solid #375563;border-radius:11px;padding:8px;font:inherit;cursor:pointer;text-decoration:none;max-width:100%}select{flex:1;min-width:0}option{color:white}button[aria-pressed=true]{color:#102a31;background:#99e5d6}h2{font-size:18px;margin:9px 0}p{margin:8px 0}small{display:block;color:#b8cbd8;margin:6px 0}article,details{margin:9px 0;padding:10px;border-radius:15px;background:#162631}summary{display:list-item}strong,output{color:#ffcd83}output{display:block;font-weight:650;font-size:18px}img,canvas,svg{display:block;max-width:100%;margin:auto}img,canvas{cursor:zoom-in;max-height:48vh;object-fit:contain;background:#05090c}svg{max-height:216px}input{width:100%;accent-color:#98e6d3;min-height:26px}textarea{width:100%;font:inherit;background:#101b22;color:white;padding:8px}dialog{background:#10232d;border:none;width:98vw;max-width:98vw;padding:6px}#pan{max-height:75vh;overflow:auto}#pan img{max-height:none;max-width:none}#planes button{font-size:14px;flex:1}#side,#lev{flex:1}#zone{flex:1.55}.split{display:grid;grid-template-columns:37% 61%;gap:2%;align-items:center}.split canvas{width:100%;max-height:48vh}.split small{text-align:center}.hint{border-left:3px solid #ffc679;padding-left:9px}.row{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px}#slide{position:relative}#slide canvas{width:100%}hr{border:0;border-top:1px solid #355060}
 [hidden]{display:none!important}#scheme9 svg{height:auto}#case9{min-width:0}#body9{overflow-wrap:anywhere}</style>
-<nav><a href="region.html?area=spine">‹ Позвоночник</a><select id="topic" aria-label="Раздел"><option value="root">Диск и корешок</option><option value="cases">МР-примеры</option><option value="cerv">Шейный отдел</option><option value="thor">Грудной отдел</option><option value="lum">Поясничный отдел</option><option value="count">Нумерация и протокол</option><option value="stenosis">Поясничный стеноз</option><option value="neck">Шея · дегенеративные изменения</option><option value="chest">Грудной отдел · патология</option><option value="marrow">Отёк и очаг в позвонке</option><option value="trauma">Травма позвоночника</option><option value="tumor">Опухолевая компрессия</option><option value="infection">Инфекция и воспаление</option><option value="cord">Очаг в спинном мозге</option><option value="tail">Конус и конский хвост</option></select></nav>
+<nav><a href="region.html?area=spine">‹ Позвоночник</a><select id="topic" aria-label="Раздел"><option value="root">Диск и корешок</option><option value="cases">МР-примеры</option><option value="cerv">Шейный отдел</option><option value="thor">Грудной отдел</option><option value="lum">Поясничный отдел</option><option value="count">Нумерация и протокол</option><option value="stenosis">Поясничный стеноз</option><option value="neck">Шея · дегенеративные изменения</option><option value="chest">Грудной отдел · патология</option><option value="marrow">Отёк и очаг в позвонке</option><option value="trauma">Травма позвоночника</option><option value="tumor">Опухолевая компрессия</option><option value="infection">Инфекция и воспаление</option><option value="cord">Очаг в спинном мозге</option><option value="tail">Конус и конский хвост</option><option value="postop">После операции</option><option value="report">Описание по уровням</option></select></nav>
 <main></main><dialog><nav><button data-z="1">Весь кадр</button><button data-z="2">×2</button><button data-z="4">×4</button><button id="close">Закрыть</button></nav><div id="pan"><img alt="Увеличенный вид"></div></dialog>
 <script type="module">
 import {data} from './disc-nerve-data.js';
@@ -92,7 +92,7 @@ function photo(i){
  const [id,n,title,hint]=figs[i];return '<img src="spine6/'+n+'.jpg" alt="'+title+'"><p>'+hint+'</p><small>'+(n==='zones'?'Winegar и соавт. 2020 · рис. 19 · CC BY-NC-ND 4.0 · DOI 10.5114/pjr.2020.99887':'Kushchayev и соавт. 2018 · рис. '+n+' · CC BY 4.0 · DOI 10.1007/s13244-017-0584-z')+'</small>'
 }
 function copyBox(text){return '<details><summary>Шаблон описания</summary><textarea rows="5">'+text+'</textarea><button id="copy">Копировать</button></details>'}
-function wire(){const b=$('#copy');if(b)b.onclick=async()=>{const t=$('textarea');t.select();try{await navigator.clipboard.writeText(t.value);b.textContent='Скопировано'}catch{b.textContent=document.execCommand('copy')?'Скопировано':'Выделено для копирования'}}}
+function wire(target='textarea'){const b=$('#copy');if(b)b.onclick=async()=>{const t=$(target);t.select();try{await navigator.clipboard.writeText(t.value);b.textContent='Скопировано'}catch{b.textContent=document.execCommand('copy')?'Скопировано':'Выделено для копирования'}}}
 function cases(){
  let i=read('case',1);main.innerHTML='<nav><select id="kind" aria-label="Морфология">'+opts(figs.map((v,j)=>[j,v[2]]),i)+'</select><a href="#root">Корешок</a></nav><div id="body"></div>';
  function show(){
@@ -143,15 +143,24 @@ function fig(id,caption){
 const pick=(id,label,arr,v='')=>'<label>'+label+'<select style="display:block;width:100%" id="'+id+'">'+opts(arr.map((x,j)=>[j,x]),v)+'</select></label>';
 const panel=(label,content)=>'<article><h2>'+label+'</h2>'+content+'</article>';
 const goSpine=(key,name)=>link('#'+key,name);
-function stenosis(){
+function stenosisFields(){
  const levels=['L1–L2','L2–L3','L3–L4','L4–L5','L5–S1'],codes=sch.map(x=>x.code);
  const fields=['Канал · Schizas','Рецессус справа','Отверстие справа · Lee','Рецессус слева','Отверстие слева · Lee'];
  const lee=['0 · жир сохранён','1 · одна пара сторон','2 · четыре стороны','3 · деформация корешка'];
  const recess=['свободен','сужен, без контакта','контакт','смещение','компрессия'];
  const choices=[codes,recess,lee,recess,lee].map(a=>['Не оценено',...a]);
+ return {levels,fields,choices}
+}
+function gradeText(r,j){
+ if(!r.some(Boolean))return "";
+ const {fields,choices}=stenosisFields();
+ return r.map((v,k)=>v?fields[k]+(k?' ('+(k%2?['L2','L3','L4','L5','S1'][j]:'L'+(j+1))+')':'')+' — '+choices[k][v]+(k===0?' ('+sch[v-1].name.toLowerCase()+')':''):null).filter(Boolean).join('. ')+'.'
+}
+function stenosis(){
+ const {levels,fields,choices}=stenosisFields();
  let [l,rows]=read('stenosis',[3,levels.map(()=>fields.map(()=>0))]);
  main.innerHTML='<nav>'+goSpine('lum','Норма')+goSpine('root','Корешок')+link('schizas.html','Все схемы')+'</nav><p>Канал и рецессусы — аксиальные T2. Отверстия — парасагиттальные T1 с проверкой на T2.</p>'+
- pick('segment','Уровень',levels,l)+'<div id="grades"></div><button id="clearLevel">Сбросить уровень</button> <button id="clearAll">Новое исследование</button>'+copyBox('')+
+ pick('segment','Уровень',levels,l)+'<div id="grades"></div><button id="clearLevel">Сбросить уровень</button> <button id="clearAll">Новое исследование</button>'+goSpine('report','Описание и заключение')+copyBox('')+
  panel('Граница степеней',pick('compare','Сравнить',['Schizas A4 / B','Schizas B / C','Schizas C / D','Lee 0 / 1','Lee 1 / 2','Lee 2 / 3'],1)+'<div id="examples"></div>')+
  fold('МРТ · рецессус и отверстие',fig('zones','L4–L5 справа. Оцени отдельно проходящий L5 и выходящий L4.')+fig(29,'Три зоны сужения. Сопоставь аксиальную и сагиттальную плоскости.'))+
  fold('Фасетки, выпот и киста',fig('w17','Киста у правой фасетки L4–L5 смещается в рецессус к L5.')+fig(25,'Оцени суставную щель, краевые разрастания, субхондральные изменения и кисту.')+'<p>Измерь выпот перпендикулярно суставной щели. Асимметрия и выпот могут сопровождать подвижность сегмента. Сравни со снимком стоя, если доступен.</p>')+
@@ -160,14 +169,14 @@ function stenosis(){
  fold('Источники шкал','Schizas и соавт., 2010 — морфология дурального мешка поясничного отдела. Lee и соавт., 2010 — поясничный фораминальный стеноз. Это визуальные классификации. Степень стеноза сама по себе не устанавливает симптомность.');
  function update(){
   save('stenosis',[l,rows]);
-  $('textarea').value=rows.map((r,j)=>r.some(Boolean)?levels[j]+'. '+r.map((v,k)=>v?fields[k]+(k?' ('+(k%2?['L2','L3','L4','L5','S1'][j]:'L'+(j+1))+')':'')+' — '+choices[k][v]+(k===0?' ('+sch[v-1].name.toLowerCase()+')':''):null).filter(Boolean).join('. ')+'.':'').filter(Boolean).join('\n')
+  $('textarea').value=rows.map((r,j)=>r.some(Boolean)?levels[j]+'. '+gradeText(r,j):'').filter(Boolean).join('\n')
  }
  function draw(){
   $('#grades').innerHTML=fields.map((f,k)=>pick('value'+k,f,choices[k],rows[l][k])).join('');
   fields.forEach((f,k)=>$('#value'+k).onchange=e=>{rows[l][k]=+e.target.value;update()});update()
  }
  $('#segment').onchange=e=>{l=+e.target.value;draw()};
- $('#clearAll').onclick=()=>{rows.forEach(r=>r.fill(0));draw()};
+ $('#clearAll').onclick=()=>{if(!confirm('Стереть оценки стеноза, описание, заключение и признаки миелопатии?'))return;resetReport();rows.forEach(r=>r.fill(0));draw()};
  $('#clearLevel').onclick=()=>{rows[l].fill(0);draw()};
  $('#compare').onchange=()=>{
   const i=+$('#compare').value;
@@ -334,9 +343,80 @@ function nine(key){
  selector.onchange=()=>open(+selector.value);if(cord)connectGuide(i=>{open(i);selector.scrollIntoView({block:'center'})});open(index)
 }
 
+const postCases=[
+ ['Диск или рубец',[12],'AX T1 до и в раннюю фазу после контраста на одном уровне. Сопоставь с AX T2 и положением корешка.','L5–S1 слева. На c центр дискового материала не усиливается, окружающие грануляции накапливают контраст.','Фрагмент чаще имеет неусиливающийся центр и тонкий ободок. Фиброз обычно усиливается диффузно. На отсроченных сериях контраст может проникнуть в диск. В ранние сроки отёк и грануляции имитируют грыжу. Без динамики и анамнеза ремиссии не разделяй остаточный материал и рецидив категорично.','В левом рецессусе L5–S1 на фоне усиливающейся ткани определяется фрагмент с неусиливающимся центром, прилежащий к S1.'],
+ ['Коллекция и ликворея',[4,5],'На SAG и AX T2 проследи сообщение с дуральным мешком, глубину относительно фасции и компрессию.','После декомпрессии L4–L5 видна эпидуральная и паравертебральная жидкость. На d–e признаки внутричерепной гипотензии.','Ликворный сигнал и сообщение поддерживают псевдоменингоцеле. Серома может иметь такой же сигнал. При сохраняющемся подозрении и неясном источнике обсуди КТ-миелографию. Гематома меняет сигнал со сроком, ищи неоднородность и масс-эффект. Укажи три размера и границы.','Задняя коллекция распространяется через дефект дуги к дуральному мешку. Убедительного сообщения на доступных сериях не видно.'],
+ ['Абсцесс и спондилодисцит',[5,6,4],'AX T1 FS после контраста и SAG STIR. Ищи многокамерность, распространение в канал и динамику пластинок.','После ламинэктомии L4 слева дорсальные эпидуральные полости с периферическим усилением сдавливают мешок.','Тонкий ободок возможен у стерильной коллекции. Толстая неровная стенка, нарастающая деструкция и паравертебральный компонент подозрительны на инфекцию. Сопоставь с динамикой СРБ. DWI у металла может быть недостоверной.','Многокамерная дорсальная эпидуральная коллекция с периферическим усилением и деформацией дурального мешка подозрительна на абсцесс.'],
+ ['Декомпрессия и смежный сегмент',[14,11,13],'Сверь объём резекции дуги и фасетки на AX T2. Отдельно оцени канал, оба рецессуса, отверстия и соседние диски.','После фиксации L2–L5 на c–d появилась экструзия L1–L2 по сравнению с a–b.','При сохраняющемся стенозе уточни субстрат. Костный компонент лучше виден на КТ. При периферическом расположении корешков исключи оттеснение кистой до вывода об арахноидите.','После фиксации L2–L5 в вышележащем сегменте L1–L2 появилась экструзия диска.'],
+ ['Винты, кейдж и костный блок',[10,2,3,7,8,9],'Сначала оцени доступность канала и отверстий. Для хода винтов, целостности конструкции и костных мостиков используй тонкосрезовую КТ.','На b и d нет костного блока, сохраняется повышенный сигнал на STIR и T2.','Разделяй миграцию и проседание кейджа, перелом стержня и признаки расшатывания. Укажи направление смещения и отношение к нервам и сосудам. Отёк без учёта срока и КТ не доказывает псевдоартроз.','Оценка медиального контура ножки справа ограничена артефактами. Для уточнения положения винта целесообразна КТ.'],
+ ['Металл · протокол 1,5 Т',[1],'При подтверждённых условиях МР-безопасности импланта начни с T1/T2 FSE и STIR. Проверь видимость корешка в двух плоскостях.','Сопоставь исходные артефакты на 3 Т и оптимизированное исследование на 1,5 Т. Менялись и параметры сканирования.','Увеличь полосу приёма, уменьши воксель и толщину среза с учётом потери сигнал/шум. Попробуй сменить направление частотного кодирования. Избегай GRE у металла. Для оценки усиления сопоставь T1 до и после, при срыве жироподавления используй одинаковые T1 без него. MAVRIC SL — только при наличии опции.','Из-за артефактов от конструкции правое отверстие L5–S1 достоверно не оценено.']
+];
+function postop(){
+ let n=read('postTopic',0);
+ main.innerHTML=pick('postTopic','После операции · что проверить',postCases.map(x=>x[0]),n)+'<div id="postBody"></div>';
+ function draw(){
+  save('postTopic',n);
+  const [title,ids,lead,caption,reason,example]=postCases[n];
+  const notes=['','Артефакты металла','КТ · винты L1','КТ · положение кейджа и винта S1','Ликворная коллекция','Эпидуральный абсцесс','Изменения L4–L5 в динамике','КТ · перелом стержня','Рентгенография и КТ · смещение кейджа','КТ · проседание кейджа','Псевдоартроз','Костное сужение левого рецессуса','Диск и грануляции','Периферическое расположение корешков','Смежный уровень'];
+  let j=read('postImage'+n,0);
+  $('#postBody').innerHTML='<p>'+lead+'</p><nav>'+goSpine('report','Описание по уровням')+goSpine(['root','tail','infection','stenosis','trauma','lum'][n],'Смежная тема')+'</nav><strong>При новом дефиците и компрессии немедленно сообщи клиницисту.</strong>'+pick('opImage','Оригиналы · нажми для увеличения',ids.map(id=>notes[id]),j)+'<img id="opPhoto"><p id="opNote"></p><small id="opCredit"></small><nav><button id="usual">Без осложнения</button><button id="comp">Осложнение</button></nav><div id="opMap"></div>'+panel(title,reason)+fold('Пример формулировки',example)+copyBox('Операция и срок __. Сравнение __. Уровень и сторона __. Декомпрессия __. Конструкция и ограничения __. Эпидуральные ткани __. Корешки __. Коллекции __. Смежные сегменты __. Заключение __.')+fold('Источник и ограничения','Malhotra и соавт. Imaging of lumbar spinal surgery complications, 2015. DOI 10.1007/s13244-015-0435-8. Обзор осложнений операций поясничного отдела. Схемы условны. При интерпретации учитывай протокол операции, срок и предыдущее исследование.');
+  function photo(){
+   const id=ids[j],img=$('#opPhoto');save('postImage'+n,j);
+   img.src='spine6/op'+id+'.jpg';img.alt=notes[id];img.dataset.zoom='opZoom'+id;
+   $('#opNote').textContent=j?notes[id]:caption;
+   $('#opCredit').textContent='Malhotra и соавт. 2015 · CC BY 4.0 · рис. '+id
+  }
+  $('#opImage').onchange=e=>{j=+e.target.value;photo()};photo();
+  function map(on){
+   $('#usual').setAttribute('aria-pressed',!on);$('#comp').setAttribute('aria-pressed',on);
+   const overlays=['<ellipse cx="176" cy="68" rx="26" ry="13" fill="#192c3a" stroke="#fc9a72" stroke-width="5"/>','<path d="M140 98V160" stroke="#8fdafa" stroke-width="9"/><ellipse cx="140" cy="149" rx="47" ry="20" fill="#8fdafa"/>','<ellipse cx="139" cy="114" rx="45" ry="16" stroke="#ff966f" stroke-width="6" fill="#522e37"/>','<path d="M65 70L112 78L115 110L77 121Z" fill="#ff956e"/>','<path d="M56 154L121 23" stroke="#ff956e" stroke-width="12"/>','<ellipse cx="82" cy="93" rx="66" ry="83" fill="#090d18" opacity=".85"/>'];
+   $('#opMap').innerHTML='<svg viewBox="0 0 280 180" width="270"><rect x="68" y="6" width="144" height="53" rx="21" fill="#537388"/><path d="M72 48L42 116L86 142M208 48L238 116L194 142" stroke="#537388" stroke-width="19" fill="none"/><ellipse cx="140" cy="89" rx="45" ry="32" fill="#83d8c8"/><path d="M109 82L78 62M171 82L202 62" stroke="#ffd88a" stroke-width="7"/>'+(n>=4&&(!on||n===5)?'<path d="M56 154L88 23" stroke="#bbc9dd" stroke-width="12"/>':'')+(on?overlays[n]:'')+'</svg><small>AX · спереди сверху. Бирюзовый — мешок, жёлтый — корешки. '+(on?['Центр фрагмента без усиления, по краю усиление.','Сообщение с задней коллекцией.','Дорсальная полость с толстой стенкой.','Сужение правого рецессуса.','Медиальное отклонение винта.','Выпадение сигнала у металла.'][n]:'Ориентиры после задней декомпрессии.')+' Условная схема, сторона может отличаться от снимка.</small>'
+  }
+  $('#usual').onclick=()=>map(false);$('#comp').onclick=()=>map(true);map(true);wire()
+ }
+ $('#postTopic').onchange=e=>{n=+e.target.value;draw()};draw()
+}
+const reportLevels=['L1–L2','L2–L3','L3–L4','L4–L5','L5–S1'];
+function resetReport(){
+ for(const k of ['postReport','stenosis','fields'])sessionStorage.removeItem('spine6.'+k)
+}
+function report(){
+ const fresh=()=>({history:'',limits:'',other:'',rows:reportLevels.map(()=>['',''])});
+ let doc=read('postReport',fresh()),l=read('stenosis',[3])[0];
+ main.innerHTML='<nav>'+goSpine('postop','После операции')+goSpine('stenosis','Оценки стеноза')+goSpine('root','Корешки')+'</nav><small>Поясничный отдел · черновик сохраняется в этой вкладке. Не вводи персональные данные. Перед следующим пациентом очисти исследование.</small><button id="restart">Новое исследование</button><label>Операция, срок, сравнение<textarea id="history10" rows="2"></textarea></label><label>Методика, нумерация и ограничения<textarea id="limits10" rows="2"></textarea></label>'+pick('level10','Уровень',reportLevels,l)+'<p id="grade10"></p><label>Диск, декомпрессия, корешки и мягкие ткани<textarea id="detail10" rows="3"></textarea></label><label>В заключение · только значимое<textarea id="key10" rows="2"></textarea></label><button id="erase">Очистить уровень</button><p><label>Общие изменения и смежные сегменты<textarea id="other10" rows="2"></textarea></label></p><h2>Описание и краткое заключение</h2><small>Выбранные оценки из раздела стеноза включаются автоматически. Проверь сторону и уровень.</small><textarea id="result10" rows="10" readonly></textarea><button id="copy">Копировать</button>';
+ function output(){
+  save('postReport',doc);
+  const grades=read('stenosis',[0,[]])[1],lines=[],summary=[];
+  reportLevels.forEach((level,i)=>{
+   const grade=gradeText(grades[i]||[],i),[detail,key]=doc.rows[i].map(x=>x.trim());
+   if(i===l)$('#grade10').textContent=grade||'Оценки стеноза не выбраны';
+   if(detail||grade)lines.push(level+'. '+[grade,detail].filter(Boolean).join(' '));
+   if(key)summary.push(level+' — '+key)
+  });
+  const result=$('#result10');
+  result.value=[doc.history.trim(),doc.limits.trim(),...lines,doc.other.trim(),summary.length?'Заключение\n'+summary.join('\n'):''].filter(Boolean).join('\n');
+  $('#copy').disabled=!result.value;$('#copy').textContent='Копировать'
+ }
+ function sync(){
+  for(const [id,obj,k] of [['history10',doc,'history'],['limits10',doc,'limits'],['other10',doc,'other'],['detail10',doc.rows[l],0],['key10',doc.rows[l],1]]){
+   const el=$('#'+id);el.value=obj[k];el.oninput=()=>{obj[k]=el.value;output()}
+  }
+  output()
+ }
+ $('#level10').onchange=e=>{l=+e.target.value;sync()};
+ $('#erase').onclick=()=>{
+  if(!confirm('Стереть текст и оценки стеноза '+reportLevels[l]+'?'))return;
+  const grades=read('stenosis',null);if(grades){grades[1][l].fill(0);save('stenosis',grades)}
+  doc.rows[l]=['',''];sync()
+ };
+ $('#restart').onclick=()=>{if(confirm('Очистить описание, заключение, оценки стеноза и признаки миелопатии?')){resetReport();report()}};
+ sync();wire('#result10')
+}
+
 function render(){
- serial++;const k=location.hash.slice(1);topic.value=['infection','cord','tail','stenosis','neck','chest','marrow','trauma','tumor','cerv','thor','lum','count','cases'].includes(k)?k:'root';
+ serial++;const k=location.hash.slice(1);topic.value=['postop','report','infection','cord','tail','stenosis','neck','chest','marrow','trauma','tumor','cerv','thor','lum','count','cases'].includes(k)?k:'root';
  switch(topic.value){
+ case 'postop':postop();break;case 'report':report();break;
  case 'infection':case 'cord':case 'tail':nine(k);break;
  case 'stenosis':stenosis();break;
  case 'neck':upperDisease(true);break;
