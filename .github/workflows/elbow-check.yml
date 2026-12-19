@@ -15,7 +15,7 @@ jobs:
           python3 - <<'PY'
           from PIL import Image
           import io,urllib.request
-          for name,url in {"ucl14":"https://media.springernature.com/lw685/springer-static/image/art%3A10.1186%2Fs13244-019-0725-7/MediaObjects/13244_2019_725_Fig14_HTML.png","med20":"https://media.springernature.com/lw685/springer-static/image/art%3A10.1186%2Fs13244-019-0725-7/MediaObjects/13244_2019_725_Fig20_HTML.png","fold2":"https://journals.plos.org/plosone/article/figure/image?size=large&id=10.1371/journal.pone.0174320.g002","valg6":"https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs12178-021-09702-x/MediaObjects/12178_2021_9702_Fig6_HTML.jpg"}.items():
+          for name,url in {"ain7":"https://media.springernature.com/lw685/springer-static/image/art%3A10.1186%2Fs13244-025-01901-1/MediaObjects/13244_2025_1901_Fig7_HTML.png","rad18":"https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs00264-025-06436-0/MediaObjects/264_2025_6436_Fig18_HTML.png"}.items():
             for u in dict.fromkeys([url,url.replace('lw685','full'),url.replace('.jpg','.png'),url.replace('.png','.jpg'),url.replace('size=large','size=medium')]):
               try:
                 raw=urllib.request.urlopen(u,timeout=12).read(12000000)
