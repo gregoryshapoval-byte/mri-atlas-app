@@ -1,11 +1,11 @@
-import {elbowTarget} from './elbow-atlas.js';
+import {elbowTarget,landmarkURL} from './elbow-atlas.js';
 import {diagnostic} from './diagnostic-pairs.js';
 import {deck} from './visual-links.js';
 import {review as foldCase, revealReview} from './clinical-review.js';
 import {modules, figures as existingFigures} from './elbow240-data.js';
-import {lateralCases, mountElbowGallery} from './elbow-lateral.js';
+import {lateralCases, mountElbowGallery, galleryCredit} from './elbow-lateral.js';
 import {medialCases} from './elbow-medial.js';
-import {anteriorCases, posteriorCases} from './elbow-tendons.js';
+import {anteriorCases, posteriorCases, muscleDiagram, normalDiagrams, tendonReview, tendonNotes, tendonPair} from './elbow-tendons.js';
 
 import {traumaCases, traumaSources} from './elbow-trauma.js';
 import {traumaFigures} from './elbow-trauma-diagrams.js';
@@ -13,6 +13,7 @@ import {neuropathyCases, synovialCases, nervesSynoviumSources} from './elbow-ner
 import {nervesSynoviumFigures} from './elbow-nerves-synovium-diagrams.js';
 
 const scanHints = {
+  brachialis:'Норма. Проследите плечевую мышцу под бицепсом до локтевой кости.',
   "normal": "Коронально найдите общее сухожилие разгибателей и проследите лежащие глубже латеральные связки.",
   "lateral": "У латерального надмыщелка ищите утолщение и неоднородный сигнал общего сухожилия разгибателей.",
   "lateral-partial": "На двух плоскостях подтвердите жидкостную щель и найдите мостик сохранных волокон.",
@@ -48,9 +49,9 @@ const scanHints = {
   "tenosynovial-giant-cell-tumor": "При узловом утолщении синовии ищите участки низкого сигнала и оцените их на серии градиентного эха.",
 };
 
-const newPatterns = {...traumaCases, ...neuropathyCases, ...synovialCases};
+const newPatterns = {...traumaCases, ...neuropathyCases, ...synovialCases,brachialis:anteriorCases.brachialis};
 const comparisons = {...lateralCases, ...medialCases, ...anteriorCases, ...posteriorCases, ...newPatterns};
-const figures = {...existingFigures, ...traumaFigures, ...nervesSynoviumFigures};
+const figures = {...existingFigures,...normalDiagrams, ...traumaFigures, ...nervesSynoviumFigures,brachialis:muscleDiagram};
 
 const m=modules[document.body.dataset.clinical],app=document.querySelector('#app');
 // The published search index also uses numeric pattern positions.
@@ -102,7 +103,39 @@ const photosJump = jump('Снимки', gallery);
 jump('Схема', figure);
 const reportJump = jump('Описание', notes);
 const signsJump = jump('Признаки', description);
+const pairBox=h('div');
 const relatedJump = jump('Сравнить', related);
+const openRelated=relatedJump.onclick;
+notes.addEventListener('click',event=>{
+ if(event.target.closest('a[href^="elbow-mri.html"]')){
+  try{sessionStorage.setItem('elbowReturn',JSON.stringify({id:caseSelect.value,y:window.scrollY,details:true}))}catch{}
+ }
+});
+relatedJump.onclick=()=>{
+ if(!pairBox.isConnected)return openRelated();
+ if(pairBox.hidden&&!pairBox.children.length) tendonPair(pairBox,caseSelect.value,comparisons,galleryCredit);
+ pairBox.hidden=!pairBox.hidden;
+ relatedJump.setAttribute('aria-expanded',String(!pairBox.hidden));
+ if(pairBox.hidden)return;
+ pairBox.tabIndex=-1;pairBox.focus({preventScroll:true});pairBox.scrollIntoView({block:'start'});
+};
+const tendonStyle=h('style');
+tendonStyle.textContent=`
+ .tendonTools[hidden]{display:none!important}
+.tendonTools{margin:8px 0;min-width:0;overflow-wrap:anywhere;scroll-margin-top:54px}
+.tendonTools :is(a,button,select,summary){display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;margin:3px 4px 3px 0;padding:10px;min-height:44px;background:#193847;border:1px solid #47707d;color:#b1f1ea;border-radius:10px;font:600 14px/1.35 system-ui;white-space:normal}
+.tendonTools button:disabled{opacity:.5}
+.tendonTools :is(textarea,select){width:100%;display:block}
+.tendonTools textarea{box-sizing:border-box;font:16px/1.35 system-ui;background:#102633;color:#e8f4ff;padding:10px;border-radius:10px}
+.tendonAB{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:start}
+.tendonAB figure{margin:0;min-width:0;font-size:13px}
+.tendonAB .elbow-lateral-photo{width:100%;padding:0;margin:6px 0}
+.tendonAB img{width:100%;height:clamp(135px,32vw,300px);object-fit:contain;background:#000}
+.tendonAB strong{display:block;min-height:4em}
+.tendonTools small{display:block;color:#b9d1db}
+@media(max-width:335px){.tendonAB{grid-template-columns:1fr}}
+`;
+document.head.append(tendonStyle);
 const anatomyLink = h('a', 'Срез нормы ↗');
 jumps.append(anatomyLink);
 anatomyLink.addEventListener('click',()=>{
@@ -147,22 +180,33 @@ function diagramButton(id) {
 
 function choose(pattern) {
   const comparison = comparisons[pattern.figure];
-  const other=comparisons[pairedCases[pattern.figure]?.[0]||({normal:'lateral','medial-normal':'medial'})[pattern.figure]];
+  const review=tendonReview[pattern.figure];
+  const other=comparisons[review?.[2]||pairedCases[pattern.figure]?.[0]||({normal:'lateral','medial-normal':'medial'})[pattern.figure]];
   const ref=other?.frames?.[0];
-  diagnostic(article,{caseId:pattern.figure,sign:comparison?.sign||pattern.title,peerSign:other?.sign,title:other?.title,frame:ref&&{src:ref[0],label:ref[1]},axis:scanHints[pattern.figure],limit:comparison?.visibility});
+  diagnostic(article,{caseId:pattern.figure,sign:review?.[1]||comparison?.sign||pattern.label,peerSign:tendonReview[review?.[2]]?.[1]||other?.sign,title:other?.title,frame:ref&&{src:ref[0],label:ref[1]},axis:scanHints[pattern.figure],limit:comparison?.visibility});
   const links = comparison?.links ?? (pairedCases[pattern.figure] ?? []).map(id =>
     ['elbow-clinical.html?pattern240=' + id, comparisons[id].title + ' →']);
   article.classList.toggle('has-lateral', Boolean(comparison));
   scanHintText.textContent = ' · ' + scanHints[pattern.figure];
+  relatedJump.removeAttribute("aria-expanded");pairBox.remove();pairBox.replaceChildren();pairBox.hidden=true;
   renderElbowCase(comparison, scanHint);
+  if(review){
+    scanHintText.textContent=' · '+review[0]+' '+review[1];
+    gallery.prepend(pairBox);
+    relatedJump.setAttribute('aria-expanded','false');
+  }
   if (!comparison) gallery.after(scanHint);
   const heading = comparison ? '<h3>Двухмерная схема</h3>' : '';
-  const diagramIds = comparison?.diagramIds ?? [pattern.figure];
+  const diagramIds = [...(comparison?.diagramIds ?? [pattern.figure])];
+  if(review&&pattern.figure!=='brachialis'){
+    const id=pattern.figure;
+    diagramIds.unshift(id.startsWith('biceps')?'biceps-normal':id.startsWith('medial')?'medial-normal':id.startsWith('lateral')?'normal':'triceps-normal');
+  }
   figure.innerHTML = heading + diagramIds.map(diagramButton).join('');
   if(diagramIds.length>1){
     const panels=[...figure.querySelectorAll('.figurebtn')];
     const group=h('div');figure.append(group);group.append(...panels);
-    const names={'lateral-partial':'Частичный разрыв',lcl:'Связки','ucl-attachments':'Прикрепления','ucl-partial':'Частичный разрыв'};
+    const names={...(review?{[pattern.figure]:'Патология',normal:'Норма','medial-normal':'Норма','biceps-normal':'Норма','triceps-normal':'Норма'}:{}),'lateral-partial':'Частичный разрыв',lcl:'Связки','ucl-attachments':'Прикрепления','ucl-partial':'Частичный разрыв'};
     deck(group,panels,diagramIds.map((id,i)=>names[id]||'Вариант '+(i+1)),Math.max(0,diagramIds.indexOf(pattern.figure)));
   }
   notes.hidden = !comparison;
@@ -172,9 +216,11 @@ function choose(pattern) {
   photosJump.hidden = !comparison;
   reportJump.hidden = !comparison;
   signsJump.hidden = Boolean(comparison);
-  relatedJump.hidden = related.hidden;
+  relatedJump.hidden = related.hidden&&!review;
+  relatedJump.textContent=review?'Сравнить А/Б':'Сравнить';
   if (comparison) {
-    notes.append(h('h3', 'Вариант заключения'), h('p', comparison.report),
+    if(review)tendonNotes(notes,pattern.figure,comparison,landmarkURL);
+    else notes.append(h('h3', 'Вариант заключения'), h('p', comparison.report),
       h('h3', 'На рутинной 1,5 Т'), h('p', comparison.visibility));
     for (const [url, label] of links) {
       const link = h('a', label);
@@ -267,6 +313,7 @@ if(params.has('returnElbow')){
   const snapshot=JSON.parse(sessionStorage.getItem('elbowReturn'));
   sessionStorage.removeItem('elbowReturn');
   if(snapshot?.id===caseSelect.value&&Number.isFinite(snapshot.y)){
+   if(snapshot.details)revealReview(notes);
    window.addEventListener('load',()=>requestAnimationFrame(()=>window.scrollTo(0,snapshot.y)),{once:true});
   }
  }catch{}
@@ -283,7 +330,7 @@ panels[3].append(h('p','Заготовки требуют заполнения, 
 m.templates.forEach(([title,text])=>{const c=h('article',undefined,'card');c.append(h('h2',title),h('div',text,'example'));const b=h('button','Копировать','copy');b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch{}if(!ok){const a=h('textarea',undefined,'fallback');a.value=text;c.append(a);a.focus();a.select();try{ok=document.execCommand('copy')}catch{}if(ok)a.remove();else a.setAttribute('aria-label','Текст для ручного копирования')}document.querySelector('#copyStatus').textContent=ok?'Скопировано. Заполните и проверьте текст.':'Выделите текст и скопируйте вручную.'};c.append(b);panels[3].append(c)});
 const status=h('p','','status');status.id='copyStatus';status.setAttribute('role','status');panels[3].append(status);const checks=h('article',undefined,'card');checks.append(h('h2','Перед завершением'));m.checklist.forEach(t=>{const l=h('label',undefined,'check'),input=h('input');input.type='checkbox';l.append(input,document.createTextNode(t));checks.append(l)});panels[3].append(checks);
 panels[4].append(h('h2','Анатомия и связанные разделы'),h('p','Реальный МР-атлас и дополнительные справочники доступны по ссылкам.'));m.models.forEach(([title,url])=>{const a=h('a',title+' →','modelLink');a.href=url;panels[4].append(a)});
-panels[5].append(h('h2','Источники и границы'),h('p','Содержание клинического раздела локтя обновлено 02.12.2026. Независимая врачебная валидация не выполнена. Основной профиль — нативные структуры; послеоперационные изменения требуют соответствующего отдельного алгоритма. Исторические классификации и технические рекомендации датированы ниже.'));m.sources.forEach(s=>{const a=h('a',s.name+' ↗','sourceLink');a.href=s.url;a.target='_blank';a.rel='noopener';panels[5].append(a)});for (const [label, url] of [...traumaSources, ...nervesSynoviumSources]) {
+panels[5].append(h('h2','Источники и границы'),h('p','Сухожилия, мышцы и сумки обновлены 19.12.2026. Независимая врачебная валидация не выполнена. Основной профиль — нативные структуры; послеоперационные изменения требуют соответствующего отдельного алгоритма. Исторические классификации и технические рекомендации датированы ниже.'));m.sources.forEach(s=>{const a=h('a',s.name+' ↗','sourceLink');a.href=s.url;a.target='_blank';a.rel='noopener';panels[5].append(a)});for (const [label, url] of [...traumaSources, ...nervesSynoviumSources]) {
   const link = h('a', label + ' ↗', 'sourceLink');
   link.href = url;
   link.target = '_blank';
