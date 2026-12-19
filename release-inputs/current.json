@@ -1948,6 +1948,7 @@
     "wrist-clinical-menu.js",
     "wrist-atlas-return.js",
     "elbow-lateral.css",
+    "elbow-atlas.js",
     "elbow-lateral.js",
     "elbow-medial.js",
     "elbow-nerves-synovium.js",
