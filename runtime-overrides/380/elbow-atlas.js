@@ -11,6 +11,10 @@ const fields={
 };
 // Source frame numbers, never array offsets. The three views are independent.
 const frames={"2165": [25, 74, 112], "2168": [32, 70, 114], "2170": [20, 80, 118], "9375": [42, 81, null], "9269": [20, 91, 119],"1098":[31,82,110],"1099":[31,83,118],"1100":[22,86,120],"1104":[27,89,126],"1107":[38,83,112],"1112":[48,81,114],"1127":[37,88,123],"1128":[36,82,121],"1420":[29,85,117],"1424":[31,84,116],"1626":[32,85,127],"1627":[34,84,106],"1628":[38,83,112],"2200":[45,81,111],"2387":[24,96,122],"2390":[49,79,114],"7334":[40,75,117],"7343":[29,89,126],"8255":[35,84,107],"8256":[33,83,125],"9310":[48,81,115],"9311":[22,93,120],"9371":[43,81,107],"146201":[35,83,125],"146204":[37,87,107],"932001":[47,81,115],"932002":[49,81,115]};
+export function nerveField5(f,p){
+ if(f.width!==640||f.height!==670)return;
+ return fields[p.structure+':'+f.sourceFrame]?.map(([x,y])=>[p.x+x,p.y+y]);
+}
 const landmarks=[
  [2165,'Бицепс · дистальная часть мышцы',0],
  [2168,'≈ Апоневроз бицепса',0],
@@ -52,7 +56,7 @@ export function elbowTarget(key){
  const [structure,title,plane]=item;
  return {structure,title,series:(642+plane)+'-contraste_dpfs',frame:frames[structure][plane]};
 }
-const colors={9310:'#69e6e2',932001:'#77c8ff',932002:'#ffbf73',1626:'#ffac88',146201:'#ffac88',1627:'#c5a1ff',146204:'#ff95c0',1628:'#94e77a',7343:'#ffdf77',7334:'#ffdf77',9371:'#ffdf77'};
+const colors={9310:'#69e6e2',932001:'#77c8ff',932002:'#ffbf73',1626:'#ffac88',146201:'#ffac88',1627:'#c5a1ff',146204:'#ff95c0',1628:'#94e77a',7343:'#ffcf69',7334:'#57e1d0',9371:'#ff9e85'};
 export function landmarkURL(id,key){
  const item=find(id);if(!item)return;
  const plane=item[2];

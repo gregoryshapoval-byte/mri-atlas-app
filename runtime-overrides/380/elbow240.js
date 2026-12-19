@@ -1,4 +1,4 @@
-import {elbowTarget,landmarkURL} from './elbow-atlas.js';
+import {elbowTarget,landmarkURL,nerveField5} from './elbow-atlas.js';
 import {diagnostic} from './diagnostic-pairs.js';
 import {deck} from './visual-links.js';
 import {review as foldCase, revealReview} from './clinical-review.js';
@@ -234,6 +234,150 @@ function mechanismPanel(id){
  box.append(h('p','Обзоры · МРТ локтя (2020, PMC7509698) · сложная нестабильность (2016, PMC5367531) · Эссекс–Лопрести (2006, PMC2686054).','foot'));
  gallery.prepend(box);
 }
+// Stage 5. Geometry is schematic. MRI coordinates come only from the active source frame.
+const routes5={
+ u:['Локтевой','#ffcf69',7343,29,'cubital-tunnel',
+ 'Позади медиального надмыщелка → под удерживателем кубитального канала → между головками локтевого сгибателя кисти.',
+ 'В борозде найдите нерв между надмыщелком и локтевым отростком. Дистальнее следите за ним под апоневрозом сгибателя. Проверьте добавочную мышцу и остеофиты. Подвывих в сгибании лучше оценивать динамическим УЗИ.',
+ 'Кисть вне поля. Сохранные мышцы предплечья не исключают поражение в канале.'],
+ m:['Срединный','#57e1d0',7334,40,'pronator-syndrome',
+ 'Медиальнее плечевой артерии → под апоневрозом бицепса → между головками круглого пронатора → под дугой поверхностного сгибателя пальцев.',
+ 'Начните у сосудистого пучка в локтевой ямке. Ищите переход от утолщения к уплощению. Ветви к круглому пронатору часто отходят выше входа в мышцу.',
+ 'Дуга сгибателя может лежать за нижней границей серии. В примере показан мышечный отёк, точка компрессии не доказана.'],
+ a:['Передний межкостный','#bca4ff',7334,40,'pronator-syndrome',
+ 'Ветвь срединного → глубокий слой между длинным сгибателем большого пальца и глубоким сгибателем пальцев → передняя поверхность межкостной мембраны → квадратный пронатор.',
+ 'От ствола проследите направление к мембране. Проверьте добавочную головку длинного сгибателя большого пальца. При изолированном двигательном паттерне возможна фасцикулярная невропатия срединного нерва выше локтя.',
+ 'Квадратный пронатор обычно вне поля. Пример срединного нерва ниже не доказывает компрессию этой ветви.'],
+ r:['Лучевой','#73c3ff',9371,43,'posterior-interosseous',
+ 'Между плечевой и плечелучевой мышцами → перед латеральным надмыщелком → поверхностная чувствительная и глубокая двигательная ветви.',
+ 'От головки лучевой кости идите проксимально к развилке. Поверхностную ветвь ищите под плечелучевой мышцей. Глубокая уходит к супинатору.',
+ 'Спиральная борозда плеча вне поля. В клиническом примере показана глубокая ветвь.'],
+ p:['Задний межкостный','#ff9e85',9371,43,'posterior-interosseous',
+ 'Глубокая ветвь лучевого → под аркадой Фрозе → между слоями супинатора вокруг шейки лучевой кости → задний межкостный нерв в разгибательном ложе.',
+ 'Проверьте лучевой канал от плечелучевого сустава до выхода из супинатора. Ищите сосудистую петлю, край короткого лучевого разгибателя кисти, объёмное образование и изменение калибра под проксимальным краем поверхностного слоя супинатора.',
+ 'Дистальные разгибатели могут не войти в поле. Боль в лучевом канале сама по себе не доказывает двигательную невропатию.']
+};
+const muscle5=[
+ ['Локтевой сгибатель кисти','u','Проверьте кубитальный канал и уровень выше моторной ветви. Сравните с глубоким сгибателем IV–V пальцев.'],
+ ['Глубокий сгибатель IV–V пальцев','u','Проверьте локтевой нерв до мышечных ветвей. Иннервация IV пальца вариабельна.'],
+ ['Круглый пронатор','m','Проверьте срединный нерв выше ветви к пронатору, в том числе под апоневрозом бицепса. Исключите растяжение мышцы.'],
+ ['Лучевой сгибатель кисти / поверхностный сгибатель пальцев','m','Проверьте ствол срединного нерва в локтевой ямке и между головками пронатора. Изолированная передняя межкостная невропатия их не объясняет.'],
+ ...['Длинный сгибатель большого пальца','Глубокий сгибатель II–III пальцев','Квадратный пронатор'].map(n=>[n,'a','Сравните три мышцы переднего межкостного нерва и сохранность круглого пронатора. Для III пальца возможна смешанная иннервация. Проверьте также проксимальный отдел срединного нерва.']),
+ ['Плечелучевая / длинный лучевой разгибатель кисти','r','При одновременном поражении разгибателей пальцев ищите уровень выше деления лучевого нерва. Оцените трицепс при доступности.'],
+ ['Супинатор','p','Проверьте глубокую ветвь до входа и в супинаторе. Изолированная дистальная компрессия после выхода менее вероятна.'],
+ ...['Разгибатель пальцев','Локтевой разгибатель кисти','Длинный разгибатель большого пальца'].map(n=>[n,'p','Сопоставьте с супинатором и плечелучевой мышцей. При их сохранности проверьте выход из супинатора и дистальные ветви.'])
+];
+let source5;
+async function load5(){
+ const [data,labels,{annotationSlice},{addJointAnatomy}]=await Promise.all([
+ ...['data','labels'].map(async suffix=>(await fetch('elbow-mri-'+suffix+'.json')).json()),
+ import('./anatomy-regions-layer.js'),import('./joint-anatomy.js')]);
+ await addJointAnatomy('elbow-mri',labels);labels.seriesIndex=data.series;
+ const series=data.series.find(s=>s.id==='642-contraste_dpfs');
+ return series.frames.map(f=>({f,pts:annotationSlice(labels,series,f)?.points||[]})).sort((a,b)=>a.f.sourceFrame-b.f.sourceFrame);
+}
+function nerve5(id){
+ const start={'cubital-tunnel':'u','anconeus-epitrochlearis':'u','posterior-interosseous':'p','pronator-syndrome':'m','elbow-denervation':'p'}[id];
+ if(!start)return;
+ const box=h('section'),nerve=h('select'),muscle=h('select'),tip=h('p'),path=h('p'),layout=h('div'),map=h('div'),view=h('div'),caption=h('div'),row=h('div'),more=h('details'),why=h('p'),limit=h('p'),full=h('a'),peer=h('a'),photo=h('canvas'),status=h('div');
+ box.style.cssText='min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;padding:10px;background:#102233;color:#e3edf6;border-radius:14px;margin-bottom:14px;font-size:14px;line-height:1.45';
+ for(const [sel,name] of [[nerve,'Ход нерва'],[muscle,'По изменённой мышце']]){
+  sel.setAttribute('aria-label',name);sel.style.cssText='box-sizing:border-box;min-width:0;max-width:100%;width:100%;min-height:42px;background:#20384a;color:white;border:1px solid #547085;border-radius:9px;margin:3px 0;font:inherit';
+ }
+ for(const [k,v] of Object.entries(routes5))nerve.add(new Option(v[0],k));
+ muscle.add(new Option('По изменённой мышце…',''));
+ muscle5.forEach(([n],i)=>muscle.add(new Option(n,i)));
+ layout.style.cssText='display:grid;grid-template-columns:30% 1fr;gap:6px;align-items:center';
+ view.style.minWidth='0';photo.style.cssText='width:100%;height:auto;display:block;background:#03090f;border-radius:8px';photo.setAttribute('aria-label','Норма · аксиальная PD FS');
+ view.append(photo,status);layout.append(map,view);caption.setAttribute('role','status');
+ row.style.cssText='display:flex;gap:4px;flex-wrap:wrap;margin:7px 0';
+ function control(name,fn){const b=h('button',name);b.type='button';b.style.cssText='min-height:40px;padding:5px 9px;border-radius:8px;background:#26455c;color:white;border:1px solid #48657b;font-size:13px';b.onclick=fn;row.append(b);return b}
+ let key=start,series=[],index=0,token=0,show=true,zoom=false,marked=[];
+ const prev=control('‹ Срез',()=>paint(index-1)),next=control('Срез ›',()=>paint(index+1)),mark=control('Метка',()=>{show=!show;paint(index)}),scale=control('×2',()=>{zoom=!zoom;paint(index)}),back=control('‹ Метка',()=>paint(marked.filter(i=>i<index).pop())),forward=control('Метка ›',()=>paint(marked.find(i=>i>index)));
+ const ax=h('div','Норма · аксиальная PD FS · от плеча к предплечью');ax.style.cssText='font-size:12px;color:#b9cddd;margin:6px 0';
+ more.append(h('summary','Где искать компрессию и что вне поля'),why,limit,h('p','PD FS и T2 FS — отёк мышц, T1 — объём и жировое замещение. Изолированный высокий сигнал нерва неспецифичен. Сопоставьте калибр, фасцикулы, мышечный паттерн и данные ЭНМГ.'));
+ for(const a of [full,peer])a.style.cssText='display:block;color:#9be0ff;padding:8px 0';
+ box.append(h('strong','Проследить нерв'),nerve,muscle,tip,path,ax,layout,caption,row,full,more,peer,h('strong','Пример ниже · '+comparisons[id].button+' ↓'));
+ gallery.prepend(box);
+ function point(pts){
+  const named={a:/передн.*межкостн.*нерв|anterior interosseous nerve/i,r:/^(?:лучевой нерв|radial nerve)$/i,p:/задн.*межкостн.*нерв|posterior interosseous nerve/i}[key];
+  return (named&&pts.find(p=>named.test(p.name)))||pts.find(p=>p.structure===routes5[key][2]);
+ }
+ function diagram(level){
+  const lines={u:'M103 10 Q101 55 113 88 Q118 104 101 127 L94 226',m:'M74 10 Q69 61 74 99 L63 143 L61 226',a:'M67 128 Q49 142 51 174 L54 226',r:'M12 10 Q14 53 24 95 L13 141 L11 226',p:'M24 95 Q8 109 23 137 Q43 154 33 177 L30 226'};
+  map.innerHTML='<svg viewBox="0 0 128 240" style="width:100%;display:block" role="img" aria-label="Правый локоть спереди. Слева лучевая кость, справа локтевая. Пунктиром показан ход сзади."><g stroke="#466077" stroke-width="19" fill="none" stroke-linecap="round"><path d="M58 14V81 M29 83H99 M84 97L82 225 M35 119L30 225 M24 112H44"/></g><g fill="#cfe2ef" font-size="12"><text x="23" y="71">Лат.</text><text x="76" y="71">Мед.</text><text x="19" y="239">Луч.</text><text x="73" y="239">Локт.</text></g><g stroke="#c7dded" stroke-width="1" opacity=".55"><path d="M1 83H127 M1 112H127 M1 151H127"/></g>'+
+  Object.entries(lines).map(([k,d])=>'<path d="'+d+'" stroke="'+routes5[k][1]+'" fill="none" stroke-width="'+(k===key?5:3)+'" opacity="'+(key===k||key==='a'&&k==='m'||key==='p'&&k==='r'?1:.27)+'" '+(k==='u'||k==='p'?'stroke-dasharray="6 3"':'')+'/>').join('')+
+  '<rect x="1" width="126" y="'+(level-6)+'" height="12" rx="4" fill="'+routes5[key][1]+'" fill-opacity=".21" stroke="'+routes5[key][1]+'"/></svg>';
+ }
+ function paint(i){
+  if(!series[i])return;
+  index=i;const t=++token,{f,pts}=series[i],p=point(pts),n=f.sourceFrame,c=routes5[key][1];
+  const parent=p&&(key==='a'&&p.structure===7334||key==='r'&&p.structure===9371);
+  const title=!p?'Нет метки нерва на этом срезе':parent?'Ориентир · '+(key==='a'?'ствол срединного нерва':'глубокая ветвь лучевого нерва'):p.structure===9371?'Глубокая ветвь лучевого нерва':p.name||routes5[key][0];
+  const level=n<26?'выше надмыщелков':n<=32?'область надмыщелков':n<=40?'сустав и головка лучевой кости':'проксимальное предплечье';
+  caption.textContent='№ '+n+' · ≈ '+level+' · '+title+(p&&show?' · пунктиром область поиска, не контур нерва':'');
+  caption.style.color=parent||!p?'#ffd69b':c;
+  diagram(Math.max(10,Math.min(222,83+(n-29)*3.5)));
+  prev.disabled=i===0;next.disabled=i===series.length-1;back.disabled=!marked.some(j=>j<i);forward.disabled=!marked.some(j=>j>i);
+  mark.disabled=!p;mark.textContent=show?'Без метки':'С меткой';scale.textContent=zoom?'×1':'×2';
+  for(const b of row.children)b.style.opacity=b.disabled ? .4 : 1;
+  photo.width=f.width;photo.height=f.height;status.textContent='Загрузка…';
+  const im=new Image();
+  im.onerror=()=>{if(t===token)status.textContent='Кадр недоступен. Откройте полный атлас.'};
+  im.onload=()=>{
+   if(token!==t)return;
+   status.textContent='';
+   const ctx=photo.getContext('2d'),w=f.width,h=f.height,z=zoom?2:1;
+   ctx.scale(z,z);ctx.translate(-Math.min(w-w/z,Math.max(0,(p?.x??w/2)-w/(2*z))),-Math.min(h-h/z,Math.max(0,(p?.y??h/2)-h/(2*z))));
+   const [x,y,x1,y1]=f.crop||[0,0,im.naturalWidth,im.naturalHeight];
+   ctx.drawImage(im,x,y,x1-x,y1-y,0,0,w,h);
+   if(p&&show){
+    ctx.strokeStyle=parent?'#ffd69b':c;ctx.fillStyle=ctx.strokeStyle+'26';ctx.lineWidth=3/z;ctx.setLineDash([6/z,4/z]);
+    ctx.beginPath();
+    const field=nerveField5(f,p);
+    if(field){field.forEach(([x,y],j)=>ctx[j?'lineTo':'moveTo'](x,y));ctx.closePath()}
+    else ctx.ellipse(p.x,p.y,21,17,0,0,2*Math.PI);
+    ctx.fill();ctx.stroke();
+   }
+  };
+  im.src=f.src;
+ }
+ function choose5(k,comment=''){
+  key=k;nerve.value=k;const [name,color,structure,anchor,example,course,check,out]=routes5[k];
+  path.textContent=course;path.style.cssText='margin:5px 0;border-left:4px solid '+color+';padding-left:8px';
+  tip.hidden=!comment;tip.textContent=comment;why.textContent=check;limit.textContent=out;
+  full.href=landmarkURL(structure,id);full.textContent='Открыть опорный срез в атласе нормы ↗';
+  full.onclick=()=>sessionStorage.setItem('elbowReturn',JSON.stringify({id,y:window.scrollY}));
+  peer.hidden=id===example;peer.style.display=peer.hidden?'none':'block';peer.textContent='Связанный пример · '+comparisons[example].button;peer.href='elbow-clinical.html?pattern240='+example;
+  diagram(83+(anchor-29)*3.5);
+  marked=series.flatMap(({pts},j)=>point(pts)?[j]:[]);
+  let i=series.findIndex(({f})=>f.sourceFrame===anchor);
+  if(['a','r'].includes(k))i=marked.find(j=>point(series[j].pts).structure!==structure)??i;
+  paint(i<0?marked[0]??0:i);
+ }
+ nerve.onchange=()=>{muscle.value='';choose5(nerve.value)};
+ muscle.onchange=()=>{const m=muscle5[muscle.value];if(m)choose5(m[1],m[2]);else choose5(key)};
+ map.style.cursor='pointer';
+ map.onclick=e=>{
+  const r=map.querySelector('svg').getBoundingClientRect();
+  const n=Math.round(29+((e.clientY-r.top)*240/r.height-83)/3.5);
+  if(series.length)paint(series.reduce((best,x,j)=>Math.abs(x.f.sourceFrame-n)<Math.abs(series[best].f.sourceFrame-n)?j:best,0));
+ };
+ map.title='Схема спереди. Полоса показывает примерный уровень, пунктир — ход сзади.';
+ layout.after(h('small','Коснитесь уровня на схеме спереди. Полоса ≈ уровень среза, пунктир — задний ход. Ориентация МРТ исходная.'));
+ const levels=h('div');levels.style.cssText='display:flex;flex-wrap:wrap;gap:4px;margin:6px 0';
+ for(const [n,label] of [[29,'Надмыщелки'],[38,'Головка лучевой'],[45,'Супинатор']]){
+  const b=h('button',label);b.type='button';b.style.cssText='font-size:12px;padding:8px;color:#d4edff;background:#18384d;border:1px solid #406074;border-radius:8px';
+  b.onclick=()=>paint(series.findIndex(x=>x.f.sourceFrame===n));levels.append(b);
+ }
+ row.after(levels);levels.hidden=true;levels.style.display='none';
+ row.hidden=true;row.style.display='none';status.textContent='Загрузка нормы…';choose5(key);
+ (source5??=load5()).then(data=>{
+  if(!data.length)throw Error();
+  series=data;levels.hidden=false;levels.style.display='flex';row.hidden=false;row.style.display='flex';choose5(key,tip.textContent);
+ }).catch(()=>{source5=null;status.textContent='Серия недоступна. Используйте ссылку на атлас нормы.';photo.hidden=true});
+}
+
 function choose(pattern) {
   const comparison = comparisons[pattern.figure];
   const review=tendonReview[pattern.figure];
@@ -246,7 +390,7 @@ function choose(pattern) {
   scanHintText.textContent = ' · ' + scanHints[pattern.figure];
   relatedJump.removeAttribute("aria-expanded");pairBox.remove();pairBox.replaceChildren();pairBox.hidden=true;
   renderElbowCase(comparison, scanHint);
-  if(comparison)mechanismPanel(pattern.figure);
+  if(comparison){mechanismPanel(pattern.figure);nerve5(pattern.figure)}
   if(review&&pattern.figure!=='brachialis'){
     scanHintText.textContent=' · '+review[0]+' '+review[1];
     gallery.prepend(pairBox);
@@ -387,7 +531,7 @@ panels[3].append(h('p','Заготовки требуют заполнения, 
 m.templates.forEach(([title,text])=>{const c=h('article',undefined,'card');c.append(h('h2',title),h('div',text,'example'));const b=h('button','Копировать','copy');b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch{}if(!ok){const a=h('textarea',undefined,'fallback');a.value=text;c.append(a);a.focus();a.select();try{ok=document.execCommand('copy')}catch{}if(ok)a.remove();else a.setAttribute('aria-label','Текст для ручного копирования')}document.querySelector('#copyStatus').textContent=ok?'Скопировано. Заполните и проверьте текст.':'Выделите текст и скопируйте вручную.'};c.append(b);panels[3].append(c)});
 const status=h('p','','status');status.id='copyStatus';status.setAttribute('role','status');panels[3].append(status);const checks=h('article',undefined,'card');checks.append(h('h2','Перед завершением'));m.checklist.forEach(t=>{const l=h('label',undefined,'check'),input=h('input');input.type='checkbox';l.append(input,document.createTextNode(t));checks.append(l)});panels[3].append(checks);
 panels[4].append(h('h2','Анатомия и связанные разделы'),h('p','Реальный МР-атлас и дополнительные справочники доступны по ссылкам.'));m.models.forEach(([title,url])=>{const a=h('a',title+' →','modelLink');a.href=url;panels[4].append(a)});
-panels[5].append(h('h2','Источники и границы'),h('p','Сухожилия, мышцы и сумки обновлены 19.12.2026. Независимая врачебная валидация не выполнена. Основной профиль — нативные структуры; послеоперационные изменения требуют соответствующего отдельного алгоритма. Исторические классификации и технические рекомендации датированы ниже.'));m.sources.forEach(s=>{const a=h('a',s.name+' ↗','sourceLink');a.href=s.url;a.target='_blank';a.rel='noopener';panels[5].append(a)});for (const [label, url] of [...traumaSources, ...nervesSynoviumSources]) {
+panels[5].append(h('h2','Источники и границы'),h('p','Сухожилия, мышцы и сумки обновлены 19.12.2026. Независимая врачебная валидация не выполнена. Основной профиль — нативные структуры; послеоперационные изменения требуют соответствующего отдельного алгоритма. Исторические классификации и технические рекомендации датированы ниже.'));m.sources.forEach(s=>{const a=h('a',s.name+' ↗','sourceLink');a.href=s.url;a.target='_blank';a.rel='noopener';panels[5].append(a)});for (const [label, url] of [...traumaSources, ...nervesSynoviumSources, ['МРТ компрессионных невропатий кисти и локтя · обзор 2025','https://pubmed.ncbi.nlm.nih.gov/40610163/'],['Передний межкостный синдром · фасцикулярные сужения выше локтя','https://pubmed.ncbi.nlm.nih.gov/31773766/']]) {
   const link = h('a', label + ' ↗', 'sourceLink');
   link.href = url;
   link.target = '_blank';
