@@ -193,7 +193,7 @@ for(const id of Object.keys(views)){
  const comparisonKey=topicFor(id);
  if(quiz)entry(card.querySelector('.case-answer summary'),comparisonKey);
  else if(comparisonKey)entry(nav,comparisonKey);
- if(!quiz&&c)diagnostic(card,{...fromGallery(comparisonFrames.breast[c.peer],c.diff,c.trap),caseId:id,sign:c.sign,peerSign:cases[c.peer]?.sign});
+ if(!quiz&&c)diagnostic(card,{noPair:c.page==='staging',...fromGallery(comparisonFrames.breast[c.peer],c.diff,c.trap),caseId:id,sign:c.sign,peerSign:cases[c.peer]?.sign});
  const tools=grid.nextElementSibling;
  if(quiz){
   const scheme=byId(id+'-scheme');
@@ -206,7 +206,7 @@ for(const id of Object.keys(views)){
  }
  if(!quiz){
   const peer=cases[c.peer],compare=el('div','','bCompare');
-  compare.append(link((c.page==='staging'?'По теме · ':'Сравнить · ')+peer.title,peer.url),el('small','Другой пример · '+peer.sign));
+  compare.append(link((c.page==='staging'?'По теме · ':'С чем перепутать? · ')+peer.title,peer.url),el('small','Другой пример · '+peer.sign));
   if(id==='adenosis'||id==='fibroadenoma'||id==='invasive-mass'){
    const training=id==='adenosis'?link('Как читать цветовую карту','breast-station.html#map'):link('Сопоставить ДВИ и ИКД',id==='fibroadenoma'?'breast-station.html?example=2#dwi':'breast-station.html#dwi');
    training.style.gridColumn='1/-1';compare.append(training);
