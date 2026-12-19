@@ -2,6 +2,15 @@ import {installNavigatorMode,guidancePanel} from './navigator-common.js';
 import {modules,sources} from './clinical255-data.js';import {openReport251} from './report251.js';
 const key=document.body.dataset.clinicalModule,m=modules[key],h=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
 if(m){const root=document.getElementById('clinicalApp');root.replaceChildren();document.title=m.title+' · MRIAtlas';root.append(h('h1',m.title),h('p',m.lead,'lead'),h('p',m.intro,'note'));const links=h('nav',null,'neckRelated');links.setAttribute('aria-label','Связанные модули');for(const [url,title]of m.related){const a=h('a',title);a.href=url;links.append(a);}root.append(links);
+const cases21={"soft-tissue-tumors":[["Липома и АЛО · рука","focus21.html?topic=arm"],["Липома и АЛО · бедро","focus21.html?topic=leg"],["Травма бедра","focus21.html?topic=thigh"]]}[key];
+if(cases21){
+ const line=h('nav',null,'neckRelated');line.setAttribute('aria-label','Сравнение на МРТ');
+ for(const [name,url] of cases21){
+  const a=h('a','МРТ · '+name);a.href=url;a.style.cssText='display:flex;align-items:center;min-height:44px;color:#93e5d4';
+  line.append(a);
+ }
+ root.insertBefore(line,links);
+}
 const names=[['features','Признаки'],['navigator','Навигатор'],['location','Локализация и границы'],['differences','Дифряд'],['scanning','Протокол'],['report','Описание'],['sources','Источники']],nav=h('nav',null,'tabs'),tabs=[],panels={};nav.setAttribute('role','tablist');nav.setAttribute('aria-label','Разделы модуля');root.append(nav);function activate(id,focus=false){for(const b of tabs){const on=b.dataset.neckTab===id;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;panels[b.dataset.neckTab].hidden=!on;if(on&&focus)b.focus();}}
 for(const [id,label]of names){const b=h('button',label),p=h('section');b.type='button';b.id='neck-tab-'+id;b.dataset.neckTab=id;b.setAttribute('role','tab');b.setAttribute('aria-controls','neck-'+id);p.id='neck-'+id;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',b.id);b.onclick=()=>activate(id);b.onkeydown=e=>{const i=tabs.indexOf(b);let n;if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();activate(tabs[n].dataset.neckTab,true);};nav.append(b);root.append(p);tabs.push(b);panels[id]=p;}
 function card(title,body,trap){const c=h('article',null,'card');c.append(h('h2',title),h('p',body));if(trap)c.append(h('p',trap,'trap'));return c;}

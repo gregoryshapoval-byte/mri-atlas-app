@@ -38,7 +38,7 @@ function style(){
  `;document.head.append(s);
 }
 function viewer(box,frames,area){
- const normalOnly=area==='face-neck',positions=[];
+ const positions=[];
  let current=-1;
  const buttons=node('div','','row419'),view=node('div','','viewport419'),film=node('div','','film419');
  const title=node('strong'),caption=node('small'),tools=node('div','','row419'),link=node('a','Открыть в атласе');
@@ -51,6 +51,7 @@ function viewer(box,frames,area){
   [...buttons.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
   title.textContent=f.title;
   caption.textContent=f.caption||'Учебный кадр';
+  link.textContent=f.url?.startsWith('focus21.html')?'Снимок, схема и источник':'Открыть в атласе';
   link.hidden=!f.url;if(f.url)link.href=f.url;else link.removeAttribute('href');
   box.dataset.zoom=pos.zoom;
   const img=node('img');img.alt=f.title;img.draggable=false;
@@ -87,7 +88,7 @@ function viewer(box,frames,area){
   img.src=f.file;
  }
  frames.forEach((f,i)=>buttons.append(action(f.tab,()=>show(i))));
- if(normalOnly)box.append(node('small','Здесь доступны только анатомические ориентиры.'));
+
  show(0);
  return ()=>{if(current>=0)show(current)};
 }

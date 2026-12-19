@@ -7,6 +7,19 @@ if(g){
  const checks=h('ul');for(const text of g.audit)checks.append(h('li',text));root.append(checks);
  g.comparisons.forEach((c,i)=>{
   const card=h('article',null,'compareCard256');card.id='compare256-'+i;card.append(h('h2',c.title));
+  if(key==='soft-tissue-tumors'&&i===0){
+   const limb=new URLSearchParams(location.search).get('from');
+   const choices=[['arm','Предплечье и плечо'],['leg','Ягодичная область и бедро']];
+   if(limb==='lower-limb'||!limb)choices.reverse();
+   const nav=h('nav');nav.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px';
+   for(const [id,title] of choices){
+    const link=h('a','МРТ · '+title);
+    link.href='focus21.html?topic='+id;
+    link.style.cssText='display:flex;min-height:44px;align-items:center;border-radius:10px;padding:8px;background:#153e4c;color:#b9f4ed';
+    nav.append(link);
+   }
+   card.append(nav);
+  }
   const wrap=h('div',null,'compareScroll256'),table=h('table'),thead=h('thead'),head=h('tr');
   table.append(h('caption',c.left+' / '+c.right));for(const title of ['Признак',c.left,c.right]){const th=h('th',title);th.scope='col';head.append(th);}thead.append(head);table.append(thead);
   const tbody=h('tbody');for(const row of c.rows){const tr=h('tr');row.forEach((text,j)=>{const td=h(j===0?'th':'td',text);if(j===0)td.scope='row';else td.dataset.label=j===1?c.left:c.right;tr.append(td);});tbody.append(tr);}table.append(tbody);wrap.append(table);card.append(wrap,h('p',c.trap,'compareTrap256'));root.append(card);
