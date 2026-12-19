@@ -1,3 +1,4 @@
+import {elbowTarget} from './elbow-atlas.js';
 import {diagnostic} from './diagnostic-pairs.js';
 import {deck} from './visual-links.js';
 import {review as foldCase, revealReview} from './clinical-review.js';
@@ -104,6 +105,9 @@ const signsJump = jump('Признаки', description);
 const relatedJump = jump('Сравнить', related);
 const anatomyLink = h('a', 'Срез нормы ↗');
 jumps.append(anatomyLink);
+anatomyLink.addEventListener('click',()=>{
+ try{sessionStorage.setItem('elbowReturn',JSON.stringify({id:caseSelect.value,y:window.scrollY}))}catch{}
+});
 article.append(title, jumps, gallery, figure, description, notes, related, backToChooser);
 const clinicalSummary = h('details', undefined, 'elbow-summary');
 clinicalSummary.append(h('summary', 'Диагностические ориентиры'), h('p', m.notice, 'note'));
@@ -113,14 +117,6 @@ clinicalSummary.append(summarySlot);
 panels[0].append(article, clinicalSummary);
 
 const renderElbowCase = mountElbowGallery(gallery);
-const controlSlices = {
-  'elbow-lateral': ['643-contraste_dpfs', 84, 'латерального отдела'],
-  'elbow-medial': ['643-contraste_dpfs', 83, 'медиального отдела'],
-  'elbow-posterior': ['644-contraste_dpfs', 116, 'прикрепления трицепса'],
-  'elbow-anterior': ['642-contraste_dpfs', 48, 'прикрепления бицепса'],
-  'cubital-tunnel': ['642-contraste_dpfs', 34, 'локтевого нерва'],
-  'anconeus-epitrochlearis': ['642-contraste_dpfs', 34, 'локтевого нерва'],
-};
 const pairedCases = {
   lateral: ['lateral-partial'],
   'lateral-partial': ['lateral', 'lcl'],
@@ -132,16 +128,18 @@ const pairedCases = {
 
 function updateAnatomyLink(pattern, comparison) {
   const id = pattern.figure;
-  const slice = controlSlices[id] ?? controlSlices[patternGroups.get(id)];
-  anatomyLink.hidden = !slice;
-  if (!slice) return;
-  const [series, frame, landmark] = slice;
+  const target=elbowTarget(id);
+  anatomyLink.hidden=!target;
+  if(!target)return;
+  const {series,frame,structure,title:landmark}=target;
   const url = new URL(comparison?.anatomy ?? 'elbow-mri.html', location.href);
   url.searchParams.set('series', series);
   url.searchParams.set('frame', String(frame));
   url.searchParams.set('elbowCase', id);
+  url.searchParams.set('structure', structure);
+  anatomyLink.title=landmark;
   anatomyLink.href = url.href;
-  anatomyLink.setAttribute('aria-label', comparison?.anatomyLabel ?? 'Открыть серию нормы на уровне ' + landmark);
+  anatomyLink.setAttribute('aria-label', 'Норма · ' + landmark);
 }
 function diagramButton(id) {
   return `<button type="button" class="figurebtn" data-figure="${id}" aria-label="Увеличить схему">${figures[id]}</button>`;
@@ -264,6 +262,16 @@ const groupLink = location.hash.slice(1);
 const initialGroup = patternGroups.get(requested?.figure) ??
   (groupCases.has(groupLink) ? groupLink : groups[0][0]);
 showGroup(initialGroup, requested);
+if(params.has('returnElbow')){
+ try{
+  const snapshot=JSON.parse(sessionStorage.getItem('elbowReturn'));
+  sessionStorage.removeItem('elbowReturn');
+  if(snapshot?.id===caseSelect.value&&Number.isFinite(snapshot.y)){
+   window.addEventListener('load',()=>requestAnimationFrame(()=>window.scrollTo(0,snapshot.y)),{once:true});
+  }
+ }catch{}
+ const clean=new URL(location.href);clean.searchParams.delete('returnElbow');history.replaceState(history.state,'',clean);
+}
 
 const terms = h('details', undefined, 'elbow-terms');
 terms.append(h('summary','Сокращения и обозначения'), h('p',
