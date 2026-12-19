@@ -115,13 +115,13 @@ function present(t,resolve,image){
  const {pick,summary,bar,brief,panel,links}=ui;
  const list=pairs[kind].split('|').map(x=>x.split(' ')).find(x=>x.includes(t.id));
  const peer=list&&resolve(list[(list.indexOf(t.id)+1)%list.length]);
- const axis=t.axis||axes[kind]||('Сопоставьте с темой «'+peer.title+'».');
+ const axis=t.axis||axes[kind]||(peer?'Сопоставьте с темой «'+peer.title+'».':'Проверьте анатомические ориентиры.');
  const row=entries.find(x=>x.page===page&&x.topic===peer?.id);
  // Some differential topics reuse exactly the same published panel.
  const own=entries.find(x=>x.page===page&&x.topic===t.id)?.frames||[];
  const unique=row?.frames.filter(f=>!f.normal&&!own.some(o=>o.src===f.src&&String(o.crop)===String(f.crop)))||[];
- const ref=unique[0]||row?.frames.find(f=>f.normal);
- diagnostic(document,{caseId:t.id,sign:t.sign,peerSign:ref?.normal?'Анатомический ориентир нормы':peer?.sign,title:ref?.normal?'Анатомический ориентир · норма':peer?.title,
+ const ref=own.find(f=>f.normal)||row?.frames.find(f=>f.normal)||unique[0];
+ diagnostic(document,{caseId:t.id,noPair:t.referenceOnly,currentNormal:/(^|-)normal(-|$)/.test(t.id),sign:t.sign,peerSign:ref?.normal?'Анатомический ориентир нормы':peer?.sign,title:ref?.normal?'Анатомический ориентир · норма':peer?.title,
   frame:ref,axis,limit:t.limit||t.trap});
  const context=t.tfcc?'Укажите локализацию дефекта, его глубину и состояние обоих локтевых прикреплений.':axis;
  summary.textContent=t.title;pick.open=false;bar.dataset.case=t.id;panel.hidden=true;brief.hidden=false;brief.replaceChildren();
@@ -137,6 +137,7 @@ function present(t,resolve,image){
   if(i===1){
    panel.append(el('b',t.title),el('p',t.sign),el('p',t.trap));
    if(t.limit)panel.append(el('p',t.limit));
+   if(peer){
    const a=el('a','Открыть · '+peer.title);a.href=page+'#'+peer.id;
    a.addEventListener('click',()=>{
     if($('#group'))history.replaceState({...history.state,wristGroup:$('#group').value},'',location.href);
@@ -157,6 +158,7 @@ function present(t,resolve,image){
      const open=el('a',f.caption);open.href=f.src;open.prepend(img);
      panel.append(el('p',f.method),open,el('small',f.credit))
     }
+   }
    }
   }else if(anatomy){
    panel.append(el('b',t.title),el('p',$(i===2?'#anatomy':'#limit').textContent));
@@ -183,7 +185,7 @@ function present(t,resolve,image){
  }
  bar.replaceChildren(...(anatomy?['Срез','Отличия','Анатомия','1,5 Т']:['Снимки','Отличия','Описание','Заключение']).map((name,i)=>button(name,()=>show(i))));
  bar.firstChild.setAttribute('aria-pressed','true');
- links.replaceChildren(button('Сопоставить · '+peer.title,()=>show(1)));
+ links.replaceChildren();if(peer&&!ref&&peer.sign)links.append(button('С чем перепутать?',()=>show(1)));
 }
 export function installAtlas(){
  const select=$('#topic'),group=$('#group'),main=$('main'),first=select.nextElementSibling;
