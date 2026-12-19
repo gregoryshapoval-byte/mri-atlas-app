@@ -49,9 +49,64 @@ const scanHints = {
   "tenosynovial-giant-cell-tumor": "При узловом утолщении синовии ищите участки низкого сигнала и оцените их на серии градиентного эха.",
 };
 
-const newPatterns = {...traumaCases, ...neuropathyCases, ...synovialCases,brachialis:anteriorCases.brachialis};
+const added6={},drawings6={};
+const extra6={
+ 'medial-apophysis':['Медиальный апофиз у метателя','Расширена ли зона роста или оторван фрагмент?','Сопоставьте ширину и контур зоны роста с отёком по обе стороны. При отрыве измерьте смещение и исключите ущемление фрагмента в суставе после вывиха. Проверьте сгибатели, медиальную связку и локтевой нерв.','Неоднородность оссификации без отёка и симптомов недостаточна для диагноза. Уточните скелетную зрелость и механизм.','Зона роста медиального надмыщелка ___, костномозговой отёк ___, отрыв и смещение ___, связка и сгибатели ___.','Расширение зоны роста с прилежащим отёком без смещения. При повторной вальгусной нагрузке картина согласуется с апофизитом медиального надмыщелка.','ucl-partial','Зона роста','M228 86L241 112L233 134'],
+ 'olecranon-stress':['Апофиз локтевого отростка','Открытая зона роста или стрессовое повреждение?','На сагиттальной T1 и PD FS проверьте расширение апофизарной щели, отёк по краям, линию перелома, смещение и прикрепление трицепса. После закрытия зоны роста ищите стрессовый перелом.','Сама по себе открытая зона роста не доказывает травму. При подозрении на несращение сопоставьте с рентгенограммами или КТ.','Апофиз локтевого отростка ___, щель ___, отёк ___, смещение ___, сухожилие трицепса ___.','Расширение апофизарной щели локтевого отростка с перифокальным костномозговым отёком. При соответствующей нагрузке вероятно стрессовое повреждение.','triceps-partial','Задний отдел','M193 135L235 143'],
+ 'elbow-plica':['Синовиальная складка','Есть ли конфликт в плечелучевом суставе?','На корональных и сагиттальных срезах ищите складку от заднелатеральной капсулы между головочкой плечевой кости и головкой лучевой. Проверьте прилежащий хрящ и локальную реакцию синовии.','Складка встречается в норме. Толщина сама по себе не устанавливает синдром. При щелчке сопоставьте с локализацией боли и динамическим УЗИ.','Складка ___, толщина ___ мм, распространение в суставную щель ___, хрящ ___.','Выраженная заднелатеральная синовиальная складка с локальной хондропатией. Клиническая значимость требует сопоставления с болезненным щелчком.','loose-body','Складка','M46 111Q39 144 114 143L47 157Z'],
+ 'elbow-oa':['Артроз и костный конфликт','Что ограничивает сгибание или разгибание?','При дефиците разгибания оцените верхушку локтевого отростка и его ямку, при дефиците сгибания — венечный отросток и венечную ямку. Раздельно опишите хрящ плечелучевого и плечелоктевого суставов, субхондральные изменения и тела.','Краевые остеофиты могут преобладать над потерей хряща. Статическое исследование не доказывает динамический блок.','Отдел ___, хрящ ___, остеофиты и их положение ___, субхондральная кость ___, свободные тела ___.','Остеоартроз локтевого сустава с остеофитами верхушки локтевого отростка и краёв его ямки. Возможен задний костный конфликт при разгибании.','loose-body','Остеофиты','M191 129L181 108L204 125 M230 126L248 108L242 135'],
+ 'elbow-marrow':['Костный мозг и объёмная находка','Отёк, замещение костного мозга или мягкотканное образование?','На T1 проверьте сохранность жирового сигнала, границы и кортикальный слой. На PD FS ищите линию перелома, мягкотканный компонент и связь с суставом. Для образования измерьте три размера, укажите компартмент, отношение к фасции, нервам и сосудам.','Отёк неспецифичен. При деструкции, мягкотканном компоненте или неполном охвате укажите ограничения и необходимость профильного дообследования. Не определяйте гистологию по сигналу.','Локализация ___, размеры ___ × ___ × ___ мм, T1 ___, PD FS ___, контур ___, кортикальный слой ___, мягкие ткани и сосудисто-нервный пучок ___.','Участок отёка костного мозга головочки плечевой кости без определяемой линии перелома или мягкотканного компонента. Изменения неспецифичны.','occult-fracture','Очаг в кости','M91 85Q122 72 133 102Q134 123 102 121Q77 113 91 85Z']
+};
+for(const [id,title,key,signs,trap,report,example,target] of [
+ ['ucl-full','Полный разрыв медиальной коллатеральной связки','Есть ли непрерывные волокна переднего пучка?','Укажите уровень дефекта. Подтвердите перерыв на смежных срезах, проверьте отрывной фрагмент, сгибатели и локтевой нерв.','Отёк у прикрепления без сквозного дефекта не доказывает полный разрыв.','Передний пучок медиальной коллатеральной связки ___, уровень ___, диастаз ___ мм, костный отрыв ___, сгибатели ___.','Полный проксимальный разрыв переднего пучка медиальной коллатеральной связки без костного отрыва.','ucl-partial'],
+ ['valgus','Вальгусная перегрузка','Есть ли сочетание медиального растяжения и заднемедиального конфликта?','Оцените передний пучок медиальной связки, хрящ плечелучевого сустава, заднемедиальный край локтевого отростка и его ямку.','МРТ в покое не определяет степень функциональной нестабильности.','Медиальная связка ___, хрящ ___, заднемедиальные остеофиты ___, отёк ___, свободные тела ___.','Заднемедиальные остеофиты локтевого отростка с прилежащим костномозговым отёком. При соответствующей клинике возможен конфликт при разгибании.','elbow-oa']
+])added6[id]={title,button:title,key,signs,trap,report,example,frames:[],visibility:trap,links:[['elbow-clinical.html?pattern240='+target,'Смежный пример →']]};
+const questions6={
+ 'capitellar-ocd':'Фокальный дефект или изменение всего ядра? Проверьте хрящ, жидкостный ободок, кисты, смещение и сохранность латеральной опоры. Один яркий ободок у ребёнка не доказывает нестабильность.',
+ 'panner-disease':'У ребёнка младшего возраста изменено всё ядро окостенения? Проверьте сохранность хряща. Фокальный отделяющийся фрагмент требует пересмотра в пользу остеохондрита.',
+ 'traumatic-cartilage':'Есть ли донорский дефект после травмы? Укажите площадь по двум размерам, глубину, состояние субхондральной пластинки и положение фрагмента.',
+ 'loose-body':'Тело отделено от синовии на соседних срезах? Уточните заворот, число и размер. Ищите донорский дефект. Подвижность по одному положению не оценивается.',
+ 'synovitis-arthritis':'Есть утолщение синовии или только выпот? При подозрении на инфекцию нужна срочная клиническая оценка и решение о пункции. МРТ не исключает септический артрит.',
+ 'synovial-chondromatosis':'Множественные сходные узлы или фрагменты на фоне артроза? Проверьте минерализацию по рентгенограммам или КТ, эрозии и распространение за капсулу.',
+ 'tenosynovial-giant-cell-tumor':'Есть узловая синовиальная пролиферация? Проверьте эффект магнитной восприимчивости на градиентном эхо, эрозии и выход за капсулу. Отсутствие выраженного эффекта не исключает опухоль.'
+};
+
+for(const [id,[title,key,signs,trap,report,example,target,label,d]] of Object.entries(extra6)){
+ scanHints[id]=key;
+ added6[id]={title,button:title,key,signs,trap,report,example,frames:[],visibility:trap,links:[['elbow-clinical.html?pattern240='+target,'Смежный пример →']]};
+ const sag=['elbow-oa','olecranon-stress'].includes(id);
+ drawings6[id]=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 244" role="img" aria-label="${title}"><rect width="320" height="244" rx="14" fill="#112639"/><g fill="#4a637b" stroke="#90b0ca" stroke-width="2">${sag?'<path d="M96 16H173L180 76Q159 92 178 112Q165 152 114 133Q71 120 96 76Z"/><path d="M102 143Q169 169 188 121L220 103Q250 136 212 174L186 208H127L153 174Z"/>':'<path d="M104 14H204L215 67Q280 89 251 130L225 133Q204 115 189 136H146Q130 120 116 134Q55 143 65 96L99 63Z"/><path d="M64 155Q100 163 134 154L121 176L119 209H82L83 178Z M147 149Q186 159 213 143L232 166L211 209H166Z"/>'}</g><path d="${d}" fill="#ffb05b" stroke="#ffb05b" stroke-width="6" stroke-linecap="round"/><g fill="#d2e8ff" font-size="12"><text x="12" y="24">${sag?'Спереди':'Лат.'}</text><text x="308" y="24" text-anchor="end">${sag?'Сзади':'Мед.'}</text></g><text x="160" y="232" text-anchor="middle" fill="#ffcb82" font-size="15">${label}</text></svg>`;
+}
+const related6={
+ 'capitellar-ocd':'panner-disease','panner-disease':'capitellar-ocd','loose-body':'elbow-plica','traumatic-cartilage':'elbow-oa','synovitis-arthritis':'elbow-oa','synovial-chondromatosis':'loose-body','tenosynovial-giant-cell-tumor':'synovitis-arthritis'
+};
+function report6(host,id,item){
+ const group=h('details'),draft=h('textarea'),template=item.report.includes('___')?item.report.replace(/\[[^\]]+\]/g,'___'):'Локализация ___, распространённость ___, состояние хряща ___, фрагменты ___, заключение ___.';
+ group.append(h('summary','Описание и заключение'),h('h4','Учебный пример'),h('p',item.example||examples6[id]||item.report),h('h4','Шаблон'),h('p',template));
+ draft.placeholder='Введите заключение без персональных данных';draft.setAttribute('aria-label','Редактируемое заключение');draft.rows=6;draft.autocomplete='off';draft.style.cssText='width:100%;box-sizing:border-box;font:inherit;padding:10px';
+ const msg=h('p','','foot');
+ function action(name,fn){const b=h('button',name);b.type='button';b.onclick=fn;group.append(b)}
+ action('Вставить шаблон',()=>{if(!draft.value.trim())draft.value=template;else msg.textContent='Поле уже заполнено. Очистите его перед вставкой.'});
+ group.append(draft,h('p','Дополнить по фактическим находкам'));
+ for(const label of ['Выпот','Состояние хряща','Свободные тела','Синовиальная оболочка'])action('+ '+label,()=>{draft.value+=(draft.value?'\n':'')+label+' — ';draft.focus()});
+ action('Копировать заключение',async()=>{
+ if(!draft.value.trim()||draft.value.includes('_')||/[\[\]]/.test(draft.value)||/—\s*$/m.test(draft.value)){msg.textContent='Заполните пропуски и проверьте формулировку.';return}
+ try{await navigator.clipboard.writeText(draft.value);msg.textContent='Скопировано'}catch{draft.focus();draft.select();msg.textContent='Текст выделен для ручного копирования.'}
+ });
+ group.append(msg,h('small','Черновик очищается при смене карточки.'));host.append(group);
+}
+const examples6={
+ 'capitellar-ocd':'Фокальное остеохондральное поражение головочки плечевой кости 8 × 6 мм. Хрящ прослеживается непрерывно, смещения фрагмента нет. Убедительных МР-признаков нестабильности не выявлено.',
+ 'traumatic-cartilage':'Полнослойный дефект хряща головочки плечевой кости 5 × 4 мм с субхондральным отёком. Отделившийся фрагмент не визуализируется.',
+ 'loose-body':'В заднем завороте определяется отдельное костно-хрящевое тело 6 мм. Очевидный донорский дефект не выявлен.',
+ 'synovitis-arthritis':'Выпот с диффузным утолщением синовиальной оболочки. Признаки синовита без убедительных эрозий.',
+ 'synovial-chondromatosis':'Множественные хрящевые узлы в переднем и заднем заворотах. Картина наиболее соответствует синовиальному хондроматозу.',
+ 'tenosynovial-giant-cell-tumor':'Узловое образование синовии заднего заворота с выраженным эффектом магнитной восприимчивости. Вероятна теносиновиальная гигантоклеточная опухоль.'
+};
+
+const newPatterns = {...traumaCases, ...neuropathyCases, ...synovialCases,brachialis:anteriorCases.brachialis,...added6};
 const comparisons = {...lateralCases, ...medialCases, ...anteriorCases, ...posteriorCases, ...newPatterns};
-const figures = {...existingFigures,...normalDiagrams, ...traumaFigures, ...nervesSynoviumFigures,brachialis:muscleDiagram};
+const figures = {...existingFigures,...normalDiagrams, ...traumaFigures, ...nervesSynoviumFigures,brachialis:muscleDiagram,...drawings6};
 
 const m=modules[document.body.dataset.clinical],app=document.querySelector('#app');
 // The published search index also uses numeric pattern positions.
@@ -214,7 +269,7 @@ const mechanisms4 = {
  ['occult-fracture','dislocation']]
 };
 function mechanismPanel(id){
- const first=({'ucl-partial':'medial','medial-normal':'medial','medial-partial':'medial',medial:'medial',normal:'lateral',lcl:'lateral','lateral-partial':'lateral',lateral:'lateral','posttraumatic-instability':'lateral',dislocation:'triad','anteromedial-coronoid':'varus','occult-fracture':'axial','traumatic-cartilage':'triad'})[id];
+ const first=({'ucl-full':'medial',valgus:'medial','ucl-partial':'medial','medial-normal':'medial','medial-partial':'medial',medial:'medial',normal:'lateral',lcl:'lateral','lateral-partial':'lateral',lateral:'lateral','posttraumatic-instability':'lateral',dislocation:'triad','anteromedial-coronoid':'varus','occult-fracture':'axial','traumatic-cartilage':'triad'})[id];
  if(!first)return;
  const box=h('details'),head=h('summary','Механизм травмы · '+mechanisms4[first][0]);
  head.style.cssText='padding:12px;cursor:pointer;color:#79ded0';
@@ -389,7 +444,12 @@ function choose(pattern) {
   article.classList.toggle('has-lateral', Boolean(comparison));
   scanHintText.textContent = ' · ' + scanHints[pattern.figure];
   relatedJump.removeAttribute("aria-expanded");pairBox.remove();pairBox.replaceChildren();pairBox.hidden=true;
-  renderElbowCase(comparison, scanHint);
+  const key6=pattern.figure,extra=added6[key6],question=questions6[key6];
+  renderElbowCase(extra?null:comparison, scanHint);
+  if(extra){
+    gallery.hidden=false;
+    gallery.append(h('strong',extra.key),h('p',extra.signs),h('small','Учебная схема. Отдельного клинического МР-примера нет. Срез нормы показывает ориентир отдела.'));
+  }else if(question)gallery.prepend(h('p',question,'scan-hint'));
   if(comparison){mechanismPanel(pattern.figure);nerve5(pattern.figure)}
   if(review&&pattern.figure!=='brachialis'){
     scanHintText.textContent=' · '+review[0]+' '+review[1];
@@ -414,13 +474,22 @@ function choose(pattern) {
   notes.replaceChildren();
   related.hidden = links.length === 0;
   related.replaceChildren();
-  photosJump.hidden = !comparison;
+  photosJump.hidden = !comparison||!!extra;
   reportJump.hidden = !comparison;
   signsJump.hidden = Boolean(comparison);
   relatedJump.hidden = pattern.figure==='brachialis'||(related.hidden&&!review);
   relatedJump.textContent=review?'Норма / Патология':'Связанные примеры';
   if (comparison) {
     if(review)tendonNotes(notes,pattern.figure,comparison,landmarkURL);
+    else if(extra||question){
+      report6(notes,key6,comparison);
+      notes.append(h('h3','GE Signa Voyager · 1,5 Тл'),h('p',comparison.visibility),h('p','Сопоставьте тонкие срезы PD FS в двух плоскостях с T1. Частичный объём ограничивает оценку мелких хрящевых дефектов и тел.'));
+      const peer=related6[key6];
+      if(peer){const link=h('a',comparisons[peer].title+' →');link.href='elbow-clinical.html?pattern240='+peer;notes.append(link)}
+      for(const [url,name] of [['bone-marrow.html?from=elbow','Костный мозг'],['bone-lesions.html?from=elbow','Очаговые изменения кости'],['elbow-arthritis.html','Артриты локтя']]){
+       const link=h('a',name+' →');link.style.display='block';link.href=url;notes.append(link);
+      }
+    }
     else notes.append(h('h3', 'Вариант заключения'), h('p', comparison.report),
       h('h3', 'На рутинной 1,5 Т'), h('p', comparison.visibility));
     for (const [url, label] of links) {
@@ -443,10 +512,10 @@ const groups = [
   ['elbow-medial', 'Медиальный отдел', Object.keys(medialCases)],
   ['elbow-posterior', 'Задний отдел', Object.keys(posteriorCases)],
   ['elbow-anterior', 'Передний отдел', Object.keys(anteriorCases)],
-  ['elbow-trauma', 'Травмы, кости и хрящ', Object.keys(traumaCases)],
+  ['elbow-trauma', 'Травмы, кости и хрящ', [...Object.keys(traumaCases),'medial-apophysis','olecranon-stress','elbow-oa','elbow-marrow']],
   ['elbow-neuropathy', 'Нервы и денервация', Object.keys(neuropathyCases)],
-  ['elbow-synovium', 'Синовия и артриты', Object.keys(synovialCases)],
-  ['elbow-other', 'Другие области и повреждения', patterns.filter(p => !Object.hasOwn(comparisons, p.figure)).map(p => p.figure)],
+  ['elbow-synovium', 'Синовия и артриты', [...Object.keys(synovialCases),'elbow-plica']],
+  ['elbow-other', 'Другие области и повреждения', ['ucl-full','valgus']],
 ];
 const chooser = h('div', undefined, 'elbow-chooser');
 const groupLabel = h('label', 'Раздел');
@@ -531,7 +600,7 @@ panels[3].append(h('p','Заготовки требуют заполнения, 
 m.templates.forEach(([title,text])=>{const c=h('article',undefined,'card');c.append(h('h2',title),h('div',text,'example'));const b=h('button','Копировать','copy');b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch{}if(!ok){const a=h('textarea',undefined,'fallback');a.value=text;c.append(a);a.focus();a.select();try{ok=document.execCommand('copy')}catch{}if(ok)a.remove();else a.setAttribute('aria-label','Текст для ручного копирования')}document.querySelector('#copyStatus').textContent=ok?'Скопировано. Заполните и проверьте текст.':'Выделите текст и скопируйте вручную.'};c.append(b);panels[3].append(c)});
 const status=h('p','','status');status.id='copyStatus';status.setAttribute('role','status');panels[3].append(status);const checks=h('article',undefined,'card');checks.append(h('h2','Перед завершением'));m.checklist.forEach(t=>{const l=h('label',undefined,'check'),input=h('input');input.type='checkbox';l.append(input,document.createTextNode(t));checks.append(l)});panels[3].append(checks);
 panels[4].append(h('h2','Анатомия и связанные разделы'),h('p','Реальный МР-атлас и дополнительные справочники доступны по ссылкам.'));m.models.forEach(([title,url])=>{const a=h('a',title+' →','modelLink');a.href=url;panels[4].append(a)});
-panels[5].append(h('h2','Источники и границы'),h('p','Сухожилия, мышцы и сумки обновлены 19.12.2026. Независимая врачебная валидация не выполнена. Основной профиль — нативные структуры; послеоперационные изменения требуют соответствующего отдельного алгоритма. Исторические классификации и технические рекомендации датированы ниже.'));m.sources.forEach(s=>{const a=h('a',s.name+' ↗','sourceLink');a.href=s.url;a.target='_blank';a.rel='noopener';panels[5].append(a)});for (const [label, url] of [...traumaSources, ...nervesSynoviumSources, ['МРТ компрессионных невропатий кисти и локтя · обзор 2025','https://pubmed.ncbi.nlm.nih.gov/40610163/'],['Передний межкостный синдром · фасцикулярные сужения выше локтя','https://pubmed.ncbi.nlm.nih.gov/31773766/']]) {
+panels[5].append(h('h2','Источники и границы'),h('p','Сухожилия, мышцы и сумки обновлены 19.12.2026. Независимая врачебная валидация не выполнена. Основной профиль — нативные структуры; послеоперационные изменения требуют соответствующего отдельного алгоритма. Исторические классификации и технические рекомендации датированы ниже.'));m.sources.forEach(s=>{const a=h('a',s.name+' ↗','sourceLink');a.href=s.url;a.target='_blank';a.rel='noopener';panels[5].append(a)});for (const [label, url] of [...traumaSources, ...nervesSynoviumSources, ['Синовиальная складка · обзор 2020','https://pmc.ncbi.nlm.nih.gov/articles/PMC7528666/'],['Локоть метателя · обзор 2021','https://pmc.ncbi.nlm.nih.gov/articles/PMC8137781/'],['Артроз локтя · обзор 2021','https://pmc.ncbi.nlm.nih.gov/articles/PMC8165431/'], ['МРТ компрессионных невропатий кисти и локтя · обзор 2025','https://pubmed.ncbi.nlm.nih.gov/40610163/'],['Передний межкостный синдром · фасцикулярные сужения выше локтя','https://pubmed.ncbi.nlm.nih.gov/31773766/']]) {
   const link = h('a', label + ' ↗', 'sourceLink');
   link.href = url;
   link.target = '_blank';
