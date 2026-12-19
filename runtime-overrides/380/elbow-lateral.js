@@ -62,7 +62,7 @@ export const lateralCases = {
   },
 };
 
-function galleryCredit(source) {
+export function galleryCredit(source) {
   if (!source.url) return source.label;
   const licenseLabel = source.licenseLabel ?? 'Лицензия с указанием авторства';
   const license = source.license ? `<a href="${source.license}">${licenseLabel}</a>` : licenseLabel;
