@@ -86,7 +86,7 @@ function styles(){
  .qSheet .qSizes button{flex:1}
  .qSheet button:disabled{opacity:.3;cursor:default}
  .qSheet .qBody>button{justify-content:flex-start;gap:10px;padding:9px;text-align:left}
- .qSheet .qBody>button.qCompareButton{display:grid;gap:2px;color:#a1eddd;border:1px solid #417973;background:#153b40;line-height:1.3}
+ .qSheet .qModes20{display:flex;flex-wrap:wrap;gap:5px}.qSheet .qModes20 button.qCompareButton{flex:1 1 124px;min-height:44px;min-width:0;padding:7px;white-space:normal;overflow-wrap:anywhere;display:grid;gap:2px;color:#a1eddd;border:1px solid #417973;background:#153b40;line-height:1.3}
  .qSheet .qCompareButton small{font-weight:400;color:#deeff5;margin:0}
  .qSheet .qCompare18{display:grid;gap:7px;min-width:0}
  .qSheet .qCompare18 .qRow{flex-wrap:wrap;gap:6px}
@@ -118,6 +118,43 @@ const findingQuestions={
  'female-pelvis':{cervix:'Где видны изменения?',myoma:'Как узел связан с полостью и серозой?',lining:'Где проходит граница с миометрием?',cyst:'Как выглядят содержимое и стенка?',solid:'Как выглядит солидный компонент?'}
 };
 
+// 2.0. Only these clinical sets have a defined visual question.
+// Per-image prompts use the order of the URLs below. No automatic neighbours.
+const distinctions20={
+ 'brain/swan':['Где распределены мелкие фокусы?','Проверьте корково-подкорковую локализацию.','Найдите смешанное ядро и ободок.'],
+ 'brain/white':['Оцените край полости и сигнал вокруг неё на FLAIR.','Проследите направление пространства вдоль сосуда.'],
+ 'brain/ring':['Сопоставьте капсулу и центр с DWI и ИКД.','Ищите узловой участок в стенке кольца.','Проверьте, где прерывается кольцо.'],
+ 'brain/vent':['Проверьте проходимость водопровода.','Сопоставьте борозды у свода и сильвиевы щели.','Сопоставьте ширину борозд и желудочков.'],
+ 'orbits/tear':['Оцените изменения окружающей клетчатки.','Сопоставьте форму железы и диффузию.','Проверьте контуры и смещение окружающих структур.'],
+ 'orbits/nerve':['Ищите усиление в самом нерве.','Проверьте усиление оболочек вокруг нерва.','Оцените протяжённость утолщения оболочек.'],
+ 'orbits/muscles':['Сопоставьте брюшко и сухожилие.','Проверьте прикрепление и соседнюю клетчатку.','Сравните обе орбиты, мышцы и слёзные железы.'],
+ 'orbits/mass':['Сопоставьте контур и характер заполнения контрастом.','Проследите связь узла с нервом.','Сопоставьте границы образования и диффузию.'],
+ 'wrist/tendon':['Оцените первый канал у шиловидного отростка.','Найдите перекрёст первого и второго каналов.','Найдите перекрёст второго и третьего каналов.'],
+ 'wrist/disc':['Локализуйте карман относительно диска.','Проверьте непрерывность центральной части.','Оцените истончение и соседний хрящ.'],
+ 'wrist/side':['Проследите периферическое прикрепление.','Проверьте глубокие волокна у ямки.','Проследите поверхностные волокна к шиловидному отростку.'],
+ 'wrist/synovia':['Уточните, что заполняет заворот.','Проверьте усиление утолщённой синовии.'],
+ 'shoulder/ac':['Оцените дистальный конец ключицы.','Ищите краевые остеофиты и сужение щели.','Проверьте выпот и распространение изменений за капсулу.'],
+ 'shoulder/nerve':['Проверьте подостную мышцу.','Оцените обе мышцы над и под остью лопатки.'],
+ 'shoulder/cuff':['Проследите волокна до прикрепления.','С какой поверхности начинается дефект?','Соединяет ли дефект обе поверхности?'],
+ 'shoulder/labrum':['Оцените направление и гладкость щели.','Проследите передневерхнюю губу и среднюю связку.','Проверьте ход линии относительно якоря бицепса.'],
+ 'shoulder/tendon':['Сохранён ли ход сухожилия?','Найдите непрерывные волокна рядом с дефектом.','Проверьте положение культи.'],
+ 'knee/cyst':['Найдите шейку между сухожилием и медиальной головкой икроножной мышцы.','Проследите сообщение с полостью сустава.'],
+ 'knee/cross':['Проследите сохранные волокна ПКС.','Найдите уровень полного перерыва.','Проверьте ход волокон внутри утолщённой связки.'],
+ 'knee/line':['Оцените линию и сигнал между ней и суставной поверхностью.','Измерьте субхондральную зону низкого сигнала на Т2.','Оцените географический контур очага.'],
+ 'foot/achilles':['Найдите непрерывные волокна.','Проследите концы сухожилия и измерьте диастаз.'],
+ 'foot/cartilage':['Проверьте субхондральную пластинку.','Проследите линию под хрящом.','Оцените границу и положение фрагмента.'],
+ 'breast/nme':['Оцените сегментарность распределения.','Проследите усиление вдоль протока.','Сравните внутренний рисунок и симметрию усиления.'],
+ 'breast/post':['Сопоставьте деформацию и усиление с предыдущим исследованием.','Оцените жидкостный центр и стенку.','Проверьте наличие нового узлового усиления.'],
+ 'breast/mass':['Оцените форму и внутренние перегородки.','Проследите контуры и окружающую ткань.','Проверьте связь с протоком.'],
+ 'breast/rim':['Сопоставьте центр с диффузией.','Проверьте узловые компоненты стенки.','Сравните центр с жиром на Т1 и при жироподавлении.'],
+ 'female-pelvis/cyst':['Сравните содержимое с простой жидкостью.','Проверьте Т1 с жироподавлением.','Оцените стенку, диффузию и окружающую клетчатку.'],
+ 'female-pelvis/junction':['Проследите переходную зону.','Оцените контур и мелкие включения.','Сравните форму на повторных сериях.'],
+ 'female-pelvis/lining':['Ищите ножку и основание образования.','Оцените протяжённость утолщения.','Проверьте связь с миометрием.'],
+ 'female-pelvis/dwi':['Оцените контур и структуру узла.','Сопоставьте солидные зоны и участки некроза. Одной диффузии недостаточно.'],
+ 'male-pelvis/pz':['Сопоставьте фокус на ИКД и высоком b.','Проверьте клиновидную форму.','Сопоставьте распределение изменений на Т2 и ДВИ.'],
+ 'male-pelvis/tz':['Проследите капсулу узла.','Оцените границы неоднородной ткани.','Проверьте линзовидную форму и диффузию.'],
+ 'male-pelvis/crt':['Оцените низкий сигнал рубца на Т2.','Сопоставьте рубец с диффузией.','Проверьте соответствие высокого сигнала ДВИ низкому ИКД.']
+};
 const comparisons18={
  "brain/dwi":["Где ограничение диффузии относительно полости?", "brain-infections.html?case306=abscess-dwi", "brain-infections.html?case306=lymphoma-dwi", "brain-cysts.html?case306=epid-dwi"],
  "brain/swan":["Как распределены фокусы и есть ли ободок?", "small-vessel.html?case306=cmb1", "small-vessel.html?case306=cmb2", "vascular-malformations.html?case306=series-ccm2&panel306=2"],
@@ -131,7 +168,7 @@ const comparisons18={
  "shoulder/ac":["Остеолиз, артроз или воспаление АКС?", "shoulder-stage7.html?case=osteo&frame=0", "shoulder-stage7.html?case=oa&frame=0", "shoulder-stage7.html?case=ac-septic&frame=0"],
  "shoulder/nerve":["На каком уровне искать поражение нерва?", "shoulder-stage8.html?case=distal&frame=0", "shoulder-stage8.html?case=proximal&frame=0", "shoulder-stage8.html?case=axillary&frame=0"],
  "knee/root":["Как выглядят задний корень и положение тела мениска?", "knee-navigator.html?quickFrame=0#case=meniscus-posterior-root-three-planes", "knee-navigator.html?quickFrame=0#case=meniscus-root-avulsion", "knee-navigator.html?quickFrame=0#case=meniscus-extrusion"],
- "knee/cyst":["Киста Бейкера, заворот или препателлярная сумка?", "knee-navigator.html?quickFrame=0#case=spaces-0", "knee-navigator.html?quickFrame=0#case=spaces-4", "knee-navigator.html?quickFrame=0#case=spaces-1"],
+ "knee/cyst":["Киста Бейкера или суставной заворот?", "knee-navigator.html?quickFrame=0#case=spaces-0", "knee-navigator.html?quickFrame=0#case=spaces-4", "knee-navigator.html?quickFrame=0#case=spaces-1"],
  "breast/nme":["Как распределено усиление без узла?", "breast-real.html?quickPhoto=1#segmental-dcis", "breast-real.html?quickPhoto=1#linear-inflammation", "breast-mimics.html?quickPhoto=2#adenosis"],
  "breast/post":["Рубец, серома или подозрение на рецидив?", "breast-postop.html?quickPhoto=1#scar", "breast-postop.html?quickPhoto=1#seroma", "breast-postop.html?quickPhoto=2#recurrence"],
  "female-pelvis/cervix":["Ограничено ли изменение шейкой матки?", "cervical-cancer.html?pelvisOrigin=female&ucase281=cc-3&frame=0#real281", "cervical-cancer.html?pelvisOrigin=female&ucase281=cc-6&frame=0#real281", "cervical-cancer.html?pelvisOrigin=female&ucase281=cc-6&frame=1#real281"],
@@ -318,25 +355,38 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
   }catch{}
   forget();
   if((!prefs.closed||state?.fromAll)&&knownTarget(state)){
-   if(state.compare&&compareCases(state.key,state.fromAll,state.url,state.top))return;
+   if(state.compare&&compareCases(state.key,state.fromAll,state.url,state.top,state.compare==='normal'?'normal':'diff'))return;
    const selection=groups.get(state.key).topics?.find(t=>t.title===state.topic&&
     (t.rows?.includes(state.url)||t.links?.some(a=>a.url===state.url)));
    cards(state.key,state.top,state.url,selection,state.fromAll,state.direct);
   }
  }
  // Keep the actual case URLs, crops and orientation of the regional examples.
- function choicesFor(key){
+ function choicesFor(key,mode='diff'){
   const group=groups.get(key),preset=comparisons18[area+'/'+key];
   if(!preset||!group)return [];
+  const id=area+'/'+key,cues=distinctions20[id];
   const rows=preset.slice(1).map(url=>group.rows.find(r=>r.url===url));
-  return rows.every(Boolean)?rows:[];
+  if(!rows.every(Boolean))return [];
+  if(mode==='normal'){
+   const at={'foot/cross':0,'foot/joint':0,'foot/deltoid':0,'wrist/cross':0,'breast/implant':0}[id];
+   const normalRows=group.rows.filter(r=>r.normal);
+   const norm=at===0?rows[0]:id==='female-pelvis/cyst'?normalRows.find(r=>r.title==='Маточная труба'):normalRows[0];
+   if(!norm||['male-pelvis/pirr','male-pelvis/crt','knee/root','foot/nerve','orbits/mass','knee/cyst','shoulder/nerve','brain/white','shoulder/labrum'].includes(id))return [];
+   const pathology=rows.filter((r,i)=>r!==norm&&!r.normal&&!/normal|recess-pd|buford-pd/.test(r.url)&&
+    !(id==='wrist/disc'&&i===0)&&!(id==='wrist/cross'&&i===2));
+   if(!pathology.length)return [];
+   return [{...norm,normal:true,cue:'Ориентир нормы · '+norm.title},...pathology.slice(0,2).map(r=>({...r,cue:cues?.[rows.indexOf(r)]||preset[0]}))];
+  }
+  if(!cues||cues.length<2)return [];
+  return rows.slice(0,cues.length).map((r,i)=>({...r,cue:cues[i]}));
  }
- function compareCases(key,fromAll,last,top=0){
-  const rows=choicesFor(key);
+ function compareCases(key,fromAll,last,top=0,mode='diff'){
+  const rows=choicesFor(key,mode);
   if(!rows.length)return false;
-  const body=sheet('Сравнение · '+groups.get(key).title,()=>cards(key,0,null,null,fromAll));
+  const body=sheet(mode==='normal'?'Норма / Патология':'С чем перепутать?',()=>cards(key,0,null,null,fromAll));
   const box=el('div','','qCompare18');
-  box.append(el('strong',comparisons18[area+'/'+key][0]));
+  box.append(el('strong',comparisons18[area+'/'+key][0]),el('small','Проверьте серию и плоскость. Масштаб снимков независимый.'));
   const zoom=el('div','','qZoom18');
   zoom.hidden=true;
   const toggles=[];
@@ -350,24 +400,24 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
    frame.append(img);return frame;
   }
   for(const r of rows){
-   const item=el('div','','qRow'),open=el('a'),caption=el('span',r.title);
+   const item=el('div','','qRow'),open=el('a'),caption=el('span',(mode==='normal'?(r.normal?'Норма · ':'Находка · '):'')+r.title);
    if(r.caption&&r.caption!==r.title)caption.append(el('small',r.caption));
    if(r.badge)caption.append(el('small',r.badge,'qBadge'));
-   open.href=r.url;open.append(caption,el('small','Открыть случай →'));
-   open.onclick=()=>remember(key,r.url,null,fromAll,false,true);
+   open.href=r.url;open.append(caption,el('small',r.normal?'Открыть ориентир →':'Открыть случай →'));
+   open.onclick=()=>remember(key,r.url,null,fromAll,false,mode);
    const toggle=btn('',()=>{
     const active=toggle.getAttribute('aria-pressed')!=='true';
     for(const b of toggles)b.setAttribute('aria-pressed',String(active&&toggle===b));
     zoom.replaceChildren();zoom.hidden=!active;
     if(active){
-     zoom.append(photo(r),el('strong',r.title));
+     zoom.append(photo(r),el('strong',r.title),el('p',r.cue));
      zoom.scrollIntoView({block:'nearest'});
     }
    });
    toggle.append(photo(r));toggle.setAttribute('aria-label','Увеличить · '+r.title);
    toggle.setAttribute('aria-pressed','false');toggles.push(toggle);
    if(last===r.url)item.classList.add('qLast');
-   item.append(toggle,open);box.append(item);
+   const cue=el('small',r.cue);cue.style.cssText='flex-basis:100%;color:#afe8dd;line-height:1.35';item.append(toggle,open,cue);box.append(item);
   }
   box.append(zoom);body.append(box);dlg.scrollTop=top;
   return true;
@@ -389,9 +439,11 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
    group.links.forEach(jump);dlg.scrollTop=top;return;
   }
   if(group.topics&&!section){
-   if(choicesFor(key).length){
-    const compare=btn('Сравнить варианты',()=>compareCases(key,fromAll),'qCompareButton');
-    compare.append(el('small',comparisons18[area+'/'+key][0]));body.append(compare);
+   const modes=['normal','diff'].filter(mode=>choicesFor(key,mode).length);
+   if(modes.length){
+    const tools=el('div','','qModes20');
+    for(const mode of modes)tools.append(btn(mode==='normal'?'Норма / Патология':'С чем перепутать?',()=>compareCases(key,fromAll,null,0,mode),'qCompareButton'));
+    body.append(tools);
    }
    if(group.scheme)jump(group.scheme);
    if(group.action)jump(group.action);
