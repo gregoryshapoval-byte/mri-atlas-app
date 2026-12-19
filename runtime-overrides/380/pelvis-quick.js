@@ -569,7 +569,8 @@ function organizeFemale(g,ex){
   rows:keys.split(' ').map(k=>ex[k].url),links:links.map(([title,url])=>({title,url}))
  }));
  if(g.normal.length)topics.unshift({title:'Норма на МРТ',hint:g.normal.map(r=>r.title).join(' · '),color:'#7be1d4',rows:g.normal.map(r=>r.url)});
- return {...g,topics,action:{title,url}};
+ const scheme=g.key==='myoma'?{title:'Интерактивная схема FIGO',url:originURL('fibroids.html#figoPicker','female')}:null;
+ return {...g,topics,action:{title,url},scheme};
 }
 function femaleShortcuts(nav){
  const box=document.createElement('div');box.className='fpDirect';
