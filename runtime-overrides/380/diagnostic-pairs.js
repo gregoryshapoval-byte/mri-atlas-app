@@ -104,6 +104,14 @@ export function pairCaption(title){
   return parts[1].includes('(DCIS)')?'DCIS · сегментарное усиление':parts[1];
  return short;
 }
+// An explicit normal frame takes precedence. A title alone is not a teaching contrast.
+export function comparisonMode(o){
+ if(!o?.frame||!o.title||o.quiz||o.noPair)return '';
+ if(o.currentNormal||o.normal||o.frame.normal||/(^|[ ·—(])норма([ ·—),]|$)/iu.test(o.title))return 'normal';
+ const axis=typeof o.axis==='string'?o.axis.trim():'';
+ if(!axis||axis.startsWith('Сопоставьте с темой')||(o.sign&&o.sign===o.peerSign))return '';
+ return (o.differential||o.peerSign&&o.sign)?'diff':'';
+}
 export function diagnosticBar(root,stage,take,compare,allowed){
  let previous,bar;
  return ()=>{
@@ -119,11 +127,12 @@ export function diagnosticBar(root,stage,take,compare,allowed){
   bar=make('aside');
   const more=make('div'),ref=make('button'),field=make('button','1,5 Тл');
   more.hidden=!expanded;ref.className='ref';field.className='field';
-  ref.hidden=!(frame&&title);
+  const mode=comparisonMode(offer);
+  ref.hidden=!mode;
   if(!ref.hidden){
-   ref.title='А/Б · '+title;
+   ref.title=(mode==='normal'?'Норма / Патология':'С чем перепутать?')+' · '+title;
    ref.setAttribute('aria-label',ref.title);
-   ref.textContent='А/Б · '+pairCaption(title);
+   ref.textContent=mode==='normal'?'Норма / Патология':'С чем перепутать?';
   }
   ref.type=field.type='button';
   field.setAttribute('aria-expanded',String(!!expanded));
@@ -140,11 +149,14 @@ export function diagnosticBar(root,stage,take,compare,allowed){
     const b=await prepare(frame,title,allowed);
     if(!ref.isConnected||lookup(stage)!==offer)return;
     if(a.src===b.src&&a.box.every((v,i)=>Math.abs(v-b.box[i])<.015)){
-     error.textContent='Этот кадр уже открыт. Выберите другой срез А.';return;
+     error.textContent='Этот кадр уже открыт. Выберите другой срез.';return;
     }
     b.cue=[offer.peerSign,frame.method,frame.label||frame.caption].filter(v=>typeof v==='string'&&v).join(' · ')||b.title;
-    compare([a,b],axis||limit||'');
-   }catch{error.textContent='Второй кадр недоступен. Откройте «Отличия» для текстового сравнения.'}
+    a.role=mode==='normal'?(offer.currentNormal?'Норма':'Патология'):'Находка';
+    b.role=mode==='normal'?(offer.currentNormal?'Патология':'Норма'):'Другой вариант';
+    a.cue=offer.sign||a.cue;b.cue=offer.peerSign||b.cue;
+    compare(mode==='normal'&&!offer.currentNormal?[b,a]:[a,b],axis||limit||'Сопоставьте одну и ту же структуру.');
+   }catch{error.textContent='Второй кадр недоступен. Исходный снимок сохранён.'}
    finally{ref.disabled=false}
   };
   if(!root.querySelector('[data-diagnostic]')){
@@ -156,12 +168,12 @@ export function diagnosticBar(root,stage,take,compare,allowed){
 
 // Use the same condition keys as the brain viewer. A mixed list has no fixed reference.
 const brain={
- 'brain-infections':{abscess:'glioblastoma/typical',cerebritis:'abscess',empyema:'abscess',ventriculitis:'meningitis',meningitis:'brain-metastases/lepto',hsv:'stroke/ischemia',tb:'abscess',toxo:'mimics',fungal:'abscess',pml:'demyelination/ms',ncc:'toxo',mimics:'toxo',pachy:'meningioma/Менингиома en plaque'},
+ 'brain-infections':{abscess:'glioblastoma/typical',cerebritis:'abscess',meningitis:'brain-metastases/lepto',hsv:'stroke/ischemia',tb:'abscess',toxo:'mimics',fungal:'abscess',pml:'demyelination/ms',ncc:'toxo',mimics:'toxo',pachy:'meningioma/Менингиома en plaque'},
  'brain-metastases':{single:'glioblastoma/typical',multiple:'glioblastoma/multiple',blood:'stroke/blood-acute',lepto:'brain-infections/meningitis',dural:'meningioma/Менингиома en plaque',ventricle:'meningioma/intraventricular'},
  glioblastoma:{typical:'brain-metastases/single',multiple:'brain-metastases/multiple',callosal:'demyelination/tdl',cerebellar:'brain-metastases/single'},
  stroke:{ischemia:'blood-acute','blood-super':'blood-acute','blood-acute':'ischemia','blood-early':'blood-late','blood-late':'blood-early','blood-chronic':'blood-late',transformation:'ischemia','blood-other':'blood-acute'},
  demyelination:{ms:'mimics',nmosd:'mogad',mogad:'nmosd',adem:'ms',tdl:'glioblastoma/typical',balo:'tdl',myelitis:'nmosd',mimics:'ms'},
- atrophy:{mta:'gca',gca:'mta',pa:'gca',parkinson:'gca'},
+ atrophy:{},
  meningioma:{intraventricular:'brain-metastases/ventricle','Имитатор: дуральный метастаз':'Менингиома en plaque'}
 };
 let last;
@@ -171,8 +183,14 @@ export function brainReference(){
  const page=location.pathname.split('/').pop().replace(/\.html$/,''),id=select.value;
  if(!brain[page]||last===id)return;
  last=id;
- const target=brain[page][id]||(page==='meningioma'&&gallery[page][id]?'Имитатор: дуральный метастаз':'');
+ const target=brain[page][id]||'';
  const [group,key]=target.includes('/')?target.split('/'):[page,target];
- const axis=page==='atrophy'?'Сопоставьте распределение атрофии. Примеры относятся к разным шкалам.':'Сопоставьте локализацию и характер сигнала с учётом последовательности.';
- diagnostic(document,target?{...fromGallery(gallery[group]?.[key],axis),caseId:id,sign:gallery[page]?.[id]?.[0]}:null);
+ const axis=({
+  'brain-infections':'Где находится очаг и какая часть ограничивает диффузию? Сверьте DWI и ИКД.',
+  'brain-metastases':'Сопоставьте локализацию, границы очага и зону изменения сигнала вокруг него.',
+  glioblastoma:'Сравните контур усиления и распространение изменений на FLAIR за его пределами.',
+  demyelination:'Сравните форму очагов и их расположение относительно желудочков и коры.',
+  meningioma:'Сопоставьте основание узла, прилежащую кость и распространение вдоль оболочек.'
+ })[page];
+ diagnostic(document,target?{...fromGallery(gallery[group]?.[key],axis),caseId:id,sign:gallery[page]?.[id]?.[0],differential:!!axis,peerSign:gallery[group]?.[key]?.[0]}:null);
 }
