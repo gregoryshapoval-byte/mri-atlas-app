@@ -271,7 +271,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
   prefs.order[index]=key;save();
  }
  const dlg=el('dialog','','qSheet');
- const unified=Object.keys(comparisons18).some(k=>k.startsWith(area+'/'));
+ const unified=area==='elbow'||Object.keys(comparisons18).some(k=>k.startsWith(area+'/'));
  if(unified){nav.classList.add('menu19');dlg.classList.add('menu19')}
  const titleId=id+'Title';
  dlg.setAttribute('aria-labelledby',titleId);

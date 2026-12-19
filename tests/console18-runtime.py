@@ -18,6 +18,7 @@ with h['serve']() as url,h['sync_playwright']() as pw:
   p.locator('.qGrid').wait_for()
   d=p.locator('.qSheet[open]')
   n=0
+  before=photos
   for i in range(13):
    p.locator('.qAll').click()
    d.locator('.qChoices button').nth(i).click()
@@ -49,7 +50,8 @@ with h['serve']() as url,h['sync_playwright']() as pw:
     d.locator('.qBack').click()
    d.locator('[aria-label="Закрыть"]').first.click()
   print(area,n,flush=True)
-  assert n==(6 if area=='foot' else 5),area
+  expected={'brain':14,'orbits':21,'wrist':25,'shoulder':23,'foot':20,'knee':17,'breast':15,'female-pelvis':23,'male-pelvis':18}
+  assert photos-before==expected[area],(area,n,photos-before)
   comparisons+=n
  print(comparisons,'groups',photos,'previews',flush=True)
  b.close()

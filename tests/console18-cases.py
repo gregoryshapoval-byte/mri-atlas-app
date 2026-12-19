@@ -43,5 +43,5 @@ with h['serve']() as url,h['sync_playwright']() as pw:
    count+=1
   print(area,len(pairs),flush=True)
  b.close()
- assert count>=134,count
+ assert count==176,count
  assert not errors,errors[:5]
