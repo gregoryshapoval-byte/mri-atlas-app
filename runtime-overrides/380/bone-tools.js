@@ -158,32 +158,28 @@ const cues={
   "ssr/lucent": "Очаг разрежения|Жир и трабекулы на КТ|Сходная плотность разных очагов"
 };
 const relatedSets=[
- 'subchondral/sifk subchondral/sif-on subchondral/cartilage subchondral/root subchondral/border patterns/oa edema/knee',
- 'cartilage/matrix cartilage/act cartilage/grade subchondral/infarct cartilage/follow',
- 'cartilage/cap cartilage/rib primary/surface cartilage/surface spread/surface',
- 'mimics/typical mimics/atypical multiple/intertrabecular mimics/extension',
- 'mimics/island multiple/blastic diffuse/dark multiple/response',
- 'mimics/fat red/focal mimics/heel mimics/triangle mimics/shoulder',
+ 'subchondral/sifk subchondral/sif-on',
+ 'cartilage/matrix cartilage/act cartilage/grade',
+ 'mimics/typical mimics/atypical multiple/intertrabecular',
+ 'mimics/island multiple/blastic',
  'edema/hip subchondral/hip fractures/neck subchondral/systemic',
- 'fractures/reaction fractures/fatigue fractures/bruise fractures/runner',
- 'fractures/sacrum patterns/radiation multiple/intertrabecular fractures/lesion',
- 'edema/talus fractures/bruise cysts/knee edema/heel edema/disuse',
- 'infection/heel infection/early edema/heel infection/tract infection/sequestrum',
- 'infection/brodie primary/nidus infection/nidus infection/cavity',
- 'infection/ewing primary/ewing infection/acute primary/tibia spread/mass',
- 'cysts/levels cysts/danger primary/telangiectatic cysts/abc cysts/simple spread/solid',
- 'primary/giant cartilage/epiphysis primary/ankle primary/patella',
- 'cysts/defect cysts/nof cysts/fd cartilage/cmf',
- 'diffuse/anemia diffuse/replacement red/gcsf diffuse/baseline normal/spine diffuse/patterns',
- 'red/focal multiple/dixon multiple/intertrabecular red/dixon red/equivocal red/residual',
- 'multiple/myeloma multiple/intertrabecular multiple/patterns multiple/mimic multiple/lymphoma multiple/femur',
- 'multiple/shine patterns/response multiple/response',
+ 'fractures/reaction fractures/fatigue fractures/bruise',
+ 'fractures/sacrum patterns/radiation multiple/intertrabecular',
+ 'infection/heel edema/heel',
+ 'infection/brodie primary/nidus infection/cavity',
+ 'infection/ewing primary/ewing infection/acute',
+ 'cysts/levels cysts/danger primary/telangiectatic cysts/abc',
+ 'primary/giant cartilage/epiphysis',
+ 'cysts/defect cysts/nof cysts/fd',
+ 'diffuse/anemia diffuse/replacement normal/spine',
+ 'red/focal multiple/intertrabecular red/dixon',
+ 'multiple/myeloma multiple/intertrabecular multiple/lymphoma',
  'patterns/active patterns/postpartum fractures/sacrum',
- 'edema/child normal/foot edema/vessel edema/artifact edema/stir'
+ 'edema/child normal/foot edema/vessel'
 ].map(set=>set.split(' '));
 function compareLinks(page){
   const area=document.createElement('nav');
-  area.setAttribute('aria-label','С чем сравнить');
+  area.setAttribute('aria-label','С чем перепутать?');
   area.id='boneRelated';
   area.style.cssText='display:flex;flex-wrap:wrap;gap:5px;margin:6px 0';
   const screen=byId('screen');
@@ -192,14 +188,18 @@ function compareLinks(page){
     area.replaceChildren();
     const key=page+'/'+id;
     const set=relatedSets.find(s=>s.includes(key));
-    const pool=set||Object.keys(cues).filter(k=>k.startsWith(page+'/'));
+    if(!set){area.style.display='none';return}
+    area.style.display='flex';
+    const pool=set.filter(k=>cues[k]&&!k.startsWith('normal/'));
+    if(pool.every(k=>k===key)){area.style.display='none';return}
     for(const other of pool.filter(x=>x!==key).slice(0,2)){
       const [mod,slug]=other.split('/');
       const a=document.createElement('a');
       a.href='bone-'+mod+'.html'+location.search+'#'+slug;
       a.style.cssText='flex:1 1 124px;padding:7px;min-height:44px;background:#19303b;border:1px solid #33515f;border-radius:10px;font-size:13px;text-decoration:none;overflow-wrap:anywhere';
       const name=catalog.find(i=>i.url==='bone-'+mod+'.html#'+slug)?.title||cues[other].split('|')[0];
-      a.textContent=(set?'Сравнить · ':'По теме · ')+name;
+      a.textContent=name;
+      const hint=document.createElement('small');hint.style.display='block';hint.textContent=cues[other].split('|')[1]||cues[other].split('|')[0];a.append(hint);
       area.append(a);
     }
   };
@@ -234,11 +234,13 @@ export function essentials(anchor) {
   return group=>{
     const key=(group.module||page)+'/'+group.id;
     const references=relatedSets.find(s=>s.includes(key))||[];
-    const reference=references.filter(k=>k!==key).map(k=>{
+    const candidates=references.filter(k=>k!==key).sort((a,b)=>Number(b.startsWith('normal/'))-Number(a.startsWith('normal/')));
+    const refKey=candidates.find(k=>{const [mod,id]=k.split('/');return comparisonFrames['bone-'+mod]?.[id]});
+    const reference=candidates.map(k=>{
       const [mod,id]=k.split('/');
       return comparisonFrames['bone-'+mod]?.[id];
     }).find(Boolean);
-    diagnostic(document,{...fromGallery(reference,cues[key]?.split('|')[1],group.limit||group.pitfall),caseId:group.id,sign:cues[key]?.split('|')[0]||group.pattern});
+    diagnostic(document,{...fromGallery(reference,cues[key]?.split('|')[1],group.limit||group.pitfall),caseId:group.id,normal:refKey?.startsWith('normal/'),currentNormal:key.startsWith('normal/'),peerSign:cues[refKey]?.split('|')[0],sign:cues[key]?.split('|')[0]||group.pattern});
     related?.(group.id);
     panel.open=false;
     lead.replaceChildren();
