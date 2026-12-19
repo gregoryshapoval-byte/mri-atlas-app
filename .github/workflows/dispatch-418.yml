@@ -1,0 +1,16 @@
+name: Launch MRIAtlas 4.18
+on:
+  push:
+    branches: [release/dispatch-418-1]
+permissions:
+  contents: read
+  actions: write
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/$GITHUB_REPOSITORY/commits/main --jq .sha)" = "2279ba4584f321721dd85008ad50632fdafec629"
+          gh workflow run release-current.yml --repo "$GITHUB_REPOSITORY" --ref main
