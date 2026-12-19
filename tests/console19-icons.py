@@ -9,7 +9,10 @@ with h['serve']() as base,h['sync_playwright']() as pw:
  errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)[:110]))
  count=0
- for area in 'brain orbits knee shoulder wrist foot breast female-pelvis male-pelvis bones'.split():
+ p.goto(base+'index.html')
+ areas=p.evaluate("async()=> (await import('./anatomy-regions.js')).regions.map(r=>r.id)")
+ assert len(areas)==19
+ for area in areas:
   p.goto(base+'region.html?area='+area)
   p.locator('.brainRow').first.wait_for(state='attached')
   rows=p.evaluate("""async()=>{
@@ -21,18 +24,13 @@ with h['serve']() as base,h['sync_playwright']() as pw:
   print(area,rows,flush=True);count+=rows
   assert not p.locator('.consoleRoutes summary:not([data-glyph19])').count(),area
   if area!='bones':
-   assert p.locator('.menu19 .qGrid svg').count()==12
+   size=6 if area in ('face-neck','lower-limb','upper-limb','pelvis') else 9 if area in ('elbow','spine','hip','abdomen','temporal-bone') else 12
+   assert p.locator('.menu19 .qGrid svg').count()==size,area
+   assert not p.locator('.menu19 .qGrid > :not(:has(svg))').count(),area
    p.locator('.qGrid button').first.click()
+   p.locator('dialog.qSheet[open]').wait_for()
    assert p.locator('.qTopics>button:not(:has(svg))').count()==0
    p.keyboard.press('Escape')
- p.goto(base+'region.html?area=elbow')
- p.locator('.menu19 .qGrid').wait_for()
- assert p.locator('.menu19 .qGrid svg').count()==9
- assert not p.locator('.menu19 .qGrid button:not(:has(svg))').count()
- assert not p.locator('.consoleRoutes summary:not([data-glyph19])').count()
- for area in 'spine hip abdomen face-neck temporal-bone lower-limb upper-limb'.split():
-  p.goto(base+'region.html?area='+area)
-  assert not p.locator('.menu19,[data-glyph19]').count()
  print(count,'rows',errors,flush=True)
  assert count>200 and not errors
  groups=0

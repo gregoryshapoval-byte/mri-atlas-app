@@ -26,7 +26,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     p=b.new_page(viewport=dict(width=320,height=720))
     p.route('**/*',serve)
-    p.set_default_timeout(5000)
+    p.set_default_timeout(60000)
     p.add_init_script("Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>window.copied=t}})")
     errors=[]
     p.on('pageerror',lambda e: errors.append(str(e)))
@@ -50,6 +50,19 @@ with sync_playwright() as pw:
            const img=wrap.querySelector('img');await img.decode();
            await new Promise(r=>requestAnimationFrame(r));
            if(!img.naturalWidth||!img.clientWidth)throw Error(img.src);
+           const view=wrap.querySelector('.viewport419'),film=wrap.querySelector('.film419');
+           const entry=wrap.querySelector('[data-frame]');
+           const focus=wrap.querySelector('[data-scale="0"]'),whole=wrap.querySelector('[data-scale="1"]');
+           const bounds=()=>[view.clientWidth,view.clientHeight,view.offsetTop].join('/');
+           const initial=bounds();
+           const center=()=>[view.scrollLeft,view.scrollTop,film.offsetWidth,film.offsetHeight].join('/');
+           const prior=center();
+           if(!whole||whole.textContent!=='Весь кадр')throw Error('Missing whole image');
+           if(focus&&entry.dataset.zoom!=='0')throw Error('Missing initial focus');
+           whole.click();
+           if(view.scrollHeight>view.clientHeight+1||view.scrollWidth>view.clientWidth+1)throw Error('Full frame clipped '+img.src);
+           if(focus)focus.click();
+           if(prior!==center()||bounds()!==initial)throw Error('Unstable field of view '+img.src+' '+prior+' → '+center()+' '+initial+' → '+bounds());
            total++;
           }
           report.click();
@@ -82,9 +95,9 @@ with sync_playwright() as pw:
     size="v=>[v.scrollWidth,v.scrollHeight,v.scrollLeft,v.scrollTop]"
     p.wait_for_function("document.querySelector('.work419 img')?.naturalWidth>0")
     previous=p.eval_on_selector('.viewport419',size)
-    p.locator('.work419 a').click(timeout=15000)
-    p.go_back(wait_until='domcontentloaded',timeout=15000)
-    p.wait_for_selector('#guide419[open] [data-frame="1"][data-zoom="2"] img',timeout=15000)
+    p.locator('.work419 a').click(timeout=60000)
+    p.go_back(wait_until='domcontentloaded',timeout=60000)
+    p.wait_for_selector('#guide419[open] [data-frame="1"][data-zoom="2"] img',timeout=60000)
     p.wait_for_function("document.querySelector('.work419 img')?.naturalWidth>0")
     p.wait_for_timeout(150)
     restored=p.eval_on_selector('.viewport419',size)

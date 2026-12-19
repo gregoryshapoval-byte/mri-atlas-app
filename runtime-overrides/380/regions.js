@@ -18,12 +18,11 @@ import {femalePelvisGroups,withFemalePelvisOrigin,femalePelvisIcons,femalePelvis
 import {malePelvisGroups,withMalePelvisOrigin,malePelvisIcons,malePelvisSectionIcons} from './male-pelvis-navigation.js';
 import {shoulderGroups, shoulderIcons, shoulderSectionIcons} from './shoulder-menu.js';
 import {regions} from './anatomy-regions.js';
-import {groupItems,matches,cardBadge} from './navigation238.js';
+import {matches} from './navigation238.js';
 const requestedArea=new URLSearchParams(location.search).get('area'),area=requestedArea==='brachial-plexus'?'shoulder':requestedArea,r=regions.find(r=>r.id===area);
 const host=document.querySelector('#cards'),search=document.querySelector('#moduleSearch'),count=document.querySelector('#sectionCount'),empty=document.querySelector('#noModules');
 document.querySelector('#heading').textContent=r?r.name:'Область не найдена';
 document.querySelector('#regionDescription').textContent=r?.description||'Вернитесь к списку анатомических областей.';
-function card(item){const a=document.createElement('a');a.className='sectionCard';a.href=item.url;a.dataset.kind=item.contentKind;const im=document.createElement('img');im.src=item.thumb;im.alt='';im.width=112;im.height=112;im.loading='lazy';im.decoding='async';const text=document.createElement('div');text.className='sectionCardText';const type=document.createElement('span');type.className='typeBadge';type.textContent=cardBadge(item);const title=document.createElement('h3');title.textContent=item.title;const desc=document.createElement('p');desc.textContent=item.description;const arrow=document.createElement('span');arrow.className='cardArrow';arrow.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';text.append(type,title,desc);a.append(im,text,arrow);return a}
 // High-frequency work starts directly; general reference remains grouped.
 const brainGroups = [
   {direct:true, icon:'navigator', urls:['brain-oncology247.html']},
@@ -389,8 +388,43 @@ function organMenu(region){
  return {groups,icons,labels};
 }
 
-const joint=organMenu(r)||jointMenu(area);
-const groupedMenu = joint ? joint.groups : area==='breast' ? [] : bones ? bones.groups : area === 'orbits' ? orbitsGroups : area === 'brain' ? brainGroups : area === 'wrist' ? wristGroups : area === 'shoulder' ? shoulderGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : area === 'knee' ? kneeGroups : null;
+// The common pelvic entry retains the original URLs, without a sex-specific origin.
+const pelvicTasks=[
+ ['Прямая кишка','Стадирование и оценка ответа','rectum-primary',['rectal-cancer','rectal-post-treatment']],
+ ['Перианальная область','Сфинктеры, свищевые ходы и ЭКХ','perianal-anatomy',['perianal-mri','pilonidal-sinus']],
+ ['Мочевой пузырь и уретра','Анатомия и VI-RADS','bladder',['bladder-urethra','virads']],
+ ['Анатомия и пространства','Мужской и женский таз, фасции, пресакральная область','fascia',['female-pelvis-mri','male-pelvis-mri','peritoneum-spaces','presacral-masses']],
+ ['Матка и придатки','Миометрий, эндометрий, шейка, яичники и тазовое дно','ovary',['fibroids','adenomyosis','endometriosis','orads-mri','endometrial-cancer','cervical-cancer','mullerian-anomalies','pelvic-prolapse']],
+ ['Простата и мошонка','PI-RADS, PI-RR, яичко и придаток','pirads',['prostate-cancer','prostate-recurrence','testis-benign']],
+ ['Кости таза и КПС','Переломы, сакроилиит и очаги костного мозга','marrow',['pelvis-stress','sacroiliitis','bone-marrow','bone-lesions']]
+];
+function sharedMenu(region){
+ if(region?.id==='pelvis'){
+  const paths=new Map(region.items.map(i=>[i.url.split('.html')[0],i.url]));
+  const groups=pelvicTasks.map(([title,description,icon,keys])=>({title,description,icon,urls:keys.map(k=>paths.get(k)).filter(Boolean)}));
+  const icons=new Map([...femalePelvisSectionIcons,...malePelvisSectionIcons]);
+  for(const key of new Set([...icons.values(),...groups.map(g=>g.icon)])){
+   brainIcons['shared-'+key]=malePelvisIcons[key]||femalePelvisIcons[key]||brainIcons.reference;
+  }
+  for(const g of groups)g.icon='shared-'+g.icon;
+  for(const [url,key] of icons)icons.set(url,'shared-'+key);
+  brainIcons['pelvis-header']=brainIcons['shared-fascia'];
+  return {groups,icons,labels:new Map()};
+ }
+ if(region?.id==='temporal-bone'){
+  brainIcons['temporal-bone-header']=['#8de1cc','<path d="M12 20a13 13 0 1 1 24 7l-6 7q-2 9-9 7t-5-10M18 20a7 7 0 1 1 12 5l-6 6M18 20q10 0 5 6"/>'];
+  const keys=['temporal-bone-header','infection','temporal-bone-header','nerve','reference'];
+  const icons=new Map();
+  const drawings=[['ct','temporal-bone-header','nerve','cube','nerve','csf'],['cyst','infection'],['tumor','sah','tumor-followup','ct','tumor-primary'],['vessel','nerve','tumor'],['reference','hypoxia']];
+  const groups=temporalBoneGroups.map((g,i)=>{
+   g.urls.forEach((url,j)=>icons.set(url,drawings[i][j]));
+   return {...g,icon:keys[i]};
+  });
+  return {groups,icons,labels:new Map()};
+ }
+}
+const joint=sharedMenu(r)||organMenu(r)||jointMenu(area);
+const groupedMenu = joint ? joint.groups : area==='breast' ? [] : bones ? bones.groups : area === 'orbits' ? orbitsGroups : area === 'brain' ? brainGroups : area === 'wrist' ? wristGroups : area === 'shoulder' ? shoulderGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : area === 'knee' ? kneeGroups : null;
 const groupedItems = r ? [...new Map([...r.items, ...(area==='hip'?hipTopics:area==='spine'?spineTopics:[]), ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()] : [];
 const illustratedMenu = !!joint || ['brain','shoulder','male-pelvis','female-pelvis','wrist','orbits','knee','bones'].includes(area);
 const menuStateKey = 'mriatlas-'+area+'-menu-v1';
@@ -537,8 +571,7 @@ function renderGroupedMenu() {
   if(area==='foot'&&!term){search.placeholder='Диагноз или признак…';ankleMenu(host,brainRow)}
   if(area==='knee'&&!term){search.placeholder='Корень, ПКС, отёк, SIFK…';kneeHome(host)}
 }
-const compactRegions18=[...Object.keys(compact419),'spine','hip','elbow','brain','orbits','shoulder','wrist','foot','knee','breast','female-pelvis','male-pelvis'];
-if(compactRegions18.includes(area)){
+if(r){
  const header=document.querySelector('.menuHeader'),brand=header?.querySelector('.appBrand');
  const heading=document.getElementById('heading');
  if(brand&&heading){
@@ -546,6 +579,10 @@ if(compactRegions18.includes(area)){
   brand.replaceWith(heading);
   const css=document.createElement('style');
   css.textContent=`
+  #cards [data-repeat21]{display:none!important}
+  .pelvisSwitch21{display:flex;gap:6px;grid-column:1/-1}
+  .pelvisSwitch21 a{display:grid;place-items:center;min-height:44px;flex:1;background:#16323d;border:1px solid #32665f;color:#a6eee0;font:600 14px system-ui;text-decoration:none;border-radius:10px}
+  #cards .consoleRoutes:not(:has(details:not([data-repeat21]))){display:none}
   .compactRegion18 .menuHeader{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:4px 12px}
   .compactRegion18 .menuHeader .backPill{min-height:44px;min-width:44px;box-sizing:border-box;justify-content:center}
   .compactRegion18 .menuHeader .backPill span{display:none}
@@ -572,6 +609,12 @@ if(compactRegions18.includes(area)){
   .compactRegion18 .atlasQuick :is(.fpDirect,.kTop,#breastSchool) small{display:none!important}
   .compactRegion18 #breastSchool a:last-child{justify-content:flex-start;padding-inline:12px!important}
   .compactRegion18 .atlasQuick :is(.fpDirect,.kTop,#breastSchool){margin-bottom:0!important}
+  @media(max-width:359px){
+    .compactRegion18 #cards .consoleRoutes details:first-child:nth-last-child(odd){flex-basis:100%}
+    .compactRegion18 #cards .consoleRoutes summary{padding-inline:5px;font-size:12px}
+    .compactRegion18 #cards .atlasQuick .qGrid>*{padding-inline:2px}
+    .compactRegion18 #cards #breastSchool a{padding-inline:4px!important}
+  }
   @media(min-width:700px){
     .compactRegion18 #cards .consoleRoutes details{flex:1 1 20%}
     .compactRegion18 #cards .consoleRoutes details[open]{flex-basis:100%}
@@ -598,6 +641,14 @@ const quickPaths=[
  "M5 3h14v18H5zM8 8h8M8 12h8M8 16h5",
 ];
 const regionalRoutes={
+ pelvis:[
+  ['Ход в перианальной клетчатке','perianal-mri.html','pilonidal-sinus.html?from=pelvis'],
+  ['Ткань за мышечным слоем прямой кишки','rectal-cancer.html','rectal-post-treatment.html'],
+  ['Стенка пузыря','bladder-urethra.html','virads.html'],
+  ['Узел матки','fibroids.html','adenomyosis.html'],
+  ['Простата','prostate-cancer.html','prostate-recurrence.html'],
+  ['КПС и кости','sacroiliitis.html?from=pelvis','pelvis-stress.html','bone-marrow.html?from=pelvis','bone-lesions.html?from=pelvis']
+ ],
  'temporal-bone':[
   ["Очаг в ВСП","vestibular.html","facial-nerve-temporal.html#iac-mri-anatomy","temporal-bone-conflicts.html"],
   ["Лабиринт","temporal-bone.html#labyrinth-lesion","temporal-bone.html#labyrinth-high-t1","temporal-bone.html#labyrinth-postop","temporal-bone-ciss.html"],
@@ -695,6 +746,7 @@ const findingLabels={
  'stress-fractures.html':'Полоса низкого сигнала или перегрузка'
 };
 const tileLabels={
+ 'Ход в перианальной клетчатке':'Свищевой ход','Ткань за мышечным слоем прямой кишки':'Прямая кишка',
  'Узел на шее':'Лимфоузел','Масса шеи':'Глубокая масса','Сосуды':'Сосуды у спинного мозга',
  'Водопровод':'Водопровод преддверия','Очаг в ПЖ':'Очаг в ПЖ',
  'Суставная губа':'Губа и импинджмент','За брюшиной':'Масса за брюшиной',
@@ -840,7 +892,11 @@ function consoleLinks(host,region,term){
  nav.className='consoleRoutes';nav.setAttribute('aria-label','Задачи у консоли');
  const key='consoleRoutes:'+region.id;
  let saved='';
- try{saved=sessionStorage.getItem(key)||''}catch{}
+ const expanded=new Set();
+ try{
+  saved=sessionStorage.getItem(key)||'';
+  for(const name of JSON.parse(sessionStorage.getItem(key+':open')||'[]'))expanded.add(name);
+ }catch{}
  for(const [name,rows] of consoleRoutes){
   if(name==='Классификации'&&!term)continue;
   const block=document.createElement('details'),head=document.createElement('summary');
@@ -858,12 +914,17 @@ function consoleLinks(host,region,term){
    block.append(a);
   }
   if(block.childElementCount===1)continue;
-  if(term)block.open=true;
-  block.ontoggle=()=>{
-   if(term)return;
-   if(!block.open){if(block.querySelector('[aria-current]'))try{sessionStorage.removeItem(key)}catch{} return}
-   for(const other of nav.children)if(other!==block)other.open=false;
-  };
+  if(term||expanded.has(name))block.open=true;
+  function remember(open){
+   if(term||!block.isConnected)return;
+   if(open)expanded.add(name);else expanded.delete(name);
+   try{
+    sessionStorage.setItem(key+':open',JSON.stringify([...expanded]));
+    if(!open&&block.querySelector('[aria-current]'))sessionStorage.removeItem(key);
+   }catch{}
+  }
+  head.addEventListener('click',()=>remember(!block.open));
+  block.ontoggle=()=>remember(block.open);
   nav.append(block);
  }
  if(!nav.childElementCount)return;
@@ -896,7 +957,7 @@ const taskIcons19=[
  [/./,'#c6b0ff','M5 6H10V11H5ZM5 14H10V19H5ZM5 22H10V27H5ZM14 8H27M14 16H27M14 24H27']
 ];
 function decorate19(){
- if(!compactRegions18.includes(area)&&!bones)return;
+ if(!r)return;
  const selector='.consoleRoutes :is(summary,a,button),.areaShortcuts>button,.kTop a,.fpDirect a,#breastSchool a,.bonesCompact .row a,details>a:not(.brainRow)';
  for(const n of [...host.querySelectorAll(selector),...document.querySelectorAll('.compactRegion18 .menuMain>.areaShortcuts>button')]){
   if(n.querySelector('img,svg')||n.closest('.areaMatches')||n.dataset.glyph19)continue;
@@ -908,16 +969,58 @@ function decorate19(){
   n.dataset.glyph19='';n.style.setProperty('--glyph19','url("'+uri+'")');
  }
 }
+// Hide only identical destinations. A customised or folded grid must never remove access.
+function reconcileRoutes(){
+ const query=search.value.trim();
+ if(query){
+  // The short label on a pinned classification can differ from its catalogue title.
+  const norm=value=>value.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]/g,'');
+  const pin=[...document.querySelectorAll('.areaGuide419 a')].find(a=>norm(a.textContent)===norm(query));
+  if(pin){
+   empty.hidden=true;
+   const dest=pin.getAttribute('href');
+   const existing=[...document.querySelectorAll('.areaMatches a,#cards a')].find(a=>a.getAttribute('href')===dest);
+   if(!existing){
+    const row=brainRow('a',{title:pin.title,description:'Схемы и классификации',url:dest,thumb:brainIcon('reference')});
+    // Preserve the pinned URL including the original pelvic return context.
+    row.href=dest;
+    host.prepend(row);
+    count.textContent=String((Number(count.textContent)||0)+1);
+   }
+  }
+  return;
+ }
+ const targets=new Set(),visited=new Set();
+ const priority=['.areaGuide419 a','#cards .atlasQuick a:not([hidden])','#cards .kQuick a',
+  '#cards>a.brainRow','#cards .consoleRoutes a','#cards .brainChildren a',
+  '#cards .kQuick+details a.brainRow','#cards .work [data-task=ssr]'];
+ for(const selector of priority){
+  for(const a of document.querySelectorAll(selector)){
+   if(visited.has(a)||a.closest('.qGrid[hidden]'))continue;
+   visited.add(a);
+   const dest=a.getAttribute('href');
+   if(!dest||dest.startsWith('#'))continue;
+   a.toggleAttribute('data-repeat21',targets.has(dest)&&!a.closest('.atlasQuick'));
+   targets.add(dest);
+  }
+ }
+ for(const group of host.querySelectorAll('details:has(>.brainChildren),.consoleRoutes details')){
+  group.toggleAttribute('data-repeat21',!group.querySelector('a:not([data-repeat21]),button'));
+ }
+}
+host.addEventListener('gridchange',reconcileRoutes);
 function render(){
  renderArea();
  if(!search.value.trim()&&regionalRoutes[area]){
+  if(area==='pelvis')search.placeholder='Свищ, прямая кишка, VI-RADS…';
+  if(area==='temporal-bone')search.placeholder='ВСП, лабиринт, холестеатома…';
   if(area==='spine')search.placeholder='Уровень, грыжа, стеноз, миелопатия…';
   if(area==='hip')search.placeholder='Губа, отёк, вертел, сумка…';
   if(area==='elbow')search.placeholder='Бицепс, вывих, онемение, хрящ…';
   mountQuickAccess(host,{area,groups:regionalFindings(r)});
  }
  consoleLinks(host,r,search.value.trim());
- if(!compact419[area]&&!search.value.trim()&&compactRegions18.includes(area)){
+ if(!search.value.trim()&&!compact419[area]){
   const section=[...host.querySelectorAll('.consoleRoutes details')].find(d=>d.querySelector('summary').textContent==='Описания');
   if(section){
    const b=document.createElement('button');b.type='button';b.setAttribute('aria-haspopup','dialog');
@@ -931,21 +1034,21 @@ function render(){
   }
  }
  directSearch?.();
+ reconcileRoutes();
  decorate19();
 }
-function renderArea(){host.replaceChildren();if(groupedMenu){renderGroupedMenu();return}
-if(area==='pelvis'&&!search.value.trim()){
- const choices=document.createElement('nav');choices.setAttribute('aria-label','Перейти в обновлённый раздел');
- choices.style.cssText='display:flex;gap:8px;grid-column:1/-1';
- for(const [key,name] of [['female','Женский таз'],['male','Мужской таз']]){
-  const a=document.createElement('a');a.textContent=name;a.href='region.html?area='+key+'-pelvis';
-  a.style.cssText='flex:1;text-align:center;padding:12px 4px;color:#a6eee0;background:#16323d;border-radius:10px;font-weight:600';
-  choices.append(a)
+function renderArea(){
+ host.replaceChildren();
+ renderGroupedMenu();
+ if(area==='pelvis'&&!search.value.trim()){
+  const nav=document.createElement('nav');nav.className='pelvisSwitch21';
+  nav.setAttribute('aria-label','Разделы малого таза');
+  for(const [key,name] of [['female','Женский таз'],['male','Мужской таз']]){
+   const a=document.createElement('a');a.textContent=name;a.href='region.html?area='+key+'-pelvis';nav.append(a);
+  }
+  host.prepend(nav);
  }
- host.append(choices)
 }
-const variants=clinicalQueries(search.value);
-const items=r.items.filter(i=>!search.value.trim()||variants.some(q=>matches(i,q)));count.textContent=items.length+' / '+r.items.length;empty.hidden=!!items.length;for(const g of groupItems(items)){const section=document.createElement('section');section.className='moduleGroup';section.dataset.group=g.id;const h=document.createElement('h2');h.className='moduleGroupTitle';h.textContent=g.title;const n=document.createElement('span');n.textContent=g.items.length;h.append(n);const d=document.createElement('p');d.className='moduleGroupDescription';d.textContent=g.description;const grid=document.createElement('div');grid.className='sectionCards';grid.append(...g.items.map(card));section.append(h,d,grid);host.append(section)}}
 if(r){document.title=r.name+' · MRIAtlas';document.querySelector('#regionImage').src=illustratedMenu?menuIcon(area+'-header'):r.image;search.addEventListener('input',()=>{saveBrainMenu();render()});render()}else{document.querySelector('#regionImage').hidden=true;search.parentElement.hidden=true;count.textContent='0';empty.hidden=true}
 
 if(r?.id==='knee')document.body.classList.add('knee272-menu');

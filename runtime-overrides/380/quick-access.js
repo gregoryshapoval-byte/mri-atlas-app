@@ -230,7 +230,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
   const rows=[...normal.map(row=>({...row,normal:true})),...items].filter(r=>r?.title&&r.url&&r.file);
   if(!rows.length&&!group.links?.length)continue;
   const topics=group.topics||(routes?.[key]&&findingTopics(group,routes[key]));
-  const branch=branches.find(b=>b.key&&(b.key===key||key.endsWith('|'+b.key)));
+  const branch=branches.find(b=>key===(b.key||b.title)||key.endsWith('|'+(b.key||b.title)));
   groups.set(key,{...group,head,rows,topics,branch});
   for(const row of rows)if(!photos.has(row.url))photos.set(row.url,row);
  }
@@ -257,7 +257,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
   const body=sheet('Все находки');
   const list=el('div','','qChoices');
   for(const g of groups.values()){
-   const only=g.links?.length===1?g.links[0]:null;
+   const only=!g.branch&&g.links?.length===1?g.links[0]:null;
    if(only){const a=el('a',g.title,'qTool');a.href=only.url;list.append(a);continue}
    const b=btn(g.head,()=>cards(g.key,0,null,null,true));b.prepend(icon(g.icon));list.append(b);
   }
@@ -274,8 +274,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
   prefs.order[index]=key;save();
  }
  const dlg=el('dialog','','qSheet');
- const unified=area==='elbow'||Object.keys(comparisons18).some(k=>k.startsWith(area+'/'));
- if(unified){nav.classList.add('menu19');dlg.classList.add('menu19')}
+ nav.classList.add('menu19');dlg.classList.add('menu19');
  const titleId=id+'Title';
  dlg.setAttribute('aria-labelledby',titleId);
  dlg.addEventListener('close',()=>{if(!dlg.open){dlg.remove();dlg.replaceChildren()}});
@@ -484,7 +483,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
      box.append(open,more);tiles.append(box);continue;
     }
     const b=btn(t.title,preview);
-    if(unified){
+    {
      const path=/^Норма/.test(t.title)?'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8 12l3 3 5-6':
        /Другие примеры/.test(t.title)?'M3 4h14v12H3ZM7 20h14V8M5 13l4-4 3 3 2-2 2 2':group.icon?.[1]||groupIcon[1];
      b.prepend(icon([t.color||group.icon?.[0]||'#93cfff',path]));
@@ -535,7 +534,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
   all.hidden=!prefs.closed&&[...groups.keys()].every(k=>prefs.order.slice(0,prefs.size).includes(k));
   grid.hidden=prefs.closed;grid.replaceChildren();
   prefs.order.slice(0,prefs.size).forEach((key,i)=>{
-   const g=info(key),direct=g.links?.length===1?g.links[0]:null,tile=el(g.url||direct?'a':'button');
+   const g=info(key),direct=!g.branch&&g.links?.length===1?g.links[0]:null,tile=el(g.url||direct?'a':'button');
    if(direct){tile.href=direct.url;tile.title=direct.title}else if(g.url){tile.href=g.url;tile.title=g.caption}else tile.type='button';
    tile.append(icon(g.url?pinIcon:g.icon),el('span',g.title));
    let timer,x,y,held=false;
@@ -554,6 +553,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
    };
    grid.append(tile);
   });
+  nav.dispatchEvent(new Event('gridchange',{bubbles:true}));
  }
  draw();
  const panel={nav,destroy(){

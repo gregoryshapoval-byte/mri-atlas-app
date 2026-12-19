@@ -125,11 +125,14 @@ const prompts={
 };
 const style=`
 #cards .work{display:grid;gap:7px;min-width:0;color:#e5edf5;font:14px/1.35 system-ui}
-#cards .work :is(button,a){color:#9fe6d9;background:#172b38;border:1px solid #33505e;border-radius:10px;font:inherit;min-height:42px;padding:8px;cursor:pointer;text-decoration:none;box-sizing:border-box;overflow-wrap:anywhere}
+#cards .work :is(button,a){color:#9fe6d9;background:#172b38;border:1px solid #33505e;border-radius:10px;font:inherit;min-height:44px;padding:8px;cursor:pointer;text-decoration:none;box-sizing:border-box;overflow-wrap:anywhere}
 #cards .work .row{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+#cards .work .row.areaShortcuts button{flex:1;font-size:13px;padding:5px}
+#cards .work .areaShortcuts+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+#cards .work .areaShortcuts+.row a{display:flex;align-items:center;font-size:13px;padding:6px;overflow-wrap:anywhere}
 #cards .work button[aria-pressed=true]{background:#86e2cf;color:#102129}
 #cards .work .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-#cards .work select{font:inherit;background:#182b38;color:inherit;border:1px solid #33505e;padding:6px;border-radius:9px;width:100%;height:43px}
+#cards .work select{font:inherit;background:#182b38;color:inherit;border:1px solid #33505e;padding:6px;border-radius:9px;width:100%;height:44px}
 #cards .work .lead{background:#123036;border-left:3px solid #8ce4d6;padding:9px}
 #cards .work small{display:block;color:#b5c8d8;font-size:12px}
 #cards .work .alert{color:#ffd39e}
@@ -164,6 +167,10 @@ export function work(host,brainRow,icon,render){
  const mode=state.mode;
  if(mode==='catalog'){root.append(btn('‹ По клинической задаче',()=>go('')));return false}
  if(!mode){
+   const personal=row(btn('★ Избранное',()=>go('stars')),btn('Недавние здесь',()=>go('recent')));
+   personal.classList.add('areaShortcuts');
+   personal.setAttribute('aria-label','Быстрый доступ в области');
+   root.append(personal);
    root.append(row(link('Позвонок · очаг и перелом','spine-guide.html#marrow'),link('Протокол','bone-protocol.html'),link('Сравнения','bone-guide.html'),link('Галерея','bone-lesions.html?from=bones#b282photos')));
    for(const [key,[title,description,id]] of Object.entries(sections)){
      const a=brainRow('a',{title,description,thumb:icon(id),url:key==='ssr'?'bone-ssr.html':undefined});
@@ -171,7 +178,7 @@ export function work(host,brainRow,icon,render){
      a.dataset.task=key;
      root.append(a);
    }
-   root.append(row(btn('★ Избранное',()=>go('stars')),btn('Последние 5',()=>go('recent'))));
+
    return true;
  }
  root.append(row(btn('‹ Задачи',()=>go('')),el('strong',sections[mode]?.[0]||(mode==='stars'?'Избранное':'Последние 5'))));

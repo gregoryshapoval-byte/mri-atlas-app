@@ -32,7 +32,9 @@ export function mountGuide(before,area=''){
  .guidePair419{display:grid;grid-template-columns:minmax(0,1fr) 32%;gap:4px;margin-bottom:4px}
  .guidePair419 #openGuide419{margin:0;padding:6px 9px;gap:5px;font-size:14px}
  .guidePair419 #openGuide419 svg{display:none}
- #guide419[data-find] header :is(input,select){display:none}
+ #guide419[data-find] header :is(input,select:not(.findingJump21)),#guide419:not([data-find]) .findingJump21{display:none}
+ #guide419 h3{scroll-margin-top:var(--guideTop,0px)}
+ #guide419 h3:focus{outline:2px solid #87d8c8;outline-offset:-2px}
  #openGuide419[hidden]{display:none}
  #openGuide419 span{margin-left:auto;font-size:19px}
  #guide419{background:#101b25;border:1px solid #374f5c;border-radius:18px;padding:0;width:min(620px,96vw);max-width:96vw;max-height:92dvh;overflow:auto;overscroll-behavior:contain}
@@ -75,6 +77,21 @@ export function mountGuide(before,area=''){
  dialog.innerHTML='<header><div>Схемы и классификации<button type="button" aria-label="Закрыть">✕</button></div><input type="search" aria-label="Поиск схемы" placeholder="Киста почки, FIGO, ПИРАДС 4…"><select aria-label="Анатомическая область"></select></header><section></section>';
  document.body.append(dialog);
  const field=dialog.querySelector('header input'),scope=dialog.querySelector('select'),list=dialog.querySelector('section');
+ const jump=document.createElement('select');
+ if(plan?.groups.length>1){
+  jump.className='findingJump21';jump.setAttribute('aria-label','Перейти к находке');
+  jump.add(new Option('К находке · '+plan.groups.length,''));
+  plan.groups.forEach((g,i)=>jump.add(new Option(g.title,String(i))));
+  scope.after(jump);
+  jump.onchange=()=>{
+   if(!jump.value)return;
+   const target=list.querySelectorAll('h3')[Number(jump.value)];
+   jump.value='';
+   if(!target)return;
+   dialog.style.setProperty('--guideTop',scope.parentElement.offsetHeight+'px');
+   target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
+  };
+ }
  if(area)scope.add(new Option('В разделе · '+names.get(area),'here'));
  scope.add(new Option('Все области',''));
  for(const [id,name] of names)if(guideRows.some(r=>r[0]===id))scope.add(new Option(name,id));
@@ -132,11 +149,18 @@ export function mountGuide(before,area=''){
  }
  button.onclick=()=>openGuide(false);
  list.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
-  const photo=a.closest('[data-frame]'),view=photo?.querySelector('.viewport419');
-  const position=view?[...list.querySelectorAll('.regionalWork')].indexOf(a.closest('.regionalWork')):-1;
+  const work=a.closest('.regionalWork')||a.previousElementSibling?.closest('.regionalWork');
+  let active=work;
+  if(findings&&!active){
+   let prev=a.previousElementSibling;
+   while(prev?.tagName==='A')prev=prev.previousElementSibling;
+   if(prev?.classList.contains('regionalWork'))active=prev;
+  }
+  const photo=active?.querySelector('[data-frame]:not([hidden])'),view=photo?.querySelector('.viewport419');
+  const position=view?[...list.querySelectorAll('.regionalWork')].indexOf(active):-1;
   save([field.value,scope.value,dialog.scrollTop,list.querySelector("h3")?.textContent==="Недавно открывали",findings,
    view?[position,Number(photo.dataset.frame),Number(photo.dataset.zoom),view.scrollLeft,view.scrollTop]:null]);
-  if(view)return;
+  if(a.closest('[data-frame]'))return;
   try{
    const url=a.getAttribute('href');
    const item=index.some(r=>r.url===url)?url:{url,query:normalize(field.value)};
