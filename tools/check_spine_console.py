@@ -27,6 +27,44 @@ def loaded():
  p.wait_for_function("document.querySelector('#slide canvas')?.width>300")
 go('region.html?area=spine')
 print('menu',p.locator('.brainRow').count(),p.locator('.sectionCard').count(),flush=True)
+for page,needle in [('region.html?area=bones','marrow'),('spine-stress.html','trauma')]:
+ go(page)
+ assert p.locator('a[href="spine-guide.html#'+needle+'"]').count(),page
+for page in ['stenosis','neck','chest','marrow','trauma','tumor']:
+ go('spine-guide.html#'+page)
+ assert p.locator('#topic').input_value()==page,(page,errors)
+ p.evaluate("document.querySelectorAll('main details').forEach(x=>x.open=true);document.querySelectorAll('main img').forEach(x=>x.loading='eager')")
+ p.wait_for_function("Array.from(document.querySelectorAll('main img')).every(x=>x.naturalWidth>0)")
+ width()
+ for href in p.locator('main a').evaluate_all('xs=>xs.map(x=>x.getAttribute("href"))'):
+  if not href.startswith('#'):assert (root/urlparse(href).path).exists(),href
+ if page=='stenosis':
+  for n in range(6):
+   p.select_option('#compare',str(n))
+   p.wait_for_function("Array.from(document.querySelectorAll('#examples img')).every(x=>x.naturalWidth>0)")
+  p.select_option('#value1','5')
+  p.select_option('#segment','4')
+  p.select_option('#value4','4')
+  t=p.locator('textarea').input_value()
+  assert 'справа (L5)' in t and 'слева · Lee (L5)' in t,t
+  p.click('#clearLevel')
+  assert 'L5–S1' not in p.locator('textarea').input_value()
+ if page in ['neck','chest']:
+  for n in range(7 if page=='neck' else 12):
+   p.select_option('#u0',str(n))
+   assert (('C'+str(n+2)) if page=='neck' else ('T'+str(n+1))) in p.inner_text('#nerve')
+ if page=='tumor':
+  for vals,count in [('433343',0),('111111',18),('113343',6),('112343',7),('111143',12),('111133',13)]:
+   for j,v in enumerate(vals):p.select_option('#score'+str(j),v)
+   assert p.inner_text('#sum').startswith('SINS '+str(count)+'/18'),p.inner_text('#sum')
+  p.select_option('#score1','0')
+  assert 'не рассчитан' in p.inner_text('#sum')
+  p.select_option('#es','6')
+  assert 'срочно' in p.inner_text('#esText')
+  p.click('#resetScore')
+  assert '0/6' in p.inner_text('#sum')
+ print(page,flush=True)
+go('region.html?area=spine')
 assert p.locator('.sectionCard').count()==0
 import json
 raw=(root/'anatomy-regions.js').read_text().split('=',1)[1].strip().rstrip(';')

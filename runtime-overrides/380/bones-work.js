@@ -164,7 +164,7 @@ export function work(host,brainRow,icon,render){
  const mode=state.mode;
  if(mode==='catalog'){root.append(btn('‹ По клинической задаче',()=>go('')));return false}
  if(!mode){
-   root.append(row(link('Протокол','bone-protocol.html'),link('Сравнения','bone-guide.html'),link('Галерея','bone-lesions.html?from=bones#b282photos')));
+   root.append(row(link('Позвонок · очаг и перелом','spine-guide.html#marrow'),link('Протокол','bone-protocol.html'),link('Сравнения','bone-guide.html'),link('Галерея','bone-lesions.html?from=bones#b282photos')));
    for(const [key,[title,description,id]] of Object.entries(sections)){
      const a=brainRow('a',{title,description,thumb:icon(id),url:key==='ssr'?'bone-ssr.html':undefined});
      if(key!=='ssr'){a.href='#'+key;a.onclick=e=>{e.preventDefault();go(key)}}
