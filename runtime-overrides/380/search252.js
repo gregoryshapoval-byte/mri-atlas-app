@@ -1,7 +1,10 @@
 import {searchEntries} from './search252-data.js';
-import {prepare, search, normalize, queryPrompt, routesForQuery, directCases, isBonePage} from './search252-core.js';
+import {regions} from "./anatomy-regions.js";
+import {searchAreas,prepare, search, normalize, queryPrompt, routesForQuery, directCases, isBonePage} from './search252-core.js';
 import {getItems, resumeURL, favoriteButton, clearRecent, storageAvailable} from './personal252.js';
 
+const regionNames = new Map(regions.map(r=>[r.id,r.name]));
+const regionScopes = id => searchAreas(regionNames.get(id));
 const entries = prepare(searchEntries);
 const byId = new Map(entries.map(entry => [entry.id, entry]));
 const byElementId = id => document.getElementById(id);
@@ -77,13 +80,16 @@ function render() {
   const query = input.value.trim();
   const personal = view === 'all' ? null : getItems(view).map(entry => byId.get(entry.id)).filter(Boolean);
   let found = query ? search(personal || entries, query, kind.value, area.value) : personal || [];
-  const foot=area.value==='Голеностоп и стопа';
-  if(query&&!personal&&kind.value==='all'&&(!area.value||foot)){
-    const hits=directCases(query,foot?'foot':undefined);
+  if(query&&!personal&&kind.value==='all'){
+    const hits=directCases(query).filter(h=>!area.value||regionScopes(h.area).includes(area.value));
     if(hits.length){
       const byUrl=new Map(found.map(e=>[e.url,e]));
       const seen=new Set(hits.map(e=>e.url));
-      found=[...hits.map(e=>byUrl.get(e.url)||{...e,area:'',text:''}),...found.filter(e=>!seen.has(e.url))];
+      const scopes=new Set(hits.flatMap(h=>regionScopes(h.area)));
+      // Keep canonical IDs and favorites. Avoid unrelated full-text hits for a localised finding.
+      const direct=hits.map(h=>({...byUrl.get(h.url),...h,area:regionNames.get(h.area),text:''}));
+      const local=found.filter(e=>!seen.has(e.url)&&(isBonePage(e.url)?scopes.has(e.area):!e.scopes.length||e.scopes.some(a=>scopes.has(a))));
+      found=[...direct,...local];
     }
   }
   let prompt='';

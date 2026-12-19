@@ -1168,5 +1168,102 @@ export const media={
     "tab": "MRF"
    }
   ]
+ },
+ "brain/ring21": {
+  "fields": [
+   "Локализация и размеры",
+   "Контур и толщина стенки",
+   "DWI и ИКД в центре и стенке",
+   "Перифокальные изменения"
+  ],
+  "frames": [
+   {
+    "tab": "Абсцесс",
+    "title": "Абсцесс · пример",
+    "caption": "T1 после контрастирования",
+    "file": "infect287/abscess-gd.png",
+    "url": "brain-infections.html?condition306=abscess&case306=abscess-gd&panel306=1&infectionCompare=1#infection-comparisons"
+   },
+   {
+    "tab": "Глиобластома",
+    "title": "Глиобластома · пример",
+    "caption": "T1 после контрастирования",
+    "file": "infect287/gbm-gd.png",
+    "url": "brain-infections.html?condition306=abscess&case306=abscess-gd&panel306=1&infectionCompare=1#infection-comparisons"
+   }
+  ]
+ },
+ "spine/veins21": {
+  "fields": [
+   "Уровень и протяжённость",
+   "Сосуды по поверхности спинного мозга",
+   "Сигнал спинного мозга и конуса",
+   "Контрастное усиление, если оценивалось"
+  ],
+  "frames": [
+   {
+    "tab": "T2",
+    "title": "Расширенная перимедуллярная вена",
+    "caption": "Сагиттальная T2 · красная стрелка",
+    "file": "davf/spine-a.webp",
+    "url": "dural-av-fistula.html?branch=spine"
+   },
+   {
+    "tab": "T1 + КУ",
+    "title": "Извитой сосуд по поверхности спинного мозга",
+    "caption": "Тот же пациент · после контрастирования",
+    "file": "davf/spine-b.webp",
+    "url": "dural-av-fistula.html?branch=spine"
+   }
+  ]
+ },
+ "wrist/lunate21": {
+  "fields": [
+   "Сторона и локализация изменений",
+   "Сигнал на T1 и жидкостно-чувствительных сериях",
+   "Форма и высота полулунной кости",
+   "ТФХК и соседние суставные поверхности"
+  ],
+  "frames": [
+   {
+    "tab": "Кинбек",
+    "title": "Болезнь Кинбека · деформация кости",
+    "caption": "Составная иллюстрация · рентгенография, КТ и МРТ",
+    "file": "wrist-comparisons/kienbock.jpg",
+    "url": "wrist-clinical.html#kienbock"
+   },
+   {
+    "tab": "Импакция",
+    "title": "Локтезапястная импакция",
+    "caption": "Корональная T2 FS · локтевая сторона полулунной кости",
+    "file": "wrist-comparisons/impaction-wear.jpg",
+    "url": "wrist-clinical.html#ulnocarpal-impaction"
+   }
+  ]
+ },
+ "female-pelvis/param21": {
+  "fields": [
+   "Размеры и локализация опухоли",
+   "Наружный стромальный ободок",
+   "Правый параметрий",
+   "Левый параметрий",
+   "Смежные структуры"
+  ],
+  "frames": [
+   {
+    "tab": "Сагиттальная",
+    "title": "Опухоль шейки матки",
+    "caption": "T2 · сагиттальная плоскость",
+    "file": "uterine281/cc-6-a.jpg",
+    "url": "cervical-cancer.html?ucase281=cc-6&frame=0#real281"
+   },
+   {
+    "tab": "Косая",
+    "title": "Распространение в параметрий",
+    "caption": "Тот же случай · косая T2",
+    "file": "uterine281/cc-6-b.jpg",
+    "url": "cervical-cancer.html?ucase281=cc-6&frame=1#real281"
+   }
+  ]
  }
 };

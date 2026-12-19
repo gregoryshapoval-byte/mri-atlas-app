@@ -75,5 +75,5 @@ with sync_playwright() as pw:
     assert w.locator('textarea').first.input_value()=='TEST'
     assert not errors,errors
     if not sys.argv[1:]:
-        assert total==39
+        assert total==43
     b.close()

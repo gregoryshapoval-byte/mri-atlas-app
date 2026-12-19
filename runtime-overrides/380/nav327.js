@@ -470,3 +470,12 @@ function renderTreated331(r){
  for(const row of r.therapy.cards){const a=make('article',undefined,'candidate');a.dataset.therapyCard=row.id;a.append(make('h4',row.title),make('p',row.body));
  if(row.refs.length){const d=make('details');d.append(make('summary','Источники'));for(const id of row.refs){const src=sources[id];if(src)d.append(link(src.title,src.url),make('br'));}a.append(d);}root.append(a);}
 }
+
+// Open the existing comparison without presetting an ADC finding.
+// Consume the parameter so back/reload cannot reopen a dismissed dialog.
+if(rootUrl.searchParams.get('openDwi21')==='1'){
+ const destination = new URL(location.href);
+ destination.searchParams.delete('openDwi21');
+ history.replaceState(history.state,'',destination);
+ openDiffusion($('#openDiffusion327'));
+}
