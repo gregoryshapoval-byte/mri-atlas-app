@@ -65,7 +65,7 @@ function highlightStructure(viewer,structure){
  }
  const point=footView?footView.footPoint(viewer.ann.slice(frame),structure):viewer.ann.slice(frame)?.points.find(p=>p.structure===structure);
  if(!point)return;
- if(moduleName==='hip-mri'&&[7412,7413,7421,7432,7449].includes(structure)){
+ if(moduleName==='hip-mri'&&[7255,7256,7428,7412,7413,7421,7432,7449].includes(structure)){
   const ann=viewer.ann;
   if(!ann.hipFocusButton){
    const button=document.createElement('button');button.type='button';button.textContent='Все метки';button.style.cssText='min-height:44px;color:#90e2d7;background:#142833;border:1px solid #375966;border-radius:10px';

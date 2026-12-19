@@ -84,7 +84,7 @@ export function addHipBursae(data) {
   }
 
   // Projection fields use the source slice coordinates. Never interpolate unlabelled slices.
-  const nerves=new Set([7412,7413,7421,7432,7449]);
+  const nerves=new Set([7255,7256,7428,7412,7413,7421,7432,7449]);
   data.masksInPoints=true;
   for(const series of data.seriesIndex.filter(s=>s.group==='multiplanar')){
     const ss=data.seriesSlices[series.id]??={};

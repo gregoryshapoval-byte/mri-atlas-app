@@ -18,7 +18,7 @@ function zoom(z){let p=$('#pan');p.firstChild.style.width=z*100+'%';p.scrollLeft
 $('#whole').onclick=()=>zoom(1);$('#big').onclick=()=>zoom(2);$('#close').onclick=()=>dlg.close();
 const planes=['Акс','Кор','Саг'];
 function matchesFor(series,item){
- const ids=facetID?[facetID]:{med:[147101,147102,9512],min:[147103,9514],bursa:[2415],psoas:[9504],ham:[9470],add:[2284],sci:[7449],glut:[7432],fem:[7421],obt:[7413],lfc:[7412],ifi:[2273]}[item[0]],out=[];
+ const ids=facetID?[facetID]:{s3:[7255],s4:[7256],plexus:[7428],med:[147101,147102,9512],min:[147103,9514],bursa:[2415],psoas:[9504],ham:[9470],add:[2284],sci:[7449],glut:[7432],fem:[7421],obt:[7413],lfc:[7412],ifi:[2273]}[item[0]],out=[];
  for(const f of series.frames){
  const slice=annotationSlice(labels,series,f);
  const regions=(slice?.regions||[]).filter(r=>ids.includes(r.structure));
@@ -73,8 +73,34 @@ function path(){
 }
 function isNerve(){return ['sci','glut','fem','obt','lfc'].includes(d[0])}
 function change(v){mode=v;point=null;$('#norm').setAttribute('aria-pressed',!v);$('#case').setAttribute('aria-pressed',v);if(v)path();else normal()}
+const rootNames={s3:'S3',s4:'S4',plexus:'Крестцовое сплетение'};
+const endoCases={sci:'sciatic',glut:'gluteal',fem:'femoral',obt:'obturator',s3:'roots',s4:'roots',plexus:'roots'};
+const entry=new URLSearchParams(location.search);
+function bridge(key){
+ const nav=document.createElement('nav');nav.id='endoBridge';
+ const origin=entry.get('fromCase'),frame=Number(entry.get('returnFrame'));
+ const link=(text,url)=>{const a=document.createElement('a');a.textContent=text;a.href=url;nav.append(a)};
+ const back=/^nerve-(roots|sciatic|gluteal|obturator|femoral|pudendal)$/.test(origin);
+ const url='endometriosis.html?tab=cases&endocase=';
+ if(back)link('‹ К исходному случаю',url+origin+'&frame='+(Number.isInteger(frame)&&frame>=0?frame:0));
+ if(endoCases[key]&&origin!=='nerve-'+endoCases[key])link('Эндометриоз · '+(rootNames[key]?'S3–S4':'МР-пример'),url+'nerve-'+endoCases[key]);
+ if(['sci','glut'].includes(key))link('S3–S4 и сплетение','#plexus');
+ if(nav.children.length)main.prepend(nav);
+}
+function rootView(key){
+ mode=false;point=null;d=[key,rootNames[key]];sel.selectedIndex=-1;
+ const opt=new Option(rootNames[key],key,true,true);opt.dataset.root='1';sel.add(opt);
+ main.innerHTML='<h2 style="margin:8px 0;font-size:18px">Крестцовое сплетение</h2><nav id="roots"></nav><section id="box"></section><section><b>От крестцовых отверстий к сплетению</b><p>Проследи передние ветви S3 и S4 от передних крестцовых отверстий. Ориентир для сплетения — передняя поверхность грушевидной мышцы.</p><p>При эндометриозе заднелатерального параметрия раздельно оцени контакт, смещение и охват нервных структур, затем распространение к большой седалищной вырезке.</p><small>Пунктир обозначает проекцию по меткам нормального атласа. По отдельному срезу границы инфильтрации не определяют. Pelvic nerve endometriosis, 2025 · PMC12179019.</small><nav><a href="#sci">Седалищный нерв</a><a href="#glut">Верхний ягодичный нерв</a></nav></section>';
+ for(const [id,title] of Object.entries(rootNames)){
+  const b=document.createElement('button');b.textContent=title;b.setAttribute('aria-pressed',id===key);b.onclick=()=>location.hash=id;$('#roots').append(b)
+ }
+ bridge(key);normal();window.scrollTo(0,0)
+}
 function render(){
  facetID=0;
+ sel.querySelector('[data-root]')?.remove();
+ const key=location.hash.slice(1);
+ if(Object.hasOwn(rootNames,key))return rootView(key);
  d=rows.find(x=>x[0]===location.hash.slice(1))||rows[0];sel.value=d[0];
  const other=rows.find(x=>x[0]===d[11]),facet=['med','min','bursa'].includes(d[0]);
  main.innerHTML='<p>'+d[5].split('|')[1]+'</p><nav><button id="norm">Норма</button><button id="case">Патология</button><button id="rep">Описание</button></nav><section id="box"></section>'+
@@ -103,6 +129,7 @@ function render(){
    $('#box').scrollIntoView({block:'start'});
   };
  });
+ bridge(d[0]);
  const targetFrames={sci:[19,35],fem:[9,25],obt:[26,37],glut:[11,16],lfc:[9,14],ham:[33,36],add:[33,43],psoas:[22,39],ifi:[39,36]};
  if(targetFrames[d[0]])bs.forEach((b,i)=>{const prev=b.onclick;b.onclick=()=>{
   prev();if(mode)change(false);
