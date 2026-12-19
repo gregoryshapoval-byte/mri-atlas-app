@@ -332,6 +332,9 @@ const compact419={
  ['adrenals','Надпочечники','Аденома, кровоизлияние, другие очаги','узел'],
  ['spleen','Селезёнка','Очаговые и диффузные изменения','орган'],
  ['retroperitoneum','Забрюшинное пространство','Локализация образования','зоны'],
+ ['bowel79.html#implants79','Брюшина · импланты и PCI','Асцит, диссеминация, карта 13 областей','зоны'],
+ ['bowel79.html#crohn79','Кишечник · МР-энтерография','Болезнь Крона, стриктура, непроходимость','кишка'],
+ ['bowel79.html#vessels79','Мезентериальные сосуды','ВБА, ВБВ, тромбоз и ишемия','сосуды'],
  ['peritoneum-spaces','Брюшина и фасции','Пространства и пути распространения','зоны'],
  ['abdomen-ct','КТ · нормальная анатомия','Срезы и ориентиры','срезы']],
  'face-neck':[
@@ -369,6 +372,8 @@ function organMenu(region){
  'кость':'M10 19C1 15 9 2 15 10C21 3 28 12 21 17L31 28C39 20 47 33 39 36C41 44 29 46 27 37Z',
  'ход':'M20 6Q16 18 24 24L24 42M27 6Q23 15 30 20L30 42M22 24L9 34M30 26L40 17',
  'узел':'M12 14A8 7 0 1 0 28 14A8 7 0 1 0 12 14M20 32A9 7 0 1 0 38 32A9 7 0 1 0 20 32',
+ 'кишка':'M8 33V14Q8 7 15 7H34Q41 7 41 14V30Q41 37 34 37H27V43M16 15H30Q36 15 32 21H17Q11 21 15 27H32M17 33H21',
+ 'сосуды':'M21 5V43M27 5V43M21 13L7 21M27 15L41 23M21 26L9 36M27 28L39 37',
  'орган':'M11 35Q5 23 16 11Q28 1 37 14Q42 22 32 28Q24 31 22 38Q15 44 11 35Z'};
  const icons=new Map(),labels=new Map(),groups=[],fold=[];
  for(const [name,title,description,key,sub] of spec){
@@ -636,7 +641,8 @@ const regionalRoutes={
   ["Очаг в почке","kidneys.html"],
   ["Надпочечник","adrenals.html"],
   ["За брюшиной","retroperitoneum.html","adrenals.html","kidneys.html"],
-  ["Брюшина","peritoneum-spaces.html","retroperitoneum.html"],
+  ["Брюшина","peritoneum-spaces.html","bowel79.html#implants79","retroperitoneum.html"],
+  ["Кишечник","bowel79.html#crohn79","bowel79.html#vessels79"],
   ["Норма на КТ","abdomen-ct.html"]
  ],
  'upper-limb':[

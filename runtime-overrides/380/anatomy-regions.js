@@ -2130,6 +2130,24 @@ export const regions=[
     "image": "home-icons/abdomen.svg",
     "items": [
       {
+        "title": "Брюшина · импланты и PCI",
+        "description": "Асцит · карциноматоз · диссеминация · индекс Sugarbaker",
+        "url": "bowel79.html#implants79",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ", "thumb": "abd79/77.png", "contentKind": "clinical"
+      },
+      {
+        "title": "Кишечник · МР-энтерография",
+        "description": "Болезнь Крона · илеит · стриктура · непроходимость",
+        "url": "bowel79.html#crohn79",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ", "thumb": "abd79/66.png", "contentKind": "clinical"
+      },
+      {
+        "title": "Мезентериальные сосуды",
+        "description": "ВБА · ВБВ · тромбоз · острая ишемия · NOMI",
+        "url": "bowel79.html#vessels79",
+        "type": "КЛИНИЧЕСКИЙ МОДУЛЬ", "thumb": "abd79/27.png", "contentKind": "clinical"
+      },
+      {
         "title": "МРТ · нормальная анатомия",
         "description": "71 срез · T1 и T2 SPIR · почки и сосуды",
         "url": "abdomen-mri.html",

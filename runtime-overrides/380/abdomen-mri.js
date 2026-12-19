@@ -9,19 +9,22 @@ const levels=[
  ['Ворота почек · аорта',14,18,57,[[77,151,'Правая почка'],[173,154,'Левая почка'],[133,119,'Аорта']]],
  ['Нижние отделы почек',20,21,66,[[77,151,'Правая почка'],[169,147,'Левая почка']]]
 ]
-const organs=[['liver','Печень'],['biliary-mrcp','МРХПГ'],['pancreas','Поджелудочная железа'],['spleen','Селезёнка'],['kidneys','Почки'],['adrenals','Надпочечники'],['retroperitoneum','Забрюшинное пространство'],['peritoneum-spaces','Брюшина и фасции']]
+const organs=[['liver','Печень'],['biliary-mrcp','МРХПГ'],['pancreas','Поджелудочная железа'],['spleen','Селезёнка'],['kidneys','Почки'],['adrenals','Надпочечники'],['retroperitoneum','Забрюшинное пространство'],['peritoneum-spaces','Брюшина и фасции'],['bowel79','Брюшина и кишечник']]
 for(const [url,name] of organs){const a=document.createElement('a');a.href=url+'.html';a.textContent=name;$('links').append(a)}
 const canvas=$('view'),ctx=canvas.getContext('2d'),key='abdMR420'
 let {s=1,i=12,z=1,x=128,y=128,show=true}=JSON.parse(sessionStorage.getItem(key)||'{}')
 const query=new URLSearchParams(location.search)
 const route=Number(query.get('level'))
 const requested=route===6?2:route>=2?route+1:route
-if(query.has('level')&&levels[requested]){s=1;i=levels[requested][2];z=1;x=y=128;show=true}
-if(query.has('slice')&&/^\d+$/.test(query.get('slice'))){s=1;i=+query.get('slice');x=y=128;z=1;show=true}
+const restore=performance.getEntriesByType('navigation')[0]?.type==='back_forward'&&history.state?.abdMR79
+if(restore)({s,i,x,y,z,show}=restore)
+else if(query.has('level')&&levels[requested]){s=1;i=levels[requested][2];z=1;x=y=128;show=true}
+else if(query.has('slice')&&/^\d+$/.test(query.get('slice'))){s=1;i=+query.get('slice');x=y=128;z=1;show=true}
 const img=await Promise.all(['abd-mr0.webp','abd-mr1.webp','abd-k.png'].map(async src=>{const a=new Image();a.src=src;await a.decode();return a}))
 levels.forEach(([name],j)=>$('level').add(new Option(name,j)))
 $('level').add(new Option('Выбрать ориентир…',''))
 const clamp=(v,a,b)=>Math.max(a,Math.min(v,b))
+let persistTimer
 function draw(){
  i=clamp(i,0,34+s)
  const near=levels.reduce((a,b)=>Math.abs(a[1+s]-i)<=Math.abs(b[1+s]-i)?a:b)
@@ -58,7 +61,10 @@ function draw(){
  }
  if(s&&show&&exact&&near===levels[2])msg+=' · Голубые метки — ориентировочные зоны, контуры желез на этой серии не прослеживаются уверенно.'
  $('txt').textContent=msg||(show?'На этом срезе нет разметки. Выберите ориентир выше.':'Метки скрыты')
- sessionStorage.setItem(key,JSON.stringify({s,i,x,y,z,show}))
+ const state={s,i,x,y,z,show}
+ sessionStorage.setItem(key,JSON.stringify(state))
+ clearTimeout(persistTimer)
+ persistTimer=setTimeout(()=>history.replaceState({...history.state,abdMR79:state},''),100)
 }
 function change(n){if(n===s)return
  const anchors=[...levels,[null,34,35]]
@@ -71,6 +77,9 @@ $('mask').onclick=()=>{show=!show;draw()}
 $('zoom').onclick=()=>{z=z===1?2:z===2?3:1;draw()}
 $('pos').oninput=e=>{i=+e.target.value;draw()}
 $('prev').onclick=()=>{i--;draw()};$('next').onclick=()=>{i++;draw()}
+document.addEventListener('click',e=>{
+ if(e.target.closest('a'))history.replaceState({...history.state,abdMR79:{s,i,x,y,z,show}},'')
+},true)
 let drag
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,x,y,i]}
 canvas.onpointermove=e=>{if(!drag)return

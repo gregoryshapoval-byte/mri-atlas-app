@@ -1,4 +1,11 @@
 export const guideRows=[
+ ["abdomen","bowel79.html?guide419=implants79#implants79","Брюшина · импланты и асцит","карциноматоз","канцероматоз","PAUSE"],
+ ["abdomen","bowel79.html?guide419=pci79#pci79","МР-PCI · карта 13 областей","индекс канцероматоза","Sugarbaker","PCI"],
+ ["abdomen","bowel79.html?guide419=crohn79#crohn79","МР-энтерография · активность болезни Крона","терминальный илеит","фистула","БК"],
+ ["abdomen","bowel79.html?guide419=stenosis79#stenosis79","Стриктура тонкой кишки · SAR 2025","стеноз","престенотическое расширение"],
+ ["abdomen","bowel79.html?guide419=sbo79#sbo79","Тонкокишечная непроходимость","закрытая петля","странгуляция"],
+ ["abdomen","bowel79.html?guide419=vessels79#vessels79","Мезентериальная ишемия · ВБА и ВБВ","тромбоз","NOMI","ишемия кишки"],
+ ["abdomen","bowel79.html?guide419=normal79#normal79","Сосуды брыжейки · КТ-анатомия","верхняя брыжеечная артерия","НБА","чревный ствол"],
  ["abdomen","pancreas.html?guide419=ipmn456#ipmn456","IPMN · оценка HRS и WF","Kyoto 2024","ИПМН"],
  ["abdomen","pancreas.html?guide419=pdac456#pdac456","ПЖ · сосудистый контакт при PDAC","резектабельность","ВБА","АИП"],
  ["abdomen","pancreas.html?guide419=atl456#atl456","Панкреатит · классификация скоплений","Атланта","WON","ANC","APFC"],
