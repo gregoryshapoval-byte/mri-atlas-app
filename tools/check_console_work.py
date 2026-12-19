@@ -73,7 +73,7 @@ with sync_playwright() as pw:
         }""")
         print(area,n,errors,flush=True)
         counts=[x+y for x,y in zip(counts,n)]
-    assert counts==[45,150] and not errors,(counts,errors)
+    assert counts==[46,152] and not errors,(counts,errors)
     p.goto('http://atlas.test/region.html?area=knee',wait_until='domcontentloaded')
     p.click('.guidePair419 button:last-child')
     p.locator('[data-mode=photos]').first.click()

@@ -19,7 +19,7 @@ function score(zone,series=zone==='PZ'?'DWI':'T2'){
  el('scoreFigure').innerHTML=series==='DWI'?figures.signals:zone==='TZ'?figures.tz:figures.pzT2;
  el('upgradeRule').textContent=zone==='PZ'?'PZ: итог по DWI. DWI 3 + DCE+ → 4; DWI 3 + DCE−/X → 3 (при X контрастная оценка не выполнена). T2-балл отдельно не повышает итог при диагностическом DWI.':'TZ: итог по T2. T2 2 + DWI 4–5 → 3; T2 3 + DWI 5 → 4. T2 1, 4 и 5 дают ту же итоговую категорию. DCE категорию не меняет.';
 }
-for(const b of document.querySelectorAll('[data-score-zone]'))b.addEventListener('click',()=>{score(b.dataset.scoreZone);el('calcZone').value=b.dataset.scoreZone;calculate();});
+for(const b of document.querySelectorAll('[data-score-zone]'))b.addEventListener('click',()=>{score(b.dataset.scoreZone);el('calcZone').value=b.dataset.scoreZone;el('calcZone').dispatchEvent(new Event('change'));});
 for(const b of document.querySelectorAll('[data-series]'))b.addEventListener('click',()=>score(scoreZone,b.dataset.series));
 score('PZ');
 const sectorData=globalThis.ProstateSectors186;
@@ -40,6 +40,11 @@ el('enlargeMap').addEventListener('click',()=>{zoomMode='map';el('zoomSectorName
 rows(el('scanRows'),data.scan);
 function calculate() {
  const zone = el('calcZone').value;
+ if(['calcT2','calcDwi','calcDce','calcZone'].some(id=>el(id).value==='')){
+  el('calcResult').textContent='Категория не рассчитана';
+  el('calcReason').textContent='Укажите зону, T2, DWI и DCE. Для недоступной серии выберите X.';
+  el('calcExample').hidden=true;delete el('calcExample').dataset.case;return;
+ }
  const r = ProstateRules.assess({
   zone, t2:Number(el('calcT2').value), dwi:el('calcDwi').value==='X'?'X':Number(el('calcDwi').value),
   dce:el('calcDce').value, adequate:el('adequate').checked,
@@ -54,7 +59,21 @@ function calculate() {
  example.textContent = r.score===null ? '' : (direct?'МР-пример сочетания серий ':'Типичный МР-пример категории ')+zone+' · PI-RADS '+r.score;
  example.title='Иллюстрация итоговой категории, не обязательно исходного сочетания баллов';
 }
-for(const id of ['calcZone','calcT2','calcDwi','calcDce','adequate'])el(id).addEventListener('change',calculate);calculate();
+for(const id of ['calcZone','calcT2','calcDwi','calcDce','adequate'])el(id).addEventListener('change',()=>{
+ if(el('mode21').textContent.startsWith('Учебный'))el('mode21').textContent='Изменённый пример · проверьте все исходные значения';
+ calculate();
+});
+el('clear21').onclick=()=>{
+ for(const id of ['calcZone','calcT2','calcDwi','calcDce']){
+  const field=el(id);
+  if(field.options[0].value!=='')field.add(new Option('Выберите…',''),0);
+  field.value='';
+ }
+ el('adequate').checked=false;
+ el('mode21').textContent='Свой очаг · подтвердите качество серий';
+ calculate();el('calcZone').focus();
+};
+calculate();
 el('calcShortcut').addEventListener('click',()=>{
  activate(el('tab-lesions'));
  el('assessment').open = true;

@@ -286,6 +286,9 @@ function update() {
   box.replaceChildren(h('h3',result.score===null?'Категория не назначена':'O-RADS MRI '+result.score),h('p',result.reason));
   const actions = $('#ovResultActions');
   actions.replaceChildren();
+  if(values.context==='acute')actions.append(action('Перекрут и другие причины острой боли',()=>{
+   const acute=$('#acute21');acute.open=true;moveTo(acute);
+  }));
   if (solid && values.kinetics) actions.append(action('Сравнить кривые 3–5',()=>{
     const curves = $('#ov-borderline');
     curves.open = true;

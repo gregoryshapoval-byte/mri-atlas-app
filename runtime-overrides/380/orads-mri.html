@@ -1,7 +1,30 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10171f"><title>Образования придатков · реальные МРТ и O-RADS MRI</title><link rel="stylesheet" href="orads-mri.css"><link rel="stylesheet" href="ovary280.css"><link rel="stylesheet" href="app-tools251.css"><link rel="stylesheet" href="orads-console.css"></head><body data-report-tools>
 <header><a href="region.html?area=pelvis">‹ Малый таз</a><span>MRI <b>Atlas</b></span></header><main><h1>Образования придатков</h1>
 <nav class="ovNav" aria-label="Разделы"><a href="#score">Калькулятор</a><a href="#ov-guide">Критерии</a><a href="#real">МР-примеры</a><a href="#compare">Отличия</a><a href="#scan280">Протокол</a><a href="#report280">Шаблон</a></nav>
-<div data-diagnostic-navigator-slot></div><section id="score"><h2>Оценка O-RADS MRI</h2><form id="ovScore"></form><div id="ovResult" class="ovResult" role="status" aria-live="polite"></div><div id="ovResultActions" class="ovActions"></div></section>
+<div data-diagnostic-navigator-slot></div><section id="score"><h2>Оценка O-RADS MRI</h2><details id="acute21" style="scroll-margin-top:70px;padding:10px;border:1px solid #ba805b;border-radius:12px;margin:8px 0">
+<summary>Острая боль · перекрут придатков</summary>
+<p><strong>При подозрении на перекрут срочно сообщите гинекологу.</strong> Не откладывайте связь ради дополнительных серий или расчёта O-RADS MRI.</p>
+<p><b>Признак</b> · на смежных T2 проследите закрученную сосудистую ножку от увеличенного яичника. Сопоставьте отёк стромы, периферические фолликулы и положение второго яичника.</p>
+<p><b>Отличие</b> · кровь в кисте яркая на T1 FS, сгусток не усиливается. Извитая расширенная труба с толстой усиливающейся стенкой и рестрикцией содержимого поддерживает пиосальпинкс.</p>
+<p><b>Ловушка</b> · сохранённое усиление стромы не исключает частичный или интермиттирующий перекрут. Без КУ перфузия не оценена. Кровоизлияние возможно и при перекруте.</p>
+<svg viewBox="0 0 300 123" width="100%" role="img" aria-label="Условная корональная схема перекрута левых придатков">
+<path d="M37 48 Q74 14 120 47 M177 47 Q200 15 232 47" fill="none" stroke="#df9ca6" stroke-width="5"/>
+<path d="M115 39 Q150 22 185 39 Q186 65 159 84 L159 99 H141 V84 Q114 65 115 39" fill="#ba7186"/>
+<ellipse cx="46" cy="58" rx="19" ry="12" fill="#76cabb"/><ellipse cx="247" cy="68" rx="37" ry="28" fill="#76cabb"/>
+<path d="M260 9 Q193 17 232 28 T226 44 L235 51 M276 9 Q213 15 240 25 T235 43 L248 51" fill="none" stroke="#ffc469" stroke-width="4"/>
+<g fill="#18384b"><circle cx="221" cy="69" r="5"/><circle cx="229" cy="82" r="5"/><circle cx="247" cy="87" r="5"/><circle cx="264" cy="81" r="5"/><circle cx="272" cy="66" r="5"/></g>
+<g fill="currentColor" font-size="12"><text x="12" y="88">Справа</text><text x="134" y="117">Матка</text><text x="222" y="116">Слева</text><text x="146" y="15">Ножка →</text></g></svg>
+<small>Схема COR · слева у пациентки увеличен яичник. Золотым показана ножка.</small>
+<p>Сравнить на МРТ</p>
+<p><a href="?ovcase=normal-atlas&amp;frame=0#real">Норма · T2 AX</a> · <a href="?ovcase=normal-atlas&amp;frame=2#real">T2 COR</a> · <a href="?ovcase=pyosalpinx#real">Пиосальпинкс</a> · <a href="?ovcase=dysgerminoma#real">Геморрагическая киста справа при опухоли слева</a></p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7007053/#f5">Перекрут · опубликованная МРТ, рис. 5 (онлайн)</a></p>
+<details><summary>Описание и заключение</summary><p>Сторона __. Размер и положение яичника __. Ножка __. Строма и фолликулы __. Кровь __. Усиление и ограничения __. Труба __. Свободная жидкость __. Признаки перекрута __. Кому и когда сообщено __.</p></details>
+</details><script>
+if(location.hash==='#acute21'){
+ const a=document.getElementById('acute21');a.open=true;
+ window.addEventListener('load',()=>{const c=document.getElementById('ov-context');if(c){c.value='acute';c.dispatchEvent(new Event('change',{bubbles:true}))}requestAnimationFrame(()=>a.scrollIntoView())});
+}
+</script><form id="ovScore"></form><div id="ovResult" class="ovResult" role="status" aria-live="polite"></div><div id="ovResultActions" class="ovActions"></div></section>
 <section id="ov-guide" tabindex="-1">
 <h2>Критерии категории</h2>
 <div class="ovGuidePicker"><div><label for="ovCategory">Категория O-RADS MRI</label><select id="ovCategory"></select></div><div><label for="ovCriterion">Вариант</label><select id="ovCriterion"></select></div></div>

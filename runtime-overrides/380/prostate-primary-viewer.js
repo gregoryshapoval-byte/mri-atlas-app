@@ -78,6 +78,16 @@ function render(){
   const b=button(p.label||'Панель '+(i+1),()=>{index=i;renderFrame()});b.dataset.index=i;panelButtons.append(b);
  }
  context.textContent=selected.id.match(/^(PZ|TZ)-/)?'Опубликованная учебная подборка по категориям; точный размер, гистология и исходные серии, которых нет на рисунке, не домысливаются.':'Опубликованное самостоятельное наблюдение/сравнение. Не тот же пациент, что в соседней карточке.';
+ if(['focal-prostatitis','pz-cancer','esur-pz4'].includes(selected.id)){
+  context.replaceChildren(el('strong','С чем перепутать? '),el('span',selected.id==='focal-prostatitis'?
+   'Здесь показан фокальный простатит в динамике. Гранулематозный вариант у этого пациента не подтверждён.':
+   selected.id==='pz-cancer'?'Рак правой PZ с гистологией. DCE на этом рисунке нет.':'Отдельный пример категории 4 с DCE. Категория отражает подозрение на рак.'));
+  context.append(el('p','Низкий T2 и ИКД, яркий high-b DWI и раннее усиление возможны и при гранулематозном простатите. Уточните внутрипузырную БЦЖ-терапию, вмешательства и динамику ПСА. МРТ не всегда позволяет исключить опухоль. Сам анамнез не основание снижать категорию.'),
+    anchor('Источник · имитаторы рака','https://pmc.ncbi.nlm.nih.gov/articles/PMC4656245/'));
+  for(const [id,title] of [['focal-prostatitis','Воспаление · динамика'],['pz-cancer','Рак · гистология'],['esur-pz4','PZ · T2, DWI, ИКД, DCE']]){
+   if(id!==selected.id)context.append(button(title,()=>{choose(id);heading.scrollIntoView({block:'start'})}));
+  }
+ }
  normal.href=normalLink(selected.normalFrame,selected.id);
  detailsHost.replaceChildren();
  appendCaseScheme(detailsHost,'prostate',selected.scheme);

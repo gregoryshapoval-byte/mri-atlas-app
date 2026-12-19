@@ -45,7 +45,7 @@ with sync_playwright() as pw:
             assert p.locator('#guide419 input').is_visible()
             p.keyboard.press('Escape')
         print(width,total,errors,flush=True)
-        assert total==[57,45,125] and not errors
+        assert total==[57,46,131] and not errors
     p.goto(base+'abdomen')
     p.click('.guidePair419 button:last-child')
     p.locator('#guide419 a').last.click()
