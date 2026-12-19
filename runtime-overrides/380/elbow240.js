@@ -103,7 +103,7 @@ const photosJump = jump('Снимки', gallery);
 jump('Схема', figure);
 const reportJump = jump('Описание', notes);
 const signsJump = jump('Признаки', description);
-const pairBox=h('div');
+const pairBox=h('div');pairBox.className='tendonTools';
 const relatedJump = jump('Сравнить', related);
 const openRelated=relatedJump.onclick;
 notes.addEventListener('click',event=>{
@@ -183,14 +183,14 @@ function choose(pattern) {
   const review=tendonReview[pattern.figure];
   const other=comparisons[review?.[2]||pairedCases[pattern.figure]?.[0]||({normal:'lateral','medial-normal':'medial'})[pattern.figure]];
   const ref=other?.frames?.[0];
-  diagnostic(article,{caseId:pattern.figure,sign:review?.[1]||comparison?.sign||pattern.label,peerSign:tendonReview[review?.[2]]?.[1]||other?.sign,title:other?.title,frame:ref&&{src:ref[0],label:ref[1]},axis:scanHints[pattern.figure],limit:comparison?.visibility});
+  diagnostic(article,{noPair:!!review,caseId:pattern.figure,sign:review?.[1]||comparison?.sign||pattern.label,peerSign:tendonReview[review?.[2]]?.[1]||other?.sign,title:other?.title,frame:ref&&{src:ref[0],label:ref[1]},axis:scanHints[pattern.figure],limit:comparison?.visibility});
   const links = comparison?.links ?? (pairedCases[pattern.figure] ?? []).map(id =>
     ['elbow-clinical.html?pattern240=' + id, comparisons[id].title + ' →']);
   article.classList.toggle('has-lateral', Boolean(comparison));
   scanHintText.textContent = ' · ' + scanHints[pattern.figure];
   relatedJump.removeAttribute("aria-expanded");pairBox.remove();pairBox.replaceChildren();pairBox.hidden=true;
   renderElbowCase(comparison, scanHint);
-  if(review){
+  if(review&&pattern.figure!=='brachialis'){
     scanHintText.textContent=' · '+review[0]+' '+review[1];
     gallery.prepend(pairBox);
     relatedJump.setAttribute('aria-expanded','false');
@@ -216,8 +216,8 @@ function choose(pattern) {
   photosJump.hidden = !comparison;
   reportJump.hidden = !comparison;
   signsJump.hidden = Boolean(comparison);
-  relatedJump.hidden = related.hidden&&!review;
-  relatedJump.textContent=review?'Сравнить А/Б':'Сравнить';
+  relatedJump.hidden = pattern.figure==='brachialis'||(related.hidden&&!review);
+  relatedJump.textContent=review?'Норма / Патология':'Связанные примеры';
   if (comparison) {
     if(review)tendonNotes(notes,pattern.figure,comparison,landmarkURL);
     else notes.append(h('h3', 'Вариант заключения'), h('p', comparison.report),
