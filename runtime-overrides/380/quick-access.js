@@ -307,7 +307,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
  }
  function knownTarget(state){
   const group=groups.get(state?.key);
-  return !!(group&&state.url&&(group.action?.url===state.url||group.links?.some(a=>a.url===state.url)||group.topics?.some(t=>t.links?.some(a=>a.url===state.url))||group.rows.some(row=>row.url===state.url)));
+  return !!(group&&state.url&&(group.action?.url===state.url||group.scheme?.url===state.url||group.links?.some(a=>a.url===state.url)||group.topics?.some(t=>t.links?.some(a=>a.url===state.url))||group.rows.some(row=>row.url===state.url)));
  }
  function restore(){
   let state=history.state?.[positionKey];
@@ -393,6 +393,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
     const compare=btn('Сравнить варианты',()=>compareCases(key,fromAll),'qCompareButton');
     compare.append(el('small',comparisons18[area+'/'+key][0]));body.append(compare);
    }
+   if(group.scheme)jump(group.scheme);
    if(group.action)jump(group.action);
    const tiles=el('div','','qTopics');
    for(const t of group.topics){
