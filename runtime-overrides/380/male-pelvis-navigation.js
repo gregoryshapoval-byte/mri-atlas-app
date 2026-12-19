@@ -4,6 +4,7 @@ export const malePelvisNodesUrl = 'male-pelvis-mri.html?nodes=all&series=312-con
 export const malePelvisGroups = [
   {direct:true,icon:"navigator",urls:["male-pelvis-navigator.html"]},
   {direct:true,icon:'normal',urls:['male-pelvis-mri.html']},
+  {direct:true,icon:'fascia',urls:['peritoneum-spaces.html']},
   {direct:true,icon:'nodes',urls:[malePelvisNodesUrl]},
   {title:'Предстательная железа · простата',icon:'prostate-group',description:'Первичная диагностика, имитаторы, после операции, лучевой терапии и гормонотерапии',urls:[
     'prostate-cancer.html','prostate-comparisons.html','prostate-recurrence.html','prostate-adt.html'
@@ -22,7 +23,7 @@ export const malePelvisGroups = [
   ]},
   {direct:true,icon:'testis',urls:['testis-benign.html']},
   {title:'Тазовые пространства и образования',icon:'spaces-group',description:'Пресакральная область, брюшина, фасции и компартменты',urls:[
-    'presacral-masses.html','peritoneum-spaces.html'
+    'presacral-masses.html'
   ]},
   {title:'Кости и суставы',icon:'bone-group',description:'КПС, костный мозг, очаги, недостаточностные переломы',urls:[
     'sacroiliitis.html?from=pelvis','bone-marrow.html?from=pelvis','bone-lesions.html?from=pelvis','pelvis-stress.html'

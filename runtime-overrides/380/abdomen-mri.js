@@ -1,9 +1,10 @@
 const $=id=>document.getElementById(id)
 // Native superior-first indices, CT sourceFrame and T2 landmarks.
 const levels=[
- ['Печень · верхние отделы',0,5,21,[[82,115,'Печень'],[188,151,'Селезёнка']]],
- ['Ворота печени · селезёнка',4,9,36,[[59,121,'Печень'],[194,151,'Селезёнка'],[137,130,'Аорта']]],
- ['Поджелудочная железа · сосуды',8,12,43,[[119,95,'Тело ПЖ'],[138,129,'Аорта'],[109,124,'НПВ']]],
+ ['Печень · верхние отделы',0,5,21,[[74,120,'Правая доля печени'],[129,94,'Левая доля печени'],[106,133,'Нижняя полая вена'],[188,151,'Селезёнка']]],
+ ['Ворота печени · селезёнка',4,9,36,[[59,121,'Печень'],[194,151,'Селезёнка'],[137,130,'Аорта'],[108,131,'Нижняя полая вена'],[96,105,'Область ворот печени']]],
+ ['Надпочечники · зоны поиска',6,10,38,[[113,127,'Нижняя полая вена'],[140,132,'Аорта'],[104,144,'Зона правого надпочечника позади НПВ'],[157,132,'Зона левого надпочечника медиальнее верхнего полюса почки']]],
+ ['Поджелудочная железа · сосуды',8,12,43,[[119,95,'Тело поджелудочной железы'],[168,93,'Область хвоста железы'],[138,129,'Аорта'],[109,124,'Нижняя полая вена']]],
  ['Жёлчный пузырь · почки',11,15,51,[[74,96,'Жёлчный пузырь'],[77,159,'Правая почка'],[179,159,'Левая почка']]],
  ['Ворота почек · аорта',14,18,57,[[77,151,'Правая почка'],[173,154,'Левая почка'],[133,119,'Аорта']]],
  ['Нижние отделы почек',20,21,66,[[77,151,'Правая почка'],[169,147,'Левая почка']]]
@@ -13,7 +14,10 @@ for(const [url,name] of organs){const a=document.createElement('a');a.href=url+'
 const canvas=$('view'),ctx=canvas.getContext('2d'),key='abdMR420'
 let {s=1,i=12,z=1,x=128,y=128,show=true}=JSON.parse(sessionStorage.getItem(key)||'{}')
 const query=new URLSearchParams(location.search)
-if(query.has('level')&&levels[+query.get('level')]){s=1;i=levels[+query.get('level')][2];z=1;x=y=128;show=true}
+const route=Number(query.get('level'))
+const requested=route===6?2:route>=2?route+1:route
+if(query.has('level')&&levels[requested]){s=1;i=levels[requested][2];z=1;x=y=128;show=true}
+if(query.has('slice')&&/^\d+$/.test(query.get('slice'))){s=1;i=+query.get('slice');x=y=128;z=1;show=true}
 const img=await Promise.all(['abd-mr0.webp','abd-mr1.webp','abd-k.png'].map(async src=>{const a=new Image();a.src=src;await a.decode();return a}))
 levels.forEach(([name],j)=>$('level').add(new Option(name,j)))
 $('level').add(new Option('Выбрать ориентир…',''))
@@ -47,11 +51,12 @@ function draw(){
  if(s&&show&&exact){
   msg=near[4].map(([a,b,label],j)=>{
    const X=(a-x)*z+128,Y=(b-y)*z+128
-   ctx.fillStyle='#ffda78';ctx.beginPath();ctx.arc(X,Y,6,0,7);ctx.fill()
+   ctx.fillStyle=label.startsWith('Зона')?'#8fe7ee':'#ffda78';ctx.beginPath();ctx.arc(X,Y,6,0,7);ctx.fill()
    ctx.fillStyle='#101820';ctx.font='bold 9px sans-serif';ctx.textAlign='center';ctx.fillText(j+1,X,Y+3)
    return (j+1)+' · '+label
   }).join('   ')
  }
+ if(s&&show&&exact&&near===levels[2])msg+=' · Голубые метки — ориентировочные зоны, контуры желез на этой серии не прослеживаются уверенно.'
  $('txt').textContent=msg||(show?'На этом срезе нет разметки. Выберите ориентир выше.':'Метки скрыты')
  sessionStorage.setItem(key,JSON.stringify({s,i,x,y,z,show}))
 }

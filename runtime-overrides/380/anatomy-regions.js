@@ -1813,8 +1813,8 @@ export const regions=[
         "contentKind": "reference"
       },
       {
-        "title": "Брюшина, фасции и пространства",
-        "description": "12 уровней · живот и таз · внутри- и внебрюшинные отделы · границы и сообщения",
+        "title": "Фасции и пространства таза",
+        "description": "МРТ · от входа в таз до промежности · 6 уровней",
         "url": "peritoneum-spaces.html",
         "type": "АНАТОМИЧЕСКИЕ СХЕМЫ",
         "thumb": "menu-thumbs/peritoneum-spaces.svg",
@@ -2072,8 +2072,8 @@ export const regions=[
         "contentKind": "reference"
       },
       {
-        "title": "Брюшина, фасции и пространства",
-        "description": "12 уровней · живот и таз · внутри- и внебрюшинные отделы · границы и сообщения",
+        "title": "Фасции и пространства таза",
+        "description": "МРТ · от входа в таз до промежности · 6 уровней",
         "url": "peritoneum-spaces.html",
         "type": "АНАТОМИЧЕСКИЕ СХЕМЫ",
         "thumb": "menu-thumbs/peritoneum-spaces.svg",
@@ -2154,7 +2154,7 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
-        "title": "Желчные протоки · МРХПГ",
+        "title": "Жёлчный пузырь и протоки · МРХПГ",
         "description": "Камни · стриктуры · PSC · уровень обструкции · ловушки",
         "url": "biliary-mrcp.html",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
@@ -2203,7 +2203,7 @@ export const regions=[
       },
       {
         "title": "Брюшина, фасции и пространства",
-        "description": "12 уровней · живот и таз · внутри- и внебрюшинные отделы · границы и сообщения",
+        "description": "МРТ · от диафрагмы до корня брыжейки · 6 уровней",
         "url": "peritoneum-spaces.html",
         "type": "АНАТОМИЧЕСКИЕ СХЕМЫ",
         "thumb": "menu-thumbs/peritoneum-spaces.svg",

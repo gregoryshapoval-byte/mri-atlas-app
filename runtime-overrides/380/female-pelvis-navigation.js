@@ -3,7 +3,8 @@ export const femalePelvisNodesUrl='female-pelvis-mri.html?nodes=all&series=629-c
 export const femalePelvisGroups=[
  {direct:true,icon:'navigator',urls:['female-pelvis-navigator.html']},
  {direct:true,icon:'normal',urls:['female-pelvis-mri.html']},
- {direct:true,icon:'nodes',urls:[femalePelvisNodesUrl]},
+ {direct:true,icon:'fascia',urls:['peritoneum-spaces.html']},
+  {direct:true,icon:'nodes',urls:[femalePelvisNodesUrl]},
  {direct:true,icon:'ovary',urls:['orads-mri.html']},
  {direct:true,icon:'endometriosis',urls:['endometriosis.html']},
  {title:'Онкогинекология',icon:'oncology',description:'Шейка матки и эндометрий · МР-стадирование',urls:['cervical-cancer.html','endometrial-cancer.html']},
@@ -12,7 +13,7 @@ export const femalePelvisGroups=[
  {title:'Свищи',icon:'fistula-model',description:'Учебный ход, реальные МРТ и влагалищные свищи',urls:['perianal-mri.html?fistula=parks-1','perianal-cases.html#cases','perianal-cases.html#vaginal']},
  {title:'После лечения',icon:'fistula-followup',description:'Гинекология: ответ, рецидив и осложнения · общие разделы контроля',urls:['female-post-treatment.html','perianal-cases.html#followup','rectal-post-treatment.html']},
  {title:'Мочевой пузырь и уретра',icon:'urinary-group',description:'Анатомия и VI-RADS',urls:['bladder-urethra.html','virads.html']},
- {title:'Прямая кишка и пространства таза',icon:'spaces-group',description:'Стадирование, фасции и пресакральная область',urls:['rectal-cancer.html','peritoneum-spaces.html','presacral-masses.html']},
+ {title:'Прямая кишка и пространства таза',icon:'spaces-group',description:'Стадирование, фасции и пресакральная область',urls:['rectal-cancer.html','presacral-masses.html']},
  {title:'Кости и крестцово-подвздошные суставы',icon:'bone-group',description:'Сакроилиит, костный мозг, очаги и переломы',urls:['sacroiliitis.html?from=pelvis','bone-marrow.html?from=pelvis','bone-lesions.html?from=pelvis','pelvis-stress.html']},
 ];
 const uterus='<path d="M14 10q10 6 20 0l-3 15q-2 6-5 8v10h-4V33q-3-2-5-8zM14 12Q6 4 5 17m29-5q8-8 9 5"/><ellipse cx="7" cy="20" rx="4" ry="6"/><ellipse cx="41" cy="20" rx="4" ry="6"/>';

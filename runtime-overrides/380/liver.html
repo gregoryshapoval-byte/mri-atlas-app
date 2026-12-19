@@ -8,11 +8,24 @@
   <link rel="stylesheet" href="clinical239.css">
   <link rel="stylesheet" href="liver-menu.css">
   <script type="module" src="liver-menu.js"></script>
-<link rel="stylesheet" href="liver-console.css"><script type="module" src="liver-work.js"></script></head>
+<link rel="stylesheet" href="liver-console.css"><script type="module" src="liver-work.js"></script><style>.hep420{border:1px solid #416073;border-radius:13px;background:#162434;color:#eff6fc;margin:9px 0;padding:12px;line-height:1.5}.hep420 summary{cursor:pointer;color:#86e5da;font-weight:650}.hep420 select{display:block;width:100%;margin:7px 0 12px;padding:10px;background:#24394e;color:white;font:inherit;border:1px solid #547088;border-radius:9px}.hep420 a{color:#8edeee}.hep420 output{display:block;border-left:3px solid #79e1ca;padding:9px;background:#20384b}.hep420 svg{width:100%;max-height:270px;display:block}.hep420 p{color:inherit}.hep420 b{color:#ffdc95}</style></head>
 <body class="liver-menu">
 <header><a href="region.html?area=abdomen">‹ Брюшная полость</a><a href="abdomen-mri.html?level=1">МР-анатомия</a></header>
 <main>
-  <h1>Печень</h1>
+  <h1>Печень</h1><details class="hep420" id="tra420"><summary>После лечения ГЦР · LI-RADS TRA 2024</summary>
+<p>Оценивайте каждый обработанный очаг отдельно. Для нового очага вне зоны лечения используйте <a href="liver.html?guide419=li-rads#li-rads">диагностический LI-RADS</a>. При одной системной терапии этот алгоритм неприменим.</p>
+<label>Локальное лечение<select id="therapy420"><option value="">Выберите метод</option><option value="nr">Абляция, ТАХЭ или эмболизация без радиации</option><option value="rt">Радиоэмболизация или стереотаксическая лучевая терапия</option></select></label>
+<label>Усиление в виде тканевого компонента<select disabled id="enh420"></select></label>
+<output id="trout420" aria-live="polite">Сопоставьте с исследованием перед лечением и последующим контролем.</output>
+<p>Учитывайте усиление любой интенсивности в любую фазу в очаге или по его краю. При исходно высоком T1 проверьте субтракции и совмещение. Тонкий гладкий ободок и географические перфузионные изменения без тканевого компонента сами по себе не доказывают жизнеспособность.</p>
+<p><b>Дополнительные признаки МРТ.</b> В соответствующем участке усиления ограничение диффузии или слабая/умеренная гиперинтенсивность на T2 позволяют по усмотрению повысить Equivocal либо Nonprogressing до Viable. Исключите эффект просвечивания T2.</p>
+<p><b>Для протокола.</b> Сегмент, вид и дата лечения, дата сравнения, размер усиливающегося компонента и его динамика, категория LR-TR. Отдельно укажите новые очаги и осложнения.</p>
+<a href="https://cs.acr.org/-/media/ACR/Files/RADS/LI-RADS/LI-RADS-CTMR-Nonradiation-TRA-v2024-Core.pdf">ACR · нелучевое лечение</a> · <a href="https://aicentral.acrdsi.org/-/media/ACR/Files/RADS/LI-RADS/LI-RADS-CTMR-Radiation-TRA-v2024-Core.pdf">Лучевое лечение</a></details>
+<details class="hep420" id="hep420"><summary>Печень · очаг или диффузный процесс</summary>
+<p><b>Фон.</b> Сопоставьте T1 в фазе и противофазе, T2, морфологию, селезёнку и коллатерали. При сочетании железа и жира простое сравнение двух эхо ненадёжно. Не оценивайте долю жира по яркости экрана.</p>
+<p><b>Псевдоочаг.</b> Географическая форма, отсутствие масс-эффекта, неизменённый ход сосудов и закономерная динамика сигнала на химическом сдвиге поддерживают локальное изменение жирового состава.</p>
+<p><b>Истинный очаг.</b> Укажите сегмент, диаметр и серию измерения. Сопоставьте T2, высокие b и ИКД, нативную T1 и фазы усиления. Для гадоксетата оценивайте вымывание только в портальную фазу. Сначала установите применимость LI-RADS.</p>
+<a href="liver.html?guide419=diffuse#diffuse">Диффузные изменения</a> · <a href="liver.html?guide419=comparisons#comparisons">Пары очагов</a> · <a href="abdomen-ct.html">Сегменты Куино на КТ</a> · <a href="abdomen-mri.html?level=1">Ворота печени на МРТ</a></details>
   <nav id="liver-sections" class="liver-grid organ-sections" aria-label="Разделы печени"></nav>
 
   <section id="anatomy">
@@ -123,5 +136,5 @@
   <div class="organ-zoom-scroll" id="liver-zoom-scroll"></div>
   <p id="liver-zoom-caption"></p>
 </dialog>
-<script type="module" src="guide-focus419.js"></script></body>
+<script type="module" src="guide-focus419.js"></script><script type="module" src="hep420.js"></script></body>
 </html>
