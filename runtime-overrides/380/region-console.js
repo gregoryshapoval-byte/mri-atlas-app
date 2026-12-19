@@ -113,8 +113,8 @@ export const elbowFindings=[
   ['ucl-partial','Передний пучок локтевой коллатеральной связки','ucl мкл частичный разрыв'],
   ['ucl-full','Полный разрыв локтевой коллатеральной связки','ucl мкл','Схема без отдельной серии МР-примеров'],
   ['valgus','Вальгусная перегрузка','импинджмент заднемедиальный','Схема без отдельной серии МР-примеров'],['medial-normal','Норма · медиальный отдел']]],
- ['front','Бицепс','Спереди · дистальное сухожилие бицепса','спереди передняя боль двуглавая мышца дистальный бицепс бицепса',[
-  ['biceps-tend','Бицепс · тендинопатия'],['biceps-partial','Бицепс · частичный разрыв'],['biceps-full','Бицепс · полный разрыв','ретракция'],
+ ['front','Спереди','Спереди · бицепс и плечевая мышца','спереди передняя боль',[
+  ['biceps-tend','Бицепс · тендинопатия','магический угол'],['brachialis','Плечевая мышца · норма и повреждение','брахиалис brachialis локтевая бугристость'],['biceps-partial','Бицепс · частичный разрыв','апоневроз lacertus fabs фабс'],['biceps-full','Бицепс · полный разрыв','ретракция'],
   ['biceps-elbow.html?from=elbow','Раздельное повреждение пучков','длинная короткая головка'],
   ['biceps-bursa','Двуглаволучевой бурсит'],['elbow-mri.html#distal-biceps-anatomy','Анатомия дистального бицепса']]],
  ['back','Сзади','Сзади · трицепс или локтевая сумка?','сзади задняя боль локтевой отросток',[
@@ -147,7 +147,7 @@ export const elbowFindings=[
  'M12 2Q5 11 5 15a7 7 0 1 0 14 0Q19 11 12 2ZM9 15q0 3 3 3',
  'M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0'
  ][i]],
- links:rows.map(([id,label,aliases='',detail])=>({title:label,detail,url:id.includes('.html')?id:'elbow-clinical.html?pattern240='+id,terms:[label,aliases,title,terms].join(' ')}))
+ links:rows.map(([id,label,aliases='',detail])=>({title:label,detail,url:id.includes('.html')?id:'elbow-clinical.html?pattern240='+id,terms:[label,aliases,title,terms,key==='front'&&id!=='brachialis'?'двуглавая мышца дистальный бицепс бицепса':''].join(' ')}))
 }));
 function elbowHits(query){
  const words=canonical(query).split(/\s+/).filter(Boolean);
