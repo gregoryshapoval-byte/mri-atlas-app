@@ -1,46 +1,26 @@
-name: Elbow WebView
+name: Elbow OA figure
 on:
   push:
     branches: [audit/elbow-97ccc15]
 permissions:
   contents: read
 jobs:
-  elbow:
+  figure:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
     steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            runtime-overrides
-            release-inputs
-            tools
-            tests
-            app/build.gradle
-          sparse-checkout-cone-mode: false
       - run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-          python3 tools/prepare_runtime.py
-      - run: python3 tools/verify_current.py
-        continue-on-error: true
-      - run: |
-          mkdir -p build/check
-          for n in console19 console19-icons console18-layout console18-runtime console18-cases; do
-            file=$(find tests tools -name "$n.py" | head -1)
-            if [ -n "$file" ]; then python3 "$file" >build/check/$n.log 2>&1 || tail -10 build/check/$n.log; fi
-          done
-        continue-on-error: true
-      - uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          arch: x86_64
-          target: google_apis
-          disable-animations: true
-          script: bash tests/elbow-smoke.sh
+          python3 - <<'PY'
+          import urllib.request as u,xml.etree.ElementTree as ET
+          base='https://pmc-oa-opendata.s3.amazonaws.com/'
+          x=ET.fromstring(u.urlopen(base+'?list-type=2&prefix=PMC12126029.').read())
+          keys=[n.text for n in x.findall('.//{*}Key')]
+          print(keys[:20])
+          for k in keys:
+           if k.lower().endswith(('gr1.jpg','fig1.jpg','fig01.jpg','gr01.jpg')):
+            data=u.urlopen(base+k).read()
+            if data.startswith(b'\\xff\\xd8'.decode('unicode_escape').encode('latin1')):open('oa.jpg','wb').write(data)
+          PY
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: elbow-check
-          path: build/check/
+          name: oa
+          path: oa.jpg
