@@ -11,6 +11,8 @@
   },
   "certificate_sha256": "cb7d43e1eb8ff4c1eee663e918b5413b70fb9d6f8221790075f83c7e153624fe",
   "overrides": [
+    "abdomen-pelvis-ct.html",
+    "abdomen-ct.html",
     "spine-stress.html",
     "disc-nerve.js",
     "cuff-model.html",
@@ -1530,6 +1532,11 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "abd-k.png",
+    "abd-mr1.webp",
+    "abd-mr0.webp",
+    "abdomen-mri.js",
+    "abdomen-mri.html",
     "elbow-review/oa.jpg",
     "elbow-review/valg6.jpg",
     "elbow-review/fold2.jpg",

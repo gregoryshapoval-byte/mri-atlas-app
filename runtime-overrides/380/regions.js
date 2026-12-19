@@ -324,6 +324,7 @@ function jointMenu(id){
 }
 const compact419={
  abdomen:[
+ ['abdomen-mri','МРТ · нормальная анатомия','71 срез · T1, T2 SPIR и маски почек','срезы'],
  ['liver','Печень','Очаги, диффузные изменения, LI-RADS','печень'],
  ['biliary-mrcp','Желчные протоки · МРХПГ','Стриктура, обструкция, ПСХ','ход'],
  ['pancreas','Поджелудочная железа','Кисты, IPMN, солидные очаги, панкреатит','железа'],
@@ -627,6 +628,7 @@ const regionalRoutes={
  'elbow':[],
  'hip':[],
  'abdomen':[
+  ["Норма на МРТ","abdomen-mri.html"],
   ["Очаг печени","liver.html"],
   ["Протоки","biliary-mrcp.html","pancreas.html"],
   ["Очаг в ПЖ","pancreas.html"],

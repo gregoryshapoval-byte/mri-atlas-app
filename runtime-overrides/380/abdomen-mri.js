@@ -1,0 +1,76 @@
+const $=id=>document.getElementById(id)
+// Native superior-first indices, CT sourceFrame and T2 landmarks.
+const levels=[
+ ['Печень · верхние отделы',0,5,21,[[82,115,'Печень'],[188,151,'Селезёнка']]],
+ ['Ворота печени · селезёнка',4,9,36,[[59,121,'Печень'],[194,151,'Селезёнка'],[137,130,'Аорта']]],
+ ['Поджелудочная железа · сосуды',8,12,43,[[119,95,'Тело ПЖ'],[138,129,'Аорта'],[109,124,'НПВ']]],
+ ['Жёлчный пузырь · почки',11,15,51,[[74,96,'Жёлчный пузырь'],[77,159,'Правая почка'],[179,159,'Левая почка']]],
+ ['Ворота почек · аорта',14,18,57,[[77,151,'Правая почка'],[173,154,'Левая почка'],[133,119,'Аорта']]],
+ ['Нижние отделы почек',20,21,66,[[77,151,'Правая почка'],[169,147,'Левая почка']]]
+]
+const organs=[['liver','Печень'],['biliary-mrcp','МРХПГ'],['pancreas','Поджелудочная железа'],['spleen','Селезёнка'],['kidneys','Почки'],['adrenals','Надпочечники'],['retroperitoneum','Забрюшинное пространство'],['peritoneum-spaces','Брюшина и фасции']]
+for(const [url,name] of organs){const a=document.createElement('a');a.href=url+'.html';a.textContent=name;$('links').append(a)}
+const canvas=$('view'),ctx=canvas.getContext('2d'),key='abdMR420'
+let {s=1,i=12,z=1,x=128,y=128,show=true}=JSON.parse(sessionStorage.getItem(key)||'{}')
+const query=new URLSearchParams(location.search)
+if(query.has('level')&&levels[+query.get('level')]){s=1;i=levels[+query.get('level')][2];z=1;x=y=128;show=true}
+const img=await Promise.all(['abd-mr0.webp','abd-mr1.webp','abd-k.png'].map(async src=>{const a=new Image();a.src=src;await a.decode();return a}))
+levels.forEach(([name],j)=>$('level').add(new Option(name,j)))
+$('level').add(new Option('Выбрать ориентир…',''))
+const clamp=(v,a,b)=>Math.max(a,Math.min(v,b))
+function draw(){
+ i=clamp(i,0,34+s)
+ const near=levels.reduce((a,b)=>Math.abs(a[1+s]-i)<=Math.abs(b[1+s]-i)?a:b)
+ const exact=near[1+s]===i
+ $('level').value=exact?levels.indexOf(near):''
+ $('ct').href='abdomen-ct.html?series=1-contraste_&frame='+near[3]
+ $('ct').hidden=!exact
+ $('pos').max=34+s;$('pos').value=i;$('num').value=(i+1)+' / '+(35+s)
+ for(const [id,on] of [['t2',s],['t1',!s],['mask',show]])$(id).setAttribute('aria-pressed',String(!!on))
+ $('zoom').textContent='×'+z
+ const u=i%6*256,v=Math.floor(i/6)*256,r=128/z
+ x=clamp(x,r,256-r);y=clamp(y,r,256-r)
+ ctx.setTransform(1,0,0,1,0,0)
+ ctx.drawImage(img[s],u,v,256,256,0,0,256,256)
+ let msg=''
+ if(!s&&show){
+  const base=ctx.getImageData(0,0,256,256)
+  ctx.drawImage(img[2],u,v,256,256,0,0,256,256)
+  const m=ctx.getImageData(0,0,256,256).data,seen=new Set()
+  for(let p=0;p<m.length;p+=4)if(m[p]){
+   const right=m[p]<160;seen.add(right?'🟠 Правая почка':'🔵 Левая почка')
+   ;(right?[255,150,45]:[60,175,255]).forEach((c,j)=>base.data[p+j]=base.data[p+j]*.54+c*.46)
+  }
+  ctx.putImageData(base,0,0);msg=[...seen].join(' · ')
+ }
+ if(z>1)ctx.drawImage(canvas,x-r,y-r,2*r,2*r,0,0,256,256)
+ if(s&&show&&exact){
+  msg=near[4].map(([a,b,label],j)=>{
+   const X=(a-x)*z+128,Y=(b-y)*z+128
+   ctx.fillStyle='#ffda78';ctx.beginPath();ctx.arc(X,Y,6,0,7);ctx.fill()
+   ctx.fillStyle='#101820';ctx.font='bold 9px sans-serif';ctx.textAlign='center';ctx.fillText(j+1,X,Y+3)
+   return (j+1)+' · '+label
+  }).join('   ')
+ }
+ $('txt').textContent=msg||(show?'На этом срезе нет разметки. Выберите ориентир выше.':'Метки скрыты')
+ sessionStorage.setItem(key,JSON.stringify({s,i,x,y,z,show}))
+}
+function change(n){if(n===s)return
+ const anchors=[...levels,[null,34,35]]
+ const j=anchors.findIndex(a=>a[1+s]>=i),a=anchors[Math.max(0,j-1)],b=anchors[j]
+ i=j===0?Math.round(i*b[1+n]/b[1+s]):Math.round(a[1+n]+(i-a[1+s])*(b[1+n]-a[1+n])/(b[1+s]-a[1+s]))
+ s=n;x=y=128;z=1;draw()}
+$('level').onchange=e=>{if(e.target.value!==''){i=levels[e.target.value][1+s];z=1;show=true;draw()}}
+$('t1').onclick=()=>change(0);$('t2').onclick=()=>change(1)
+$('mask').onclick=()=>{show=!show;draw()}
+$('zoom').onclick=()=>{z=z===1?2:z===2?3:1;draw()}
+$('pos').oninput=e=>{i=+e.target.value;draw()}
+$('prev').onclick=()=>{i--;draw()};$('next').onclick=()=>{i++;draw()}
+let drag
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,x,y,i]}
+canvas.onpointermove=e=>{if(!drag)return
+ const dx=drag[0]-e.clientX,dy=drag[1]-e.clientY,k=256/canvas.clientWidth/z
+ if(z===1)i=drag[4]+Math.round(dy/13)
+ else{x=drag[2]+dx*k;y=drag[3]+dy*k}draw()}
+canvas.onlostpointercapture=()=>drag=null
+draw()

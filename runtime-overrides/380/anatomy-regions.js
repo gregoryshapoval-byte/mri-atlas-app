@@ -2126,9 +2126,17 @@ export const regions=[
   {
     "id": "abdomen",
     "name": "Брюшная полость",
-    "description": "КТ-анатомия · клинические модули органов живота",
+    "description": "МРТ и КТ · клинические модули органов живота",
     "image": "home-icons/abdomen.svg",
     "items": [
+      {
+        "title": "МРТ · нормальная анатомия",
+        "description": "71 срез · T1 и T2 SPIR · почки и сосуды",
+        "url": "abdomen-mri.html",
+        "type": "МРТ",
+        "thumb": "retroperitoneum-imaging/anatomy-mr.jpg",
+        "contentKind": "mri"
+      },
       {
         "title": "КТ · нормальная анатомия",
         "description": "182 среза · сегменты печени, IVa и IVb",

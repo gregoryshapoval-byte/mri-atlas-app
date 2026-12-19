@@ -1,0 +1,16 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Брюшная полость · МР-анатомия</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:660px;padding:12px;background:#0d1721;color:#e5f1fc;font:15px/1.4 system-ui}a{color:#82deed;text-decoration:none}h1{font-size:21px;margin:6px 0}nav,section{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0;align-items:center}button,nav a,select{background:#172a3a;color:inherit;border:1px solid #335064;border-radius:10px;padding:9px;font:inherit;min-height:41px}button[aria-pressed=true]{background:#86e1d6;color:#102536}select{width:100%}input{flex:1;min-width:50px;accent-color:#83ded2}canvas{display:block;width:100%;touch-action:none}article{max-width:min(100%,54vh);margin:auto;position:relative;background:black}b{position:absolute;top:3%;color:#e4faff;pointer-events:none}small,details{display:block;color:#aac0cf;margin:8px 0}summary{cursor:pointer}#txt{min-height:22px}#links a{font-size:14px}button:disabled{opacity:.5}
+</style>
+<a href="region.html?area=abdomen">‹ Брюшная полость</a>
+<h1>МР-анатомия · аксиальные срезы</h1>
+<select id="level" aria-label="Анатомический ориентир"></select>
+<nav><button id="t2">T2 SPIR</button><button id="t1">T1 в фазе</button><button id="mask">Метки</button><button id="zoom">×1</button></nav>
+<article><canvas width="256" height="256" id="view"></canvas><b style="left:3%">П</b><b style="right:3%">Л</b></article>
+<section><button id="prev" aria-label="К голове">−</button><input id="pos" type="range" min="0" aria-label="Срез"><button id="next" aria-label="К ногам">+</button><output id="num"></output></section>
+<div id="txt"></div>
+<nav><a id="ct">КТ · близкий уровень</a><a href="abdomen-pelvis-ct.html">КТ живота и таза</a></nav>
+<small>КТ другого человека. Уровни приблизительные. Смена МР-серии сохраняет выбранный ориентир. Для прокрутки ведите по снимку вверх или вниз. При увеличении перемещайте снимок, срез меняйте ползунком.</small>
+<nav id="links"></nav>
+<details><summary>Источники и ограничения</summary>А. Э. Кавур и соавт. · <a href="https://doi.org/10.5281/zenodo.3431873">CHAOS MR 1</a> · <a href="https://github.com/MMIV-ML/KidneySegm/tree/6f717a9a048d3e5bd9d5d17aeb877cae0fc43e46/matlab/img">MMIV-ML KidneySegm</a>. Учебное некоммерческое использование · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Исходные T1 InPhase и T2 SPIR 256 × 256, шаг 5,5 и 7,7 мм. Пересчёт яркости, WebP, краниокаудальный порядок. Маски GT_1 развёрнуты в плоскости T1. Точки на T2 добавлены вручную. Разный охват и дыхательное положение. Это обзор анатомии видимых структур, без оценки здоровья участника.</details>
+<script type="module" src="abdomen-mri.js"></script></html>
