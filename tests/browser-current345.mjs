@@ -166,7 +166,15 @@ try{
   assert.equal(relatedCaptions.length,3);
   assert.match(relatedCaptions[0],/Т2, 6 месяцев/);
   assert.match(relatedCaptions[1],/Т2, 10 месяцев/);
-  await page.goto(origin+'/assets/index.html');for(const q of ['PI-RR','pirr','пи рр']){await page.locator('#areaSearch').fill(q);assert.equal(await page.locator('.searchCard252 a').first().getAttribute('href'),'prostate-recurrence.html');}
+  await page.goto(origin+'/assets/index.html');
+  for(const q of ['PI-RR','pirr','пи рр']){
+   await page.locator('#areaSearch').fill(q);
+   assert.equal(await page.locator('.searchCard252 a').first().getAttribute('href'),
+     'prostate-recurrence.html?guide419=assessment#assessment');
+  }
+  await page.locator('.searchCard252 a').first().click();
+  await page.locator('#assessment h2').waitFor({state:'visible'});
+  assert.match(await page.locator('#assessment h2').innerText(),/категорию одного очага/i);
   for (const pelvis of ['male','female']) {
    await page.goto(origin+'/assets/region.html?area='+pelvis+'-pelvis');
    const direct = page.locator('a.brainRow[href="perianal-mri.html?fistula=parks-1&pelvisOrigin='+pelvis+'"]');

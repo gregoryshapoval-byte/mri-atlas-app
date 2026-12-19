@@ -11,20 +11,24 @@ export async function technicalBrowser(page, base) {
     ['нерв Бакстера','Голеностоп и стопа','ankle-impingement.html?case274=baxter#shot-3'],
     ['передний тарзальный канал','Голеностоп и стопа','foot-nerves.html#topic271-deep-fibular'],
     ['мералгия','Тазобедренный сустав','hip-nerves.html#topic271-meralgia'],
-    ['кубитальный канал','Локтевой сустав','elbow-nerves.html#topic271-cubital'],
+    ['кубитальный канал','Локтевой сустав','elbow-nerves.html?guide419=topic271-cubital#topic271-cubital'],
     ['синдром круглого пронатора','Локтевой сустав','elbow-nerves.html#topic271-pronator'],
-    ['задний межкостный нерв','Локтевой сустав','elbow-nerves.html#topic271-pin'],
+    ['задний межкостный нерв','Локтевой сустав','elbow-nerves.html?guide419=topic271-pin#topic271-pin'],
     ['киста Бейкера','Коленный сустав','knee-bursae.html?space=baker#clinicalPair'],
     ['Модик','Позвоночник','spinal-infection.html?focus252=modic&tab252=features'],
     ['Шизас','Позвоночник','schizas.html'],
     ['грыжа диска','Позвоночник','disc-nerve.html'],
-    ['MRCP','Брюшная полость','biliary-mrcp.html'],
-    ['mrEMVI','Малый таз','rectal-cancer.html?case252=emvi&tab252=cases'],
+    ['MRCP','Брюшная полость','biliary-mrcp.html?guide419=tab-local#tab-local'],
+    ['mrEMVI','Малый таз','rectal-cancer.html?tab252=cases&case252=emvi'],
   ]) {
     await query.fill(q);
     await area.selectOption(scope);
-    assert.equal(await first.getAttribute('href'),target,q);
-    await first.click();
+    const primary=q==='киста Бейкера'?'knee-navigator.html#case=spaces-0':target;
+    assert.equal(await first.getAttribute('href'),primary,q);
+    // Keep checking the full comparison alongside the new shortcut to the same case.
+    const link=primary===target?first:page.locator('.searchCard252 a').nth(1);
+    assert.equal(await link.getAttribute('href'),target,q);
+    await link.click();
     await page.waitForURL(base+target,{waitUntil:'domcontentloaded'});
     if (target.includes('#')) {
       const hash=target.slice(target.indexOf('#'));
@@ -48,7 +52,8 @@ export async function technicalBrowser(page, base) {
     await first.waitFor();
     assert.equal(await query.inputValue(),q);
     assert.equal(await area.inputValue(),scope);
-    assert.equal(await first.getAttribute('href'),target);
+    assert.equal(await first.getAttribute('href'),primary);
+    assert.equal(await link.getAttribute('href'),target);
     await area.selectOption('');
   }
   await page.goto(base+'wrist-cartilage-atlas.html');
