@@ -10,8 +10,8 @@ const pages={n:'optic-pathway',m:'orbit-muscles',i:'orbit-inflammation',t:'orbit
 const route=key=>pages[key[0]]+'.html?topic='+key.slice(2);
 const groups=[
  'n:optic-neuritis n:perineuritis t:sheath-meningioma','n:ms-pattern n:mog-pattern n:aqp4-pattern',
- 'n:nerve n:chiasm n:tracts','n:meningioma t:sheath-meningioma','n:mimics n:optic-neuritis','n:atrophy n:nerve',
- 'm:normal m:ted','m:medial m:lateral','m:superior m:inferior m:oblique','m:ted m:myositis',
+ 'n:meningioma t:sheath-meningioma','n:mimics n:optic-neuritis','n:atrophy n:nerve',
+ 'm:normal m:ted','m:ted m:myositis',
  'm:activity m:ted','m:fat m:ted','m:apex a:localization','m:mimics i:igg4','m:denervation m:normal',
  'i:cellulitis i:preseptal','i:subperiosteal i:abscess','i:complications v:cs-thrombosis','i:idiopathic t:lymphoma',
  'i:myositis m:ted','i:igg4 i:dacryoadenitis','i:sclerosing i:idiopathic','i:scleritis i:cellulitis',
@@ -116,9 +116,9 @@ export function mountOrbit(){
   if(i===1){
    detail.append(node('b',topic.title),node('p',topic.diff),node('p','На 1,5 Т · '+topic.limit));
    if(peer){
-    detail.append(node('b',peer.title),node('p',peer.check));
+    detail.append(node('b',peer.title));
     const f=peer.frames[peer.leading];
-    if(f)detail.append(thumbnail(f),node('p',f.method+' · '+f.label),node('small',f.source));
+    if(f)detail.append(thumbnail(f),node('p',peer.check),node('p',f.method+' · '+f.label),node('small',f.source));
     else detail.append(node('p','Второй разбор без отдельного клинического снимка.'));
     detail.append(node('p'),link('Открыть второй разбор →',f?.route||peer.id))
    }
@@ -137,9 +137,10 @@ export function mountOrbit(){
   topic=modules[page].topics.find(t=>t.id===select.value);if(!topic)return;
   const key=prefix+':'+topic.id;
   const choices=groups.flatMap(g=>g.includes(key)?g.filter(k=>k!==key):[]).map(k=>material(route(k)));
-  const alt=choices.find(m=>m?.frames.length)||choices[0];
-  peer=alt;compare.textContent=alt?'Сравнить · '+alt.title:'Отличия и ограничения';
-  diagnostic(document,{caseId:topic.id,sign:topic.signs,peerSign:alt?.signs,title:alt?.title,frame:alt?.frames[alt.leading]||alt?.frames[0],axis:topic.diff,limit:topic.limit});
+  const alt=choices.find(m=>m?.frames.length&&m.title!==topic.title&&m.check);
+  peer=alt;compare.hidden=!alt||!topic.diff;
+  compare.textContent=alt?.id?.includes('topic=normal')||topic.id==='normal'?'Норма / Патология':'С чем перепутать?';
+  diagnostic(document,{noPair:!!alt,caseId:topic.id,sign:topic.signs,peerSign:alt?.check,title:alt?.title,frame:alt?.frames[alt.leading]||alt?.frames[0],axis:topic.diff,limit:topic.limit});
   const lines=sentences(topic.diff),values=tips[key]||[sentences(topic.signs)[0],lines[0],lines[1]||sentences(topic.limit)[0]];
   brief.replaceChildren();
   ['Признак','Отличие','Ловушка'].forEach((label,i)=>{const row=node('div');row.append(node('b',label+' · '),values[i]);brief.append(row)});
