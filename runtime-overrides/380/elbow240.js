@@ -116,7 +116,7 @@ added6['ucl-full'].frames=[clinical6('ucl14','Корональные PD FS и T1
 added6['medial-apophysis'].frames=[clinical6('med20','Аксиальные и корональные T1 и PD FS','Метатель 12 лет. Стрелки у расширенной зоны роста медиального надмыщелка. На PD FS оцените прилежащий костномозговой отёк.','Acosta Batlle и соавт. · 2019 · рис. 20','10.1186/s13244-019-0725-7')];
 added6['elbow-plica'].frames=[clinical6('fold2','Сагиттальная МРТ и схема измерения','A — протяжённость складки от заднего края головки лучевой кости, B — диаметр головки в той же плоскости. Это пример измерения. По одному кадру нельзя установить симптоматический конфликт.','Choi и соавт. · 2017 · рис. 2','10.1371/journal.pone.0174320.g002','https://creativecommons.org/licenses/by/4.0/')];
 added6.valgus.frames=[spur6];
-added6['elbow-oa'].frames=[[spur6[0],spur6[1],'Пример заднего остеофита при перегрузке. Тот же рисунок, что в карточке вальгусной перегрузки. Один остеофит не устанавливает распространённость артроза.',spur6[3]]];
+added6['elbow-oa'].frames=[['elbow-review/oa.jpg','Сагиттальная МРТ · три последовательных среза','Артроз плечелоктевого сустава. Проследите задний остеофит локтевого отростка и его соотношение с ямкой при разгибании. Сопоставьте с контуром прикрепления трицепса.',{label:'Waldron и соавт. · 2025 · рис. 1',url:'https://doi.org/10.1016/j.eats.2024.103332',license:'https://creativecommons.org/licenses/by-nc-nd/4.0/',licenseLabel:'CC BY-NC-ND 4.0 · без изменений, некоммерческое использование'}]];
 const nerveCases6={
  a:clinical6('ain7','Передний межкостный нерв · денервация','Верхние панели — УЗИ. На МРТ D–G сопоставьте квадратный пронатор, лучевую часть глубокого сгибателя пальцев и длинный сгибатель большого пальца. Видно распределение отёка, причина поражения по нему не установлена.','Albano и соавт. · 2025 · рис. 7','10.1186/s13244-025-01901-1'),
  r:clinical6('rad18','Лучевой нерв · аксиальная T2 FS','На уровне плеча в панели B отмечены утолщение и повышенный сигнал лучевого нерва. На уровне локтя оцените денервацию. Спиральная борозда обычно вне стандартного поля локтя.','Bordalo, Gulde, Hagert · 2025 · рис. 18','10.1007/s00264-025-06436-0')
@@ -369,7 +369,14 @@ function nerve5(id){
  view.append(photo,status);layout.append(map,view);caption.setAttribute('role','status');
  row.style.cssText='display:flex;gap:4px;flex-wrap:wrap;margin:7px 0';
  function control(name,fn){const b=h('button',name);b.type='button';b.style.cssText='min-height:40px;padding:5px 9px;border-radius:8px;background:#26455c;color:white;border:1px solid #48657b;font-size:13px';b.onclick=fn;row.append(b);return b}
- let key=start,series=[],index=0,token=0,show=true,zoom=false,marked=[];
+ let key=start,series=[],index=0,token=0,show=true,zoom=false,marked=[],resume;
+ try{
+  const state=JSON.parse(sessionStorage.getItem('elbowReturn'));
+  if(state?.id===id&&Object.hasOwn(routes5,state.nerve)){
+   resume=state;key=state.nerve;zoom=!!state.zoom;show=state.show!==false;
+   muscle.value=state.muscle||'';
+  }
+ }catch{}
  const clinical=h('div');
  const prev=control('‹ Срез',()=>paint(index-1)),next=control('Срез ›',()=>paint(index+1)),mark=control('Метка',()=>{show=!show;paint(index)}),scale=control('×2',()=>{zoom=!zoom;paint(index)}),back=control('‹ Метка',()=>paint(marked.filter(i=>i<index).pop())),forward=control('Метка ›',()=>paint(marked.find(i=>i>index)));
  const ax=h('div','Норма · аксиальная PD FS · от плеча к предплечью');ax.style.cssText='font-size:12px;color:#b9cddd;margin:6px 0';
@@ -382,7 +389,7 @@ function nerve5(id){
   for(const k of ids){const found=pts.find(pt=>pt.structure===k);if(found)return found}
  }
  function diagram(level){
-  const lines={u:'M103 10 Q101 55 113 88 Q118 104 101 127 L94 226',m:'M74 10 Q69 61 74 99 L63 143 L61 226',a:'M64 152 Q49 142 51 174 L54 226',r:'M12 10 Q14 53 24 88',s:'M24 88 L13 141 L11 226',p:'M24 88 Q8 109 23 137 Q43 154 33 177 L30 226'};
+  const lines={u:'M103 10 Q101 55 113 88 Q118 104 101 127 L94 226',m:'M74 10 Q69 61 74 99 L63 143 L61 226',a:'M63 152 Q49 155 51 174 L54 226',r:'M12 10 Q14 53 24 88',s:'M24 88 L13 141 L11 226',p:'M24 88 Q8 109 23 137 Q43 154 33 177 L30 226'};
   map.innerHTML='<svg viewBox="0 0 128 240" style="width:100%;display:block" role="img" aria-label="Правый локоть спереди. Слева лучевая кость, справа локтевая. Пунктиром показан ход сзади."><g stroke="#466077" stroke-width="19" fill="none" stroke-linecap="round"><path d="M58 14V81 M29 83H99 M84 97L82 225 M35 119L30 225 M24 112H44"/></g><g fill="#cfe2ef" font-size="12"><text x="23" y="71">Лат.</text><text x="76" y="71">Мед.</text><text x="19" y="239">Луч.</text><text x="73" y="239">Локт.</text></g><g stroke="#c7dded" stroke-width="1" opacity=".55"><path d="M1 105H127 M1 135H127 M1 159H127"/></g>'+
   Object.entries(lines).map(([k,d])=>'<path d="'+d+'" stroke="'+routes5[k][1]+'" fill="none" stroke-width="'+(k===key?5:3)+'" opacity="'+(key===k||key==='a'&&k==='m'||(key==='p'||key==='s')&&k==='r'||key==='r'&&(k==='p'||k==='s')?1:.27)+'" '+(k==='u'||k==='p'?'stroke-dasharray="6 3"':'')+'/>').join('')+
   '<rect x="1" width="126" y="'+(level-6)+'" height="12" rx="4" fill="'+routes5[key][1]+'" fill-opacity=".21" stroke="'+routes5[key][1]+'"/></svg>';
@@ -434,7 +441,7 @@ function nerve5(id){
   path.textContent=course;path.style.cssText='margin:5px 0;border-left:4px solid '+color+';padding-left:8px';
   tip.hidden=!comment;tip.textContent=comment;why.textContent=check;limit.textContent=out;
   full.href=landmarkURL(structure,id);full.textContent='Открыть опорный срез в атласе нормы ↗';
-  full.onclick=()=>sessionStorage.setItem('elbowReturn',JSON.stringify({id,y:window.scrollY}));
+  full.onclick=()=>{try{sessionStorage.setItem('elbowReturn',JSON.stringify({id,y:window.scrollY,nerve:key,frame:series[index]?.f.sourceFrame,show,zoom,muscle:muscle.value}))}catch{}};
   peer.hidden=id===example;peer.style.display=peer.hidden?'none':'block';peer.textContent='Связанный пример · '+comparisons[example].button;peer.href='elbow-clinical.html?pattern240='+example;
   diagram(10+(anchor-1)*216/64);
   marked=series.flatMap(({pts},j)=>point(pts)?[j]:[]);
@@ -461,7 +468,11 @@ function nerve5(id){
  row.hidden=true;row.style.display='none';status.textContent='Загрузка нормы…';choose5(key);
  (source5??=load5()).then(data=>{
   if(!data.length)throw Error();
-  series=data;levels.hidden=false;levels.style.display='flex';row.hidden=false;row.style.display='flex';choose5(key,tip.textContent);
+  series=data;levels.hidden=false;levels.style.display='flex';row.hidden=false;row.style.display='flex';choose5(key,muscle5[muscle.value]?.[2]||tip.textContent);
+  if(resume&&resume.nerve===key){
+   paint(series.findIndex(x=>x.f.sourceFrame===resume.frame));
+   if(Number.isFinite(resume.y))requestAnimationFrame(()=>window.scrollTo(0,resume.y));
+  }
  }).catch(()=>{source5=null;status.textContent='Серия недоступна. Используйте ссылку на атлас нормы.';photo.hidden=true});
 }
 

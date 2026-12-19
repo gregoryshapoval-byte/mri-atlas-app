@@ -30,11 +30,17 @@ zip -q temp.apk classes.dex
 keytool -genkeypair -alias ci -keyalg RSA -keystore ci.jks -storepass changeme -keypass changeme -dname CN=CI -validity 1
 apksigner sign --ks ci.jks --ks-pass pass:changeme --key-pass pass:changeme temp.apk
 adb install temp.apk
-cd ../runtime-assets
+adb shell svc wifi disable
+adb shell svc data disable
+cd ..
+cp -al runtime-assets test-runtime
+cd test-runtime
+cp elbow-clinical.html tmp.html && mv tmp.html elbow-clinical.html
 cp ../../tests/elbow-check.js .
 echo '<script src="elbow-check.js"></script>' >>elbow-clinical.html
 python3 -m http.server 8765 --bind 127.0.0.1 >../check/server.log 2>&1 &
 adb reverse tcp:8765 tcp:8765
+sleep 2
 adb shell wm size 720x1600
 adb shell wm density 320
 adb shell am start -n test.atlas.elbow/.Check
@@ -43,6 +49,7 @@ for i in $(seq 1 85); do
  adb logcat -d -s ElbowCI:I >../check/log.txt
  if grep -q 'ENDTEST' ../check/log.txt; then break; fi
 done
+sleep 2
 adb exec-out screencap -p >../check/end.png
 tail -25 ../check/log.txt
 grep -q 'ENDTEST OK' ../check/log.txt
