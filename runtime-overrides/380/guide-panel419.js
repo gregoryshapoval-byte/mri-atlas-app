@@ -1,6 +1,6 @@
 import {guideRows} from './guide-data419.js';
 import {regions} from './anatomy-regions.js';
-import {normalize} from './search252-core.js';
+import {normalize,clinicalQueries,directCases} from './search252-core.js';
 
 const names=new Map(regions.map(r=>[r.id,r.name]));
 names.set('pelvis','Прямая кишка, свищи и мочевой пузырь');
@@ -9,6 +9,11 @@ const related={
  'upper-limb':['shoulder','elbow','wrist','bones'],'lower-limb':['hip','knee','foot','bones'],
  'face-neck':['orbits','temporal-bone'],spine:['hip'],hip:['spine'],brain:['temporal-bone'],orbits:['face-neck'],foot:['lower-limb']
 };
+// Keep literal spelling for partial input and canonical spelling for synonyms.
+const index=guideRows.map(([area,url,title,...aliases])=>({
+ area,url,title,text:[title,...aliases,names.get(area)].flatMap(x=>clinicalQueries(x).map(normalize)).join(' ')
+}));
+const target=url=>url.replace(/[?&]guide419=[^#]+/,'');
 export function mountGuide(before,area=''){
  if(!before||document.getElementById('openGuide419'))return;
  const style=document.createElement('style');
@@ -44,34 +49,41 @@ export function mountGuide(before,area=''){
  button.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="2"/><circle cx="17.5" cy="6.5" r="3.5"/><path d="M3 15h18M3 20h13"/></svg>Схемы и классификации<span>›</span>';
  button.setAttribute('aria-haspopup','dialog');before.before(button);
  const dialog=document.createElement('dialog');dialog.id='guide419';dialog.setAttribute('aria-label','Схемы и классификации');
- dialog.innerHTML='<header><div>Схемы и классификации<button type="button" aria-label="Закрыть">✕</button></div><input type="search" aria-label="Поиск схемы" placeholder="FIGO, Паркс, Шизас, S3…"><select aria-label="Анатомическая область"></select></header><section></section>';
+ dialog.innerHTML='<header><div>Схемы и классификации<button type="button" aria-label="Закрыть">✕</button></div><input type="search" aria-label="Поиск схемы" placeholder="Киста почки, FIGO, ПИРАДС 4…"><select aria-label="Анатомическая область"></select></header><section></section>';
  document.body.append(dialog);
  const field=dialog.querySelector('input'),scope=dialog.querySelector('select'),list=dialog.querySelector('section');
  if(area)scope.add(new Option('В разделе · '+names.get(area),'here'));
  scope.add(new Option('Все области',''));
  for(const [id,name] of names)if(guideRows.some(r=>r[0]===id))scope.add(new Option(name,id));
  function render(showRecent=true){
-  const words=normalize(field.value).split(/\s+/).filter(Boolean);
+  const query=normalize(field.value);
+  const variants=clinicalQueries(query).map(x=>normalize(x).split(' '));
   const keys=scope.value==='here'?[area,...related[area]||[]]:scope.value?[scope.value]:[...new Set(guideRows.map(r=>r[0]))];
   list.replaceChildren();
-  let recent=[];
-  try{recent=JSON.parse(localStorage.getItem('recentGuide419')||'[]')}catch{}
-  if(showRecent&&!words.length&&Array.isArray(recent)&&!scope.value){
-   const links=recent.map(url=>guideRows.find(x=>x[1]===url)).filter(Boolean).slice(0,3);
-   if(links.length){
-    const h=document.createElement('h3');h.textContent='Недавно открывали';list.append(h);
-    for(const [,url,title] of links){const a=document.createElement('a');a.href=url;a.textContent=title;list.append(a)}
-   }
-  }
-  for(const key of keys){
+  const seen=new Set();
+  function group(label,rows){
    let head=false;
-   for(const [id,url,title,...aliases] of guideRows){
-    if(id!==key)continue;
-    const text=normalize([title,...aliases,names.get(id)].join(' '));
-    if(!words.every(w=>text.includes(w)))continue;
-    if(!head){const h=document.createElement('h3');h.textContent=names.get(id);list.append(h);head=true}
+   for(const {url,title} of rows){
+    if(seen.has(target(url)))continue;
+    seen.add(target(url));
+    if(!head){const h=document.createElement('h3');h.textContent=label;list.append(h);head=true}
     const link=document.createElement('a');link.href=url;link.textContent=title;list.append(link);
    }
+  }
+  if(showRecent&&!query&&!scope.value){
+   try{
+    const recent=JSON.parse(localStorage.getItem('recentGuide419')||'[]');
+    if(Array.isArray(recent))group('Недавно открывали',recent.map(item=>typeof item==='string'?index.find(r=>r.url===item):
+      directCases(item?.query||'').find(r=>r.url===item?.url)).filter(Boolean).slice(0,3));
+   }catch{}
+  }
+  if(query){
+   const exact=directCases(query).filter(r=>!scope.value||keys.includes(r.area));
+   group('Быстрый переход',exact);
+  }
+  for(const key of keys){
+   group(names.get(key),index.filter(r=>r.area===key&&(!query||
+    variants.some(words=>words.every(w=>r.text.includes(w))))));
   }
   if(!list.children.length){
    const p=document.createElement('p');p.textContent='Совпадений нет. ';list.append(p);
@@ -87,8 +99,10 @@ export function mountGuide(before,area=''){
  list.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
   save([field.value,scope.value,dialog.scrollTop,list.querySelector("h3")?.textContent==="Недавно открывали"]);
   try{
-   const url=a.getAttribute('href'),old=JSON.parse(localStorage.getItem('recentGuide419')||'[]');
-   localStorage.setItem('recentGuide419',JSON.stringify([url,...old.filter(x=>x!==url)].slice(0,3)));
+   const url=a.getAttribute('href');
+   const item=index.some(r=>r.url===url)?url:{url,query:normalize(field.value)};
+   const old=JSON.parse(localStorage.getItem('recentGuide419')||'[]');
+   localStorage.setItem('recentGuide419',JSON.stringify([item,...old.filter(x=>(x?.url||x)!==url)].slice(0,3)));
   }catch{}});
  window.addEventListener('pageshow',()=>{
   const state=history.state?.guide419;
