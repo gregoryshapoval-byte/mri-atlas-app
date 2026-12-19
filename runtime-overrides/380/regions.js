@@ -260,12 +260,49 @@ const kneePaths = {
 const kneeIcons=Object.fromEntries(Object.entries(kneePaths).map(([key,path],i)=>[key,[key==='knee-nerves.html'?'#ffda72':['#70d6ca','#92bcff','#f4ac87','#c6abff'][i%4],'<path d="'+path+'"/>']]));
 const kneeSectionIcons=new Map(kneeGroups.flatMap(g=>g.urls.map(url=>[url,url])));
 const bones = area === 'bones' && r ? boneMenu(r.items) : null;
-const groupedMenu = area==='breast' ? [] : bones ? bones.groups : area === 'orbits' ? orbitsGroups : area === 'brain' ? brainGroups : area === 'wrist' ? wristGroups : area === 'shoulder' ? shoulderGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : area === 'knee' ? kneeGroups : null;
+// One compact row per destination, with secondary references folded.
+function jointMenu(id){
+ if(!['hip','elbow'].includes(id))return null;
+ const groups=[],icons=new Map(),labels=new Map();
+ const glyph=(key,path,color='#70d6ca')=>{
+  brainIcons[key]=[color,'<path d="'+path+'"/>'];
+ };
+ glyph('elbow-header','M14 5v17a9 9 0 0 0 9 9h19M24 5v14l5 3h13M10 28q2 12 14 12h17');
+ glyph('hip-header','M6 7q4 21 21 19M17 7a9 9 0 1 0 18 0ZM24 23l8 9v10M36 17l6 9v16');
+ glyph('hip-head','M13 25a12 12 0 1 1 19-9l8 10v15M15 27l11 8v6M9 14q10-6 21 0','#f4ac87');
+ glyph('hip-rim','M6 10q5 26 33 25M15 10a12 12 0 1 0 24 0ZM8 10l5 10 2-11Z','#c6abff');
+ const row=(url,title,description,key,fold=false)=>{
+  if(kneeIcons[key])brainIcons[key]=kneeIcons[key];
+  icons.set(url,key);
+  labels.set(url,{title,description});
+  if(!fold)groups.push({title,description,icon:key,urls:[url],direct:true});
+ };
+ row(id+'-mri.html','МР-анатомия','Срезы и ориентиры в трёх плоскостях','knee-mri.html');
+ if(id==='elbow'){
+  row('elbow-clinical.html','Травмы и заболевания локтя','Связки, сухожилия, хрящ и синовия','elbow-header');
+  row('biceps-elbow.html?from=elbow','Дистальное сухожилие бицепса','Пучки, прикрепление и разрывы','knee-tissues.html');
+ }else{
+  row('hip-mri.html?set=vascular','3D-анатомия','Сосуды и пространственные ориентиры','knee-3d.html?set=vascular');
+  row('hip-impingement.html','Суставная губа и импинджмент','Конфликт бедренной кости и впадины','hip-rim');
+  row('osteonecrosis.html','Остеонекроз','Головка бедренной кости','hip-head');
+  row('hip-stress.html','Стрессовые повреждения','Отёк кости и линия перелома','knee-sif.html');
+  row('hip-tendons.html','Сухожилия и сумки','Ягодичные мышцы и большой вертел','knee-tissues.html');
+ }
+ row(id+'-nerves.html','Туннельные невропатии','Уровень компрессии и денервация','knee-nerves.html');
+ row(id+'-arthritis.html','Воспалительные изменения',id==='hip'?'Синовия, сумки и энтезисы':'Суставы локтя, энтезисы и локтевая сумка','knee-arthritis.html');
+ const marrow='bone-marrow.html?from='+id,lesions='bone-lesions.html?from='+id;
+ row(marrow,'Костный мозг','Отёк, реконверсия и замещение','bone-marrow.html?from=knee',true);
+ row(lesions,'Очаговые образования костей','Матрикс и признаки агрессивности','bone-lesions.html?from=knee',true);
+ groups.push({title:'Справочники по костям',description:'Костный мозг и очаговые образования',icon:'bone-marrow.html?from=knee',urls:[marrow,lesions]});
+ return {groups,icons,labels};
+}
+const joint=jointMenu(area);
+const groupedMenu = joint ? joint.groups : area==='breast' ? [] : bones ? bones.groups : area === 'orbits' ? orbitsGroups : area === 'brain' ? brainGroups : area === 'wrist' ? wristGroups : area === 'shoulder' ? shoulderGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : area === 'knee' ? kneeGroups : null;
 const groupedItems = r ? [...new Map([...r.items, ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()].filter(item => area!=='shoulder' || item.url!=='shoulder-visibility.html') : [];
-const illustratedMenu = ['brain','shoulder','male-pelvis','female-pelvis','wrist','orbits','knee','bones'].includes(area);
+const illustratedMenu = !!joint || ['brain','shoulder','male-pelvis','female-pelvis','wrist','orbits','knee','bones'].includes(area);
 const menuStateKey = 'mriatlas-'+area+'-menu-v1';
 const menuIcon = key => brainIcon(key);
-const menuSectionIcons = bones ? bones.icons : area==='knee' ? kneeSectionIcons : area==='orbits' ? orbitsSectionIcons : area==='wrist' ? wristSectionIcons : area==='shoulder' ? shoulderSectionIcons : area==='male-pelvis' ? malePelvisSectionIcons : area==='female-pelvis' ? femalePelvisSectionIcons : sectionMenuIcons;
+const menuSectionIcons = joint ? joint.icons : bones ? bones.icons : area==='knee' ? kneeSectionIcons : area==='orbits' ? orbitsSectionIcons : area==='wrist' ? wristSectionIcons : area==='shoulder' ? shoulderSectionIcons : area==='male-pelvis' ? malePelvisSectionIcons : area==='female-pelvis' ? femalePelvisSectionIcons : sectionMenuIcons;
 const openGroups = new Set();
 if(r) try {
   const saved=JSON.parse(sessionStorage.getItem(menuStateKey)||'{}');
@@ -277,6 +314,8 @@ function saveBrainMenu(){
 }
 
 function brainRow(tag, {title, description, thumb, url}) {
+  const labelOverride=joint?.labels.get(url);
+  if(labelOverride)({title,description}=labelOverride);
   const row = document.createElement(tag);
   row.className = 'brainRow';
   if (url) {
@@ -350,10 +389,10 @@ function renderGroupedMenu() {
   const matchingGroups = illustratedMenu && query ? groupedMenu.filter(g=>g.title?.toLocaleLowerCase('ru').replace(/ё/g,'е').includes(query)) : [];
   const groupMatches = new Set(matchingGroups.flatMap(g=>g.urls));
   const variants=clinicalQueries(term);
-  const results = groupedItems.filter(item => !term || variants.some(q=>matches(item,q)) || groupMatches.has(item.url))
+  const results = groupedItems.filter(item => !term || variants.some(q=>matches(item,q) || (joint?.labels.has(item.url) && matches({...item,...joint.labels.get(item.url)},q))) || groupMatches.has(item.url))
     .filter(item=>area!=='orbits'||!item.url.startsWith('orbits-optic.html'));
   const byUrl = new Map(results.map(item => [item.url, item]));
-  if (illustratedMenu && !bones) document.querySelector('#regionDescription').textContent = area==='knee' ? '3D-ракурсы, МР-анатомия и клинические разборы' : ['male-pelvis','female-pelvis'].includes(area) ? 'МР-анатомия, лимфоузлы и клиническая диагностика' : 'МР-анатомия, диагностический навигатор и клинические модули';
+  if (illustratedMenu && !bones) document.querySelector('#regionDescription').textContent = joint ? 'МР-анатомия и клинические разборы' : area==='knee' ? '3D-ракурсы, МР-анатомия и клинические разборы' : ['male-pelvis','female-pelvis'].includes(area) ? 'МР-анатомия, лимфоузлы и клиническая диагностика' : 'МР-анатомия, диагностический навигатор и клинические модули';
   document.querySelector('#crumb').hidden = true;
   if (!bones) search.placeholder = 'Найти тему в разделе';
   count.textContent = term ? String(results.length) : '';
