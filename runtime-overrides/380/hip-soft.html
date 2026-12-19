@@ -1,33 +1,40 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ТБС · мягкие ткани</title>
 <style>
-*{box-sizing:border-box}body{max-width:680px;margin:auto;padding:10px;background:#0e171e;color:#eef6fa;font:16px/1.42 system-ui}section,details{background:#162630;border-radius:14px;padding:10px;margin:9px 0}nav{display:flex;flex-wrap:wrap;gap:5px}a,button,select,summary{font:inherit;border:1px solid #385464;border-radius:11px;background:#162631;color:#9be7da;padding:9px;min-height:44px;text-decoration:none;max-width:100%}select{flex:1;min-width:0}button[aria-pressed=true]{background:#98e6d3;color:#12333b}small{display:block;color:#b8cbd6;margin:6px 0}p{margin:8px 0}#scan{position:relative;overflow:hidden;background:black}img{width:100%;display:block}#scan img{max-height:43vh;object-fit:contain}#dot{position:absolute;width:24px;height:24px;border:3px solid #ffd06a;background:#ffca5540;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}svg{display:block;max-height:196px;width:100%}textarea{width:100%;font:inherit;background:#10212c;color:white}dialog{background:#101820;border:none;width:98vw;max-width:98vw;padding:6px}#pan{overflow:auto;max-height:76vh}input{width:100%;accent-color:#91dfce;height:30px}
+*{box-sizing:border-box}body{max-width:680px;margin:auto;padding:10px;background:#0e171e;color:#eef6fa;font:16px/1.42 system-ui}section,details{background:#162630;border-radius:14px;padding:10px;margin:9px 0}nav{display:flex;flex-wrap:wrap;gap:5px}a,button,select,summary{font:inherit;border:1px solid #385464;border-radius:11px;background:#162631;color:#9be7da;padding:9px;min-height:44px;text-decoration:none;max-width:100%}select{flex:1;min-width:0}button[aria-pressed=true]{background:#98e6d3;color:#12333b}small{display:block;color:#b8cbd6;margin:6px 0}p{margin:8px 0}#scan{position:relative;overflow:hidden;background:black}img{width:100%;display:block}#scan img{max-height:43vh;object-fit:contain}#dot{position:absolute;max-height:none;pointer-events:none}svg{display:block;max-height:196px;width:100%}textarea{width:100%;font:inherit;background:#10212c;color:white}dialog{background:#101820;border:none;width:98vw;max-width:98vw;padding:6px}#pan{overflow:auto;max-height:76vh}input{width:100%;accent-color:#91dfce;height:30px}
+#planes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:5px}#planes button{padding:5px;font-size:14px}#next,#prev{min-width:44px}#mark{padding:6px}#caption{min-height:2.6em}#scan{cursor:zoom-in}
 </style>
 <nav><a href="region.html?area=hip">‹ ТБС</a><select id="topic" aria-label="Тема"></select></nav>
 <main></main><dialog><nav><button id="whole">Весь кадр</button><button id="big">×2</button><button id="close">Закрыть</button></nav><div id="pan"><img alt="МРТ"></div></dialog>
 <script type="module">
 import {annotationSlice} from './anatomy-regions-layer.js';
+import {addJointAnatomy} from './joint-anatomy.js';
+import {addJointLines} from './joint-lines.js';
 import {addHipBursae} from './hip-bursae.js';
 const rows=[["med","Средняя ягодичная","тендинопатия разрыв абдукторы gluteus medius","средн.*ягодич|ягодич.*средн|gluteus medius",2416,"Латеральная фасетка|Передние и средние волокна, широкое прикрепление","Верхнезадняя фасетка|Задний пучок, более округлое сухожилие","На корональных PD FS проверь непрерывность до кости. На аксиальных раздели пучки. Утолщение и неоднородность без жидкостного дефекта поддерживают тендинопатию. При разрыве укажи фасетку, сторону дефекта, остаточные волокна и ретракцию. На T1 сравни объём и жировую перестройку мышц.","Частичный разрыв сухожилия средней ягодичной мышцы на латеральной фасетке. Задний пучок сохранён.",33,"Корональная STIR · выраженная тендинопатия без обязательного разрыва","min"],["min","Малая ягодичная","передняя фасетка gluteus minimus разрыв","малой ягодич|малая ягодич|gluteus minimus",2417,"Передняя фасетка|Проследи сухожилие малой ягодичной спереди","Латеральная фасетка|Здесь уже средняя ягодичная","Проверь аксиальные и сагиттальные PD FS. Отличай жидкость под сухожилием от дефекта его волокон. Гладкий участок между прикреплениями без сухожилия может быть нормальным. Полнослойный дефект части прикрепления не означает отрыва всего сухожилия.","Тендинопатия малой ягодичной мышцы у передней фасетки без убедительного разрыва.",0,"","med"],["bursa","Вертельные сумки","бурсит латеральная боль большой вертел","вертельная сумка большой",2415,"Задняя фасетка|Нет прикрепления средней или малой ягодичной","Поверх абдукторов|Вертельная сумка глубже подвздошно-большеберцового тракта","Проверь отдельно сумки под средней и малой ягодичными. Небольшое количество жидкости неспецифично. При растяжении оцени стенку, окружающий отёк и состояние абдукторов. Клинический болевой синдром по жидкости не устанавливают.","Растяжение вертельной сумки с перифокальным отёком. Сухожилия абдукторов непрерывны.",32,"Корональная STIR · растянутая вертельная сумка","med"],["psoas","Подвздошно-поясничная","илиопсоас iliopsoas бурсит малый вертел","подвздошно.пояснич|iliopsoas",2423,"Передняя капсула|Сумка глубже сухожилия","Малый вертел|Дистальный энтезис","На аксиальных срезах отдели растянутую сумку от переднего заворота и паралабральной кисты. Проверь сообщение с суставом и отношение к бедренному нерву. У малого вертела проверь отрыв и ретракцию. Щелчок требует динамической оценки.","Растяжение подвздошно-гребешковой сумки без видимого нарушения непрерывности сухожилия.",31,"Конфликт у передней губы · другой механизм, не пример бурсита","fem"],["ham","Проксимальные хамстринги","седалищный бугор отрыв задняя группа бедра","полуперепончат|semitendinosus|semimembranosus",2422,"Верхнелатерально|Полуперепончатая мышца","Нижнемедиально|Общее сухожилие полусухожильной и длинной головки двуглавой","На аксиальных срезах раздели два прикрепления у седалищного бугра. На корональных измерь расстояние от энтезиса до культи вдоль хода сухожилия. Отдельно укажи каждую мышцу, гематому, ретракцию и отношение к седалищному нерву.","Отрыв общего сухожилия полусухожильной мышцы и длинной головки двуглавой мышцы бедра. Прикрепление полуперепончатой мышцы сохранено.",0,"","sci"],["add","Приводящие мышцы","аддукторы пах лобковая кость энтезис","длинн.*приводящ|adductor longus|лонная кость",0,"Лобковая кость|Начало длинной приводящей","Дистальнее|Мышечно-сухожильный переход","Оцени апоневроз прямой мышцы живота и длинной приводящей, симфиз и обе лобковые кости. Локальный дефект с гематомой отличай от диффузного отёка нескольких мышц в бассейне запирательного нерва. При узком поле обзора укажи ограничения.","Частичный разрыв проксимального сухожилия длинной приводящей мышцы без значимой ретракции.",0,"","obt"],["sci","Седалищный нерв","глубокий ягодичный синдром грушевидная ишиас","седалищн.*нерв|sciatic nerve|nervus ischiadicus",2418,"Подгрушевидное отверстие|Обычно ниже грушевидной мышцы, позади коротких ротаторов","Седалищный бугор|Латеральнее начала хамстрингов, кзади от квадратной мышцы","Высокая компрессия до мышечных ветвей может затронуть хамстринги и мышцы ниже колена. При дистальной компрессии уже отошедшие ветви сохранны. Чувствительность — большая часть голени и стопы, кроме медиального края голени. Средняя ягодичная при изолированном поражении сохранна. Проверь варианты хода.","Утолщение и повышение сигнала седалищного нерва на уровне подгрушевидного отверстия. Признаки возможной невропатии.",5,"Эндометриоз правой седалищной вырезки · сравни калибр нервов","ifi"],["glut","Верхний ягодичный нерв","денервация абдукторы напрягатель широкой фасции","верхн.*ягодичн.*нерв|superior gluteal nerve",0,"Надгрушевидное отверстие|Выход из таза выше грушевидной мышцы","Между средней и малой ягодичными|Ветви к абдукторам и напрягателю широкой фасции","Проксимальное поражение может вызвать отёк всех трёх мышц. После деления возможна избирательная денервация. Большая ягодичная и хамстринги при изолированном поражении сохранны. Кожной зоны нет. Исключи разрыв сухожилий и поражение L5.","Распределение мышечного отёка соответствует бассейну верхнего ягодичного нерва.",6,"Сочетанное поражение · проверь среднюю и малую ягодичные мышцы","med"],["fem","Бедренный нерв","четырёхглавая бедренная артерия гематома","бедренн.*нерв|femoral nerve|nervus femoralis",2423,"Подвздошная ямка|Между подвздошной и большой поясничной мышцами","Под паховой связкой|Латеральнее бедренной артерии","Ищи гематому или растянутую сумку. Высокое поражение может затронуть подвздошную мышцу. Ниже связки оцени портняжную и четырёхглавую, после ветвления возможна избирательность. Приводящие преимущественно сохранны. Чувствительность — передняя поверхность бедра и медиальная голень.","Растянутая сумка смещает бедренный нерв. Убедительных изменений его сигнала в зоне исследования нет.",0,"","lfc"],["obt","Запирательный нерв","обтураторный канал приводящие денервация","запирательн.*нерв|obturator nerve|nervus obturatorius",0,"Запирательный канал|Под верхней ветвью лобковой кости","Ветви по сторонам короткой приводящей|Спереди — длинная приводящая и тонкая. Сзади — наружная запирательная и часть большой приводящей","Сравни обе группы. Иннервация короткой приводящей вариабельна. При изолированной невропатии четырёхглавая сохранна. Чувствительная зона медиального бедра непостоянна. Внутренняя запирательная получает отдельную иннервацию.","Изменения приводящих мышц подозрительны на денервацию в бассейне запирательного нерва.",10,"Поражение в малом тазу при эндометриозе, проксимальнее канала","add"],["lfc","Латеральный кожный нерв бедра","мералгия Рота Бернгардта парестетическая meralgia","латеральн.*кожн.*бедр|lateral femoral cutaneous",0,"Подвздошная мышца|Нерв идёт к передней верхней подвздошной ости","Паховая связка|Вариабельный ход около ости, далее к переднелатеральной коже бедра","Нерв чувствительный. Денервационного отёка мышц при изолированной мералгии нет. Нормальная рутинная МРТ не исключает компрессию. При слабости разгибания колена проверь бедренный нерв и корешки.","Объёмного образования у паховой связки в пределах исследования не выявлено. Мелкие ветви нерва достоверно не прослеживаются.",0,"","fem"],["ifi","Седалищно-бедренный конфликт","ишиофеморальный импинджмент квадратная мышца бедра","квадратн.*бедра|quadratus femoris",0,"Седалищно-бедренное пространство|Кратчайшее расстояние между малым вертелом и седалищным бугром","Пространство квадратной мышцы|Между хамстрингами и подвздошно-поясничным сухожилием или малым вертелом","Измерь оба интервала на аксиальных срезах с учётом ротации бёдер. Сравни стороны. Ищи отёк брюшка квадратной мышцы или хроническую жировую атрофию. Исключи травму мышечно-сухожильного перехода. Одного сужения недостаточно.","Сужение седалищно-бедренного пространства с отёком квадратной мышцы бедра. При соответствующей клинике возможен седалищно-бедренный конфликт.",30,"Аксиальная STIR · сужение пространства и отёк квадратной мышцы","sci"]], $=s=>document.querySelector(s), sel=$('#topic'), main=$('main'),dlg=$('dialog');
 rows.forEach(([k,t])=>sel.add(new Option(t,k)));
 sel.onchange=()=>location.hash=sel.value;
-let atlas,labels,d,frames=[],idx=0,mode,point,mark=true;
+let facetID=0,atlas,labels,d,frames=[],idx=0,mode,point,mark=true;
 function zoom(z){let p=$('#pan');p.firstChild.style.width=z*100+'%';p.scrollLeft=Math.max(0,p.scrollWidth*(point?.x??.5)-p.clientWidth/2);p.scrollTop=Math.max(0,p.scrollHeight*(point?.y??.5)-p.clientHeight/2)}
 $('#whole').onclick=()=>zoom(1);$('#big').onclick=()=>zoom(2);$('#close').onclick=()=>dlg.close();
-const planes=['Аксиально','Коронально','Сагиттально'];
+const planes=['Акс','Кор','Саг'];
 function matchesFor(series,item){
- const re=new RegExp(item[3],'i'),out=[];
+ const ids=facetID?[facetID]:{med:[147101,147102,9512],min:[147103,9514],bursa:[2415],psoas:[9504],ham:[9470],add:[2284],sci:[7449],glut:[7432],fem:[7421],obt:[7413],lfc:[7412],ifi:[2273]}[item[0]],out=[];
  for(const f of series.frames){
- const pts=(annotationSlice(labels,series,f)?.points||[]).filter(p=>p.name&&p.structure!=null);
- const p=pts.find(p=>re.test(p.name)&&(!/нерв/.test(item[1])||!/артер|вен[аы]|сумк/i.test(p.name)))||pts.find(p=>item[4]&&p.structure===item[4]);
- if(p&&f.width&&f.height&&Number.isFinite(p.x)&&Number.isFinite(p.y))out.push({f,p,series});
+ const slice=annotationSlice(labels,series,f);
+ const regions=(slice?.regions||[]).filter(r=>ids.includes(r.structure));
+ const region=regions[0],p=region?{...region,x:region.vertices.reduce((s,v)=>s+v[0],0)/region.vertices.length,y:region.vertices.reduce((s,v)=>s+v[1],0)/region.vertices.length}:slice?.points.find(p=>ids.includes(p.structure));
+ if(p&&f.width&&f.height&&Number.isFinite(p.x)&&Number.isFinite(p.y))out.push({f,p,series,regions});
  }
  return out;
 }
 function position(){
  const img=$('#scan img'),dot=$('#dot');if(!img||!dot||!point||!img.naturalWidth)return;
  const k=Math.min(img.clientWidth/img.naturalWidth,img.clientHeight/img.naturalHeight);
- dot.style.left=img.clientWidth/2+(point.x-.5)*img.naturalWidth*k+'px';
- dot.style.top=img.clientHeight/2+(point.y-.5)*img.naturalHeight*k+'px';dot.hidden=!mark
+ const {f,p,regions}=frames[idx];
+ const width=img.naturalWidth*k,height=img.naturalHeight*k;
+ dot.style.cssText='left:'+(img.clientWidth-width)/2+'px;top:'+(img.clientHeight-height)/2+'px;width:'+width+'px;height:'+height+'px;display:'+(mark?'block':'none');
+ dot.setAttribute('viewBox','0 0 '+f.width+' '+f.height);
+ dot.innerHTML=regions.length?regions.map(r=>'<polygon points="'+r.vertices.map(v=>v.join(',')).join(' ')+'" fill="'+r.color+'" fill-opacity=".29" stroke="'+r.color+'" stroke-width="3" stroke-dasharray="5 3"/>').join(''):'<circle cx="'+p.x+'" cy="'+p.y+'" r="13" fill="none" stroke="#ffcd72" stroke-width="3"/>'
 }
 window.addEventListener('resize',position);
 function frame(){
@@ -37,7 +44,7 @@ function frame(){
  $('#caption').textContent=(idx+1)+' / '+frames.length+' · '+(p.structure===d[4]?'≈ Ориентир, потенциальное пространство · ':'Метка атласа · ')+p.name;
  $('#open').href='hip-mri.html?series='+encodeURIComponent(series.id)+'&frame='+f.sourceFrame+'&structure='+p.structure;
  $('#range').value=idx;$('#prev').disabled=!idx;$('#next').disabled=idx===frames.length-1;
- sessionStorage.setItem('hip45.'+d[0],JSON.stringify([series.id,idx]));
+ sessionStorage.setItem('hip45.'+d[0]+'.'+facetID,JSON.stringify([series.id,idx]));
 }
 function normal(){
  const box=$('#box');box.innerHTML='<small>Загрузка срезов нормы…</small><nav><a href="hip-mri.html">Атлас ТБС</a></nav>';
@@ -45,20 +52,29 @@ function normal(){
  if(!atlas){if(atlas===null)box.firstChild.textContent='Разметка недоступна. Открой исходный атлас.';return}
  const groups=planes.map((name,i)=>{const s=atlas.series.find(s=>s.id===(632+i)+'-contraste_dpfs');return [name,s?matchesFor(s,d):[]]}).filter(g=>g[1].length);
  if(!groups.length){box.firstChild.textContent='Для этой структуры нет подтверждённых меток в доступных сериях. Проверь ориентиры в атласе.';return}
- const [id,pos]=JSON.parse(sessionStorage.getItem('hip45.'+d[0])||'[]');
- box.innerHTML='<nav id="planes"></nav><div id="scan"><img alt="PD с подавлением жира"><i hidden id="dot"></i></div><small id="caption"></small><input type="range" id="range" min="0" aria-label="Срез с меткой"><nav><button id="prev">‹</button><button id="next">›</button><button id="mark">Метка</button><a id="open">В атлас ›</a></nav><small>Только срезы с исходными метками. Кольцо отмечает точку, не границы нерва. Нажми снимок для увеличения.</small>';
- const buttons=groups.map(([name,list])=>{let b=document.createElement('button');b.textContent=name;$('#planes').append(b);b.onclick=()=>{frames=list;idx=list[0].series.id===id?Math.min(list.length-1,pos):Math.floor(list.length/2);$('#range').max=list.length-1;buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));frame()};return b});
+ const [id,pos]=JSON.parse(sessionStorage.getItem('hip45.'+d[0]+'.'+facetID)||'[]');
+ box.innerHTML='<nav id="planes"></nav><div id="scan"><img alt="PD с подавлением жира"><svg id="dot" hidden></svg></div><small id="caption"></small><input type="range" id="range" min="0" aria-label="Срез с меткой"><nav><button id="prev">‹</button><button id="next">›</button><button id="mark">Метка</button><a id="open">В атлас ›</a></nav><small>PD-SPIR. Пунктир — проекция по атласу, не точная граница. Кольцо — ориентир. Нажми снимок для увеличения.</small>';
+ const buttons=groups.map(([name,list])=>{let b=document.createElement('button');b.textContent=name;$('#planes').append(b);b.onclick=()=>{frames=list;const saved=JSON.parse(sessionStorage.getItem('hip45.'+d[0]+'.'+facetID)||'[]');idx=list[0].series.id===saved[0]?Math.min(list.length-1,saved[1]):Math.floor(list.length/2);$('#range').max=list.length-1;buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));frame()};return b});
  buttons[Math.max(0,groups.findIndex(g=>g[1][0].series.id===id))].click();
  $('#range').oninput=e=>{idx=+e.target.value;frame()};$('#prev').onclick=()=>{idx--;frame()};$('#next').onclick=()=>{idx++;frame()};$('#mark').onclick=()=>{mark=!mark;position()};
 }
+const photos={
+ min:['T2 · частичный разрыв малой ягодичной справа, панель A','Bajuri и соавт. 2022 · рис. 2 · CC BY 3.0 · 10.7759/cureus.23056'],
+ ham:['Корональная T2 · полный отрыв проксимальных хамстрингов справа с ретракцией','Atzmon и соавт. 2019 · рис. 1 · CC BY-NC 4.0 · 10.1093/jhps/hnz037'],
+ add:['STIR · отрыв длинной приводящей от лобковой кости слева','Bisciotti и соавт. 2024 · рис. 9 · CC BY 4.0 · 10.3390/diagnostics14080814'],
+ fem:['Аксиальная T1 · справа утолщён бедренный нерв после эндопротезирования, сравни с левой стороной','Bordalo и соавт. 2025 · рис. 3 · CC BY 4.0 · 10.1007/s00264-025-06419-1'],
+ lfc:['3 Т · аксиальная PD FS. Слева нерв утолщён, сигнал повышен. На 1,5 Т отдельные ветви могут не различаться.','Ally и соавт. 2019 · рис. 2 · CC BY 4.0 · 10.4102/sajr.v23i1.1745'],
+ obt:['Аксиальная T2 · слева фиброз вокруг нерва после перелома, ниже — изменения мышц','Bordalo и соавт. 2025 · рис. 5 · CC BY 4.0 · 10.1007/s00264-025-06419-1']
+};
 function path(){
- const n=d[9],endo=[5,6,10].includes(n),url=endo?'endometriosis.html?tab=cases&endocase=nerve-'+({5:'sciatic',6:'gluteal',10:'obturator'}[n]):d[0]==='lfc'?'hip-nerves.html#topic271-meralgia':isNerve()?'hip-nerves.html':d[0]==='ifi'?'hip-impingement.html':'hip-tendons.html';
- $('#box').innerHTML=(n?'<img alt="Клинический пример"><small>'+d[10]+' · '+(endo?'Pelvic nerve endometriosis, 2025 · PMC12179019':'Mak и Teh, 2020 · PMC7571513 · CC BY-NC-ND')+' · рис. '+n+'</small>':'<small>Отдельного снимка этой патологии в карточке нет.</small>')+'<nav><a href="'+url+'">Связанный раздел ›</a></nav><p>'+d[7]+'</p>';
- if(n){const img=$('#box img');img.onerror=()=>{img.nextElementSibling.textContent='Снимок недоступен в сборке. Открой связанный раздел.';img.remove()};img.src=endo?'endo-stage5/nerve'+n+'.jpg':'hip275/mak-'+n+'.jpg'}
+ const extra=photos[d[0]],n=extra||d[9],endo=[5,6,10].includes(n),url=endo?'endometriosis.html?tab=cases&endocase=nerve-'+({5:'sciatic',6:'gluteal',10:'obturator'}[n]):d[0]==='obt'?'hip-nerves.html':d[0]==='lfc'?'hip-nerves.html#topic271-meralgia':isNerve()?'hip-nerves.html':d[0]==='ifi'?'hip-impingement.html':'hip-tendons.html';
+ $('#box').innerHTML=(n?'<img alt="Клинический пример"><small>'+(extra?extra[0]:d[10])+' · '+(extra?extra[1]:endo?'Pelvic nerve endometriosis, 2025 · PMC12179019':'Mak и Teh, 2020 · PMC7571513 · CC BY-NC-ND')+(extra?'':' · рис. '+n)+'</small>':'<small>Отдельного снимка этой патологии в карточке нет.</small>')+'<nav><a href="'+url+'">Связанный раздел ›</a>'+(d[0]==='obt'?'<a href="endometriosis.html?tab=cases&endocase=nerve-obturator">Пример при эндометриозе</a>':'')+'</nav><p>'+d[7]+'</p>';
+ if(n){const img=$('#box img');img.onerror=()=>{img.nextElementSibling.textContent='Снимок недоступен в сборке. Открой связанный раздел.';img.remove()};img.src=extra?'hip6/'+d[0]+'.jpg':endo?'endo-stage5/nerve'+n+'.jpg':'hip275/mak-'+n+'.jpg'}
 }
 function isNerve(){return ['sci','glut','fem','obt','lfc'].includes(d[0])}
 function change(v){mode=v;point=null;$('#norm').setAttribute('aria-pressed',!v);$('#case').setAttribute('aria-pressed',v);if(v)path();else normal()}
 function render(){
+ facetID=0;
  d=rows.find(x=>x[0]===location.hash.slice(1))||rows[0];sel.value=d[0];
  const other=rows.find(x=>x[0]===d[11]),facet=['med','min','bursa'].includes(d[0]);
  main.innerHTML='<p>'+d[5].split('|')[1]+'</p><nav><button id="norm">Норма</button><button id="case">Патология</button><button id="rep">Описание</button></nav><section id="box"></section>'+
@@ -76,12 +92,29 @@ function render(){
  $('#diagram').innerHTML=facet?'<svg viewBox="0 0 320 178"><g fill="#bee1e7" text-anchor="middle" font-size="13"><text x="42" y="95">Спереди</text><text x="279" y="95">Сзади</text><text x="160" y="16">Вид снаружи</text></g><g stroke="#142630" stroke-width="3">'+['M82 97L118 53L131 146L94 137Z','M118 53L170 64L186 147L131 146Z','M118 53L167 26L208 45L170 64Z','M170 64L208 45L238 108L186 147Z'].map((p,j)=>'<path d="'+p+'" fill="'+col(j)+'"/>').join('')+'</g></svg>':
  '<svg viewBox="0 0 370 110"><path d="M12 54H90L125 23M90 54L125 85" fill="none" stroke="#7ab5cb" stroke-width="5"/><circle cx="'+(i?90:32)+'" cy="54" r="11" fill="#ffcd72"/><g fill="#e1eff5" font-size="12"><text x="128" y="27">'+targets[0]+'</text><text x="128" y="89">'+targets[1]+'</text></g></svg><small>'+(isNerve()?'Условная схема зон иннервации. Жёлтый маркер показывает выбранный уровень.':'Сопоставление двух ориентиров, без пространственного масштаба.')+'</small>';
  };return b});
- bs[facet?({med:1,min:0,bursa:3}[d[0]]):0].click();change(false);window.scrollTo(0,0)
+ const remembered=facet?Number(sessionStorage.getItem('hipFacet.'+d[0])):0;
+ facetID=[147103,147101,147102,2415].includes(remembered)?remembered:0;
+ bs[facetID?[147103,147101,147102,2415].indexOf(facetID):facet?({med:1,min:0,bursa:3}[d[0]]):0].click();change(false);window.scrollTo(0,0);
+ if(facet)bs.forEach((b,i)=>{
+  const select=b.onclick;b.onclick=()=>{
+   select();facetID=[147103,147101,147102,2415][i];const related=['min','med','med','bursa'][i];sessionStorage.setItem('hipFacet.'+related,facetID);
+   if(related!==d[0]){location.hash=related;return}
+   change(false);
+   $('#box').scrollIntoView({block:'start'});
+  };
+ });
+ const targetFrames={sci:[19,35],fem:[9,25],obt:[26,37],glut:[11,16],lfc:[9,14],ham:[33,36],add:[33,43],psoas:[22,39],ifi:[39,36]};
+ if(targetFrames[d[0]])bs.forEach((b,i)=>{const prev=b.onclick;b.onclick=()=>{
+  prev();if(mode)change(false);
+  const ax=$('#planes button');if(!ax||ax.textContent!=='Акс')return;
+  ax.click();const n=frames.findIndex(x=>x.f.sourceFrame===targetFrames[d[0]][i]);
+  if(n>=0){idx=n;frame();$('#box').scrollIntoView({block:'start'})}
+ }});
 }
-main.onclick=e=>{if(e.target.tagName==='IMG'){$('#pan img').onload=()=>zoom(2);$('#pan img').src=e.target.src;dlg.showModal()}};
+main.onclick=e=>{if(e.target.tagName==='IMG'){$('#pan img').onload=()=>zoom(2);$('#pan img').src=e.target.src;dlg.showModal();if($('#pan img').complete)zoom(2)}};
 window.onhashchange=render;render();
 try{
  const [a,l]=await Promise.all(['data','labels'].map(n=>fetch('hip-mri-'+n+'.json').then(r=>r.json())));
- addHipBursae(l);labels=l;atlas=a;if(!mode)normal()
+ l.seriesIndex=a.series;await addJointAnatomy('hip-mri',l);await addJointLines('hip-mri',l);addHipBursae(l);labels=l;atlas=a;if(!mode)normal()
 }catch{atlas=null;if(!mode)$('#box small').textContent='Разметка недоступна. Открой исходный атлас.'}
 </script></html>

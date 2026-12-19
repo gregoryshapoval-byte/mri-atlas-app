@@ -55,8 +55,30 @@ function initialIndex(series){
 }
 function highlightStructure(viewer,structure){
  const frame=viewer.series.frames[viewer.index];
+ if(moduleName==='hip-mri'&&[147101,147102,147103,2415,2416,2417].includes(structure)){
+  const r=viewer.ann.slice(frame)?.regions?.find(r=>r.structure===structure);
+  if(r){
+   viewer.ann.active().add(r.filter);viewer.ann.hiddenStructures.delete(structure);
+   viewer.ann.selected=structure;viewer.ann.setMode('labels',true);viewer.ann.filtersUI();viewer.ann.render();
+   return;
+  }
+ }
  const point=footView?footView.footPoint(viewer.ann.slice(frame),structure):viewer.ann.slice(frame)?.points.find(p=>p.structure===structure);
  if(!point)return;
+ if(moduleName==='hip-mri'&&[7412,7413,7421,7432,7449].includes(structure)){
+  const ann=viewer.ann;
+  if(!ann.hipFocusButton){
+   const button=document.createElement('button');button.type='button';button.textContent='Все метки';button.style.cssText='min-height:44px;color:#90e2d7;background:#142833;border:1px solid #375966;border-radius:10px';
+   const orig=ann.slice.bind(ann);
+   ann.slice=(f,s)=>{const slice=orig(f,s);if(!slice||!ann.hipSolo)return slice;
+    return {...slice,points:slice.points.filter(p=>p.structure===structure),regions:(slice.regions||[]).filter(p=>p.structure===structure),masks:[]}};
+   ann.hipSolo=true;ann.hipFocusButton=button;
+   button.onclick=()=>{ann.hipSolo=!ann.hipSolo;button.textContent=ann.hipSolo?'Все метки':'Только нерв';ann.render()};
+   document.querySelector('a[href="#hip-bursae"]')?.after(button);
+   if(!button.isConnected)document.querySelector('main').prepend(button);
+   ann.setMode('labels',true);
+  }
+ }
  if(!viewer.ann.on||!viewer.ann.markers)viewer.ann.setMode('points');
  if(footView) viewer.ann.setMode('labels',true);
  viewer.ann.active().add(point.filter);

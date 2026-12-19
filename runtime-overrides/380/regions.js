@@ -261,7 +261,7 @@ const kneeIcons=Object.fromEntries(Object.entries(kneePaths).map(([key,path],i)=
 const kneeSectionIcons=new Map(kneeGroups.flatMap(g=>g.urls.map(url=>[url,url])));
 const bones = area === 'bones' && r ? boneMenu(r.items) : null;
 // One compact row per destination, with secondary references folded.
-const hipTopics=[{"url":"hip-findings.html#on","title":"Головка и шейка","description":"Остеонекроз, перелом, отёк и артроз","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#cam","title":"Геометрия сустава","description":"Угол α и латеральное покрытие","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#lab","title":"Губа и хрящ","description":"Циферблат, разрывы и дефекты","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-soft.html#med","title":"Фасетки и сумки","description":"Средняя и малая ягодичные мышцы","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-soft.html#ham","title":"Мышцы и энтезисы","description":"Хамстринги, приводящие и подвздошно-поясничная","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-soft.html#sci","title":"Ход нервов","description":"Уровень поражения и денервация","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-soft.html#ifi","title":"Седалищно-бедренный конфликт","description":"Квадратная мышца и два интервала","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"}];
+const hipTopics=[{"url":"hip-findings.html#on","title":"Головка и шейка","description":"Остеонекроз, перелом, отёк и артроз","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#cam","title":"Геометрия сустава","description":"Угол α и латеральное покрытие","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#lab","title":"Губа и хрящ","description":"Циферблат, разрывы и дефекты","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-soft.html#med","title":"Фасетки и сумки","description":"Средняя и малая ягодичные мышцы","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-soft.html#ham","title":"Мышцы и энтезисы","description":"Хамстринги, приводящие и подвздошно-поясничная","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-soft.html#sci","title":"Ход нервов","description":"Уровень поражения и денервация","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-soft.html#ifi","title":"Седалищно-бедренный конфликт","description":"Квадратная мышца и два интервала","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#syn","title":"Синовия и тела","description":"Выпот, инфекция, хондроматоз и опухоль","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#trauma","title":"Травма","description":"Скрытый перелом и последствия вывиха","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#post","title":"После операции","description":"Протез, остеолиз и перипротезный перелом","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#lesion","title":"Очаг в кости","description":"Матрикс, кортикальный слой и распространение","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"}];
 function jointMenu(id){
  if(!['hip','elbow'].includes(id))return null;
  const groups=[],icons=new Map(),labels=new Map();
@@ -272,11 +272,12 @@ function jointMenu(id){
  glyph('hip-header','M6 7q4 21 21 19M17 7a9 9 0 1 0 18 0ZM24 23l8 9v10M36 17l6 9v16');
  glyph('hip-head','M13 25a12 12 0 1 1 19-9l8 10v15M15 27l11 8v6M9 14q10-6 21 0','#f4ac87');
  glyph('hip-rim','M6 10q5 26 33 25M15 10a12 12 0 1 0 24 0ZM8 10l5 10 2-11Z','#c6abff');
+ const legacy=['hip-impingement.html','osteonecrosis.html','hip-stress.html','hip-tendons.html','hip-nerves.html','hip-arthritis.html'];
  const row=(url,title,description,key,fold=false)=>{
   if(kneeIcons[key])brainIcons[key]=kneeIcons[key];
   icons.set(url,key);
   labels.set(url,{title,description});
-  if(!fold)groups.push({title,description,icon:key,urls:[url],direct:true});
+  if(!fold&&!(id==='hip'&&legacy.includes(url)))groups.push({title,description,icon:key,urls:[url],direct:true});
  };
  row(id+'-mri.html','МР-анатомия','Срезы и ориентиры в трёх плоскостях','knee-mri.html');
  if(id==='elbow'){
@@ -284,14 +285,15 @@ function jointMenu(id){
   row('biceps-elbow.html?from=elbow','Дистальное сухожилие бицепса','Пучки, прикрепление и разрывы','knee-tissues.html');
  }else{
   row('hip-mri.html?set=vascular','3D-анатомия','Сосуды и пространственные ориентиры','knee-3d.html?set=vascular');
-  hipTopics.forEach((v,i)=>row(v.url,v.title,v.description,['hip-head','knee-navigator.html','hip-rim','knee-bursae.html','knee-tissues.html','knee-nerves.html','knee-sif.html'][i]));
-  row('hip-impingement.html','Импинджмент','Исходный раздел ТБС','hip-rim');
+  hipTopics.forEach((v,i)=>row(v.url,v.title,v.description,['hip-head','knee-navigator.html','hip-rim','knee-bursae.html','knee-tissues.html','knee-nerves.html','knee-sif.html','knee-arthritis.html','knee-sif.html','acl-postop.html','bone-lesions.html?from=knee'][i]));
+  row('hip-impingement.html','Импинджмент','Внутри- и внесуставные конфликты','hip-rim');
   row('osteonecrosis.html','Остеонекроз','Головка бедренной кости','hip-head');
   row('hip-stress.html','Стрессовые повреждения','Отёк кости и линия перелома','knee-sif.html');
   row('hip-tendons.html','Сухожилия и сумки','Ягодичные мышцы и большой вертел','knee-tissues.html');
  }
  row(id+'-nerves.html','Туннельные невропатии','Уровень компрессии и денервация','knee-nerves.html');
  row(id+'-arthritis.html','Воспалительные изменения',id==='hip'?'Синовия, сумки и энтезисы':'Суставы локтя, энтезисы и локтевая сумка','knee-arthritis.html');
+ if(id==='hip')groups.push({title:'Дополнительные разборы',description:'Стадии остеонекроза, клинические серии и невропатии',icon:'hip-header',urls:legacy});
  const marrow='bone-marrow.html?from='+id,lesions='bone-lesions.html?from='+id;
  row(marrow,'Костный мозг','Отёк, реконверсия и замещение','bone-marrow.html?from=knee',true);
  row(lesions,'Очаговые образования костей','Матрикс и признаки агрессивности','bone-lesions.html?from=knee',true);

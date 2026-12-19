@@ -83,6 +83,25 @@ export function addHipBursae(data) {
     }
   }
 
+  // Projection fields use the source slice coordinates. Never interpolate unlabelled slices.
+  const nerves=new Set([7412,7413,7421,7432,7449]);
+  data.masksInPoints=true;
+  for(const series of data.seriesIndex.filter(s=>s.group==='multiplanar')){
+    const ss=data.seriesSlices[series.id]??={};
+    for(const f of series.frames){
+      const slice=ss[f.annotation]??={points:[],regions:[]};
+      slice.regions??=[];
+      for(const p of data.slices[f.annotation]?.points||[]){
+        if(!nerves.has(p.structure))continue;
+        const radius=p.structure===7449?13:9;
+        slice.regions.push({...p,name:'Проекция · '+p.name,color:'#FFCD72',preserveColor:true,approximate:true,
+          closed:true,width:1,lineMarker:true,labelAnchor:false,vertices:Array.from({length:16},(_,i)=>{
+           const t=i*Math.PI/8;return [p.x+radius*Math.cos(t),p.y+radius*Math.sin(t)]
+          })});
+        data.structureNotes[p.structure]='Пунктирное поле отмечает проекцию по точке атласа. Размер поля условный. '+(data.structureNotes[p.structure]||'').replace(/^Пунктирное поле.*?условный\. /,'');
+      }
+    }
+  }
   try {
     const saved = JSON.parse(localStorage.getItem(data.storageKey));
     const enabled = saved?.groups?.[code];
