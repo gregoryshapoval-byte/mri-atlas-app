@@ -1,0 +1,142 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Позвоночник · МРТ</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:740px;background:#0e171f;color:#ecf4fa;font:16px/1.4 system-ui;padding:10px}
+nav,.line{display:flex;gap:6px;flex-wrap:wrap;align-items:center}nav{margin:6px 0}button,a,select,summary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#162933;color:#a6e9dc;border:1px solid #375563;border-radius:11px;padding:8px;font:inherit;cursor:pointer;text-decoration:none;max-width:100%}select{flex:1;min-width:0}option{color:white}button[aria-pressed=true]{color:#102a31;background:#99e5d6}h2{font-size:18px;margin:9px 0}p{margin:8px 0}small{display:block;color:#b8cbd8;margin:6px 0}article,details{margin:9px 0;padding:10px;border-radius:15px;background:#162631}summary{display:list-item}strong,output{color:#ffcd83}output{display:block;font-weight:650;font-size:18px}img,canvas,svg{display:block;max-width:100%;margin:auto}img,canvas{cursor:zoom-in;max-height:48vh;object-fit:contain;background:#05090c}svg{max-height:216px}input{width:100%;accent-color:#98e6d3;min-height:26px}textarea{width:100%;font:inherit;background:#101b22;color:white;padding:8px}dialog{background:#10232d;border:none;width:98vw;max-width:98vw;padding:6px}#pan{max-height:75vh;overflow:auto}#pan img{max-height:none;max-width:none}#planes button{font-size:14px;flex:1}#side,#lev{flex:1}#zone{flex:1.55}.split{display:grid;grid-template-columns:37% 61%;gap:2%;align-items:center}.split canvas{width:100%;max-height:48vh}.split small{text-align:center}.hint{border-left:3px solid #ffc679;padding-left:9px}.row{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px}#slide{position:relative}#slide canvas{width:100%}hr{border:0;border-top:1px solid #355060}
+</style>
+<nav><a href="region.html?area=spine">‹ Позвоночник</a><select id="topic" aria-label="Раздел"><option value="root">Диск и корешок</option><option value="cases">МР-примеры</option><option value="cerv">Шейный отдел</option><option value="thor">Грудной отдел</option><option value="lum">Поясничный отдел</option><option value="count">Нумерация и протокол</option></select></nav>
+<main></main><dialog><nav><button data-z="1">Весь кадр</button><button data-z="2">×2</button><button data-z="4">×4</button><button id="close">Закрыть</button></nav><div id="pan"><img alt="Увеличенный вид"></div></dialog>
+<script type="module">
+import {data} from './disc-nerve-data.js';
+const $=q=>document.querySelector(q),main=$('main'),topic=$('#topic'),pop=$('dialog'),pan=$('#pan');
+function scale(z){pan.firstChild.style.width=z*100+'%';pan.scrollTop=(pan.scrollHeight-pan.clientHeight)/2;pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)/2}
+document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>scale(+b.dataset.z));
+$('#close').onclick=()=>pop.close();
+main.onclick=e=>{const el=e.target;if(el.matches('canvas,img')){pan.firstChild.onload=()=>scale(2);pan.firstChild.src=el.src||el.toDataURL();pop.showModal();if(pan.firstChild.complete)scale(2)}};
+const opts=(a,v)=>a.map(([k,t])=>'<option value="'+k+'" '+(String(k)===String(v)?'selected':'')+'>'+t+'</option>').join('');
+const read=(key,d)=>JSON.parse(sessionStorage.getItem('spine6.'+key)||'null')??d,save=(key,v)=>sessionStorage.setItem('spine6.'+key,JSON.stringify(v));
+function slider(id,n,v){return '<div class="row"><button id="'+id+'L" aria-label="Назад">‹</button><input id="'+id+'" type="range" min="0" max="'+(n-1)+'" value="'+v+'" aria-label="Срез"><button id="'+id+'R" aria-label="Вперёд">›</button></div>'}
+function bind(id,fn){const t=$('#'+id);t.oninput=()=>{t.previousElementSibling.disabled=+t.value===0;t.nextElementSibling.disabled=t.value===t.max;fn(+t.value)};t.previousElementSibling.onclick=()=>{t.stepDown();t.oninput()};t.nextElementSibling.onclick=()=>{t.stepUp();t.oninput()};t.oninput()}
+const cache=new Map();
+async function atlas(n){
+ if(!cache.has(n))cache.set(n,Promise.all(['data','labels'].map(s=>fetch(n+'-'+s+'.json').then(r=>r.json()))));
+ return cache.get(n)
+}
+let serial=0;
+async function slices(n,id,target=0){
+ const token=++serial,host=$('#series');host.innerHTML='<small>Загрузка серии…</small>';
+ const [a,l]=await atlas(n);if(!host.isConnected||token!==serial)return;
+ const key=n+id+'-'+target,groups=a.series.map(s=>({s,list:s.frames.flatMap(f=>{
+ const p=l.slices[f.annotation]?.points.find(x=>x.structure===+id);return p?[{p,f}]:[]})})).filter(x=>x.list.length);
+ if(!groups.length){host.textContent='В этой серии нет разметки выбранной структуры.';return}
+ const [last,at]=read(key,[]);let mark=true,zoom=false,redraw;
+ host.innerHTML='<nav id="planes"></nav><div id="slide"><canvas></canvas></div><small id="caption"></small><div id="control"></div><nav><button id="mark">Метка</button><button id="crop">Прицельно</button><a id="open">В атлас ›</a></nav><small>Показаны только срезы с исходными метками. Кольцо указывает ориентир. Нажми снимок для увеличения.</small>';
+ const c=$('#slide canvas'),ctx=c.getContext('2d');let seq=0;
+ const buttons=groups.map(({s,list},j)=>{
+  const b=document.createElement('button');b.textContent=n==='spine-mri'?['T1 саг','T2 саг','Акс','Саг','Кор'][a.series.indexOf(s)]:s.title.slice(0,3);$('#planes').append(b);
+  b.onclick=()=>{
+   buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));
+   let i=Math.floor(list.length/2);
+   if(target&&s.id==='626-contraste_')i=list.reduce((best,x,k)=>Math.abs(x.f.sourceFrame-target)<Math.abs(list[best].f.sourceFrame-target)?k:best,0);
+   if(s.id===last&&list[at])i=at;
+   $('#control').innerHTML=slider('slice',list.length,i);
+   bind('slice',q=>{
+    const {p,f}=list[q],img=new Image(),ticket=++seq;save(key,[s.id,q]);
+    $('#caption').textContent=p.name+' · '+(q+1)+' / '+list.length+' · кадр '+f.sourceFrame;
+    $('#open').href=n+'.html?series='+encodeURIComponent(s.id)+'&frame='+f.sourceFrame+'&structure='+p.structure;
+    redraw=()=>{if(ticket!==seq||!img.naturalWidth)return;const m=zoom?2:1,w=f.width/m,h=f.height/m,x=Math.max(0,Math.min(f.width-w,p.x-w/2)),y=Math.max(0,Math.min(f.height-h,p.y-h/2));c.width=f.width;c.height=f.height;ctx.drawImage(img,x,y,w,h,0,0,c.width,c.height);
+    if(mark){ctx.beginPath();ctx.arc((p.x-x)*m,(p.y-y)*m,13*m,0,2*Math.PI);ctx.strokeStyle='#ffcb6b';ctx.lineWidth=3;ctx.stroke()}};
+    img.onload=redraw;img.src=f.src
+   })
+  };return b
+ });
+ const initial=groups.findIndex(x=>x.s.id===(last||(n==='spine-mri'?'626-contraste_':'')));buttons[Math.max(0,initial)].click();
+ $('#mark').onclick=e=>{mark=!mark;e.target.setAttribute('aria-pressed',mark);redraw()};
+ $('#crop').onclick=e=>{zoom=!zoom;e.target.textContent=zoom?'Весь кадр':'Прицельно';redraw()}
+}
+const levels=[["C2", 53, 44, 57, 15], ["C3", 50, 66, 75, 14], ["C4", 49, 83, 94, 12], ["C5", 50, 101, 112, 11], ["C6", 52, 119, 131, 11], ["C7", 59, 138, 151, 11], ["T1", 67, 157, 170, 10], ["T2", 74, 176, 189, 9], ["T3", 83, 196, 209, 9], ["T4", 89, 217, 230, 8], ["T5", 94, 239, 252, 9], ["T6", 96, 263, 275, 10], ["T7", 97, 287, 298, 10], ["T8", 96, 311, 322, 11], ["T9", 93, 335, 346, 11], ["T10", 89, 361, 371, 12], ["T11", 85, 386, 399, 12], ["T12", 81, 416, 430, 13]];
+const next=i=>levels[i+1]?.[0]||'L1';
+function upper(cerv){
+ const k=cerv?'cerv':'thor',start=cerv?0:6,end=cerv?6:18;
+ let [i,sag,ax]=read(k,[cerv?3:12,null,2]);sag??=levels[i][4];
+ main.innerHTML='<nav><select aria-label="Уровень" id="level">'+opts(levels.map(([v],j)=>[j,v+'–'+next(j)]).slice(start,end),i)+'</select><button id="marks">Метки</button></nav><article><div class="split"><div><canvas id="sag" width="170" height="460"></canvas><small>T2 · саг</small></div><div><canvas id="ax" width="134" height="119"></canvas><small>T1 · акс. Слева на экране — правая сторона пациента.</small><output id="pair"></output><small>Аксиальный срез</small>'+slider('axial',5,ax)+'</div></div><small>Положение сагиттального среза · слева направо</small>'+slider('sagittal',25,sag)+'<small>Оранжевая линия — ориентировочный уровень аксиального среза. Нажми на снимок для увеличения.</small></article><small>3 Т · доброволец, OpenNeuro ds005616 v1.1.6, sub-amuAL. T1 и T2 получены отдельно. Ориентиры TotalSpineSeg автоматические. Не использовать для точной нумерации у пациента.</small><h2>Ориентиры на МРТ</h2><select id="target" aria-label="Структура"></select><article id="series"></article><nav><a href="#count">Нумерация и протокол</a><a href="spinal-cord.html">Спинной мозг</a></nav>';
+ const sc=$('#sag'),ac=$('#ax'),st=new Image(),at=new Image();let mark=true;
+ function paint(){
+ const [name,x,y,z]=levels[i];save(k,[i,sag,ax]);$('#pair').textContent=name+'–'+next(i)+' · '+(ax+1)+'/5';
+ if(st.naturalWidth){const t=sc.getContext('2d');t.drawImage(st,(sag%5)*170,Math.floor(sag/5)*460,170,460,0,0,170,460);
+ if(mark){t.font='bold 10px sans-serif';for(const [v,u,h] of levels){t.fillStyle=v===name?'#ffcd70':'#b0e8e2';t.fillText(v,Math.max(1,u-39),h+3)}t.fillStyle='#ffcd70';t.fillRect(0,z+(ax-2)*2,170,1)}}
+ if(at.complete&&at.naturalWidth)ac.getContext('2d').drawImage(at,0,119*ax,134,119,0,0,134,119)
+ }
+ function change(){at.src='spine6/'+levels[i][0]+'.jpg';paint()}
+ st.onload=at.onload=paint;st.src='spine6/sag.jpg';change();
+ $('#level').onchange=e=>{i=+e.target.value;sag=levels[i][4];ax=2;$('#axial').value=2;$('#sagittal').value=sag;change();$('#axial').oninput();$('#sagittal').oninput()};
+ bind('axial',v=>{ax=v;paint()});bind('sagittal',v=>{sag=v;paint()});$('#marks').onclick=()=>{mark=!mark;paint()};
+ const list=cerv?[[9085,'Зуб C2 · краниовертебральный переход'],...[4,5,6,7,8].map(v=>[6967+v,'Нерв C'+v]),[914,'Межпозвонковое отверстие'],[1539,'Задняя продольная связка']]:[[6987,'Нерв T1'],...[2,3,4,5].map(v=>[6989+v,'Нерв T'+v]),[6998,'Нерв T9'],[6988,'Нерв T10'],[6989,'Нерв T11'],[6990,'Нерв T12']];
+ const t=$('#target');t.innerHTML=opts(list,cerv?6973:6987);t.onchange=()=>slices(+t.value===9085?'face-neck-mri':+t.value===6998||[6988,6989,6990].includes(+t.value)?'spine-mri':'brachial-plexus-mri',+t.value);t.onchange();
+ t.insertAdjacentHTML('beforebegin','<small>Другая серия атласа.'+(cerv?'':' Отдельных меток нервов T6–T8 нет.')+'</small>')
+}
+function lumbar(){
+ const list=[...[1,2,3,4,5].map(i=>[6976+i,'Нерв L'+i]),[6982,'Нерв S1'],[5674,'Конус'],[7008,'Конский хвост'],[914,'Межпозвонковое отверстие'],[1543,'Диск'],[1534,'Жёлтые связки'],[1538,'Передняя продольная связка'],[1539,'Задняя продольная связка'],[1533,'Межостистая связка']];
+ main.innerHTML='<nav><select id="target" aria-label="Структура">'+opts(list,read('lum',6981))+'</select></nav><article id="series"></article><nav><a href="#root">Какой корешок?</a><a href="schizas.html">Стеноз</a><a href="#count">Нумерация</a></nav>';
+ const t=$('#target');t.onchange=()=>{save('lum',+t.value);slices('spine-mri',+t.value)};t.onchange()
+}
+const figs=[
+ ['bulge',11,'Выбухание','По окружности L4–L5 · сравни с локальной грыжей.'],
+ ['protrusion',12,'Протрузия','L2–L3 слева · сравни основание и наружную часть в одной плоскости.'],
+ ['extrusion',13,'Экструзия','L5–S1 · оцени форму в двух плоскостях, а не только переднезадний размер.'],
+ ['migration',14,'Миграция','L4–L5 · фрагмент смещён краниально. Направление миграции описывай отдельно.'],
+ ['sequestration',14,'Секвестрация','Тот же случай L4–L5. Оцени связь с диском на соседних срезах.'],
+ ['fissure',8,'Трещина кольца','Сопоставь ход трещины на схеме и T2. По сигналу нельзя датировать её возникновение.'],
+ ['zones','zones','Рецессус и отверстие','Справа на L4–L5 проверь периневральный жир и деформацию корешков.']
+];
+function photo(i){
+ const [id,n,title,hint]=figs[i];return '<img src="spine6/'+n+'.jpg" alt="'+title+'"><p>'+hint+'</p><small>'+(n==='zones'?'Winegar и соавт. 2020 · рис. 19 · CC BY-NC-ND 4.0 · DOI 10.5114/pjr.2020.99887':'Kushchayev и соавт. 2018 · рис. '+n+' · CC BY 4.0 · DOI 10.1007/s13244-017-0584-z')+'</small>'
+}
+function copyBox(text){return '<details><summary>Шаблон описания</summary><textarea rows="5">'+text+'</textarea><button id="copy">Копировать</button></details>'}
+function wire(){const b=$('#copy');if(b)b.onclick=async()=>{const t=$('textarea');t.select();try{await navigator.clipboard.writeText(t.value);b.textContent='Скопировано'}catch{b.textContent=document.execCommand('copy')?'Скопировано':'Выделено для копирования'}}}
+function cases(){
+ let i=read('case',1);main.innerHTML='<nav><select id="kind" aria-label="Морфология">'+opts(figs.map((v,j)=>[j,v[2]]),i)+'</select><a href="#root">Корешок</a></nav><div id="body"></div>';
+ function show(){
+ const [id,n,t,h]=figs[i],f=[...data.disc,...data.recess].find(x=>x.id===id)||{good:'Трещина фиброзного кольца — расслоение волокон или отрыв от места прикрепления. Укажи локализацию.',trap:'Яркая зона на T2 сама по себе не устанавливает источник боли.'};
+ const pair=[1,2,1,2,2,0,1][i];
+ $('#body').innerHTML='<p>'+f.good+'</p><nav><button id="normal">Норма</button><button id="path">Патология</button><button id="report">Описание</button></nav><article id="series"></article><p class="hint">'+f.trap+'</p>'+
+ (i===5?'':'<details><summary>Схема и ориентиры</summary><img src="disc-nerve/'+id+'.svg" alt="Схема"><p>'+f.legend.join(' ')+'</p><nav><a href="disc-nerve.html#'+id+'">Полный разбор</a></nav></details>')+
+ (i<5?'<details><summary>Сопоставить · '+figs[pair][2]+'</summary>'+photo(i)+photo(pair)+'</details>':'')+
+ copyBox('На уровне __ '+['определяется распространённое выбухание диска','определяется протрузия диска','определяется экструзия диска','дисковый материал мигрирует __ на __ мм','определяется фрагмент диска без прослеживаемой связи с исходным диском','визуализируется трещина фиброзного кольца','определяется сужение __'][i]+'. Локализация __. Размеры __. Влияние на дуральный мешок и корешки __.')+
+ '<small>Номенклатура поясничных дисков 2.0 · Fardon и соавт., 2014 · консенсус Североамериканского общества позвоночника, Американского общества радиологии позвоночника и Американского общества нейрорадиологии.</small>';
+ const mode=normal=>{$('#normal').setAttribute('aria-pressed',normal);$('#path').setAttribute('aria-pressed',!normal);if(normal)slices('spine-mri',i===6?914:1543);else{serial++;$('#series').innerHTML=photo(i)}};
+ $('#normal').onclick=()=>mode(true);$('#path').onclick=()=>mode(false);$('#report').onclick=()=>{const a=$('textarea').parentElement;a.open=true;a.scrollIntoView()};mode(false);wire()
+ }
+ $('#kind').onchange=e=>{i=+e.target.value;save('case',i);show()};show()
+}
+function root(){
+ const zones=['Рецессус','Отверстие','Вне отверстия','Центр','Рецессус + отверстие'],grades=['Не оценено','Нет контакта','Контакт','Смещение','Компрессия'];
+ let [l,s,z,g]=read('root',[3,0,0,0]);
+ const select=(id,title,arr,n)=>'<select aria-label="'+title+'" id="'+id+'">'+opts(arr.map((x,j)=>[j,x]),n)+'</select>';
+ main.innerHTML='<nav>'+select('lev','Уровень',data.levels.map(x=>x[0]),l)+select('side','Сторона',['Справа','Слева'],s)+'</nav><nav>'+select('zone','Зона',zones,z)+'</nav><div id="result"></div>';
+ function update(){
+ const [level,down,out]=data.levels[l],both=z===4,central=z===3,pass=z===0||both,ex=z===1||z===2||both;
+ $('#side').disabled=central;
+ const side=s?'слева':'справа',target=central?'Проверь обе стороны и конский хвост':both?down+' проходящий и '+out+' выходящий':pass?down+' · проходящий':out+' · выходящий';
+ const xpos=[108,73,35,180,92][z],color=(on)=>on&&!central?'#ffcd72':'#8cdcd5';
+ $('#result').innerHTML='<article><output>'+target+'</output><small>'+(central?'Центральная грыжа не определяет один корешок.':level+' · '+side+' · проверь по МРТ')+'</small>'+
+ '<svg viewBox="0 0 360 205"><g transform="'+(s&&!central?'translate(360 0) scale(-1 1)':'translate(0 0)')+'"><path fill="#294556" stroke="#7192a6" d="M75 66Q85 8 180 8T285 66Q280 102 180 100T75 66Z"/><path fill="#1e303c" stroke="#7698a7" stroke-width="9" d="M76 79L90 147L180 190L270 147L284 79"/><ellipse cx="180" cy="128" rx="50" ry="31" fill="#62798c"/><ellipse fill="#f8857777" stroke="#ff9685" cx="'+xpos+'" cy="100" rx="'+(both?45:24)+'" ry="20"/>'+
+ '<g fill="none" stroke-width="9" stroke-linecap="round"><path stroke="'+color(ex)+'" d="M98 93Q64 103 20 130"/><path stroke="'+color(pass)+'" d="M123 111L116 143"/><path stroke="#78acae" d="M262 93Q296 103 340 130M237 111L244 143"/></g></g><g fill="#eaf4fb" font-size="15" text-anchor="middle"><text x="180" y="58">'+level+'</text><text x="30" y="23">П</text><text x="330" y="23">Л</text><text x="'+(s&&!central?320:40)+'" y="161">'+out+'</text><text x="'+(s&&!central?246:114)+'" y="167">'+down+'</text></g></svg><small>Вид снизу · красный — зона диска, жёлтый — корешок для проверки. Схема не отражает степень сдавления.</small></article>'+
+ '<nav id="switch"></nav><article id="series"></article><small>Срезы нормы показывают ход выбранного нерва по меткам атласа. Сторона меняется только на схеме. Метка может быть ниже уровня диска.</small><nav><a href="#cases">МР-примеры</a><a href="#count">Проверить нумерацию</a></nav>'+
+ '<details><summary>Границы канала, рецессуса и отверстия</summary><img src="spine6/27.jpg" alt="Зоны позвоночного канала"><small>Kushchayev и соавт. 2018 · рис. 27 · CC BY 4.0 · DOI 10.1007/s13244-017-0584-z</small></details><details><summary>Оценить влияние на корешок</summary><p>Контакт — положение и форма сохранены. Смещение — ход изменён. Компрессия — видимая деформация. При миграции проследи весь фрагмент и соседние корешки.</p><nav><a href="disc-nerve.html#root1">Контакт</a><a href="disc-nerve.html#root2">Смещение</a><a href="disc-nerve.html#root3">Компрессия</a><a href="disc-nerve.html#lee1">Lee</a></nav><small>Pfirrmann и соавт., 2004 · шкала воздействия диска на корешок. При переходном позвонке уточни нумерацию.</small></details>'+
+ (!central&&!both?'<nav>'+select('grade','Влияние на корешок',grades,g)+'</nav>':'')+copyBox('Уровень '+level+'. Зона — '+zones[z].toLowerCase()+(central?'':' '+side)+'. Морфология и размеры __. '+(central?'Дуральный мешок __. Корешки с обеих сторон __.':both?down+' __. '+out+' __.':'Корешок '+(pass?down:out)+' '+side+' — '+(g?grades[g].toLowerCase():'__')+'.'));
+ const options=central?[[7008,'Конский хвост'],[down,down+' · ориентир']]:both?[[down,down],[out,out]]:[[pass?down:out,'Ход '+(pass?down:out)],[914,'Отверстие']];
+ const btns=options.map(([id,text])=>{const b=document.createElement('button');b.textContent=text;$('#switch').append(b);b.onclick=()=>{btns.forEach(x=>x.setAttribute('aria-pressed',b===x));slices('spine-mri',typeof id==='number'?id:id==='S1'?6982:6976+Number(id[1]),[149,182,217,251,285][l])};return b});btns[0].click();
+ if($('#grade'))$('#grade').onchange=e=>{g=+e.target.value;save('root',[l,s,z,g]);const t=$('textarea');t.value=t.defaultValue.split(' — ').slice(0,2).join(' — ')+' — '+(g?grades[g].toLowerCase():'__')+'.'};wire();save('root',[l,s,z,g])
+ }
+ for(const id of ['lev','side','zone'])$('#'+id).onchange=()=>{l=+$('#lev').value;s=+$('#side').value;z=+$('#zone').value;g=0;update()};update()
+}
+function count(){
+ main.innerHTML='<h2>Сначала установи нумерацию</h2><p>Считай от C2 на обзорной серии всего позвоночника. Проверь число рёбер и отличи гипопластическое ребро от поперечного отростка. Сопоставь с предыдущими исследованиями.</p><article><img src="spine6/count.jpg" alt="Переходный позвонок"><small>Tins и соавт. 2016 · рис. 1 · CC BY 4.0 · DOI 10.1007/s13244-016-0468-7</small><p>Castellvi описывает морфологию перехода. Для присвоения номера одного локального поясничного исследования может быть недостаточно.</p><nav><a href="castellvi.html">Castellvi</a><a href="#root">Корешок</a></nav></article>'+copyBox('При отсутствии обзорной серии нумерация условная. За __ принят __. Перед вмешательством требуется сопоставление с изображениями всего позвоночника.')+'<details open><summary>Планирование · GE 1,5 Т</summary><p>Обзорный локализатор от краниовертебрального перехода до крестца. Базовые серии — сагиттальные T1, T2 и STIR. Прицельные аксиальные T2 планируй по задаче.</p><p>Шея — от перехода до T1, при оценке отверстий добавь кососагиттальные T2 по их ходу. Грудной отдел — перекрой границы блоков, аксиальные срезы через изменения перпендикулярно спинному мозгу. Поясница — блоки вдоль дисков с захватом обоих отверстий. При миграции включи весь фрагмент.</p><p>Проверь полноту подавления жира и артефакты пульсации. При подозрении на поражение мозга, инфекцию или опухоль расширь протокол по клинической задаче.</p></details><details><summary>Сопоставить отделы</summary><img src="spine6/whole.jpg" alt="Шейно-грудной и грудопоясничный отделы"><small>Слева здоровый участник, справа пациент с БАС. Красный — маска спинного мозга. Barry и соавт., 2022 · рис. 2 · CC BY-NC-ND 4.0 · DOI 10.1016/j.nicl.2022.103199</small></details>';wire()
+}
+function render(){
+ serial++;const k=location.hash.slice(1);topic.value=['cerv','thor','lum','count','cases'].includes(k)?k:'root';
+ switch(topic.value){case 'cerv':upper(true);break;case 'thor':upper(false);break;case 'lum':lumbar();break;case 'cases':cases();break;case 'count':count();break;default:root()}
+ window.scrollTo(0,0)
+}
+topic.onchange=()=>location.hash=topic.value;window.onhashchange=render;render();
+</script></html>

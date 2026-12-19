@@ -262,8 +262,9 @@ const kneeSectionIcons=new Map(kneeGroups.flatMap(g=>g.urls.map(url=>[url,url]))
 const bones = area === 'bones' && r ? boneMenu(r.items) : null;
 // One compact row per destination, with secondary references folded.
 const hipTopics=[{"url":"hip-findings.html#on","title":"Головка и шейка","description":"Остеонекроз, перелом, отёк и артроз","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#cam","title":"Геометрия сустава","description":"Угол α и латеральное покрытие","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#lab","title":"Губа и хрящ","description":"Циферблат, разрывы и дефекты","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-soft.html#med","title":"Фасетки и сумки","description":"Средняя и малая ягодичные мышцы","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-soft.html#ham","title":"Мышцы и энтезисы","description":"Хамстринги, приводящие и подвздошно-поясничная","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-soft.html#sci","title":"Ход нервов","description":"Уровень поражения и денервация","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-soft.html#ifi","title":"Седалищно-бедренный конфликт","description":"Квадратная мышца и два интервала","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#syn","title":"Синовия и тела","description":"Выпот, инфекция, хондроматоз и опухоль","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#trauma","title":"Травма","description":"Скрытый перелом и последствия вывиха","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#post","title":"После операции","description":"Протез, остеолиз и перипротезный перелом","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"},{"url":"hip-findings.html#lesion","title":"Очаг в кости","description":"Матрикс, кортикальный слой и распространение","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical"}];
+const spineTopics=[{"url":"spine-guide.html#root","title":"Диск и корешок","description":"Уровень, сторона, зона и влияние на корешок","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical","icon":"knee-navigator.html"},{"url":"spine-guide.html#cases","title":"МР-примеры дисков","description":"Форма, миграция и секвестрация","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical","icon":"disc6"},{"url":"spine-guide.html#cerv","title":"Шейный отдел","description":"C2–C7, переход C7–T1 и корешки","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical","icon":"neck6"},{"url":"spine-guide.html#thor","title":"Грудной отдел","description":"T1–T12 и переход к пояснице","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical","icon":"thor6"},{"url":"spine-guide.html#lum","title":"Поясничный отдел","description":"Нервы, связки, конус и конский хвост","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical","icon":"knee-mri.html"},{"url":"spine-guide.html#count","title":"Нумерация и протокол","description":"Переходный позвонок и планирование на 1,5 Т","type":"КЛИНИЧЕСКИЙ МОДУЛЬ","contentKind":"clinical","icon":"knee-navigator.html#scan"}];
 function jointMenu(id){
- if(!['hip','elbow'].includes(id))return null;
+ if(!['spine','hip','elbow'].includes(id))return null;
  const groups=[],icons=new Map(),labels=new Map();
  const glyph=(key,path,color='#70d6ca')=>{
   brainIcons[key]=[color,'<path d="'+path+'"/>'];
@@ -279,6 +280,26 @@ function jointMenu(id){
   labels.set(url,{title,description});
   if(!fold&&!(id==='hip'&&legacy.includes(url)))groups.push({title,description,icon:key,urls:[url],direct:true});
  };
+ if(id==='spine'){
+  glyph('spine-header','M17 5l14 3-2 7-14-3zM15 19h15v8H15zM17 34l14-3 2 7-14 3zM8 9l7 1M7 23h8M9 39l9-2');
+  glyph('disc6','M7 20Q7 6 24 6Q41 6 41 20L30 26Q25 37 19 26ZM11 29L24 42L37 29','#ffb591');
+  glyph('neck6','M17 6Q34 16 22 42M25 5Q42 18 30 42M10 15l9 1M10 24h10M10 35l8-2','#a9c5ff');
+  glyph('thor6','M24 5v38M19 11Q4 14 8 24M29 11q15 3 11 13M19 22Q7 25 11 35M29 22q12 3 8 13','#b5a3f7');
+  for(const t of spineTopics)row(t.url,t.title,t.description,t.icon);
+  for(const [url,t,desc,key] of [
+   ['schizas.html','Стеноз · Schizas','Центральный канал поясницы','joint'],
+   ['spinal-cord.html','Спинной мозг','Очаги и миелопатии','knee-nerves.html'],
+   ['spinal-infection.html','Спондилодисцит','Инфекция, Modic I и имитаторы','knee-arthritis.html'],
+   ['spine-stress.html','Переломы','Позвонки и крестец','knee-sif.html'],
+   ['dural-av-fistula.html?branch=spine','Дуральная АВ-фистула','Венозная миелопатия','knee-nerves.html'],
+   ['tethered-cord.html','Конус и оболочки','Фиксация и дуральная эктазия','lig']
+  ])row(url,t,desc,key);
+  for(const [title,description,icon,items] of [
+   ['Атлас и классификации','Полные серии, Lee и Castellvi','knee-mri.html',[['spine-mri.html','МРТ поясницы','Все пять серий','knee-mri.html'],['disc-nerve.html','Диски и отверстия','Схемы и шкала Lee','disc6'],['castellvi.html','Castellvi','Переходный позвонок','bone']]],
+   ['Кости и смежные области','Костный мозг, крестец и КПС','bone',[['bone-marrow.html?from=spine','Костный мозг','Отёк и замещение','bone-marrow.html?from=knee'],['bone-lesions.html?from=spine','Очаговые изменения','Матрикс и агрессивность','bone-lesions.html?from=knee'],['sacroiliitis.html?from=spine','Сакроилиит','КПС и имитаторы','joint'],['pilonidal-sinus.html?from=spine','Эпителиальный копчиковый ход','Пилонидальная киста','knee-bursae.html']]]
+  ]){items.forEach(v=>row(...v,true));groups.push({title,description,icon,urls:items.map(v=>v[0])})}
+  return {groups,icons,labels};
+ }
  row(id+'-mri.html','МР-анатомия','Срезы и ориентиры в трёх плоскостях','knee-mri.html');
  if(id==='elbow'){
   row('elbow-clinical.html','Травмы и заболевания локтя','Связки, сухожилия, хрящ и синовия','elbow-header');
@@ -302,7 +323,7 @@ function jointMenu(id){
 }
 const joint=jointMenu(area);
 const groupedMenu = joint ? joint.groups : area==='breast' ? [] : bones ? bones.groups : area === 'orbits' ? orbitsGroups : area === 'brain' ? brainGroups : area === 'wrist' ? wristGroups : area === 'shoulder' ? shoulderGroups : area === 'temporal-bone' ? temporalBoneGroups : area === 'male-pelvis' ? malePelvisGroups : area === 'female-pelvis' ? femalePelvisGroups : area === 'foot' ? footGroups : area === 'knee' ? kneeGroups : null;
-const groupedItems = r ? [...new Map([...r.items, ...(area==='hip'?hipTopics:[]), ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()].filter(item => area!=='shoulder' || item.url!=='shoulder-visibility.html') : [];
+const groupedItems = r ? [...new Map([...r.items, ...(area==='hip'?hipTopics:area==='spine'?spineTopics:[]), ...(area === 'brain' ? menuExtras : [])].map(item => [item.url, item])).values()].filter(item => area!=='shoulder' || item.url!=='shoulder-visibility.html') : [];
 const illustratedMenu = !!joint || ['brain','shoulder','male-pelvis','female-pelvis','wrist','orbits','knee','bones'].includes(area);
 const menuStateKey = 'mriatlas-'+area+'-menu-v1';
 const menuIcon = key => brainIcon(key);
@@ -448,7 +469,7 @@ function renderGroupedMenu() {
   if(area==='foot'&&!term){search.placeholder='Диагноз или признак…';ankleMenu(host,brainRow)}
   if(area==='knee'&&!term){search.placeholder='Корень, ПКС, отёк, SIFK…';kneeHome(host)}
 }
-const compactRegions18=['hip','elbow','brain','orbits','shoulder','wrist','foot','knee','breast','female-pelvis','male-pelvis'];
+const compactRegions18=['spine','hip','elbow','brain','orbits','shoulder','wrist','foot','knee','breast','female-pelvis','male-pelvis'];
 if(compactRegions18.includes(area)){
  const header=document.querySelector('.menuHeader'),brand=header?.querySelector('.appBrand');
  const heading=document.getElementById('heading');
@@ -517,15 +538,15 @@ const regionalRoutes={
   ["Протоколы","temporal-bone.html#protocol","middle-ear-cholesteatoma.html#middle-ear-protocol"]
  ],
  'spine':[
-  ["Диск и корешок","disc-nerve.html","schizas.html"],
-  ["Стеноз","schizas.html"],
+  ["Корешок","spine-guide.html#root"],
+  ["Стеноз","schizas.html","disc-nerve.html"],
   ["Спинной мозг","spinal-cord.html","tethered-cord.html","dural-av-fistula.html?branch=spine"],
   ["Отёк позвонка","spine-stress.html","spinal-infection.html","bone-marrow.html?from=spine"],
   ["Очаг в кости","bone-lesions.html?from=spine","bone-marrow.html?from=spine"],
   ["Крестец и КПС","sacroiliitis.html?from=spine","castellvi.html","pilonidal-sinus.html?from=spine"],
   ["Инфекция","spinal-infection.html"],
-  ["Сосуды","dural-av-fistula.html?branch=spine"],
-  ["Норма","spine-mri.html"]
+  ["Форма диска","spine-guide.html#cases"],
+  ["Норма","spine-guide.html#cerv","spine-guide.html#thor","spine-guide.html#lum","spine-guide.html#count"]
  ],
  'face-neck':[
   ["Узел на шее","neck-nodes.html","neck-spaces.html"],
@@ -606,7 +627,7 @@ const tileLabels={
 function regionalFindings(region){
  if(region.id==='elbow')return elbowFindings;
  const joints={'upper-limb':['shoulder','elbow','wrist'],'lower-limb':['hip','knee','foot']}[region.id];
- const items=new Map(region.items.map(item=>[item.url,item]));
+ const items=new Map([...region.items,...(region.id==='spine'?spineTopics:[])].map(item=>[item.url,item]));
  const colors=['#8de1cc','#92befa','#f7cb92','#e9acd6','#9edcdb','#f5b69d'];
  if(region.id==='hip')return hipFindings.map((g,i)=>({...g,icon:[colors[i%colors.length],quickPaths[i]]}));
  const shortcuts=(regionalRoutes[region.id]||[]).map(([title,...urls],i)=>({
@@ -813,6 +834,7 @@ function decorate19(){
 function render(){
  renderArea();
  if(!search.value.trim()&&regionalRoutes[area]){
+  if(area==='spine')search.placeholder='Уровень, грыжа, стеноз, миелопатия…';
   if(area==='hip')search.placeholder='Губа, отёк, вертел, сумка…';
   if(area==='elbow')search.placeholder='Бицепс, вывих, онемение, хрящ…';
   mountQuickAccess(host,{area,groups:regionalFindings(r)});
