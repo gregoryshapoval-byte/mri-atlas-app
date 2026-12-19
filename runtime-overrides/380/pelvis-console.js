@@ -212,8 +212,8 @@ export function pelvicCase(host,c,kind,config={}){
  };
  bar.append(...[config.missing?'Схема':'Снимки','Отличия','Описание','Заключение'].map((name,i)=>button(name,()=>{show(i);jump()})));
  host.querySelector(':scope > .pcCompareBelow')?.remove();
- if(peer&&image?.parentElement===host&&!config.missing){
-  const below=button('Сопоставить · '+peer.title,()=>{show(1);jump()});
+ if(peer&&!ref&&diff&&image?.parentElement===host&&!config.missing){
+  const below=button('Отличия и ограничения',()=>{show(1);jump()});
   below.className='pcCompareBelow';
   const after=image.nextElementSibling;
   const anchor=after?.matches('.primary4-paging,.u9bar,.rectal6-page')?after:image;
