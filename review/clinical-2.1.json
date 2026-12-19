@@ -1,0 +1,6649 @@
+{
+ "snapshot": "d0e5030ae3a11fb8ea49f514b179bacd5788b0c6",
+ "areas": [
+  {
+   "id": "spine",
+   "name": "Позвоночник",
+   "priority": 1,
+   "focus": "Эпидуральное пространство и послеоперационные изменения",
+   "observed": "В spine-guide.html есть эпидуральный абсцесс, диск и грануляции. Общий поиск по абсцессу открывает головной мозг, по послеоперационному фиброзу — прямую кишку. Последний запрос без области неоднозначен.",
+   "differential": "Для эпидурального процесса развести коллекцию, гематому и опухоль. После операции сопоставить остаточный материал диска, рецидив и рубцовые изменения.",
+   "visuals": "Повторно использовать имеющиеся кадры. Свести аксиальные T1 до и после КУ с T2. На схеме обозначить мешок, корешок и эпидуральную клетчатку.",
+   "acceptance": "«Эпидуральный абсцесс» открывает позвоночник. При фиброзе предложен выбор области. В описании доступны уровень, протяжённость и компрессия.",
+   "topics": [
+    {
+     "query": "Спондилодисцит",
+     "pattern": [
+      "спондилодисц"
+     ],
+     "home": [
+      [
+       "Спондилодисцит · диск, пластинки и прилежащий мозг",
+       "spinal-infection.html?focus252=infection&tab252=features"
+      ],
+      [
+       "Спондилодисцит и имитаторы",
+       "spinal-infection.html"
+      ],
+      [
+       "Спондилодисцит: диск, кость и эпидуральная ткань",
+       "spinal-infection.html?case252=pyogenic&tab252=cases"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Modic I и спондилодисцит",
+       "spinal-infection.html?focus252=modic&tab252=features"
+      ]
+     ],
+     "files": [
+      "spinal-infection-data.js",
+      "regions.js",
+      "spinal-infection.html",
+      "spinal-cord.html",
+      "bone-patterns.js",
+      "spine246-cases.js",
+      "bone-marrow-data.js",
+      "sacroiliitis.html",
+      "spine-guide.html"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Миелопатия",
+     "pattern": [
+      "миелопат"
+     ],
+     "home": [
+      [
+       "Дуральная АВ-фистула: венозная миелопатия",
+       "spinal-cord.html?case252=davf&tab252=cases"
+      ],
+      [
+       "Паранеопластическая миелопатия: трактовый паттерн",
+       "spinal-cord.html?case252=paraneoplastic&tab252=cases"
+      ],
+      [
+       "Дуральная АВ-фистула · внутричерепная",
+       "dural-av-fistula.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "spinal-cord.html",
+      "spinal-cord-data.js",
+      "neuro306-data.js",
+      "regions.js",
+      "dural-av-fistula.html",
+      "spine246-cases.js",
+      "dural-av-fistula.js",
+      "spine-guide.html",
+      "demy286-data.js",
+      "spine-mri.html",
+      "tethered-cord.html",
+      "essence260-data.js",
+      "white-matter-console.js",
+      "demyelination-data.js",
+      "demy286/ATTRIBUTION.json"
+     ],
+     "note": "Венозная миелопатия — один из вариантов. Предложить выбор паттерна."
+    },
+    {
+     "query": "Спинальная дАВФ",
+     "pattern": [
+      "перимедуллярн",
+      "спинальн.{0,14}фистул"
+     ],
+     "home": [
+      [
+       "Перимедуллярные вены · спинальная дуральная АВФ",
+       "dural-av-fistula.html?branch=spine"
+      ],
+      [
+       "Спинной мозг · очаги и миелопатии",
+       "spinal-cord.html"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Перимедуллярные вены · спинальная дуральная АВФ",
+       "dural-av-fistula.html?branch=spine"
+      ]
+     ],
+     "files": [
+      "dural-av-fistula.html",
+      "davf-data.js",
+      "spinal-cord-data.js",
+      "spine246-cases.js",
+      "spine-guide.html",
+      "spinal-cord.html",
+      "davf/CASES.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Эпидуральный абсцесс",
+     "pattern": [
+      "эпидуральн.{0,7}абсцесс"
+     ],
+     "home": [
+      [
+       "Инфекции головного мозга · Абсцесс",
+       "brain-infections.html?condition306=abscess#neuro306"
+      ],
+      [
+       "МРТ после лечения · не оценивать только кость",
+       "spinal-infection.html?focus252=followup&tab252=features"
+      ],
+      [
+       "Инфекции головного мозга · Эмпиема",
+       "brain-infections.html?condition306=empyema#neuro306"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "spine-guide.html"
+     ],
+     "note": "Слово «эпидуральный» потеряно при ранжировании. Нужен выбор уровня, включая позвоночник."
+    },
+    {
+     "query": "Послеоперационный фиброз",
+     "pattern": [
+      "эпидуральн.{0,9}фиброз",
+      "рубц.{0,20}рецидив.{0,10}грыж",
+      "рецидив.{0,9}грыж",
+      "грануляции имитируют грыжу",
+      "диск и грануляции"
+     ],
+     "home": [
+      [
+       "Послеоперационный фиброз или рецидив прямой кишки",
+       "rectal-post-treatment.html?scenario=postoperative&postCase=rec-02&postCompare=1#cases"
+      ],
+      [
+       "Выраженный фиброз после брюшно-промежностной экстирпации · прямая кишка после лечения",
+       "rectal-post-treatment.html?scenario=postoperative&postCase=anatomy-15#cases"
+      ],
+      [
+       "Очаговые образования печени",
+       "liver-lesions.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "spine-guide.html",
+      "regions.js"
+     ],
+     "note": "Открывается прямая кишка. Без области предложить выбор между позвоночником и тазом."
+    },
+    {
+     "query": "Оссификация задней продольной связки",
+     "pattern": [
+      "\\bopll\\b",
+      "оссификац.{0,12}задн.{0,10}продольн"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [
+      "spine-guide.html"
+     ],
+     "note": "В spine-guide.html есть описание оссификации задней продольной связки."
+    }
+   ]
+  },
+  {
+   "id": "face-neck",
+   "name": "Лицо и шея",
+   "priority": 1,
+   "focus": "Кистозный узел и образования шеи",
+   "observed": "Обе группы быстрого просмотра содержат только нормальные ориентиры. В проверенных представлениях кистозного узла и слюнных желёз виден текст без изображений. «Рак носоглотки» ведёт к гемангиобластоме. Для рака языка целевого разбора не найдено.",
+   "differential": "Сначала дополнить сравнение кистозного узла с боковой кистой шеи и опухолями слюнных желёз. Отдельно запланировать первичные опухоли языка и носоглотки.",
+   "visuals": "Нужны реальные аксиальные T2 и T1 FS с КУ, сопоставленные с картой уровней лимфоузлов, парафарингеальным пространством и ходом нервов.",
+   "acceptance": "Из узла открываются патологический пример, нормальный уровень и отличия. Поиск по носоглотке исключает нерелевантный результат.",
+   "topics": [
+    {
+     "query": "Кистозный лимфоузел",
+     "pattern": [
+      "кистозн.{0,12}лимфоуз",
+      "кистозный . некротический узел",
+      "кистозный метастаз"
+     ],
+     "home": [
+      [
+       "Кистозный лимфоузел",
+       "neck-nodes.html?neckFeature252=cystic"
+      ],
+      [
+       "Слюнные железы · очаги и имитаторы",
+       "salivary-glands.html"
+      ],
+      [
+       "Лимфоузлы шеи",
+       "neck-nodes.html"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Кистозный лимфоузел",
+       "neck-nodes.html?neckFeature252=cystic"
+      ]
+     ],
+     "files": [
+      "head-neck251-data.js",
+      "hemangioblastoma-data.js",
+      "hemangioblastoma.html",
+      "brain-oncology-reference327.html",
+      "neuro302/SCENARIOS.json"
+     ],
+     "note": "Текст найден. В стартовом представлении не обнаружены отрисованные МР-кадры."
+    },
+    {
+     "query": "Опухоль Уортина",
+     "pattern": [
+      "уортин",
+      "вартин",
+      "уортен"
+     ],
+     "home": [
+      [
+       "Опухоль Уортина",
+       "salivary-glands.html?neckFeature252=warthin"
+      ],
+      [
+       "Внутриоколоушный лимфоузел",
+       "salivary-glands.html?neckFeature252=node"
+      ],
+      [
+       "Слюнные железы · очаги и имитаторы",
+       "salivary-glands.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "head-neck251-data.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Периневральное распространение",
+     "pattern": [
+      "периневральн.{0,10}распростран"
+     ],
+     "home": [
+      [
+       "Периневральное распространение",
+       "salivary-glands.html?neckFeature252=perineural"
+      ],
+      [
+       "Периневральное распространение опухоли",
+       "orbit-apex.html?topic=perineural"
+      ],
+      [
+       "Подозрительная опухоль",
+       "salivary-glands.html?neckFeature252=malignant"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Слюнные железы · периневральное распространение",
+       "salivary-glands.html?neckFeature252=perineural"
+      ]
+     ],
+     "files": [
+      "head-neck251-data.js",
+      "orbit-apex-data.js",
+      "orbit-lacrimal-data.js",
+      "orbit-tumors-data.js",
+      "orbit-lacrimal.html",
+      "orbit-tumors.html",
+      "orbit-navigator.js",
+      "essence260-data.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Рак носоглотки",
+     "pattern": [
+      "рак.{0,10}носоглот",
+      "назофарингеальн.{0,9}карцином",
+      "носоглоточн.{0,12}карцином",
+      "опухол.{0,8}носоглотк"
+     ],
+     "home": [
+      [
+       "Гемангиобластома",
+       "hemangioblastoma.html"
+      ],
+      [
+       "Метастазы после лечения",
+       "brain-metastases-followup.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [],
+     "note": "Гемангиобластома не отвечает на запрос о раке носоглотки."
+    },
+    {
+     "query": "Рак языка",
+     "pattern": [
+      "рак.{0,7}язык",
+      "опухол.{0,7}язык",
+      "карцином.{0,8}язык",
+      "опухол.{0,9}корня язык"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [],
+     "note": ""
+    },
+    {
+     "query": "Диск ВНЧС",
+     "pattern": [
+      "внчс",
+      "височно.нижнечелюст"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [
+      "head-muscles.js",
+      "clinical255-data.js"
+     ],
+     "note": "ВНЧС упомянут. Целевой разбор смещения диска не подтверждён."
+    }
+   ]
+  },
+  {
+   "id": "male-pelvis",
+   "name": "Мужской таз",
+   "priority": 1,
+   "focus": "Имитаторы очага простаты и патология мошонки",
+   "observed": "PI-RADS и PI-RR открываются. Целевых совпадений для гранулематозного простатита и болезни Пейрони нет. Инфаркт яичка описан, но прямой запрос пуст.",
+   "differential": "Приоритет отдать сопоставлению воспалительного очага и опухоли в простате. Связать клиновидный очаг яичка с имеющимся материалом. Болезнь Пейрони вынести в отдельную очередь.",
+   "visuals": "Подобрать парные T2, DWI, ИКД и DCE для имитатора и опухоли. На секторальной схеме отметить точку сравнения. Проверить начальное состояние калькулятора.",
+   "acceptance": "При поиске имитатора открываются признаки неопределённости. Пользователь отличает исходный пример PI-RADS от собственной оценки.",
+   "topics": [
+    {
+     "query": "PI-RADS",
+     "pattern": [
+      "pi.?rads"
+     ],
+     "home": [
+      [
+       "PI-RADS · оценка очага",
+       "prostate-cancer.html?guide419=assessment#assessment"
+      ],
+      [
+       "Рак простаты · PI-RADS",
+       "prostate-cancer.html"
+      ],
+      [
+       "PI-RADS 2 клиновидное изменение DCE",
+       "prostate-cancer.html?case338=esur-pz2#real338"
+      ]
+     ],
+     "catalogue": [
+      [
+       "PI-RADS · оценка очага",
+       "prostate-cancer.html?guide419=assessment#assessment"
+      ]
+     ],
+     "files": [
+      "pelvis-quick.js",
+      "prostate-primary-stage4.js",
+      "prostate-cancer.html",
+      "prostate-real338-data.js",
+      "prostate-psad.js",
+      "atlas-references.js",
+      "station-map-guide.js",
+      "prostate-station.html",
+      "prostate-rules.js",
+      "prostate-data.js",
+      "prostate-sectors186.js",
+      "review256-data.js",
+      "report-forms18.js",
+      "prostate-station.js",
+      "prostate-post-stage5.js",
+      "male-pelvis-navigation.js",
+      "prostate-cancer.js",
+      "regions.js",
+      "prostate-adt.html",
+      "essence260-data.js",
+      "pelvis-clinical-data.js",
+      "prostate-recurrence.html",
+      "male-pelvis-mri.js",
+      "male-pelvis-navigator.html",
+      "prostate-real338.js",
+      "pelvis-navigator-console.js",
+      "pelvis-console.js",
+      "field-strength.js",
+      "clinical-console.js",
+      "prostate-comparisons.html",
+      "prostate338/ATTRIBUTION.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "PI-RR",
+     "pattern": [
+      "pi.?rr"
+     ],
+     "home": [
+      [
+       "PI-RR · местный рецидив",
+       "prostate-recurrence.html?guide419=assessment#assessment"
+      ],
+      [
+       "PI-RR",
+       "prostate-recurrence.html"
+      ],
+      [
+       "После ЛТ · PI-RR 5",
+       "prostate-recurrence.html?case338=pirr-3#real338"
+      ]
+     ],
+     "catalogue": [
+      [
+       "PI-RR · местный рецидив",
+       "prostate-recurrence.html?guide419=assessment#assessment"
+      ],
+      [
+       "PI-RR",
+       "prostate-recurrence.html"
+      ]
+     ],
+     "files": [
+      "prostate-real338-data.js",
+      "pelvis-quick.js",
+      "prostate-recurrence.html",
+      "prostate-post-stage5.js",
+      "pelvis-stage12b-data.js",
+      "pelvis-clinical-data.js",
+      "male-pelvis-navigator-data.js",
+      "pelvis-console.js",
+      "pelvic-case-diagrams.js",
+      "prostate-adt.html",
+      "atlas-references.js",
+      "pirr258.js",
+      "pirr258-core.js",
+      "male-pelvis-navigation.js",
+      "prostate-post-viewer.js",
+      "regions.js",
+      "report-forms18.js",
+      "essence260-data.js",
+      "prostate-station.html",
+      "clinical-console.js",
+      "prostate-comparisons.html",
+      "prostate-cancer.html",
+      "prostate338/ATTRIBUTION.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Гранулематозный простатит",
+     "pattern": [
+      "гранулематозн.{0,8}простатит",
+      "гранулематоз.{0,15}простат",
+      "гранулем.{0,15}предстательн"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [],
+     "note": ""
+    },
+    {
+     "query": "Инфаркт яичка",
+     "pattern": [
+      "инфаркт.{0,16}яичк",
+      "инфаркт.{0,32}яичк",
+      "сегментарный инфаркт"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [
+      "testis-benign.html",
+      "testis-benign-data.json",
+      "pelvis-stage10-data.js",
+      "spleen-menu-data.js"
+     ],
+     "note": "Есть разбор сегментарного инфаркта, прямой вход по этой формулировке отсутствует."
+    },
+    {
+     "query": "Стриктура уретры",
+     "pattern": [
+      "стриктур.{0,14}уретр"
+     ],
+     "home": [
+      [
+       "Стриктура мужской уретры",
+       "male-urethra.html#stricture"
+      ],
+      [
+       "Мочевой пузырь и уретра",
+       "bladder-urethra.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "pelvis-quick.js",
+      "male-urethra.html",
+      "pelvis-clinical-data.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Болезнь Пейрони",
+     "pattern": [
+      "пейрон",
+      "peyron"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "female-pelvis",
+   "name": "Женский таз",
+   "priority": 1,
+   "focus": "Острая боль и образование придатков",
+   "observed": "Для параметрия открывается пример на косой T2. Перекрут фигурирует в выборе клинического контекста O-RADS. Отдельный полноценный маршрут по перекруту не подтверждён. По врастанию плаценты совпадений нет.",
+   "differential": "Дать отдельный вход при острой боли. Сопоставить перекрут, кровоизлияние в кисту и воспаление. Акушерский блок согласовать с объёмом работы отделения.",
+   "visuals": "Нужны пример изменённой ножки и карта взаимоотношений придатков на T2 в двух плоскостях. Отдельно показать возможности и ограничения доступных серий.",
+   "acceptance": "Запрос по перекруту ведёт к сценарию острой боли. Проверка применимости шкалы видна до расчёта.",
+   "topics": [
+    {
+     "query": "Эндометриоз",
+     "pattern": [
+      "эндометриоз"
+     ],
+     "home": [
+      [
+       "Эндометриоз",
+       "endometriosis.html"
+      ],
+      [
+       "Эндометриоз · Асимметричное двустороннее поражение КМС",
+       "endometriosis.html?tab=cases&endocase=esur-usl-cor"
+      ],
+      [
+       "Эндометриоз · Бедренный нерв: подвздошная мышца",
+       "endometriosis.html?tab=cases&endocase=nerve-femoral"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Эндометриоз · крестцовые корешки",
+       "endometriosis.html?tab=cases&endocase=nerve-roots"
+      ],
+      [
+       "Эндометриоз · карта распространения",
+       "endometriosis.html?desk18=location&guide419=location#location"
+      ]
+     ],
+     "files": [
+      "endometriosis-data.js",
+      "pelvis-quick.js",
+      "endometriosis-cases-data.js",
+      "adenomyosis.html",
+      "female-post-stage13-data.js",
+      "atlas-references.js",
+      "adeno-stage6-data.js",
+      "hip-soft.html",
+      "regions.js",
+      "endo-stage5-data.js",
+      "endometriosis.html",
+      "female-pelvis-clinical.html",
+      "endo-stage5-map.js",
+      "cervical-stage9-data.js",
+      "report-forms18.js",
+      "pelvis-navigator-console.js",
+      "pelvic261-data.js",
+      "vaginal-stage10-data.js",
+      "ovary-stage4-data.js",
+      "female-pelvis-navigator-data.js",
+      "female-post-treatment.html",
+      "region-console.js",
+      "female-pelvis-clinical-links.js",
+      "panel-guides256-data.js",
+      "review256-data.js",
+      "spine-guide.html",
+      "anomaly-stage11.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "O-RADS MRI",
+     "pattern": [
+      "o.?rads"
+     ],
+     "home": [
+      [
+       "O-RADS MRI · расчёт",
+       "orads-mri.html?guide419=score#score"
+      ],
+      [
+       "Образования придатков · O-RADS MRI",
+       "orads-mri.html"
+      ],
+      [
+       "Зрелая тератома · опубликованный O-RADS MRI 2",
+       "orads-mri.html?ovcase=dermoid-confirmed"
+      ]
+     ],
+     "catalogue": [
+      [
+       "O-RADS MRI · расчёт",
+       "orads-mri.html?guide419=score#score"
+      ],
+      [
+       "O-RADS MRI · схемы категорий",
+       "orads-mri.html?guide419=schemes#schemes"
+      ]
+     ],
+     "files": [
+      "pelvis-quick.js",
+      "ovary280.js",
+      "orads-mri.html",
+      "review256-data.js",
+      "atlas-references.js",
+      "regions.js",
+      "frame-compare.js",
+      "deeplink252.js",
+      "navigator252-data.js",
+      "ovary280-data.js",
+      "ovary-stage4-data.js",
+      "female-pelvis-navigation.js",
+      "orads-schemes.js",
+      "report-forms18.js",
+      "pelvis-navigator-console.js",
+      "endometriosis.html",
+      "ovary280-score.js",
+      "female-pelvis-navigator-data.js",
+      "field-strength.js",
+      "clinical-console.js",
+      "essence260-data.js",
+      "structure-links.js",
+      "endometriosis-data.js",
+      "personal252.js",
+      "female-console.js",
+      "essence260.js",
+      "endo-stage5-map.js",
+      "female-pelvis-profiles.js",
+      "navigator252.js",
+      "orads-engine.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Инвазия параметрия",
+     "pattern": [
+      "инвази.{0,10}параметр"
+     ],
+     "home": [
+      [
+       "Шейка матки · инвазия параметрия на T2",
+       "cervical-cancer.html?ucase281=cc-6&frame=1#real281"
+      ],
+      [
+       "Эндометриоз",
+       "endometriosis.html"
+      ],
+      [
+       "IIA1/IIA2 · верхние две трети",
+       "cervical-cancer.html?ccdiff=iia#cc9-diff"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Шейка матки · инвазия параметрия на T2",
+       "cervical-cancer.html?ucase281=cc-6&frame=1#real281"
+      ]
+     ],
+     "files": [
+      "cervical-stage9.js",
+      "cervical-cancer-data.js",
+      "pelvis-quick.js",
+      "report-forms18.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Саркома матки",
+     "pattern": [
+      "лейомиосарком",
+      "сарком.{0,8}матк"
+     ],
+     "home": [
+      [
+       "Миомы матки · МР-справочник",
+       "fibroids.html"
+      ],
+      [
+       "Рак эндометрия",
+       "endometrial-cancer.html"
+      ],
+      [
+       "Рак эндометрия · FIGO IIIA1 · правые придатки",
+       "endometrial-cancer.html?ucase281=ec-9"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "fibroids.html",
+      "pelvis-quick.js",
+      "myoma-stage7-data.js",
+      "testis-benign.html",
+      "uterine281-data.js",
+      "testis-benign-data.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Перекрут придатков",
+     "pattern": [
+      "перекрут.{0,11}придатк",
+      "перекрут.{0,9}яичник",
+      "подозрение на перекрут",
+      "аднексальн.{0,8}перекрут"
+     ],
+     "home": [
+      [
+       "Образования придатков · O-RADS MRI",
+       "orads-mri.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "ovary280-score.js",
+      "navigator252-data.js"
+     ],
+     "note": "Найден выбор клинического контекста. Это не подтверждает полноту отдельного разбора перекрута."
+    },
+    {
+     "query": "Врастание плаценты",
+     "pattern": [
+      "врастани.{0,9}плацент",
+      "placenta accreta",
+      "placenta increta",
+      "плацент.{0,7}врастан"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "abdomen",
+   "name": "Брюшная полость",
+   "priority": 1,
+   "focus": "Стриктуры протоков и очаг поджелудочной железы",
+   "observed": "LI-RADS и IPMN находятся. Материалы по ПСХ, перегрузке железом и аутоиммунному панкреатиту есть. Два полных запроса по ПСХ и R2* пусты. В быстром просмотре протоков доступен один патологический пример обрыва.",
+   "differential": "Развести одиночную и множественные стриктуры. Связать очаговый аутоиммунный панкреатит с PDAC и уровнем обструкции. Вывести поиск по ПСХ и перегрузке железом.",
+   "visuals": "Сопоставить исходные срезы МРХПГ с MIP и картой уровня стеноза. Для очага ПЖ дать одинаковый уровень на T2, ИКД и фазах КУ.",
+   "acceptance": "По ПСХ открывается существующий разбор. На карте можно перейти от места обрыва к причине и измерениям.",
+   "topics": [
+    {
+     "query": "LI-RADS",
+     "pattern": [
+      "li.?rads"
+     ],
+     "home": [
+      [
+       "Печень · LI-RADS",
+       "liver.html?guide419=li-rads#li-rads"
+      ],
+      [
+       "LI-RADS · диагностика ГЦР",
+       "liver.html#li-rads"
+      ],
+      [
+       "LI-RADS · LR-5",
+       "liver.html#lr-5"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Печень · LI-RADS",
+       "liver.html?guide419=li-rads#li-rads"
+      ],
+      [
+       "ГЦР после лечения · LI-RADS TRA 2024",
+       "liver.html?guide419=tra420#tra420"
+      ]
+     ],
+     "files": [
+      "liver.html",
+      "atlas-references.js",
+      "liver-lesions.html",
+      "liver-menu-data.js",
+      "liver-lesions-data.js",
+      "navigator252-data.js",
+      "liver-work.js",
+      "abdomen283-data.js",
+      "regions.js",
+      "liver-menu.js",
+      "review256-data.js",
+      "liver-cases-data.js",
+      "diffuse-liver-data.js",
+      "liver-cases/ATTRIBUTION.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "IPMN",
+     "pattern": [
+      "ipmn",
+      "впмо"
+     ],
+     "home": [
+      [
+       "IPMN · Киотские критерии",
+       "pancreas.html?guide419=kyoto#kyoto"
+      ],
+      [
+       "IPMN · Kyoto 2024",
+       "pancreas.html#kyoto"
+      ],
+      [
+       "Кистозные образования поджелудочной",
+       "pancreatic-cysts.html"
+      ]
+     ],
+     "catalogue": [
+      [
+       "IPMN · Киотские критерии",
+       "pancreas.html?guide419=kyoto#kyoto"
+      ],
+      [
+       "IPMN · оценка HRS и WF",
+       "pancreas.html?guide419=ipmn456#ipmn456"
+      ]
+     ],
+     "files": [
+      "pancreas283-data.js",
+      "pancreatic-cysts-data.js",
+      "pancreas-menu-data.js",
+      "abdomen456.js",
+      "pancreatic-cysts.html",
+      "abdomen283-data.js",
+      "pancreas.html",
+      "regions.js",
+      "atlas-references.js",
+      "essence260-data.js",
+      "abdomen283/provenance.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Холедохолитиаз",
+     "pattern": [
+      "холедохолитиаз",
+      "конкремент.{0,12}холедох"
+     ],
+     "home": [
+      [
+       "Желчные протоки · МРХПГ",
+       "biliary-mrcp.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "biliary-mrcp-data.js",
+      "biliary-mrcp.html"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Первичный склерозирующий холангит",
+     "pattern": [
+      "склерозирующ.{0,10}холангит",
+      "\\bпсх\\b"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [
+      "biliary-mrcp-data.js",
+      "regions.js"
+     ],
+     "note": "В biliary-mrcp-data.js описан склерозирующий холангит."
+    },
+    {
+     "query": "Аутоиммунный панкреатит",
+     "pattern": [
+      "аутоиммунн.{0,10}панкреатит"
+     ],
+     "home": [
+      [
+       "PDAC и очаговый аутоиммунный панкреатит",
+       "pancreas.html#pdac-aip"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "pancreatic-solid-data.js",
+      "pancreas.html"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Гемохроматоз и R2*",
+     "pattern": [
+      "гемохроматоз",
+      "перегрузк.{0,9}желез",
+      "\\br2\\*"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [
+      "diffuse-liver-data.js",
+      "liver-work.js",
+      "atlas-references.js",
+      "essence260-data.js",
+      "liver.html"
+     ],
+     "note": "В diffuse-liver-data.js описана перегрузка железом. Проверить ввод со звёздочкой и без неё."
+    }
+   ]
+  },
+  {
+   "id": "upper-limb",
+   "name": "Верхняя конечность",
+   "priority": 1,
+   "focus": "Жировая масса предплечья и нейропатия",
+   "observed": "В группе массы повторены кадры канала Гийона и ганглия из группы нерва. Ссылка ведёт к тексту про липому и АЛО. Признаки десмоида и невралгической амиотрофии есть в смежных разделах.",
+   "differential": "Разделить жировое, жидкостное и связанное с нервом образование. Для двигательной симптоматики дать выбор уровня поражения лучевого и переднего межкостного нервов.",
+   "visuals": "Нужны реальные сопоставимые T1 и T2 FS липомы и АЛО с обозначением перегородок. Схема должна показывать отношение к фасции, мышцам и нерву.",
+   "acceptance": "По кнопке жировой массы первый кадр соответствует жировому образованию. Ганглий остаётся в отдельной ветви. Поля отражают глубину и размеры.",
+   "topics": [
+    {
+     "query": "Плечевое сплетение",
+     "pattern": [
+      "плечев.{0,8}сплетен"
+     ],
+     "home": [
+      [
+       "Плечевое сплетение · анатомия",
+       "brachial-plexus-mri.html"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Плечевое сплетение · анатомия",
+       "brachial-plexus-mri.html"
+      ]
+     ],
+     "files": [
+      "brachial-plexus-mri.html",
+      "shoulder-stage8.js",
+      "shoulder-stage8.html",
+      "menus.js",
+      "spine-guide.html"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Нейропатия лучевого нерва",
+     "pattern": [
+      "лучев.{0,8}нерв"
+     ],
+     "home": [
+      [
+       "Лучевой нерв · задняя межкостная ветвь у локтя",
+       "elbow-nerves.html?from=upper-limb&guide419=topic271-pin#topic271-pin"
+      ],
+      [
+       "Лучевой нерв до деления · МР-анатомия",
+       "elbow-mri.html?series=642-contraste_dpfs&frame=20&structure=7354"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Лучевой нерв · задняя межкостная ветвь у локтя",
+       "elbow-nerves.html?from=upper-limb&guide419=topic271-pin#topic271-pin"
+      ],
+      [
+       "Лучевой нерв до деления · МР-анатомия",
+       "elbow-mri.html?series=642-contraste_dpfs&frame=20&structure=7354"
+      ]
+     ],
+     "files": [
+      "elbow240.js",
+      "wrist-nerve-atlas-data.js",
+      "elbow-nerves-synovium.js",
+      "wrist-navigator-index.js",
+      "elbow-atlas.js",
+      "tunnel-neuropathies-data.js",
+      "wrist-nerve-atlas.html",
+      "wrist-landmarks.js",
+      "wrist-nerve-levels.js",
+      "elbow-tendons.js",
+      "elbow-nerves-synovium-diagrams.js",
+      "anatomy-reference.js",
+      "wrist-menu.js",
+      "wrist-nerve-atlas.js",
+      "structure-index.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Липома и АЛО",
+     "pattern": [
+      "атипичн.{0,10}липоматозн",
+      "липома . alt",
+      "alt . высокодифференцированная липосаркома"
+     ],
+     "home": [],
+     "catalogue": [
+      [
+       "Верхняя конечность · липома и АЛО",
+       "soft-tissue-tumors.html?from=upper-limb&compare256=0"
+      ]
+     ],
+     "files": [
+      "clinical255-data.js"
+     ],
+     "note": "В общем каталоге найдено сравнение. Для предплечья нужны собственные МР-кадры."
+    },
+    {
+     "query": "Десмоид",
+     "pattern": [
+      "десмоид",
+      "агрессивн.{0,7}фиброматоз"
+     ],
+     "home": [
+      [
+       "Брюшная стенка и другие доступные локализации",
+       "endometriosis.html?focus252=scar&tab252=features"
+      ],
+      [
+       "Эндометриоз",
+       "endometriosis.html"
+      ],
+      [
+       "Эндометриоз послеоперационного рубца",
+       "endometriosis.html?case252=scar&tab252=cases"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "clinical255-data.js",
+      "endometriosis-data.js",
+      "endo-stage5-data.js",
+      "endometriosis-cases-data.js"
+     ],
+     "note": "Первая ссылка ведёт к эндометриозу брюшной стенки. Материал по десмоиду есть в clinical255-data.js."
+    },
+    {
+     "query": "Синдром Парсонейджа — Тёрнера",
+     "pattern": [
+      "парсон",
+      "парсонейдж",
+      "neuralgic amyotrophy",
+      "невралгическ.{0,9}амиотроф"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [
+      "shoulder-stage8-data.js",
+      "tunnel-neuropathies-data.js",
+      "shoulder-navigator-data.js"
+     ],
+     "note": "Найдена невралгическая амиотрофия. Проверить варианты транслитерации."
+    },
+    {
+     "query": "Денервация переднего межкостного нерва",
+     "pattern": [
+      "передн.{0,8}межкостн.{0,8}нерв"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [
+      "elbow240.js",
+      "elbow-nerves-synovium.js",
+      "tunnel-neuropathies-data.js",
+      "elbow-atlas.js"
+     ],
+     "note": "В локтевом модуле есть ход нерва. Разбор денервации проверять отдельно."
+    }
+   ]
+  },
+  {
+   "id": "lower-limb",
+   "name": "Нижняя конечность",
+   "priority": 1,
+   "focus": "Масса бедра и посттравматическая коллекция",
+   "observed": "В группе массы показан ганглий у головки малоберцовой кости. По Морелю — Лавалле совпадений не найдено. Оссифицирующий миозит упомянут в костях. По денервации приводящих мышц первой выходит кисть.",
+   "differential": "Развести жировую массу, гематому и закрытое отслоение тканей. Связать травму хамстрингов с ретракцией, а денервацию приводящих мышц — с запирательным нервом.",
+   "visuals": "Показать расположение коллекции относительно фасции и подкожной клетчатки. Для хамстрингов связать корональную схему отрыва и аксиальную серию.",
+   "acceptance": "Выбор бедра показывает пример этой области. Поиск по приводящим мышцам открывает таз и бедро.",
+   "topics": [
+    {
+     "query": "Повреждение хамстрингов",
+     "pattern": [
+      "хамстринг",
+      "hamstring"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [
+      "hip275-data.js",
+      "hip-soft.html",
+      "region-console.js",
+      "acl-postop.html",
+      "regions.js",
+      "acl-postop-data.js",
+      "hip-mri-anatomy149.json"
+     ],
+     "note": "Разбор расположен в группе ТБС. Связать с нижней конечностью."
+    },
+    {
+     "query": "Малоберцовый нерв",
+     "pattern": [
+      "малоберцов.{0,8}нерв"
+     ],
+     "home": [
+      [
+       "Общий малоберцовый нерв · пример интраневрального ганглия",
+       "knee-nerves.html?nerve=0"
+      ],
+      [
+       "Общий малоберцовый нерв · анатомия на уровне колена",
+       "knee-mri.html?series=652-contraste_dp&frame=26&structure=7450"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Общий малоберцовый нерв · пример интраневрального ганглия",
+       "knee-nerves.html?nerve=0"
+      ],
+      [
+       "Общий малоберцовый нерв · анатомия на уровне колена",
+       "knee-mri.html?series=652-contraste_dp&frame=26&structure=7450"
+      ]
+     ],
+     "files": [
+      "knee-neurovascular.js",
+      "ankle-joint.js",
+      "tunnel-neuropathies-data.js",
+      "knee272-data.js",
+      "knee-reference-pd-data.js",
+      "ankle-menu.js",
+      "clinical239-data.js",
+      "knee-tissues.js",
+      "collateral-ligaments.html",
+      "knee-quick.js",
+      "knee-nerve-levels.js",
+      "knee-tendons264-data.js",
+      "knee-collateral-guide.js",
+      "ankle-guide.js",
+      "structure-index.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Липома и АЛО",
+     "pattern": [
+      "атипичн.{0,10}липоматозн",
+      "липома . alt",
+      "alt . высокодифференцированная липосаркома"
+     ],
+     "home": [],
+     "catalogue": [
+      [
+       "Верхняя конечность · липома и АЛО",
+       "soft-tissue-tumors.html?from=upper-limb&compare256=0"
+      ]
+     ],
+     "files": [
+      "clinical255-data.js"
+     ],
+     "note": "Первой открывается верхняя конечность. Тот же запрос проверен в общем поиске без фильтра."
+    },
+    {
+     "query": "Повреждение Мореля — Лавалле",
+     "pattern": [
+      "морел.{0,10}лавал",
+      "morel.{0,8}lavall",
+      "мореля",
+      "дегловинг",
+      "лавалле",
+      "лавалье",
+      "лавалля",
+      "лавале",
+      "лаваля"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [],
+     "note": ""
+    },
+    {
+     "query": "Оссифицирующий миозит",
+     "pattern": [
+      "оссифицирующ.{0,9}миозит"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [
+      "bone-primary.js"
+     ],
+     "note": "Есть краткое отличие в bone-primary.js. Отдельный сценарий не подтверждён."
+    },
+    {
+     "query": "Денервация приводящих мышц",
+     "pattern": [
+      "запирательн.{0,8}нерв"
+     ],
+     "home": [
+      [
+       "Локтевая денервация: гипотенар и межкостные мышцы",
+       "wrist-nerve-atlas.html#ulnar-denervation"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "hip-soft.html",
+      "endometriosis-cases.js",
+      "endo-stage5-data.js",
+      "prostate-post-stage5.js",
+      "region-console.js",
+      "hip275-data.js",
+      "endometriosis-data.js"
+     ],
+     "note": "Первый ответ касается гипотенара. Нужен переход к запирательному нерву и приводящим мышцам бедра."
+    }
+   ]
+  },
+  {
+   "id": "brain",
+   "name": "Головной мозг",
+   "priority": 2,
+   "focus": "Воспалительные и сосудистые паттерны",
+   "observed": "Инсульт и энцефалит находятся. ПРЭС встречается как PRES, кириллический запрос пуст. По внутричерепной гипотензии первым выходит словарь.",
+   "differential": "Свести PRES, венозный инфаркт и ишемию в сравнение по распределению изменений. Добавить прямой выбор между DWI, ИКД и SWAN.",
+   "visuals": "Дать синхронные FLAIR, DWI и ИКД на одном уровне. Для микрокровоизлияний связать схему распределения с SWAN.",
+   "acceptance": "Запрос «ПРЭС» ведёт к клиническому примеру. Из него доступны имитаторы и возврат на исходный срез.",
+   "topics": [
+    {
+     "query": "Острый инсульт",
+     "pattern": [
+      "остр.{0,14}инсульт",
+      "ишемическ.{0,12}инсульт"
+     ],
+     "home": [
+      [
+       "Инсульты · Ишемический инсульт",
+       "stroke.html?condition306=ischemia#neuro306"
+      ],
+      [
+       "Инсульты",
+       "stroke.html"
+      ],
+      [
+       "Эпилептогенные изменения",
+       "epilepsy.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "neuro306-data.js",
+      "stroke.html",
+      "neuro289-data.js",
+      "field-strength.js",
+      "case-schemes341-data.js",
+      "neuro-glossary299-data.js",
+      "stroke-data.js",
+      "neuro-glossary299.html",
+      "comparison-frames.js",
+      "neuro289/ATTRIBUTION.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Венозный тромбоз",
+     "pattern": [
+      "венозн.{0,8}тромбоз",
+      "тромбоз.{0,18}синус"
+     ],
+     "home": [
+      [
+       "Венозный инфаркт / венозный тромбоз",
+       "venous-aneurysm-sah.html?condition306=sinus"
+      ],
+      [
+       "Венозный тромбоз, аневризмы и САК",
+       "venous-aneurysm-sah.html"
+      ],
+      [
+       "Венозный тромбоз, аневризмы и САК · Аневризмы",
+       "venous-aneurysm-sah.html?condition306=saccular#neuro306"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "neuro306-data.js",
+      "neuro290-data.js",
+      "venous-aneurysm-sah.html",
+      "venous-aneurysm-sah-data.js",
+      "brain-infections-data.js",
+      "case-schemes341-data.js",
+      "orbit-apex-data.js",
+      "csf-disorders-data.js",
+      "navigator250-data.js",
+      "vascular-console.js",
+      "stroke.html",
+      "brain-clinical299.html",
+      "nav327-engine.js",
+      "brain-trauma-data.js",
+      "orbit-inflammation.html",
+      "nav327-examples.js",
+      "orbit-quick.js",
+      "orbit-vascular-data.js",
+      "brain-quick.js",
+      "neuro-glossary299-data.js",
+      "stroke-data.js",
+      "nav327-data.js",
+      "neuro-glossary299.html",
+      "brain-nav-anatomy-data.js",
+      "infection-console.js",
+      "knee-neurovascular.js",
+      "csf-disorders.html",
+      "brain-nav-compare-data.js",
+      "bowel79.js",
+      "dural-av-fistula.html",
+      "dural-av-fistula.js",
+      "orbit-navigator.js",
+      "orbit-inflammation-data.js",
+      "orbit-navigator.html",
+      "neuro290/ATTRIBUTION.json",
+      "recovery299-data.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Аутоиммунный энцефалит",
+     "pattern": [
+      "аутоиммунн.{0,15}энцефалит",
+      "лимбическ.{0,8}энцефалит",
+      "nmda"
+     ],
+     "home": [
+      [
+       "Аутоиммунный энцефалит",
+       "brain-infections.html?condition306=autoimmune#neuro306"
+      ],
+      [
+       "Головной мозг · клинические сравнения · Энцефалит, БКЯ и пери-иктальные изменения",
+       "brain-clinical299.html?condition306=encephalitis#neuro306"
+      ],
+      [
+       "Инфекции головного мозга · HSV-энцефалит",
+       "brain-infections.html?condition306=hsv#neuro306"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "neuro306-data.js",
+      "infect287-data.js",
+      "infection-console.js",
+      "brain-clinical299.html",
+      "brain-infections.html",
+      "navigator250-data.js",
+      "demyelination-data.js",
+      "brain-infections-data.js",
+      "infect287/ATTRIBUTION.json",
+      "recovery299-data.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "ПРЭС",
+     "pattern": [
+      "\\bpres\\b",
+      "обратим.{0,18}энцефалопат"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [
+      "toxic-hypoxic-data.js",
+      "toxic-hypoxic.html",
+      "toxic-hypoxic-figures.js",
+      "neuro306-data.js",
+      "male-pelvis-navigator-data.js",
+      "neuro289-data.js",
+      "brain-stage8-console.js",
+      "venous-aneurysm-sah-data.js",
+      "neuro-glossary299-data.js",
+      "stroke-data.js",
+      "neuro-glossary299.html",
+      "vascular-console.js",
+      "small-vessel-data.js",
+      "neuro289/ATTRIBUTION.json"
+     ],
+     "note": "Повторить поиск на латинице по PRES. Материал есть в токсико-гипоксических поражениях."
+    },
+    {
+     "query": "Спонтанная внутричерепная гипотензия",
+     "pattern": [
+      "внутричерепн.{0,12}гипотенз",
+      "ликворн.{0,10}гипотенз"
+     ],
+     "home": [
+      [
+       "Сокращения · русские расшифровки",
+       "neuro-glossary299.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "neuro306-data.js",
+      "atrophy-csf-console.js",
+      "chiari.html",
+      "navigator250-data.js",
+      "neuro290-data.js",
+      "csf-disorders-data.js",
+      "brain-quick.js",
+      "neuro-glossary299-data.js",
+      "brain-case-viewer.js",
+      "neuro-glossary299.html",
+      "brain-nav-anatomy-data.js",
+      "infection-console.js",
+      "spine-guide.html",
+      "neuro290/ATTRIBUTION.json",
+      "chiari-real/cases.json"
+     ],
+     "note": "Первым открывается словарь. Предложить прямой клинический переход."
+    },
+    {
+     "query": "Церебральная амилоидная ангиопатия",
+     "pattern": [
+      "амилоидн.{0,9}ангиопат"
+     ],
+     "home": [
+      [
+       "Церебральная амилоидная ангиопатия · ЦАА",
+       "small-vessel.html?focus252=caa&tab252=features"
+      ],
+      [
+       "Болезнь мелких сосудов · Церебральная амилоидная ангиопатия",
+       "small-vessel.html?condition306=caa#neuro306"
+      ],
+      [
+       "Болезнь мелких сосудов",
+       "small-vessel.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "neuro-glossary299-data.js",
+      "neuro-glossary299.html",
+      "neuro306-data.js",
+      "venous-aneurysm-sah.html",
+      "small-vessel-data.js"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "temporal-bone",
+   "name": "Височная кость",
+   "priority": 2,
+   "focus": "Лабиринт и костные стенки",
+   "observed": "В быстрых примерах только ВСП. Гидропс выводит на шванному. По гидропсу, отосклерозу и дегисценции верхнего канала целевых совпадений в проверенном корпусе нет.",
+   "differential": "Отделить патологию лабиринта от образования ВСП. Для костных изменений дать отдельный маршрут к КТ-анатомии с явным указанием метода.",
+   "visuals": "Связать схему лабиринта с уровнями срезов. Для гидропса предусмотреть отдельное описание серии и времени после КУ. КТ и МРТ маркировать раздельно.",
+   "acceptance": "Запрос по гидропсу не открывает шкалу Koos. Для стенки канала явно указаны метод и плоскость.",
+   "topics": [
+    {
+     "query": "Холестеатома",
+     "pattern": [
+      "холестеатом"
+     ],
+     "home": [
+      [
+       "Холестеатома · после операции",
+       "middle-ear-cholesteatoma.html"
+      ],
+      [
+       "Трансплантат или холестеатома",
+       "middle-ear-cholesteatoma.html#graft"
+      ],
+      [
+       "Грануляционная ткань после операции на среднем ухе",
+       "middle-ear-cholesteatoma.html#granulation"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Холестеатома · после операции",
+       "middle-ear-cholesteatoma.html"
+      ]
+     ],
+     "files": [
+      "middle-ear-cholesteatoma.html",
+      "temporal-bone.html",
+      "regions.js",
+      "temporal-bone-ct.html",
+      "temporal-bone-infection.html"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Лабиринтит",
+     "pattern": [
+      "лабиринтит"
+     ],
+     "home": [
+      [
+       "Интралабиринтная шваннома и лабиринтит",
+       "temporal-bone.html#labyrinth-lesion"
+      ],
+      [
+       "Вестибулярная шваннома",
+       "vestibular.html"
+      ],
+      [
+       "Петрозит · воспаление верхушки пирамиды",
+       "temporal-bone-infection.html#petrous-apicitis"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "temporal-bone.html",
+      "vestibular-data.js",
+      "temporal-bone-infection.html"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Вестибулярная шваннома",
+     "pattern": [
+      "вестибулярн.{0,8}шванном"
+     ],
+     "home": [
+      [
+       "Вестибулярная шваннома",
+       "vestibular.html"
+      ],
+      [
+       "Вестибулярная шваннома · Вестибулярная шваннома · Koos",
+       "vestibular.html?condition306=koos#neuro306"
+      ],
+      [
+       "Вестибулярная шваннома · Другие паттерны",
+       "vestibular.html?condition306=other#neuro306"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Вестибулярная шваннома · Koos I–IV",
+       "vestibular.html?guide419=real300#real300"
+      ]
+     ],
+     "files": [
+      "neuro306-data.js",
+      "neurofibromatosis.html",
+      "brain-stage8-console.js",
+      "brain-nav-anatomy-data.js",
+      "facial-nerve-temporal.html",
+      "vestibular.html",
+      "brain-oncology-reference327.html",
+      "brain-tumor-cases.html",
+      "brain-clinical299.html",
+      "tumor-console.js",
+      "temporal-bone.html",
+      "nav327-data.js",
+      "brain-nav-external-data.js",
+      "meningioma.html",
+      "regions.js",
+      "temporal-bone-fiesta.html",
+      "vestibular-data.js",
+      "oncology247-data.js",
+      "meningioma-data.js",
+      "brain-tumors.html",
+      "brain-nav-compare-data.js",
+      "recovery299-data.json",
+      "neuro302/SCENARIOS.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Гидропс лабиринта",
+     "pattern": [
+      "эндолимфатическ.{0,10}гидропс",
+      "меньер",
+      "гидропс.{0,14}лабиринт",
+      "болезн.{0,6}меньер",
+      "эндолимфатическ.{0,9}водянк"
+     ],
+     "home": [
+      [
+       "Вестибулярная шваннома",
+       "vestibular.html"
+      ],
+      [
+       "Ганглиоглиома / ДНЭО",
+       "glioneuronal.html"
+      ],
+      [
+       "Гемангиобластома",
+       "hemangioblastoma.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [],
+     "note": "Первым показана вестибулярная шваннома. Нужен отдельный вход по гидропсу."
+    },
+    {
+     "query": "Дегисценция верхнего полукружного канала",
+     "pattern": [
+      "дегисцен.{0,40}полукруж",
+      "sscd",
+      "дегисцен.{0,20}верхн",
+      "sscd",
+      "sscds",
+      "дегисценц"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [],
+     "note": ""
+    },
+    {
+     "query": "Отосклероз",
+     "pattern": [
+      "отосклероз",
+      "отоспонгиоз",
+      "отоспонги",
+      "otosclerosis"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "shoulder",
+   "name": "Плечо",
+   "priority": 2,
+   "focus": "Денервация и локализация поражения",
+   "observed": "В быстром просмотре уже есть уровень спиногленоидальной вырезки и проксимальный уровень. «Нейропатия надлопаточного нерва» не дала ответа. По разрыву манжеты первым открывается послеоперационный раздел.",
+   "differential": "Разделить первичное и послеоперационное исследование. Связать компрессию нерва с разбором невралгической амиотрофии и повреждения сухожилия.",
+   "visuals": "На схеме связать обе вырезки и мышечные ветви с имеющимися кососагиттальными и аксиальными кадрами. Сравнить отёк и жировую перестройку.",
+   "acceptance": "Запрос по нерву открывает выбор уровня. Переключение между нормой и патологией сохраняет выбранную мышцу.",
+   "topics": [
+    {
+     "query": "SLAP",
+     "pattern": [
+      "\\bslap"
+     ],
+     "home": [
+      [
+       "SLAP · верхняя губа",
+       "shoulder-labrum.html?labrum267=slap-curve&mode=mri&frame=0"
+      ],
+      [
+       "SLAP",
+       "shoulder-instability.html?pattern252=8"
+      ],
+      [
+       "Повторный разрыв верхней губы (SLAP)",
+       "shoulder-stage9.html?case=slap-retear"
+      ]
+     ],
+     "catalogue": [
+      [
+       "SLAP · верхняя губа",
+       "shoulder-labrum.html?labrum267=slap-curve&mode=mri&frame=0"
+      ]
+     ],
+     "files": [
+      "labrum267-data.js",
+      "labrum-stage4.js",
+      "shoulder-quick.js",
+      "shoulder-console.js",
+      "shoulder-focus.js",
+      "labrum-ux175.js",
+      "labrum-data.js",
+      "clinical239-data.js",
+      "shoulder-visibility-data.js",
+      "labrum-mri169.js",
+      "labrum-expanded174.js",
+      "labrum-clock170.js",
+      "shoulder-evidence.js",
+      "shoulder-labrum.js",
+      "shoulder-stage9-data.js",
+      "labrum-variants172.js",
+      "labrum-variants173.js",
+      "shoulder-navigator-data.js",
+      "report-forms18.js",
+      "shoulder-labrum-model.html",
+      "shoulder-labrum.html",
+      "atlas-references.js",
+      "shoulder-stage9-schemes.js",
+      "labrum267.js",
+      "biceps-elbow.html",
+      "shoulder-instability.html",
+      "msk-navigator-console.js",
+      "field-strength.js",
+      "shoulder-menu.js",
+      "shoulder-mri-anatomy146.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Разрыв манжеты",
+     "pattern": [
+      "разрыв.{0,17}манжет",
+      "разрыв.{0,15}надост"
+     ],
+     "home": [
+      [
+       "Шов манжеты и повторный разрыв",
+       "shoulder-postop.html#cuff-postop-compare"
+      ],
+      [
+       "Суставной разрыв",
+       "cuff-model.html"
+      ],
+      [
+       "Вращательная манжета",
+       "cuff.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "cuff-stage3-data.js",
+      "cuff.html",
+      "cuff.js",
+      "shoulder-stage9-data.js",
+      "shoulder-quick.js",
+      "cuff279-data.js",
+      "shoulder-stage8-data.js",
+      "biceps-stage6-data.js",
+      "shoulder-navigator-data.js",
+      "msk-navigator-console.js",
+      "cuff-supraspinatus.html",
+      "shoulder-capsulitis.html",
+      "regions.js",
+      "report-forms18.js",
+      "joints271-data.js"
+     ],
+     "note": "Сначала показан послеоперационный раздел. Уточнить факт операции."
+    },
+    {
+     "query": "Адгезивный капсулит",
+     "pattern": [
+      "капсулит"
+     ],
+     "home": [
+      [
+       "Адгезивный капсулит",
+       "shoulder-stage7.html?case=axillary&frame=0"
+      ],
+      [
+       "Адгезивный капсулит · подклювовидный жировой треугольник",
+       "shoulder-capsulitis.html#subcoracoid-triangle"
+      ],
+      [
+       "Плечо · Адгезивный капсулит · сравнение с травмой",
+       "shoulder-stage7.html?group=capsule"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Адгезивный капсулит",
+       "shoulder-stage7.html?case=axillary&frame=0"
+      ]
+     ],
+     "files": [
+      "shoulder-capsulitis.html",
+      "shoulder-stage7-data.js",
+      "neuro306-data.js",
+      "shoulder-quick.js",
+      "shoulder-stage7.html",
+      "shoulder-visibility-data.js",
+      "sacroiliitis-data.js",
+      "shoulder-labrum.html",
+      "shoulder-navigator-data.js",
+      "shoulder-stage7.js",
+      "sacroiliitis.html",
+      "shoulder-menu.js",
+      "joints271-data.js",
+      "sacroiliitis-cases.js",
+      "shoulder-mri-anatomy146.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Нейропатия надлопаточного нерва",
+     "pattern": [
+      "надлопаточн.{0,9}нерв"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [
+      "shoulder-stage8-data.js",
+      "shoulder-quick.js",
+      "shoulder-nerve-guide.js",
+      "tunnel-neuropathies-data.js",
+      "shoulder-navigator-data.js",
+      "labrum-expanded174.js",
+      "shoulder-labrum.js",
+      "shoulder-corridors.js",
+      "labrum-variants173.js",
+      "shoulder-console.js",
+      "joints271-data.js",
+      "shoulder-mri-anatomy146.json",
+      "shoulder-pd-anatomy.json",
+      "shoulder-mri-anatomy144.json",
+      "structure-index.json",
+      "shoulder-mri-anatomy145.json"
+     ],
+     "note": "Готовые кадры есть в быстрой группе плеча. Нужен синоним «нейропатия»."
+    },
+    {
+     "query": "Повреждение HAGL",
+     "pattern": [
+      "\\bhagl"
+     ],
+     "home": [
+      [
+       "Нестабильность плеча",
+       "shoulder-instability.html"
+      ],
+      [
+       "Губа и её повреждения · 3D",
+       "shoulder-labrum-model.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "labrum-expanded174.js",
+      "clinical239-data.js",
+      "shoulder-labrum.js",
+      "labrum-stage4.js",
+      "shoulder-capsulitis.html",
+      "shoulder-stage7-schemes.js",
+      "labrum267-data.js",
+      "shoulder-stage7-data.js",
+      "shoulder-quick.js",
+      "heel-pain-data.js",
+      "labrum-ux175.js",
+      "shoulder-evidence.js",
+      "shoulder-visibility-data.js",
+      "shoulder-navigator-data.js",
+      "neuro306-data.js",
+      "shoulder-labrum.html",
+      "ankle-console-data.js",
+      "msk-navigator-console.js",
+      "labrum-variants173.js",
+      "ankle274.js",
+      "shoulder-console.js",
+      "shoulder-stage7.js",
+      "ankle-soft.js",
+      "ankle-menu.js",
+      "report-forms18.js",
+      "ankle-guide.js",
+      "ankle274-data.js",
+      "shoulder-mri-anatomy146.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Послеоперационная манжета",
+     "pattern": [
+      "реруптур.{0,15}манжет",
+      "после.{0,17}шва.{0,9}манжет",
+      "повторн.{0,10}разрыв.{0,18}манжет",
+      "сугайя",
+      "sugaya"
+     ],
+     "home": [
+      [
+       "Вращательная манжета",
+       "cuff.html"
+      ],
+      [
+       "Диагностический навигатор плеча",
+       "shoulder-navigator.html"
+      ],
+      [
+       "Локоть · клинические МР-примеры",
+       "elbow-clinical.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "shoulder-stage9-data.js",
+      "shoulder-quick.js",
+      "shoulder-stage9-schemes.js",
+      "shoulder-focus.js",
+      "shoulder-console.js",
+      "atlas-references.js",
+      "shoulder-navigator-data.js",
+      "regions.js",
+      "shoulder-stage9.js",
+      "shoulder-stage7-data.js",
+      "shoulder-stage8-data.js",
+      "shoulder-visibility-data.js",
+      "shoulder-stage9.html",
+      "shoulder-postop.html"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "elbow",
+   "name": "Локтевой сустав",
+   "priority": 2,
+   "focus": "Латеральная боль и нестабильность",
+   "observed": "PLRI и синовиальная складка описаны в локте. Запрос по заднелатеральной нестабильности первым показывает плечо. «Плика локтя» пуста.",
+   "differential": "Добавить локтевой вариант PLRI и синонимы складки. Сравнить латеральную тендинопатию, поражение ЛЛКС и складку.",
+   "visuals": "Вывести общий уровень на корональной PD FS. На схеме развести начало разгибателей и связочный комплекс, показать положение складки.",
+   "acceptance": "В локтевом фильтре видны все три варианта. По PLRI доступен локтевой пример.",
+   "topics": [
+    {
+     "query": "Дистальный бицепс",
+     "pattern": [
+      "дистальн.{0,16}бицепс"
+     ],
+     "home": [
+      [
+       "Дистальный бицепс · прикрепление",
+       "biceps-elbow.html"
+      ],
+      [
+       "Бицепс: полный разрыв",
+       "elbow-clinical.html?pattern252=6"
+      ],
+      [
+       "Бицепс: тендинопатия",
+       "elbow-clinical.html?pattern252=4"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Дистальный бицепс · прикрепление",
+       "biceps-elbow.html"
+      ],
+      [
+       "Дистальный бицепс · пример частичного разрыва",
+       "elbow-clinical.html?pattern252=5"
+      ]
+     ],
+     "files": [
+      "elbow240-data.js",
+      "elbow-tendons.js",
+      "region-console.js",
+      "elbow240.js",
+      "biceps-elbow.html",
+      "elbow-mri.html",
+      "regions.js",
+      "elbow-atlas.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Кубитальный канал",
+     "pattern": [
+      "кубитальн.{0,7}канал"
+     ],
+     "home": [
+      [
+       "Кубитальный канал",
+       "elbow-nerves.html?guide419=topic271-cubital#topic271-cubital"
+      ],
+      [
+       "Кубитальный канал",
+       "elbow-nerves.html#topic271-cubital"
+      ],
+      [
+       "Синдром кубитального канала локтя",
+       "elbow-clinical.html?pattern240=cubital-tunnel"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Кубитальный канал",
+       "elbow-nerves.html?guide419=topic271-cubital#topic271-cubital"
+      ]
+     ],
+     "files": [
+      "elbow-nerves-synovium.js",
+      "elbow240.js",
+      "tunnel-neuropathies-data.js",
+      "elbow-nerves-synovium-diagrams.js",
+      "anatomy-reference.js",
+      "region-console.js",
+      "elbow240-data.js",
+      "clinical231.js",
+      "elbow-mri-anatomy146.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Латеральная тендинопатия",
+     "pattern": [
+      "латеральн.{0,8}тендинопат"
+     ],
+     "home": [
+      [
+       "Латеральная тендинопатия",
+       "elbow-clinical.html?pattern252=1"
+      ],
+      [
+       "Локоть · клинические МР-примеры",
+       "elbow-clinical.html"
+      ],
+      [
+       "Средняя ягодичная",
+       "hip-soft.html#med"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Латеральная тендинопатия · разгибатели",
+       "elbow-clinical.html?pattern252=1"
+      ]
+     ],
+     "files": [
+      "elbow240-data.js",
+      "elbow-lateral.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Заднелатеральная нестабильность",
+     "pattern": [
+      "plri",
+      "заднелатеральн.{0,15}нестабильн"
+     ],
+     "home": [
+      [
+       "Плечо · Заднелатеральная импрессия головки",
+       "shoulder-navigator.html?sign=hill"
+      ],
+      [
+       "Посттравматическая нестабильность локтя",
+       "elbow-clinical.html?pattern240=posttraumatic-instability"
+      ],
+      [
+       "Нестабильность плеча",
+       "shoulder-instability.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "elbow240-data.js",
+      "elbow240.js",
+      "region-console.js",
+      "elbow-lateral.js"
+     ],
+     "note": "Показана импрессия головки плечевой кости. Нужен вариант PLRI локтя."
+    },
+    {
+     "query": "Плика локтя",
+     "pattern": [
+      "плик.{0,14}локт",
+      "синовиальн.{0,8}складк"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [
+      "elbow240.js",
+      "knee-meniscal-anatomy.js",
+      "knee-bursae-data.js",
+      "shoulder-stage8-data.js",
+      "knee-quick.js",
+      "knee272-data.js",
+      "elbow-trauma.js",
+      "region-console.js",
+      "knee-reference-pd-data.js",
+      "knee-mri-joints154.json"
+     ],
+     "note": "Синовиальная складка подробно разобрана в elbow240.js."
+    },
+    {
+     "query": "Болезнь Паннера",
+     "pattern": [
+      "паннер",
+      "panner"
+     ],
+     "home": [
+      [
+       "Болезнь Паннера",
+       "elbow-clinical.html?pattern240=panner-disease"
+      ],
+      [
+       "Локоть · клинические МР-примеры",
+       "elbow-clinical.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "elbow-trauma.js",
+      "elbow240.js",
+      "region-console.js",
+      "elbow-trauma-diagrams.js",
+      "elbow240-data.js",
+      "elbow-atlas.js"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "wrist",
+   "name": "Кисть и запястье",
+   "priority": 2,
+   "focus": "Большой палец и сухожильные блоки",
+   "observed": "Для полулунной кости уже есть два разных примера. Найденные материалы Stener относятся к колену. Для повреждения A2 отдельного совпадения нет. Общая выдача по связке большого пальца ведёт к артритам.",
+   "differential": "Добавить маршрут по локтевой коллатеральной связке I пястно-фалангового сустава и отдельный разбор блока A2. Разграничить одноимённые повреждения в разных суставах.",
+   "visuals": "Сопоставить связку с апоневрозом приводящей мышцы. Для A2 дать продольную схему хода сухожилия и соответствующие аксиальные МР-срезы.",
+   "acceptance": "Выбор большого пальца не переводит в колено. Для каждого варианта показаны норма и повреждение на одном уровне.",
+   "topics": [
+    {
+     "query": "ТФХК",
+     "pattern": [
+      "тфхк",
+      "tfcc"
+     ],
+     "home": [
+      [
+       "ТФХК · нормальная анатомия",
+       "wrist-tfcc-normal.html"
+      ],
+      [
+       "ТФХК · Palmer",
+       "wrist-clinical.html?guide419=palmer#palmer"
+      ],
+      [
+       "Патология запястья",
+       "wrist-clinical.html"
+      ]
+     ],
+     "catalogue": [
+      [
+       "ТФХК · Palmer",
+       "wrist-clinical.html?guide419=palmer#palmer"
+      ],
+      [
+       "ТФХК · Atzei",
+       "wrist-clinical.html?guide419=atzei#atzei"
+      ],
+      [
+       "ТФХК · нормальная анатомия",
+       "wrist-tfcc-normal.html"
+      ]
+     ],
+     "files": [
+      "wrist-navigator-index.js",
+      "wrist-console.js",
+      "wrist-quick.js",
+      "clinical239-data.js",
+      "wrist.js",
+      "wrist-druj.html",
+      "wrist-clinical-menu.js",
+      "msk-navigator-console.js",
+      "wrist-tfcc-normal.html",
+      "wrist-tfcc-gallery.js",
+      "wrist-joint-atlas-data.js",
+      "wrist-data.js",
+      "wrist-tfcc-injuries.js",
+      "wrist-mass-atlas-data.js",
+      "regions.js",
+      "wrist-atlas-return.js",
+      "wrist-comparisons.js",
+      "wrist.html",
+      "wrist-clinical.html",
+      "report-forms18.js",
+      "anatomy-icons.js",
+      "wrist-bone-joint.js",
+      "wrist-navigator.html",
+      "wrist-navigator.js",
+      "wrist-menu.js",
+      "field-strength.js",
+      "wrist-bone-atlas-data.js",
+      "wrist-navigation-data.js",
+      "wrist-mri.html",
+      "anatomy-reference.js",
+      "work-position.js",
+      "wrist-landmarks.js",
+      "wrist-mass-atlas.js",
+      "anatomy-colors.js",
+      "region-console.js",
+      "wrist-tendon-atlas-data.js",
+      "essence260-data.js",
+      "wrist-navigator-return.js",
+      "wrist-joint-atlas.js",
+      "wrist-bone-atlas.html",
+      "wrist-cartilage-atlas.html",
+      "frame-compare.js",
+      "wrist-mass-atlas.html",
+      "clinical-console.js",
+      "brain-menu-icons.js",
+      "wrist-mri-anatomy146.json",
+      "wrist-mri-review157.json",
+      "wrist-mri-ligaments156.json",
+      "hand-mri-anatomy153.json",
+      "wrist-mri-capitate155.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Болезнь Кинбека",
+     "pattern": [
+      "кинбек",
+      "kienbock"
+     ],
+     "home": [
+      [
+       "Полулунная кость · болезнь Кинбека",
+       "wrist-clinical.html#kienbock"
+      ],
+      [
+       "Болезнь Кинбека · МР-паттерн · запястье",
+       "wrist-bone-atlas.html#kienbock"
+      ],
+      [
+       "Болезнь Кинбека или импакция · запястье",
+       "wrist-cartilage-atlas.html#kienbock-diff"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Полулунная кость · болезнь Кинбека",
+       "wrist-clinical.html#kienbock"
+      ]
+     ],
+     "files": [
+      "wrist-navigator-index.js",
+      "wrist-bone-atlas-data.js",
+      "wrist-bone-joint.js",
+      "wrist-joint-atlas-data.js",
+      "wrist-quick.js",
+      "wrist-navigation-data.js",
+      "wrist-console.js",
+      "wrist-joint-atlas.js",
+      "wrist-bone-joint-diagrams.js",
+      "wrist-bone-atlas.html",
+      "wrist-cartilage-atlas.html",
+      "wrist-comparisons.js",
+      "wrist-landmarks.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Локтезапястная импакция",
+     "pattern": [
+      "локтезапястн.{0,8}импакц"
+     ],
+     "home": [
+      [
+       "Полулунная кость · локтезапястная импакция",
+       "wrist-clinical.html#ulnocarpal-impaction"
+      ],
+      [
+       "Локтезапястная импакция · запястье",
+       "wrist-cartilage-atlas.html#ulnar-impaction"
+      ],
+      [
+       "Болезнь Кинбека",
+       "wrist-clinical.html#kienbock"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Полулунная кость · локтезапястная импакция",
+       "wrist-clinical.html#ulnocarpal-impaction"
+      ]
+     ],
+     "files": [
+      "wrist-navigator-index.js",
+      "wrist-druj.html",
+      "wrist-clinical.html",
+      "wrist-quick.js",
+      "wrist-comparisons.js",
+      "wrist-navigation-data.js",
+      "wrist-joint-atlas-data.js",
+      "wrist-bone-joint.js",
+      "msk-navigator-console.js",
+      "wrist-bone-joint-diagrams.js",
+      "wrist-bone-atlas.html"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Нестабильность DISI",
+     "pattern": [
+      "\\bdisi"
+     ],
+     "home": [
+      [
+       "Тыльная нестабильность промежуточного сегмента (DISI)",
+       "wrist-instability.html#disi"
+      ],
+      [
+       "Карпальные углы · методика измерения",
+       "wrist-instability.html#angles"
+      ],
+      [
+       "Ладьевидно-полулунная и полулунно-трёхгранная связки",
+       "wrist-ligament-injuries.html#intrinsic"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "wrist-ligaments67-data.js",
+      "wrist-navigator-index.js",
+      "wrist-quick.js",
+      "wrist-clinical.html",
+      "wrist-ligaments67.js",
+      "wrist-console.js",
+      "wrist-navigation-data.js",
+      "wrist-instability.html",
+      "wrist-comparisons.js",
+      "wrist-landmarks.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Локтевая связка большого пальца",
+     "pattern": [
+      "повреждение стенера",
+      "\\bstener\\b",
+      "палец лыжника"
+     ],
+     "home": [
+      [
+       "Воспалительные заболевания суставов",
+       "inflammatory-arthritis.html"
+      ],
+      [
+       "Патология запястья",
+       "wrist-clinical.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "collateral324-data.js",
+      "clinical239-data.js",
+      "knee-quick.js",
+      "knee-reader.js",
+      "collateral-ligaments.html",
+      "knee272-data.js",
+      "knee-findings.js",
+      "knee-collateral-guide.js",
+      "knee-profiles.js",
+      "collateral324/CASES.json"
+     ],
+     "note": "Материалы Stener в выдаче по исходникам относятся к МКС колена. Профильный пример пальца не подтверждён."
+    },
+    {
+     "query": "Блоковидная связка A2",
+     "pattern": [
+      "блоковидн.{0,7}связ",
+      "кольцевидн.{0,13}а2",
+      "a2 pulley",
+      "пулли",
+      "шкив.{0,9}а2",
+      "кольцев.{0,15}связк.{0,10}пальц"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "knee",
+   "name": "Коленный сустав",
+   "priority": 2,
+   "focus": "Латеральный мениск и его корни",
+   "observed": "RAMP, SIFK и послеоперационная ПКС представлены. Дискоидный мениск находится по названию. По латеральному корню найден анатомический ориентир, быстрый просмотр заднего рога содержит RAMP и ZIP.",
+   "differential": "Разделить латеральный и медиальный корни. Для латерального корня сопоставить отрыв, частичное повреждение и вариант прикрепления. Для дискоидного мениска отделить форму от разрыва.",
+   "visuals": "Использовать существующую карту прикреплений. Добавить три согласованные плоскости для латерального корня с меткой на месте отрыва.",
+   "acceptance": "Из схемы корней открывается соответствующая сторона. Пример латерального корня нельзя заменить примером медиального.",
+   "topics": [
+    {
+     "query": "RAMP",
+     "pattern": [
+      "\\bramp"
+     ],
+     "home": [
+      [
+       "RAMP · классификация и схемы",
+       "knee.html?guide419=rampClassification335#rampClassification335"
+      ],
+      [
+       "RAMP",
+       "knee-navigator.html#case=meniscus-ramp"
+      ],
+      [
+       "Рамп-повреждение колена на МРТ 1,5 Т",
+       "knee.html#rampClassification335"
+      ]
+     ],
+     "catalogue": [
+      [
+       "RAMP · классификация и схемы",
+       "knee.html?guide419=rampClassification335#rampClassification335"
+      ],
+      [
+       "RAMP",
+       "knee-navigator.html#case=meniscus-ramp"
+      ],
+      [
+       "Мениски · RAMP в 3D",
+       "knee-model.html?tear=ramp"
+      ]
+     ],
+     "files": [
+      "meniscus266-data.js",
+      "knee.html",
+      "meniscus266.js",
+      "meniscus-revision.js",
+      "knee-reader.js",
+      "knee.js",
+      "knee-model.html",
+      "knee-attachments.js",
+      "knee-reference-pd.js",
+      "knee-postop.js",
+      "knee-quick.js",
+      "report-forms18.js",
+      "knee-navigator.js",
+      "meniscus-data.js",
+      "field-strength.js",
+      "knee-reference-pd-data.js",
+      "atlas-references.js",
+      "knee-scan.js",
+      "breast-station-ge.js",
+      "knee-meniscal-anatomy.js",
+      "regions.js",
+      "frame-compare.js",
+      "structure-links.js",
+      "meniscus335/CASES.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Задний корень",
+     "pattern": [
+      "задн.{0,7}корн"
+     ],
+     "home": [
+      [
+       "Задний корень · три плоскости",
+       "knee.html?meniscus266=posterior-root-three-planes"
+      ],
+      [
+       "Задний корень · три плоскости",
+       "knee-navigator.html#case=meniscus-posterior-root-three-planes"
+      ],
+      [
+       "Перелом плато и задний корень мениска",
+       "bone-subchondral.html#root"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Задний корень медиального мениска · три плоскости",
+       "knee-navigator.html#case=meniscus-posterior-root-three-planes"
+      ]
+     ],
+     "files": [
+      "bone-subchondral.js",
+      "meniscus266-data.js",
+      "knee.js",
+      "knee-quick.js",
+      "knee-attachments.js",
+      "knee.html",
+      "report-forms18.js",
+      "knee-reader.js",
+      "stress269-data.js",
+      "meniscus266.js",
+      "meniscus-data.js",
+      "meniscus-revision.js",
+      "knee-findings.js",
+      "knee-reference-pd-data.js",
+      "sif325-data.js",
+      "sif325/CASES.json",
+      "meniscus335/CASES.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "SIFK",
+     "pattern": [
+      "\\bsifk"
+     ],
+     "home": [
+      [
+       "SIFK и SIF-ON",
+       "knee-sif.html"
+      ],
+      [
+       "SIFK",
+       "knee-navigator.html#case=subchondral-sifk"
+      ],
+      [
+       "SIFK плато + разрыв корня мениска",
+       "knee-sif.html?case325=sifk-root"
+      ]
+     ],
+     "catalogue": [
+      [
+       "SIFK и SIF-ON",
+       "knee-sif.html"
+      ],
+      [
+       "SIFK",
+       "knee-navigator.html#case=subchondral-sifk"
+      ],
+      [
+       "SIFK · измерения",
+       "knee-sif.html?guide419=anatomy325#anatomy325"
+      ]
+     ],
+     "files": [
+      "knee-quick.js",
+      "sif325-data.js",
+      "stress-fractures.html",
+      "stress269-data.js",
+      "knee-sif.html",
+      "stress-fractures-data.js",
+      "bone-subchondral.js",
+      "bones-work.js",
+      "osteonecrosis-data.js",
+      "knee-reader.js",
+      "bone282-data.js",
+      "joints271-scopes.js",
+      "joints271-data.js",
+      "bone282.js",
+      "bone-guide.js",
+      "bone-subchondral.html",
+      "knee272-data.js",
+      "regions.js",
+      "knee-findings.js",
+      "bone-tools.js",
+      "joints271.js",
+      "knee-profiles.js",
+      "bone-marrow.html",
+      "cartilage.html",
+      "knee-navigator.js",
+      "report-forms18.js",
+      "knee-subchondral.js",
+      "clinical231.js",
+      "comparison-frames.js",
+      "osteonecrosis.html",
+      "bones-menu.js",
+      "bone-protocol.js",
+      "bone-marrow-data.js",
+      "stress269.js",
+      "knee-navigator.html",
+      "knee272.js",
+      "knee-reference-pd-data.js",
+      "knee-arthritis.html",
+      "sif325/CASES.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Циклоп после ПКС",
+     "pattern": [
+      "циклоп",
+      "cyclops"
+     ],
+     "home": [
+      [
+       "Колено после операции",
+       "acl-postop.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "acl-postop-data.js",
+      "knee-quick.js",
+      "knee-postop.js",
+      "knee272-data.js",
+      "acl-postop.html",
+      "essence260-data.js",
+      "knee-reference-pd-data.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Дискоидный мениск",
+     "pattern": [
+      "дискоидн.{0,17}мениск"
+     ],
+     "home": [
+      [
+       "Дискоидный латеральный мениск",
+       "knee.html?focus252=discoid&tab252=mimics"
+      ],
+      [
+       "Мениски",
+       "knee.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "meniscus-data.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Отрыв латерального корня",
+     "pattern": [
+      "корн.{0,9}латеральн.{0,8}мениск",
+      "латеральн.{0,8}корн",
+      "латеральн.{0,8}мениск.{0,10}задн.{0,7}корн"
+     ],
+     "home": [
+      [
+       "Мениски",
+       "knee.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "knee-attachments.js"
+     ],
+     "note": "Найдена подпись к анатомии корней. Проверить наличие примера отрыва именно латерального корня."
+    }
+   ]
+  },
+  {
+   "id": "hip",
+   "name": "Тазобедренный сустав",
+   "priority": 2,
+   "focus": "Боль после эндопротезирования",
+   "observed": "В hip-findings.html уже есть МРТ и КТ после операции с остеолизом и переломом. Запрос «Эндопротез и ALTR» пуст. Общий импинджмент без указанной зоны выводит стопу.",
+   "differential": "Связать имеющийся послеоперационный материал с отдельным сравнением локальной реакции тканей, коллекции и механического осложнения. Развести неоднозначные запросы по суставам.",
+   "visuals": "На схеме отметить чашку, ножку и околосуставные ткани. Добавить МР-пример с подавлением артефактов от металла и явной маркировкой ограничений.",
+   "acceptance": "Доступ к послеоперационной ветви есть из ТБС и поиска. В заключении можно отразить зоны, недоступные оценке.",
+   "topics": [
+    {
+     "query": "Импинджмент",
+     "pattern": [
+      "\\bfai\\b",
+      "фемороацетаб",
+      "импинджмент.{0,9}тбс"
+     ],
+     "home": [
+      [
+       "Подтаранный артроз или конфликт",
+       "talar-olt.html?case274=subOA"
+      ],
+      [
+       "Заднемедиальный импинджмент",
+       "ankle-impingement.html?case274=im-pm"
+      ],
+      [
+       "Задний импинджмент голеностопа",
+       "ankle-impingement.html?case274=lavery3"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Импинджмент · измерения и схемы",
+       "hip-impingement.html?guide419=reference275#reference275"
+      ],
+      [
+       "Импинджмент голеностопа",
+       "ankle-impingement.html"
+      ]
+     ],
+     "files": [
+      "hip-findings.html",
+      "region-console.js",
+      "hip-impingement.html",
+      "hip-mri.html",
+      "hip275-data.js"
+     ],
+     "note": "Запрос без сустава. На главной открывается стопа, в каталоге доступен ТБС."
+    },
+    {
+     "query": "Остеонекроз головки бедра",
+     "pattern": [
+      "остеонекроз.{0,12}головк",
+      "\\barco"
+     ],
+     "home": [
+      [
+       "Остеонекроз головки бедренной кости",
+       "bone-subchondral.html#hip"
+      ],
+      [
+       "Колено · системный некроз и SIFK",
+       "osteonecrosis.html?focus252=knee&tab252=mimics"
+      ],
+      [
+       "Аваскулярный некроз",
+       "osteonecrosis.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "osteonecrosis-data.js",
+      "hip275-data.js",
+      "osteonecrosis.html",
+      "shoulder-stage8-data.js",
+      "hip275.js",
+      "bone-subchondral.js",
+      "bone-marrow-data.js",
+      "hip-findings.html",
+      "shoulder-quick.js",
+      "regions.js",
+      "atlas-references.js",
+      "knee-sif.html",
+      "bone-marrow.html",
+      "region-console.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Разрыв губы ТБС",
+     "pattern": [
+      "вертлужн.{0,9}губ",
+      "губ.{0,9}вертлужн",
+      "ацетабулярн.{0,8}губ",
+      "разрыв губы и паралабральная киста"
+     ],
+     "home": [
+      [
+       "Импинджменты ТБС и суставная губа",
+       "hip-impingement.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "hip275-data.js",
+      "hip-findings.html"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Ишиофеморальный конфликт",
+     "pattern": [
+      "ишиофемор",
+      "седалищно.бедрен"
+     ],
+     "home": [
+      [
+       "Седалищно-бедренный конфликт",
+       "hip-soft.html#ifi"
+      ],
+      [
+       "Импинджменты ТБС и суставная губа",
+       "hip-impingement.html"
+      ],
+      [
+       "Сухожилия и внесуставная боль",
+       "hip-tendons.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "hip-soft.html",
+      "hip275-data.js",
+      "region-console.js",
+      "regions.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Транзиторный остеопороз",
+     "pattern": [
+      "транзиторн.{0,10}остеопороз"
+     ],
+     "home": [
+      [
+       "Транзиторный остеопороз / синдром отёка",
+       "osteonecrosis.html?focus252=transient&tab252=mimics"
+      ],
+      [
+       "Аваскулярный некроз",
+       "osteonecrosis.html"
+      ],
+      [
+       "Диффузный отёк",
+       "hip-findings.html#edema"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "hip275-data.js",
+      "osteonecrosis-data.js",
+      "hip-findings.html",
+      "region-console.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Эндопротез и ALTR",
+     "pattern": [
+      "\\baltr\\b",
+      "металлоз",
+      "псевдоопухол.{0,15}протез",
+      "перипротезн",
+      "после эндопротезирования"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [
+      "hip-findings.html",
+      "regions.js",
+      "report-forms18.js",
+      "hip-soft.html",
+      "region-console.js"
+     ],
+     "note": "Есть материал об эндопротезе и остеолизе. Специальный разбор ALTR не подтверждён."
+    }
+   ]
+  },
+  {
+   "id": "breast",
+   "name": "Молочные железы",
+   "priority": 2,
+   "focus": "Внутренний рисунок NME и изменения после лечения",
+   "observed": "В открытом атласе подтверждены три загруженных изображения, включая clumped и clustered-ring. В быстрой группе NME нет отдельной кнопки clustered-ring. Поиск «Оценка после НАХТ» и «Болезнь Педжета соска» пуст.",
+   "differential": "Переиспользовать кадры атласа. Связать ветви исходного исследования, ответа на терапию и изменений соска с уже имеющимися материалами.",
+   "visuals": "Вынести clustered-ring рядом с clumped. Сохранить увеличение и переход к двум соседним субтракциям. Для ответа на терапию связать исходный и контрольный уровни.",
+   "acceptance": "Из NME можно переключать два рисунка без нового поиска. Запрос «после НАХТ» открывает оценку ответа молочной железы при выбранной области.",
+   "topics": [
+    {
+     "query": "NME",
+     "pattern": [
+      "\\bnme\\b"
+     ],
+     "home": [
+      [
+       "NME · clumped и clustered-ring",
+       "breast-mri.html?guide419=texture419#texture419"
+      ],
+      [
+       "Как отличить фоновое усиление от усиления без объёмного образования",
+       "breast-bpe.html#nme-check"
+      ],
+      [
+       "Молочные железы · асимметричный фон и сегментарное усиление",
+       "breast-real.html#background-comparison"
+      ]
+     ],
+     "catalogue": [
+      [
+       "NME · clumped и clustered-ring",
+       "breast-mri.html?guide419=texture419#texture419"
+      ]
+     ],
+     "files": [
+      "breast-atlas.js",
+      "breast-station.js",
+      "breast-mri-data.js",
+      "breast-quick.js",
+      "breast-station.html",
+      "breast-real.html",
+      "breast-bpe.html",
+      "breast-staging.html",
+      "breast-mri.html",
+      "regions.js",
+      "report-forms18.js",
+      "breast232.js",
+      "breast-postop.html",
+      "breast-real/cases.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Фоновое усиление",
+     "pattern": [
+      "\\bbpe\\b"
+     ],
+     "home": [
+      [
+       "Фоновое паренхиматозное усиление · BPE",
+       "breast-bpe.html"
+      ],
+      [
+       "Как отличить фоновое усиление от усиления без объёмного образования",
+       "breast-bpe.html#nme-check"
+      ],
+      [
+       "ФНГ · артериальное усиление и накопление в HBP",
+       "liver-lesions.html?case252=fnh-hbp&tab252=cases"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Фоновое усиление · BPE",
+       "breast-bpe.html?guide419=levels#levels"
+      ]
+     ],
+     "files": [
+      "breast-bpe.html",
+      "breast-quick.js",
+      "breast-atlas.js",
+      "breast-console.js",
+      "breast-mri-data.js",
+      "breast-station.js",
+      "comparison-frames.js",
+      "breast-station.html",
+      "field-strength.js",
+      "breast232.js",
+      "breast-mri.html",
+      "case-console.js",
+      "regions.js",
+      "frame-compare.js",
+      "breast-real.html",
+      "clinical-console.js",
+      "breast-birads-examples.js",
+      "breast-postop.html",
+      "breast-bpe/panels.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Разрыв импланта",
+     "pattern": [
+      "разрыв.{0,12}имплант",
+      "лингвини"
+     ],
+     "home": [
+      [
+       "Внекапсульный разрыв импланта молочной железы",
+       "breast-implants.html#implant-extracapsular"
+      ],
+      [
+       "Внутрикапсульный разрыв импланта молочной железы",
+       "breast-implants.html#implant-intracapsular"
+      ],
+      [
+       "МРТ молочных желёз · BI-RADS v2025",
+       "breast-mri.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "breast-quick.js",
+      "breast-implants.html",
+      "breast-atlas.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Оценка после НАХТ",
+     "pattern": [
+      "нахт",
+      "неоадъювантн",
+      "неоадъювантн"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [
+      "breast-response.html",
+      "rectal-post-treatment.html",
+      "rectal-cancer.html",
+      "breast-quick.js",
+      "breast-mri-data.js",
+      "rectal-post-stage7-rules.js",
+      "regions.js",
+      "breast-station.js",
+      "breast-staging.html",
+      "pancreatic-solid-data.js",
+      "rectal-post-stage7-data.js",
+      "atlas-references.js",
+      "rectal-post-treatment.js",
+      "review256-data.js",
+      "breast-birads-examples.js",
+      "breast-postop.html"
+     ],
+     "note": "Раздел ответа на лечение уже присутствует, нужно добавить сокращение."
+    },
+    {
+     "query": "BIA-ALCL",
+     "pattern": [
+      "bia.?alcl",
+      "имплант.ассоциированн.{0,24}лимфом"
+     ],
+     "home": [
+      [
+       "Импланты молочных желёз · периимплантная жидкость",
+       "breast-implants.html#implant-seroma"
+      ],
+      [
+       "МРТ молочных желёз · BI-RADS v2025",
+       "breast-mri.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "breast-mri-data.js",
+      "breast-implants.html"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Болезнь Педжета соска",
+     "pattern": [
+      "педжет",
+      "paget"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [
+      "breast-atlas.js"
+     ],
+     "note": "Найден пример соска в breast-atlas.js."
+    }
+   ]
+  },
+  {
+   "id": "foot",
+   "name": "Голеностоп и стопа",
+   "priority": 2,
+   "focus": "Средний отдел стопы и плюснефаланговые суставы",
+   "observed": "Hepple и синдесмоз представлены. Лисфранк встречается в анатомических подписях. Повреждение подошвенной пластинки упоминается среди имитаторов невромы. Нейроартропатия встречается в разделе костей.",
+   "differential": "Развести повреждение комплекса Лисфранка и нейроартропатию. Для переднего отдела сопоставить разрыв пластинки, бурсит и неврому.",
+   "visuals": "Показать компоненты комплекса Лисфранка по отдельности. Для пластинки нужны сагиттальная и короткоосевая серии рядом со схемой прикрепления.",
+   "acceptance": "Поиск «Лисфранк» открывает анатомию и повреждение. Из невромы доступен отдельный пример пластинки.",
+   "topics": [
+    {
+     "query": "Таранная кость Hepple",
+     "pattern": [
+      "hepple"
+     ],
+     "home": [],
+     "catalogue": [
+      [
+       "Таранная кость · Hepple I–V",
+       "talar-olt.html?case274=r2a#hepple274"
+      ]
+     ],
+     "files": [
+      "ankle274-data.js",
+      "talar-olt-data.js",
+      "ankle-menu.js",
+      "ankle-console-data.js",
+      "ankle274.js",
+      "regions.js",
+      "atlas-references.js",
+      "report-forms18.js",
+      "talar-olt.html",
+      "ankle-bone.js"
+     ],
+     "note": "Полная строка не найдена на главной. В каталоге доступна шкала."
+    },
+    {
+     "query": "Синдесмоз",
+     "pattern": [
+      "синдесмоз"
+     ],
+     "home": [
+      [
+       "Синдесмоз · пучки",
+       "ankle-ligaments.html?guide419=tab-syndesmosis#tab-syndesmosis"
+      ],
+      [
+       "Повреждение синдесмоза",
+       "ankle-ligaments.html?case274=g7"
+      ],
+      [
+       "Синдесмоз в норме",
+       "ankle-ligaments.html?case274=synd-normal"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Синдесмоз · пучки",
+       "ankle-ligaments.html?guide419=tab-syndesmosis#tab-syndesmosis"
+      ],
+      [
+       "Повреждение синдесмоза",
+       "ankle-ligaments.html?case274=g7"
+      ],
+      [
+       "Синдесмоз · объём повреждения",
+       "ankle-ligaments.html?case274=g7#criteria274"
+      ]
+     ],
+     "files": [
+      "ankle-ligaments-data.js",
+      "ankle-ligaments.html",
+      "report-forms18.js",
+      "ankle-menu.js",
+      "atlas-references.js",
+      "ankle-console-data.js",
+      "ankle274.js",
+      "ankle-instability.js",
+      "essence260-data.js",
+      "ankle274-data.js",
+      "regions.js",
+      "foot-mri-anatomy151.json",
+      "foot-mri-anatomy144.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Лисфранк",
+     "pattern": [
+      "лисфранк",
+      "lisfranc"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [
+      "bone-edema.js",
+      "foot-mri-anatomy151.json",
+      "foot-mri-anatomy144.json"
+     ],
+     "note": "Есть разметка связок. Наличие разметки не подтверждает полноценный клинический пример травмы."
+    },
+    {
+     "query": "Неврома Мортона",
+     "pattern": [
+      "мортон"
+     ],
+     "home": [
+      [
+       "Неврома Мортона",
+       "morton-neuroma.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "morton-neuroma.html",
+      "tunnel-neuropathies-data.js",
+      "morton265.js",
+      "foot-mri-anatomy151.json",
+      "foot-mri-anatomy144.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Подошвенная пластинка",
+     "pattern": [
+      "подошвенн.{0,8}пластинк",
+      "плантарн.{0,9}пластинк"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [
+      "morton-neuroma.html",
+      "foot-mri-anatomy151.json",
+      "foot-mri-anatomy144.json"
+     ],
+     "note": "Встречается как имитатор невромы Мортона."
+    },
+    {
+     "query": "Стопа Шарко",
+     "pattern": [
+      "шарко",
+      "нейроостеоартропат",
+      "нейроартропати",
+      "диабетическ.{0,9}стоп"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [
+      "bone-infection.js",
+      "bone-infection.html",
+      "spinal-infection-data.js",
+      "bone-marrow-data.js"
+     ],
+     "note": "Нейроартропатия обсуждается в bone-infection.js. Нужна связь со стопой."
+    }
+   ]
+  },
+  {
+   "id": "bones",
+   "name": "Кости и костный мозг",
+   "priority": 2,
+   "focus": "Атипичный перелом и инфекция",
+   "observed": "Данные об атипичном переломе на фоне бисфосфонатов есть в stress269-data.js, но полный запрос пуст. Быстрая группа костного мозга содержит норму, некроз и перелом.",
+   "differential": "Подключить существующий пример к маршруту по боли в бедре. В группе костного мозга добавить переход к различению инфекции, нейроартропатии и стрессовой реакции.",
+   "visuals": "Показать наружный кортикальный слой на обзорной схеме бедра. Для стопы сопоставить распределение отёка на T1 и жидкостно-чувствительной серии.",
+   "acceptance": "Поиск ведёт к примеру с указанием локализации. Из костей и стопы доступно одно согласованное сравнение.",
+   "topics": [
+    {
+     "query": "Bone-RADS",
+     "pattern": [
+      "bone.?rads"
+     ],
+     "home": [
+      [
+       "Солитарный очаг · Bone-RADS",
+       "bone-ssr.html"
+      ],
+      [
+       "SSR Bone-RADS",
+       "bone-lesions.html?tab252=management&from=bones#management"
+      ],
+      [
+       "Киста и гемангиома на КТ · Bone-RADS",
+       "bone-ssr.html#lucent"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Солитарный очаг · Bone-RADS",
+       "bone-ssr.html"
+      ]
+     ],
+     "files": [
+      "bone-ssr.js",
+      "bone-lesions.html",
+      "bone-lesions-data.js",
+      "bone-ssr.html",
+      "atlas-references.js",
+      "navigator252-data.js",
+      "bone-marrow.html",
+      "bone-marrow-data.js",
+      "hip-findings.html",
+      "knee-focal.js",
+      "bones-work.js",
+      "bones-menu.js",
+      "knee272-data.js",
+      "regions.js",
+      "region-console.js",
+      "bone282-data.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Остеомиелит",
+     "pattern": [
+      "остеомиелит"
+     ],
+     "home": [
+      [
+       "Остеомиелит · путь инфекции и T1",
+       "bone-marrow.html?focus252=infection&tab252=features&from=bones"
+      ],
+      [
+       "Подострый остеомиелит · абсцесс Броди",
+       "bone-lesions.html?focus252=brodie&tab252=danger&from=bones"
+      ],
+      [
+       "Остеомиелит и его имитаторы",
+       "bone-infection.html"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "bone-infection.js",
+      "bone-primary.js",
+      "bone-marrow-data.js",
+      "bone-spread.js",
+      "hip-findings.html",
+      "bone-infection.html",
+      "wrist-joint-atlas-data.js",
+      "bone282-data.js",
+      "wrist-navigator-index.js",
+      "navigator252-data.js",
+      "pilonidal270-data.js",
+      "comparison-frames.js",
+      "shoulder-stage7-data.js",
+      "bone-description.js",
+      "shoulder-ac-joint.html",
+      "shoulder-stage9-data.js",
+      "shoulder-stage8-data.js",
+      "bone-guide.js",
+      "bones-menu.js",
+      "bone-marrow.html",
+      "pilonidal-sinus.html",
+      "bone-spread.html",
+      "bone-protocol.js",
+      "clinical255-data.js",
+      "shoulder-navigator-data.js",
+      "knee-focal.js",
+      "bone-tools.js",
+      "bone-lesions-data.js",
+      "region-console.js",
+      "hip275-data.js",
+      "pilonidal270.js",
+      "elbow-nerves-synovium.js",
+      "spinal-infection-data.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Энхондрома",
+     "pattern": [
+      "энхондром"
+     ],
+     "home": [
+      [
+       "Энхондрома и атипичная хрящевая опухоль",
+       "bone-lesions.html?focus252=enchondroma&tab252=patterns&from=bones"
+      ],
+      [
+       "Энхондрома и имитаторы",
+       "knee-navigator.html#case=focal-0"
+      ],
+      [
+       "Энхондрома и остеохондрома",
+       "bone-cartilage.html#matrix"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "bone-cartilage.js",
+      "bone282.js",
+      "bone282-data.js",
+      "bone-lesions-data.js",
+      "knee-quick.js",
+      "bone-lesions.html",
+      "knee-focal.js",
+      "comparison-frames.js",
+      "bone-ssr.js",
+      "navigator252-data.js",
+      "bones-work.js",
+      "bone-description.js",
+      "knee272-data.js",
+      "bone-cartilage.html",
+      "bone-tools.js",
+      "knee-reference-pd-data.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Миелома",
+     "pattern": [
+      "миелом"
+     ],
+     "home": [
+      [
+       "Метастазы, миелома и лимфома",
+       "bone-multiple.html"
+      ],
+      [
+       "Миелома бедренной кости в динамике",
+       "bone-multiple.html#femur"
+      ],
+      [
+       "Миелома после лечения",
+       "bone-patterns.html#response"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "bone-multiple.js",
+      "bone-multiple.html",
+      "bone-diffuse.js",
+      "bone-lesions-data.js",
+      "bone-fractures.js",
+      "comparison-frames.js",
+      "spine-guide.html",
+      "bone-patterns.js",
+      "regions.js",
+      "tethered-cord.html",
+      "bone282-data.js",
+      "bone-diffuse.html",
+      "bone-description.js",
+      "bone-guide.js",
+      "bones-menu.js",
+      "spine246-cases.js",
+      "bone-marrow.html",
+      "bone-protocol.js",
+      "bone-lesions.html",
+      "spinal-cord-data.js",
+      "chiari.html",
+      "bone-patterns.html"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Инфаркт кости",
+     "pattern": [
+      "инфаркт.{0,10}кост"
+     ],
+     "home": [
+      [
+       "Инфаркт кости в динамике",
+       "bone-subchondral.html#infarct"
+      ],
+      [
+       "Медуллярный костный инфаркт",
+       "bone-lesions.html?focus252=infarct&tab252=patterns&from=bones"
+      ],
+      [
+       "Остеонекроз и медуллярный инфаркт",
+       "bone-marrow.html?focus252=necrosis&tab252=features&from=bones"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "bone-subchondral.js",
+      "bone-subchondral.html",
+      "bone-marrow.html",
+      "comparison-frames.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Атипичный перелом бедра",
+     "pattern": [
+      "атипичн.{0,8}перелом.{0,13}бедр",
+      "бисфосфонат"
+     ],
+     "home": [],
+     "catalogue": [],
+     "files": [
+      "stress269-data.js"
+     ],
+     "note": "Уже есть клинический контекст в stress269-data.js."
+    }
+   ]
+  },
+  {
+   "id": "pelvis",
+   "name": "Малый таз",
+   "priority": 2,
+   "focus": "Первичное стадирование и контроль РПК",
+   "observed": "Все шесть запросов дают профильный первый результат. В быстрой группе прямой кишки только норма, T3 и MRF. EMVI и рестадирование доступны по ссылкам.",
+   "differential": "Сохранить разделение первичного исследования и контроля. Добавить сопоставление фиброза с остаточной тканью, отдельный быстрый пример EMVI и связь свищей с болезнью Крона.",
+   "visuals": "Свести исходную и контрольную T2 с DWI и ИКД. На схеме раздельно обозначить край опухоли, фасцию и ход сосуда.",
+   "acceptance": "При смене сценария видны соответствующие поля описания. Возврат из примера EMVI сохраняет введённые данные.",
+   "topics": [
+    {
+     "query": "Свищи Parks",
+     "pattern": [
+      "\\bparks"
+     ],
+     "home": [
+      [
+       "Перианальные свищи",
+       "perianal-cases.html"
+      ],
+      [
+       "Ановагинальный свищ · болезнь Крона",
+       "perianal-cases.html?pelvisOrigin=female&fistCase=ano#vaginal"
+      ],
+      [
+       "Ректовагинальный свищ · после операции с сеткой",
+       "perianal-cases.html?pelvisOrigin=female&fistCase=recto#vaginal"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Parks · типы I–IV",
+       "perianal-mri.html?guide419=parksDiagrams#parksDiagrams"
+      ],
+      [
+       "Garg · сопоставление со St James и Parks",
+       "perianal-cases.html?guide419=stage8Classification#stage8Classification"
+      ]
+     ],
+     "files": [
+      "perianal-report-examples.js",
+      "perianal-lesson.js",
+      "perianal-stage8-data.js",
+      "perianal-cases.js",
+      "perianal-mri.html",
+      "perianal-cases.html",
+      "perianal-training-models.js",
+      "perianal-classifications.js",
+      "case-schemes341-data.js",
+      "perianal-clinical-links.js",
+      "perianal-guide.js",
+      "atlas-references.js",
+      "floor-stage12-data.js",
+      "perianal-cases-data.js",
+      "pelvis-quick.js",
+      "perianal-stage8-rules.js",
+      "perianal-stage8-tools.js",
+      "floor-stage12.js",
+      "female-pelvis-navigation.js",
+      "male-pelvis-navigation.js",
+      "pilonidal-sinus.html",
+      "perianal-frame-summary.js",
+      "perianal-diagnostic-pairs.js",
+      "regions.js",
+      "perianal-stage8-figures.js",
+      "report-forms18.js",
+      "perianal-training.js",
+      "pilonidal270-data.js",
+      "pilonidal270.js",
+      "rectal-post-data.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Экстрамуральная инвазия",
+     "pattern": [
+      "экстрамуральн.{0,9}инвази",
+      "\\bemvi"
+     ],
+     "home": [
+      [
+       "Прямая кишка · экстрамуральная глубина",
+       "rectal-cancer.html?tab252=staging&guide419=localStage#localStage"
+      ],
+      [
+       "T3: небольшая и распространённая экстрамуральная инвазия",
+       "rectal-cancer.html?case252=t3-mrf&tab252=cases"
+      ],
+      [
+       "Нормальный сосуд и EMVI+",
+       "rectal-cancer.html?case252=emvi&tab252=cases"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Прямая кишка · экстрамуральная глубина",
+       "rectal-cancer.html?tab252=staging&guide419=localStage#localStage"
+      ]
+     ],
+     "files": [
+      "rectal-stage6-tools.js",
+      "pelvis-quick.js",
+      "rectal-cancer.html",
+      "rectal-stage6-data.js",
+      "rectal-cases-data.js",
+      "rectal-cancer-data.js",
+      "rectal-cancer.js",
+      "rectal-post-data.js",
+      "rectal-stage6-rules.js",
+      "rectal-post-stage7-rules.js",
+      "pelvis-console.js",
+      "rectal-post-stage7-tools.js",
+      "rectal-post-treatment.html",
+      "rectal-console.js",
+      "rectal-stage6-media.js",
+      "report-forms18.js",
+      "clinical-console.js",
+      "panel-guides256-data.js",
+      "review256-data.js",
+      "male-pelvis-navigator-data.js",
+      "rectal-post-stage7-data.js",
+      "regions.js",
+      "pelvic-case-diagrams.js",
+      "essence260-data.js",
+      "rectal-cases/ATTRIBUTION.json",
+      "rectal-stage6/ATTRIBUTION.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Рестадирование РПК",
+     "pattern": [
+      "mrtrg",
+      "рестадирован"
+     ],
+     "home": [
+      [
+       "Рестадирование РПК",
+       "rectal-post-treatment.html#classifications"
+      ],
+      [
+       "Рак прямой кишки",
+       "rectal-cancer.html"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Рестадирование РПК",
+       "rectal-post-treatment.html#classifications"
+      ]
+     ],
+     "files": [
+      "rectal-post-data.js",
+      "rectal-post-stage7-media.js",
+      "rectal-post-treatment.html",
+      "rectal-post-stage7-data.js",
+      "rectal-post-layouts338.js",
+      "rectal-cancer.html",
+      "rectal-post-treatment.js",
+      "pelvis-quick.js",
+      "rectal-post-stage7-rules.js",
+      "rectal-cases.js",
+      "regions.js",
+      "atlas-references.js",
+      "pelvic-nodes.js",
+      "rectal-stage7/ATTRIBUTION.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "VI-RADS",
+     "pattern": [
+      "vi.?rads"
+     ],
+     "home": [
+      [
+       "Мочевой пузырь · VI-RADS",
+       "virads.html?guide419=u9rules#u9rules"
+      ],
+      [
+       "После ТУР / лечения: ограничение VI-RADS",
+       "bladder-urethra.html?focus254=post-turbt"
+      ],
+      [
+       "VI-RADS 1–2: низкая вероятность мышечной инвазии",
+       "bladder-urethra.html?focus254=virads-low"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Мочевой пузырь · VI-RADS",
+       "virads.html?guide419=u9rules#u9rules"
+      ]
+     ],
+     "files": [
+      "pelvis-quick.js",
+      "clinical254-data.js",
+      "virads339-data.js",
+      "urinary-stage9-data.js",
+      "virads.html",
+      "urinary-stage9.js",
+      "pelvis-console.js",
+      "male-pelvis-navigation.js",
+      "atlas-references.js",
+      "female-pelvis-navigation.js",
+      "pelvic-case-diagrams.js",
+      "virads339.js",
+      "urinary-stage9-rules.js",
+      "regions.js",
+      "report-forms18.js",
+      "bladder-urethra.html",
+      "clinical-console.js",
+      "female-pelvis-navigator.html",
+      "field-strength.js",
+      "essence260-data.js",
+      "structure-links.js",
+      "review256-data.js",
+      "case-schemes341-data.js",
+      "male-pelvis-mri.js",
+      "male-pelvis-navigator-data.js",
+      "male-urethra.html",
+      "frame-compare.js",
+      "pelvis-navigator-console.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Пресакральные кисты",
+     "pattern": [
+      "tailgut",
+      "ретроректальн.{0,10}кист"
+     ],
+     "home": [
+      [
+       "Пресакральные образования",
+       "presacral-masses.html"
+      ],
+      [
+       "Переднее крестцовое менингоцеле",
+       "presacral-masses.html?focus261=meningocele"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "presacral-gallery.js",
+      "pelvic261-data.js",
+      "male-pelvis-navigator-data.js",
+      "pelvis-stage10-data.js",
+      "pelvis-console.js",
+      "pelvis-quick.js",
+      "pelvic-case-diagrams.js",
+      "pilonidal-sinus.html"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Перианальная болезнь Крона",
+     "pattern": [
+      "болезн.{0,9}крона",
+      "свищ.{0,16}крон"
+     ],
+     "home": [
+      [
+       "Перианальные свищи",
+       "perianal-cases.html"
+      ],
+      [
+       "HOPE · высота пересечения наружного анального сфинктера",
+       "perianal-cases.html#smart-hope"
+      ],
+      [
+       "RIFIL · ответвление у свода седалищно-анальной ямки",
+       "perianal-cases.html#smart-rifil"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "floor-stage12-data.js",
+      "perianal-comparisons.js",
+      "perianal-cases.html",
+      "bowel79.html",
+      "perianal-cases-data.js",
+      "regions.js",
+      "perianal-stage8-rules.js",
+      "bowel79.js"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "orbits",
+   "name": "Орбиты",
+   "priority": 3,
+   "focus": "Образование в орбите",
+   "observed": "Все шесть запросов дали тематические первые ответы. В группе объёмных процессов доступны норма, венозная мальформация, шваннома и лимфома.",
+   "differential": "Связать инфильтрацию слёзной железы с сопоставлением IgG4, лимфомы и воспаления. Сохранить вход через компартмент.",
+   "visuals": "На одной схеме обозначить конус и слёзную железу. Из неё открывать сопоставимые корональные T2 и T1 с КУ.",
+   "acceptance": "Из выбранной слёзной железы за два перехода открываются сравнение и анатомический ориентир.",
+   "topics": [
+    {
+     "query": "Неврит зрительного нерва",
+     "pattern": [
+      "неврит.{0,12}зрительн"
+     ],
+     "home": [
+      [
+       "Зрительный нерв · неврит, МР-примеры",
+       "optic-pathway.html?topic=optic-neuritis&frame=2"
+      ],
+      [
+       "Неврит и периневрит · отличия",
+       "optic-pathway.html?topic=optic-neuritis&desk18=diff&guide419=diff#diff"
+      ],
+      [
+       "Неврит зрительного нерва · МР-примеры",
+       "optic-pathway.html?topic=optic-neuritis"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Неврит и периневрит · отличия",
+       "optic-pathway.html?topic=optic-neuritis&desk18=diff&guide419=diff#diff"
+      ],
+      [
+       "Неврит зрительного нерва",
+       "optic-pathway.html?topic=optic-neuritis&frame=2"
+      ]
+     ],
+     "files": [
+      "orbit-quick.js",
+      "optic-pathway-data.js",
+      "clinical254-data.js",
+      "regions.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Орбитальный целлюлит",
+     "pattern": [
+      "орбитальн.{0,7}целлюлит",
+      "целлюлит.{0,8}орбит"
+     ],
+     "home": [
+      [
+       "Флегмона орбиты",
+       "orbit-inflammation.html?topic=cellulitis"
+      ],
+      [
+       "Пресептальный целлюлит и абсцесс века",
+       "orbit-inflammation.html?topic=preseptal"
+      ]
+     ],
+     "catalogue": [
+      [
+       "Флегмона орбиты",
+       "orbit-inflammation.html?topic=cellulitis"
+      ]
+     ],
+     "files": [
+      "orbit-inflammation-data.js",
+      "orbit-quick.js",
+      "orbit-inflammation.html",
+      "clinical254-data.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Лимфома орбиты",
+     "pattern": [
+      "лимфом.{0,10}орбит",
+      "орбитальн.{0,8}лимфом"
+     ],
+     "home": [
+      [
+       "Лимфома орбиты · MALT-лимфома",
+       "orbit-tumors.html?topic=lymphoma"
+      ],
+      [
+       "Лимфома / клеточное образование",
+       "orbits-optic.html?focus254=lymphoma"
+      ],
+      [
+       "Диффузная крупноклеточная B-клеточная лимфома",
+       "orbit-tumors.html?topic=dlbcl"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "orbit-tumors-data.js",
+      "orbit-quick.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "IgG4",
+     "pattern": [
+      "igg4"
+     ],
+     "home": [
+      [
+       "IgG4-ассоциированное заболевание слёзных желёз",
+       "orbit-lacrimal.html?topic=igg4"
+      ],
+      [
+       "Имитаторы мышечной гипертрофии",
+       "orbit-muscles.html?topic=mimics"
+      ],
+      [
+       "IgG4: мышцы, слёзные железы и нервы",
+       "orbits-optic.html?focus254=igg4"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "orbit-quick.js",
+      "clinical254-data.js",
+      "orbit-inflammation-data.js",
+      "orbit-lacrimal-data.js",
+      "orbits-region-menu.js",
+      "orbit-navigator.js",
+      "pancreatic-solid-data.js",
+      "orbit-console.js",
+      "orbit-tumors-data.js",
+      "clinical254.js",
+      "orbit-apex-data.js",
+      "orbit-muscles-data.js",
+      "brain.js",
+      "testis-benign.html",
+      "biliary-mrcp-data.js",
+      "infection-console.js",
+      "optic-pathway-data.js",
+      "nav327-examples.js",
+      "neuro306-data.js",
+      "head-neck251-data.js",
+      "testis-benign-data.json",
+      "nav331/CASES.json"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Ретинобластома",
+     "pattern": [
+      "ретинобласт"
+     ],
+     "home": [
+      [
+       "Ретинобластома · первичная внутриглазная опухоль",
+       "orbit-globe.html?topic=retinoblastoma"
+      ],
+      [
+       "Ретинобластома · хориоидея, склера и ретроламинарная инвазия",
+       "orbit-globe.html?topic=rb-invasion"
+      ],
+      [
+       "Трилатеральная ретинобластома · внутричерепные эмбриональные опухоли",
+       "orbit-globe.html?topic=trilateral"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "orbit-globe-data.js",
+      "orbit-quick.js",
+      "orbit-globe.html",
+      "orbit-navigator.js",
+      "orbit-protocol.html",
+      "orbit-anterior.js"
+     ],
+     "note": ""
+    },
+    {
+     "query": "Отслойка сетчатки",
+     "pattern": [
+      "отслойк.{0,7}сетчатк"
+     ],
+     "home": [
+      [
+       "Отслойка сетчатки",
+       "orbit-globe.html?topic=retinal-detachment"
+      ],
+      [
+       "Болезнь Коатса · экссудативная ретинопатия",
+       "orbit-globe.html?topic=coats"
+      ],
+      [
+       "Ретинобластома · первичная внутриглазная опухоль",
+       "orbit-globe.html?topic=retinoblastoma"
+      ]
+     ],
+     "catalogue": [],
+     "files": [
+      "orbit-globe-data.js",
+      "orbit-quick.js"
+     ],
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "brain",
+   "key": "white",
+   "title": "Очаги на FLAIR",
+   "links": [
+    {
+     "title": "Глубокое белое вещество",
+     "detail": "Fazekas · глубокое белое вещество",
+     "url": "small-vessel.html?condition306=fazekas&case306=dwmh2&wmCompare=0&guide419=white-matter-comparisons#white-matter-comparisons"
+    },
+    {
+     "title": "У стенок желудочков",
+     "detail": "Перивентрикулярные очаги · Fazekas",
+     "url": "small-vessel.html?condition306=fazekas&case306=pvh2&wmCompare=1&guide419=white-matter-comparisons#white-matter-comparisons"
+    },
+    {
+     "title": "Проверить критерии РС",
+     "detail": "Рассеянный склероз · критерии",
+     "url": "multiple-sclerosis.html?guide419=tab-criteria#tab-criteria"
+    }
+   ],
+   "fields": "wm",
+   "frames": [
+    {
+     "title": "Лучистый венец",
+     "caption": "Норма · T1 · акс. 44",
+     "url": "brain.html?set=multiplanar&series=ax&frame=44&point=6881",
+     "file": "brain-images/ax-044.jpg",
+     "tab": "Норма"
+    },
+    {
+     "title": "Начало слияния очагов",
+     "caption": "Микроангиопатия · Fazekas 2",
+     "url": "small-vessel.html?case306=dwmh2",
+     "file": "neuro288/dwmh2.png",
+     "tab": "Слияние"
+    },
+    {
+     "title": "Перивентрикулярные изменения",
+     "caption": "Fazekas 3",
+     "url": "small-vessel.html?case306=pvh3",
+     "file": "neuro288/pvh3.png",
+     "tab": "У желудочка"
+    },
+    {
+     "title": "Очаги у стенок желудочков",
+     "caption": "Рассеянный склероз",
+     "url": "demyelination.html?case306=ms-pv",
+     "file": "demy286/ms-pv.png",
+     "tab": "РС"
+    }
+   ]
+  },
+  {
+   "id": "brain",
+   "key": "vent",
+   "title": "Расширены желудочки",
+   "links": [
+    {
+     "title": "Ширина передних рогов",
+     "detail": "Желудочки · индекс Эванса",
+     "url": "csf-disorders.html?case306=evans"
+    },
+    {
+     "title": "Форма мозолистого тела",
+     "detail": "Каллозальный угол",
+     "url": "csf-disorders.html?case306=angle"
+    },
+    {
+     "title": "Борозды у свода",
+     "detail": "DESH · борозды у свода",
+     "url": "csf-disorders.html?case306=vertex"
+    }
+   ],
+   "fields": "vent",
+   "frames": [
+    {
+     "title": "Передний рог бокового желудочка",
+     "caption": "Норма · T1 · акс. 57",
+     "url": "brain.html?set=multiplanar&series=ax&frame=57&point=6671",
+     "file": "brain-images/ax-057.jpg",
+     "tab": "Норма"
+    },
+    {
+     "title": "Тесные борозды у свода",
+     "caption": "Нормотензивная гидроцефалия · DESH",
+     "url": "csf-disorders.html?case306=nph",
+     "file": "neuro288/nph.png",
+     "tab": "Борозды узкие"
+    },
+    {
+     "title": "Расширены и борозды",
+     "caption": "Заместительное расширение",
+     "url": "csf-disorders.html?case306=exvacuo",
+     "file": "neuro288/exvacuo.png",
+     "tab": "Расширены"
+    },
+    {
+     "title": "Сужение водопровода",
+     "caption": "Обструктивная гидроцефалия",
+     "url": "csf-disorders.html?case306=aqueduct1",
+     "file": "neuro288/aqueduct1.png",
+     "tab": "Водопровод"
+    }
+   ]
+  },
+  {
+   "id": "brain",
+   "key": "ring21",
+   "title": "Очаг с кольцевидным усилением",
+   "links": [
+    {
+     "title": "Сопоставить типы усиления",
+     "detail": "Кольцевидное усиление · сравнение МР-примеров",
+     "url": "brain-infections.html?condition306=abscess&case306=abscess-gd&panel306=1&infectionCompare=1#infection-comparisons"
+    },
+    {
+     "title": "Оценить диффузию в очаге",
+     "detail": "Головной мозг · сопоставить DWI и ИКД",
+     "url": "brain-oncology247.html?openDwi21=1"
+    }
+   ],
+   "fields": [
+    "Локализация и размеры",
+    "Контур и толщина стенки",
+    "DWI и ИКД в центре и стенке",
+    "Перифокальные изменения"
+   ],
+   "frames": [
+    {
+     "tab": "Абсцесс",
+     "title": "Абсцесс · пример",
+     "caption": "T1 после контрастирования",
+     "file": "infect287/abscess-gd.png",
+     "url": "brain-infections.html?condition306=abscess&case306=abscess-gd&panel306=1&infectionCompare=1#infection-comparisons"
+    },
+    {
+     "tab": "Глиобластома",
+     "title": "Глиобластома · пример",
+     "caption": "T1 после контрастирования",
+     "file": "infect287/gbm-gd.png",
+     "url": "brain-infections.html?condition306=abscess&case306=abscess-gd&panel306=1&infectionCompare=1#infection-comparisons"
+    }
+   ]
+  },
+  {
+   "id": "orbits",
+   "key": "nerve",
+   "title": "Усиление вдоль зрительного нерва",
+   "links": [
+    {
+     "title": "Нерв или оболочки",
+     "detail": "Неврит и периневрит · отличия",
+     "url": "optic-pathway.html?topic=optic-neuritis&desk18=diff&guide419=diff#diff"
+    },
+    {
+     "title": "Компрессия у верхушки",
+     "detail": "Верхушка орбиты · компрессия",
+     "url": "orbit-apex.html?topic=compression&desk18=diff&guide419=diff#diff"
+    },
+    {
+     "title": "Проследить до хиазмы",
+     "detail": "Зрительные нервы и хиазма",
+     "url": "orbits-optic.html"
+    }
+   ],
+   "fields": "optic",
+   "frames": [
+    {
+     "title": "II · Зрительный нерв",
+     "caption": "Корональная T1 · 25",
+     "url": "brain.html?set=multiplanar&series=cor&frame=25&orbit=4902",
+     "file": "brain-images/cor-025.jpg",
+     "tab": "Норма"
+    },
+    {
+     "title": "Острый неврит зрительного нерва",
+     "caption": "Повышенный сигнал справа",
+     "url": "optic-pathway.html?topic=optic-neuritis&frame=2",
+     "file": "optic-cases/neuritis.png",
+     "tab": "Неврит"
+    },
+    {
+     "title": "MOGAD · антитела к гликопротеину миелина олигодендроцитов",
+     "caption": "Корональная · кадр 1",
+     "url": "optic-pathway.html?topic=mog-pattern&frame=1",
+     "file": "optic-cases/mog.jpg",
+     "tab": "MOGAD"
+    }
+   ]
+  },
+  {
+   "id": "orbits",
+   "key": "mass",
+   "title": "Объёмный процесс",
+   "links": [
+    {
+     "title": "Определить компартмент",
+     "detail": "Ретробульбарное образование · компартмент",
+     "url": "orbit-navigator.html?compartment=mass&pattern=cone"
+    },
+    {
+     "title": "Утолщены мышцы",
+     "detail": "Глазодвигательные мышцы · толщина",
+     "url": "orbit-muscles.html?topic=ted&desk18=muscleChecks&guide419=muscleChecks#muscleChecks"
+    }
+   ],
+   "fields": [
+    "Компартмент и сторона",
+    "Размеры и контуры",
+    "T1, T2 и DWI",
+    "Характер усиления",
+    "Зрительный нерв и мышцы"
+   ],
+   "frames": [
+    {
+     "title": "Мышечный конус",
+     "caption": "Корональная T1 · 25",
+     "url": "brain.html?set=multiplanar&series=cor&frame=25&orbit=5823",
+     "file": "brain-images/cor-025.jpg",
+     "tab": "Норма"
+    },
+    {
+     "title": "Кавернозная венозная мальформация (кавернозная гемангиома)",
+     "caption": "Аксиальная · кадр 1",
+     "url": "orbit-vascular.html?topic=cvm&frame=1",
+     "file": "orbit-vascular-cases/cvm.jpg",
+     "tab": "Венозная"
+    },
+    {
+     "title": "Шваннома орбиты",
+     "caption": "Аксиальная · кадр 2",
+     "url": "orbit-tumors.html?topic=schwannoma&frame=2",
+     "file": "orbit-tumor-cases/schwannoma.jpg",
+     "tab": "Шваннома"
+    },
+    {
+     "title": "Лимфома орбиты · MALT-лимфома",
+     "caption": "Аксиальная · кадр 3",
+     "url": "orbit-tumors.html?topic=lymphoma&frame=3",
+     "file": "orbit-tumor-cases/malt.png",
+     "tab": "Лимфома"
+    }
+   ]
+  },
+  {
+   "id": "temporal-bone",
+   "key": "Очаг в ВСП",
+   "title": "Узел во внутреннем слуховом проходе",
+   "links": [
+    {
+     "title": "Ход лицевого нерва",
+     "detail": "Лицевой нерв · сегменты",
+     "url": "facial-nerve-temporal.html"
+    },
+    {
+     "title": "Шваннома и её распространение",
+     "detail": "Вестибулярная шваннома · Koos I–IV",
+     "url": "vestibular.html?guide419=real300#real300"
+    },
+    {
+     "title": "Костные ориентиры на КТ",
+     "detail": "КТ · ориентиры височной кости",
+     "url": "temporal-bone-ct.html"
+    }
+   ],
+   "fields": [
+    "Сторона",
+    "Размеры внутриканального и цистернального компонентов",
+    "Дно ВСП и лабиринт",
+    "Контрастирование",
+    "Отношение к стволу и IV желудочку"
+   ],
+   "frames": [
+    {
+     "file": "temporal-bone/iac-fiesta-ax.jpg",
+     "title": "Внутренний слуховой проход · FIESTA",
+     "tab": "Норма"
+    },
+    {
+     "file": "neuro300/koos-0.jpg",
+     "title": "Внутриканальная шваннома · T1 после контрастирования",
+     "tab": "Koos I"
+    },
+    {
+     "file": "neuro300/koos-2.jpg",
+     "title": "Шваннома · Koos III",
+     "tab": "Koos III"
+    }
+   ]
+  },
+  {
+   "id": "spine",
+   "key": "Стеноз",
+   "title": "Сужение на аксиальном срезе",
+   "links": [
+    {
+     "title": "Центральный канал",
+     "detail": "Центральный стеноз · Schizas",
+     "url": "schizas.html"
+    },
+    {
+     "title": "Латеральный карман",
+     "detail": "Диск и корешок · латеральный карман",
+     "url": "disc-nerve.html?guide419=tab-recess#tab-recess"
+    },
+    {
+     "title": "Межпозвонковое отверстие",
+     "detail": "Фораминальный стеноз · Lee",
+     "url": "disc-nerve.html?guide419=tab-foramen#tab-foramen"
+    }
+   ],
+   "fields": [
+    "Уровень и сторона",
+    "Причина сужения",
+    "Центральный канал и корешки",
+    "Латеральные карманы",
+    "Отверстия и выходящие корешки"
+   ],
+   "frames": [
+    {
+     "title": "Спинномозговой нерв L4",
+     "caption": "T2 · Поперечный T2 Мультипланарная реконструкция",
+     "file": "spine-mri-source/fed56c7b31e52d18e4d60243075ed9a88830b54a66f3582152963ef25e7686e5.jpg",
+     "point": [
+      35.31,
+      38.51
+     ],
+     "tab": "Норма"
+    },
+    {
+     "file": "spine6/zones.jpg",
+     "title": "L4–L5 · рецессус и отверстие",
+     "tab": "L4–L5"
+    },
+    {
+     "file": "spine6/29.jpg",
+     "title": "Три зоны сужения",
+     "tab": "Три зоны"
+    }
+   ]
+  },
+  {
+   "id": "spine",
+   "key": "Отёк позвонка",
+   "title": "Отёк у замыкательных пластинок",
+   "links": [
+    {
+     "title": "Дегенерация или инфекция",
+     "detail": "Modic I и спондилодисцит",
+     "url": "spinal-infection.html?focus252=modic&tab252=features"
+    },
+    {
+     "title": "Есть отдельный очаг в кости",
+     "detail": "Солитарный очаг · Bone-RADS",
+     "url": "bone-ssr.html"
+    }
+   ],
+   "fields": [
+    "Уровень",
+    "Замыкательные пластинки",
+    "Сигнал диска и костного мозга",
+    "Паравертебральные и эпидуральные ткани",
+    "Усиление и динамика"
+   ],
+   "frames": [
+    {
+     "title": "Межпозвоночный диск",
+     "caption": "T2 · Поперечный T2 Мультипланарная реконструкция",
+     "file": "spine-mri-source/d2bfbfb5b934a4d9042c08ec7fe2d17d5175949a28d6a1207584ea0f0853c49b.jpg",
+     "point": [
+      52.19,
+      23.13
+     ],
+     "tab": "Норма"
+    },
+    {
+     "file": "spine246/infection-5.png",
+     "title": "Изменения Modic I",
+     "tab": "Modic I"
+    },
+    {
+     "file": "spine246/infection-1.png",
+     "title": "Спондилодисцит",
+     "tab": "Инфекция"
+    }
+   ]
+  },
+  {
+   "id": "spine",
+   "key": "veins21",
+   "title": "Извитые сосуды вдоль спинного мозга",
+   "links": [
+    {
+     "title": "Спинальная дуральная АВФ · МР-пример",
+     "detail": "Перимедуллярные вены · спинальная дуральная АВФ",
+     "url": "dural-av-fistula.html?branch=spine"
+    },
+    {
+     "title": "Ориентиры конуса",
+     "detail": "Конус и конский хвост",
+     "url": "spine-guide.html#tail"
+    }
+   ],
+   "fields": [
+    "Уровень и протяжённость",
+    "Сосуды по поверхности спинного мозга",
+    "Сигнал спинного мозга и конуса",
+    "Контрастное усиление, если оценивалось"
+   ],
+   "frames": [
+    {
+     "tab": "T2",
+     "title": "Расширенная перимедуллярная вена",
+     "caption": "Сагиттальная T2 · красная стрелка",
+     "file": "davf/spine-a.webp",
+     "url": "dural-av-fistula.html?branch=spine"
+    },
+    {
+     "tab": "T1 + КУ",
+     "title": "Извитой сосуд по поверхности спинного мозга",
+     "caption": "Тот же пациент · после контрастирования",
+     "file": "davf/spine-b.webp",
+     "url": "dural-av-fistula.html?branch=spine"
+    }
+   ]
+  },
+  {
+   "id": "face-neck",
+   "key": "Масса шеи",
+   "title": "Глубокая масса шеи",
+   "links": [
+    {
+     "title": "Парафарингеально",
+     "detail": "Парафарингеальное пространство",
+     "url": "neck-spaces.html?neckFeature252=pps"
+    },
+    {
+     "title": "Вдоль сосудистого пучка",
+     "detail": "Каротидное пространство",
+     "url": "neck-spaces.html?neckFeature252=carotid"
+    },
+    {
+     "title": "В слюнной железе",
+     "detail": "Слюнные железы · дифференциальная диагностика",
+     "url": "salivary-glands.html?guide419=neck-features#neck-features"
+    }
+   ],
+   "fields": [
+    "Сторона и пространство",
+    "Размеры и контуры",
+    "Сигнал и усиление",
+    "Смещение сосудов и жировых пространств",
+    "Распространение"
+   ],
+   "frames": [
+    {
+     "title": "Боковое окологлоточное пространство",
+     "caption": "Фронтальный",
+     "file": "face-neck-mri-source/e0139437cb4f553fb0418ba2ed01a007fc26888d77afe7c4ba6808e383ec79a3.jpg",
+     "point": [
+      61.41,
+      29.03
+     ],
+     "tab": "Окологлоточное"
+    },
+    {
+     "title": "Околоушное пространство",
+     "caption": "Аксиальный",
+     "file": "face-neck-mri-source/bc08ba5eae68495cdf9f5b49711c578c1c17305acb176deb03edcb3c2e51f152.jpg",
+     "point": [
+      75.35,
+      45.93
+     ],
+     "tab": "Околоушное"
+    }
+   ]
+  },
+  {
+   "id": "face-neck",
+   "key": "Узел на шее",
+   "title": "Изменённый лимфоузел",
+   "links": [
+    {
+     "title": "Кистозный компонент",
+     "detail": "Кистозный лимфоузел",
+     "url": "neck-nodes.html?neckFeature252=cystic"
+    },
+    {
+     "title": "Оценить подозрительные признаки",
+     "detail": "Подозрительные узлы шеи",
+     "url": "neck-nodes.html?neckFeature252=suspicious"
+    }
+   ],
+   "fields": [
+    "Сторона и уровень",
+    "Короткая ось, мм",
+    "Форма и структура",
+    "Кистозный компонент и усиление",
+    "Контуры и окружающая клетчатка"
+   ],
+   "frames": [
+    {
+     "title": "Поднижнечелюстные узлы",
+     "caption": "Фронтальный",
+     "file": "face-neck-mri-source/1458244d68aaf9c662013a58dc7284b8447fe2d28d48cccd53bbc9e61d291621.jpg",
+     "point": [
+      70.51,
+      43.93
+     ],
+     "tab": "Поднижнечелюстные"
+    },
+    {
+     "title": "Поверхностные околоушные узлы",
+     "caption": "Аксиальный",
+     "file": "face-neck-mri-source/c61e4a85ff17c442e1b8c59b04e2ed36ae45f2cb67dde0d1e726f1ced7bea19e.jpg",
+     "point": [
+      81.62,
+      42.24
+     ],
+     "tab": "Околоушные"
+    }
+   ]
+  },
+  {
+   "id": "shoulder",
+   "key": "nerve",
+   "title": "Отёк или атрофия мышц",
+   "links": [
+    {
+     "title": "Надостная, подостная или дельтовидная — уровень поражения нерва",
+     "detail": "Невропатии · уровни поражения",
+     "url": "shoulder-nerves.html"
+    },
+    {
+     "title": "Жировая инфильтрация на T1",
+     "detail": "Мышцы манжеты · Goutallier",
+     "url": "cuff.html?guide419=cuff-muscles-t1#cuff-muscles-t1"
+    },
+    {
+     "title": "Дефект сухожилия и ретракция",
+     "detail": "Манжета · Patte, Lafosse и Goutallier",
+     "url": "cuff.html?guide419=cs3-scales#cs3-scales"
+    }
+   ],
+   "fields": [
+    "Сторона и мышцы",
+    "Отёк на жидкостно-чувствительных сериях",
+    "Атрофия и жировая инфильтрация на T1",
+    "Уровень и причина компрессии",
+    "Сухожилия манжеты"
+   ],
+   "frames": [
+    {
+     "title": "Вырезка лопатки",
+     "file": "shoulder-mri-source/8db4d71990b86d48c615660eaca1a691c4f4454a9b5e1d00718fc95b8cdd3e09.jpg",
+     "caption": "Атлас · Акс. PD-SPIR · 15/42",
+     "url": "shoulder-mri.html?series=656-contraste_dp&frame=15&structure=1056",
+     "tab": "Норма"
+    },
+    {
+     "title": "Надлопаточный нерв · спиногленоидальная вырезка",
+     "caption": "Косая сагиттальная T2 FS",
+     "file": "shoulder-stage11/notch-cyst-t2.jpg",
+     "url": "shoulder-stage8.html?case=distal&frame=0",
+     "tab": "Спиногленоидальная"
+    },
+    {
+     "title": "Надлопаточный нерв · проксимальный уровень",
+     "caption": "Киста на уровне надлопаточной вырезки.",
+     "file": "shoulder321/nerve-1.jpg",
+     "url": "shoulder-stage8.html?case=proximal&frame=0",
+     "tab": "Проксимально"
+    },
+    {
+     "title": "Подмышечный нерв · четырёхстороннее отверстие",
+     "caption": "Сагиттальная T1",
+     "file": "shoulder-nerve-mri/fig9.png",
+     "url": "shoulder-stage8.html?case=axillary&frame=0",
+     "tab": "Подмышечный"
+    }
+   ]
+  },
+  {
+   "id": "shoulder",
+   "key": "instability",
+   "title": "Дефект после вывиха",
+   "links": [
+    {
+     "title": "Головка плеча",
+     "detail": "Hill–Sachs · 3D",
+     "url": "shoulder-hill-sachs.html"
+    },
+    {
+     "title": "Край гленоида",
+     "detail": "Костный Bankart",
+     "url": "shoulder-instability.html?pattern252=3"
+    },
+    {
+     "title": "Сопоставить оба дефекта",
+     "detail": "Glenoid track · костный дефект",
+     "url": "shoulder-instability.html?guide419=glenoid-track-example#glenoid-track-example"
+    }
+   ],
+   "fields": "labrum",
+   "frames": [
+    {
+     "title": "Суставная впадина",
+     "file": "shoulder-mri-source/b6d5ed8f3ea27db561af816db27be04b12e27c8a85cacd5d8f8f87d951a39f05.jpg",
+     "caption": "Атлас · Акс. PD-SPIR · 19/42",
+     "url": "shoulder-mri.html?series=656-contraste_dp&frame=19&structure=1060",
+     "tab": "Норма"
+    },
+    {
+     "title": "Bankart на обычной МРТ и МР-артрографии",
+     "caption": "Аксиальная T2 GRE",
+     "file": "shoulder380/bankart-native.webp",
+     "url": "shoulder-labrum.html?labrum267=bankart-conventional&mode=mri&frame=0",
+     "tab": "Bankart"
+    },
+    {
+     "title": "Хилл–Сакс",
+     "caption": "Аксиальная МРТ",
+     "file": "shoulder380/hill.jpg",
+     "url": "shoulder-instability.html?bone=hill&frame=0",
+     "tab": "Хилл–Сакс"
+    }
+   ]
+  },
+  {
+   "id": "elbow",
+   "key": "nerve",
+   "title": "Изменён нерв или видна денервация",
+   "links": [
+    {
+     "title": "Кубитальный канал",
+     "detail": "Кубитальный канал",
+     "url": "elbow-nerves.html?guide419=topic271-cubital#topic271-cubital"
+    },
+    {
+     "title": "Задний межкостный нерв",
+     "detail": "Задний межкостный нерв",
+     "url": "elbow-nerves.html?guide419=topic271-pin#topic271-pin"
+    },
+    {
+     "title": "Область круглого пронатора",
+     "detail": "Круглый пронатор",
+     "url": "elbow-nerves.html?guide419=topic271-pronator#topic271-pronator"
+    }
+   ],
+   "fields": [
+    "Сторона, нерв и уровень",
+    "Калибр, сигнал и пучки",
+    "Причина компрессии",
+    "Мышцы с отёком",
+    "Атрофия и жировая перестройка"
+   ],
+   "frames": [
+    {
+     "title": "Локтевой нерв",
+     "caption": "PD-SPIR · Аксиальный",
+     "file": "elbow-images/pd-ax1-017.jpg",
+     "point": [
+      82.03,
+      55.97
+     ],
+     "tab": "Норма"
+    },
+    {
+     "file": "elbow-nerves-synovium/cubital-axial.jpg",
+     "title": "Кубитальный канал · аксиальный срез",
+     "tab": "Локтевой"
+    },
+    {
+     "file": "elbow-nerves-synovium/pin-fs.jpg",
+     "title": "Задний межкостный нерв · FS",
+     "tab": "ЗМН"
+    }
+   ]
+  },
+  {
+   "id": "elbow",
+   "key": "front",
+   "title": "Изменения спереди",
+   "links": [
+    {
+     "title": "Проверить прикрепление бицепса",
+     "detail": "Дистальный бицепс · прикрепление",
+     "url": "biceps-elbow.html"
+    },
+    {
+     "title": "Проследить нерв",
+     "detail": "Нервы локтя · ход и компрессия",
+     "url": "elbow-nerves.html"
+    }
+   ],
+   "fields": [
+    "Сторона и прикрепление",
+    "Сигнал и толщина",
+    "Непрерывность пучков",
+    "Диастаз и ретракция, мм",
+    "Бурса и апоневроз"
+   ],
+   "frames": [
+    {
+     "title": "Двуглавая мышца плеча - Сухожилие",
+     "caption": "PD-SPIR · Аксиальный",
+     "file": "elbow-images/pd-ax2-012.jpg",
+     "point": [
+      54.06,
+      48.06
+     ],
+     "tab": "Норма"
+    },
+    {
+     "file": "elbow-tendons/biceps-tend-axial.jpg",
+     "title": "Тендинопатия бицепса",
+     "tab": "Тендинопатия"
+    },
+    {
+     "file": "elbow-tendons/biceps-full.jpg",
+     "title": "Полный разрыв",
+     "tab": "Разрыв"
+    }
+   ]
+  },
+  {
+   "id": "wrist",
+   "key": "disc",
+   "title": "Высокий сигнал в ТФХК",
+   "links": [
+    {
+     "title": "Вариант нормы или разрыв",
+     "detail": "ТФХК · разрыв или вариант нормы",
+     "url": "wrist-clinical.html?guide419=check#check"
+    },
+    {
+     "title": "Сверить с нормальной анатомией",
+     "detail": "ТФХК · нормальная анатомия",
+     "url": "wrist-tfcc-normal.html"
+    },
+    {
+     "title": "Оценить дистальный лучелоктевой сустав",
+     "detail": "Дистальный лучелоктевой сустав · положение",
+     "url": "wrist-druj.html#position"
+    }
+   ],
+   "fields": "central",
+   "frames": [
+    {
+     "title": "≈ Диск ТФХК и оба локтевых прикрепления",
+     "caption": "Атлас · Корональная PD FS · 12",
+     "url": "wrist-mri.html?series=668-contraste_dpfs&frame=36&landmark=tfcc",
+     "file": "wrist-images/pd-ax-036.jpg",
+     "flipY": true,
+     "tab": "Норма"
+    },
+    {
+     "title": "Дефект в центре диска",
+     "caption": "Palmer 1A · перфорация · 3 Т",
+     "url": "wrist-clinical.html?quickPhoto=borstel-11#central",
+     "file": "wrist-comparisons/borstel-fig11.jpg",
+     "flipY": false,
+     "tab": "Центр"
+    },
+    {
+     "title": "Отрыв у лучевой кости",
+     "caption": "Palmer 1D · после перелома · 3 Т",
+     "url": "wrist-clinical.html?quickPhoto=radial-avulsion#palmer-1d",
+     "file": "wrist-comparisons/radial-avulsion.webp",
+     "flipY": false,
+     "tab": "Лучевой край"
+    }
+   ]
+  },
+  {
+   "id": "wrist",
+   "key": "cross",
+   "title": "Изменены запястные соотношения",
+   "links": [
+    {
+     "title": "Измерить углы",
+     "detail": "Карпальные углы",
+     "url": "wrist-instability.html#angles"
+    },
+    {
+     "title": "Сравнить SLAC и SNAC",
+     "detail": "SLAC и SNAC · сравнение",
+     "url": "wrist-cartilage-atlas.html#slac-snac"
+    }
+   ],
+   "fields": "sl",
+   "frames": [
+    {
+     "title": "≈ Тыльные пучки межкостных связок",
+     "caption": "Атлас · Корональная PD FS · 16",
+     "url": "wrist-mri.html?series=668-contraste_dpfs&frame=40&landmark=intercarpal-dorsal",
+     "file": "wrist-images/pd-ax-040.jpg",
+     "flipY": true,
+     "tab": "Норма"
+    },
+    {
+     "title": "Расширение межкостного интервала",
+     "caption": "Разрыв ладьевидно-полулунной связки",
+     "url": "wrist-interosseous.html#sl-complete",
+     "file": "wrist-comparisons/sl-tilt.jpg",
+     "flipY": false,
+     "tab": "Диастаз"
+    },
+    {
+     "title": "Частичный дефект волокон",
+     "caption": "Локтево-трёхгранная связка",
+     "url": "wrist-instability.html#ulnocarpal",
+     "file": "wrist-comparisons/distal-avulsion.png",
+     "flipY": false,
+     "tab": "Дефект"
+    }
+   ]
+  },
+  {
+   "id": "wrist",
+   "key": "lunate21",
+   "title": "Отёк полулунной кости",
+   "links": [
+    {
+     "title": "Болезнь Кинбека · сопоставить форму и сигнал",
+     "detail": "Полулунная кость · болезнь Кинбека",
+     "url": "wrist-clinical.html#kienbock"
+    },
+    {
+     "title": "Локтезапястная импакция · сравнить с ТФХК",
+     "detail": "Полулунная кость · локтезапястная импакция",
+     "url": "wrist-clinical.html#ulnocarpal-impaction"
+    }
+   ],
+   "fields": [
+    "Сторона и локализация изменений",
+    "Сигнал на T1 и жидкостно-чувствительных сериях",
+    "Форма и высота полулунной кости",
+    "ТФХК и соседние суставные поверхности"
+   ],
+   "frames": [
+    {
+     "tab": "Кинбек",
+     "title": "Болезнь Кинбека · деформация кости",
+     "caption": "Составная иллюстрация · рентгенография, КТ и МРТ",
+     "file": "wrist-comparisons/kienbock.jpg",
+     "url": "wrist-clinical.html#kienbock"
+    },
+    {
+     "tab": "Импакция",
+     "title": "Локтезапястная импакция",
+     "caption": "Корональная T2 FS · локтевая сторона полулунной кости",
+     "file": "wrist-comparisons/impaction-wear.jpg",
+     "url": "wrist-clinical.html#ulnocarpal-impaction"
+    }
+   ]
+  },
+  {
+   "id": "knee",
+   "key": "line",
+   "title": "Субхондральная линия или дефект",
+   "links": [
+    {
+     "title": "Сравнить SIFK и SIF-ON",
+     "detail": "SIFK и SIF-ON",
+     "url": "knee-sif.html"
+    },
+    {
+     "title": "Измерить субхондральную зону",
+     "detail": "SIFK · измерения",
+     "url": "knee-sif.html?guide419=anatomy325#anatomy325"
+    },
+    {
+     "title": "Оценить хрящ над ней",
+     "detail": "Хрящ · глубина и размер дефекта",
+     "url": "cartilage.html?guide419=anatomy326#anatomy326"
+    }
+   ],
+   "fields": "sif",
+   "frames": [
+    {
+     "title": "Медиальный мыщелок большеберцовой кости",
+     "file": "knee-mri-source/66457507966d7a3630458db1ba98652ce3582ecb5c6b7b80027edfa30658a18b.jpg",
+     "caption": "Атлас · Фро. PD-SPIR · 14/32",
+     "url": "knee-mri.html?series=654-contraste_dp&frame=96&structure=1293",
+     "tab": "Норма"
+    },
+    {
+     "title": "SIFK: тонкая линия перелома",
+     "caption": "Корональная PD FS",
+     "file": "stress269/knee-fig4-a.png",
+     "url": "knee-navigator.html?quickFrame=0#case=subchondral-sifk",
+     "tab": "SIFK"
+    },
+    {
+     "title": "SIF-ON: остеонекроз и коллапс",
+     "caption": "Исходно",
+     "file": "stress269/on-fig17-a.png",
+     "url": "knee-navigator.html?quickFrame=0#case=subchondral-sif-on",
+     "tab": "SIF-ON"
+    }
+   ]
+  },
+  {
+   "id": "knee",
+   "key": "meniscus",
+   "title": "Линия у заднего рога",
+   "links": [
+    {
+     "title": "Медиально у капсулы — RAMP",
+     "detail": "RAMP · классификация и схемы",
+     "url": "knee.html?guide419=rampClassification335#rampClassification335"
+    },
+    {
+     "title": "Латерально — ZIP",
+     "detail": "ZIP · задний рог латерального мениска",
+     "url": "knee.html?guide419=zipKnee#zipKnee"
+    }
+   ],
+   "fields": [
+    "Сторона, мениск и сегмент",
+    "Ориентация линии и выход на поверхность",
+    "Менискокапсулярное соединение",
+    "Смещение фрагмента и экструзия",
+    "Корень и связки"
+   ],
+   "frames": [
+    {
+     "title": "Медиальный мениск",
+     "file": "knee-mri-source/fb31794a1d55db8e50420015be033b0f13b839f93e2282591a490da26a3dfc5f.jpg",
+     "caption": "Атлас · Саг. PD-SPIR · 24/32",
+     "url": "knee-mri.html?series=653-contraste_dp&frame=74&structure=1708",
+     "tab": "Норма"
+    },
+    {
+     "title": "Ramp · менискокапсулярное повреждение",
+     "caption": "Сагиттальная PD",
+     "file": "meniscus266/ssr-fig5-a.jpg",
+     "url": "knee-navigator.html?quickFrame=0#case=meniscus-ramp",
+     "tab": "RAMP"
+    },
+    {
+     "title": "ZIP · периферический разрыв латерального мениска",
+     "caption": "Сагиттальная T2 FS",
+     "file": "knee-zip/zip-sag-a.webp",
+     "url": "knee-navigator.html?quickFrame=0#case=meniscus-zip-lateral",
+     "tab": "ZIP"
+    }
+   ]
+  },
+  {
+   "id": "knee",
+   "key": "cartilage",
+   "title": "Дефект хряща",
+   "links": [
+    {
+     "title": "Глубина и площадь",
+     "detail": "Хрящ · глубина и размер дефекта",
+     "url": "cartilage.html?guide419=anatomy326#anatomy326"
+    },
+    {
+     "title": "Сравнить степени",
+     "detail": "Хрящ · сравнение степеней Outerbridge",
+     "url": "cartilage.html?guide419=compare326#compare326"
+    }
+   ],
+   "fields": "cart",
+   "frames": [
+    {
+     "title": "Медиальный мыщелок бедренной кости",
+     "file": "knee-mri-source/aed2148d39c20c61bbeac23cc5407b6c147fcd5b3f8e3209aabda39530250caf.jpg",
+     "caption": "Атлас · Фро. PD-SPIR · 16/32",
+     "url": "knee-mri.html?series=654-contraste_dp&frame=98&structure=1277",
+     "tab": "Норма"
+    },
+    {
+     "title": "МР-Outerbridge II: поверхностный дефект",
+     "caption": "Аксиальная PD FS",
+     "file": "chondral326/tomo2024-4-pdf.jpeg",
+     "url": "knee-navigator.html?quickFrame=0#case=cartilage-shallow",
+     "tab": "II"
+    },
+    {
+     "title": "МР-Outerbridge III: глубокий частичный дефект",
+     "caption": "Аксиальная PD FS",
+     "file": "chondral326/tomo2024-4-pdf.jpeg",
+     "url": "knee-navigator.html?quickFrame=0#case=cartilage-deep",
+     "tab": "III"
+    },
+    {
+     "title": "МР-Outerbridge IV: полнослойная утрата",
+     "caption": "Аксиальная PD FS",
+     "file": "chondral326/tomo2024-4-pdf.jpeg",
+     "url": "knee-navigator.html?quickFrame=0#case=cartilage-full",
+     "tab": "IV"
+    }
+   ]
+  },
+  {
+   "id": "hip",
+   "key": "hip-0",
+   "title": "Отёк головки или шейки",
+   "links": [
+    {
+     "title": "Дугообразная граница — остеонекроз",
+     "detail": "Остеонекроз головки · ARCO 2019",
+     "url": "osteonecrosis.html?guide419=stages275#stages275"
+    },
+    {
+     "title": "Линейная зона — стрессовый перелом",
+     "detail": "Стрессовые переломы · критерии",
+     "url": "stress-fractures.html?guide419=tab-signs#tab-signs"
+    },
+    {
+     "title": "Изменён контур перехода головки в шейку",
+     "detail": "Импинджмент · измерения и схемы",
+     "url": "hip-impingement.html?guide419=reference275#reference275"
+    }
+   ],
+   "fields": [
+    "Сторона и локализация",
+    "Граница зоны на T1",
+    "Отёк и линия перелома",
+    "Размеры и нагрузочная поверхность",
+    "Контур головки и депрессия, мм"
+   ],
+   "frames": [
+    {
+     "title": "Головка бедренной кости",
+     "caption": "PD-SPIR · Сагиттальный",
+     "file": "hip-mri-source/c6399755725230d38c8935826cf8f28f06305b1a5c59fb094d5717a0953e7f98.jpg",
+     "point": [
+      44.22,
+      46.27
+     ],
+     "tab": "Норма"
+    },
+    {
+     "file": "hip275/mak-8.jpg",
+     "title": "МР-паттерн: географический сегмент и двойная линия",
+     "tab": "Некроз"
+    },
+    {
+     "file": "hip275/mak-7.jpg",
+     "title": "Имитатор: субхондральный недостаточностный перелом",
+     "tab": "Перелом"
+    },
+    {
+     "file": "hip275/mak-11.jpg",
+     "title": "Имитатор: транзиторный отёк / остеопороз",
+     "tab": "Отёк"
+    }
+   ]
+  },
+  {
+   "id": "hip",
+   "key": "hip-6",
+   "title": "Изменения по ходу нерва",
+   "links": [
+    {
+     "title": "Крестцовое сплетение",
+     "detail": "Крестцовое сплетение",
+     "url": "hip-soft.html#plexus"
+    },
+    {
+     "title": "Седалищный нерв",
+     "detail": "Седалищный нерв",
+     "url": "hip-soft.html#sci"
+    }
+   ],
+   "fields": [
+    "Сторона, нерв и уровень",
+    "Калибр, сигнал и пучки",
+    "Причина компрессии",
+    "Мышцы с отёком",
+    "Атрофия и жировая перестройка"
+   ],
+   "frames": [
+    {
+     "title": "Седалищный нерв",
+     "caption": "PD-SPIR · Аксиальный",
+     "file": "hip-mri-source/cac7f7aa30474aa07be05466517b6d5618888254b19f8d5ba3b2f1f78f7d9da9.jpg",
+     "point": [
+      57.03,
+      60.45
+     ],
+     "tab": "Норма"
+    },
+    {
+     "file": "hip275/kumar-1.jpg",
+     "title": "Седалищный нерв и грушевидная мышца",
+     "tab": "Грушевидная"
+    },
+    {
+     "file": "hip275/kumar-10.jpg",
+     "title": "Запирательный нерв: объёмная причина компрессии",
+     "tab": "Запирательный"
+    }
+   ]
+  },
+  {
+   "id": "male-pelvis",
+   "key": "pirads",
+   "title": "Очаг в простате на DWI или T2",
+   "links": [
+    {
+     "title": "Первичная оценка очага",
+     "detail": "PI-RADS · оценка очага",
+     "url": "prostate-cancer.html?guide419=assessment#assessment"
+    },
+    {
+     "title": "Проверить качество серии",
+     "detail": "PI-QUAL v2 · качество МРТ",
+     "url": "prostate-comparisons.html?guide419=quality#quality"
+    },
+    {
+     "title": "Оценить выход за пределы железы",
+     "detail": "Простата · местное распространение",
+     "url": "prostate-cancer.html?tab252=report&guide419=primaryStaging#primaryStaging"
+    }
+   ],
+   "fields": "pi",
+   "frames": [
+    {
+     "title": "Периферическая зона",
+     "caption": "Атлас · Аксиальная · 23",
+     "url": "male-pelvis-mri.html?series=312-contraste_&frame=23&structure=9661",
+     "file": "male-pelvis-mri-images/ax-023.jpg",
+     "tab": "Норма"
+    },
+    {
+     "title": "Клиновидное изменение без раннего усиления",
+     "caption": "T2 AX",
+     "url": "prostate-cancer.html?pelvisOrigin=male&case338=esur-pz2&frame=0#real338",
+     "file": "prostate-stage4/esur-1.jpg",
+     "tab": "Клин"
+    },
+    {
+     "title": "Фокальное изменение на DWI",
+     "caption": "DWI 3 · PI-RADS 3",
+     "url": "prostate-cancer.html?pelvisOrigin=male&case338=esur-pz3&frame=1#real338",
+     "file": "prostate-stage4/esur-6.jpg",
+     "tab": "Очаг"
+    },
+    {
+     "title": "DWI 3 и положительное DCE",
+     "caption": "Периферическая зона · PI-RADS 4",
+     "url": "prostate-cancer.html?pelvisOrigin=male&case338=dce-upgrade&frame=4#real338",
+     "file": "prostate-stage4/hamm-5.jpg",
+     "tab": "DCE+"
+    }
+   ]
+  },
+  {
+   "id": "male-pelvis",
+   "key": "pirr",
+   "title": "Изменения после лечения",
+   "links": [
+    {
+     "title": "Подозрение на местный рецидив",
+     "detail": "PI-RR · местный рецидив",
+     "url": "prostate-recurrence.html?guide419=assessment#assessment"
+    },
+    {
+     "title": "Динамика на фоне АДТ",
+     "detail": "Простата на фоне АДТ · динамика",
+     "url": "prostate-adt.html?desk18=dynamics&guide419=dynamics#dynamics"
+    }
+   ],
+   "fields": "rr",
+   "frames": [
+    {
+     "title": "Шейка мочевого пузыря",
+     "caption": "Атлас · Аксиальная · 19",
+     "url": "male-pelvis-mri.html?series=312-contraste_&frame=19&structure=3374",
+     "file": "male-pelvis-mri-images/ax-019.jpg",
+     "tab": "Норма"
+    },
+    {
+     "title": "Ожидаемый рубец и остатки семенных пузырьков",
+     "caption": "T2 SAG",
+     "url": "prostate-recurrence.html?pelvisOrigin=male&case338=rp-scar&frame=0#real338",
+     "file": "prostate-stage5/rp-scar-1.jpg",
+     "tab": "Рубец"
+    },
+    {
+     "title": "После РПЭ · PI-RR 4",
+     "caption": "ADC",
+     "url": "prostate-recurrence.html?pelvisOrigin=male&case338=pirr-6&frame=4#real338",
+     "file": "prostate338/pirr-6-5.jpg",
+     "tab": "РПЭ · 4"
+    },
+    {
+     "title": "Постлучевые изменения без очагового усиления",
+     "caption": "После ЛТ",
+     "url": "prostate-recurrence.html?pelvisOrigin=male&case338=rt-change&frame=4#real338",
+     "file": "prostate-stage5/rt-after-1.jpg",
+     "tab": "После ЛТ"
+    },
+    {
+     "title": "После ЛТ · PI-RR 5",
+     "caption": "DCE",
+     "url": "prostate-recurrence.html?pelvisOrigin=male&case338=pirr-3&frame=5#real338",
+     "file": "prostate338/pirr-3-6.jpg",
+     "tab": "ЛТ · 5"
+    }
+   ]
+  },
+  {
+   "id": "female-pelvis",
+   "key": "myoma",
+   "title": "Узел у полости матки",
+   "links": [
+    {
+     "title": "Миометрий — отношение узла к полости и серозе",
+     "detail": "Миомы · интерактивная схема FIGO",
+     "url": "fibroids.html?guide419=myomaGuide#myomaGuide"
+    },
+    {
+     "title": "Объёмная схема миомы",
+     "detail": "Миомы · 3D FIGO",
+     "url": "fibroids-model.html"
+    },
+    {
+     "title": "При установленном раке эндометрия — глубина инвазии",
+     "detail": "Эндометрий · карта стадирования",
+     "url": "endometrial-cancer.html?guide419=ec8-assessment#ec8-assessment"
+    }
+   ],
+   "fields": [
+    "Стенка и отдел матки",
+    "Размеры, мм",
+    "Отношение к эндометрию и серозе",
+    "Доля интрамурального компонента и ножка",
+    "Сигнал, дегенерация и усиление",
+    "Тип FIGO при применимости"
+   ],
+   "frames": [
+    {
+     "title": "Миометрий",
+     "caption": "Атлас · Сагиттальная T2 · 10",
+     "url": "female-pelvis-mri.html?series=630-contraste_&frame=34&structure=3480",
+     "file": "female-pelvis-mri-images/630-contraste_-0034.jpg",
+     "tab": "Норма"
+    },
+    {
+     "title": "Типичный фиброзный узел",
+     "caption": "Косая AX T2",
+     "url": "fibroids.html?pelvisOrigin=female&caseMyoma=typical&frame=0",
+     "file": "myoma-stage7/esur3.jpg",
+     "tab": "Фиброзный"
+    },
+    {
+     "title": "Субмукозный, <50% интрамурально",
+     "caption": "AX T2 · FIGO 1",
+     "url": "fibroids.html?pelvisOrigin=female&caseMyoma=figo-1&frame=0",
+     "file": "myoma-stage7/esur4.jpg",
+     "tab": "Субмукозный"
+    },
+    {
+     "title": "Контакт с эндометрием",
+     "caption": "SAG T2 · FIGO 3",
+     "url": "fibroids.html?pelvisOrigin=female&caseMyoma=figo-3&frame=0",
+     "file": "myoma-stage7/umd-fig5.png",
+     "tab": "Контакт"
+    }
+   ]
+  },
+  {
+   "id": "female-pelvis",
+   "key": "cyst",
+   "title": "Кистозное образование придатков",
+   "links": [
+    {
+     "title": "Сопоставить морфологию со схемами",
+     "detail": "O-RADS MRI · схемы категорий",
+     "url": "orads-mri.html?guide419=schemes#schemes"
+    },
+    {
+     "title": "Проверить распространение эндометриоза",
+     "detail": "Эндометриоз · карта распространения",
+     "url": "endometriosis.html?desk18=location&guide419=location#location"
+    },
+    {
+     "title": "Перейти к оценке O-RADS MRI",
+     "detail": "O-RADS MRI · расчёт",
+     "url": "orads-mri.html?guide419=score#score"
+    }
+   ],
+   "fields": "ov",
+   "frames": [
+    {
+     "title": "Яичник",
+     "caption": "Атлас · Аксиальная T2 · 5",
+     "url": "female-pelvis-mri.html?series=629-contraste_&frame=5&structure=3410",
+     "file": "female-pelvis-mri-images/629-contraste_-0005.jpg",
+     "tab": "Норма"
+    },
+    {
+     "title": "Яркий сигнал сохраняется после жироподавления",
+     "caption": "Эндометриома · T1 FS",
+     "url": "orads-mri.html?pelvisOrigin=female&ovcase=endo&frame=2#real",
+     "file": "ovary280/endo-D.jpg",
+     "tab": "T1 FS ↑"
+    },
+    {
+     "title": "Зрелая тератома · опубликованный O-RADS MRI 2",
+     "caption": "T2 AX",
+     "url": "orads-mri.html?pelvisOrigin=female&ovcase=dermoid-confirmed&frame=0#real",
+     "file": "ovary-stage4/elged2.jpg",
+     "tab": "Тератома"
+    },
+    {
+     "title": "Муцинозные цистаденомы: многокамерность",
+     "caption": "T2 coronal",
+     "url": "orads-mri.html?pelvisOrigin=female&ovcase=mucinous&frame=0#real",
+     "file": "ovary280/mucinous-C.jpg",
+     "tab": "Цистаденома"
+    }
+   ]
+  },
+  {
+   "id": "female-pelvis",
+   "key": "param21",
+   "title": "Изменения на границе шейки и параметрия",
+   "links": [
+    {
+     "title": "Инвазия параметрия · косая T2",
+     "detail": "Шейка матки · инвазия параметрия на T2",
+     "url": "cervical-cancer.html?ucase281=cc-6&frame=1#real281"
+    },
+    {
+     "title": "Карта распространения",
+     "detail": "Шейка матки · карта стадирования",
+     "url": "cervical-cancer.html?guide419=cc9-map#cc9-map"
+    },
+    {
+     "title": "Открыть FIGO",
+     "detail": "Шейка матки · FIGO",
+     "url": "cervical-cancer.html?stageGuide=1&guide419=ccGuide#ccGuide"
+    }
+   ],
+   "fields": [
+    "Размеры и локализация опухоли",
+    "Наружный стромальный ободок",
+    "Правый параметрий",
+    "Левый параметрий",
+    "Смежные структуры"
+   ],
+   "frames": [
+    {
+     "tab": "Сагиттальная",
+     "title": "Опухоль шейки матки",
+     "caption": "T2 · сагиттальная плоскость",
+     "file": "uterine281/cc-6-a.jpg",
+     "url": "cervical-cancer.html?ucase281=cc-6&frame=0#real281"
+    },
+    {
+     "tab": "Косая",
+     "title": "Распространение в параметрий",
+     "caption": "Тот же случай · косая T2",
+     "file": "uterine281/cc-6-b.jpg",
+     "url": "cervical-cancer.html?ucase281=cc-6&frame=1#real281"
+    }
+   ]
+  },
+  {
+   "id": "abdomen",
+   "key": "Очаг в почке",
+   "title": "Очаг в почке",
+   "links": [
+    {
+     "title": "Кистозный или солидный",
+     "detail": "Почки · сравнение образований",
+     "url": "kidneys.html?guide419=comparisons#comparisons"
+    },
+    {
+     "title": "Проверить усиление",
+     "detail": "Почки · расчёт усиления на МРТ",
+     "url": "kidneys.html?guide419=roi456#roi456"
+    },
+    {
+     "title": "Кистозная масса — Bosniak",
+     "detail": "Почки · выбор категории Bosniak v2019",
+     "url": "kidneys.html?guide419=bos456#bos456"
+    },
+    {
+     "title": "Солидный узел",
+     "detail": "Почки · солидные очаги",
+     "url": "kidneys.html?guide419=solid#solid"
+    }
+   ],
+   "fields": [
+    "Сторона, сегмент и размер",
+    "Контуры и структура",
+    "Сигнал на T1 и T2",
+    "Стенка, перегородки и узлы",
+    "Усиление и субтракция",
+    "Категория Bosniak при применимости"
+   ],
+   "frames": [
+    {
+     "file": "abd-mr1.webp",
+     "tile": 18,
+     "title": "Ворота почек",
+     "caption": "T2 SPIR",
+     "tab": "Норма"
+    },
+    {
+     "file": "renal-adrenal-mri/renal-cyst.jpg",
+     "title": "Простая киста · Bosniak I",
+     "tab": "Киста"
+    },
+    {
+     "file": "renal-adrenal-mri/renal-subtraction.jpg",
+     "title": "Гиповаскулярный ПКР · усиление на субтракции",
+     "tab": "ПКР"
+    }
+   ]
+  },
+  {
+   "id": "abdomen",
+   "key": "Очаг печени",
+   "title": "Очаг печени",
+   "links": [
+    {
+     "title": "Сравнить паттерны усиления",
+     "detail": "Печень · сравнение очагов",
+     "url": "liver.html?guide419=comparisons#comparisons"
+    },
+    {
+     "title": "ФНГ или аденома",
+     "detail": "Печень · ФНГ или аденома",
+     "url": "liver.html?guide419=fnh-adenoma#fnh-adenoma"
+    },
+    {
+     "title": "ГЦР или холангиокарцинома",
+     "detail": "Печень · ГЦР или холангиокарцинома",
+     "url": "liver.html?guide419=hcc-icc#hcc-icc"
+    }
+   ],
+   "fields": [
+    "Сегмент и размер",
+    "Контуры и структура",
+    "T1, T2, DWI и ИКД",
+    "Усиление по фазам",
+    "Сосуды и протоки",
+    "Фон печени и динамика"
+   ],
+   "frames": [
+    {
+     "file": "abd-mr1.webp",
+     "tile": 9,
+     "title": "Ворота печени",
+     "caption": "T2 SPIR",
+     "tab": "Норма"
+    },
+    {
+     "file": "liver-mri/hemangioma-t2.jpg",
+     "title": "Гемангиома · T2",
+     "tab": "Гемангиома"
+    }
+   ]
+  },
+  {
+   "id": "abdomen",
+   "key": "Протоки",
+   "title": "Расширен проток",
+   "links": [
+    {
+     "title": "Жёлчные протоки — уровень изменений",
+     "detail": "МРХПГ · паттерны поражения",
+     "url": "biliary-mrcp.html?guide419=tab-local#tab-local"
+    },
+    {
+     "title": "Панкреатический проток — анатомия",
+     "detail": "Панкреатические протоки · анатомия и МРХПГ",
+     "url": "pancreas.html?guide419=anatomy#anatomy"
+    },
+    {
+     "title": "Кисты поджелудочной железы",
+     "detail": "Поджелудочная железа · кисты",
+     "url": "pancreas.html?guide419=cysts#cysts"
+    }
+   ],
+   "fields": [
+    "Проток и уровень",
+    "Диаметр, мм",
+    "Протяжённость и контуры сужения",
+    "Дефекты наполнения",
+    "Паренхима и соседние структуры"
+   ],
+   "frames": [
+    {
+     "file": "abd-mr1.webp",
+     "tile": 12,
+     "title": "Поджелудочная железа и сосуды",
+     "caption": "T2 SPIR",
+     "tab": "Норма"
+    },
+    {
+     "file": "pancreas-mri/pdac-head.jpg",
+     "title": "PDAC головки · обрыв двух протоков",
+     "tab": "Обрыв протоков"
+    }
+   ]
+  },
+  {
+   "id": "abdomen",
+   "key": "За брюшиной",
+   "title": "Забрюшинная масса",
+   "links": [
+    {
+     "title": "Уточнить орган происхождения",
+     "detail": "Забрюшинная масса · орган происхождения",
+     "url": "retroperitoneum.html?guide419=mass456#mass456"
+    },
+    {
+     "title": "Фиброз или лимфома",
+     "detail": "Фиброз или лимфома",
+     "url": "retroperitoneum.html?guide419=fibrosis-lymphoma#fibrosis-lymphoma"
+    }
+   ],
+   "fields": [
+    "Локализация и размеры",
+    "Орган происхождения",
+    "Тканевые компоненты",
+    "Усиление",
+    "Отношение к сосудам и мочеточникам"
+   ],
+   "frames": [
+    {
+     "file": "retroperitoneum-imaging/anatomy-mr.jpg",
+     "title": "МР-анатомия · хвост поджелудочной и левая почка",
+     "tab": "Норма"
+    },
+    {
+     "file": "retroperitoneum-imaging/dedifferentiated.jpg",
+     "title": "Дедифференцированная липосаркома · МРТ малого таза",
+     "tab": "Липосаркома"
+    },
+    {
+     "file": "retroperitoneum-imaging/fibrosis-mr.jpg",
+     "title": "Забрюшинный фиброз · МРТ периаортальных изменений",
+     "tab": "Фиброз"
+    }
+   ]
+  },
+  {
+   "id": "breast",
+   "key": "nme",
+   "title": "Усиление без отчётливого узла",
+   "links": [
+    {
+     "title": "Сверить с фоновым усилением",
+     "detail": "Фоновое усиление · BPE",
+     "url": "breast-bpe.html?guide419=levels#levels"
+    },
+    {
+     "title": "Сравнить clumped и clustered-ring",
+     "detail": "NME · clumped и clustered-ring",
+     "url": "breast-mri.html?guide419=texture419#texture419"
+    },
+    {
+     "title": "Оценить размах",
+     "detail": "Размах и размер очага",
+     "url": "breast-staging.html?guide419=extent#extent"
+    }
+   ],
+   "fields": "nme",
+   "frames": [
+    {
+     "file": "breast-bpe/bpe-mild.webp",
+     "title": "Слабое фоновое паренхиматозное усиление",
+     "tab": "Фон"
+    },
+    {
+     "title": "Сегментарное усиление · DCIS",
+     "caption": "Усиление в пределах сегмента",
+     "url": "breast-real.html?quickPhoto=1#segmental-dcis",
+     "file": "breast-real/segmental-dcis-post.webp",
+     "tab": "Сегмент"
+    },
+    {
+     "title": "Сгруппированное усиление · дольковый рак",
+     "caption": "После контрастирования",
+     "url": "breast-real.html?quickPhoto=1#clumped-ilc",
+     "file": "breast-real/clumped-ilc-sub.webp",
+     "tab": "Clumped"
+    },
+    {
+     "title": "Перидуктальное воспаление",
+     "caption": "После контрастирования",
+     "url": "breast-real.html?quickPhoto=1#linear-inflammation",
+     "file": "breast-real/linear-inflammation-sub.webp",
+     "tab": "Воспаление"
+    }
+   ]
+  },
+  {
+   "id": "breast",
+   "key": "mass",
+   "title": "Усиливающийся узел",
+   "links": [
+    {
+     "title": "Кривая усиления",
+     "detail": "Кинетика контрастирования",
+     "url": "breast-mri.html?guide419=tab-lexicon#tab-lexicon"
+    },
+    {
+     "title": "Размер и распространение",
+     "detail": "Размах и размер очага",
+     "url": "breast-staging.html?guide419=extent#extent"
+    },
+    {
+     "title": "Сравнить МР-примеры",
+     "detail": "Категории на снимках",
+     "url": "breast-birads.html"
+    }
+   ],
+   "fields": "mass",
+   "frames": [
+    {
+     "file": "breast-bpe/bpe-mild.webp",
+     "title": "Слабое фоновое паренхиматозное усиление",
+     "tab": "Фон"
+    },
+    {
+     "title": "Фиброаденома",
+     "caption": "Динамическая T1",
+     "url": "breast-real.html?quickPhoto=1#fibroadenoma",
+     "file": "breast-real/fibroadenoma-dce.webp",
+     "tab": "Фиброаденома"
+    },
+    {
+     "title": "Инвазивная карцинома · узел",
+     "caption": "Динамическая T1",
+     "url": "breast-real.html?quickPhoto=1#invasive-mass",
+     "file": "breast-real/invasive-mass-dce.webp",
+     "tab": "Карцинома"
+    }
+   ]
+  },
+  {
+   "id": "foot",
+   "key": "cartilage",
+   "title": "Дефект блока таранной кости",
+   "links": [
+    {
+     "title": "Измерить дефект",
+     "detail": "Блок таранной кости · размер и стабильность",
+     "url": "talar-olt.html?case274=g5#criteria274"
+    },
+    {
+     "title": "Сопоставить со стадиями Hepple",
+     "detail": "Таранная кость · Hepple I–V",
+     "url": "talar-olt.html?case274=r2a#hepple274"
+    }
+   ],
+   "fields": "foot-olt",
+   "frames": [
+    {
+     "title": "Блок таранной кости",
+     "caption": "Атлас · Корональная PD · 47",
+     "url": "foot-mri.html?series=543-contraste_dp&frame=124&structure=1344",
+     "file": "foot-mri-source/980306654f41c2f5f6d15e2910f4eaf68bb16817efdc4bcd43b0c0d3b7080fd7.jpg",
+     "flipY": false,
+     "tab": "Норма"
+    },
+    {
+     "title": "Дефект только хряща",
+     "caption": "Hepple I",
+     "url": "talar-olt.html?case274=r2a",
+     "file": "hepple276/rungprai-2.jpg",
+     "flipY": false,
+     "tab": "Хрящ"
+    },
+    {
+     "title": "Перелом под повреждённым хрящом с отёком",
+     "caption": "Hepple IIA",
+     "url": "talar-olt.html?case274=r2cd",
+     "file": "hepple276/rungprai-2.jpg",
+     "flipY": false,
+     "tab": "Перелом"
+    },
+    {
+     "title": "Отделённый фрагмент в ложе",
+     "caption": "Hepple III",
+     "url": "talar-olt.html?case274=r2e",
+     "file": "hepple276/rungprai-2.jpg",
+     "flipY": false,
+     "tab": "Фрагмент"
+    }
+   ]
+  },
+  {
+   "id": "foot",
+   "key": "cross",
+   "title": "Нарушена непрерывность волокон",
+   "links": [
+    {
+     "title": "Латеральные связки",
+     "detail": "Латеральные связки · дефект и ретракция",
+     "url": "ankle-ligaments.html?case274=lateral-complete#criteria274"
+    },
+    {
+     "title": "Дистальный синдесмоз",
+     "detail": "Синдесмоз · объём повреждения",
+     "url": "ankle-ligaments.html?case274=g7#criteria274"
+    },
+    {
+     "title": "Медиальный комплекс",
+     "detail": "Дельтовидная связка · 3D",
+     "url": "ankle-ligaments.html?case274=deltoid-normal#deltoid3d"
+    }
+   ],
+   "fields": "foot-lat",
+   "frames": [
+    {
+     "title": "Передняя таранно-малоберцовая связка",
+     "caption": "Атлас · Аксиальная PD · 20",
+     "url": "foot-mri.html?series=541-contraste_dp&frame=20&structure=9830",
+     "file": "foot-mri-source/831b431ecae1523aba9c18a998510fcc40b975c9ef166c3cb48b9edd7bc1d095.jpg",
+     "flipY": false,
+     "tab": "Норма"
+    },
+    {
+     "title": "Часть волокон сохранена",
+     "caption": "Частичный разрыв передней таранно-малоберцовой связки",
+     "url": "ankle-ligaments.html?case274=partial",
+     "file": "ankle-console/ligaments-9.jpg",
+     "flipY": false,
+     "tab": "Частичный"
+    },
+    {
+     "title": "Дефект связок у лодыжки",
+     "caption": "Разрыв латеральных связок",
+     "url": "ankle-ligaments.html?case274=lateral-complete",
+     "file": "ankle-console/ligaments-7.jpg",
+     "flipY": false,
+     "tab": "Дефект"
+    }
+   ]
+  },
+  {
+   "id": "bones",
+   "key": "",
+   "title": "Изменение сигнала костного мозга",
+   "links": [
+    {
+     "title": "Отдельный случайный очаг",
+     "detail": "Солитарный очаг · Bone-RADS",
+     "url": "bone-ssr.html"
+    },
+    {
+     "title": "Линия на фоне отёка",
+     "detail": "Стрессовые переломы · критерии",
+     "url": "stress-fractures.html?guide419=tab-signs#tab-signs"
+    },
+    {
+     "title": "Дугообразная граница в головке бедра",
+     "detail": "Остеонекроз головки · ARCO 2019",
+     "url": "osteonecrosis.html?guide419=stages275#stages275"
+    }
+   ],
+   "fields": [
+    "Кость и сегмент",
+    "Размеры и границы",
+    "Сигнал на T1 и жидкостно-чувствительных сериях",
+    "Линия перелома и отёк",
+    "Кортикальный слой и мягкие ткани"
+   ],
+   "frames": [
+    {
+     "title": "Головка бедренной кости",
+     "caption": "PD-SPIR · Сагиттальный",
+     "file": "hip-mri-source/c6399755725230d38c8935826cf8f28f06305b1a5c59fb094d5717a0953e7f98.jpg",
+     "point": [
+      44.22,
+      46.27
+     ],
+     "tab": "Норма"
+    },
+    {
+     "file": "hip275/mak-8.jpg",
+     "title": "МР-паттерн: географический сегмент и двойная линия",
+     "tab": "Некроз"
+    },
+    {
+     "file": "hip275/mak-6.jpg",
+     "title": "Шейка бедра: компрессионный стресс-перелом",
+     "tab": "Перелом"
+    }
+   ]
+  },
+  {
+   "id": "upper-limb",
+   "key": "Нерв",
+   "title": "Изменён сигнал нерва",
+   "links": [
+    {
+     "title": "Плечевое сплетение",
+     "detail": "Плечевое сплетение · анатомия",
+     "url": "brachial-plexus-mri.html"
+    },
+    {
+     "title": "Компрессия в канале",
+     "detail": "Туннельные невропатии · критерии",
+     "url": "tunnel-neuropathies.html?from=upper-limb&guide419=tab-signs#tab-signs"
+    },
+    {
+     "title": "Узел на нерве",
+     "detail": "Опухоль оболочек периферических нервов",
+     "url": "soft-tissue-tumors.html?focus255=pnst"
+    }
+   ],
+   "fields": [
+    "Сторона, нерв и уровень",
+    "Калибр, сигнал и пучки",
+    "Причина компрессии",
+    "Мышцы с отёком",
+    "Атрофия и жировая перестройка"
+   ],
+   "frames": [
+    {
+     "title": "Вход в канал Гийона у гороховидной кости",
+     "caption": "Аксиальная PD FS",
+     "file": "wrist-images/pd-ax-012.jpg",
+     "tab": "Норма"
+    },
+    {
+     "file": "wrist-comparisons/guyon-compression.webp",
+     "title": "Ганглий в канале Гийона",
+     "tab": "Ганглий"
+    }
+   ]
+  },
+  {
+   "id": "upper-limb",
+   "key": "Мягкие ткани",
+   "title": "Масса мягких тканей",
+   "links": [
+    {
+     "title": "Жировой сигнал — липома или атипичная липоматозная опухоль",
+     "detail": "Липома и атипичная липоматозная опухоль",
+     "url": "soft-tissue-tumors.html?compare256=0"
+    },
+    {
+     "title": "Связь с нервом",
+     "detail": "Опухоль оболочек периферических нервов",
+     "url": "soft-tissue-tumors.html?focus255=pnst"
+    }
+   ],
+   "fields": [
+    "Сторона, область и глубина",
+    "Размеры в трёх плоскостях",
+    "Контуры и компоненты",
+    "Подавление жира и усиление",
+    "Отношение к нервам, сосудам и кости"
+   ],
+   "frames": [
+    {
+     "title": "Вход в канал Гийона у гороховидной кости",
+     "caption": "Аксиальная PD FS",
+     "file": "wrist-images/pd-ax-012.jpg",
+     "tab": "Норма"
+    },
+    {
+     "file": "wrist-comparisons/guyon-compression.webp",
+     "title": "Ганглий в канале Гийона",
+     "tab": "Ганглий"
+    }
+   ]
+  },
+  {
+   "id": "lower-limb",
+   "key": "Мягкие ткани",
+   "title": "Узел в мягких тканях",
+   "links": [
+    {
+     "title": "Жировой сигнал — липома или атипичная липоматозная опухоль",
+     "detail": "Липома и атипичная липоматозная опухоль",
+     "url": "soft-tissue-tumors.html?compare256=0"
+    },
+    {
+     "title": "Узел по ходу нерва",
+     "detail": "Опухоль оболочек периферических нервов",
+     "url": "soft-tissue-tumors.html?focus255=pnst"
+    }
+   ],
+   "fields": [
+    "Сторона, область и глубина",
+    "Размеры в трёх плоскостях",
+    "Контуры и компоненты",
+    "Подавление жира и усиление",
+    "Отношение к нервам, сосудам и кости"
+   ],
+   "frames": [
+    {
+     "title": "Общий малоберцовый нерв",
+     "caption": "Колено",
+     "file": "lower-limb-mri-source/58ca45e50ecb4b114b1e080e82bfd500b9e7d60c4ed101d15a7fde56e448d800.jpg",
+     "point": [
+      34.34,
+      76.02
+     ],
+     "tab": "Норма"
+    },
+    {
+     "file": "knee272/cysts-fig7.jpg",
+     "title": "Ганглий у головки малоберцовой кости",
+     "tab": "Ганглий"
+    }
+   ]
+  },
+  {
+   "id": "lower-limb",
+   "key": "Нерв",
+   "title": "Отёк мышц или изменение нерва",
+   "links": [
+    {
+     "title": "Туннельная невропатия",
+     "detail": "Туннельные невропатии · критерии",
+     "url": "tunnel-neuropathies.html?from=lower-limb&guide419=tab-signs#tab-signs"
+    },
+    {
+     "title": "Проследить седалищный нерв",
+     "detail": "Седалищный нерв",
+     "url": "hip-soft.html#sci"
+    }
+   ],
+   "fields": [
+    "Сторона, нерв и уровень",
+    "Калибр, сигнал и пучки",
+    "Причина компрессии",
+    "Мышцы с отёком",
+    "Атрофия и жировая перестройка"
+   ],
+   "frames": [
+    {
+     "title": "Общий малоберцовый нерв",
+     "caption": "Колено",
+     "file": "lower-limb-mri-source/58ca45e50ecb4b114b1e080e82bfd500b9e7d60c4ed101d15a7fde56e448d800.jpg",
+     "point": [
+      34.34,
+      76.02
+     ],
+     "tab": "Норма"
+    },
+    {
+     "file": "knee272/chien-fig40.jpeg",
+     "title": "Интраневральный ганглий малоберцового нерва",
+     "tab": "Ганглий"
+    }
+   ]
+  },
+  {
+   "id": "pelvis",
+   "key": "",
+   "title": "Ход в перианальной клетчатке",
+   "links": [
+    {
+     "title": "Отношение к сфинктерам",
+     "detail": "Parks · типы I–IV",
+     "url": "perianal-mri.html?guide419=parksDiagrams#parksDiagrams"
+    },
+    {
+     "title": "Ответвления и скопления",
+     "detail": "St James · степени 1–5",
+     "url": "perianal-mri.html?guide419=jamesDiagrams#jamesDiagrams"
+    },
+    {
+     "title": "Сопоставить классификации",
+     "detail": "Garg · сопоставление со St James и Parks",
+     "url": "perianal-cases.html?guide419=stage8Classification#stage8Classification"
+    }
+   ],
+   "fields": "fist",
+   "frames": [
+    {
+     "title": "≈ Межсфинктерное пространство",
+     "caption": "Сагиттальный · область анального канала",
+     "file": "male-pelvis-mri-images/sag-001.jpg",
+     "point": [
+      48.86,
+      66.36
+     ],
+     "tab": "Норма"
+    },
+    {
+     "file": "perianal-cases/aly-1.jpg",
+     "title": "Межсфинктерный ход",
+     "tab": "Ход"
+    },
+    {
+     "file": "perianal-cases/aly-2.jpg",
+     "title": "Межсфинктерная полость",
+     "tab": "Полость"
+    }
+   ]
+  },
+  {
+   "id": "pelvis",
+   "key": "",
+   "title": "Ткань за мышечным слоем прямой кишки",
+   "links": [
+    {
+     "title": "Глубина инвазии",
+     "detail": "Прямая кишка · экстрамуральная глубина",
+     "url": "rectal-cancer.html?tab252=staging&guide419=localStage#localStage"
+    },
+    {
+     "title": "Изменения по ходу вен",
+     "detail": "Прямая кишка · EMVI · МР-пример",
+     "url": "rectal-cancer.html?tab252=cases&case252=emvi"
+    },
+    {
+     "title": "Расстояние до MRF",
+     "detail": "Прямая кишка · MRF · МР-пример",
+     "url": "rectal-cancer.html?tab252=cases&case252=mrf"
+    },
+    {
+     "title": "После лечения — рестадирование",
+     "detail": "Прямая кишка · рестадирование",
+     "url": "rectal-post-treatment.html?scenario=neoadjuvant&guide419=classifications#classifications"
+    }
+   ],
+   "fields": "rect",
+   "frames": [
+    {
+     "title": "Прямая кишка",
+     "caption": "Сагиттальный",
+     "file": "male-pelvis-mri-images/sag-007.jpg",
+     "point": [
+      62.56,
+      36.96
+     ],
+     "tab": "Норма"
+    },
+    {
+     "file": "rectal-cases/anatomy-01.jpg",
+     "title": "T3 · экстрамуральный компонент",
+     "tab": "T3"
+    },
+    {
+     "file": "rectal-cases/staging-13.png",
+     "title": "Мезоректальная фасция",
+     "tab": "MRF"
+    }
+   ]
+  }
+ ],
+ "render": [
+  {
+   "url": "neck-nodes.html?neckFeature252=cystic",
+   "images": [],
+   "svg": 0,
+   "canvas": 0
+  },
+  {
+   "url": "salivary-glands.html?guide419=neck-features#neck-features",
+   "images": [],
+   "svg": 0,
+   "canvas": 0
+  },
+  {
+   "url": "soft-tissue-tumors.html?compare256=0",
+   "images": [],
+   "svg": 0,
+   "canvas": 0
+  },
+  {
+   "url": "breast-mri.html?guide419=texture419#texture419",
+   "images": [
+    [
+     "breast-evidence/pmc4841862-2.jpg",
+     "Clumped · субтракция B",
+     784
+    ],
+    [
+     "breast-evidence/pmc4841862-3.jpg",
+     "Clustered-ring · срезы B и C",
+     784
+    ],
+    [
+     "breast-evidence/pmc10959584-2.jpg",
+     "Кольца · увеличение на вставке",
+     549
+    ],
+    [
+     "breast-evidence/pmc10959584-3.jpg",
+     "Глыбки · две плоскости",
+     750
+    ],
+    [
+     "breast-evidence/pmc10959584-1.jpg",
+     "Фокальное NME",
+     730
+    ],
+    [
+     "breast-real/clumped-ilc-sub.webp",
+     "Clumped · субтракция",
+     804
+    ],
+    [
+     "breast-real/segmental-dcis-post.webp",
+     "Смешанный рисунок · DCIS",
+     1136
+    ],
+    [
+     "breast-real/linear-idc-sub.webp",
+     "Линейная зона · субтракция",
+     718
+    ],
+    [
+     "breast-real/clumped-ilc-dwi.png",
+     "Дольковый рак · DWI",
+     887
+    ],
+    [
+     "breast-real/clumped-ilc-adc.png",
+     "Дольковый рак · ИКД",
+     778
+    ]
+   ],
+   "svg": 4,
+   "canvas": 0
+  },
+  {
+   "url": "hip-findings.html",
+   "images": [
+    [
+     "hip275/mak-8.jpg",
+     "T1 и STIR · граница сегмента",
+     681
+    ],
+    [
+     "hip275/mak-8.jpg",
+     "T1 и STIR · граница сегмента",
+     681
+    ],
+    [
+     "hip275/mak-7.jpg",
+     "Слева у пациента · линия под хрящом",
+     682
+    ]
+   ],
+   "svg": 1,
+   "canvas": 0
+  },
+  {
+   "url": "spine-guide.html",
+   "images": [
+    [
+     "spine6/27.jpg",
+     "Зоны позвоночного канала",
+     707
+    ]
+   ],
+   "svg": 1,
+   "canvas": 1
+  },
+  {
+   "url": "biliary-mrcp.html?guide419=tab-local#tab-local",
+   "images": [
+    [
+     "abdomen229/bc-map.svg",
+     "Анатомия протоков",
+     420
+    ]
+   ],
+   "svg": 1,
+   "canvas": 0
+  },
+  {
+   "url": "knee-nerves.html?nerve=0",
+   "images": [
+    [
+     "knee-mri-source/08c497a65dc1f16770bef88132c8ed58da0025488381445517f2d3c6d9a4bb81.jpg",
+     "Общий малоберцовый нерв, Головка малоберцовой кости, Передняя большеберцовая мышца, Длинна",
+     467
+    ],
+    [
+     "knee272/chien-fig40.jpeg",
+     "Стрелки — кистозное расширение по ходу нерва.",
+     473
+    ],
+    [
+     "knee-mri-source/08c497a65dc1f16770bef88132c8ed58da0025488381445517f2d3c6d9a4bb81.jpg",
+     "Аксиальная PD с подавлением жира, кадр 42",
+     467
+    ],
+    [
+     "knee272/chien-fig40.jpeg",
+     "Внутриневральный ганглий общего малоберцового нерва · аксиальная",
+     473
+    ],
+    [
+     "knee272/chien-fig40.jpeg",
+     "Интраневральный ганглий малоберцового нерва",
+     473
+    ],
+    [
+     "knee272/cysts-fig7.jpg",
+     "Ганглий у головки малоберцовой кости",
+     955
+    ],
+    [
+     "knee272/cysts-fig7.jpg",
+     "Ганглий у головки малоберцовой кости",
+     955
+    ],
+    [
+     "knee272/cysts-fig7.jpg",
+     "Ганглий у головки малоберцовой кости",
+     955
+    ],
+    [
+     "knee272/cysts-fig7.jpg",
+     "Ганглий у головки малоберцовой кости",
+     955
+    ],
+    [
+     "knee272/cysts-fig7.jpg",
+     "Ганглий у головки малоберцовой кости",
+     955
+    ]
+   ],
+   "svg": 2,
+   "canvas": 0
+  },
+  {
+   "url": "elbow-nerves.html?guide419=topic271-pin#topic271-pin",
+   "images": [],
+   "svg": 0,
+   "canvas": 0
+  },
+  {
+   "url": "wrist-clinical.html#kienbock",
+   "images": [],
+   "svg": 2,
+   "canvas": 0
+  },
+  {
+   "url": "brain-oncology247.html?openDwi21=1",
+   "images": [
+    [
+     "nav327/svd-arora-fig1.jpg",
+     "C · DWI · аксиально",
+     2892
+    ],
+    [
+     "nav327/svd-arora-fig1.jpg",
+     "D · ADC (ИКД) · аксиально",
+     2892
+    ],
+    [
+     "nav327/svd-arora-fig1.jpg",
+     "B · FLAIR · аксиально",
+     2892
+    ],
+    [
+     "infect287/abscess-dwi.png",
+     "AX DWI",
+     376
+    ],
+    [
+     "infect287/abscess-adc.png",
+     "AX ADC",
+     373
+    ],
+    [
+     "neuro353/mets-nsclc-b-dwi.webp",
+     "Рис. 5b · DWI · аксиально",
+     321
+    ],
+    [
+     "neuro353/mets-nsclc-b-adc.webp",
+     "Рис. 5b · ADC · аксиально",
+     327
+    ],
+    [
+     "neuro353/mets-nsclc-b-t1c.webp",
+     "Рис. 5b · T1+C · аксиально",
+     327
+    ],
+    [
+     "neuro353/mets-nsclc-c-dwi.webp",
+     "Рис. 5c · DWI · аксиально",
+     327
+    ],
+    [
+     "neuro353/mets-nsclc-c-adc.webp",
+     "Рис. 5c · ADC · аксиально",
+     326
+    ],
+    [
+     "neuro353/mets-nsclc-c-t1c.webp",
+     "Рис. 5c · T1+C · аксиально",
+     326
+    ],
+    [
+     "infect287/lymphoma-dwi.png",
+     "AX DWI",
+     267
+    ],
+    [
+     "infect287/lymphoma-adc.png",
+     "AX ADC",
+     267
+    ],
+    [
+     "neuro289/ischemia-2.png",
+     "C · DWI · аксиально",
+     200
+    ],
+    [
+     "neuro289/ischemia-3.png",
+     "D · ADC · аксиально",
+     200
+    ],
+    [
+     "nav327/thalamic-infarct-alsayed-fig3.jpg",
+     "DWI · аксиально",
+     2892
+    ],
+    [
+     "nav327/thalamic-infarct-alsayed-fig3.jpg",
+     "ADC (ИКД) · аксиально",
+     2892
+    ],
+    [
+     "nav327/subacute-infarct-cai-fig1.jpg",
+     "B · DWI · аксиально",
+     2892
+    ],
+    [
+     "nav327/subacute-infarct-cai-fig1.jpg",
+     "A · ADC (ИКД) · аксиально",
+     2892
+    ],
+    [
+     "infect287/tdl-dwi.png",
+     "AX DWI",
+     333
+    ],
+    [
+     "infect287/tdl-adc.png",
+     "AX ADC",
+     333
+    ],
+    [
+     "infect287/tdl-gd.png",
+     "AX T1 после Gd",
+     333
+    ],
+    [
+     "infect287/toxo-dwi.png",
+     "AX DWI",
+     503
+    ],
+    [
+     "infect287/toxo-adc.png",
+     "AX ADC",
+     502
+    ],
+    [
+     "infect287/toxo-gd.png",
+     "AX T1 после Gd",
+     503
+    ],
+    [
+     "infect287/tb-dwi.png",
+     "AX DWI",
+     310
+    ],
+    [
+     "infect287/tb-adc.png",
+     "AX ADC",
+     310
+    ],
+    [
+     "infect287/tb-gd.png",
+     "AX T1 после Gd",
+     304
+    ],
+    [
+     "neuro-expansion/mvnt-complete-diff-1.jpg",
+     "DWI · аксиально",
+     359
+    ],
+    [
+     "neuro-expansion/mvnt-complete-diff-0.jpg",
+     "ADC · аксиально",
+     359
+    ],
+    [
+     "neuro-expansion/mvnt-complete-flair-0.jpg",
+     "FLAIR · аксиально",
+     298
+    ],
+    [
+     "neuro289/early-2.png",
+     "AX DWI b1000",
+     132
+    ],
+    [
+     "neuro289/early-3.png",
+     "AX ADC",
+     133
+    ],
+    [
+     "nav327/sellar-meningioma-dwi.png",
+     "B · DWI · аксиально",
+     337
+    ],
+    [
+     "nav327/sellar-meningioma-adc.png",
+     "C · ADC (ИКД) · аксиально",
+     337
+    ],
+    [
+     "nav327/sellar-meningioma-t2.png",
+     "A · T2 · аксиально",
+     337
+    ],
+    [
+     "nav327/pitnet-khaladkar-fig1.jpg",
+     "C · DWI · аксиально",
+     2892
+    ],
+    [
+     "nav327/pitnet-khaladkar-fig1.jpg",
+     "D · ADC (ИКД) · аксиально",
+     2892
+    ],
+    [
+     "nav327/pitnet-khaladkar-fig1.jpg",
+     "B · T2 · коронально",
+     2892
+    ],
+    [
+     "nav327/gbm-henriksen-fig10.jpg",
+     "A · DWI b1000 · аксиально",
+     3071
+    ],
+    [
+     "nav327/gbm-henriksen-fig10.jpg",
+     "B · ADC (ИКД) · аксиально",
+     3071
+    ],
+    [
+     "nav327/epidermoid-fig2.jpg",
+     "A · DWI · аксиально",
+     2892
+    ],
+    [
+     "nav327/epidermoid-fig2.jpg",
+     "C · ADC · аксиально",
+     2892
+    ],
+    [
+     "neuro302/cn-4.jpg",
+     "A · DWI — диффузионно-взвешенное изображение",
+     250
+    ],
+    [
+     "neuro302/cn-5.jpg",
+     "B · ADC — измеряемый коэффициент диффузии",
+     250
+    ],
+    [
+     "neuro302/cn-2.jpg",
+     "A · аксиальная T2",
+     375
+    ],
+    [
+     "neuro306-panels/pediatric-001a-2.jpg",
+     "C · DWI",
+     1632
+    ],
+    [
+     "neuro306-panels/pediatric-001a-3.jpg",
+     "D · ADC",
+     1615
+    ]
+   ],
+   "svg": 0,
+   "canvas": 0
+  },
+  {
+   "url": "dural-av-fistula.html?branch=spine",
+   "images": [
+    [
+     "davf/spine-a.webp",
+     "МРТ · T2 · сагиттально · панель A",
+     383
+    ]
+   ],
+   "svg": 1,
+   "canvas": 0
+  },
+  {
+   "url": "rectal-cancer.html?tab252=staging&guide419=localStage#localStage",
+   "images": [],
+   "svg": 1,
+   "canvas": 0
+  },
+  {
+   "url": "cervical-cancer.html?ucase281=cc-6&frame=1#real281",
+   "images": [
+    [
+     "uterine281/cc-6-b.jpg",
+     "b · T2 oblique axial · Двустороннее узловое распространение за контур шейки в параметрий.",
+     755
+    ],
+    [
+     "female-pelvis-mri-images/629-contraste_-0008.jpg",
+     "Норма AX · T2 AX · Шейка и соседние структуры на исходном анатомическом срезе",
+     511
+    ],
+    [
+     "uterine-cancer/confined.svg",
+     "Размер и локализация",
+     420
+    ]
+   ],
+   "svg": 2,
+   "canvas": 0
+  },
+  {
+   "url": "prostate-cancer.html?guide419=assessment#assessment",
+   "images": [
+    [
+     "prostate338/scott-PZ-1-1.jpg",
+     "DWI high-b · PZ · пример 1",
+     275
+    ],
+    [
+     "case-schemes341/prostate-pz-1.svg",
+     "Схема зон простаты на уровне средней трети · периферическая зона (PZ). Срез и уровень учеб",
+     200
+    ]
+   ],
+   "svg": 6,
+   "canvas": 0
+  },
+  {
+   "url": "orbit-navigator.html?compartment=mass&pattern=cone",
+   "images": [],
+   "svg": 2,
+   "canvas": 0
+  },
+  {
+   "url": "vestibular.html?guide419=real300#real300",
+   "images": [
+    [
+     "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20",
+     "",
+     150
+    ],
+    [
+     "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20",
+     "",
+     150
+    ],
+    [
+     "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20",
+     "",
+     150
+    ],
+    [
+     "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20",
+     "",
+     150
+    ],
+    [
+     "brain-nav-external/vs-a.jpg",
+     "T1 после контраста · аксиально",
+     180
+    ],
+    [
+     "neuro300/koos-0.jpg",
+     "Реальные МРТ · Koos I–IV · Koos I · T1 после контраста",
+     590
+    ],
+    [
+     "neuro300/koos-1.jpg",
+     "Реальные МРТ · Koos I–IV · Koos II · T1 после контраста",
+     579
+    ],
+    [
+     "neuro300/koos-2.jpg",
+     "Реальные МРТ · Koos I–IV · Koos III · T1 после контраста",
+     590
+    ],
+    [
+     "neuro300/koos-3.jpg",
+     "Реальные МРТ · Koos I–IV · Koos IV · T1 после контраста",
+     579
+    ]
+   ],
+   "svg": 5,
+   "canvas": 0
+  },
+  {
+   "url": "talar-olt.html?case274=r2a#hepple274",
+   "images": [
+    [
+     "hepple276/rungprai-2.jpg",
+     "A · Хрящевое повреждение",
+     600
+    ],
+    [
+     "hindfoot228/olt-i.svg",
+     "I · только хрящ",
+     420
+    ],
+    [
+     "hindfoot228/olt-i.svg",
+     "I · только хрящ",
+     420
+    ]
+   ],
+   "svg": 0,
+   "canvas": 0
+  },
+  {
+   "url": "bone-ssr.html",
+   "images": [
+    [
+     "marrow-mimics/chang-11.jpg",
+     "Жир на МРТ · Т1 · жир",
+     1500
+    ],
+    [
+     null,
+     "Все панели публикации",
+     0
+    ]
+   ],
+   "svg": 1,
+   "canvas": 0
+  },
+  {
+   "url": "knee-navigator.html#case=meniscus-posterior-root-three-planes",
+   "images": [
+    [
+     "meniscus335/fig20-a.jpg",
+     "Задний корень · три плоскости",
+     648
+    ],
+    [
+     "meniscus/root.svg",
+     "Схема мениска",
+     420
+    ]
+   ],
+   "svg": 0,
+   "canvas": 0
+  },
+  {
+   "url": "shoulder-navigator.html?sign=infra",
+   "images": [
+    [
+     "shoulder-stage11/notch-cyst-t2.jpg",
+     "Косая сагиттальная T2 FS · киста и денервационный отёк подостной",
+     503
+    ],
+    [
+     "labrum267/slap-fig8-a.jpg",
+     "A · Корональная intermediate-weighted · обычная МРТ",
+     0
+    ]
+   ],
+   "svg": 0,
+   "canvas": 0
+  }
+ ],
+ "exclude": "^(search252|guide-data419|regional-guide|console-media|anatomy-regions|quick-access|menu-navigation)",
+ "sources": [
+  [
+   "PI-RADS · ACR",
+   "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/PI-RADS"
+  ],
+  [
+   "BI-RADS · ACR",
+   "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/BI-RADS"
+  ],
+  [
+   "Опухоли мягких тканей · ESSR",
+   "https://pubmed.ncbi.nlm.nih.gov/38062268/"
+  ],
+  [
+   "Рестадирование РПК · ESGAR",
+   "https://pubmed.ncbi.nlm.nih.gov/41609771/"
+  ]
+ ]
+}
