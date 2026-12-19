@@ -9,7 +9,7 @@ import {pelvicHome} from './pelvis-quick.js';
 import {wristHome} from './wrist-quick.js';
 import {shoulderHome} from './shoulder-quick.js';
 import {kneeHome} from './knee-quick.js';
-import {regionalSearch} from './region-console.js';
+import {regionalSearch,elbowFindings} from './region-console.js';
 import {work} from './bones-work.js';
 import {boneMenu,boneIcons} from './bones-menu.js';
 import {orbitsGroups,orbitsIcons,orbitsSectionIcons} from './orbits-region-menu.js';
@@ -405,7 +405,7 @@ function renderGroupedMenu() {
   if(area==='foot'&&!term){search.placeholder='Диагноз или признак…';ankleMenu(host,brainRow)}
   if(area==='knee'&&!term){search.placeholder='Корень, ПКС, отёк, SIFK…';kneeHome(host)}
 }
-const compactRegions18=['brain','orbits','shoulder','wrist','foot','knee','breast','female-pelvis','male-pelvis'];
+const compactRegions18=['elbow','brain','orbits','shoulder','wrist','foot','knee','breast','female-pelvis','male-pelvis'];
 if(compactRegions18.includes(area)){
  const header=document.querySelector('.menuHeader'),brand=header?.querySelector('.appBrand');
  const heading=document.getElementById('heading');
@@ -492,14 +492,7 @@ const regionalRoutes={
   ["Височная кость","region.html?area=temporal-bone","middle-ear-cholesteatoma.html","temporal-bone.html","facial-nerve-temporal.html","endolymphatic-sac-tumor.html"],
   ["Норма","face-neck-mri.html","temporal-bone-ct.html"]
  ],
- 'elbow':[
-  ["Бицепс","biceps-elbow.html?from=elbow"],
-  ["Нерв","elbow-nerves.html"],
-  ["Синовит","elbow-arthritis.html"],
-  ["Очаг в кости","bone-lesions.html?from=elbow","bone-marrow.html?from=elbow"],
-  ["МР-примеры","elbow-clinical.html"],
-  ["Норма","elbow-mri.html"]
- ],
+ 'elbow':[],
  'hip':[
   ["Суставная губа","hip-impingement.html"],
   ["Головка бедра","osteonecrosis.html","hip-stress.html","bone-marrow.html?from=hip"],
@@ -578,6 +571,7 @@ const tileLabels={
  'Нерв':'Нерв и мышцы','Мягкие ткани':'Узел в мягких тканях'
 };
 function regionalFindings(region){
+ if(region.id==='elbow')return elbowFindings;
  const joints={'upper-limb':['shoulder','elbow','wrist'],'lower-limb':['hip','knee','foot']}[region.id];
  const items=new Map(region.items.map(item=>[item.url,item]));
  const colors=['#8de1cc','#92befa','#f7cb92','#e9acd6','#9edcdb','#f5b69d'];
@@ -588,12 +582,6 @@ function regionalFindings(region){
    return label?{...item,title:label,detail:item.title}:item;
   })
  })).filter(g=>g.links.length);
- if(region.id==='elbow'){
-  for(const [key,title,hash] of [['outside','Снаружи','lateral'],['inside','Изнутри','medial'],['injury','После травмы','trauma']]){
-   const i=shortcuts.length;
-   shortcuts.push({key,title,icon:[colors[i%6],quickPaths[i]],links:[{title,url:'elbow-clinical.html#elbow-'+hash}]});
-  }
- }
  if(joints){
   const links=joints.map(id=>regions.find(r=>r.id===id)).filter(Boolean)
    .map(r=>({title:r.name,url:'region.html?area='+r.id}));
@@ -791,6 +779,7 @@ function decorate19(){
 function render(){
  renderArea();
  if(!search.value.trim()&&regionalRoutes[area]){
+  if(area==='elbow')search.placeholder='Бицепс, вывих, онемение, хрящ…';
   mountQuickAccess(host,{area,groups:regionalFindings(r)});
  }
  consoleLinks(host,r,search.value.trim());
