@@ -1,12 +1,13 @@
-import {searchEntries} from './search252-data.js';
+import {catalog} from './search252-catalog.js';
 import {regions} from "./anatomy-regions.js";
 import {searchAreas,prepare, search, normalize, queryPrompt, routesForQuery, directCases, isBonePage} from './search252-core.js';
 import {getItems, resumeURL, favoriteButton, clearRecent, storageAvailable} from './personal252.js';
 
 const regionNames = new Map(regions.map(r=>[r.id,r.name]));
 const regionScopes = id => searchAreas(regionNames.get(id));
-const entries = prepare(searchEntries);
-const byId = new Map(entries.map(entry => [entry.id, entry]));
+// Titles, aliases, recent items and exact console routes work without loading the texts.
+let entries = prepare(catalog);
+let byId = new Map(entries.map(entry => [entry.id, entry]));
 const byElementId = id => document.getElementById(id);
 const input = byElementId('areaSearch');
 const root = byElementId('searchResults252');
@@ -76,8 +77,37 @@ function searchCard(entry, query) {
   return card;
 }
 
+let full=false, loading=null, failed=false;
+export function loadFullSearch(){
+  if(loading)return loading;
+  failed=false;
+  loading=import('./search252-data.js').then(async ({searchEntries})=>{
+    const next=[];
+    let start=performance.now();
+    for(let i=0;i<searchEntries.length;i+=48){
+      next.push(...prepare(searchEntries.slice(i,i+48)));
+      if(performance.now()-start>10){
+        await new Promise(resolve=>setTimeout(resolve,0));
+        start=performance.now();
+      }
+    }
+    entries=next;
+    byId=new Map(next.map(row=>[row.id,row]));
+    full=true;
+    // Reread live filters. A user can clear the field or switch region during indexing.
+    if(input.value.trim())render();
+  }).catch(error=>{
+    console.error('Full search unavailable',error);
+    failed=true;
+    loading=null;
+    if(input.value.trim())render();
+  });
+  return loading;
+}
+input.addEventListener('focus',loadFullSearch);
 function render() {
   const query = input.value.trim();
+  if(query&&!full&&!failed)loadFullSearch();
   const personal = view === 'all' ? null : getItems(view).map(entry => byId.get(entry.id)).filter(Boolean);
   let found = query ? search(personal || entries, query, kind.value, area.value) : personal || [];
   if(query&&!personal&&kind.value==='all'){
@@ -116,6 +146,8 @@ function render() {
   clearHistory.hidden = view !== 'recent';
   filters.hidden = !query;
   status.textContent = (query ? 'Найдено: ' : view === 'favorites' ? 'Избранное: ' : 'Недавно открытые: ') + found.length;
+  if(query&&!full)status.textContent+=failed?' · доступны только названия и синонимы':' · ищу в текстах…';
+  root.setAttribute('aria-busy',String(!!query&&!full&&!failed));
   list.replaceChildren(...found.slice(0, limit).map(entry => searchCard(entry, query)));
   if(prompt){
     const label=document.createElement('h3');
@@ -123,7 +155,7 @@ function render() {
     label.style.cssText='font-size:15px;color:#94e6d8;margin:6px 0';
     list.prepend(label);
   }
-  if (showResults && !found.length) {
+  if (showResults && !found.length && (!query||full||failed)) {
     const empty = document.createElement('p');
     empty.className = 'searchEmpty252';
     empty.textContent = query ? 'Совпадений нет. Попробуйте другое название, сокращение или снимите фильтр.'

@@ -53,8 +53,9 @@ const synonymPattern = new RegExp(
 );
 const romanCategories = {i: '1', ii: '2', iii: '3', iv: '4', '2f': 'iif'};
 
-function searchText(value) {
-  return normalize(value)
+function searchText(value) { return canonicalize(normalize(value)); }
+function canonicalize(normalized) {
+  return normalized
     .replace(/(^| )((?:pi|bi|vi|li|o|bone|пи|би|ви|ли|о|бон) ?(?:rads|радс)|pi ?rr|пи ?рр|figo|фиго)([0-9])/g,'$1$2 $3')
     .replace(synonymPattern, (_, boundary, term) => boundary + canonicalByTerm.get(term))
     .replace(/\b(bosniak|zabramski) (iii|ii|iv|i|2f)\b/g, (_, name, category) =>
@@ -136,7 +137,7 @@ export function prepare(entries) {
   return entries.map(entry => {
     const area = isBonePage(entry.url) ? bonesArea : entry.area || legacyAreas.get(entry.url?.split(/[?#]/)[0]) || '';
     const original=normalize([entry.title, area, entry.text, ...(entry.aliases ?? [])].join(' '));
-    const canonical=searchText(original);
+    const canonical=canonicalize(original);
     return {
       ...entry, area,
       nTitle: searchText(entry.title),
@@ -155,11 +156,18 @@ const resultKinds = {
   anatomy: ['Анатомический атлас', 'Модель', 'Область', '3D-модель'],
 };
 
+// Avoid allocating a padded copy of the complete clinical text for every term.
+function whole(text, term) {
+  for(let i=text.indexOf(term);i!==-1;i=text.indexOf(term,i+1)){
+    const end=i+term.length;
+    if((!i||text[i-1]===' ')&&(end===text.length||text[end]===' '))return true;
+  }
+  return false;
+}
 const wordScore = (entry, term) => {
-  const match = ' ' + term + ' ';
   if (entry.nTitle === term) return 100;
-  if ((' ' + entry.nTitle + ' ').includes(match)) return 40;
-  if ((' ' + entry.nText + ' ').includes(match)) return 8;
+  if (whole(entry.nTitle,term)) return 40;
+  if (whole(entry.nText,term)) return 8;
   if (/[а-я]/.test(term) && entry.nTitle.includes(term)) return 4;
   if (term.length >= 6 && /^[а-я]+$/.test(term) && entry.nText.includes(term.slice(0, -2))) return 1;
   return 0;
@@ -173,12 +181,16 @@ export function search(entries, query, kind = 'all', area = '') {
     if (kind !== 'all' && !resultKinds[kind]?.includes(entry.kind)) return [];
     if (area && !entry.scopes.includes(area)) return [];
     const exactAlias = entry.nAliases.includes(normalized);
-    const matches = terms.map(term => wordScore(entry, term));
-    if (!exactAlias && matches.includes(0)) return [];
+    let points=0;
+    for(const term of terms){
+      const match=wordScore(entry,term);
+      if(!match&&!exactAlias)return [];
+      points+=match;
+    }
     // In these reviewed modules the curated alias leads to the comparison or
     // classification. Keep older single examples in the same results below it.
     const aliasWeight=/^(wrist-clinical|wrist-interosseous|perianal-mri)\.html[?#]/.test(entry.url)?600:400;
-    const score = matches.reduce((total, match) => total + match, 0)
+    const score = points
       + (entry.nTitle === normalized ? 500 : 0) + (exactAlias ? aliasWeight : 0) + (entry.kind === 'Паттерн' ? 2 : 0);
     return [{...entry, score}];
   }).sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, 'ru'));

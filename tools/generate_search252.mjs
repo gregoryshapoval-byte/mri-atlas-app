@@ -41,9 +41,15 @@ const combine = (originalRows, newRows) => routes.prependAdditions ? [...newRows
 const list=combine(published,additions);
 const combinedCatalog=combine(catalogRows,additions.map(({text,...entry}) => entry));
 const ids=new Set();for(const e of list){if(ids.has(e.id))throw Error('Duplicate search id '+e.id);ids.add(e.id);const file=e.url.split(/[?#]/)[0];if(!fs.existsSync(path.join(root,file)))throw Error('Missing route '+e.url);}
-const changed=routes.existing.length || routes.additions.length;
-const data=changed ? 'export const searchEntries='+JSON.stringify(list,null,2)+';\n' : original;
-const catalog=changed ? 'export const catalog='+JSON.stringify(combinedCatalog,null,2)+';\n' : publishedCatalog;
+// Keep one copy of each route. Validate the join before writing either module.
+const metadata=list.map(({text,...row})=>row);
+const {isDeepStrictEqual}=await import('node:util');
+if(!isDeepStrictEqual(metadata,combinedCatalog)||list.some(row=>typeof row.text!=='string'))
+ throw Error('Search and catalogue metadata diverged');
+const compact=combinedCatalog.map(({id,...row})=>id===row.url?row:{id,...row});
+const catalog='export const catalog='+JSON.stringify(compact)+'.map(row=>{row.id??=row.url;return row});\n';
+const data="import {catalog} from './search252-catalog.js';\nexport const searchEntries="+
+ JSON.stringify(list.map(row=>row.text))+".map((text,i)=>({...catalog[i],text}));\n";
 for(const [name,text] of [['search252-data.js',data],['search252-catalog.js',catalog]]){
  const file=path.join(root,name);
  if(process.argv.includes('--check')){if(fs.readFileSync(file,'utf8')!==text)throw Error('Stale search index '+name);}

@@ -46,6 +46,7 @@ with sync_playwright() as pw:
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
  p.goto(base+'index.html')
+ p.evaluate("async()=>await (await import('./search252.js')).loadFullSearch()")
  results=p.evaluate("""qs=>{
  const run=(i,q,sel)=>{i.value=q;i.dispatchEvent(new Event('input',{bubbles:true}));return [...document.querySelectorAll(sel)].slice(0,5).map(a=>a.getAttribute('href'))};
  const home=q=>run(document.querySelector('#areaSearch'),q,'#searchList252 a');

@@ -11,6 +11,7 @@ with sync_playwright() as pw:
  errors=[]
  p.on('pageerror',lambda e: errors.append(str(e)))
  p.goto(base+'index.html')
+ p.evaluate("async()=>await (await import('./search252.js')).loadFullSearch()")
  groups=p.evaluate("""async()=>{
   const {regions}=await import('./anatomy-regions.js');
   const {regionalGuide}=await import('./regional-guide.js');

@@ -8,6 +8,10 @@ def prepare(base=None):
     baseline = manifest(apk)['assets']
     actual_overrides = {p.relative_to(OVERRIDES).as_posix() for p in OVERRIDES.rglob('*') if p.is_file()}
     registered = set(CONFIG['overrides']) | set(CONFIG.get('additions', []))
+    misplaced = set(CONFIG['overrides']) - set(baseline)
+    overlap = set(CONFIG['overrides']) & set(CONFIG.get('additions', []))
+    if misplaced or overlap:
+        raise ValueError(f'New files must be listed only in additions: {sorted(misplaced | overlap)}')
     if actual_overrides != registered: raise ValueError('Override files must be explicitly registered')
     ASSETS.parent.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix='runtime-staging-', dir=ASSETS.parent))
