@@ -47,7 +47,7 @@ export const posteriorCases = {
     },
     report: 'Скопление жидкости в подкожной сумке локтевого отростка размером ___ мм. Стенка ___, содержимое ___, прилежащая клетчатка ___. Дистальное сухожилие трёхглавой мышцы ___.',
     visibility: 'Сопоставьте аксиальные и сагиттальные жидкостно-чувствительные срезы. Подкожная сумка лежит поверхностнее сухожилия. Задний суставной заворот расположен глубже, в области ямки локтевого отростка.',
-    links: [[patternUrl('biceps-bursa'), 'Сравнить с двуглаволучевым бурситом →']],
+    links: [[patternUrl('triceps-partial'), 'Проверить прикрепление трицепса →']],
   },
 };
 
@@ -123,7 +123,7 @@ export const anteriorCases = {
     },
     report: 'Растяжение двуглаволучевой сумки жидкостью до ___ мм. Стенка и содержимое ___. Сухожилие двуглавой мышцы у бугристости лучевой кости ___.',
     visibility: 'Ищите жидкость спереди вокруг дистального сухожилия у бугристости лучевой кости. Волокна оцените отдельно в двух плоскостях. При выраженном растяжении сумки проверьте прилежащий лучевой нерв и его глубокую ветвь.',
-    links: [[patternUrl('olecranon'), 'Сравнить с локтевым бурситом →'], [elbowGallery + '#biceps-case-6', 'Открыть примеры разрывов бицепса →']],
+    links: [[elbowGallery + '#biceps-case-6', 'Открыть примеры разрывов бицепса →']],
   },
 };
 
@@ -221,37 +221,53 @@ export function tendonNotes(host,id,item,landmarkURL){
 
 const bundleExamples={"bundle7":{"title":"Изолированный разрыв дистального пучка короткой головки","frames":[["biceps-mri/7-1.jpg","МРТ · сагиттальный срез","Сагиттальная и аксиальная МРТ: изолированный разрыв с выраженной ретракцией."],["biceps-mri/7-2.jpg","МРТ · аксиальный срез","Сагиттальная и аксиальная МРТ: изолированный разрыв с выраженной ретракцией."]],"source":{"label":"Boyle & MacLean, 2023 · рис. 2","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10698130/figure/f2-cise-2023-00458/","license":"https://creativecommons.org/licenses/by-nc/4.0/","licenseLabel":"CC BY-NC 4.0"},"href":"biceps-elbow.html?from=elbow#biceps-case-7"},"bundle8":{"title":"Полный разрыв длинной + частичный короткой","frames":[["biceps-mri/8-1.jpg","МРТ · сагиттальный срез","Комбинированное поражение двух пучков дистального сухожилия."],["biceps-mri/8-2.jpg","МРТ · аксиальный срез","Комбинированное поражение двух пучков дистального сухожилия."]],"source":{"label":"Boyle & MacLean, 2023 · рис. 3","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10698130/figure/f3-cise-2023-00458/","license":"https://creativecommons.org/licenses/by-nc/4.0/","licenseLabel":"CC BY-NC 4.0"},"href":"biceps-elbow.html?from=elbow#biceps-case-8"},"bundle9":{"title":"Частичное отслоение у бугристости лучевой кости","frames":[["biceps-mri/9-1.jpg","МРТ · сагиттальный срез","Частичное отслоение латеральных волокон от бугристости лучевой кости при сохранении медиальных волокон."],["biceps-mri/9-2.jpg","МРТ · аксиальный срез","Частичное отслоение латеральных волокон от бугристости лучевой кости при сохранении медиальных волокон."]],"source":{"label":"Boyle & MacLean, 2023 · рис. 4","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10698130/figure/f4-cise-2023-00458/","license":"https://creativecommons.org/licenses/by-nc/4.0/","licenseLabel":"CC BY-NC 4.0"},"href":"biceps-elbow.html?from=elbow#biceps-case-9"},"bundle10":{"title":"Полный разрыв короткой + частичный длинной","frames":[["biceps-mri/10-1.jpg","МРТ · сагиттальная серия по протонной плотности с подавлением жира","Сагиттальная серия по протонной плотности с подавлением жира и аксиальные срезы на разных уровнях бугристости лучевой кости."],["biceps-mri/10-2.jpg","МРТ · аксиальный срез, проксимальная часть энтеза","Сагиттальная серия по протонной плотности с подавлением жира и аксиальные срезы на разных уровнях бугристости лучевой кости."],["biceps-mri/10-3.jpg","МРТ · аксиальный срез, дистальная часть энтеза","Сагиттальная серия по протонной плотности с подавлением жира и аксиальные срезы на разных уровнях бугристости лучевой кости."]],"source":{"label":"Boyle & MacLean, 2023 · рис. 5","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10698130/figure/f5-cise-2023-00458/","license":"https://creativecommons.org/licenses/by-nc/4.0/","licenseLabel":"CC BY-NC 4.0"},"href":"biceps-elbow.html?from=elbow#biceps-case-10"}};
 export function tendonPair(box,id,cases,credit){
- const [question,sign,peer]=tendonReview[id];
+ const [question,sign]=tendonReview[id];
  const normal={source:{label:'IMAIOS e-Anatomy · анатомическая серия MRIAtlas'},title:'Норма · дистальный бицепс',frames:[['elbow-images/pd-ax2-013.jpg','Аксиальная PD с подавлением жира','Сухожилие у бугристости лучевой кости.']]};
  const tri={source:normal.source,title:'Норма · трицепс',frames:[['elbow-images/pd-sag-023.jpg','Сагиттальная PD с подавлением жира','Сухожилие кзади от плечевой кости над локтевым отростком.']]};
  cases={...cases,...bundleExamples,'biceps-normal':normal,'triceps-normal':tri};
  const choice=el('select'),grid=el('div'),heading=el('h3',question);
- const keys=id.startsWith('biceps')||id==='brachialis'?['biceps-normal','biceps-tend','biceps-partial','biceps-full','biceps-bursa','brachialis']:
-   id.startsWith('triceps')||id==='olecranon'?['triceps-normal','triceps-partial','triceps-full','olecranon']:id.startsWith('medial')?['medial-normal','medial','medial-partial']:['normal','lateral','lateral-partial'];
+ const normKey=id.startsWith('biceps')?'biceps-normal':id.startsWith('triceps')||id==='olecranon'?'triceps-normal':id.startsWith('medial')?'medial-normal':'normal';
+ const closeCases={
+  'biceps-tend':['biceps-partial','biceps-bursa'],
+  'biceps-partial':['biceps-tend','biceps-full','bundle7'],
+  'biceps-full':['biceps-partial','bundle8','bundle10'],
+  'biceps-bursa':['biceps-tend','biceps-partial'],
+  'triceps-partial':['triceps-full','olecranon'],
+  'triceps-full':['triceps-partial'],olecranon:['triceps-partial'],
+  lateral:['lateral-partial'],'lateral-partial':['lateral'],
+  medial:['medial-partial'],'medial-partial':['medial']
+ };
+ const keys=closeCases[id]||[];
  box.className='tendonTools';grid.className='tendonAB';
- choice.setAttribute('aria-label','Второй пример для сравнения');
- if(id.startsWith('biceps'))keys.push(...Object.keys(bundleExamples));
- for(const k of keys)if(k!==id)choice.add(new Option(cases[k].title,k));
- choice.value=peer;
+ choice.setAttribute('aria-label','Похожая находка');
+ for(const k of keys)choice.add(new Option(cases[k].title,k));
+ choice.value=keys[0]||'';
+ const diff=el('button','С чем перепутать?');
+ diff.type='button';diff.hidden=!keys.length;
+ let normalMode=true;
+ diff.onclick=()=>{normalMode=!normalMode;draw()};
  function draw(){
   grid.replaceChildren();
-  for(const [letter,k] of [['А',id],['Б',choice.value]]){
-   const item=cases[k],other=k===id?choice.value:id;
+  diff.textContent=normalMode?'С чем перепутать?':'Норма / Патология';
+  choice.hidden=normalMode||keys.length<2;
+  choice.style.display=choice.hidden?'none':'block';
+  for(const [label,k] of (normalMode?[['Норма',normKey],['Находка',id]]:[['Находка',id],['Похожий вариант',choice.value]])){
+   const item=cases[k],other=k===id?(normalMode?normKey:choice.value):id;
    const index=k.startsWith('bundle')?(['biceps-tend','biceps-bursa'].includes(other)?1:0):(k==='medial'||(k==='biceps-partial'&&['biceps-normal','biceps-tend','biceps-bursa','brachialis'].includes(other)))?1:0;
    const [src,series,note,source]=item.frames[index],fig=el('figure'),photo=el('button'),img=el('img'),cap=el('figcaption');
    photo.type='button';photo.className='elbow-lateral-photo';photo.setAttribute('aria-label','Увеличить · '+item.title);
    img.src=src;img.alt=item.title+' · '+series;photo.append(img);
    const desc=el('span',series+'. '+note);desc.className='elbow-frame-caption';
    const by=el('div');by.className='foot';by.innerHTML=credit(source||item.source);
-   cap.append(desc,by);fig.append(el('strong',letter+' · '+item.title),photo,cap);
-   if(k!==id&&k!=='biceps-normal'&&k!=='triceps-normal')fig.append(link('Открыть пример Б',item.href||patternUrl(k)));
+   cap.append(desc,by);fig.append(el('strong',k===normKey?item.title:label+' · '+item.title),photo,cap);
+   if(k!==id&&k!==normKey)fig.append(link('Открыть пример',item.href||patternUrl(k)));
    grid.append(fig);
   }
  }
  choice.onchange=draw;
  const close=el('button','Закрыть сравнение');close.type='button';
  close.onclick=()=>{const btn=box.closest('article').querySelector('.elbow-case-jumps [aria-expanded]');btn?.click();btn?.focus()};
- box.append(close,heading,el('p',sign),choice,el('small','Разные случаи. Плоскость и масштаб могут отличаться. Нажмите снимок для увеличения.'),grid);draw();
+ box.append(close,diff,heading,el('p',sign),choice,el('small','Разные случаи. Плоскость и масштаб могут отличаться. Нажмите снимок для увеличения.'),grid);draw();
 }
 
 export const normalDiagrams={
