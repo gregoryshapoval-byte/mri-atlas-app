@@ -1,0 +1,32 @@
+name: Elbow clinical assets check
+on:
+  push:
+    branches: [audit/elbow-97ccc15]
+permissions:
+  contents: read
+jobs:
+  figures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          mkdir figures
+          python3 -m pip install Pillow
+          python3 - <<'PY'
+          from PIL import Image
+          import io,urllib.request
+          for name,url in {"ucl14":"https://media.springernature.com/lw685/springer-static/image/art%3A10.1186%2Fs13244-019-0725-7/MediaObjects/13244_2019_725_Fig14_HTML.png","med20":"https://media.springernature.com/lw685/springer-static/image/art%3A10.1186%2Fs13244-019-0725-7/MediaObjects/13244_2019_725_Fig20_HTML.png","fold2":"https://journals.plos.org/plosone/article/figure/image?size=large&id=10.1371/journal.pone.0174320.g002","valg6":"https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs12178-021-09702-x/MediaObjects/12178_2021_9702_Fig6_HTML.jpg"}.items():
+            for u in dict.fromkeys([url,url.replace('lw685','full'),url.replace('.jpg','.png'),url.replace('.png','.jpg'),url.replace('size=large','size=medium')]):
+              try:
+                raw=urllib.request.urlopen(u,timeout=12).read(12000000)
+                im=Image.open(io.BytesIO(raw))
+                im.load()
+                print(name,u,im.size)
+                im.convert('RGB').save('figures/'+name+'.jpg',quality=96)
+                break
+              except Exception as e: print(name,str(e)[:100])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: elbow-figures
+          path: figures/
