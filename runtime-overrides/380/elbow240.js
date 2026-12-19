@@ -178,18 +178,75 @@ function diagramButton(id) {
   return `<button type="button" class="figurebtn" data-figure="${id}" aria-label="Увеличить схему">${figures[id]}</button>`;
 }
 
+const mechanisms4 = {
+ medial:['Медиальный комплекс и вальгусная перегрузка',
+ 'Корональная PD FS. От медиального надмыщелка ведите передний пучок к бугорку венечного отростка. Разделите его передние и задние волокна, если они различимы. Глубокую жидкостную щель у прикрепления подтвердите на соседних срезах. Поверхностнее отдельно оцените общее сухожилие сгибателей и пронаторов.',
+ 'На аксиальных срезах задний пучок идёт к медиальному краю локтевого отростка и формирует дно кубитального канала. Проверьте локтевой нерв. Поперечный пучок соединяет венечный и локтевой отростки, отдельно виден непостоянно.',
+ 'При вальгусе с разгибанием ищите медиальное растяжение, латеральную компрессию хряща и заднемедиальный конфликт. Проверьте остеофиты, отёк и стрессовый перелом локтевого отростка, свободные тела.',
+ 'Утолщение у метателя возможно при адаптации. Статическая МРТ не измеряет раскрытие щели под нагрузкой. Проверьте охват обоих прикреплений и заднего отдела.',
+ 'Пример при сохранённых поверхностных волокнах — частичный разрыв глубоких волокон переднего пучка медиальной коллатеральной связки у локтевого прикрепления.',
+ ['ucl-partial','medial-partial','loose-body']],
+ lateral:['Латеральный комплекс и ротационная нестабильность',
+ 'От латерального надмыщелка глубже общего сухожилия разгибателей проследите лучевую коллатеральную связку до кольцевидной. Латеральная локтевая коллатеральная связка огибает головку лучевой кости сзади и идёт к гребню супинатора. Сверьте корональные и аксиальные срезы.',
+ 'Кольцевидная связка охватывает головку лучевой кости между краями лучевой вырезки локтевой кости. Проверьте оба прикрепления и интерпозицию. Добавочная латеральная связка от кольцевидной к гребню супинатора вариабельна.',
+ 'При осевой нагрузке с супинацией и вальгусом ищите заднее смещение головки лучевой кости, импакцию заднего отдела головочки плечевой кости, повреждение капсулы, разгибателей и медиальных стабилизаторов.',
+ 'Если гребень супинатора вне поля, дистальный отдел не оценён. Общий проксимальный участок связок бывает неразделим. Конгруэнтность в покое не исключает динамическую нестабильность.',
+ 'Пример — проксимальный разрыв латерального связочного комплекса с повреждением общего сухожилия разгибателей. Для оценки заднелатеральной ротационной нестабильности требуется клиническое сопоставление.',
+ ['lcl','lateral-partial','posttraumatic-instability']],
+ triad:['После вывиха и «ужасная триада»',
+ 'Уточните факт вывиха до вправления. Для триады нужны вывих локтя и переломы головки лучевой кости и венечного отростка. Отёк без доказанного перелома не завершает триаду.',
+ 'Проверьте конгруэнтность обоих сочленений, головку и шейку лучевой кости, верхушку и основание венечного отростка, блоковидную вырезку и локтевой отросток. Измерьте смещение фрагментов и суставную ступеньку в мм.',
+ 'Ищите импакцию головочки плечевой кости, дефекты хряща, свободные фрагменты, разрывы капсулы, обоих связочных комплексов и общих сухожилий.',
+ 'После вправления направление вывиха по МРТ может быть неясно. Для геометрии переломов полезна КТ. При выходе линии за поле укажите неполный охват предплечья.',
+ 'Пример при подтверждённом вывихе — переломы головки лучевой кости и верхушки венечного отростка после вправления вывиха локтя («ужасная триада»).',
+ ['dislocation','traumatic-cartilage','lcl']],
+ varus:['Варусная заднемедиальная ротационная травма',
+ 'При осевой нагрузке с варусом ищите перелом переднемедиальной фасетки венечного отростка и ответную импакцию медиальной части блока плечевой кости.',
+ 'Проверьте распространение на бугорок прикрепления переднего пучка медиальной связки, латеральный комплекс, разгибатели и остаточную неконгруэнтность.',
+ 'Головка лучевой кости может быть интактна. Для оценки фасетки и основания отростка при неполном охвате или сложной фрагментации нужна КТ. Динамическую нестабильность по одному положению не устанавливают.',
+ 'Пример — перелом переднемедиальной фасетки венечного отростка в сочетании с проксимальным разрывом латерального связочного комплекса. Паттерн варусной заднемедиальной ротационной травмы.',
+ ['anteromedial-coronoid','lcl']],
+ axial:['Осевая травма и повреждение Эссекса–Лопрести',
+ 'При переломе головки лучевой кости после падения на кисть уточните боль в предплечье и запястье. Оцените головку, шейку, проксимальный лучелоктевой сустав и доступную часть межкостной мембраны.',
+ 'Полный комплекс включает перелом головки, разрыв межкостной мембраны предплечья и повреждение дистального лучелоктевого сустава. Проверьте возможность проксимальной миграции лучевой кости и повреждения треугольного фиброзно-хрящевого комплекса.',
+ 'Центральный пучок мембраны и запястье обычно вне поля. Нормальный проксимальный фрагмент мембраны не исключает продольную нестабильность. При подозрении нужна своевременная оценка травматологом всего предплечья и запястья, включая сравнительные рентгенограммы лучезапястных суставов.',
+ 'Пример — перелом головки лучевой кости. Центральная часть межкостной мембраны и дистальный лучелоктевой сустав вне зоны исследования. Исключить сочетанное повреждение Эссекса–Лопрести невозможно.',
+ ['occult-fracture','dislocation']]
+};
+function mechanismPanel(id){
+ const first=({'ucl-partial':'medial','medial-normal':'medial','medial-partial':'medial',medial:'medial',normal:'lateral',lcl:'lateral','lateral-partial':'lateral',lateral:'lateral','posttraumatic-instability':'lateral',dislocation:'triad','anteromedial-coronoid':'varus','occult-fracture':'axial','traumatic-cartilage':'triad'})[id];
+ if(!first)return;
+ const box=h('details'),head=h('summary','Механизм травмы · '+mechanisms4[first][0]);
+ head.style.cssText='padding:12px;cursor:pointer;color:#79ded0';
+ box.append(head);
+ for(const key of [first,...Object.keys(mechanisms4).filter(k=>k!==first)]){
+  const [name,...rows]=mechanisms4[key],targets=rows.pop(),part=h('details'),label=h('summary',name);
+  label.style.cssText='cursor:pointer;padding:12px;font-weight:bold';
+  part.open=key===first;part.append(label);
+  for(const row of rows)part.append(h('p',row));
+  for(const target of targets)if(target!==id){
+   const link=h('a',comparisons[target].button||comparisons[target].title);
+   link.href='elbow-clinical.html?pattern240='+target;
+   link.style.cssText='display:block;padding:10px';part.append(link);
+  }
+  box.append(part);
+ }
+ box.append(h('p','Обзоры · МРТ локтя (2020, PMC7509698) · сложная нестабильность (2016, PMC5367531) · Эссекс–Лопрести (2006, PMC2686054).','foot'));
+ gallery.prepend(box);
+}
 function choose(pattern) {
   const comparison = comparisons[pattern.figure];
   const review=tendonReview[pattern.figure];
   const other=comparisons[review?.[2]||pairedCases[pattern.figure]?.[0]||({normal:'lateral','medial-normal':'medial'})[pattern.figure]];
   const ref=other?.frames?.[0];
-  diagnostic(article,{noPair:!!review,caseId:pattern.figure,sign:review?.[1]||comparison?.sign||pattern.label,peerSign:tendonReview[review?.[2]]?.[1]||other?.sign,title:other?.title,frame:ref&&{src:ref[0],label:ref[1]},axis:scanHints[pattern.figure],limit:comparison?.visibility});
+  diagnostic(article,{currentNormal:['normal','medial-normal'].includes(pattern.figure),normal:other===comparisons.normal||other===comparisons['medial-normal'],noPair:!!review,caseId:pattern.figure,sign:review?.[1]||comparison?.sign||pattern.label,peerSign:tendonReview[review?.[2]]?.[1]||other?.sign,title:other?.title,frame:ref&&{src:ref[0],label:ref[1]},axis:scanHints[pattern.figure],limit:comparison?.visibility});
   const links = comparison?.links ?? (pairedCases[pattern.figure] ?? []).map(id =>
     ['elbow-clinical.html?pattern240=' + id, comparisons[id].title + ' →']);
   article.classList.toggle('has-lateral', Boolean(comparison));
   scanHintText.textContent = ' · ' + scanHints[pattern.figure];
   relatedJump.removeAttribute("aria-expanded");pairBox.remove();pairBox.replaceChildren();pairBox.hidden=true;
   renderElbowCase(comparison, scanHint);
+  if(comparison)mechanismPanel(pattern.figure);
   if(review&&pattern.figure!=='brachialis'){
     scanHintText.textContent=' · '+review[0]+' '+review[1];
     gallery.prepend(pairBox);

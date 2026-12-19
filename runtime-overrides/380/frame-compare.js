@@ -13,11 +13,14 @@ const allowed=src=>{
  }catch{return false}
 };
 let pair=[];
+function duplicateFrame(a,b){
+ return !!a&&!!b&&a.src===b.src&&a.box.length===b.box.length&&a.box.every((v,i)=>Math.abs(v-b.box[i])<.015);
+}
 function read(){
  try{
   const items=JSON.parse(sessionStorage.getItem(key));
   if(Array.isArray(items)&&items.length<=2&&items.every(f=>allowed(f.src)&&typeof f.title==='string'&&
-   [f.ratio,f.z,f.x,f.y,...f.box,...f.matrix].every(Number.isFinite)))pair=items;
+   [f.ratio,f.z,f.x,f.y,...f.box,...f.matrix].every(Number.isFinite)))pair=duplicateFrame(items[0],items[1])?items.slice(0,1):items;
   else pair=[];
  }catch{}
 }
@@ -252,6 +255,10 @@ function compare(frames=pair,axis=''){
   manual.style.cssText='min-width:0;max-height:36vh;overflow:auto';
   summary.style.cssText='cursor:pointer;padding:9px;color:#b1c7d7';
   const keep=button(pair.length?'Добавить второй кадр':'Сохранить первый кадр',()=>{
+   if(duplicateFrame(pair[0],solo)){
+    keep.textContent='Этот кадр уже сохранён. Выберите другой срез.';
+    return;
+   }
    pair=[...pair.slice(0,1),JSON.parse(JSON.stringify(solo))];save();dlg.close();
    if(pair.length===2)compare();
   });

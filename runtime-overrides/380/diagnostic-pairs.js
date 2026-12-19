@@ -110,7 +110,9 @@ export function comparisonMode(o){
  if(o.currentNormal||o.normal||o.frame.normal||/(^|[ ·—(])норма([ ·—),]|$)/iu.test(o.title))return 'normal';
  const axis=typeof o.axis==='string'?o.axis.trim():'';
  if(!axis||axis.startsWith('Сопоставьте с темой')||(o.sign&&o.sign===o.peerSign))return '';
- return (o.differential||o.peerSign&&o.sign)?'diff':'';
+ const cue=v=>typeof v==='string'?v.trim().replace(/\s+/g,' ').toLowerCase():'';
+ const left=cue(o.sign),right=cue(o.peerSign);
+ return left&&right&&left!==right?'diff':'';
 }
 export function diagnosticBar(root,stage,take,compare,allowed){
  let previous,bar;
