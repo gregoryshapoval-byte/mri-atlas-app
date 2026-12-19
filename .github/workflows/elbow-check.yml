@@ -1,32 +1,37 @@
-name: Elbow clinical assets check
+name: Elbow WebView
 on:
   push:
     branches: [audit/elbow-97ccc15]
 permissions:
   contents: read
 jobs:
-  figures:
+  elbow:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 18
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          mkdir figures
-          python3 -m pip install Pillow
-          python3 - <<'PY'
-          from PIL import Image
-          import io,urllib.request
-          for name,url in {"ain7":"https://media.springernature.com/lw685/springer-static/image/art%3A10.1186%2Fs13244-025-01901-1/MediaObjects/13244_2025_1901_Fig7_HTML.png","rad18":"https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs00264-025-06436-0/MediaObjects/264_2025_6436_Fig18_HTML.png"}.items():
-            for u in dict.fromkeys([url,url.replace('lw685','full'),url.replace('.jpg','.png'),url.replace('.png','.jpg'),url.replace('size=large','size=medium')]):
-              try:
-                raw=urllib.request.urlopen(u,timeout=12).read(12000000)
-                im=Image.open(io.BytesIO(raw))
-                im.load()
-                print(name,u,im.size)
-                im.convert('RGB').save('figures/'+name+'.jpg',quality=96)
-                break
-              except Exception as e: print(name,str(e)[:100])
-          PY
-      - uses: actions/upload-artifact@v4
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          python3 tools/prepare_runtime.py
+          python3 tools/verify_current.py
+      - run: |
+          mkdir -p build/check
+          for n in console19 console19-icons console18-layout console18-runtime console18-cases; do
+            file=$(find tests tools -name "$n.py" | head -1)
+            if [ -n "$file" ]; then python3 "$file" >build/check/$n.log 2>&1 || tail -10 build/check/$n.log; fi
+          done
+        continue-on-error: true
+      - uses: reactivecircus/android-emulator-runner@v2
         with:
-          name: elbow-figures
-          path: figures/
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash tests/elbow-smoke.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: elbow-check
+          path: build/check/

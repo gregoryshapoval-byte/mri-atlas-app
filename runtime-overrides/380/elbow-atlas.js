@@ -15,7 +15,12 @@ export function nerveField5(f,p){
  if(f.width!==640||f.height!==670)return;
  return fields[p.structure+':'+f.sourceFrame]?.map(([x,y])=>[p.x+x,p.y+y]);
 }
+Object.assign(frames,{7354:[20,79,108],7337:[52,79,114],9372:[40,74,107],7360:[62,87,112]});
 const landmarks=[
+ [7354,'Лучевой нерв до деления',0],
+ [7337,'Передний межкостный нерв',0],
+ [9372,'Поверхностная ветвь лучевого нерва',0],
+ [7360,'Задний межкостный нерв',0],
  [2165,'Бицепс · дистальная часть мышцы',0],
  [2168,'≈ Апоневроз бицепса',0],
  [2170,'Плечевая мышца',0],
@@ -56,7 +61,7 @@ export function elbowTarget(key){
  const [structure,title,plane]=item;
  return {structure,title,series:(642+plane)+'-contraste_dpfs',frame:frames[structure][plane]};
 }
-const colors={9310:'#69e6e2',932001:'#77c8ff',932002:'#ffbf73',1626:'#ffac88',146201:'#ffac88',1627:'#c5a1ff',146204:'#ff95c0',1628:'#94e77a',7343:'#ffcf69',7334:'#57e1d0',9371:'#ff9e85'};
+const colors={9310:'#69e6e2',932001:'#77c8ff',932002:'#ffbf73',1626:'#ffac88',146201:'#ffac88',1627:'#c5a1ff',146204:'#ff95c0',1628:'#94e77a',7354:'#73c3ff',9372:'#b4e882',7360:'#ff9e85',7337:'#bca4ff',7343:'#ffcf69',7334:'#57e1d0',9371:'#ff9e85'};
 export function landmarkURL(id,key){
  const item=find(id);if(!item)return;
  const plane=item[2];
@@ -149,11 +154,15 @@ export function attachElbow(panel,seriesList,params,initial){
  }
  const original=ann.drawOverlay.bind(ann);
  ann.drawOverlay=(...args)=>{original(...args);refresh()};
- function go(key,plane=find(key)?.[2]){
+ function go(key,plane=find(key)?.[2],source=null){
   if(!key){restore();id=0;panel.reset();select.options[0].textContent='Все структуры · выбрать ориентир';bar.hidden=true;status.textContent='';ann.syncSwitches();ann.filtersUI();ann.render();return}
   if(!find(key))return;
   id=key;select.options[0].textContent='Вернуться к общей разметке';select.value=String(id);sheet.open=false;bar.hidden=false;
   const indexes=[0,1,2].map(i=>locate(panel,pd(i),id,i));
+  if(source&&plane===0){
+   const axial=pd(0),j=axial?.frames.findIndex(f=>f.sourceFrame===source&&at(panel,axial,f,key));
+   if(j>=0)indexes[0]=j;
+  }
   indexes.forEach((v,i)=>buttons[i].disabled=v<0);
   const s=pd(plane),index=indexes[plane];
   if(!(index>=0)){ann.selected=null;ann.render();status.textContent='На заданном кадре метка отсутствует. Выберите доступную проекцию.';return}
@@ -189,7 +198,7 @@ export function attachElbow(panel,seriesList,params,initial){
   const target=elbowTarget(params.get('elbowCase')),key=Number(params.get('structure'))||target?.structure;
   if(find(key)){
    const plane=[0,1,2].find(i=>pd(i)?.id===params.get('series')&&frames[key][i]===Number(params.get('frame')));
-   go(key,plane);
+   go(key,plane,Number(params.get('nerveFrame')));
   }
  }
 }
