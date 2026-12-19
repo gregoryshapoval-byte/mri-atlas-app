@@ -1,3 +1,4 @@
+import {regionalGuide} from './regional-guide.js';
 // MRIAtlas 1.7. Only configuration supplied by the area module provides navigation targets.
 const pinIcon=['#ffd184','M14 3l7 7-3 1-4 5v4L4 10h4l5-4ZM9 15l-6 6'];
 const groupIcon=['#8ce0d4','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'];
@@ -222,13 +223,15 @@ function findingTopics(group,routes){
 
 export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,defaultSize,heading='По находке'}){
  const groups=new Map(),photos=new Map();
+ const branches=regionalGuide(area)?.groups||[];
  for(const group of input){
   const {key,title,head=title,normal=[],items=[]}=group;
   if(!key||!title||groups.has(key))continue;
   const rows=[...normal.map(row=>({...row,normal:true})),...items].filter(r=>r?.title&&r.url&&r.file);
   if(!rows.length&&!group.links?.length)continue;
   const topics=group.topics||(routes?.[key]&&findingTopics(group,routes[key]));
-  groups.set(key,{...group,head,rows,topics});
+  const branch=branches.find(b=>b.key&&(b.key===key||key.endsWith('|'+b.key)));
+  groups.set(key,{...group,head,rows,topics,branch});
   for(const row of rows)if(!photos.has(row.url))photos.set(row.url,row);
  }
  activePanels.get(host)?.destroy();
@@ -344,7 +347,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
  }
  function knownTarget(state){
   const group=groups.get(state?.key);
-  return !!(group&&state.url&&(group.action?.url===state.url||group.scheme?.url===state.url||group.links?.some(a=>a.url===state.url)||group.topics?.some(t=>t.links?.some(a=>a.url===state.url))||group.rows.some(row=>row.url===state.url)));
+  return !!(group&&state.url&&(group.branch?.links.some(a=>a.url===state.url)||group.action?.url===state.url||group.scheme?.url===state.url||group.links?.some(a=>a.url===state.url)||group.topics?.some(t=>t.links?.some(a=>a.url===state.url))||group.rows.some(row=>row.url===state.url)));
  }
  function restore(){
   let state=history.state?.[positionKey];
@@ -433,6 +436,17 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
    if(detail){const label=el('span',title);label.append(el('small',detail));a.replaceChildren(label)}
    if(url===last)a.classList.add('qLast');
    a.onclick=()=>remember(key,url,section,fromAll);body.append(a);
+  }
+  if(!section&&group.branch){
+   const box=el('details'),label=el('summary','С чем сравнить · '+group.branch.title);
+   label.style.cssText='padding:12px 6px;min-height:44px;box-sizing:border-box;color:#92e2d5;cursor:pointer';
+   box.append(label);body.append(box);
+   for(const {title,url} of group.branch.links){
+    const a=el('a',title,'qTool');a.href=url;
+    if(url===last){box.open=true;a.classList.add('qLast')}
+    a.onclick=()=>remember(key,url,null,fromAll,true);
+    box.append(a);
+   }
   }
   if(group.links?.length){
    dlg.classList.add('qGuide');

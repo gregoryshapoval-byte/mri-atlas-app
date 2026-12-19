@@ -1,3 +1,4 @@
+import {regionalGuide} from './regional-guide.js';
 import {guideRows} from './guide-data419.js';
 import {regions} from './anatomy-regions.js';
 import {normalize,clinicalQueries,directCases} from './search252-core.js';
@@ -26,6 +27,12 @@ export function mountGuide(before,area=''){
   [data-page=home] .areaCard{padding:4px 6px;min-height:clamp(56px,calc((100dvh - 186px - env(safe-area-inset-bottom))/9),76px)}
   [data-page=home] .areaCard>img{width:38px;height:38px}
  }
+ .areaGuide419{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:6px}
+ .areaGuide419 a,.guidePair419 button:last-child{display:grid;place-items:center;min-height:44px;background:#172e40;color:#d7eaff;border:1px solid #37576c;border-radius:10px;font:600 14px/1.2 system-ui;text-decoration:none;text-align:center;overflow-wrap:anywhere}
+ .guidePair419{display:grid;grid-template-columns:minmax(0,1fr) 32%;gap:4px;margin-bottom:4px}
+ .guidePair419 #openGuide419{margin:0;padding:6px 9px;gap:5px;font-size:14px}
+ .guidePair419 #openGuide419 svg{display:none}
+ #guide419[data-find] :is(input,select){display:none}
  #openGuide419[hidden]{display:none}
  #openGuide419 span{margin-left:auto;font-size:19px}
  #guide419{background:#101b25;border:1px solid #374f5c;border-radius:18px;padding:0;width:min(620px,96vw);max-width:96vw;max-height:92dvh;overflow:auto;overscroll-behavior:contain}
@@ -48,6 +55,22 @@ export function mountGuide(before,area=''){
  const button=document.createElement('button');button.id='openGuide419';button.type='button';
  button.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="2"/><circle cx="17.5" cy="6.5" r="3.5"/><path d="M3 15h18M3 20h13"/></svg>Схемы и классификации<span>›</span>';
  button.setAttribute('aria-haspopup','dialog');before.before(button);
+ const plan=regionalGuide(area);
+ let findings=false,trigger=button;
+ if(plan){
+  const pair=document.createElement('div'),bar=document.createElement('nav');
+  pair.className='guidePair419';bar.className='areaGuide419';
+  bar.setAttribute('aria-label','Частые схемы и классификации');
+  const find=document.createElement('button');find.type='button';find.textContent='Что вижу?';
+  find.setAttribute('aria-haspopup','dialog');
+  button.before(pair,bar);pair.append(button,find);
+  find.onclick=()=>openGuide(true);
+  for(const {title,url,detail} of plan.pins){
+   const a=document.createElement('a');a.textContent=title;a.href=url;a.title=detail;
+   a.setAttribute('aria-label',detail);bar.append(a);
+  }
+  trigger=find;
+ }
  const dialog=document.createElement('dialog');dialog.id='guide419';dialog.setAttribute('aria-label','Схемы и классификации');
  dialog.innerHTML='<header><div>Схемы и классификации<button type="button" aria-label="Закрыть">✕</button></div><input type="search" aria-label="Поиск схемы" placeholder="Киста почки, FIGO, ПИРАДС 4…"><select aria-label="Анатомическая область"></select></header><section></section>';
  document.body.append(dialog);
@@ -69,6 +92,10 @@ export function mountGuide(before,area=''){
     if(!head){const h=document.createElement('h3');h.textContent=label;list.append(h);head=true}
     const link=document.createElement('a');link.href=url;link.textContent=title;list.append(link);
    }
+  }
+  if(findings){
+   for(const g of plan.groups){seen.clear();group(g.title,g.links)}
+   dialog.scrollTop=0;return;
   }
   if(showRecent&&!query&&!scope.value){
    try{
@@ -93,11 +120,19 @@ export function mountGuide(before,area=''){
  }
  function save(value){history.replaceState({...history.state,guide419:value},'',location.href)}
  dialog.querySelector('button').onclick=()=>dialog.close();
- dialog.onclose=()=>{save(null);button.focus({preventScroll:true})};
+ dialog.onclose=()=>{save(null);(findings?trigger:button).focus({preventScroll:true})};
  field.oninput=scope.onchange=render;
- button.onclick=()=>{render();dialog.showModal();dialog.querySelector('button').focus({preventScroll:true})};
+ function openGuide(mode,recent=true,top=0){
+  findings=!!(mode&&plan);
+  const title=findings?'Что вижу?':'Схемы и классификации';
+  dialog.toggleAttribute('data-find',findings);
+  dialog.setAttribute('aria-label',title);
+  dialog.querySelector('header div').firstChild.nodeValue=title;
+  render(recent);dialog.showModal();dialog.querySelector('button').focus({preventScroll:true});dialog.scrollTop=top;
+ }
+ button.onclick=()=>openGuide(false);
  list.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
-  save([field.value,scope.value,dialog.scrollTop,list.querySelector("h3")?.textContent==="Недавно открывали"]);
+  save([field.value,scope.value,dialog.scrollTop,list.querySelector("h3")?.textContent==="Недавно открывали",findings]);
   try{
    const url=a.getAttribute('href');
    const item=index.some(r=>r.url===url)?url:{url,query:normalize(field.value)};
@@ -107,6 +142,6 @@ export function mountGuide(before,area=''){
  window.addEventListener('pageshow',()=>{
   const state=history.state?.guide419;
   if(!Array.isArray(state)||dialog.open)return;
-  [field.value,scope.value]=state;render(state[3]);dialog.showModal();dialog.scrollTop=state[2];
+  [field.value,scope.value]=state;openGuide(state[4],state[3],state[2]);
  });
 }
