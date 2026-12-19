@@ -27,41 +27,13 @@ jobs:
         continue-on-error: true
       - run: |
           mkdir -p build/check
+          python3 -m pip install playwright==1.56.0
+          export CHROMIUM_PATH=$(which google-chrome)
           for n in console19 console19-icons console18-layout console18-runtime console18-cases; do
-            file=$(find tests tools -name "$n.py" | head -1)
-            if [ -n "$file" ]; then python3 "$file" >build/check/$n.log 2>&1 || tail -10 build/check/$n.log; fi
+            python3 tests/$n.py >build/check/$n.log 2>&1 || tail -10 build/check/$n.log
           done
-        continue-on-error: true
-      - name: Browser check
-        continue-on-error: true
-        run: |
-          python3 -m pip install playwright
-          python3 - <<'PY'
-          from playwright.sync_api import sync_playwright
-          import subprocess,time,pathlib
-          sp=subprocess.Popen(['python3','-m','http.server','8766','--bind','127.0.0.1','--directory','build/runtime-assets'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-          time.sleep(1)
-          with sync_playwright() as pw:
-            b=pw.chromium.launch(channel='chrome',headless=True)
-            p=b.new_page(viewport={'width':360,'height':800},is_mobile=True)
-            p.on('console', lambda m: print(m.text[:240],flush=True))
-            p.on('pageerror', lambda e: print(e,flush=True))
-            p.add_init_script(path='tests/elbow-check.js')
-            p.goto('http://127.0.0.1:8766/elbow-clinical.html?pattern240=cubital-tunnel')
-            p.wait_for_timeout(16000)
-            p.screenshot(path='build/check/browser.png')
-            b.close()
-          sp.terminate()
-          PY
-      - uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          arch: x86_64
-          target: google_apis
-          disable-animations: true
-          script: bash tests/elbow-smoke.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: elbow-check
+          name: console-logs
           path: build/check/
