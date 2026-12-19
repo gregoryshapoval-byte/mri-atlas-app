@@ -13,8 +13,11 @@ function action(text,fn){
  const b=node('button',text);b.type='button';b.onclick=fn;return b;
 }
 function style(){
- if(document.getElementById('workStyle'))return;
- const s=node('style');s.id='workStyle';s.textContent=`
+ if(document.getElementById('consoleWorkStyle419'))return;
+ const s=node('style');s.id='consoleWorkStyle419';s.textContent=`
+ dialog:has(>.reference6)>[hidden],.workTabs6 button[hidden]{display:none!important}
+ .workTabs6{box-sizing:border-box;flex-wrap:wrap}
+ .workTabs6 button{white-space:nowrap}
  .work419{grid-column:1/-1;color:#e3eff7;background:#101e2b;border:1px solid #335466;border-radius:12px;padding:8px;min-width:0;font:15px/1.35 system-ui}
  .work419 *{box-sizing:border-box;overflow-wrap:anywhere}
  .work419 .row419{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0}
@@ -27,7 +30,8 @@ function style(){
  .work419 i{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);border:2px solid #69ffce;border-radius:50%;box-shadow:0 0 2px 1px #132338}
  .work419 textarea{display:block;resize:vertical;width:100%;font:16px/1.35 system-ui;background:#0b1521;color:#eff8ff;border:1px solid #526779;border-radius:8px;padding:8px;min-height:44px;margin:4px 0 8px}
  .work419 label{display:block;font-size:14px}
- .work419 input[type=checkbox]{width:20px!important;height:20px;vertical-align:middle;margin:0 8px 0 0!important}
+ .work419 label.review6{position:static;display:flex;align-items:center;gap:8px;white-space:normal;min-height:44px;width:100%;margin:0;padding:4px 0}
+ .work419 .review6 input[type=checkbox]{position:static;flex:0 0 22px;width:22px!important;height:22px!important;min-height:22px!important;min-width:0!important;margin:0!important;padding:0!important}
  .work419 button:disabled{opacity:.5}
  .work419 [hidden]{display:none!important}
  .work419 a{color:#97e6dd;display:block;padding:10px}
@@ -92,7 +96,7 @@ function report(box,area,fields){
  const form=typeof fields==='string'?forms.find(f=>f.id===fields):null;
  const labels=form?.fields||fields;
  const region=regions.find(r=>r.id===area)?.name||'Малый таз';
- box.append(node('small','Заполняйте по своему исследованию без персональных данных. Пустые строки пропускаются. Черновик хранится до ухода со страницы.'));
+ box.append(node('small','Заполняйте по своему исследованию без персональных данных. Пустые строки пропускаются. Схемы можно открыть без потери текста. При выходе из области черновик удаляется.'));
  function entry(label,n=1){
   const l=node('label',label),v=node('textarea');v.rows=n;v.autocomplete='off';v.spellcheck=false;l.append(v);box.append(l);return v;
  }
@@ -100,7 +104,7 @@ function report(box,area,fields){
  const conclusion=entry('Заключение',2);
  if(form?.summary)box.append(node('small','Проверить в заключении — '+form.summary));
  const preview=entry('Предпросмотр',6);preview.readOnly=true;
- const l=node('label'),review=node('input');review.type='checkbox';
+ const l=node('label','','review6'),review=node('input');review.type='checkbox';
  l.append(review,'Сверил описание и заключение со своим исследованием');
  const status=node('output'),tools=node('div','','row419');
  const copy=action('Копировать',async()=>{
@@ -121,11 +125,17 @@ function report(box,area,fields){
  function update(changed=true){
   if(changed)review.checked=false;
   const v=values(),issues=reportIssues(v);
+  box.toggleAttribute('data-draft',!!(v.description||v.conclusion));
+  const tab=box.closest('.regionalWork')?.querySelector('[data-mode=report]');
+  if(tab)tab.textContent=box.hasAttribute('data-draft')?'Черновик':'Описание';
   preview.value=v.description||v.conclusion?composeReport(v):'';
   copy.disabled=!!issues.length;status.textContent=issues[0]||'Текст проверен';
  }
  for(const v of [...inputs,conclusion])v.oninput=()=>update();
- review.onchange=()=>update(false);update();
+ review.onchange=()=>update(false);
+ box.invalidate=()=>update();
+ box.clearDraft=()=>{for(const x of [...inputs,conclusion])x.value='';update()};
+ update();
 }
 export function mountWork(host,area,group,mode){
  const data=media[area+'/'+(group.key||(area==='pelvis'?group.title:''))];
@@ -139,6 +149,7 @@ export function mountWork(host,area,group,mode){
   if(!photos.hidden){
    if(!redraw)redraw=viewer(photos,data.frames,area);else redraw();
   }else if(!form.childNodes.length)report(form,area,data.fields);
+  else form.invalidate();
  }
  select(mode);return select;
 }

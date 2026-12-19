@@ -440,8 +440,8 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
   if(!section&&group.branch){
    const box=el('details'),label=el('summary','С чем сравнить · '+group.branch.title);
    label.style.cssText='padding:12px 6px;min-height:44px;box-sizing:border-box;color:#92e2d5;cursor:pointer';
-   box.append(label);body.append(box);
-   addWork(box,area,group.branch);
+   box.append(label);
+   addWork(body,area,group.branch);body.append(box);
    for(const {title,url} of group.branch.links){
     const a=el('a',title,'qTool');a.href=url;
     if(url===last){box.open=true;a.classList.add('qLast')}

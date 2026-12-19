@@ -75,17 +75,35 @@ export function regionalGuide(area){
 
 // Keep reporting modules off the startup path. Drafts never enter history or storage.
 const workspaces=new Map();
+const returnPoints=new WeakMap();
+window.addEventListener('pagehide',()=>{
+ for(const item of workspaces.values())item.holder.querySelector('[data-draft]')?.clearDraft();
+});
 export function addWork(host,area,group){
  const id=area+'/'+(group.key||group.title);
  const wrapper=document.createElement('div'),bar=document.createElement('div');
  wrapper.className='regionalWork';bar.style.cssText='display:flex;gap:6px;padding:5px 8px';
+ bar.className='workTabs6';
  wrapper.append(bar);host.append(wrapper);
+ const jump=document.createElement('button');jump.type='button';jump.hidden=true;
+ jump.textContent='Сверить';jump.setAttribute('aria-label','Перейти к схемам и критериям');
+ jump.style.cssText='padding:6px;min-height:44px;background:#183642;color:#a8e7dd;border:1px solid #396274;border-radius:10px;font:600 14px system-ui;margin:0';
+ jump.onclick=()=>{
+  const target=wrapper.nextElementSibling;
+  if(target?.tagName==='DETAILS')target.open=true;
+  if(target) returnPoints.set(target,{top:wrapper.closest('dialog').scrollTop,jump});
+  const first=target?.tagName==='DETAILS'?target.querySelector('a'):target;
+  if(first){first.scrollIntoView({block:'center'});first.focus({preventScroll:true})}
+ };
  let mode='',pending=false;
  wrapper.restorePhoto=()=>open('photos');
  async function open(next){
   if(pending)return;
   mode=mode===next?'':next;
-  for(const b of bar.children){
+  jump.hidden=!mode;
+  const head=wrapper.closest('dialog')?.querySelector('header,.qHead');
+  Object.assign(bar.style,{background:'#101e2b',position:mode?'sticky':'static',zIndex:'1',top:(head?.offsetHeight||0)+'px'});
+  for(const b of bar.querySelectorAll('[data-mode]')){
    b.setAttribute('aria-expanded',b.dataset.mode===mode);
    b.style.background=b.dataset.mode===mode?'#165551':'#173444';
   }
@@ -103,7 +121,11 @@ export function addWork(host,area,group){
    }else{
     item.holder.hidden=false;wrapper.append(item.holder);item.select(mode);
    }
-   if(bar.getBoundingClientRect().top>innerHeight*.45)bar.scrollIntoView({block:'center'});
+   const dialog=wrapper.closest('dialog');
+   if(dialog){
+    const y=wrapper.getBoundingClientRect().top-dialog.getBoundingClientRect().top-(head?.offsetHeight||0);
+    if(y<0||y>innerHeight*.28)dialog.scrollTop+=y;
+   }
   }catch(e){console.error(e);bar.append('Не удалось открыть раздел')}
   finally{pending=false}
  }
@@ -113,4 +135,55 @@ export function addWork(host,area,group){
   b.style.cssText='flex:1;min-height:44px;background:#173444;color:#a8e7dd;border:1px solid #396274;border-radius:10px;font:600 15px system-ui;margin:0';
   b.onclick=()=>open(key);bar.append(b);
  }
+ if(workspaces.get(id)?.holder.querySelector('[data-draft]'))bar.querySelector('[data-mode=report]').textContent='Черновик';
+ bar.append(jump);
 }
+
+// A full navigation would discard the in-memory draft. Only local atlas pages
+// can be opened here. The Android Back handler looks for .qHead .qBack first.
+function protectDraft(event){
+ const link=event.target.closest('a[href]');
+ const dialog=link?.closest('dialog#guide419[open],dialog.qSheet[open]');
+ if(!dialog||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||
+    ![...workspaces.values()].some(item=>item.holder.querySelector('[data-draft]')))return;
+ const url=new URL(link.href,location.href);
+ if(url.origin!==location.origin||!url.pathname.startsWith(new URL('.',location.href).pathname)||
+    !url.pathname.endsWith('.html'))return;
+ event.preventDefault();event.stopImmediatePropagation();
+ const source=link.closest('details')||link;
+ const returnPoint=returnPoints.get(source);
+ returnPoints.delete(source);
+ const top=returnPoint?.top??dialog.scrollTop;
+ const panel=document.createElement('div'),head=document.createElement('div');
+ const back=document.createElement('button'),frame=document.createElement('iframe');
+ panel.className='reference6';head.className='qHead';
+ back.type='button';back.className='qBack';back.textContent='‹ К находке';
+ back.style.cssText='width:auto;min-height:44px;font:600 16px system-ui;color:#a8f4e3;background:#183642;border:1px solid #396274;border-radius:10px;padding:8px 14px';
+ const note=document.createElement('span');note.textContent='Черновик сохранён в окне';
+ note.style.cssText='font:13px system-ui;color:#c7dce5';
+ head.style.cssText='display:flex;align-items:center;gap:12px;padding:6px 10px';
+ panel.style.cssText='display:flex;flex-direction:column;height:89dvh;background:#101b25';
+ frame.title=link.textContent.trim();frame.style.cssText='display:block;width:100%;flex:1;min-height:0;border:0';
+ frame.src=url.href;
+ const hidden=[...dialog.children].filter(n=>!n.hidden);
+ for(const child of hidden)child.hidden=true;
+ head.append(back,note);panel.append(head,frame);dialog.prepend(panel);
+ back.focus({preventScroll:true});
+ const stop=new AbortController(),options={capture:true,signal:stop.signal};
+ function close(){
+  stop.abort();panel.remove();
+  for(const child of hidden)child.hidden=false;
+  dialog.scrollTop=top;(returnPoint?.jump||link).focus({preventScroll:true});
+ }
+ function exit(e){
+  e?.preventDefault();e?.stopImmediatePropagation();
+  close();
+  if(history.state?.reference6)history.back();
+ }
+ back.onclick=exit;
+ dialog.addEventListener('cancel',exit,options);
+ dialog.addEventListener('close',close,options);
+ window.addEventListener('popstate',close,options);
+ try{history.pushState({...history.state,reference6:true},'',location.href)}catch{}
+}
+document.addEventListener('click',protectDraft,true);
