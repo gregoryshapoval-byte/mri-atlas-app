@@ -59,12 +59,12 @@ function normal(){
  $('#range').oninput=e=>{idx=+e.target.value;frame()};$('#prev').onclick=()=>{idx--;frame()};$('#next').onclick=()=>{idx++;frame()};$('#mark').onclick=()=>{mark=!mark;position()};
 }
 const photos={
- min:['T2 · частичный разрыв малой ягодичной справа, панель A','Bajuri и соавт. 2022 · рис. 2 · CC BY 3.0 · 10.7759/cureus.23056'],
+ min:['T2 · частичный разрыв малой ягодичной справа','Bajuri и соавт. 2022 · рис. 2 · CC BY 3.0 · 10.7759/cureus.23056'],
  ham:['Корональная T2 · полный отрыв проксимальных хамстрингов справа с ретракцией','Atzmon и соавт. 2019 · рис. 1 · CC BY-NC 4.0 · 10.1093/jhps/hnz037'],
  add:['STIR · отрыв длинной приводящей от лобковой кости слева','Bisciotti и соавт. 2024 · рис. 9 · CC BY 4.0 · 10.3390/diagnostics14080814'],
  fem:['Аксиальная T1 · справа утолщён бедренный нерв после эндопротезирования, сравни с левой стороной','Bordalo и соавт. 2025 · рис. 3 · CC BY 4.0 · 10.1007/s00264-025-06419-1'],
  lfc:['3 Т · аксиальная PD FS. Слева нерв утолщён, сигнал повышен. На 1,5 Т отдельные ветви могут не различаться.','Ally и соавт. 2019 · рис. 2 · CC BY 4.0 · 10.4102/sajr.v23i1.1745'],
- obt:['Аксиальная T2 · слева фиброз вокруг нерва после перелома, ниже — изменения мышц','Bordalo и соавт. 2025 · рис. 5 · CC BY 4.0 · 10.1007/s00264-025-06419-1']
+ obt:['Аксиальная T2 · слева фиброз вокруг нерва после перелома, на втором кадре — изменения мышц','Bordalo и соавт. 2025 · рис. 5 · CC BY 4.0 · 10.1007/s00264-025-06419-1']
 };
 function path(){
  const extra=photos[d[0]],n=extra||d[9],endo=[5,6,10].includes(n),url=endo?'endometriosis.html?tab=cases&endocase=nerve-'+({5:'sciatic',6:'gluteal',10:'obturator'}[n]):d[0]==='obt'?'hip-nerves.html':d[0]==='lfc'?'hip-nerves.html#topic271-meralgia':isNerve()?'hip-nerves.html':d[0]==='ifi'?'hip-impingement.html':'hip-tendons.html';
@@ -145,4 +145,8 @@ try{
  const [a,l]=await Promise.all(['data','labels'].map(n=>fetch('hip-mri-'+n+'.json').then(r=>r.json())));
  l.seriesIndex=a.series;await addJointAnatomy('hip-mri',l);await addJointLines('hip-mri',l);addHipBursae(l);labels=l;atlas=a;if(!mode)normal()
 }catch{atlas=null;if(!mode)$('#box small').textContent='Разметка недоступна. Открой исходный атлас.'}
+</script>
+<script type="module">
+import {installPanels} from './clinical-frames.js';
+installPanels(document.querySelector('main'));
 </script></html>

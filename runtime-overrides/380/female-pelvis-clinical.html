@@ -67,5 +67,8 @@
   </section>
 </main>
 <script type="module" src="female-pelvis-clinical.js"></script>
-<script type="module" src="female-pelvis-navigator-return.js"></script></body>
+<script type="module" src="female-pelvis-navigator-return.js"></script><script type="module">
+import {installPanels} from './clinical-frames.js';
+installPanels(document.querySelector('main'));
+</script></body>
 </html>

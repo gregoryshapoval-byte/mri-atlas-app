@@ -1,0 +1,272 @@
+// Source dimensions, individual [x,y,width,height] in source pixels and optional captions.
+const layouts={
+ "abd79/27.png":[685,280,[[0,0,342,280],[342,0,343,280]]],
+ "abd79/49.png":[685,612,[[0,0,330,283],[330,0,355,283],[0,283,330,329],[330,283,355,161],[330,444,355,168]]],
+ "abd79/57.png":[685,235,[[0,0,337,235],[337,0,348,235]]],
+ "abd79/66.png":[685,234,[[0,0,228,234],[228,0,230,234],[458,0,227,234]]],
+ "abd79/73.png":[685,177,[[0,0,222,177],[222,0,229,177],[451,0,234,177]]],
+ "abd79/75.png":[685,553,[[0,0,341,306],[341,0,344,306],[0,306,341,247],[341,306,344,247]]],
+ "abd79/77.png":[685,392,[[0,0,177,392],[177,0,168,392],[345,0,170,392],[515,0,170,392]]],
+ "ankle-console/ligaments-7.jpg":[750,425,[[0,0,228,425],[228,0,236,425],[464,0,286,425]]],
+ "ankle-console/ligaments-9.jpg":[750,1460,[[0,0,386,486],[386,0,364,486],[0,486,386,482],[386,486,364,482],[0,968,386,492],[386,968,364,492]]],
+ "breast-birads/follow-up-1.webp":[750,198,[[0,0,375,198],[375,0,375,198]]],
+ "breast-birads/follow-up-control.png":[750,194,[[0,0,365,194],[365,0,385,194]]],
+ "chondral326/tomo2024-4-pdf.jpeg":[1646,454,[[0,0,409,454],[409,0,409,454],[818,0,409,454],[1227,0,419,454]]],
+ "elbow-tendons/biceps-full.jpg":[798,1120,[[0,0,798,559],[0,570,798,550]]],
+ "endo-stage5/nerve5.jpg":[1600,423,[[0,0,514,423],[542,0,516,423],[1084,0,516,423]],["AX T2 · сравнение обоих нервов","AX T1 FS · кровь в очаге","AX T2 · жировая атрофия внутренней запирательной мышцы"]],
+ "endo-stage5/nerve6.jpg":[1350,1107,[[0,0,662,538],[690,0,660,538],[0,568,662,539],[690,568,660,539]],["AX T2 · крупный инфильтрат","COR T2 · седалищная вырезка","AX T2 FS · отёк ягодичных мышц","AX T1 FS · сопутствующие яичниковые очаги"]],
+ "endometriosis-cases/figure-09.png":[2485,1084,[[0,0,1040,1084],[1040,0,1445,1084]]],
+ "evidence21/ain.jpg":[1080,479,[[0,0,540,479],[540,0,540,479]]],
+ "evidence21/alt-leg.jpg":[707,684,[[0,0,350,684],[350,0,357,684]]],
+ "evidence21/glute.jpg":[1080,592,[[0,0,540,592],[540,0,540,592]]],
+ "evidence21/ham.jpg":[678,1150,[[0,0,332,311],[345,0,333,311],[0,322,332,302],[345,322,333,302],[0,636,332,514],[345,636,333,514]]],
+ "evidence21/hyper.jpg":[1080,473,[[0,0,540,473],[540,0,540,473]]],
+ "evidence21/morel.jpg":[1080,685,[[0,0,498,685],[529,0,551,685]]],
+ "evidence21/npc.jpg":[1080,473,[[0,0,540,473],[540,0,540,473]]],
+ "evidence21/obt.jpg":[1080,1027,[[0,0,543,527],[543,0,537,502],[0,527,543,500],[543,502,537,525]]],
+ "evidence21/pin.jpg":[1062,536,[[0,0,550,536],[556,0,506,536]]],
+ "evidence21/tongue.jpg":[927,1150,[[0,0,459,571],[468,0,459,571],[0,579,459,571],[468,579,459,571]]],
+ "evidence21/v2.jpg":[1080,1028,[[0,0,540,514],[540,0,540,514],[0,514,540,514],[540,514,540,514]]],
+ "female-clinical/anterior.webp":[1200,550,[[0,0,600,550],[600,0,600,550]]],
+ "female-clinical/bartholin.jpg":[1721,1154,[[0,0,593,590],[593,0,576,590],[1169,0,552,590],[0,590,593,564],[593,590,576,564]]],
+ "female-clinical/bicornuate.webp":[1200,851,[[356,367,684,445],[0,0,1200,345]]],
+ "female-clinical/contraction.png":[609,304,[[0,0,308,304],[308,0,301,304]]],
+ "female-clinical/degeneration.jpg":[606,343,[[0,0,315,343],[315,0,291,343]]],
+ "female-clinical/diverticulum.jpg":[1753,556,[[0,0,626,556],[626,0,619,556],[1245,0,508,556]]],
+ "female-clinical/edema.webp":[1200,408,[[0,0,392,408],[392,0,400,408],[792,0,408,408]]],
+ "female-clinical/fibrosis.webp":[960,1280,[[0,0,477,326],[477,0,483,326],[0,326,477,320],[477,326,483,320],[0,646,477,320],[477,646,483,320],[0,966,477,314],[477,966,483,314]]],
+ "female-clinical/gartner.jpg":[1453,1578,[[0,0,798,798],[798,0,655,798],[0,798,798,780],[798,798,655,780]]],
+ "female-clinical/inclusion.jpg":[1558,1553,[[0,0,744,828],[744,0,814,828],[0,828,744,725],[744,828,814,725]]],
+ "female-clinical/mrkh.webp":[1200,1385,[[20,490,461,421],[481,490,465,421],[20,911,461,422],[481,911,465,422],[0,0,1200,380]]],
+ "female-clinical/nabothian.jpg":[715,403,[[0,0,325,403],[325,0,195,205],[520,0,195,205],[325,205,195,198],[520,205,195,198]]],
+ "female-clinical/obstruction.webp":[1200,1237,[[0,914,378,323],[378,914,377,323],[755,914,382,323],[0,0,1200,820]]],
+ "female-clinical/posterior.webp":[1200,607,[[0,0,600,607],[600,0,600,607]]],
+ "female-clinical/recurrence.webp":[1350,1012,[[0,0,643,1012],[643,0,707,500],[643,500,707,512]]],
+ "female-clinical/residual.webp":[1280,1158,[[0,0,601,578],[601,0,679,578],[0,578,601,580],[601,578,679,580]]],
+ "female-clinical/septate.webp":[1200,1178,[[0,430,300,277],[300,430,300,277],[600,430,297,277],[897,430,303,277],[0,805,399,373],[0,0,1200,406]]],
+ "female-clinical/skene.jpg":[1518,1591,[[0,0,801,784],[801,0,717,784],[0,784,801,807],[801,784,717,807]]],
+ "hepple276/rungprai-2.jpg":[600,378,[[0,0,200,189],[200,0,200,189],[400,0,200,189],[0,189,200,189],[200,189,200,189],[400,189,200,189]]],
+ "hip275/kumar-1.jpg":[786,988,[[0,602,369,386],[369,602,417,386]],["SAG oblique PD без FS","COR PD без FS"]],
+ "hip275/kumar-10.jpg":[786,747,[[0,0,395,385],[395,0,391,365],[0,385,395,362],[395,365,391,382]],["AX T1","AX PD FS","AX PD FS","AX КТ"]],
+ "hip275/mak-21.jpg":[693,262,[[0,0,340,262],[363,0,330,262]],["AX oblique T1 FS · МР-артрография","AX oblique T1 FS · МР-артрография"]],
+ "hip275/mak-27.jpg":[701,285,[[0,0,340,285],[361,0,340,285]],["COR T1","COR STIR"]],
+ "hip275/mak-28.jpg":[714,230,[[0,0,305,230],[305,0,409,230]],["COR PD FS","AX PD FS"]],
+ "hip275/mak-29.jpg":[779,188,[[0,0,283,188],[287,0,282,188],[572,0,207,188]],["COR T1","COR STIR","SAG GRE"]],
+ "hip275/mak-6.jpg":[685,292,[[0,0,331,292],[355,0,330,292]],["COR T1","COR STIR"]],
+ "hip275/mak-7.jpg":[682,260,[[0,0,330,260],[352,0,330,260]],["COR T1","COR STIR"]],
+ "hip275/mak-8.jpg":[681,334,[[0,0,330,334],[351,0,330,334]],["COR T1","COR STIR"]],
+ "hip6/add.jpg":[771,287,[[0,0,440,287],[444,0,327,287]]],
+ "hip6/lfc.jpg":[788,297,[[0,0,387,297],[402,0,386,297]]],
+ "hip6/min.jpg":[750,367,[[0,0,375,367],[375,0,375,367]]],
+ "hip6/obt.jpg":[653,327,[[0,0,321,327],[360,0,293,327]]],
+ "hip6/post.jpg":[700,355,[[0,0,253,177],[253,0,265,177],[518,0,182,177],[0,177,253,178],[253,177,265,178],[518,177,182,178]]],
+ "liver-mri/hemangioma-t2.jpg":[600,473,[[0,0,292,280],[296,0,304,280],[0,283,292,190],[296,283,304,190]]],
+ "myoma-stage7/esur3.jpg":[746,537,[[0,0,254,186],[254,0,250,186],[504,0,242,186],[0,186,254,145],[254,186,250,145],[504,186,242,145],[0,331,254,206],[254,331,250,206],[504,331,242,206]]],
+ "myoma-stage7/esur4.jpg":[746,217,[[0,0,244,217],[244,0,231,217],[475,0,271,217]]],
+ "myoma-stage7/umd-fig5.png":[1655,1322,[[159,2,410,365],[608,2,414,365],[1058,2,413,365],[180,452,412,366],[631,452,411,366],[1081,452,367,366],[1,900,414,367],[448,900,363,366],[845,900,365,366],[1243,900,411,366]],["FIGO 0","FIGO 1","FIGO 2","FIGO 3","FIGO 4","FIGO 5","FIGO 6","FIGO 7","FIGO 8","FIGO 2–5"]],
+ "neurofibromatosis/optic-glioma.jpg":[1500,567,[[0,0,500,567],[500,0,500,567],[1000,0,500,567]]],
+ "neurofibromatosis/sphenoid-dysplasia.jpg":[1500,900,[[0,0,410,450],[410,0,403,450],[0,450,410,450],[410,450,403,450],[813,0,687,900]]],
+ "neurofibromatosis/vestibular-bilateral.jpg":[643,251,[[0,0,215,251],[215,0,215,251],[430,0,213,251]]],
+ "nvc310/v-contact-fig1.png":[1010,363,[[0,0,475,363],[475,0,535,363]]],
+ "optic-cases/mog.jpg":[2892,2164,[[0,0,1446,1074],[1446,0,1446,1074],[0,1142,1446,1022],[1446,1142,1446,1022]]],
+ "optic-cases/neuritis.png":[813,615,[[0,0,270,275],[270,0,272,275],[542,0,271,275],[0,275,270,340],[270,275,272,340],[542,275,271,340]]],
+ "orbit-tumor-cases/malt.png":[642,344,[[0,0,331,174],[331,0,311,174],[0,174,331,170],[331,174,311,170]]],
+ "orbit-tumor-cases/schwannoma.jpg":[630,344,[[0,0,315,168],[315,0,315,168],[151,168,315,176]]],
+ "orbit-vascular-cases/cvm.jpg":[969,1436,[[0,0,476,476],[492,0,477,476],[0,480,476,476],[492,480,477,476],[0,961,476,475],[492,961,477,475]]],
+ "ovary-stage4/elged2.jpg":[1500,1007,[[0,0,497,505],[497,0,504,505],[1001,0,499,505],[0,505,497,502],[497,505,504,502],[1001,505,499,502]]],
+ "pancreas-mri/pdac-head.jpg":[1593,1070,[[0,0,792,528],[803,0,790,528],[0,541,792,529],[803,541,790,529]]],
+ "pelvis-clinical/adt-response.jpg":[756,814,[[0,0,250,395],[250,0,251,395],[501,0,255,395],[0,395,250,419],[250,395,251,419],[501,395,255,419]]],
+ "pelvis-clinical/bph-a.jpg":[759,1206,[[0,0,602,403],[602,0,157,403],[0,403,602,398],[602,403,157,398],[0,801,602,405],[602,801,157,405]]],
+ "pelvis-clinical/epe-esur.jpg":[666,990,[[0,0,333,325],[333,0,333,325],[0,325,333,327],[333,325,333,327],[0,652,333,338],[333,652,333,338]]],
+ "pelvis-clinical/epe-grades.jpg":[699,626,[[0,0,355,315],[355,0,344,315],[0,315,355,311],[355,315,344,311]]],
+ "pelvis-clinical/prostatitis-focal-a.jpg":[764,408,[[0,0,386,408],[386,0,378,408]]],
+ "pelvis-clinical/prostatitis-focal-b.jpg":[760,786,[[0,0,381,394],[381,0,379,394],[0,394,381,392],[381,394,379,392]]],
+ "pelvis-clinical/prostatitis.jpg":[715,745,[[0,0,369,375],[369,0,346,375],[0,375,369,370],[369,375,346,370]]],
+ "pelvis-clinical/pz-cancer.jpg":[742,379,[[0,0,275,190],[275,0,280,190],[0,190,275,189],[275,190,280,189],[555,0,187,190]],["T2","ADC","DWI b1500","DWI b2000","Гистология"]],
+ "pelvis-clinical/rp-dce.jpg":[672,407,[[0,0,224,205],[224,0,224,205],[448,0,224,205],[0,205,224,202],[224,205,224,202],[448,205,224,202]]],
+ "pelvis-clinical/rp-recurrence.jpg":[787,517,[[0,0,396,261],[396,0,391,261],[0,261,396,256],[396,261,391,256]]],
+ "pelvis-clinical/rp-scar.jpg":[738,484,[[0,0,389,247],[389,0,349,247],[0,247,389,237],[389,247,349,237]]],
+ "pelvis-clinical/rt-after.jpg":[800,193,[[0,0,200,193],[200,0,200,193],[400,0,200,193],[600,0,200,193]]],
+ "pelvis-clinical/rt-before.jpg":[800,195,[[0,0,200,195],[200,0,200,195],[400,0,200,195],[600,0,200,195]]],
+ "pelvis-clinical/rt-recurrence.jpg":[673,406,[[0,0,224,205],[224,0,224,205],[448,0,225,205],[0,205,224,201],[224,205,224,201],[448,205,225,201]]],
+ "pelvis-clinical/svi-hemorrhage.jpg":[728,274,[[0,0,353,274],[353,0,375,274]]],
+ "pelvis-clinical/svi.jpg":[675,360,[[0,0,341,360],[341,0,334,360]]],
+ "pelvis-clinical/tz-a.jpg":[760,788,[[0,0,383,396],[383,0,377,396],[0,396,383,392],[383,396,377,392]]],
+ "pelvis-clinical/urethral-abscess.jpg":[609,917,[[0,0,349,298],[349,0,260,298],[0,298,349,312],[349,298,260,312],[0,610,349,307],[349,610,260,307]]],
+ "pelvis-clinical/urethral-anastomosis.jpg":[729,211,[[0,0,185,211],[185,0,141,211],[326,0,159,211],[485,0,244,211]]],
+ "pelvis-clinical/urethral-stricture.jpg":[708,600,[[0,0,260,345],[260,0,272,345],[532,0,176,345],[0,345,708,255]]],
+ "pelvis-clinical/urethral-trauma.jpg":[744,743,[[0,0,368,370],[368,0,376,370],[0,370,368,373],[368,370,376,373]]],
+ "perianal-cases/aly-1.jpg":[1770,1297,[[0,0,592,660],[592,0,580,660],[1172,0,598,660],[584,660,610,637]]],
+ "perianal-cases/aly-2.jpg":[1770,647,[[0,0,590,647],[590,0,590,647],[1180,0,590,647]]],
+ "rectal-cases/anatomy-01.jpg":[1593,527,[[0,0,796,527],[796,0,797,527]]],
+ "rectal-cases/staging-13.png":[1418,641,[[0,0,709,641],[709,0,709,641]]],
+ "renal-adrenal-mri/renal-cyst.jpg":[778,317,[[0,0,260,317],[260,0,260,317],[520,0,258,317]]],
+ "renal-adrenal-mri/renal-subtraction.jpg":[771,678,[[0,0,366,331],[376,0,395,331],[0,340,366,338],[376,340,395,338]]],
+ "retroperitoneum-imaging/dedifferentiated.jpg":[754,383,[[0,0,377,383],[377,0,377,383]]],
+ "retroperitoneum-imaging/fibrosis-mr.jpg":[750,369,[[0,0,366,369],[381,0,369,369]]],
+ "shoulder-inflammation/biceps.jpg":[691,178,[[0,0,265,178],[265,0,210,178],[475,0,216,178]]],
+ "shoulder-inflammation/effusion-original.webp":[1497,1521,[[0,0,505,504],[505,0,495,504],[1000,0,497,504],[0,504,505,506],[505,504,495,506],[1000,504,497,506],[0,1010,505,511],[505,1010,495,511],[1000,1010,497,511]]],
+ "shoulder-inflammation/gr1.jpg":[790,250,[[0,0,263,250],[263,0,267,250],[530,0,260,250]]],
+ "shoulder-inflammation/gr4.jpg":[790,228,[[0,0,260,228],[260,0,260,228],[520,0,270,228]]],
+ "shoulder-inflammation/gr6.jpg":[790,250,[[0,0,263,250],[263,0,267,250],[530,0,260,250]]],
+ "shoulder-inflammation/staging-original.jpg":[539,538,[[0,0,270,265],[270,0,269,265],[0,265,270,273],[270,265,269,273]]],
+ "shoulder-stage9/sugaya-i-v.png":[969,473,[[0,0,478,473],[478,0,491,473]]],
+ "shoulder380/infraspinatus.jpg":[763,346,[[0,0,366,346],[396,0,367,346]]],
+ "shoulder380/magic-angle.jpg":[771,427,[[0,0,372,427],[372,0,399,427]]],
+ "shoulder380/track-ct.jpg":[800,408,[[0,0,410,408],[410,0,390,408]]],
+ "shoulder380/track-mr.jpg":[800,406,[[0,0,412,406],[412,0,388,406]]],
+ "shoulder381/ac-distance.jpg":[728,384,[[0,0,728,195],[0,195,728,189]]],
+ "shoulder381/ac-osteolysis-arthritis.jpg":[676,458,[[0,0,225,230],[225,0,226,230],[451,0,225,230],[0,230,225,228],[225,230,226,228],[451,230,225,228]]],
+ "shoulder381/ac-osteolysis-rx-mr.jpg":[749,344,[[0,0,402,344],[402,0,347,344]]],
+ "shoulder381/intact-signal.jpg":[795,325,[[0,0,398,325],[398,0,397,325]]],
+ "shoulder381/intact-timing.jpg":[795,707,[[0,0,398,352],[398,0,397,352],[0,352,398,355],[398,352,397,355]]],
+ "shoulder381/retear-two-planes.jpg":[650,294,[[0,0,330,294],[330,0,320,294]]],
+ "spine246/infection-1.png":[3196,1127,[[0,0,1040,1127],[1040,0,1080,1127],[2120,0,1076,1127]]],
+ "spine246/infection-5.png":[2232,2048,[[0,0,1122,2048],[1167,0,1065,2048]]],
+ "spine6/11.jpg":[609,259,[[0,0,196,259],[206,0,196,259],[412,0,197,259]]],
+ "spine6/12.jpg":[519,336,[[0,0,255,336],[264,0,255,336]]],
+ "spine6/13.jpg":[706,260,[[0,0,229,260],[239,0,229,260],[476,0,230,260]]],
+ "spine6/14.jpg":[608,259,[[0,0,196,259],[206,0,196,259],[412,0,196,259]]],
+ "spine6/17.jpg":[546,227,[[0,0,182,131],[182,0,182,131],[364,0,182,131],[0,131,91,96],[91,131,91,96],[182,131,91,96],[273,131,91,96],[364,131,91,96],[455,131,91,96]]],
+ "spine6/26.jpg":[610,229,[[0,0,228,229],[265,0,167,229],[442,0,168,229]]],
+ "spine6/31.jpg":[608,255,[[0,0,192,255],[207,0,194,255],[414,0,194,255]]],
+ "spine6/8.jpg":[707,484,[[0,0,231,246],[231,0,243,246],[474,0,233,246],[0,246,231,238],[231,246,243,238],[474,246,233,238]]],
+ "spine6/count.jpg":[394,404,[[0,0,108,404],[116,0,101,404],[224,0,170,404]]],
+ "spine6/op1.jpg":[609,554,[[0,0,300,280],[300,0,309,280],[0,284,300,270],[300,284,309,270]]],
+ "spine6/op10.jpg":[547,163,[[0,0,109,163],[109,0,111,163],[220,0,144,163],[364,0,183,163]]],
+ "spine6/op11.jpg":[520,578,[[0,0,196,304],[196,0,324,304],[0,308,196,270],[196,308,324,270]]],
+ "spine6/op12.jpg":[520,353,[[0,0,201,353],[201,0,319,162],[201,162,319,191]]],
+ "spine6/op13.jpg":[520,490,[[0,0,262,490],[262,0,258,237],[262,237,258,253]]],
+ "spine6/op14.jpg":[520,642,[[0,0,185,309],[185,0,335,309],[0,314,185,328],[185,314,335,328]]],
+ "spine6/op2.jpg":[520,298,[[0,0,345,298],[345,0,175,298]]],
+ "spine6/op3.jpg":[520,469,[[0,0,259,233],[262,0,258,233],[0,236,259,233],[262,236,258,233]]],
+ "spine6/op4.jpg":[547,132,[[0,0,93,132],[93,0,168,132],[261,0,79,132],[340,0,104,132],[444,0,103,132]]],
+ "spine6/op5.jpg":[709,647,[[0,0,384,315],[386,0,323,315],[0,323,384,324],[386,323,323,324]]],
+ "spine6/op6.jpg":[547,171,[[0,0,99,171],[99,0,102,171],[201,0,120,171],[321,0,111,171],[432,0,115,171]]],
+ "spine6/op7.jpg":[520,279,[[0,0,260,279],[260,0,260,279]]],
+ "spine6/op8.jpg":[394,587,[[0,0,394,326],[0,335,394,252]]],
+ "spine6/op9.jpg":[709,283,[[0,0,210,283],[210,0,195,283],[405,0,304,283]]],
+ "spine6/w13.jpg":[765,579,[[0,0,354,579],[410,0,355,579]]],
+ "spine6/w18.jpg":[641,459,[[0,0,284,459],[349,0,292,459]]],
+ "spine6/w20.jpg":[686,323,[[0,0,331,323],[354,0,332,323]]],
+ "spine6/w31.jpg":[782,658,[[0,0,378,658],[392,0,390,310],[392,310,390,348]]],
+ "spine6/whole.jpg":[787,815,[[0,0,393,450],[393,0,394,450],[0,488,393,327],[393,488,394,327]]],
+ "spine6/zones.jpg":[653,514,[[0,0,265,514],[344,0,309,247],[344,247,309,267]]],
+ "tethered-cord/arachnoid-cyst.jpg":[750,245,[[0,0,250,245],[250,0,253,245],[503,0,247,245]]],
+ "tethered-cord/dermal-sinus.jpg":[750,381,[[0,0,349,381],[349,0,401,381]]],
+ "tethered-cord/dural-ectasia.jpg":[781,296,[[0,0,170,147],[0,147,170,149],[170,0,213,296],[383,0,198,296],[581,0,200,296]]],
+ "tethered-cord/filar-lipoma.jpg":[750,128,[[0,0,342,128],[342,0,201,128],[543,0,207,128]]],
+ "tethered-cord/lipomyelomeningocele.jpg":[580,154,[[0,0,161,154],[161,0,210,154],[371,0,209,154]]],
+ "tethered-cord/split-cord.jpg":[750,208,[[0,0,236,208],[236,0,290,208],[526,0,224,208]]],
+ "wrist-comparisons/borstel-fig11.jpg":[1662,547,[[0,0,548,547],[553,0,553,547],[1111,0,551,547]]],
+ "wrist-comparisons/distal-avulsion.png":[1000,840,[[0,0,497,425],[504,0,496,425],[0,432,497,408],[504,432,496,408]]],
+ "wrist-comparisons/guyon-compression.webp":[1200,677,[[0,0,698,335],[0,335,698,342],[703,0,497,677]]],
+ "wrist-comparisons/kienbock.jpg":[1544,1420,[[0,0,779,706],[790,0,754,706],[0,716,779,704],[790,716,754,704]]],
+ "wrist-comparisons/sl-tilt.jpg":[1626,1407,[[0,0,760,739],[0,739,760,668],[760,0,866,1407]]],
+};
+// Viewer
+export function panels(file){
+ const entry=layouts[file];
+ if(!entry)return [];
+ const [width,height,boxes,notes]=entry;
+ return boxes.map(([x,y,w,h],i)=>({width,height,x,y,w,h,note:notes?.[i]||''}));
+}
+export function placePanel(img,p){
+ img.style.cssText='display:block!important;position:absolute!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:none!important;border-radius:0!important;object-fit:fill!important;'+
+  'width:'+100*p.width/p.w+'%!important;height:'+100*p.height/p.h+'%!important;left:'+(-100*p.x/p.w)+'%!important;top:'+(-100*p.y/p.h)+'%!important';
+}
+export function panelPicker(list,index,change){
+ const bar=document.createElement('div');
+ bar.className='panel421';bar.setAttribute('role','group');bar.setAttribute('aria-label','Выбор кадра');
+ bar.style.cssText='display:flex;align-items:center;gap:6px;max-width:100%;margin:4px 0;flex-wrap:wrap';
+ const label=document.createElement('span');
+ label.style.cssText='font-size:14px;color:#c1d9e4';
+ const buttons=list.map((p,j)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=j+1;
+  b.style.cssText='min-height:44px;min-width:44px;flex:none;padding:4px;font-size:16px;border:1px solid #49717e;border-radius:10px';
+  b.setAttribute('aria-label','Кадр '+(j+1)+' из '+list.length+(p.note?' · '+p.note:''));
+  b.onclick=()=>{select(j);change(j)};bar.append(b);return b;
+ });
+ bar.append(label);
+ function select(n){
+  buttons.forEach((b,j)=>{
+   b.setAttribute('aria-pressed',j===n);
+   b.style.background=j===n?'#99e7d6':'#162933';b.style.color=j===n?'#09232b':'#def0f8';
+  });
+  label.textContent=list[n].note||'Кадр '+(n+1)+' из '+list.length;
+ }
+ select(index);return bar;
+}
+function slot(){
+ const s=document.createElement('span');
+ s.style.cssText='position:relative;min-width:0;display:block;width:100%;overflow:hidden;margin:auto;background:#03070a;cursor:zoom-in';
+ return s;
+}
+function enlarge(img,list,index){
+ const dlg=document.createElement('dialog'),pan=document.createElement('div'),frame=slot();
+ dlg.style.cssText='background:#0b1821;padding:6px;width:98vw;max-width:98vw;max-height:96dvh;box-sizing:border-box;border:0;color:white';
+ pan.style.cssText='overflow:auto;max-height:65dvh;overscroll-behavior:contain';
+ const pic=new Image();pic.src=img.src;pic.alt=img.alt;frame.append(pic);pan.append(frame);
+ const controls=document.createElement('div');controls.style.cssText='display:flex;gap:5px;flex-wrap:wrap';
+ function scale(z){
+  frame.style.width=z*100+'%';
+  pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)/2;pan.scrollTop=(pan.scrollHeight-pan.clientHeight)/2;
+  for(const b of controls.querySelectorAll('[data-mag]'))b.setAttribute('aria-pressed',+b.dataset.mag===z);
+ }
+ for(const z of [1,2,3,0]){
+  const b=document.createElement('button');b.type='button';b.textContent=z?'×'+z:'Закрыть';
+  b.style.minHeight='44px';if(z)b.dataset.mag=z;b.onclick=()=>z?scale(z):dlg.close();controls.append(b);
+ }
+ function show(j){const p=list[j];frame.style.aspectRatio=p.w+'/'+p.h;placePanel(pic,p);scale(1)}
+ dlg.append(controls,pan,panelPicker(list,index,show));document.body.append(dlg);
+ dlg.onclose=()=>dlg.remove();dlg.showModal();show(index);
+}
+// Only plain clinical illustrations in the selected viewers. Atlas slices,
+// existing cropped galleries and images with anatomical overlays stay untouched.
+export function installPanels(root){
+ if(!root||root.dataset.frames421)return;
+ root.dataset.frames421='1';
+ const seen=new WeakMap(),selected=new Map();
+ function mount(img){
+  if(!root.contains(img)||!img.getAttribute('src')||img.closest('dialog,.panelCrop,.a274-frame,.film419,.g283crop,.nav-thumb,.panel421,[data-box]'))return;
+  const file=img.src.split('/').slice(-2).join('/'),previous=seen.get(img);
+  if(previous?.file===file)return;
+  previous?.undo();
+  const list=panels(file);if(!list.length)return;
+  const old=img.style.cssText,frame=slot(),outer=img.closest('button,a');
+  const route=outer?.matches('a')&&!/\.(?:jpe?g|png|webp)$/i.test(outer.getAttribute('href')||'');
+  const zoom=img.nextElementSibling?.matches('button[onclick^="zoom"]')?img.nextElementSibling:img.closest('[data-fig]')?.querySelector('.enlarge');
+  let index=selected.get(file)||0;
+  const open=e=>{e.preventDefault();e.stopImmediatePropagation();enlarge(img,list,index)};
+  function show(j){
+   index=j;selected.set(file,j);
+   const p=list[j];frame.style.aspectRatio=p.w+'/'+p.h;
+   frame.style.maxWidth=(60*p.w/p.h)+'dvh';placePanel(img,p);
+  }
+  const bar=panelPicker(list,index,show);
+  img.before(frame);frame.append(img);
+  (outer||img.closest('[data-fig] .frame')||frame).after(bar);
+  if(route){
+   const b=document.createElement('button');b.type='button';b.textContent='Увеличить';b.onclick=open;bar.append(b);
+  }
+  if(!route)(outer||frame).addEventListener('click',open,true);
+  if(zoom)zoom.addEventListener('click',open,true);
+  else if(!outer){
+   frame.tabIndex=0;frame.setAttribute('role','button');frame.setAttribute('aria-label','Увеличить кадр');
+   frame.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')open(e)};
+  }
+  seen.set(img,{file,undo(){
+   (outer||frame).removeEventListener('click',open,true);zoom?.removeEventListener('click',open,true);bar.remove();frame.replaceWith(img);img.style.cssText=old;seen.delete(img);
+  }});
+  show(index);
+ }
+ new MutationObserver(records=>{
+  for(const r of records){
+   if(r.type==='attributes'&&r.target.tagName==='IMG')mount(r.target);
+   for(const n of r.addedNodes)if(n.nodeType===1){
+    if(n.tagName==='IMG')mount(n);else n.querySelectorAll('img').forEach(mount);
+   }
+  }
+ }).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+ root.querySelectorAll('img').forEach(mount);
+}

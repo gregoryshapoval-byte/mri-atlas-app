@@ -1,3 +1,4 @@
+import {panels,panelPicker,placePanel} from './clinical-frames.js';
 import {media} from './console-media.js';
 import {forms} from './report-forms18.js';
 import {composeReport,reportIssues} from './report251-core.js';
@@ -43,7 +44,8 @@ function viewer(box,frames,area){
  const buttons=node('div','','row419'),view=node('div','','viewport419'),film=node('div','','film419');
  const title=node('strong'),caption=node('small'),tools=node('div','','row419'),link=node('a','Открыть в атласе');
  view.append(film);
- box.append(buttons,view,tools,title,caption,link);
+ const bar=node('div');
+ box.append(buttons,view,bar,tools,title,caption,link);
  // Zero means the per-frame focus. Positive values are multiples of the whole frame.
  const position=()=>({x:view.scrollLeft,y:view.scrollTop});
  view.addEventListener('scroll',()=>save(),{passive:true});
@@ -51,10 +53,22 @@ function viewer(box,frames,area){
   if(drawn&&current>=0&&view.clientWidth&&film.querySelector('img')?.naturalWidth)
    Object.assign(positions[current],position());
  };
- function show(i){
+ function show(i,part){
   save();drawn=false;
   current=i;box.dataset.frame=i;
-  const f=frames[i],pos=positions[i]??={zoom:f.focus?0:1};
+  const f=frames[i],list=panels(f.file);
+  const target=f.focus&&list.findIndex(p=>Math.abs(p.x+p.w/2-f.focus[0]*p.width)<=p.w/2&&Math.abs(p.y+p.h/2-f.focus[1]*p.height)<=p.h/2);
+  const first=target>=0?target:0;
+  const index=part??positions[i]?.part??first,panel=list[index];
+  if(part!=null)positions[i]=null;
+  const pos=positions[i]??={part:index,zoom:f.focus&&index===first?0:1};
+  box.dataset.part=index;
+  // A single disease-specific tab must never show the adjacent grades from the same plate.
+  const fixed=/^(chondral326|hepple276|myoma-stage7|ovary-stage4|ankle-console)\//.test(f.file);
+  bar.replaceChildren();bar.hidden=!panel||fixed;
+  if(panel&&!fixed)bar.append(panelPicker(list,index,j=>{if(index!==j)show(i,j)}));
+  const focus=panel&&f.focus?[(f.focus[0]*panel.width-panel.x)/panel.w,(f.focus[1]*panel.height-panel.y)/panel.h,Math.min(1,f.focus[2]*panel.width/panel.w),Math.min(1,f.focus[3]*panel.height/panel.h)]:f.focus;
+  const aspect=()=>panel?panel.w/panel.h:f.tile!=null?1:img.naturalWidth/img.naturalHeight;
   [...buttons.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
   title.textContent=f.title;
   caption.textContent=f.caption||'Учебный кадр';
@@ -67,12 +81,13 @@ function viewer(box,frames,area){
   function draw(){
    if(!img.isConnected||!img.naturalWidth||!view.clientWidth)return;
    const tile=f.tile!=null;
-   const ratio=tile?1:img.naturalWidth/img.naturalHeight;
-   const [cx,cy,fw,fh]=f.focus||[.5,.5,1,1];
+   const ratio=aspect();
+   const [cx,cy,fw,fh]=pos.zoom?[.5,.5,1,1]:focus||[.5,.5,1,1];
    const fit=Math.min(view.clientWidth,view.clientHeight*ratio);
    const w=pos.zoom?fit*pos.zoom:Math.min(view.clientWidth/fw,view.clientHeight*ratio/fh);
    film.style.width=w+'px';film.style.height=w/ratio+'px';film.style.overflow='hidden';
-   if(tile){
+   if(panel)placePanel(img,panel);
+   else if(tile){
     img.style.width=(100*img.naturalWidth/256)+'%';
     img.style.transform='translate('+(-100*(f.tile%6)*256/img.naturalWidth)+'%,'+(-100*Math.floor(f.tile/6)*256/img.naturalHeight)+'%)';
    }
@@ -83,14 +98,14 @@ function viewer(box,frames,area){
   function pressed(){
    for(const b of tools.querySelectorAll('[data-scale]'))b.setAttribute('aria-pressed',String(Number(b.dataset.scale)===pos.zoom));
   }
-  for(const z of f.focus?[0,1,2,3]:[1,2,3]){
+  for(const z of f.focus&&index===first?[0,1,2,3]:[1,2,3]){
    const b=action(z===0?'Прицельно':z===1?'Весь кадр':'×'+z,()=>{
     const rect=film.getBoundingClientRect(),frame=view.getBoundingClientRect();
     delete pos.x;delete pos.y;
     if(z>1&&rect.width&&rect.height&&img.naturalWidth){
      const x=(frame.left+frame.width/2-rect.left)/rect.width;
      const y=(frame.top+frame.height/2-rect.top)/rect.height;
-     const ratio=f.tile!=null?1:img.naturalWidth/img.naturalHeight;
+     const ratio=aspect();
      const w=Math.min(view.clientWidth,view.clientHeight*ratio)*z;
      pos.x=x*w-view.clientWidth/2;pos.y=y*w/ratio-view.clientHeight/2;
     }
@@ -104,7 +119,7 @@ function viewer(box,frames,area){
    const toggle=action('Метка',()=>{dot.hidden=!dot.hidden;toggle.setAttribute('aria-pressed',!dot.hidden)});
    toggle.setAttribute('aria-pressed','true');tools.append(toggle);
   }
-  box.restoreView=(zoom,x,y)=>{box.dataset.zoom=zoom;Object.assign(pos,{zoom,x,y});pressed();draw()};
+  box.restoreView=(zoom,x,y,part)=>{if(list[part]&&part!==index){show(i,part);box.restoreView(zoom,x,y);return;}box.dataset.zoom=zoom;Object.assign(pos,{zoom,x,y});pressed();draw()};
   img.onload=draw;img.onerror=()=>{if(current===i)caption.textContent='Не удалось открыть снимок'};
   img.src=f.file;
   box.redrawFrame=draw;

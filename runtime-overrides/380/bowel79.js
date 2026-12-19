@@ -36,7 +36,7 @@ const figures={
 }
 function showCase(host,id){
  const [,title,note,ref,no]=figures[id], [name,doi]=sources[ref]
- const frame=host.querySelector('.frame'),pic=frame.firstElementChild
+ const frame=host.querySelector('.frame'),pic=frame.querySelector('img')
  frame.classList.remove('big')
  frame.scrollLeft=frame.scrollTop=0
  pic.alt=title;pic.src='abd79/'+id+'.png'

@@ -127,3 +127,8 @@ if (/\/(adenomyosis|fibroids|mullerian-anomalies|pelvic-prolapse|cervical-cancer
 if(/\/(?:orbit-(?:apex|globe|inflammation|lacrimal|muscles|tumors|vascular)|optic-pathway|shoulder-labrum|rectal-post-treatment)\.html$/.test(location.pathname)){
  void import('./case-console.js');
 }
+
+if(/\/(?:cuff|shoulder-(?:ac-joint|arthritis|postop|instability)|prostate-cancer|tethered-cord|nvc310)\.html$/.test(location.pathname)){
+ const main=document.querySelector('main');
+ if(main)void import('./clinical-frames.js').then(m=>m.installPanels(main));
+}

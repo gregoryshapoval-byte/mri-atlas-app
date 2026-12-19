@@ -431,4 +431,8 @@ function render(){
  window.scrollTo(0,0)
 }
 topic.onchange=()=>location.hash=topic.value;window.onhashchange=render;render();
+</script>
+<script type="module">
+import {installPanels} from './clinical-frames.js';
+installPanels(document.querySelector('main'));
 </script></html>

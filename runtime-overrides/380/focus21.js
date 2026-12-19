@@ -1,3 +1,4 @@
+import {panels,panelPicker,placePanel} from './clinical-frames.js';
 import {sources,frames,topics} from './focus21-data.js';
 import {mountWork} from './console-work.js';
 const $=id=>document.getElementById(id);
@@ -20,20 +21,23 @@ function addLink(host,label,url){
 }
 for(const [label,url] of info.links)addLink($('related'),label,url);
 const positions=new Map(),pic=$('image'),view=$('viewport');
+const pane=document.createElement('div'),bar=document.createElement('div'),parts=new Map();
+pane.style.cssText='position:relative;overflow:hidden;margin:auto';
+view.before(bar);view.append(pane);pane.append(pic);
 let active='',serial=0;
 function zoom(z,x=0,y=0){
  view.classList.toggle('zoom',z>1);
- pic.style.width=z*100+'%';
+ pane.style.width=z*100+'%';
  for(const b of document.querySelectorAll('[data-z]'))b.setAttribute('aria-pressed',String(+b.dataset.z===z));
  view.scrollLeft=x;view.scrollTop=y;
 }
 function remember(){
- if(active)positions.set(active,[parseFloat(pic.style.width||100)/100,view.scrollLeft,view.scrollTop]);
+ if(active)positions.set(active,[parseFloat(pane.style.width||100)/100,view.scrollLeft,view.scrollTop]);
 }
 for(const b of document.querySelectorAll('[data-z]'))b.onclick=()=>{
- const sx=(view.scrollLeft+view.clientWidth/2)/pic.clientWidth,sy=(view.scrollTop+view.clientHeight/2)/pic.clientHeight;
+ const sx=(view.scrollLeft+view.clientWidth/2)/pane.clientWidth,sy=(view.scrollTop+view.clientHeight/2)/pane.clientHeight;
  zoom(+b.dataset.z);
- view.scrollLeft=sx*pic.clientWidth-view.clientWidth/2;view.scrollTop=sy*pic.clientHeight-view.clientHeight/2;
+ view.scrollLeft=sx*pane.clientWidth-view.clientWidth/2;view.scrollTop=sy*pane.clientHeight-view.clientHeight/2;
 };
 const pairs={node0:'cyst0',node1:'cyst1',node2:'cyst2',pleo:'war','pleo-adc':'war-adc',npc:'hyper',sup:'alt-arm',glute:'alt-leg',pin:'ain',morel:'ham'};
 const reverse=Object.fromEntries(Object.entries(pairs).map(([a,b])=>[b,a]));
@@ -50,6 +54,17 @@ function select(key){
  $('caption').textContent=f.caption;
  pic.alt=f.title;pic.onload=()=>{if(n===serial)zoom(...(positions.get(key)||[1]))};
  pic.onerror=()=>{$('caption').textContent='Снимок недоступен. Проверьте комплект ресурсов.'};
+ const list=panels(f.file);
+ bar.replaceChildren();bar.hidden=!list.length;
+ function part(j){
+  parts.set(key,j);const p=list[j];
+  pane.style.aspectRatio=p.w+'/'+p.h;placePanel(pic,p);
+ }
+ pic.style.cssText='';pane.style.aspectRatio='';
+ if(list.length){
+  const index=parts.get(key)||0;part(index);
+  bar.append(panelPicker(list,index,j=>{part(j);zoom(1)}));
+ }
  pic.src=f.file;
  const [author,journal,year,doi]=sources[f.ref];
  const box=$('source');box.replaceChildren(author+' · '+journal+' · '+year+' · рис. '+f.fig+'. Отдельные панели выделены из публикации и масштабированы. Подписи MRI Atlas. Внешние ссылки требуют интернета.',document.createElement('br'));

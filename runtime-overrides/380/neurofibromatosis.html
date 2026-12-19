@@ -208,5 +208,8 @@
   <div><h2 id="zoom-title">МРТ-пример</h2><button type="button" id="zoom-close">Закрыть</button></div>
   <img alt="">
 </dialog>
-</body>
+<script type="module">
+import {installPanels} from './clinical-frames.js';
+installPanels(document.querySelector('main'));
+</script></body>
 </html>

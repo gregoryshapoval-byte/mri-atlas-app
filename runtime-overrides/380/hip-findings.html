@@ -86,4 +86,8 @@ function render(){
  window.scrollTo(0,0)
 }
 window.onhashchange=render;render()
+</script>
+<script type="module">
+import {installPanels} from './clinical-frames.js';
+installPanels(document.querySelector('main'));
 </script></html>
