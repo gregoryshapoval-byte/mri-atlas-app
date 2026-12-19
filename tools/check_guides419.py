@@ -17,7 +17,7 @@ async def main():
    else:await route.fulfill(status=404,body='')
   base='http://127.0.0.1:8137/'
   await b.contexts[0].route('**/*',serve)
-  page.on('pageerror',lambda e: print('ERR',str(e)[:110],flush=True))
+  page.on("pageerror",lambda e:failures.append(("index.html",str(e)[:130])))
   page.set_default_timeout(60000)
   await page.goto(base+'index.html')
   await page.locator('#openGuide419').click()
@@ -45,6 +45,14 @@ async def main():
       selector='dialog[open][aria-label="МРТ и схемы"]' if target=='texture419' else '#'+target
       await p.locator(selector).first.wait_for(state='visible',timeout=15000)
      await p.wait_for_timeout(650)
+     if target and target!='texture419':
+      # A viewer can briefly display its default tab before re-rendering the requested block.
+      await p.wait_for_function('''id=>{
+       const el=document.getElementById(id);
+       if(!el||el.getAttribute('aria-selected')==='false')return false;
+       const box=el.getBoundingClientRect();
+       return box.height>=1 && box.top>=-70 && box.top<innerHeight-14;
+      }''',arg=target,timeout=12000)
      result=await p.evaluate("""async initial=>{
       const q=new URLSearchParams(initial.split('#')[0].split('?')[1]),key=q.get('guide419'),id=q.get('area');
       if(id){

@@ -2,17 +2,27 @@
 const requested=new URL(performance.getEntriesByType('navigation')[0]?.name||location.href).searchParams.get('guide419');
 if(requested && (await import('./guide-data419.js')).guideRows.some(([,url])=>
  url.split('?')[0]===location.pathname.split('/').pop() && new URL(url,location.href).searchParams.get('guide419')===requested)){
- let attempts=0;
+ let stopped=false,scheduled=false;
+ const observer=new MutationObserver(()=>{
+  const n=document.getElementById(requested);
+  if(n&&(n.closest('[data-compact13],[data-intro14],[hidden]')||n.getAttribute('aria-selected')==='false'))schedule();
+ });
+ function stop(){stopped=true;observer.disconnect()}
+ function schedule(){
+  if(stopped||scheduled)return;
+  scheduled=true;
+  requestAnimationFrame(()=>{scheduled=false;if(!stopped)void reveal()});
+ }
  async function reveal(){
   if(requested==='texture419'){
    const {openAtlas}=await import('./breast-atlas.js');openAtlas('texture');return;
   }
   const node=document.getElementById(requested);
-  if(!node){if(++attempts<40)setTimeout(reveal,100);return}
+  if(!node)return;
   if(node.closest('[data-intro14]'))document.querySelector('button.intro14[aria-expanded=false]')?.click();
   if(node.closest('[data-compact13]')){
    const {revealReview}=await import('./clinical-review.js');
-   revealReview(node);
+   if(stopped)return;revealReview(node);
   }
   const modal=node.closest('dialog');
   if(modal&&!modal.open)modal.showModal();
@@ -27,21 +37,21 @@ if(requested && (await import('./guide-data419.js')).guideRows.some(([,url])=>
   }
   if(node.matches('[role=tab],button[id^=tab-],button[id^=neck-tab-],button[id^=tab]')&&node.getAttribute('aria-selected')!=='true')node.click();
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(stopped||!node.isConnected)return;
     node.style.scrollMarginTop='72px';node.scrollIntoView({block:'start',behavior:'instant'});
   }));
  }
  // Some viewers replace the URL and collapse their reference block during initial render.
  function ready(){
   if(performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;
-  requestAnimationFrame(()=>requestAnimationFrame(async()=>{
-   await reveal();
-   if(requested==='texture419')return;
-   const node=document.getElementById(requested);
-   if(!node)return;
-   const retry=()=>{if(node.closest('[data-intro14],[data-compact13]'))reveal()};
-   const timer=setTimeout(retry,240);
-   for(const event of ['pointerdown','keydown','wheel'])document.addEventListener(event,()=>clearTimeout(timer),{once:true,passive:true});
-  }));
+  if(requested==='texture419'){void reveal();return}
+  // The orbit viewer and the compact clinical panels are loaded asynchronously.
+  // Stop following changes as soon as the reader takes control.
+  for(const event of ['pointerdown','keydown','wheel','touchstart'])document.addEventListener(event,stop,{once:true,passive:true,capture:true});
+  window.addEventListener('pagehide',stop,{once:true});
+  observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-compact13','data-intro14','hidden','aria-selected']});
+  setTimeout(stop,15000);
+  schedule();
  }
  if(document.readyState==='complete')ready();else window.addEventListener('load',ready,{once:true});
 }
