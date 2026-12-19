@@ -388,7 +388,18 @@ for(let n=1;n<=5;n++){
 }
 addShortcut('male-pelvis','prostate-recurrence.html?case338=pirr-3&frame=5#real338','PI-RR 5 · после ЛТ','PI-RR 5');
 export function directCases(query,region){
-  const rows=directIndex.get(shortcutKey(query))||[];
+  const key=shortcutKey(query);
+  let rows=directIndex.get(key)||[];
+  // Suggest only an unambiguous completion of the final word, never a diagnosis from a fragment alone.
+  if(!rows.length && key.length>=10 && / [а-яa-z]{4,}$/.test(key) && !/^(нет|без|не) /.test(key)){
+    const candidates=new Map();
+    for(const [alias,items] of directIndex){
+      if(!alias.startsWith(key)||!/^([а-яa-z]+)$/.test(alias.slice(key.length)))continue;
+      for(const item of items)candidates.set(item.url,item);
+      if(candidates.size>1)break;
+    }
+    if(candidates.size===1)rows=[...candidates.values()];
+  }
   const seen=new Set();
   return rows.filter(r=>!region||r.area===region||r.area==='pelvis'&&['male-pelvis','female-pelvis'].includes(region)
     ||region==='pelvis'&&r.area.endsWith('-pelvis')).filter(r=>{

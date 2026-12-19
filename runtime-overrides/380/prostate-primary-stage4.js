@@ -42,7 +42,19 @@ export function buildPrimaryCases(original){
   const [authors,doi,license]=sources[item.source];
   return {id,title,group:['epe','svi'].includes(t.id)?'stage':'mimic',sign:item.finding,rule:t.read,report,scheme:item.files[0],note:item.finding,normalFrame:t.id==='svi'?12:23,panels:item.files.map((file,i)=>({file:'pelvis-clinical/'+file,label:i?second:first})),original:'pelvis-clinical/'+item.files[0],authors,figure:item.figure,source:'https://doi.org/'+doi,license,licenseUrl:license==='CC BY 4.0'?'https://creativecommons.org/licenses/by/4.0/':license==='CC BY-NC 4.0'?'https://creativecommons.org/licenses/by-nc/4.0/':license==='CC BY-NC-ND 4.0'?'https://creativecommons.org/licenses/by-nc-nd/4.0/':'https://creativecommons.org/licenses/by/4.0/'};
  }));
- return [...base,...contrastCases,...additions];
+ const gp={
+  id:'bcg-gp',group:'mimic',title:'Гранулематозный простатит после БЦЖ',
+  sign:'После БЦЖ в обеих PZ появились участки низкого сигнала на T2 и ИКД с ранним усилением.',
+  rule:'Сравните с МРТ до инстилляций. В этом случае биопсия выявила гранулёму без некроза.',
+  trap:'МР-картина имитирует рак. Анамнез БЦЖ не исключает сопутствующую опухоль.',
+  report:'В периферической зоне с обеих сторон нечёткие участки низкого сигнала на T2 и картах ИКД с ранним усилением. Заключение: с учётом внутрипузырной БЦЖ-терапии возможен гранулематозный простатит. По МРТ исключить опухоль нельзя.',
+  normalFrame:23,scheme:'prostatitis.jpg',authors:'Sarkis et al. · Future Science OA',figure:'1–3',
+  source:'https://pmc.ncbi.nlm.nih.gov/articles/PMC7787171/',license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',
+  original:'evidence21/fsoa-07-637-g2.jpg',
+  caption:'Панели кадрированы. Стрелки авторов. Рис. 1 до БЦЖ, рис. 2 после, рис. 3 прицельная биопсия. Отдельной high-b DWI в этих композициях нет.',
+  panels:[['2-t2','После · T2'],['2-adc','После · ИКД'],['2-dce','После · DCE'],['1-t2','До · T2'],['1-adc','До · ИКД'],['1-dce','До · DCE'],['3-he','Гранулёма · H&E'],['3-p63','ИГХ · p63']].map(([key,label])=>({file:'evidence21/gp'+key+'.png',label,figure:key[0]}))
+ };
+ return [...base,...contrastCases,...additions,gp];
 }
 const esurRows=[
  ['esur-pz2','PI-RADS 2 · клиновидное изменение, DCE−',0,'Клиновидный участок в левом заднелатеральном секторе PZ средней трети; лёгкое повышение DWI, пониженный ADC, раннего фокального усиления нет.','Клиновидная форма поддерживает низкую категорию; DCE не повышает DWI 2.','В средней трети PZ слева заднелатерально участок клиновидного снижения T2/ADC без подозрительного локального усиления. Заключение: PI-RADS 2.','PZ-2',23],

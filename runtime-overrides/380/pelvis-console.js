@@ -36,7 +36,7 @@ const stages={
  bladder:[['Стенка и наполнение','virads.html?urinaryCase=underfill#examples'],['VI-RADS 3','virads.html?urinaryCase=vi3#examples'],['VI-RADS 4','virads.html?urinaryCase=vi4#examples']]
 };
 const pairs={
- primary:'PZ-3 PZ-4|TZ-3 TZ-4|PZ-1 PZ-3|PZ-5 PZ-4|TZ-2 TZ-3|TZ-5 TZ-4|bph tz-cancer|diffuse-prostatitis pz-cancer focal-prostatitis|svi svi-hemorrhage|esur-pz3 esur-pz4|esur-pz2 esur-pz3',
+ primary:'PZ-3 PZ-4|TZ-3 TZ-4|PZ-1 PZ-3|PZ-5 PZ-4|TZ-2 TZ-3|TZ-5 TZ-4|bph tz-cancer|diffuse-prostatitis pz-cancer focal-prostatitis|bcg-gp pz-cancer|svi svi-hemorrhage|esur-pz3 esur-pz4|esur-pz2 esur-pz3',
  rp:'rp-scar pirr-6|rp-anastomosis rp-scar|pirr-5 rp-low-1',
  rt:'rt-change pirr-3|pirr-4 rt-change',
  comp:'lymphocele urinoma|hematoma abscess',
@@ -72,7 +72,7 @@ const style=`
 .pcStrip .pcHead{display:flex;gap:6px;align-items:center;color:#95ddcf;background:#152733;padding:5px 8px;border-radius:8px;font-size:13px;font-weight:650}
 .pcStrip .pcHead span{flex:1}
 .pcStrip strong{display:block;color:#f0f7ff;font-size:15px;line-height:1.2}
-.pcStrip .pcBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:#101b24;padding:4px 0}
+.pcStrip .pcBar{display:grid;grid-template-columns:1fr 1fr 1.08fr 1.28fr;gap:3px;background:#101b24;padding:4px 0}
 .pcStrip button,.pcStrip a{display:block;width:auto;border:1px solid #416470;border-radius:8px;color:#b9f1e7;background:#18333d;padding:6px;font:600 13px/1.2 system-ui;min-height:40px;margin:0;text-align:center;white-space:normal;text-decoration:none}
 .pcStrip .pcBar button{padding:3px 0;font-size:clamp(10px,3vw,14px)}
 .pcStrip button[aria-pressed=true]{color:#10222c;background:#89dfcd}
@@ -231,7 +231,7 @@ export function pelvicCase(host,c,kind,config={}){
   const compare=host.querySelector(':scope > .pcCompareBelow');
   if(compare)extra.push(compare);
   // Keep the tract, classification and navigation together. Preserve phase and timepoint controls.
-  const special=kind==='fistula'||kind==='followup'||kind==='sinus';
+  const special=c.id==='bcg-gp'||kind==='fistula'||kind==='followup'||kind==='sinus';
   if(!special)extra.push(...host.querySelectorAll(':scope > .primary4-jumps,:scope > .primary4-caption,:scope > .post5-caption,:scope > .u9caption,:scope > .rectal6-jumps'));
   const keep='.tractModel,.fistula8-jumps,.warning,.rectal-comparison,.post7-normal,.rectal-case-jumps,.pcStrip';
   foldCase(host,end,extra.filter(n=>!n.matches(keep)),c.id);

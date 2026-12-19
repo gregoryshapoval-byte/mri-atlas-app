@@ -10,7 +10,7 @@ with sync_playwright() as pw:
  p.on('pageerror',lambda e: errors.append(str(e)))
  p.on('response',lambda r: errors.append(r.url) if r.status>=400 else None)
  p.goto(base+'index.html')
- pairs={'эпидуральный абсцесс':'post21=abscess','послеоперационный фиброз':'post21=disc','гранулематозный простатит':'case338=focal-prostatitis','перекрут придатков':'acute21','первичный склерозирующий холангит':'duct21=psc','гемохроматоз и R2*':'iron21','холедохолитиаз':'duct21=single','аутоиммунный панкреатит':'pdac-aip','инфаркт яичка':'case10'}
+ pairs={'эпидуральный абсцесс':'post21=abscess','послеоперационный фиброз':'post21=disc','гранулематозный простатит':'case338=bcg-gp','перекрут придатков':'acute21','первичный склерозирующий холангит':'duct21=psc','гемохроматоз и R2*':'iron21','холедохолитиаз':'duct21=single','аутоиммунный панкреатит':'pdac-aip','инфаркт яичка':'case10'}
  paths=[]
  for q,key in pairs.items():
   p.fill('#areaSearch',q)
@@ -25,7 +25,7 @@ with sync_playwright() as pw:
    assert p.locator('#opPhoto').get_attribute('src').endswith(['op5.jpg','op12.jpg'][i])
    if i==0:p.select_option('#opImage','1')
   if i==2:
-   p.locator('#real338 img[src*="prostatitis-focal-a"]').first.evaluate('im=>im.decode()')
+   p.locator('#real338 img[src*="gp2-t2"]').first.evaluate('im=>im.decode()')
    p.get_by_text('Рак · гистология',exact=True).click()
    p.locator('#real338 img[src*="pz-cancer"]').first.evaluate('im=>im.decode()')
    p.evaluate('document.querySelector("#assessment").open=true')

@@ -53,15 +53,23 @@ section.querySelector('h2').classList.add('pcOld');heading.classList.add('pcOld'
 function move(delta){index=(index+delta+selected.panels.length)%selected.panels.length;renderFrame()}
 function renderFrame(){
  const p=selected.panels[index];image.src=p.file;image.alt=p.label;frameLabel.textContent=(index+1)+' / '+selected.panels.length;caption.textContent=p.label;
+ if(selected.id==='bcg-gp'){
+  const notes=['Стрелки указывают изменения обеих периферических зон, наконечник — выбухание контура.','Двустороннее снижение ИКД. По одной карте причина не определяется.','Раннее усиление периферической зоны неспецифично.','Исходная T2 до инстилляций, тот же пациент.','Исходная карта ИКД до инстилляций.','Исходная DCE до инстилляций.','Эпителиоидные гистиоциты и гигантские клетки, без некроза.','Сохранённые базальные клетки в исследованных железах.'];
+  caption.textContent=p.label+' · '+notes[index];
+  if(index<6)caption.append(button(index<3?'До БЦЖ':'После БЦЖ',()=>{index=(index+3)%6;renderFrame()}));
+  caption.append(button('Весь кадр',()=>openZoom({file:'evidence21/fsoa-07-637-g'+p.figure+'.jpg',label:'Sarkis et al. · рис. '+p.figure})));
+ }
  prev.disabled=next.disabled=selected.panels.length<2;
  for(const b of panelButtons.querySelectorAll('button'))b.setAttribute('aria-pressed',String(Number(b.dataset.index)===index));
  const backURL=new URL(normal.href);
  backURL.searchParams.set('returnFrame',String(index));normal.href=backURL.href;
  remember();
 }
+let gpFrame=0;
 function choose(id){
  const c=items.find(c=>c.id===id);if(!c)return;
- selected=c;index=0;render();
+ if(selected.id==='bcg-gp')gpFrame=index;
+ selected=c;index=id==='bcg-gp'?gpFrame:0;render();
 }
 function render(){
  for(const b of groupButtons.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.group===selected.group));
@@ -73,19 +81,24 @@ function render(){
  select.replaceChildren();
  for(const c of items.filter(c=>c.group===selected.group)){const o=el('option',c.title);o.value=c.id;select.append(o)}select.value=selected.id;
  heading.textContent=selected.title;
+ if(selected.id==='bcg-gp')controls.before(caption);else panelButtons.after(caption);
  panelButtons.replaceChildren();
  for(const [i,p] of selected.panels.entries()){
   const b=button(p.label||'Панель '+(i+1),()=>{index=i;renderFrame()});b.dataset.index=i;panelButtons.append(b);
  }
  context.textContent=selected.id.match(/^(PZ|TZ)-/)?'Опубликованная учебная подборка по категориям; точный размер, гистология и исходные серии, которых нет на рисунке, не домысливаются.':'Опубликованное самостоятельное наблюдение/сравнение. Не тот же пациент, что в соседней карточке.';
- if(['focal-prostatitis','pz-cancer','esur-pz4'].includes(selected.id)){
+ if(selected.id==='bcg-gp'){
+  context.replaceChildren(el('strong','Подтверждено биопсией · рис. 3'),el('p',selected.caption));
+ }else if(['focal-prostatitis','pz-cancer','esur-pz4'].includes(selected.id)){
   context.replaceChildren(el('strong','С чем перепутать? '),el('span',selected.id==='focal-prostatitis'?
    'Здесь показан фокальный простатит в динамике. Гранулематозный вариант у этого пациента не подтверждён.':
    selected.id==='pz-cancer'?'Рак правой PZ с гистологией. DCE на этом рисунке нет.':'Отдельный пример категории 4 с DCE. Категория отражает подозрение на рак.'));
   context.append(el('p','Низкий T2 и ИКД, яркий high-b DWI и раннее усиление возможны и при гранулематозном простатите. Уточните внутрипузырную БЦЖ-терапию, вмешательства и динамику ПСА. МРТ не всегда позволяет исключить опухоль. Сам анамнез не основание снижать категорию.'),
     anchor('Источник · имитаторы рака','https://pmc.ncbi.nlm.nih.gov/articles/PMC4656245/'));
-  for(const [id,title] of [['focal-prostatitis','Воспаление · динамика'],['pz-cancer','Рак · гистология'],['esur-pz4','PZ · T2, DWI, ИКД, DCE']]){
-   if(id!==selected.id)context.append(button(title,()=>{choose(id);heading.scrollIntoView({block:'start'})}));
+  }
+ if(['bcg-gp','focal-prostatitis','pz-cancer','esur-pz4'].includes(selected.id)){
+  for(const [id,title] of [['bcg-gp','После БЦЖ · биопсия'],['focal-prostatitis','Воспаление · динамика'],['pz-cancer','Рак · гистология'],['esur-pz4','PZ · T2, DWI, ИКД, DCE']]){
+   if(id!==selected.id)context.append(button(title,()=>{choose(id);section.querySelector('.pcStrip').scrollIntoView({block:'start'})}));
   }
  }
  normal.href=normalLink(selected.normalFrame,selected.id);
@@ -98,7 +111,7 @@ function render(){
  detailsHost.append(report);
  const source=el('details');source.append(el('summary','Источник, лицензия и полная композиция'),el('p',selected.authors+' · рис. '+selected.figure),anchor(selected.license,selected.licenseUrl),el('span',' · '),anchor('Публикация',selected.source));
  const original=button('Увеличить оригинал',()=>openZoom({file:selected.original,label:'Оригинальная композиция'},original));source.append(original);if(selected.caption)source.append(el('p',selected.caption));detailsHost.append(source);
- pelvicCase(section,selected,'primary',{picker:select,items,image:viewport});
+ pelvicCase(section,selected,'primary',{label:selected.id==='bcg-gp'?'Имитаторы рака':undefined,picker:select,items,image:viewport});
  if(!groupButtons.contains(document.activeElement))options.open=false;
  renderFrame();
 }

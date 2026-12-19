@@ -1524,7 +1524,19 @@
     "moyamoya306.html",
     "spleen.html",
     "osteonecrosis.html",
-    "patellofemoral.html"
+    "patellofemoral.html",
+    "evidence21/fsoa-07-637-g1.jpg",
+    "evidence21/fsoa-07-637-g2.jpg",
+    "evidence21/fsoa-07-637-g3.jpg",
+    "evidence21/gp1-adc.png",
+    "evidence21/gp1-dce.png",
+    "evidence21/gp1-t2.png",
+    "evidence21/gp2-adc.png",
+    "evidence21/gp2-dce.png",
+    "evidence21/gp2-t2.png",
+    "evidence21/gp3-he.png",
+    "evidence21/gp3-p63.png",
+    "evidence21/rb-52-06-0397-g05.jpg"
   ],
   "generated": [
     "app-version-data.js",
