@@ -901,7 +901,7 @@ try{
    });
    await nfButton.click();
    // Split plates use the shared frame viewer, standalone images the NF viewer.
-   const nfZoom=page.locator('dialog[open]:is(.neuro-view-zoom,:has(.panel421))');
+   const nfZoom=page.locator('dialog[open]:is(.neuro-view-zoom,:has([aria-label="Просмотр снимка"]))');
    const expanded=await nfZoom.locator('img').evaluate(async img=>{await img.decode();return img.src});
    assert.equal(expanded,await nfButton.locator('img').first().evaluate(img=>img.src),caseId);
    await nfZoom.getByRole('button',{name:'Закрыть',exact:true}).click();
