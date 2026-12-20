@@ -51,3 +51,39 @@ for(const row of previous){
  if(explicit||rows.length)assert.ok(rows.some(h=>h.url===url),query+' hides '+url);
 }
 console.log({profiles:combinations.length,areas:names.size,pairs,legacy:previous.length});
+
+// These are alternatives to inspect, not simultaneous diagnoses.
+const urlsFor=raw=>matchFindings(raw).rows.map(r=>r.url);
+for(const [raw,targets] of [
+ ['ACL + нарушение целостности',['cruciate-acl-partial','cruciate-acl-complete']],
+ ['ПЗ + рестрикция',['assessment','focal-prostatitis']],
+ ['ахилл + разрыв волокон',['achilles-partial','g10']],
+ ['отёк ключицы + АКС',['case=osteo','case=oa']],
+ ['зрительный нерв + усиление оболочки',['perineuritis','sheath-meningioma']],
+ ['Яичник + T1↑',['ovcase=endo','guide419=score']],
+ ['Глиома + после лучевой терапии + нарастание контрастирования',['followup-context','case306=pseudo']],
+ ['Печень + APHE',['li-rads','fnh-adenoma']],
+ ['утолщение + экстраокулярные мышцы',['topic=ted','topic=myositis']],
+ ['BPE + асимметрия',['breast-bpe']],
+ ['TFCC + фовеальное прикрепление',['#fovea']]
+]){
+ const rows=matchFindings(raw).rows;
+ for(const t of targets)assert.ok(rows.some(x=>x.url.includes(t)),raw+' '+t);
+ assert.ok(rows.every(x=>x.cue?.length>20));
+}
+for(const raw of ['ПКС без нарушения непрерывности','Глиома + нарастание усиления','После ЛТ + фиброз',
+ 'Печень + APHE + неизвестно','ПЗ + раннее усиление + после РПЭ','Ахилл + после ЛТ',
+ 'Глиома + нет нарастания усиления','После ЛТ + раннее усиление','Зрительный нерв + усиление оболочек + усиление нерва']){
+ assert.deepEqual(urlsFor(raw),[],raw);
+}
+for(const raw of ['ПКС без нарушения непрерывности','ПКС + нарушение непрерывности не выявлено','нет усиления нерва + зрительный нерв','ПКС нарушение непрерывности не выявлено']){
+ const result=matchFindings(raw);
+ assert.ok(result.explicit&&!result.rows.length,raw);
+}
+for(const [area,url,title,signs,cue] of combinations){
+ assert.ok(cue?.length>20,title);
+ const hits=matchFindings(signs.join(' + '),area).rows;
+ assert.ok(hits.some(h=>h.title===title&&h.cue===cue),title);
+}
+console.log('Distinct sign sets',new Set(combinations.map(r=>r[3].slice().sort().join('|'))).size,
+ 'topics',new Set(combinations.map(r=>r[1])).size);

@@ -1,4 +1,4 @@
-import {matchFindings,installFindingPicker,noCombination} from './finding-search.js';
+import {addFindingCue,matchFindings,installFindingPicker,noCombination} from './finding-search.js';
 import {catalog} from './search252-catalog.js';
 import {regions} from "./anatomy-regions.js";
 import {searchAreas,prepare, search, normalize, queryPrompt, routesForQuery, directCases, isBonePage} from './search252-core.js';
@@ -66,6 +66,7 @@ function searchCard(entry, query) {
   type.className = 'searchMeta252';
   type.textContent = entry.kind + (entry.area ? ' · ' + entry.area : '');
   link.append(title, type);
+  addFindingCue(link,entry.cue);
   if (query && entry.text) {
     const snippet = document.createElement('p');
     snippet.className = 'searchSnippet252';

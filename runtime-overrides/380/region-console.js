@@ -1,4 +1,4 @@
-import {matchFindings,noCombination} from './finding-search.js';
+import {addFindingCue,matchFindings,noCombination} from './finding-search.js';
 import {ankleHits} from './ankle-menu.js';
 import {breastHits} from './breast-quick.js';
 import {brainHits} from './brain-quick.js';
@@ -80,7 +80,7 @@ export function regionalSearch(region,items,input,host){
        list.append(text('small',combination.rows.length?'Темы для сопоставления':(combination.prompt||noCombination)));
        for(const item of combination.rows){
          const a=text('a',item.title);a.href=href(item.url);
-         a.append(text('small',item.kind));list.append(a);
+         a.append(text('small',item.kind));addFindingCue(a,item.cue);list.append(a);
        }
        return;
      }
