@@ -1,0 +1,72 @@
+"""Run with the prepared runtime and CHROMIUM set to the browser executable."""
+from pathlib import Path
+from urllib.parse import urlparse
+import os
+from playwright.sync_api import sync_playwright
+
+root = Path(os.environ.get('ATLAS_RUNTIME', Path(__file__).resolve().parents[1]/'build/runtime-assets')).resolve()
+base = 'https://atlas.test/'
+def serve(route):
+    path=(root/urlparse(route.request.url).path.lstrip('/')).resolve()
+    if root in path.parents and path.is_file():
+        route.fulfill(path=path)
+    else:
+        route.fulfill(status=404,body='')
+
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--disable-gpu'])
+    p=browser.new_page(viewport=dict(width=360,height=800))
+    p.set_default_timeout(12000)
+    p.route('**/*',serve)
+    errors=[]
+    p.on('pageerror',lambda e: errors.append(str(e)))
+    p.goto(base+'index.html')
+    p.wait_for_selector('.findingPicker21')
+    rows=p.evaluate("""async()=> (await import('./finding-search.js')).combinations""")
+    def select_pair(scope,a,b):
+        p.locator('.findingPicker21 summary').click()
+        if scope:
+            p.select_option('.findingPicker21 select',scope)
+        for label in [a,b]:
+            p.locator('.choices21').get_by_role('button',name=label,exact=True).click()
+        p.click('.submit21')
+    select_pair('hip','Седалищный нерв','Эндометриоз')
+    link=p.locator('#searchList252 a').first
+    assert link.get_attribute('href')=='hip-soft.html#sci'
+    link.click()
+    p.go_back()
+    assert link.get_attribute('href')=='hip-soft.html#sci'
+    p.click('#clearSearch252')
+    for area,url,title,signs in rows:
+        p.fill('#areaSearch',' + '.join(reversed(signs)))
+        assert p.locator('#searchList252 a').filter(has_text=title).count(),title
+    p.fill('#areaSearch','Яичник + T1↑ + T2↓')
+    p.select_option('#searchArea252',label='Головной мозг')
+    assert not p.locator('#searchList252 a').count()
+    p.select_option('#searchArea252','')
+    assert 'ovcase=endo' in link.get_attribute('href')
+    p.fill('#areaSearch','После БЦЖ + без ограничения диффузии')
+    assert not p.locator('#searchList252 a').count()
+    p.fill('#areaSearch','ARCO')
+    assert 'osteonecrosis' in link.get_attribute('href')
+    print('Home',len(rows),flush=True)
+    for area in dict.fromkeys(r[0] for r in rows):
+        p.goto(base+'region.html?area='+area)
+        local=[r for r in rows if r[0]==area]
+        a,b=local[0][3][:2]
+        select_pair('',a,b)
+        assert p.locator('.areaMatches a,#cards a').count(),area
+        for _,url,title,signs in local:
+            p.fill('#moduleSearch',' + '.join(signs))
+            assert p.locator('.areaMatches a,#cards a').filter(has_text=title).count(),(title,area)
+        for w,h in [(320,740),(393,820),(820,393)]:
+            p.set_viewport_size(dict(width=w,height=h))
+            p.locator('.findingPicker21').evaluate('d=>d.open=true')
+            p.wait_for_function('document.querySelector(".findingPicker21 button[aria-pressed=true]")')
+            assert p.locator('.findingPicker21').evaluate('d=>d.scrollWidth<=d.clientWidth+1'),(area,w)
+        p.fill('#moduleSearch','Без признака + отёк')
+        assert not p.locator('.areaMatches a,#cards a').count()
+        p.fill('#moduleSearch','')
+        print(area,len(local),flush=True)
+    browser.close()
+    assert not errors,errors[:5]

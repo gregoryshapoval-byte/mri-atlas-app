@@ -1,3 +1,4 @@
+import {matchFindings,noCombination} from './finding-search.js';
 import {ankleHits} from './ankle-menu.js';
 import {breastHits} from './breast-quick.js';
 import {brainHits} from './brain-quick.js';
@@ -73,6 +74,16 @@ export function regionalSearch(region,items,input,host){
      results=getItems(mode).filter(scope).map(e=>({...e,url:resumeURL(e)}));
      if(mode==='recent')results=results.slice(0,5);
    }else{
+     const combination=matchFindings(input.value,region.id);
+     if(combination.explicit||combination.rows.length){
+       document.getElementById('noModules').hidden=true;
+       list.append(text('small',combination.rows.length?'Темы для сопоставления':noCombination));
+       for(const item of combination.rows){
+         const a=text('a',item.title);a.href=href(item.url);
+         a.append(text('small',item.kind));list.append(a);
+       }
+       return;
+     }
      index??=prepare(entries.map(e=>({...e,text:canonical([e.title,...(e.aliases||[])].join(' '))})));
      results=search(index,query);
      const lookup={breast:breastHits,brain:brainHits,orbits:orbitHits,wrist:wristHits,

@@ -1,3 +1,4 @@
+import {matchFindings,installFindingPicker,noCombination} from './finding-search.js';
 import './atlas-references.js';
 import {clinicalQueries} from './search252-core.js';
 import {mountQuickAccess} from './quick-access.js';
@@ -625,6 +626,7 @@ if(r){
 
 import {mountGuide} from './guide-panel419.js';
 if(r)mountGuide(document.querySelector('#moduleSearch').closest('label')||host.previousElementSibling,area);
+if(r)installFindingPicker(search,host.previousElementSibling,area);
 const directSearch=r&&!bones?regionalSearch(r,groupedItems,search,host):null;
 // Keep links bound to the catalogue, including the original return parameters.
 const quickPaths=[
@@ -1010,6 +1012,16 @@ function reconcileRoutes(){
 }
 host.addEventListener('gridchange',reconcileRoutes);
 function render(){
+ const combination=matchFindings(search.value,area);
+ if(combination.explicit||combination.rows.length){
+  host.replaceChildren();empty.hidden=true;
+  count.textContent=String(combination.rows.length);
+  if(bones){
+   if(!combination.rows.length)host.textContent=noCombination;
+   for(const hit of combination.rows)host.append(brainRow('a',{title:hit.title,url:hit.url,thumb:brainIcon("brain-header"),description:hit.kind}));
+  }else directSearch?.();
+  return;
+ }
  renderArea();
  if(!search.value.trim()&&regionalRoutes[area]){
   if(area==='pelvis')search.placeholder='Свищ, прямая кишка, VI-RADS…';
