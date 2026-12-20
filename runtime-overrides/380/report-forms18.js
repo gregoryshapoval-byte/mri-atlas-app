@@ -674,7 +674,7 @@ export const forms = [
       "optic-pathway"
     ],
     "title": "Зрительный нерв",
-    "refs": [],
+    "refs": ["optic"],
     "fields": [
       "Сторона",
       "Сегмент и длина",
@@ -698,7 +698,7 @@ export const forms = [
       "orbit-apex"
     ],
     "title": "Тиреоидная орбитопатия · верхушки орбит",
-    "refs": [],
+    "refs": ["ted"],
     "fields": [
       "Сторона и мышцы",
       "Толщина и симметрия",
@@ -747,7 +747,7 @@ export const forms = [
       "cuff"
     ],
     "title": "Суставная поверхность · частичный разрыв",
-    "refs": [],
+    "refs": ["ell"],
     "fields": [
       "Сухожилие и сторона",
       "Суставная или бурсальная поверхность",
@@ -772,7 +772,7 @@ export const forms = [
       "shoulder-hill-sachs"
     ],
     "title": "Передний вывих · Bankart и Hill–Sachs",
-    "refs": [],
+    "refs": ["gt2"],
     "fields": [
       "Сторона",
       "Сектор губы по циферблату",
@@ -848,9 +848,7 @@ export const forms = [
       "wrist-druj"
     ],
     "title": "ТФХК · фовеальный отрыв",
-    "refs": [
-      "pal"
-    ],
+    "refs": ["pal", "atz"],
     "fields": [
       "Сторона",
       "Глубокое фовеальное прикрепление",
@@ -873,7 +871,7 @@ export const forms = [
       "wrist-clinical"
     ],
     "title": "Ладьевидно-полулунная связка · тыльный компонент",
-    "refs": [],
+    "refs": ["ewas", "geis"],
     "fields": [
       "Сторона",
       "Тыльный компонент",
@@ -975,10 +973,7 @@ export const forms = [
       "knee-sif"
     ],
     "title": "Субхондральный перелом · SIFK",
-    "refs": [
-      "knee",
-      "stress"
-    ],
+    "refs": ["sif", "knee", "stress"],
     "fields": [
       "Сторона и мыщелок",
       "Нагрузочная зона",
@@ -1112,11 +1107,7 @@ export const forms = [
       "perianal-mri"
     ],
     "title": "Межсфинктерный свищ без затёков",
-    "refs": [
-      "fist",
-      "parks",
-      "james"
-    ],
+    "refs": ["fist", "parks", "james", "garg25"],
     "fields": [
       "Внутреннее отверстие по часам и высоте",
       "Ход относительно сфинктеров",

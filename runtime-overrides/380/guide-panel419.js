@@ -1,3 +1,4 @@
+import {documents,guideReferences,showReference} from './atlas-references.js';
 import {regionalGuide,addWork} from './regional-guide.js';
 import {guideRows} from './guide-data419.js';
 import {regions} from './anatomy-regions.js';
@@ -15,6 +16,25 @@ const index=guideRows.map(([area,url,title,...aliases])=>({
  area,url,title,text:[title,...aliases,names.get(area)].flatMap(x=>clinicalQueries(x).map(normalize)).join(' ')
 }));
 const target=url=>url.replace(/[?&]guide419=[^#]+/,'');
+// A separate control keeps the clinical destination a normal, single-tap link.
+const citationCache=new Map();
+export function appendGuideLink(list,url,title,withSources){
+ const link=document.createElement('a');link.href=url;link.textContent=title;
+ if(!withSources){list.append(link);return}
+ const key=url+'\n'+title;
+ if(!citationCache.has(key))citationCache.set(key,guideReferences(title,url));
+ const ids=citationCache.get(key);
+ if(!ids.length){list.append(link);return}
+ const row=document.createElement('div'),cite=document.createElement('button');
+ row.className='guideRef22';
+ const [label,year,kind]=documents[ids[0]];
+ cite.type='button';cite.textContent=(kind==='R'?'Обзор ':'')+year+' ⓘ';
+ cite.title=label+' · '+year;
+ cite.setAttribute('aria-haspopup','dialog');
+ cite.setAttribute('aria-label','Источники и редакции · '+title+' · '+year);
+ cite.onclick=()=>showReference(ids,cite);
+ row.append(link,cite);list.append(row);
+}
 export function mountGuide(before,area=''){
  if(!before||document.getElementById('openGuide419'))return;
  const style=document.createElement('style');
@@ -48,6 +68,9 @@ export function mountGuide(before,area=''){
  #guide419 button{margin-left:auto;min-width:44px}
  #guide419 h3{margin:0;padding:13px 15px 7px;font-size:14px;color:#87d8c8;background:#132634}
  #guide419 a{display:flex;align-items:center;gap:8px;padding:10px 15px;min-height:46px;border-bottom:1px solid #243642;color:#eef5ff;text-decoration:none;overflow-wrap:anywhere}
+ #guide419 .guideRef22{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-right:8px;border-bottom:1px solid #243642}
+ #guide419 .guideRef22 a{border:0;align-self:stretch;padding-right:9px}
+ #guide419 .guideRef22 button{color:#9ce6d8;font-size:13px;font-weight:600;background:#102e34;border-color:#39655f}
  #guide419 a:after{content:'›';margin-left:auto;color:#83b8c5}
  #guide419 a:focus-visible,#guide419 a:active{background:#23565b}
  #guide419 p{padding:10px 15px}
@@ -107,7 +130,7 @@ export function mountGuide(before,area=''){
     if(seen.has(target(url)))continue;
     seen.add(target(url));
     if(!head){const h=document.createElement('h3');h.textContent=label;list.append(h);if(branch)addWork(list,area,branch);head=true}
-    const link=document.createElement('a');link.href=url;link.textContent=title;list.append(link);
+    appendGuideLink(list,url,title,!findings);
    }
   }
   if(findings){

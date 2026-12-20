@@ -1,6 +1,49 @@
 import './webview421.js';
 // [edition label, year, status, authors, Russian scope, publication title, primary link]
 export const documents={
+ pars:["Hollenberg","2002","A","Hollenberg и соавторы","МР-градация стрессовых изменений межсуставной части дуги поясничного позвонка. Отёк без видимой линии перелома соответствует стрессовой реакции.","Stress reactions of the lumbar pars interarticularis: the development of a new MRI classification system","https://pubmed.ncbi.nlm.nih.gov/11805665/"],
+ crohn:["ESGAR · болезнь Крона","2025","S","ESGAR","Диагностика и оценка ответа при люминальной болезни Крона. Критерии стриктуры в отдельном помощнике приведены по SAR 2025.","ESR Essentials: diagnosis and assessment of treatment response in patients with luminal Crohn's disease-practice recommendations by the European Society of Gastrointestinal and Abdominal Radiology","https://pubmed.ncbi.nlm.nih.gov/40500529/"],
+ qual:["PI-QUAL v2","2024","C","de Rooij и соавторы","Оценивает качество МРТ простаты по шкале 1–3. Балл 3 требует 4/4 по T2 и DWI, при выполненной DCE также нужны оба критерия её качества. Знак качества DCE не характеризует усиление очага.","PI-QUAL version 2: an update of a standardised scoring system for the assessment of image quality of prostate MRI","https://pubmed.ncbi.nlm.nih.gov/38787428/"],
+ arco:["ARCO","2019","C","ARCO","Остеонекроз головки бедренной кости. III требует перелома на рентгенограмме или КТ. При депрессии ≤2 мм это IIIA, при >2 мм — IIIB. Без измерения сохраните III. Для IV нужен вторичный артроз на рентгенограмме. Печатный выпуск 2020 года.","The 2019 Revised Version of Association Research Circulation Osseous Staging System of Osteonecrosis of the Femoral Head","https://pubmed.ncbi.nlm.nih.gov/31866252/"],
+ sar25:["SAR · стриктуры","2025","C","SAR","КТ- и МР-энтерография при болезни Крона тонкой кишки. Порог престенотического расширения составляет 25 мм. Отдельно учитывают эндоскопическую проходимость и пенетрирующие осложнения.","SAR Consensus Recommendations for Defining Small Bowel Crohn Disease Strictures at CT and MR Enterography","https://pubmed.ncbi.nlm.nih.gov/40662968/"],
+ pci:["PCI","1996","A","Jacquet и Sugarbaker","Индекс перитонеального канцероматоза. В 13 областях оценивают размер наибольшего импланта. На МРТ указывают лучевую оценку и участки с ограниченной визуализацией.","Clinical research methodologies in diagnosis and staging of patients with peritoneal carcinomatosis","https://pubmed.ncbi.nlm.nih.gov/8849962/"],
+ trg:["mrTRG · MERCURY","2011","A","Patel и соавторы","Оценка регрессии опухоли на Т2-ВИ после неоадъювантного лечения прямой кишки. Шкала 1–5 не эквивалентна трём группам ответа ESGAR или патоморфологической оценке.","Magnetic resonance imaging-detected tumor response for locally advanced rectal cancer predicts survival outcomes: MERCURY experience","https://pubmed.ncbi.nlm.nih.gov/21876084/"],
+ emvi:["mrEMVI","2008","A","Smith и соавторы","МР-признаки экстрамуральной венозной инвазии при раке прямой кишки. Оценивают сигнал опухоли в просвете, контур и калибр вены. Баллы 3–4 соответствуют положительной оценке.","Prognostic significance of magnetic resonance imaging-detected extramural vascular invasion in rectal cancer","https://pubmed.ncbi.nlm.nih.gov/17932879/"],
+ zab:["Zabramski","1994","A","Zabramski и соавторы","МР-паттерны кавернозных мальформаций. Учитывайте продукты крови разного возраста и зависимость видимости мелких очагов от последовательности.","The natural history of familial cavernous malformations: results of an ongoing study","https://pubmed.ncbi.nlm.nih.gov/8113854/"],
+ suz:["Suzuki","1969","A","Suzuki и Takaku","Ангиографические стадии болезни моямоя. При оценке по МРА укажите метод и ограничения визуализации коллатералей.","Cerebrovascular \"moyamoya\" disease. Disease showing abnormal net-like vessels in base of brain","https://pubmed.ncbi.nlm.nih.gov/5775283/"],
+ lee:["Lee · поясничный отдел","2010","A","Lee и соавторы","Фораминальный стеноз поясничного отдела. Утрата периневрального жира без изменения формы корешка отличается от его деформации при степени 3.","A practical MRI grading system for lumbar foraminal stenosis","https://pubmed.ncbi.nlm.nih.gov/20308517/"],
+ pfir:["Pfirrmann · корешок","2004","A","Pfirrmann и соавторы","Контакт, отклонение и компрессия корешка при поясничной грыже. Для дегенерации диска существует другая шкала этих авторов.","MR image-based grading of lumbar nerve root compromise due to disk herniation: reliability study with surgical correlation","https://pubmed.ncbi.nlm.nih.gov/14699183/"],
+ pfird:["Pfirrmann · диск","2001","A","Pfirrmann и соавторы","Пятиступенчатая оценка дегенерации поясничного диска по T2-ВИ. Учитываются структура, различимость ядра и кольца, интенсивность сигнала и высота.","Magnetic resonance classification of lumbar intervertebral disc degeneration","https://pubmed.ncbi.nlm.nih.gov/11568697/"],
+ gt:["Glenoid track","2007","A","Yamamoto и соавторы","Экспериментальная работа о зоне контакта головки плечевой кости с гленоидом при отведении и наружной ротации.","Contact between the glenoid and the humeral head in abduction, external rotation, and horizontal extension: a new concept of glenoid track","https://pubmed.ncbi.nlm.nih.gov/17644006/"],
+ gt2:["On-track / off-track","2014","A","Di Giacomo и соавторы","При передней нестабильности плеча сопоставляют интервал Hill–Sachs с шириной зоны контакта с учётом костного дефекта гленоида.","Evolving concept of bipolar bone loss and the Hill-Sachs lesion: from \"engaging/non-engaging\" lesion to \"on-track/off-track\" lesion","https://pubmed.ncbi.nlm.nih.gov/24384275/"],
+ gout:["Goutallier · КТ","1994","A","Goutallier и соавторы","Исходная классификация жировой дегенерации мышц ротаторной манжеты по КТ. Каждую мышцу оценивают отдельно.","Fatty muscle degeneration in cuff ruptures. Pre- and postoperative evaluation by CT scan","https://pubmed.ncbi.nlm.nih.gov/8020238/"],
+ fuchs:["Goutallier · МРТ","1999","M","Fuchs и соавторы","Сопоставление МРТ и КТ при жировой дегенерации мышц манжеты. Указывайте использованный вариант шкалы.","Fatty degeneration of the muscles of the rotator cuff: assessment by computed tomography versus magnetic resonance imaging","https://pubmed.ncbi.nlm.nih.gov/10633896/"],
+ laf:["Lafosse","2007","A","Lafosse и соавторы","Хирургическая классификация разрывов подлопаточной мышцы. На МРТ опишите протяжённость дефекта, ретракцию и состояние мышцы.","Structural integrity and clinical outcomes after arthroscopic repair of isolated subscapularis tears","https://pubmed.ncbi.nlm.nih.gov/17545420/"],
+ rock:["Rockwood · обзор","2017","R","Gorbaty и соавторы","Разбор типов I–VI повреждения акромиально-ключичного сустава. Год относится к обзору. Для определения смещения важны рентгенограммы и клиническая оценка нестабильности.","Classifications in Brief: Rockwood Classification of Acromioclavicular Joint Separations","https://pubmed.ncbi.nlm.nih.gov/27637619/"],
+ atz:["Atzei","2011","A","Atzei и Luchetti","Фовеальные повреждения ТФХК. Учитывайте стабильность дистального лучелоктевого сустава, сохранность компонентов и ограничения МРТ в оценке репарабельности.","Foveal TFCC tear classification and treatment","https://pubmed.ncbi.nlm.nih.gov/21871349/"],
+ geis:["Geissler","1996","A","Geissler и соавторы","Артроскопическая оценка межкостных связок запястья. Статическая МРТ не воспроизводит пробу зондом.","Intracarpal soft-tissue lesions associated with an intra-articular fracture of the distal end of the radius","https://pubmed.ncbi.nlm.nih.gov/8613442/"],
+ ewas:["EWAS","2013","A","Messina и соавторы","Артроскопическая классификация повреждений ладьевидно-полулунной связки Европейского общества артроскопии запястья. Описывайте повреждённые компоненты и косвенные признаки нестабильности.","The EWAS Classification of Scapholunate Tears: An Anatomical Arthroscopic Study","https://pubmed.ncbi.nlm.nih.gov/24436801/"],
+ slac:["SLAC","1984","A","Watson и Ballet","Последовательность дегенеративных изменений при ладьевидно-полулунной диссоциации. Укажите распределение артроза.","The SLAC wrist: scapholunate advanced collapse pattern of degenerative arthritis","https://pubmed.ncbi.nlm.nih.gov/6725894/"],
+ snac:["SLAC / SNAC · обзор","2013","R","Shah и Stern","Сопоставление артроза при ладьевидно-полулунной диссоциации и несращении ладьевидной кости. Уточните исходную причину коллапса запястья.","Scapholunate advanced collapse (SLAC) and scaphoid nonunion advanced collapse (SNAC) wrist arthritis","https://pubmed.ncbi.nlm.nih.gov/23325545/"],
+ ins:["Insall–Salvati","1971","A","Insall и Salvati","Отношение длины связки надколенника к длине надколенника. Исходная рентгенографическая методика. При МРТ уточняйте плоскость и ориентиры.","Patella position in the normal knee joint","https://pubmed.ncbi.nlm.nih.gov/5111961/"],
+ cat:["Caton–Deschamps","1982","A","Caton и соавторы","Высота надколенника относительно переднего края плато большеберцовой кости. В знаменателе длина суставной поверхности надколенника.","[Patella infera. Apropos of 128 cases]","https://pubmed.ncbi.nlm.nih.gov/6216535/"],
+ tt:["TT–TG","2006","M","Schoettle и соавторы","Расстояние от бугристости большеберцовой кости до борозды блока бедра. Уточняйте метод исследования и выбор хрящевых либо костных ориентиров.","The tibial tuberosity-trochlear groove distance; a comparative study between CT and MRI scanning","https://pubmed.ncbi.nlm.nih.gov/16023858/"],
+ koos:["Koos","1998","A","Koos и соавторы","Топография вестибулярной шванномы. Различайте внутриканальное расположение, цистернальный компонент без контакта, контакт со стволом без его смещения и смещение ствола.","Neurotopographic considerations in the microsurgical treatment of small acoustic neurinomas","https://pubmed.ncbi.nlm.nih.gov/9488305/"],
+ sif:["SIFK / SIF-ON","2023","R","Malghem и соавторы","Отличие субхондрального недостаточностного перелома колена от перелома с остеонекрозом. Оценивайте непосредственно субхондральную зону на жидкостно-чувствительных сериях.","Subchondral insufficiency fractures, subchondral insufficiency fractures with osteonecrosis, and other apparently spontaneous subchondral bone lesions of the knee-pathogenesis and diagnosis at imaging","https://pubmed.ncbi.nlm.nih.gov/37782395/"],
+ greif:["RAMP · МРТ","2020","M","Greif и соавторы","Сопоставление МР-картины подтипов заднемедиальных повреждений мениска с артроскопией. Укажите вовлечение менискокапсулярного и менискотибиального прикреплений.","MRI appearance of the different meniscal ramp lesion types, with clinical and arthroscopic correlation","https://pubmed.ncbi.nlm.nih.gov/31982971/"],
+ magnims24:["MAGNIMS · диагностика","2024","C","MAGNIMS, CMSC, NAIMS","Рекомендации по МРТ при диагностике рассеянного склероза в контексте пересмотра McDonald 2024. Опубликованы в 2025 году. Для мониторинга см. отдельный документ 2021 года.","2024 MAGNIMS-CMSC-NAIMS consensus recommendations on the use of MRI for the diagnosis of multiple sclerosis","https://pubmed.ncbi.nlm.nih.gov/40975102/"],
+ ted:["EUGOGO","2021","S","EUGOGO","Оценка активности и тяжести эндокринной офтальмопатии требует клинических данных. При скученности мышц в верхушке орбиты оцените риск компрессии зрительного нерва.","The 2021 European Group on Graves' orbitopathy (EUGOGO) clinical practice guidelines for the medical management of Graves' orbitopathy","https://pubmed.ncbi.nlm.nih.gov/34297684/"],
+ optic:["Неврит зрительного нерва","2022","C","Petzold и соавторы","Диагностические критерии оптического неврита. Для уточнения причины нужны клинический контекст, распределение изменений и лабораторные данные.","Diagnosis and classification of optic neuritis","https://pubmed.ncbi.nlm.nih.gov/36179757/"],
+ ell:["Ellman","1990","A","Ellman","Частичные разрывы ротаторной манжеты. Укажите поверхность дефекта и его глубину. Толщина интактного сухожилия вариабельна.","Diagnosis and treatment of incomplete rotator cuff tears","https://pubmed.ncbi.nlm.nih.gov/2182260/"],
+ atl:["Атланта","2012","C","Banks и соавторы","Местные осложнения острого панкреатита. При оценке скопления учитывают сроки, морфологическую форму панкреатита, наличие стенки и некротического содержимого. Публикация 2013 года.","Classification of acute pancreatitis--2012: revision of the Atlanta classification and definitions by international consensus","https://pubmed.ncbi.nlm.nih.gov/23100216/"],
+ mriPci:["МР-PCI","2025","S","ESGAR, ESUR, PSOGI, EANM","Распространение перитонеальных метастазов колоректального рака и рака яичника. Кроме индекса опишите поражение критических для резектабельности структур.","Imaging of peritoneal metastases of ovarian and colorectal cancer: joint recommendations of ESGAR, ESUR, PSOGI, and EANM","https://pubmed.ncbi.nlm.nih.gov/39499302/"],
+ nf2:["NF2 · шванноматоз","2022","C","Plotkin и соавторы","Международный пересмотр терминологии и диагностических критериев NF2-ассоциированного шванноматоза.","Updated diagnostic criteria and nomenclature for neurofibromatosis type 2 and schwannomatosis: An international consensus recommendation","https://pubmed.ncbi.nlm.nih.gov/35674741/"],
+ dejour:["Dejour · блок бедра","2022","M","Dejour и Deroche","Работа авторов о выраженной дисплазии блока и хирургической анатомии. Дата относится к статье о методике, а не к созданию классификации.","Trochleoplasty: Indications in patellar dislocation with high-grade dysplasia. Surgical technique","https://pubmed.ncbi.nlm.nih.gov/34863959/"],
+ garg25:["Garg · таблица 1","2025","A","Garg и соавторы","Уточнённая таблица авторов. IIIA — одиночный высокий транссфинктерный ход. Для IIIB учитывают клинические факторы риска. Вариант RIFIL отнесён к V. Сам по себе он не означает прохождение через леватор.","Is Primary Opening of Fistula-in-Ano Always at Dentate Line: Correlation Between MRI and Operative Findings in 379 Patients","https://pubmed.ncbi.nlm.nih.gov/40475354/"],
+ wib:["Wiberg","1941","A","Wiberg","Форма суставных фасеток надколенника. Тип определяют по их соотношению и конфигурации медиальной фасетки. Изолированная форма не устанавливает нестабильность.","Roentgenographs and Anatomic Studies on the Femoropatellar Joint: With Special Reference to Chondromalacia Patellae","https://doi.org/10.3109/17453674108988818"],
+ sau:["Saupe · обзор","2025","R","Hines и соавторы","Типы двудольного надколенника по положению фрагмента. Год относится к систематическому обзору у пациентов младше 21 года. Для оценки симптомности учитывают клинику и МР-признаки.","Treatment of symptomatic bipartite patella in patients <21 years of age: A systematic review and treatment algorithm","https://pubmed.ncbi.nlm.nih.gov/39726688/"],
+ zip:["ZIP · латеральный мениск","2024","A","Gupta и соавторы","Предложенная авторами артроскопическая классификация повреждений заднего рога латерального мениска. Уточните отношение линии разрыва к капсуле и связке Врисберга.","Lateral Meniscus Zip Lesion of Knee: Classification and Repair Methods","https://pubmed.ncbi.nlm.nih.gov/38690337/"],
+ outMR:["Outerbridge · МР-вариант","2021","M","Cobianchi Bellisari и соавторы","Пример адаптации для МРТ пателлофеморального хряща. Для частичного дефекта опишите глубину относительно толщины хряща. Исходная шкала 1961 года не задаёт эти процентные границы.","T2-mapping MRI evaluation of patellofemoral cartilage in patients submitted to intra-articular platelet-rich plasma (PRP) injections","https://pubmed.ncbi.nlm.nih.gov/34008045/"],
  tunnel22:["Тарзальный канал","2022","R","Авторы обзора в Skeletal Radiology","Визуализация большеберцового нерва и причин компрессии в тарзальном канале.","An update on imaging of tarsal tunnel syndrome","https://pubmed.ncbi.nlm.nih.gov/35562562/"],
  ap21:["APKASS · синдесмоз","2021","C","APKASS","Диагностика хронической травмы дистального межберцового синдесмоза. Часть 1.","APKASS Consensus Statement on Chronic Syndesmosis Injury, Part 1: Clinical Manifestation, Radiologic Examination, Diagnosis Criteria, Classification, and Nonoperative Treatment","https://doi.org/10.1177/23259671211021057"],
  dg24:["DGOU · хирургия","2024","S","DGOU","Хирургическое лечение остеохондральных повреждений таранной кости. Помогает понять значение покрытия и костного дефекта для планирования лечения.","Operative management of osteochondral lesions of the talus: 2024 recommendations of the working group Clinical Tissue Regeneration of the German Society of Orthopedics and Traumatology (DGOU)","https://pubmed.ncbi.nlm.nih.gov/38457916/"],
@@ -16,9 +59,9 @@ export const documents={
  esurp:["ESUR","2024","S","ESUR","Практические рекомендации по выбору шкалы при МРТ простаты в зависимости от клинической задачи.","ESR Essentials: using the right scoring system in prostate MRI-practice recommendations by ESUR","https://pubmed.ncbi.nlm.nih.gov/38780764/"],
  vi:["VI-RADS","2018","C","Международная рабочая группа VI-RADS","Система описания МРТ мочевого пузыря и оценки вероятности мышечной инвазии.","Multiparametric Magnetic Resonance Imaging for Bladder Cancer: Development of VI-RADS (Vesical Imaging-Reporting And Data System)","https://pubmed.ncbi.nlm.nih.gov/29755006/"],
  bi:["BI-RADS","2025","S","ACR","Система описания исследований молочных желёз, итоговых категорий и рекомендаций. Версия руководства v2025.","ACR Breast Imaging Reporting & Data System (BI-RADS®)","https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/BI-RADS"],
- or:["O-RADS MRI","2022","S","ACR","Стратификация риска образований яичников и придатков по МРТ. Год публикации руководства комитета.","O-RADS MRI Risk Stratification System: Guide for Assessing Adnexal Lesions from the ACR O-RADS Committee","https://pubmed.ncbi.nlm.nih.gov/35040672/"],
+ or:["O-RADS MRI","2022","S","ACR","Руководство комитета по оценке образований придатков. Рабочая таблица ACR 2024 года приведена ниже. В строке категории 1 для типичной геморрагической кисты до менопаузы указано ≤3 см, в сноске — <3 см. На границе 3 см помощник следует основной строке таблицы.","O-RADS MRI Risk Stratification System: Guide for Assessing Adnexal Lesions from the ACR O-RADS Committee","https://pubmed.ncbi.nlm.nih.gov/35040672/"],
  li:["LI-RADS","2018","S","ACR","Диагностический алгоритм КТ и МРТ печени у пациентов определённой группы риска. Для ответа на лечение существует отдельный алгоритм.","ACR Liver Imaging Reporting & Data System (LI-RADS®)","https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/LI-RADS"],
- lrtr:["LI-RADS TRA","2024","S","ACR","Оценка ответа после локорегионарной терапии опухоли печени. Разделены лучевые и нелучевые методы.","ACR Liver Imaging Reporting & Data System (LI-RADS®)","https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/LI-RADS"],
+ lrtr:["LI-RADS TRA","2024","S","ACR","Оценка ответа после локорегионарной терапии опухоли печени. После нелучевой терапии дополнительный МР-признак оценивают в зоне сомнительного тканевого усиления. После лучевой для повышения Nonprogressing до Viable важны появление или увеличение такого признака в зоне стабильного либо уменьшающегося тканевого усиления.","ACR Liver Imaging Reporting & Data System (LI-RADS®)","https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/LI-RADS"],
  bone:["Bone-RADS","2022","S","SSR","Тактика при одиночном случайно выявленном очаге кости у взрослого на КТ или МРТ. Документ SSR, отдельный от рентгенографической системы ACR.","Society of Skeletal Radiology- white paper. Guidelines for the diagnostic management of incidental solitary bone lesions on CT and MRI in adults: bone reporting and data system (Bone-RADS)","https://pubmed.ncbi.nlm.nih.gov/35344076/"],
  cc:["FIGO · шейка","2018","F","FIGO","Стадирование рака шейки матки. Пересмотр 2018 года опубликован в 2019 году. Оценка по МРТ дополняет клинические и морфологические данные.","Revised FIGO staging for carcinoma of the cervix uteri","https://pubmed.ncbi.nlm.nih.gov/30656645/"],
  eg:["ESGO/ESTRO/ESP","2023","S","ESGO, ESTRO, ESP","Роль визуализации в стадировании рака шейки матки. Обновление 2023 года, обзор по визуализации опубликован в 2024 году.","The Role of Imaging in Cervical Cancer Staging: ESGO/ESTRO/ESP Guidelines (Update 2023)","https://pubmed.ncbi.nlm.nih.gov/38398166/"],
@@ -35,7 +78,7 @@ export const documents={
  fist:["ESGAR · свищи","2020","C","ESGAR","Визуализация анальных свищей и других причин перианальной инфекции.","ESGAR consensus statement on the imaging of fistula-in-ano and other causes of anal sepsis","https://pubmed.ncbi.nlm.nih.gov/32307564/"],
  parks:["Parks","1976","A","Parks и соавторы","Хирургическая классификация анальных свищей по отношению к сфинктерам.","A classification of fistula-in-ano","https://pubmed.ncbi.nlm.nih.gov/1267867/"],
  james:["St James’s","2000","A","Morris и соавторы","МР-классификация перианальных свищей больницы Сент-Джеймс с учётом осложнений.","MR imaging classification of perianal fistulas and its implications for patient management","https://pubmed.ncbi.nlm.nih.gov/10835116/"],
- garg:["Garg","2017","A","Pankaj Garg","Классификация анальных свищей с учётом сложности и хирургической тактики.","Comparing existing classifications of fistula-in-ano in 440 operated patients: Is it time for a new classification? A Retrospective Cohort Study","https://pubmed.ncbi.nlm.nih.gov/28414118/"],
+ garg:["Garg","2017","A","Pankaj Garg","Исходная работа. В помощнике используется уточнённая таблица 2025 года с вариантами IIIA, IIIB и RIFIL.","Comparing existing classifications of fistula-in-ano in 440 operated patients: Is it time for a new classification? A Retrospective Cohort Study","https://pubmed.ncbi.nlm.nih.gov/28414118/"],
  bosc:["Bosniak","2019","A","Silverman и соавторы","Пересмотр классификации кистозных образований почек для КТ и МРТ.","Bosniak Classification of Cystic Renal Masses, Version 2019: An Update Proposal and Needs Assessment","https://pubmed.ncbi.nlm.nih.gov/31210616/"],
  kyoto:["Kyoto · IPMN","2024","S","IAP","Киотские рекомендации по внутрипротоковым папиллярным муцинозным неоплазиям поджелудочной железы.","International evidence-based Kyoto guidelines for the management of intraductal papillary mucinous neoplasm of the pancreas","https://pubmed.ncbi.nlm.nih.gov/38182527/"],
  easl:["EASL","2016","S","EASL","Ведение доброкачественных опухолей печени.","EASL Clinical Practice Guidelines on the management of benign liver tumours","https://pubmed.ncbi.nlm.nih.gov/27085809/"],
@@ -43,7 +86,7 @@ export const documents={
  recist:["RECIST 1.1","2009","C","Рабочая группа RECIST","Критерии оценки ответа солидных опухолей на лечение. Не заменяют специальные органные критерии.","New response evaluation criteria in solid tumours: revised RECIST guideline (version 1.1)","https://pubmed.ncbi.nlm.nih.gov/19097774/"],
  ms:["McDonald","2024","C","Международная группа по диагностике рассеянного склероза","Критерии диагностики рассеянного склероза, пересмотр 2024 года опубликован в 2025 году.","Diagnosis of multiple sclerosis: 2024 revisions of the McDonald criteria","https://pubmed.ncbi.nlm.nih.gov/40975101/"],
  ms17:["McDonald","2017","C","Международная группа по диагностике рассеянного склероза","Предыдущая редакция критериев диагностики рассеянного склероза, опубликована в 2018 году.","Diagnosis of multiple sclerosis: 2017 revisions of the McDonald criteria","https://pubmed.ncbi.nlm.nih.gov/29275977/"],
- magnims:["MAGNIMS","2021","C","MAGNIMS, CMSC, NAIMS","Совместные рекомендации по применению МРТ при рассеянном склерозе.","2021 MAGNIMS-CMSC-NAIMS consensus recommendations on the use of MRI in patients with multiple sclerosis","https://pubmed.ncbi.nlm.nih.gov/34139157/"],
+ magnims:["MAGNIMS","2021","C","MAGNIMS, CMSC, NAIMS","Протоколы и мониторинг рассеянного склероза. Для диагностики см. также пересмотр MAGNIMS 2024 года.","2021 MAGNIMS-CMSC-NAIMS consensus recommendations on the use of MRI in patients with multiple sclerosis","https://pubmed.ncbi.nlm.nih.gov/34139157/"],
  nmo:["NMOSD","2015","C","Международная группа по диагностике оптиконевромиелита","Критерии диагностики заболеваний спектра оптиконевромиелита.","International consensus diagnostic criteria for neuromyelitis optica spectrum disorders","https://pubmed.ncbi.nlm.nih.gov/26092914/"],
  mog:["MOGAD","2023","C","Международная группа MOGAD","Предложенные критерии заболевания, ассоциированного с антителами к миелин-олигодендроцитарному гликопротеину.","Diagnosis of myelin oligodendrocyte glycoprotein antibody-associated disease: International MOGAD Panel proposed criteria","https://pubmed.ncbi.nlm.nih.gov/36706773/"],
  rano:["RANO 2.0","2023","C","RANO","Оценка ответа глиом взрослых в клинических исследованиях. Учитываются сроки лечения и клинический контекст.","RANO 2.0: Update to the Response Assessment in Neuro-Oncology Criteria for High- and Low-Grade Gliomas in Adults","https://pubmed.ncbi.nlm.nih.gov/37774317/"],
@@ -165,6 +208,10 @@ const aliases={
  "https://doi.org/10.1136/ijgc-2023-004429": "ccgo"
 };
 const bodies={
+ ARCO:'Ассоциация по изучению кровообращения костной ткани',
+ EUGOGO:'Европейская группа по изучению орбитопатии Грейвса',
+ PSOGI:'Международная группа по онкологии поверхности брюшины',
+ EANM:'Европейская ассоциация ядерной медицины',
  APKASS:'Азиатско-Тихоокеанское общество хирургии коленного сустава, артроскопии и спортивной медицины',
  ESSKA:'Европейское общество спортивной травматологии, хирургии коленного сустава и артроскопии',
  AFAS:'Секция голеностопного сустава и стопы ESSKA',
@@ -190,6 +237,7 @@ const bodies={
  OMERACT:'Международная инициатива по оценке исходов в ревматологии'
 };
 const authority={
+ M:['Методическая публикация','Описаны методика, её применение или сопоставление с другим методом. Год относится к этой работе.'],
  R:['Профильный обзор','Обобщает действовавшие на момент публикации подходы. Для формального стадирования сверяйтесь с соответствующей классификацией.'],
  S:['Документ профильного общества','Официальная позиция организации в указанной области. Сила отдельных положений может различаться.'],
  F:['Официальная классификация','Стандарт унифицированного описания или стадирования. Выбор лечения требует дополнительных данных.'],
@@ -205,10 +253,23 @@ const byPage={
  'endometriosis':'endo','breast-birads':'bi','breast-mri':'bi',
  'prostate-cancer':'pi','prostate-recurrence':'rr esurp','virads':'vi',
  'rectal-cancer':'rect','rectal-post-treatment':'rest','bone-ssr':'bone',
- 'multiple-sclerosis':'ms','schizas':'sch','castellvi':'cast'
+ 'osteonecrosis':'arco','breast-bpe':'bi','fibroids-model':'my','renal-bosniak':'bosc',
+ 'multiple-sclerosis':'ms magnims24','schizas':'sch','castellvi':'cast'
 };
 // Require explicit identifiers for mixed pages. A disease name alone never selects a guideline.
 const terms={
+ arco:/\bARCO\b/i,qual:/\bPI[ -]?QUAL\b(?!\s*v1\b)/i,
+ magnims24:/MAGNIMS.{0,30}202[45]/i,sar25:/\bSAR\s*2025\b/i,
+ trg:/\bmrTRG\b/i,emvi:/\bmrEMVI\b/i,
+ zab:/Zabramski|Забрамски/iu,suz:/\bSuzuki\b|Сузуки/iu,koos:/\bKoos\b/i,
+ gout:/Goutallier/i,laf:/Lafosse/i,rock:/Rockwood/i,ell:/Ellman/i,
+ gt2:/glenoid track|(?:on|off)[ -]track/i,atz:/Atzei/i,geis:/Geissler/i,ewas:/\bEWAS\b/i,
+ slac:/\bSLAC\b/i,snac:/\bSNAC\b/i,wib:/Wiberg/i,sau:/Saupe/i,
+ ins:/Insall[ -]+Salvati/i,cat:/Caton[ -]+Deschamps/i,tt:/\bTT[ -]?TG\b/i,
+ sif:/\bSIF(?:K|[ -]ON)\b/i,greif:/\bGreif\b/i,zip:/\bZIP\b.{0,40}мениск|мениск.{0,40}\bZIP\b/iu,
+ dejour:/\bDejour\b/i,ted:/\bEUGOGO\b/i,atl:/Atlanta\s*2012|Атлант[аы]\s*2012/iu,
+ pfir:/Pfirrmann.{0,12}2004/i,pfird:/Pfirrmann.{0,12}2001/i,
+
  vu:/FIGO\s*2021/i,esfloor:/ESUR\s*2026.{0,30}тазов/iu,ecgo:/ESGO.{0,20}2025/i,
 
  nice:/NG\s*234/i,esmo:/ESMO.{0,35}сарком/iu,iron:/ESGAR\s*\/\s*SAR\s*2023/i,
@@ -218,7 +279,7 @@ const terms={
  bone:/Bone[ -]?RADS/i,cc:/FIGO\s*2018.{0,30}шейк|шейк.{0,25}FIGO\s*2018/iu,ec:/FIGO\s*2023/i,my:/миом.{0,25}FIGO|FIGO.{0,25}миом/iu,
  endo:/ESUR\s*2025.{0,35}эндометриоз/iu,enz:/#?Enzian/i,musa:/\bMUSA\b/,asrm:/\b(?:ASRM|MAC2021)\b/,eshre:/ESHRE\s*[/ -]\s*ESGE/i,
  sar:/SAR\s*2023/,fist:/ESGAR\s*2020/,parks:/\bParks\b|Паркс/iu,james:/St\.?\s*James|Сент-Джеймс/iu,garg:/\bGarg\b|Гарг[ау]?\s/iu,
- bosc:/Bosniak|Босниак/iu,kyoto:/Kyoto|Киото/iu,easl:/EASL\s*2016/i,ese:/ESE\s*2023/,
+ bosc:/Bosniak|Босниак/iu,kyoto:/Kyoto|Киото|Киотск/iu,easl:/EASL\s*2016/i,ese:/ESE\s*2023/,
  recist:/\bRECIST\s*1[.,]1/i,ms:/McDonald\s*2024/i,ms17:/McDonald\s*2017/i,magnims:/MAGNIMS.{0,25}2021/i,
  nmo:/\bNMOSD\b/,mog:/\bMOGAD\b/,rano:/\bRANO\s*2[.,]0/i,strive:/STRIVE[ -]?2/i,desh:/\bDESH\b/,
  faz:/Fazekas|Фазекас/iu,mta:/\bMTA\b|Scheltens/,gca:/\bGCA\b/,koe:/Koedam/i,
@@ -232,6 +293,19 @@ export function referenceIds(text='',url='',scope=false){
  const ids=new Set();
  if(scope&&Object.hasOwn(byPage,page)&&!(page==='cervical-cancer'&&/ccdiff=|diffFrame=/.test(url)))for(const id of byPage[page].split(' '))ids.add(id);
  for(const [id,re] of Object.entries(terms))if(re.test(line))ids.add(id);
+ if((page==='disc-nerve'&&/\bLee\b/i.test(line))||/\bLee\s*2010\b/i.test(line))ids.add('lee');
+ if(/\bRAMP\b/i.test(line)&&/knee|menisc/.test(page))ids.add('ramp');
+ if(/Hollenberg/i.test(line))ids.add('pars');
+ if(page==='bowel79'&&/ESGAR.{0,10}2025/i.test(line)&&/Крон/iu.test(line))ids.add('crohn');
+ if(page==='bowel79'&&/\bPCI\b/.test(line))ids.add('pci');
+ if(page==='rectal-cancer'&&/\bEMVI\b/.test(line))ids.add('emvi');
+ if(page==='breast-mri'&&/\b(?:BPE|NME)\b/.test(line))ids.add('bi');
+ if(page==='fibroids-model'&&/FIGO/i.test(line))ids.add('my');
+ if(/\bGarg\b/i.test(line)&&/2025|RIFIL|III[ABАВБ]/i.test(line))ids.add('garg25');
+ if(/\bO[ -]?RADS\s*(?:US|УЗИ)/i.test(line)&&!terms.or.test(line))ids.delete('or');
+ if(/PI[ -]?QUAL/i.test(line)&&!terms.pi.test(line))ids.delete('pi');
+ if(ids.has('qual')&&/PI[ -]?QUAL\s*v1\b/i.test(line))ids.delete('qual');
+ if(ids.has('arco')&&/ARCO\s*(?:1994|2001)|не перенос\S* ARCO/iu.test(line))ids.delete('arco');
  if(page==='endometrial-cancer'&&/ESUR/.test(line))ids.add(/2026/.test(line)?'uter':'eces');
  if(page==='cervical-cancer'&&/ESUR.{0,4}2021/.test(line))ids.add('escc');
  if(page==='fibroids'&&/ESUR/.test(line))ids.add('esmy');
@@ -241,20 +315,22 @@ export function referenceIds(text='',url='',scope=false){
  if(page==='female-pelvis-clinical'&&/ESGO.{0,6}2023/.test(line))ids.add('vugo');
  if(/ESUR.{0,4}2025/.test(line)&&['endometriosis','adenomyosis','female-pelvis-clinical'].includes(page))ids.add('eslex');
  if(page==='endometriosis'&&/ESUR.{0,4}2017/.test(line))ids.add('esold');
- if(/ACR Bone-RADS/.test(line))ids.add('boneacr');
- if(/PI[ -]?RADS\s*v?2\.0/i.test(line))ids.delete('pi');
+ if(/ACR[ -]+Bone[ -]?RADS|Bone[ -]?RADS.{0,12}ACR/i.test(line))ids.add('boneacr');
+ if(/PI[ -]?RADS\s*(?:v?2\.0|v1(?:\.0)?|1\.0)\b/i.test(line))ids.delete('pi');
  if(/LI[ -]?RADS\s*v?20(?:14|17)|CEUS/i.test(line))ids.delete('li');
  if(/ESGAR\s*20(?:16|18)/i.test(line)){ids.delete('rect');ids.delete('rest')}
- if(/FIGO\s*2009/i.test(line)){ids.delete('ec');ids.delete('eces')}
+ const legacyFIGO=/FIGO\s*(?:2009|2014|1988|2008)\b/i.test(line);
+ if(legacyFIGO)for(const id of ['ec','eces','cc','eg','my','esmy'])ids.delete(id);
  if(/ESUR.{0,12}2017/.test(line))ids.delete('endo');
  if(ids.has('lrtr'))ids.delete('li');
  if(ids.has('asas19'))ids.delete('asas');
  if(ids.has('ms17')&&!terms.ms.test(line))ids.delete('ms');
  if(/BI[ -]?RADS.{0,15}(?:2013|5-е издание)/i.test(line))ids.delete('bi');
- if(/Bone[ -]?RADS/i.test(line)&&/рентгенограф|ACR Bone/i.test(line)&&!line.includes('SSR'))ids.delete('bone');
- if(/FIGO/i.test(line)){
+ if(/LI[ -]?RADS.{0,12}TRA.{0,7}201[78]|LR[ -]?TR.{0,10}201[78]|CEUS/i.test(line))ids.delete('lrtr');
+ if((ids.has('boneacr')||/рентгенограф/i.test(line))&&!/\bSSR\b/i.test(line))ids.delete('bone');
+ if(/FIGO/i.test(line)&&!legacyFIGO){
   const id={'fibroids':'my','cervical-cancer':'cc','endometrial-cancer':'ec'}[page];
-  if(id&&!(id==='ec'&&/FIGO\s*2009/i.test(line)))ids.add(id);
+  if(id)ids.add(id);
  }
  if(/ESGAR/i.test(line)&&!/ESGAR\s*20(?:16|18)/i.test(line)){
   if(page==='rectal-cancer')ids.add('rect');
@@ -269,8 +345,59 @@ export function referenceIds(text='',url='',scope=false){
  if(/ESUR\s*2026/i.test(line)&&page==='endometrial-cancer')ids.add('uter');
  if(/FIGO\s*2025/i.test(line)&&page==='cervical-cancer')ids.add('cc25');
  if(/ESSR/i.test(line)&&page==='soft-tissue-tumors'&&/2023/.test(line))ids.add('soft');
- if(page==='orads-mri'&&/O-RADS/i.test(line))ids.add('or');
+ if(page==='orads-mri'&&/O-RADS/i.test(line)&&!/O-RADS\s*(?:US|УЗИ)/i.test(line))ids.add('or');
+ if(ids.has('ms17')&&!ids.has('ms')&&!terms.magnims24.test(line))ids.delete('magnims24');
+ if(ids.has('magnims')&&!terms.magnims24.test(line)&&!terms.ms.test(line)){ids.delete('magnims24');ids.delete('ms')}
+ if(ids.has('garg')&&page.startsWith('perianal')&&!/Garg.{0,12}2017/i.test(line))ids.add('garg25');
+ if(ids.has('garg25'))ids.delete('garg');
+ if(ids.has('ramp')&&ids.has('greif'))ids.delete('ramp');
+ if(ids.has('rock')&&/Rockwood.{0,12}1984/i.test(line))ids.delete('rock');
  return [...ids];
+}
+// The guide identifies a specific destination. Do not infer sources from search aliases.
+export function guideReferences(title,url){
+ const page=url.split(/[?#]/)[0].split('/').pop().replace(/\.html$/,'');
+ const line=title.replace(/[‐‑‒–—−]/g,'-');
+ const ids=referenceIds(line,url);
+ if(page==='perianal-cases'&&url.includes('stage8Classification'))return ['garg25','james','parks'];
+ if(page==='rectal-cancer'&&ids.includes('emvi'))return ['rect','emvi'];
+ if(ids.length)return ids;
+ if(page==='diffuse-liver'&&url.includes('iron21'))return ['iron'];
+ if(page==='bowel79'&&url.includes('crohn79'))return ['crohn'];
+ if(page==='bowel79'&&url.includes('implants79'))return ['mriPci'];
+ if(page==='pancreas'&&url.includes('ipmn456'))return ['kyoto'];
+ if(page==='pancreas'&&url.includes('atl456'))return ['atl'];
+ if(page==='adrenals'&&/growth456|shift456|approach/.test(url))return ['ese'];
+ if(page==='perianal-cases'&&url.includes('stage8Followup'))return ['fist'];
+ if(page==='pancreas'&&/Панкреатит · скопления/.test(line))return ['atl'];
+ if(page==='csf-disorders'&&/Эванса|Каллозальный угол/.test(line))return ['desh'];
+ if(page==='disc-nerve'&&url.includes('tab-recess'))return ['pfir'];
+ if(page==='patellofemoral'&&/дисплазия/.test(line))return ['dejour'];
+ if(page==='liver'&&url.includes('fnh-adenoma'))return ['easl'];
+ if(page==='liver'&&url.includes('hcc-icc'))return ['hcc'];
+ if(page==='prostate-cancer'&&url.includes('primaryQuality'))return ['qual'];
+ if(page==='rectal-post-treatment'&&url.includes('scenario=postoperative'))return [];
+ if(page==='rectal-cancer'||page==='rectal-post-treatment'||page==='multiple-sclerosis'||page.startsWith('breast-')||page==='endometrial-cancer'||page==='endometriosis'||page==='cervical-cancer'||page==='pelvic-prolapse'||page==='mullerian-anomalies')
+  return referenceIds(line,url,true);
+ return [];
+}
+const acrFiles='https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/';
+const workingTables={
+ pi:[['Руководство v2.1','PI-RADS/PIRADS-2019.pdf']],
+ or:[['Таблица категорий МРТ · 2024','O-RADS/O-RADS-MRI-Risk-Score-Assessment.pdf']],
+ bi:[['Лексикон МРТ · v2025','BI-RADS/BI-RADS-Summary-Form-MRI.pdf'],['Изменения v2025','BI-RADS/BIRADS-v2025-Whats-New.pdf']],
+ li:[['Диагностика, КТ и МРТ · 2018','LI-RADS/LI-RADS-CT-MRI-2018-Core.pdf']],
+ lrtr:[['Нелучевое лечение · 2024','LI-RADS/LI-RADS-CTMR-Nonradiation-TRA-v2024-Core.pdf'],['Лучевое лечение · 2024','LI-RADS/LI-RADS-CTMR-Radiation-TRA-v2024-Core.pdf']]
+};
+// Keep explicit historical editions distinct. Supporting material is shown only in the dialog.
+const relatedDocuments={cc:['ccfix'],ec:['ecfix'],ms:['magnims24'],garg25:['garg'],gout:['fuchs'],gt2:['gt'],out:['outMR'],ramp:['greif'],greif:['ramp'],pci:['mriPci'],trg:['rest']};
+export function referenceSet(ids){
+ const result=new Set();
+ for(const id of ids)if(Object.hasOwn(documents,id)){
+  result.add(id);
+  for(const key of relatedDocuments[id]||[])result.add(key);
+ }
+ return [...result];
 }
 function node(tag,text,cls){
  const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;
@@ -281,17 +408,20 @@ export function showReference(ids,opener){
  const header=node('header'),close=node('button','Закрыть');
  close.type='button';close.onclick=()=>dialog.close();
  header.append(node('strong','Источник и статус'),close);dialog.append(header);
- for(const id of ids){
+ for(const id of referenceSet(ids)){
   const [label,year,kind,by,summary,title,url]=documents[id];
   const section=node('section');
   section.append(node('h3',label+' · '+year),node('p',summary),node('p',title,'citationTitle'));
   for(const name of by.split(', '))section.append(node('p',bodies[name]?name+' — '+bodies[name]:name));
   const [status,meaning]=authority[kind];
   section.append(node('strong',status),node('p',meaning));
-  const a=node('a','Открыть первоисточник ↗');a.href=url;a.rel='noopener noreferrer';
+  for(const [name,path] of workingTables[id]||[]){
+   const link=node('a',name+' ↗');link.href=acrFiles+path;link.rel='noopener noreferrer';section.append(link);
+  }
+  const a=node('a',kind==='R'?'Открыть обзор ↗':workingTables[id]?'Страница публикации ↗':'Открыть публикацию ↗');a.href=url;a.rel='noopener noreferrer';
   section.append(a);dialog.append(section);
  }
- dialog.append(node('p','Справка по теме карточки. Год относится к указанной редакции или публикации. Статус документа не определяет уровень доказательности каждого тезиса.','citationFoot'));
+ dialog.append(node('p','Справка по теме карточки. Год относится к указанной редакции или публикации. Для открытия внешних ссылок нужен интернет. Статус документа не определяет уровень доказательности каждого тезиса.','citationFoot'));
  dialog.addEventListener('close',()=>{dialog.remove();if(opener.isConnected)opener.focus({preventScroll:true})},{once:true});
  document.body.append(dialog);dialog.showModal();
 }
@@ -305,6 +435,7 @@ dialog.atlasCitation{position:fixed;inset:0;box-sizing:border-box;margin:auto;pa
 dialog.atlasCitation::backdrop{background:#040d16cc}
 dialog.atlasCitation header{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:8px 0;background:#102330;gap:6px}
 dialog.atlasCitation button,dialog.atlasCitation a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;background:#1a3b46;border:1px solid #467079;border-radius:10px;color:#99eadb;font:600 14px system-ui}
+dialog.atlasCitation section a{margin:3px 6px 3px 0}
 dialog.atlasCitation section{display:block;color:inherit;background:transparent;border:0;border-top:1px solid #365660;padding:10px 0}
 dialog.atlasCitation h3,dialog.atlasCitation strong{color:#93e5d3;margin:0}
 dialog.atlasCitation p{margin:8px 0 12px;color:#e5f1f7}
@@ -313,6 +444,9 @@ dialog.atlasCitation .citationTitle,dialog.atlasCitation .citationFoot{font-size
 const cardSelector='.qRow,.qFast,.qTool,.brainRow,article,.card,.caseCard,.case-card,.clinicalCard,.patternCard,.ruleCard,.case,.finding,.clinicalKey,.cgLine,.clinical-card,.case-card-body,.moduleCard,.infoCard,.rule-card,.findingCard,.clinical-case,.criteriaCard,.reportCard,.resultCard,.algorithmCard,.caseBlock,.lessonCard,.caseText,.caseInfo,.scoreResult,.referenceCard,[data-reference],[data-guideline]';
 const selector=cardSelector+',main h1,main h2,main h3,main summary,#ccGuide>summary,main .criteria,main .reference,main .guideline,main .classification,main .recommendation,a[href^="https://"]';
 const linked=new Map(Object.entries(aliases));
+for(const [id,entries] of Object.entries(workingTables))for(const [,path] of entries)linked.set(acrFiles+path,id);
+linked.set('https://doi.org/10.2147/CEG.S515522','garg25');
+linked.set('https://pmc.ncbi.nlm.nih.gov/articles/PMC12314767/','sar25');
 for(const key of ['ap21','dg24','ssrInf','tunnel22','ankMR','synd16','per18','dgou','ner23','imp17'])linked.set(documents[key][6],key);
 linked.set('https://pmc.ncbi.nlm.nih.gov/articles/PMC8221687/','ap21');
 linked.set('https://pmc.ncbi.nlm.nih.gov/articles/PMC8789645/','ssrInf');

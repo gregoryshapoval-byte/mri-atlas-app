@@ -1,8 +1,10 @@
+import {referenceIds as ids,documents,showReference as render} from '../runtime-overrides/380/atlas-references.js';
+import {regionalGuide,addWork} from '../runtime-overrides/380/regional-guide.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=n=>readFileSync(new URL('../runtime-overrides/380/'+n,import.meta.url),'utf8');
 class Element {
-remove(){}
+remove(){} dispatchEvent(){}
  constructor(tag){this.tag=tag;this.children=[];this.style={setProperty(){}};this.dataset={};this.classList={add(){},remove(){}}}
  setAttribute(){} addEventListener(){} scrollIntoView(){}
  append(...ns){this.children.push(...ns)}
@@ -16,6 +18,7 @@ remove(){}
  byClass(c){return this.find(n=>n.className===c)}
 }
 const h=new Element('h1'),document={querySelector:()=>h,createElement:t=>new Element(t),createElementNS:(_,t)=>new Element(t),body:new Element('body'),head:new Element('head'),getElementById:()=>null};
+globalThis.document=document;
 const saved=new Map(),storage={getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v),removeItem:k=>saved.delete(k)};
 const strip=name=>read(name).replace(/^import .*$/gm,'').replace(/export /g,'');
 const data={};
@@ -33,7 +36,7 @@ for(const [area,expression] of Object.entries({
 }
 let single=0,visible=0;
 let history={state:{},replaceState(s){this.state=s}};
-const mount=Function('document','localStorage','sessionStorage','history','location',strip('quick-access.js')+'\nreturn mountQuickAccess')(document,storage,storage,history,{hash:''});
+const mount=Function('document','localStorage','sessionStorage','history','location','regionalGuide','addWork',strip('quick-access.js')+'\nreturn mountQuickAccess')(document,storage,storage,history,{hash:''},regionalGuide,addWork);
 let total=0,bad=0,topics=0,ret=0,issues=[];
 for(let [area,groups] of Object.entries(data)){
  const menu=new Element('main');
@@ -78,8 +81,6 @@ assert.equal(total,ret);
 assert.equal(visible,169);
 assert.equal(topics,507);
 console.log({total,topics,ret,single,visible});
-const refs=Function(strip('atlas-references.js')+'\nreturn {referenceIds,documents,authority,bodies,showReference}')();
-const ids=refs.referenceIds;
 assert.deepEqual(ids('PI‑RADS v2.1'),['pi']);
 assert.deepEqual(ids('PI-RR 4'),['rr']);
 assert.deepEqual(ids('BI-RADS 2013'),[]);
@@ -96,13 +97,12 @@ assert.deepEqual(ids('Очаг в почке'),[]);
 assert.deepEqual(ids('Отёк костного мозга'),[]);
 assert.deepEqual(ids('Воспаление или опухоль'),[]);
 assert.deepEqual(ids('PI-RADS v2.0'),[]);
-const render=Function('document',strip('atlas-references.js').replace("if(typeof document!=='undefined')","if(false)")+'\nreturn showReference')(document);
-for(const [id,[name,year,kind,by,summary,title,url]] of Object.entries(refs.documents)){
- assert.ok(refs.authority[kind]&&name&&by&&summary&&title);
+for(const [id,[name,year,kind,by,summary,title,url]] of Object.entries(documents)){
+ assert.ok('RSCFAM'.includes(kind)&&name&&by&&summary&&title);
  assert.match(year,/^(19|20)\d\d$/);assert.match(url,/^https:\/\/(pubmed.ncbi.nlm.nih.gov|www.acr.org|www.nice.org.uk|uroweb.org|doi.org|essr.org)\//);
  render([id],h);
  const dlg=document.body.children.at(-1);
  assert.equal(dlg.open,true);assert.equal(dlg.find(x=>x.href===url).length,1);
  assert.ok(dlg.find(x=>x.textContent===title).length);dlg.close();
 }
-console.log('Reference dialogs',Object.keys(refs.documents).length);
+console.log('Reference dialogs',Object.keys(documents).length);
