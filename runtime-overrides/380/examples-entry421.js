@@ -101,6 +101,21 @@ export function installForms(page){
  entry.id='formLink18';entry.setAttribute('aria-haspopup','dialog');
  entry.style.cssText='display:block;cursor:pointer;grid-column:1/-1;min-height:44px;max-width:100%;padding:6px 10px;white-space:normal;color:#a5e8dc;background:#17323f;border:1px solid #39616c;border-radius:10px;font:600 14px system-ui;margin:4px 0';
  groupWorksheets(page,entry);
+ if(page==='perianal-mri'){
+  for(const [id,initial] of [['parksDiagrams','fist'],['jamesDiagrams','absf']]){
+   const diagrams=document.getElementById(id);
+   if(!diagrams?.closest('#perianalGuide'))continue;
+   const example=document.createElement('button');
+   example.type='button';example.dataset.guideExample=id;
+   example.style.cssText=entry.style.cssText;
+   example.textContent='Примеры описаний и заключений';
+   example.onclick=async()=>{
+    const {openForms,pageExamples}=await import('./report-forms18.js');
+    if(example.closest('dialog')?.open)openForms(pageExamples(page),example,initial);
+   };
+   diagrams.before(example);
+  }
+ }
  entry.joinTasks=nav=>{
   entry.textContent='Пример';
   entry.setAttribute('aria-label','Пример описания и заключения');

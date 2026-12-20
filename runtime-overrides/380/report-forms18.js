@@ -1572,7 +1572,7 @@ function guideExample22(page,q,hash){
   case 'ankle-tendons':if(q.get('case274')==='g16')return 'foot-per';break;
   case 'heel-pain':if(q.get('case274')==='hp-fascia')return 'foot-fas';break;
   case 'ankle-impingement':if(q.get('case274')==='stieda')return 'foot-imp';break;
-  case 'bone-diffuse':if(at('replacement'))return 'spread';break;
+  case 'bone-diffuse':if(at('replacement')||hash.startsWith('#replacement/'))return 'spread';break;
   case 'rectal-cancer':if(q.get('case252')==='mrf')return 'rect';break;
   case 'perianal-mri':if(at('jamesDiagrams'))return 'absf';break;
   case 'osteonecrosis':if(!q.has('case275')&&at('stages275')&&q.get('finding22')==='collapse')return 'collapse';break;

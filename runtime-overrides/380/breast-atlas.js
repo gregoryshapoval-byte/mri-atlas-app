@@ -1009,6 +1009,17 @@ function render(key){
  <p><a href="${url}">${source==='nme'?'UCLA · примеры NME (редакция 2013)':'Клиническая публикация с иллюстрациями'} ↗</a></p>
  <a href="https://www.radiologyofindiana.com/wp-content/uploads/2026/02/BI-RADS-Summary-Form-MRI.pdf">ACR BI-RADS v2025 · лексикон МРТ ↗</a><small>Схемы условные. Серии разных случаев нельзя сопоставлять как фазы одного исследования. Для перехода к публикациям нужен интернет. Снимки хранятся в приложении.</small></details>`;
  main.querySelectorAll('[data-img]').forEach(b=>b.onclick=()=>showImage(+b.dataset.img,b.firstChild.alt));
+ if(key==='texture'){
+  const sample=document.createElement('button');
+  sample.type='button';sample.id='textureExample22';sample.textContent='Описание и заключение';
+  sample.onclick=async()=>{
+   const {pageExamples,openForms}=await import('./report-forms18.js');
+   if(!box.open||!sample.isConnected)return;
+   const rows=pageExamples('breast-mri').filter(r=>r.id==='nme'||r.id==='v22-3');
+   openForms(rows,sample,new URLSearchParams(location.search).get('finding22')==='ring'?'v22-3':'nme');
+  };
+  q('#toPhotos').after(sample);
+ }
  q('#toPhotos').onclick=()=>q('#photos').scrollIntoView({block:'start'});
  if(peer)q('#toPeer').onclick=()=>render(peer);
  if(key==='ge'){
