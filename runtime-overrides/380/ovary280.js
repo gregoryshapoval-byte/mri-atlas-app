@@ -43,6 +43,9 @@ const examples = {
   5: ['solidHigh','В образовании левого яичника определяется усиливающаяся солидная ткань с промежуточным сигналом на Т2. Кривая с плечом и плато, начальный наклон превышает наклон кривой наружного миометрия.','Образование левого яичника с высокорисковой кривой усиления солидной ткани. O-RADS MRI 5.'],
 };
 const variantExamples = {
+  luteum: ['luteum','У пациентки до менопаузы в яичнике однокамерная киста 24 мм с геморрагическим содержимым без усиливающейся солидной ткани.','Типичная функциональная геморрагическая киста. O-RADS MRI 1.'],
+  blood: ['blood','У пациентки до менопаузы в яичнике однокамерная геморрагическая киста 42 мм. На субтракциях стенка и внутренние включения не усиливаются.','Геморрагическая киста без усиления стенки. O-RADS MRI 2.'],
+  bloodWall: ['bloodWall','У пациентки до менопаузы в яичнике однокамерная геморрагическая киста 42 мм. Гладкая стенка усиливается, усиливающейся солидной ткани нет.','Геморрагическая киста с усилением гладкой стенки. O-RADS MRI 3.'],
   fibrous: ['fibrous','Солидное образование правого яичника однородно низкосигнальное на Т2 и на диффузионно-взвешенных изображениях с высоким b по всему объёму.','МР-картина образования правого яичника с однородным фиброзным паттерном. O-RADS MRI 2.'],
   solidLow: ['solidLow','Солидная ткань в образовании левого яичника имеет промежуточный сигнал на Т2. На динамической серии её сигнал постепенно нарастает без плеча и плато.','Образование левого яичника с низкорисковой кривой усиления солидной ткани. O-RADS MRI 3.'],
   earlyLow: ['earlyLow','Солидная ткань в образовании правого яичника имеет промежуточный сигнал на Т2. На ранней серии через 35 секунд после окончания введения контраста усиление ткани не превышает усиление наружного миометрия. Динамическая серия не выполнена.','Образование правого яичника с усиливающейся солидной тканью. O-RADS MRI 4 по ранней постконтрастной фазе.'],
@@ -112,7 +115,7 @@ function showCase(id, reveal = false, write = true) {
 
 function renderGallery() {
   const query = filter.value.trim().toLocaleLowerCase('ru');
-  const matches = ovarianCases.filter(c => [c.title,c.key,c.trap].join(' ').toLocaleLowerCase('ru').includes(query));
+  const matches = ovarianCases.filter(c => [c.title,c.key,c.trap,c.id==='endo'?'эндометриоидная киста шоколадная киста':''].join(' ').toLocaleLowerCase('ru').includes(query));
   const entry = matches.find(c=>c.id===selectedCase) ?? matches[0];
   gallerySelect.replaceChildren(...matches.map(c=>new Option(c.title,c.id)));
   gallerySelect.disabled = !entry;
@@ -192,20 +195,20 @@ const category = $('#ovCategory');
 const criterion = $('#ovCriterion');
 for (const [score,row] of Object.entries(categoryCases)) category.add(new Option(score+' · '+row.title,score));
 
-function showGuide(score, kind, reveal = false) {
+function showGuide(score, kind, reveal = false, pattern = '') {
   const row = categoryCases[score];
   if (!row) return;
   category.value = score;
   criterion.replaceChildren(...row.cases.map(([id,title])=>new Option(title,id)));
   criterion.value = row.cases.some(([id])=>id===kind) ? kind : row.cases[0][0];
-  renderGuide();
+  renderGuide(pattern);
   if (reveal) {
     rememberView('ov-guide',{cat252:String(score),oradsCase252:criterion.value});
     moveTo($('#ov-guide'));
   }
 }
 
-function renderGuide() {
+function renderGuide(pattern='') {
   const score = category.value;
   const row = categoryCases[score];
   const [id,title,when,comment] = row.cases.find(([key])=>key===criterion.value);
@@ -215,7 +218,8 @@ function renderGuide() {
   scheme.innerHTML = caseDiagram(id,title);
   text.append(h('h3',title),h('p',when),h('p',comment),h('p',row.risk,'muted'));
   const actions = h('div',null,'ovActions');
-  const galleryCase = criterionToGallery[id];
+  const multiEndo = id==='multi' && pattern==='endoMulti';
+  const galleryCase = !multiEndo && criterionToGallery[id];
   if (galleryCase) actions.append(action('Связанный МР-пример',()=>showCase(galleryCase,true)));
   actions.append(action('Все схемы категории',()=>{
     const schemes = $('#schemes');
@@ -224,7 +228,9 @@ function renderGuide() {
     rememberView('schemes',{cat252:score,oradsCase252:id});
     moveTo(schemes);
   }));
-  const [exampleKind,description,conclusion] = variantExamples[id] ?? examples[score];
+  const [exampleKind,description,conclusion] = multiEndo ?
+    ['multi','В левом яичнике единое многокамерное образование с эндометриоидным содержимым. Гладкие перегородки усиливаются. Усиливающейся солидной ткани нет.','Многокамерная эндометриома левого яичника. O-RADS MRI 3.'] :
+    variantExamples[id] ?? examples[score];
   const exampleTitle = row.cases.find(([key])=>key===exampleKind)[1];
   const worked = h('details',null,'ovWorked');
   worked.append(h('summary','Учебный пример описания и заключения'),
@@ -272,9 +278,12 @@ function update() {
   const routine = values.context === 'routine';
   const adequate = routine && values.adequate === 'yes';
   const relevantOrigin = adequate && values.origin && values.origin !== 'other';
+  const hem = relevantOrigin && values.pattern==='hem';
+  const needWall = hem && (values.menopause==='post'||values.size==='gt3');
   const solid = relevantOrigin && values.pattern === 'solid';
   for (const [field,visible] of Object.entries({
-    adequate:routine, origin:adequate, implants:relevantOrigin, pattern:relevantOrigin, menopause:relevantOrigin&&values.pattern==='phys', size:relevantOrigin&&values.pattern==='phys',
+    adequate:routine, origin:adequate, implants:relevantOrigin, pattern:relevantOrigin, menopause:hem||relevantOrigin&&values.pattern==='phys',
+    size:hem&&values.menopause!=='post'||relevantOrigin&&values.pattern==='phys', wall:needWall,
   })) form.querySelector('[data-field='+field+']').hidden = !visible;
   form.querySelector('[data-field=kinetics]').hidden = !solid;
   const kinetics = form.elements.namedItem('kinetics');
@@ -297,9 +306,12 @@ function update() {
   if (result.score===null) return;
   if (result.score>=2) box.append(h('p',categoryCases[result.score].risk+' · групповой показатель.'));
   const kind = result.score===5 && values.implants==='yes' ? 'peritoneal' :
+    result.score===0 ? 'incomplete' :
+    values.pattern==='hem' ? ({1:'luteum',2:'blood',3:'bloodWall'})[result.score] :
+    values.pattern==='endoMulti' ? 'multi' :
     (values.pattern==='solid' ? kineticCriteria[values.kinetics] : morphologyCriteria[values.pattern]);
-  actions.append(action('Критерии категории '+result.score,()=>showGuide(result.score,kind,true)));
-  if (criterionToGallery[kind]) actions.append(action('Связанный МР-пример',()=>{
+  actions.append(action('Критерии категории '+result.score,()=>showGuide(result.score,kind,true,values.pattern)));
+  if (values.pattern!=='endoMulti' && criterionToGallery[kind]) actions.append(action('Связанный МР-пример',()=>{
     showGuide(result.score,kind);
     rememberView('ov-guide',{cat252:String(result.score),oradsCase252:criterion.value});
     showCase(criterionToGallery[kind],true);

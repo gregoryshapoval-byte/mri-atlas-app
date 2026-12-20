@@ -47,6 +47,12 @@ with sync_playwright() as pw:
     assert 'ovcase=endo' in link.get_attribute('href')
     p.fill('#areaSearch','После БЦЖ + без ограничения диффузии')
     assert not p.locator('#searchList252 a').count()
+    for query in ['T1↑ + T2↓','после операции + ограничение диффузии','жировое образование + перегородки']:
+        p.fill('#areaSearch',query)
+        assert not p.locator('#searchList252 a').count(),query
+        assert 'Уточните контекст' in p.locator('body').inner_text()
+    p.fill('#areaSearch','простата + ограничение диффузии')
+    assert 'bcg-gp' not in p.locator('#searchList252').inner_html()
     p.fill('#areaSearch','ARCO')
     assert 'osteonecrosis' in link.get_attribute('href')
     print('Home',len(rows),flush=True)

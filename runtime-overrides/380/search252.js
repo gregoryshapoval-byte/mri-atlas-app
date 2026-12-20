@@ -168,10 +168,10 @@ function render() {
     label.style.cssText='font-size:15px;color:#94e6d8;margin:6px 0';
     list.prepend(label);
   }
-  if (showResults && !found.length && (!query||full||failed)) {
+  if (showResults && !found.length && (!query||full||failed||bySigns)) {
     const empty = document.createElement('p');
     empty.className = 'searchEmpty252';
-    empty.textContent = combination?.explicit ? noCombination : query ? 'Совпадений нет. Попробуйте другое название, сокращение или снимите фильтр.'
+    empty.textContent = combination?.explicit ? (combination.prompt||noCombination) : query ? 'Совпадений нет. Попробуйте другое название, сокращение или снимите фильтр.'
       : view === 'favorites' ? 'Сохраняйте материалы кнопкой ☆ рядом с результатом или внутри модуля.'
         : 'Здесь появятся недавно открытые материалы.';
     list.append(empty);

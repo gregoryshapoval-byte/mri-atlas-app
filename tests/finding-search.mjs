@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {regions} from '../runtime-overrides/380/anatomy-regions.js';
-import {combinations,matchFindings} from '../runtime-overrides/380/finding-search.js';
+import {combinations,matchFindings,prerequisites} from '../runtime-overrides/380/finding-search.js';
 import {directCases} from '../runtime-overrides/380/search252-core.js';
 
 const names=new Map(regions.map(r=>[r.id,r.name]));
@@ -13,7 +13,8 @@ for(const [area,url,title,signs] of combinations){
   const q=signs[i]+' + '+signs[j];
   for(const [text,scope] of [[q,area],[names.get(area)+' · '+q,''],[[signs[j],signs[i]].join(', '),area]]){
    const {rows}=matchFindings(text,scope);
-   assert.ok(rows.some(x=>x.url===url),text+' '+area);
+   const eligible=(prerequisites.get(url)||[]).every(s=>[signs[i],signs[j]].includes(s));
+   assert.equal(rows.some(x=>x.url===url),eligible,text+' '+area);
    assert.equal(new Set(rows.map(r=>r.url)).size,rows.length);
   }
   for(const prefix of ['без ','не выявлено ','нет ','неизвестно '])assert.equal(matchFindings(prefix+q,area).rows.length,0);

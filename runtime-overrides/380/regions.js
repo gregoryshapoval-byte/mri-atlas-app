@@ -1017,7 +1017,7 @@ function render(){
   host.replaceChildren();empty.hidden=true;
   count.textContent=String(combination.rows.length);
   if(bones){
-   if(!combination.rows.length)host.textContent=noCombination;
+   if(!combination.rows.length)host.textContent=(combination.prompt||noCombination);
    for(const hit of combination.rows)host.append(brainRow('a',{title:hit.title,url:hit.url,thumb:brainIcon("brain-header"),description:hit.kind}));
   }else directSearch?.();
   return;

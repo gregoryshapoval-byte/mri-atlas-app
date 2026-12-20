@@ -77,7 +77,7 @@ export function regionalSearch(region,items,input,host){
      const combination=matchFindings(input.value,region.id);
      if(combination.explicit||combination.rows.length){
        document.getElementById('noModules').hidden=true;
-       list.append(text('small',combination.rows.length?'Темы для сопоставления':noCombination));
+       list.append(text('small',combination.rows.length?'Темы для сопоставления':(combination.prompt||noCombination)));
        for(const item of combination.rows){
          const a=text('a',item.title);a.href=href(item.url);
          a.append(text('small',item.kind));list.append(a);

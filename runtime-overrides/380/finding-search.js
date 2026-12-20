@@ -133,6 +133,33 @@ for(const [id,name] of names)add('@'+id,[name,...areas[id]||[]]);
 const maxLen=Math.max(...Array.from(tokens.keys(),x=>x.split(' ').length));
 const inScope=(id,region)=>!region||id===region||region==='pelvis'&&id.endsWith('-pelvis')||id==='pelvis'&&region.endsWith('-pelvis');
 
+// Specific cases require their clinical context even inside an anatomical section.
+// The picker can still offer an incomplete row while the user is adding signs.
+export const prerequisites=new Map([
+ ['middle-ear-cholesteatoma.html',['Среднее ухо','После операции']],
+ ['prostate-cancer.html?case338=bcg-gp&frame=0#real338',['После БЦЖ']],
+ ['prostate-recurrence.html?guide419=assessment#assessment',['После РПЭ']],
+ ['orads-mri.html?ovcase=endo&frame=2#real',['Яичник']],
+ ['stress-fractures.html?stress269=neck',['После ЛТ']],
+ ['shoulder-stage8.html?case=distal&frame=0',['Киста']],
+ ['shoulder-stage8.html?case=proximal&frame=0',['Киста']],
+ ['bone-ssr.html',['Солитарный очаг']],
+ ['kidneys.html?guide419=bos456#bos456',['Киста почки']],
+ ['liver.html?guide419=li-rads#li-rads',['Печень']],
+ ['pancreas.html?guide419=kyoto#kyoto',['Поджелудочная железа']],
+ ['pancreas.html#pdac-aip',['Поджелудочная железа']],
+ ['rectal-post-treatment.html?scenario=postoperative&postCase=rec-02&postCompare=1#cases',['Прямая кишка','После операции']],
+ ['spine-guide.html?post21=disc#postop',['Диск','После операции']],
+ ['focus21.html?topic=arm',['Область плеча']],
+ ['focus21.html?topic=leg',['Бедро']],
+ ['focus21.html?topic=thigh&shot=ham',['Хамстринги']],
+]);
+const missingFor=(url,signs)=>(prerequisites.get(url)||[]).filter(s=>!signs.includes(s));
+function clarification(groups){
+ const alternatives=[...new Set(groups.map(g=>g.join(' + ')))];
+ return 'Уточните контекст, если он подтверждён. Добавьте к запросу «'+alternatives.join('» или «')+'».';
+}
+
 // Do not infer a positive finding from unparsed words, polarity, numbers or missing criteria.
 export function matchFindings(raw,region=''){
  const explicit=/\S\s*\+\s*\S/.test(raw)&&!/^([тt]1|[тt]2)\s*\+\s*[сc]$/iu.test(raw.trim());
@@ -156,14 +183,17 @@ export function matchFindings(raw,region=''){
  }
  const signs=[...selected];
  if(signs.length<2)return miss;
- const seen=new Set(),rows=[];
+ const seen=new Set(),rows=[],pending=[];
  for(const [area,url,title,set] of combinations){
   if(seen.has(url)||!inScope(area,region)||!inScope(area,scope)||!signs.every(s=>set.includes(s)))continue;
   seen.add(url);
+  const missing=missingFor(url,signs);
+  if(missing.length){pending.push(missing);continue}
   rows.push({area,url,title,kind:'По признакам · '+signs.join(' + '),remaining:set.length-signs.length});
  }
  rows.sort((a,b)=>a.remaining-b.remaining);
- return {explicit,signs,rows,region:scope||region};
+ const prompt=!rows.length&&pending.length?clarification(pending):'';
+ return {explicit:explicit||!!prompt,signs,rows,prompt,region:scope||region};
 }
 
 export const noCombination='Нет темы со всеми признаками. Уберите один признак или выберите другое сочетание.';
@@ -209,9 +239,11 @@ export function installFindingPicker(input,before,region='',resetFilters=()=>{})
    };
    choices.append(b);
   }
-  const count=new Set(rows.map(r=>r[1])).size;
+  const ready=rows.filter(r=>!missingFor(r[1],selected).length);
+  const count=new Set(ready.map(r=>r[1])).size;
   apply.disabled=selected.length<2||!count;
   line.textContent=!area?'Или введите в поиске «высокий DWI + низкий ИКД».':!selected.length?'Выберите минимум два признака.':selected.length===1?'Добавьте ещё один признак.':'Выбрано признаков · '+selected.length;
+  if(selected.length>=2&&!count&&rows.length)line.textContent=clarification(rows.map(r=>missingFor(r[1],selected)));
   apply.textContent=apply.disabled?'Показать темы':'Показать темы · '+count;
  }
  select.onchange=()=>{selected=[];draw()};
@@ -227,7 +259,7 @@ export function installFindingPicker(input,before,region='',resetFilters=()=>{})
  root.ontoggle=()=>{
   if(!root.open)return;
   const state=matchFindings(input.value,region);
-  selected=state.rows.length?state.signs:[];
+  selected=state.rows.length||state.prompt&&state.region?state.signs:[];
   if(!region)select.value=state.region||state.rows[0]?.area||'';
   draw();
  };
