@@ -74,6 +74,10 @@ function viewer(box,frames,area){
   caption.textContent=f.caption||'Учебный кадр';
   link.textContent=f.url?.startsWith('focus21.html')?'Снимок, схема и источник':'Открыть в атласе';
   link.hidden=!f.url;if(f.url)link.href=f.url;else link.removeAttribute('href');
+  if(panel&&index>0&&f.url?.startsWith('focus21.html')){
+   const dest=new URL(f.url,location.href);
+   dest.searchParams.set('panel421',String(index+1));link.href=dest.href;
+  }
   box.dataset.zoom=pos.zoom;
   const img=node('img');img.alt=f.title;img.draggable=false;
   if(f.flipY)img.style.transform='scaleY(-1)';

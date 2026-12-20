@@ -108,7 +108,7 @@ function render(){
  facetID=0;
  sel.querySelector('[data-root]')?.remove();
  const key=location.hash.slice(1);
- if(Object.hasOwn(rootNames,key))return rootView(key);
+ if(Object.prototype.hasOwnProperty.call(rootNames,key))return rootView(key);
  d=rows.find(x=>x[0]===location.hash.slice(1))||rows[0];sel.value=d[0];
  const other=rows.find(x=>x[0]===d[11]),facet=['med','min','bursa'].includes(d[0]);
  main.innerHTML='<p>'+d[5].split('|')[1]+'</p><nav><button id="norm">Норма</button><button id="case">Патология</button><button id="rep">Описание</button></nav><section id="box"></section>'+

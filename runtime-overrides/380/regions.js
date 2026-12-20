@@ -1006,7 +1006,8 @@ function reconcileRoutes(){
    targets.add(dest);
   }
  }
- for(const group of host.querySelectorAll('details:has(>.brainChildren),.consoleRoutes details')){
+ for(const group of host.querySelectorAll('details')){
+  if(!group.closest('.consoleRoutes')&&!group.querySelector(':scope > .brainChildren'))continue;
   group.toggleAttribute('data-repeat21',!group.querySelector('a:not([data-repeat21]),button'));
  }
 }

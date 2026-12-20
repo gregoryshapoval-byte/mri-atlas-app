@@ -67,6 +67,34 @@ with sync_playwright() as pw:
     page.click('.panel421 button:nth-child(2)')
     page.click('[data-z="2"]')
     assert page.locator('#image').evaluate(visible)
+    visit('bowel79.html#crohn79')
+    host='#crohn79 [data-fig="49,66"]'
+    verify(host,5)
+    page.locator(host+' .row button').last.click()
+    verify(host,7)
+    assert 'ЦДК' in page.locator(host+' .panel421 span').inner_text()
+    page.locator(host+' .enlarge').click()
+    assert page.locator('dialog[open] .panel421 button').count()==7
+    page.keyboard.press('Escape')
+    page.locator(host+' .row button').first.click()
+    assert page.locator(host+' .panel421 button').count()==5
+    print('Enterography and modalities OK',flush=True)
+    page.evaluate("""async()=>{
+      const {mountWork}=await import('./console-work.js');
+      document.body.innerHTML='<main id="preview"></main>';
+      mountWork(document.querySelector('#preview'),'lower-limb',{key:'trauma21'},'photos');
+    }""")
+    page.locator('#preview').get_by_role('button',name='Отрыв',exact=True).click()
+    page.locator('#preview .panel421 button').nth(2).click()
+    page.locator('#preview a').first.click()
+    page.wait_for_selector('#viewport img')
+    for _ in range(2):
+        assert page.locator('.panel421 [aria-pressed=true]').text_content()=='3'
+        assert 'культя' in page.locator('.panel421 span').text_content()
+        assert page.locator('#image').evaluate(visible)
+        page.reload()
+        page.wait_for_selector('.panel421')
+    print('Panel preserved from quick view through reload',flush=True)
     # Render every registered panel in a bare mobile container, irrespective of
     # whether the linked legacy topic is initially open or hidden in a filter.
     import re

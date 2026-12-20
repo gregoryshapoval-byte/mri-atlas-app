@@ -55,16 +55,17 @@ const plates=[
  '.wrist-comparison-diagrams','#scheme','#scheme274','.case-scheme','.breast-case-scheme',
  '.bCase [id$="-scheme"]','.abdominal-case-diagram','.post5-scheme','.ec-scheme','.f12-scheme',
  '.a11-scheme','.endoScheme','.whiteMatterScheme','.nerveTree','.tumorScheme','.b282diagram',
- 'details:has(>figure>img[src^="data:image/svg"])'
+ 'details'
 ].join(',');
 export function matchPlates(){
  const stack=[],bindings=new Map();
  for(const node of document.querySelectorAll('atlas-ab,button.review13,'+plates)){
+  if(node.localName==='details'&&!node.querySelector(':scope > figure > img[src^="data:image/svg"]'))continue;
   if(node.localName==='atlas-ab'){
    if(node.pairPlate&&node.offsetHeight){bindings.set(node,null);stack.push(node)}
   }else if(node.matches('button.review13'))stack.length=0;
   else if(stack.length&&!node.closest('dialog:not(#kReader),[data-compact13]')){
-   const art=node.matches('svg,img')?node:node.querySelector('svg:not(:has(image)),img');
+   const art=node.matches('svg,img')?node:Array.from(node.querySelectorAll('svg,img')).find(el=>!el.querySelector('image'));
    if(!art||!art.getClientRects().length)continue;
    for(const row of stack.splice(0)){
     const card=row.closest('.bCase,.clinicalExample,.a274-case,.f12-card,.b282case');

@@ -271,8 +271,8 @@ function compare(frames=pair,axis=''){
 }
 const stages=[
  '.kPhoto','.image266','.zip-normal-frame','#kpNorm','#kpCase','.knee-reference-image','.k273-panel','.photo269','.tb-case > a','.figureButton','.screen > .crop',
- '#cs3-picture','.ls4-frame','.imagebox>button','.shoulder-focused:not(.imagebox button *):not(.inst5-pic *)','.caseImageButton:has(.panelCrop):not(.p10-stage *)','.inst5-pic','.nerveWindow svg','.photo279','#cards .photo',
- '.wrist-photo-button','svg#viewer','svg#reference','#viewers .stage','#screen:has(#scan)','#second:has(#scan2)','.b282image',
+ '#cs3-picture','.ls4-frame','.imagebox>button','.shoulder-focused:not(.imagebox button *):not(.inst5-pic *)','.caseImageButton:not(.p10-stage *)','.inst5-pic','.nerveWindow svg','.photo279','#cards .photo',
+ '.wrist-photo-button','svg#viewer','svg#reference','#viewers .stage','#screen','#second','.b282image',
  '.bViewer','.bWindow:not(.bViewer .bWindow)','.g283image','.liver-frame:not(.liver-tile *)','.elbow-lateral-photo','.a274-image','.primary4-viewport','.rectal6-stage',
  '.post7-viewport','.p10-stage','.u9stage','.fistula8-viewport','.clinicalExample figure button',
  '#adenoStage','#myomaStage','.ec8-stage','.ovStableStage','.endoStage','.neuro-view-image','.gbm-image',
@@ -280,6 +280,10 @@ const stages=[
 ].join(',');
 const mounted=new WeakMap();
 function mount(stage){
+ // WebViews without :has() reject the entire selector list, including ARCO.
+ if(stage.matches('.caseImageButton')&&!stage.querySelector('.panelCrop'))return;
+ if(stage.id==='screen'&&!stage.querySelector('#scan'))return;
+ if(stage.id==='second'&&!stage.querySelector('#scan2'))return;
  const active=()=>Array.from(stage.querySelectorAll('img,image')).find(im=>
   allowed(im.currentSrc||im.href?.baseVal||im.src)&&im.getBoundingClientRect().width>0);
  const old=mounted.get(stage);
@@ -424,7 +428,7 @@ function compact(){
  }
  if(page==='rectal-cancer')intro.push(...document.querySelectorAll('.rectal-heading > :not(h1,#atlasTasks,#formLink18,#clinicalKeys,#clinicalBrief)'));
  if(!intro.length)return true;
- const first=intro.at(-1),toggle=button('',()=>set(toggle.getAttribute('aria-expanded')==='false'));
+ const first=intro[intro.length-1],toggle=button('',()=>set(toggle.getAttribute('aria-expanded')==='false'));
  toggle.className='intro14';
  const heading=document.querySelector('main h1,body>h1');
  if(heading&&heading.getClientRects().length)heading.after(toggle);else first.before(toggle);

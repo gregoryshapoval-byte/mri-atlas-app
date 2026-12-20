@@ -3,7 +3,7 @@ import {sources,frames,topics} from './focus21-data.js';
 import {mountWork} from './console-work.js';
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
-const topic=Object.hasOwn(topics,query.get('topic'))?query.get('topic'):'node';
+const topic=Object.prototype.hasOwnProperty.call(topics,query.get('topic'))?query.get('topic'):'node';
 const info=topics[topic],ids=info.frames;
 const name={'face-neck':'Лицо и шея','upper-limb':'Верхняя конечность','lower-limb':'Нижняя конечность'}[info.area];
 $('area').textContent=name;
@@ -43,7 +43,13 @@ const pairs={node0:'cyst0',node1:'cyst1',node2:'cyst2',pleo:'war','pleo-adc':'wa
 const reverse=Object.fromEntries(Object.entries(pairs).map(([a,b])=>[b,a]));
 function select(key){
  remember();active=key;const n=++serial,f=frames[key];
- const url=new URL(location.href);url.searchParams.set('shot',key);history.replaceState(history.state,'',url);
+ const url=new URL(location.href);
+ url.searchParams.set('shot',key);
+ function address(index){
+  if(index>0)url.searchParams.set('panel421',String(index+1));
+  else url.searchParams.delete('panel421');
+  history.replaceState(history.state,'',url);
+ }
  for(const b of $('choices').children)b.setAttribute('aria-pressed',String(b.dataset.frame===key));
  const partner=ids.includes(pairs[key])?pairs[key]:ids.includes(reverse[key])?reverse[key]:ids[(ids.indexOf(key)+1)%ids.length];
  $('pair').hidden=ids.length===1;
@@ -57,14 +63,17 @@ function select(key){
  const list=panels(f.file);
  bar.replaceChildren();bar.hidden=!list.length;
  function part(j){
-  parts.set(key,j);const p=list[j];
+  parts.set(key,j);address(j);const p=list[j];
+  pic.alt=f.title+(p.note?' · '+p.note:'');
   pane.style.aspectRatio=p.w+'/'+p.h;placePanel(pic,p);
  }
  pic.style.cssText='';pane.style.aspectRatio='';
  if(list.length){
-  const index=parts.get(key)||0;part(index);
+  const requested=Number(query.get('panel421'))-1;
+  const initial=query.get('shot')===key&&Number.isInteger(requested)&&list[requested]?requested:0;
+  const index=parts.get(key)??initial;part(index);
   bar.append(panelPicker(list,index,j=>{part(j);zoom(1)}));
- }
+ }else address(0);
  pic.src=f.file;
  const [author,journal,year,doi]=sources[f.ref];
  const box=$('source');box.replaceChildren(author+' · '+journal+' · '+year+' · рис. '+f.fig+'. Отдельные панели выделены из публикации и масштабированы. Подписи MRI Atlas. Внешние ссылки требуют интернета.',document.createElement('br'));
