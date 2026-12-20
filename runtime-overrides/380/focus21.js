@@ -1,3 +1,4 @@
+import {clippedView} from './viewer-state22.js';
 import {panels,panelPicker,placePanel} from './clinical-frames.js';
 import {sources,frames,topics} from './focus21-data.js';
 import {renderFocusReport} from './console-work.js';
@@ -20,29 +21,28 @@ function addLink(host,label,url){
  const a=document.createElement('a');a.textContent=label;a.href=url;host.append(a);
 }
 for(const [label,url] of info.links)addLink($('related'),label,url);
-const positions=new Map(),pic=$('image'),view=$('viewport');
-const pane=document.createElement('div'),bar=document.createElement('div'),parts=new Map();
+const view=$('viewport'),parts=new Map();
+const pane=document.createElement('div'),bar=document.createElement('div');
 pane.style.cssText='position:relative;overflow:hidden;margin:auto';
-view.before(bar);view.append(pane);pane.append(pic);
-let active='',serial=0;
-function zoom(z,x=0,y=0){
- view.classList.toggle('zoom',z>1);
- pane.style.width=z*100+'%';
+view.before(bar);view.replaceChildren(pane);
+const camera=clippedView(view,{changed:z=>{
  for(const b of document.querySelectorAll('[data-z]'))b.setAttribute('aria-pressed',String(+b.dataset.z===z));
- view.scrollLeft=x;view.scrollTop=y;
-}
-function remember(){
- if(active)positions.set(active,[parseFloat(pane.style.width||100)/100,view.scrollLeft,view.scrollTop]);
-}
-for(const b of document.querySelectorAll('[data-z]'))b.onclick=()=>{
- const sx=(view.scrollLeft+view.clientWidth/2)/pane.clientWidth,sy=(view.scrollTop+view.clientHeight/2)/pane.clientHeight;
- zoom(+b.dataset.z);
- view.scrollLeft=sx*pane.clientWidth-view.clientWidth/2;view.scrollTop=sy*pane.clientHeight-view.clientHeight/2;
-};
+}});
+for(const b of document.querySelectorAll('[data-z]'))b.onclick=()=>camera.setZoom(+b.dataset.z);
+camera.start();
+let active='';
+const saved=history.state?.focusView22;
+window.addEventListener('pagehide',()=>{
+ const state={topic,active,part:parts.get(active)??0,view:camera.snapshot()};
+ try{history.replaceState({...history.state,focusView22:state},'')}catch{}
+});
 const pairs={node0:'cyst0',node1:'cyst1',node2:'cyst2',pleo:'war','pleo-adc':'war-adc',npc:'hyper',sup:'alt-arm',glute:'alt-leg',pin:'ain',morel:'ham'};
 const reverse=Object.fromEntries(Object.entries(pairs).map(([a,b])=>[b,a]));
 function select(key){
- remember();active=key;const n=++serial,f=frames[key];
+ active=key;
+ const f=frames[key],pic=document.createElement('img');
+ pic.id='image';pic.alt=f.title;pic.src=f.file;
+ pane.replaceChildren(pic);
  const url=new URL(location.href);
  url.searchParams.set('shot',key);
  function address(index){
@@ -58,12 +58,11 @@ function select(key){
  $('title').textContent=f.title;
  $('patient').textContent='Случай · '+f.patient+'　/　'+(ids.indexOf(key)+1)+' из '+ids.length;
  $('caption').textContent=f.caption;
- pic.alt=f.title;pic.onload=()=>{if(n===serial)zoom(...(positions.get(key)||[1]))};
- pic.onerror=()=>{$('caption').textContent='Снимок недоступен. Проверьте комплект ресурсов.'};
  const list=panels(f.file);
  bar.replaceChildren();bar.hidden=!list.length;
- function part(j){
+ function part(j,keepScale=false){
   parts.set(key,j);address(j);syncReport();const p=list[j];
+  camera.show(key+':'+j,pane,pic,{ratio:p.w/p.h,point:p.focus,keepScale});
   pic.alt=f.title+(p.note?' · '+p.note:'');
   pane.style.aspectRatio=p.w+'/'+p.h;placePanel(pic,p);
  }
@@ -72,9 +71,8 @@ function select(key){
   const requested=Number(query.get('panel421'))-1;
   const initial=query.get('shot')===key&&Number.isInteger(requested)&&list[requested]?requested:0;
   const index=parts.get(key)??initial;part(index);
-  bar.append(panelPicker(list,index,j=>{part(j);zoom(1)}));
- }else {address(0);syncReport();}
- pic.src=f.file;
+  bar.append(panelPicker(list,index,j=>part(j,true)));
+ }else {address(0);syncReport();camera.show(key+':0',pane,pic)}
  const [author,journal,year,doi]=sources[f.ref];
  const box=$('source');box.replaceChildren(author+' · '+journal+' · '+year+' · рис. '+f.fig+'. Отдельные панели выделены из публикации и масштабированы. Подписи MRI Atlas. Внешние ссылки требуют интернета.',document.createElement('br'));
  addLink(box,doi,'https://doi.org/'+doi);
@@ -86,6 +84,7 @@ for(const key of ids){
  const b=document.createElement('button');b.textContent=frames[key].tab;b.dataset.frame=key;b.onclick=()=>select(key);$('choices').append(b);
 }
 select(ids.includes(query.get('shot'))?query.get('shot'):ids[0]);
+if(saved?.topic===topic&&saved.active===active&&saved.part===(parts.get(active)??0))camera.restore(saved.view);
 function syncReport(){
  if(!$('report').open)return;
  renderFocusReport($('draft'),info.area+'/'+info.key,frames[active].file,active,parts.get(active)??0);

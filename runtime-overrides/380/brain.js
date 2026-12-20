@@ -2,7 +2,7 @@ import {setupPosition} from './anatomy-position.js';
 import {orbitSelection,orbitalPlaneFrame} from './orbits-menu.js';
 import {withRegionalMasks} from './brain-anatomy-data.js';
 import {setFieldOrientation} from './field-interaction.js';
-import {setupViewerPage,fitZoom,iconMarkup,applySeriesFit,fitViewer,watchViewerSize} from './viewer-ui.js';
+import {setupAtlasControls,zoomAtCenter,applyDisplay,setupViewerPage,fitZoom,iconMarkup,applySeriesFit,fitViewer,watchViewerSize} from './viewer-ui.js';
 import {SliceGestures} from './brain-gestures.js';
 import {AnnotationLayer} from './brain-labels.js';
 
@@ -23,9 +23,7 @@ class Viewer{
   for(const s of data.series.filter(s=>s.group===group)){const o=document.createElement('option');o.value=s.id;o.textContent=s.title;this.select.append(o)}this.select.value=series.id;
   this.select.onchange=()=>{this.cancelSliceRender();this.series=data.series.find(s=>s.id===this.select.value);this.index=clamp(this.index,0,this.series.frames.length-1);this.reset();this.render();save()};
   q('.prev').onclick=()=>this.move(this.index-1);q('.next').onclick=()=>this.move(this.index+1);this.range.oninput=()=>this.move(+this.range.value);
-  q('.bright').oninput=q('.ct').oninput=()=>{this.img.style.filter=`brightness(${q('.bright').value}%) contrast(${q('.ct').value}%)`;this.ann?.transform()};
-  q('.minus').onclick=()=>this.scale(this.zoom/1.3);q('.plus').onclick=()=>this.scale(this.zoom*1.3);q('.fit').onclick=()=>this.reset();
-  this.img.onerror=()=>{q('.failed').hidden=false};this.img.onload=()=>{q('.failed').hidden=true};
+  setupAtlasControls(this);
   this.gestures=new SliceGestures(this);this.gestures.bind(this.stage);
   this.stage.onwheel=e=>{e.preventDefault();if(e.ctrlKey)this.scale(this.zoom*(e.deltaY<0?1.1:1/1.1));else this.move(this.index+(e.deltaY>0?1:-1))};
   this.stage.tabIndex=0;this.stage.setAttribute('aria-label','Изображение. Стрелки вверх и вниз листают кадры.');this.stage.onkeydown=e=>{if(['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();this.move(this.index+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1))}};
@@ -37,11 +35,11 @@ class Viewer{
   this.el.classList.toggle('fullscreenViewer',on);document.body.classList.toggle('viewerFullscreen',on);this.fullButton.innerHTML=iconMarkup(on?'close':'fullscreen');this.fullButton.setAttribute('aria-label',on?'Выйти из полного экрана':'На весь экран');this.fullButton.setAttribute('aria-pressed',String(on));
   window.AtlasNative?.setImmersive(true);requestAnimationFrame(()=>this.transform());
  }
- toggleZoom(){const base=fitZoom(this);if(this.zoom>base*1.1)this.reset();else this.scale(base*1.65)}
+ toggleZoom(){const base=fitZoom(this);if(this.zoom>base*1.1)this.reset(true);else this.scale(base*1.65)}
  distance(){const [a,b]=[...this.points.values()];return Math.hypot(a.x-b.x,a.y-b.y)}
  transform(){this.stage.style.touchAction='none';const maxX=this.stage.clientWidth*(this.zoom-1)/2,maxY=this.stage.clientHeight*(this.zoom-1)/2;this.x=clamp(this.x,-maxX,maxX);this.y=clamp(this.y,-maxY,maxY);this.img.style.transform=`translate(${this.x}px,${this.y}px) scale(${this.zoom}) rotate(${this.rotation}deg) scale(${this.flipX},${this.flipY})`;this.el.querySelector('.fit').textContent='↺ '+Math.round(this.zoom/fitZoom(this)*100)+'%';this.el.querySelector('.fit').setAttribute('aria-label','Сбросить масштаб');this.ann?.transform()}
- scale(z){this.zoom=clamp(z,1,5);this.transform()}
- reset(){this.rotation=0;this.flipX=this.flipY=1;fitViewer(this);this.el.querySelector('.bright').value=this.el.querySelector('.ct').value=100;this.img.style.filter='none';this.transform()}
+ scale(z){zoomAtCenter(this,z)}
+ reset(keepDisplay=false){this.rotation=0;this.flipX=this.flipY=1;fitViewer(this);if(!keepDisplay)applyDisplay(this,{bright:100,ct:100});this.transform();this.syncFitBaseline?.()}
  cancelSliceRender(){
   if(this.sliceRenderId===undefined)return;
   cancelAnimationFrame(this.sliceRenderId);
@@ -71,7 +69,7 @@ function build(restore){
  $('#summary').textContent=group==='vascular'?'8 готовых 3D-ракурсов · артерии, вены и синусы. Листай ракурсы жестом; масштаб доступен двумя пальцами.':group==='multiplanar'?'353 кадра · аксиальная, коронарная и сагиттальная плоскости.':'144 кадра · T1, T1 Гадолиний, T2, T2*, FLAIR и DWI. Названия из базы атласа.';save();
 }
 $('#vascular').onclick=()=>{group='vascular';build()};$('#multi').onclick=()=>{group='multiplanar';build()};$('#contrast').onclick=()=>{group='contrast';build()};
-$('#compare').onchange=()=>build({ids:panels.map(p=>p.series.id),indices:panels.map(p=>p.index)});
+$('#compare').onchange=()=>position.rebuild(build);
 $('#link').onchange=()=>{if($('#link').checked&&panels[0])panels[0].move(panels[0].index)};$('#reset').onclick=()=>panels.forEach(p=>p.reset());
 try{const res=await fetch('brain-data.json');if(!res.ok)throw Error('manifest');data=await res.json();data.series.forEach(setFieldOrientation);await applySeriesFit(data,'brain');const labels=await fetch('brain-labels.json');if(!labels.ok)throw Error('labels');annotationData=await labels.json();regionalAnnotations=await withRegionalMasks(annotationData,data.series);let saved;try{saved=JSON.parse(localStorage.getItem('brain-view-v1'));if(saved?.group!==group)saved=null}catch{}const params=new URLSearchParams(location.search),requested=params.get('series');const requestedSeries=data.series.find(s=>s.id===requested&&s.group===group);if(requestedSeries){const frame=Number(params.get('frame'));saved={ids:[requested],indices:[Number.isInteger(frame)&&frame>=1&&frame<=requestedSeries.frames.length?frame-1:0]}}if(orbitEntry){const plane=requestedSeries??data.series.find(s=>s.id==='ax'&&s.group==='multiplanar');const candidate=orbitalPlaneFrame(regionalAnnotations,plane,orbitIds);if(candidate)saved={ids:[plane.id],indices:[candidate.index]};}
 saved=position.initial(data,saved);group=saved?.group||group;build(saved);

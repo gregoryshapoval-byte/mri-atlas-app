@@ -4,7 +4,7 @@
 #planes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:5px}#planes button{padding:5px;font-size:14px}#next,#prev{min-width:44px}#mark{padding:6px}#caption{min-height:2.6em}#scan{cursor:zoom-in}
 </style>
 <nav><a href="region.html?area=hip">‹ ТБС</a><select id="topic" aria-label="Тема"></select></nav>
-<main></main><dialog><nav><button id="whole">Весь кадр</button><button id="big">×2</button><button id="close">Закрыть</button></nav><div id="pan"><img alt="МРТ"></div></dialog>
+<main></main><dialog><nav><button id="close">Закрыть</button></nav><div id="pan"><img alt="МРТ"></div></dialog>
 <script type="module">
 import {hipReport22} from './report-forms18.js';
 import {annotationSlice} from './anatomy-regions-layer.js';
@@ -29,8 +29,8 @@ const rows=[["med","Средняя ягодичная","тендинопатия
 rows.forEach(([k,t])=>sel.add(new Option(t,k)));
 sel.onchange=()=>location.hash=sel.value;
 let facetID=0,atlas,labels,d,frames=[],idx=0,mode,point,mark=true;
-function zoom(z){let p=$('#pan');p.firstChild.style.width=z*100+'%';p.scrollLeft=Math.max(0,p.scrollWidth*(point?.x??.5)-p.clientWidth/2);p.scrollTop=Math.max(0,p.scrollHeight*(point?.y??.5)-p.clientHeight/2)}
-$('#whole').onclick=()=>zoom(1);$('#big').onclick=()=>zoom(2);$('#close').onclick=()=>dlg.close();
+import {singleImageZoom} from './frame-zoom421.js';
+const openImage=singleImageZoom(dlg);
 const planes=['Акс','Кор','Саг'];
 function matchesFor(series,item){
  const ids=facetID?[facetID]:{s3:[7255],s4:[7256],plexus:[7428],med:[147101,147102,9512],min:[147103,9514],bursa:[2415],psoas:[9504],ham:[9470],add:[2284],sci:[7449],glut:[7432],fem:[7421],obt:[7413],lfc:[7412],ifi:[2273]}[item[0]],out=[];
@@ -164,7 +164,7 @@ function render(){
   if(n>=0){idx=n;frame();$('#box').scrollIntoView({block:'start'})}
  }});
 }
-main.onclick=e=>{if(e.target.tagName==='IMG'){$('#pan img').onload=()=>zoom(2);$('#pan img').src=e.target.src;dlg.showModal();if($('#pan img').complete)zoom(2)}};
+main.onclick=e=>{if(e.target.tagName==='IMG')openImage(e.target,point)};
 window.onhashchange=render;render();
 try{
  const [a,l]=await Promise.all(['data','labels'].map(n=>fetch('hip-mri-'+n+'.json').then(r=>r.json())));

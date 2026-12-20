@@ -182,7 +182,7 @@ export function mountGuide(before,area=''){
   const photo=active?.querySelector('[data-frame]:not([hidden])'),view=photo?.querySelector('.viewport419');
   const position=view?[...list.querySelectorAll('.regionalWork')].indexOf(active):-1;
   save([field.value,scope.value,dialog.scrollTop,list.querySelector("h3")?.textContent==="Недавно открывали",findings,
-   view?[position,Number(photo.dataset.frame),Number(photo.dataset.zoom),view.scrollLeft,view.scrollTop,Number(photo.dataset.part)]:null]);
+   view?[position,Number(photo.dataset.frame),photo.snapshotView?.()]:null]);
   if(a.closest('[data-frame]'))return;
   try{
    const url=a.getAttribute('href');
@@ -195,12 +195,12 @@ export function mountGuide(before,area=''){
   if(!Array.isArray(state)||dialog.open)return;
   [field.value,scope.value]=state;openGuide(state[4],state[3],state[2]);
   if(findings&&Array.isArray(state[5])){
-   const [index,frame,zoom,x,y,part]=state[5],wrap=list.querySelectorAll('.regionalWork')[index];
+   const [index,frame,viewState]=state[5],wrap=list.querySelectorAll('.regionalWork')[index];
    if(!wrap)return;
    await wrap.restorePhoto();
    const photo=wrap.querySelector('[data-frame]');
    photo?.querySelectorAll('.row419:first-child button')[frame]?.click();
-   photo?.restoreView?.(zoom,x,y,part);dialog.scrollTop=state[2];
+   photo?.restoreView?.(viewState);dialog.scrollTop=state[2];
   }
  });
 }

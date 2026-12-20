@@ -148,3 +148,10 @@ body.atlasViewer{height:100dvh;overflow:hidden;background:#000}body.atlasViewer>
 .brainLayerMenu .filterList>a.groupOpen{border:1px solid var(--line,#30434d);border-radius:9px;color:var(--accent,#66d8c5)}
 .brainLayerMenu .cranialNerveModes{grid-template-columns:repeat(2,minmax(0,1fr))}
 .brainLayerMenu .cranialNerveModes button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+
+/* Clinical viewing. Leave room for the series selector in narrow comparison panes. */
+.atlasViewer .panelHead select{min-width:0;flex:1}
+.atlasViewer .panelHead .fullFrame22{flex:none;padding:4px 7px;font:600 12px/1.15 system-ui;min-height:36px}
+.atlasViewer .stage .failed:not([hidden]){display:grid;place-items:center;inset:0;z-index:20;background:#09151f;color:#ffd2ae;cursor:pointer;pointer-events:auto;font:600 16px/1.5 system-ui}
+.atlasViewer .stage .failed[hidden]{display:none}
+.atlasViewer .stage[data-raster-error]>*:not(.failed){visibility:hidden!important}

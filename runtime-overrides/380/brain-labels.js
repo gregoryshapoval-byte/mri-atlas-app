@@ -904,7 +904,11 @@ export class AnnotationLayer{
   const masks=masksFor(a);
   const fieldKey=interactive&&masks.length?[...active].sort((a,b)=>a-b).join(',')+'|':'';
   const key=fieldKey+(compare?'compare|':'')+f.src+(f.crop?'|crop:'+f.crop.join(','):'')+'|'+masks.map(m=>(m.cacheKey||m.src)+(m.onlyStructures?':'+[...m.onlyStructures].join(','):'')).join('|');
-  if(key===this.rasterKey){this.frameLoader.version++;this.displayedFrame=f;this.displayedSeries=series;v.nodalFrameChanged?.();this.transform();refreshBrainLayerControls(this);return}
+  const ready=()=>{
+   delete v.stage.dataset.rasterError;
+   v.el.querySelector('.failed').hidden=true;
+  };
+  if(key===this.rasterKey){ready();this.frameLoader.version++;this.displayedIndex=v.index;this.displayedFrame=f;this.displayedSeries=series;v.nodalFrameChanged?.();this.transform();refreshBrainLayerControls(this);return}
   const index=v.index,previous=series===this.displayedSeries?this.displayedIndex:index;
   const direction=index<previous?-1:1;
   const cache=interactive&&this.data.searchSeries?(this.brainFieldCache??=new BrainFieldCache()):null;
@@ -932,7 +936,7 @@ export class AnnotationLayer{
    }
    this.fieldHits=fields;
    this.fieldSelection=null;
-   this.rasterKey=key;this.displayedFrame=f;this.displayedIndex=index;this.displayedSeries=series;v.nodalFrameChanged?.();v.el.querySelector('.failed').hidden=true;this.transform();refreshBrainLayerControls(this);
+   this.rasterKey=key;this.displayedFrame=f;this.displayedIndex=index;this.displayedSeries=series;v.nodalFrameChanged?.();ready();this.transform();refreshBrainLayerControls(this);
    for(const offset of [direction,-direction]){
     const next=v.neighborFrame?v.neighborFrame(offset):series.frames[index+offset];
     if(!next)continue;
@@ -942,6 +946,13 @@ export class AnnotationLayer{
      for(const mask of upcoming.slice(0,8))decodedImage(mask.src).catch(()=>{});
     }
    }
-  },()=>{v.el.querySelector('.failed').hidden=false});
+  },()=>{
+   if(v.series!==series||v.series.frames[v.index]!==f)return;
+   // Do not display a previous raster, label or colour field under a new frame number.
+   v.stage.dataset.rasterError='1';
+   this.rasterKey=null;this.displayedFrame=null;this.fieldHits=null;
+   this.info.textContent='';
+   v.el.querySelector('.failed').hidden=false;
+  });
  }
 }

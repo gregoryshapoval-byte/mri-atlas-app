@@ -1,3 +1,4 @@
+import {galleryControls} from './viewer-state22.js';
 import {galleryImage} from './gallery-images421.js';
 const normals={
  "cruciate-acl-normal": [
@@ -29,6 +30,7 @@ export function mountGallery(num,zone,cases,sources,target){
  const cards=new Map();
  let frames=[],index=0,previousFocus;
  const zoom=get('zoom');
+ const magnify=galleryControls(get('zoomViewport'),get('scale'));
  function panel(f,large=false){
   const span=make('span',undefined,'panel'+num),img=make('img');
   img.alt=f.label+' · '+f.note;span.append(img);
@@ -126,26 +128,26 @@ export function mountGallery(num,zone,cases,sources,target){
   Object.assign(state,{group:'all',sequence:'all',query:''});
   get('query').value='';get('sequence').value='all';filter();
  };
- function paint(){
+ function paint(paging=false){
   const {c,f}=frames[index];
   get('zoomTitle').textContent=c.title+' · '+f.label;
-  get('zoomPanel').replaceChildren(panel(f,true));get('zoomPanel').style.width='100%';
-  get('scale').value=100;
+  const frame=get('zoomPanel'),crop=panel(f,true);
+  frame.replaceChildren(crop);
+  magnify(c.id+':'+frames[index].i,frame,crop.querySelector('img'),f.box?f.box[2]/f.box[3]:undefined,paging);
   get('zoomNote').textContent=f.note+(f.context?' '+f.context:'')+' '+c.trap;
   get('zoomSource').textContent=sources[f.source].name+' · '+sources[f.source].license;
   get('prev').disabled=index===0;get('next').disabled=index===frames.length-1;
   get('position').textContent=(index+1)+' / '+frames.length;
-  get('zoomViewport').scrollTo(0,0);
+  zoom.scrollTop=0;
  }
  function open(c,i,button){
   index=frames.findIndex(x=>x.c===c&&x.i===i);if(index<0)return;
-  previousFocus=button;paint();zoom.showModal();get('close').focus();
+  previousFocus=button;zoom.showModal();paint();get('close').focus({preventScroll:true});
  }
  get('close').onclick=()=>zoom.close();
  zoom.addEventListener('close',()=>{get('zoomPanel').replaceChildren();previousFocus?.focus({preventScroll:true})});
- get('scale').oninput=e=>get('zoomPanel').style.width=e.target.value+'%';
- get('prev').onclick=()=>{if(index>0){index--;paint()}};
- get('next').onclick=()=>{if(index<frames.length-1){index++;paint()}};
+ get('prev').onclick=()=>{if(index>0){index--;paint(true)}};
+ get('next').onclick=()=>{if(index<frames.length-1){index++;paint(true)}};
  zoom.addEventListener('keydown',e=>{
   if(e.target.type==='range')return;
   if(e.key==='ArrowLeft'){get('prev').click();e.preventDefault()}

@@ -209,16 +209,16 @@ function slot(){
  s.style.cssText='position:relative;min-width:0;display:block;width:100%;overflow:hidden;margin:auto;background:#03070a;cursor:zoom-in';
  return s;
 }
-function enlarge(img,list,index,commit){
+function enlarge(img,list,index,commit,memory){
  const dlg=document.createElement('dialog'),pan=document.createElement('div'),frame=slot();
  dlg.style.cssText='background:#0b1821;padding:6px;width:98vw;max-width:98vw;max-height:96vh;max-height:96dvh;box-sizing:border-box;border:0;color:white';
  const pic=new Image();pic.src=img.src;pic.alt=img.alt;frame.append(pic);pan.append(frame);
  const controls=document.createElement('div'),close=document.createElement('button');
  close.type='button';close.textContent='Закрыть';close.onclick=()=>dlg.close();
- const zoom=frameZoom(controls,pan,close);
- function show(j){const p=list[j];frame.style.aspectRatio=p.w+'/'+p.h;placePanel(pic,p);zoom(frame,p.focus,true)}
+ const camera=frameZoom(controls,pan,close,memory);
+ function show(j){const p=list[j];frame.style.aspectRatio=p.w+'/'+p.h;placePanel(pic,p);camera.show(j,frame,pic,{point:p.focus,ratio:p.w/p.h,keepScale:true})}
  dlg.append(controls,pan,panelPicker(list,index,j=>{show(j);commit(j)}));document.body.append(dlg);
- dlg.onclose=()=>dlg.remove();dlg.showModal();show(index);
+ dlg.onclose=()=>{camera.dispose();dlg.remove()};dlg.showModal();camera.start();show(index);
 }
 // Only plain clinical illustrations in the selected viewers. Atlas slices,
 // existing cropped galleries and images with anatomical overlays stay untouched.
@@ -239,9 +239,10 @@ export function installPanels(root){
   const saved=history.state?.panel421;
   const remembered=saved?.file===file&&Number.isInteger(saved.index)&&list[saved.index]?saved.index:0;
   let index=selected.get(file)??remembered;
+  const memory=new Map();
   const open=e=>{e.preventDefault();e.stopImmediatePropagation();enlarge(img,list,index,j=>{
    if(root.contains(img)&&seen.get(img)?.file===file)bar.choosePanel(j);
-  })};
+  },memory)};
   function show(j){
    index=j;selected.set(file,j);
    const p=list[j];frame.style.aspectRatio=p.w+'/'+p.h;

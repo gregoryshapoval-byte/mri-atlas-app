@@ -116,7 +116,7 @@ function makeGallery() {
   close.type = 'button';
   close.onclick = () => dialog.close();
   dialog.append(close, title, body, desc);
-  dialog.addEventListener('close', () => opener?.focus());
+  dialog.addEventListener('close', () => opener?.focus({preventScroll:true}));
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const rect = dialog.getBoundingClientRect();
@@ -136,8 +136,7 @@ function makeGallery() {
       opener = button;
       title.textContent = label;
       desc.textContent = caption;
-      body.replaceChildren(frame(file, label, box));
-      openZoom();
+      openZoom(()=>frame(file, label, box));
     };
     figure.append(button, el('figcaption', caption));
     return figure;

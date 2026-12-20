@@ -11,6 +11,7 @@
   },
   "certificate_sha256": "cb7d43e1eb8ff4c1eee663e918b5413b70fb9d6f8221790075f83c7e153624fe",
   "overrides": [
+    "viewer-ui.js",
     "organ-menu.js",
     "abdominal-case-diagrams.js",
     "temporal-bone-schemes.js",
@@ -1422,6 +1423,7 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "viewer-state22.js",
     "differential22.js",
     "space-masks22.js",
     "search-areas421.js",

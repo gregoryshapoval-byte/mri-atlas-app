@@ -1,3 +1,4 @@
+import {clippedView,zoomButtons} from './viewer-state22.js';
 import {panels,panelPicker,placePanel} from './clinical-frames.js';
 import {media} from './console-media.js';
 import {forms,displayExamples,showPair} from './report-forms18.js';
@@ -24,7 +25,7 @@ function style(){
  .work419 .row419 button{flex:1 1 auto;min-width:44px;margin:0!important;min-height:44px;background:#1a3549;color:#edfaff;border:1px solid #486478;border-radius:9px;padding:6px;font:600 14px/1.2 system-ui}
  .work419 .row419 button[aria-pressed=true]{color:#a1ffeb!important;background:#194743!important;border-color:#51b29d!important}
  .work419 small,.work419 output{display:block;color:#b6cddd;margin:6px 0;font-size:14px}
- .work419 .viewport419{display:grid;align-items:center;background:black;height:clamp(170px,34vh,410px);height:clamp(170px,34dvh,410px);overflow:auto;overscroll-behavior:contain}
+ .work419 .viewport419{display:grid;grid-template-columns:100%;align-items:center;background:black;height:clamp(170px,34vh,410px);height:clamp(170px,34dvh,410px);overflow:auto;overscroll-behavior:contain}
  .work419 .film419{position:relative;line-height:0;margin:auto}
  .work419 .film419 img{display:block;width:100%;height:auto;max-height:none;max-width:none;margin:0;border:0;border-radius:0}
  .work419 i{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);border:2px solid #69ffce;border-radius:50%;box-shadow:0 0 2px 1px #132338}
@@ -34,36 +35,52 @@ function style(){
  .work419 a{color:#97e6dd;display:block;padding:10px}
  `;document.head.append(s);
 }
-function viewer(box,frames,area,start){
- const positions=[];
- let current=-1,drawn=false;
+function viewer(box,frames,start){
+ const parts=[],marks=new Map();
+ let current=-1,press,fullscreen;
  const buttons=node('div','','row419'),view=node('div','','viewport419'),film=node('div','','film419');
  const title=node('strong'),caption=node('small'),tools=node('div','','row419'),link=node('a','Открыть в атласе');
- view.append(film);
  const bar=node('div');
+ view.append(film);
  box.append(buttons,view,bar,tools,title,caption,link);
- // Zero means the per-frame focus. Positive values are multiples of the whole frame.
- const position=()=>({x:view.scrollLeft,y:view.scrollTop});
- view.addEventListener('scroll',()=>save(),{passive:true});
- const save=()=>{
-  if(drawn&&current>=0&&view.clientWidth&&film.querySelector('img')?.naturalWidth)
-   Object.assign(positions[current],position());
- };
+ const camera=clippedView(view,{fixed:true,changed:z=>{box.dataset.zoom=z;press(z)}});
+ function expand(){
+  if(fullscreen){fullscreen.close();return}
+  const dlg=node('dialog','','work419');
+  fullscreen=dlg;
+  dlg.style.cssText='max-width:100vw;width:100vw;max-height:100vh;max-height:100dvh;margin:auto;padding:6px;border:0;box-sizing:border-box';
+  dlg.setAttribute('aria-label',title.textContent);
+  const old=view.style.height;
+  view.style.height='65vh';
+  const restore=()=>{
+   view.style.height=old;
+   box.append(view,bar,tools,title,caption,link);
+   dlg.remove();fullscreen=null;
+   expandButton.textContent='Развернуть';
+   camera.draw();expandButton.focus({preventScroll:true});
+  };
+  dlg.onclose=restore;
+  expandButton.textContent='Свернуть';
+  dlg.append(view,tools,bar,title,caption);
+  box.append(dlg);dlg.showModal();camera.draw();
+  expandButton.focus({preventScroll:true});
+ }
+ const expandButton=action('Развернуть',expand);
  function show(i,part){
-  save();drawn=false;
-  current=i;box.dataset.frame=i;
-  const f=frames[i],list=panels(f.file);
-  const first=initialPanel(f,list);
-  const index=part??positions[i]?.part??first,panel=list[index];
-  if(part!=null)positions[i]=null;
-  const pos=positions[i]??={part:index,zoom:f.focus&&index===first?0:1};
-  box.dataset.part=index;
-  // A single disease-specific tab must never show the adjacent grades from the same plate.
-  const fixed=locked(f);
+  const f=frames[i];if(!f)return;
+  const list=panels(f.file),first=initialPanel(f,list),fixed=locked(f);
+  const index=!fixed&&Number.isInteger(part)&&list[part]?part:parts[i]??first;
+  const keepScale=current===i&&parts[i]!==index;
+  current=i;parts[i]=index;box.dataset.frame=i;box.dataset.part=index;
+  const panel=list[index],key=i+':'+index;
   bar.replaceChildren();bar.hidden=!panel||fixed;
   if(panel&&!fixed)bar.append(panelPicker(list,index,j=>{if(index!==j)show(i,j)}));
-  const focus=panel&&f.focus?[(f.focus[0]*panel.width-panel.x)/panel.w,(f.focus[1]*panel.height-panel.y)/panel.h,Math.min(1,f.focus[2]*panel.width/panel.w),Math.min(1,f.focus[3]*panel.height/panel.h)]:f.focus;
-  const aspect=()=>panel?panel.w/panel.h:f.tile!=null?1:img.naturalWidth/img.naturalHeight;
+  let focus=index===first?f.focus:null;
+  if(panel&&focus){
+   const [x,y,w,h]=focus;
+   focus=[(x*panel.width-panel.x)/panel.w,(y*panel.height-panel.y)/panel.h,
+    Math.min(1,w*panel.width/panel.w),Math.min(1,h*panel.height/panel.h)];
+  }
   [...buttons.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
   title.textContent=f.title;
   caption.textContent=f.report22?.panels?.[index]?.label||panel?.note||f.caption||'Учебный кадр';
@@ -73,74 +90,43 @@ function viewer(box,frames,area,start){
    const dest=new URL(f.url,location.href);
    dest.searchParams.set('panel421',String(index+1));link.href=dest.href;
   }
-  box.dataset.zoom=pos.zoom;
   const img=node('img');img.alt=f.title;img.draggable=false;
   if(f.flipY)img.style.transform='scaleY(-1)';
-  film.replaceChildren(img);tools.replaceChildren();
-  function draw(){
-   if(!img.isConnected||!img.naturalWidth||!view.clientWidth)return;
-   const tile=f.tile!=null;
-   const ratio=aspect();
-   const [cx,cy,fw,fh]=pos.zoom?[.5,.5,1,1]:focus||[.5,.5,1,1];
-   const fit=Math.min(view.clientWidth,view.clientHeight*ratio);
-   const w=pos.zoom?fit*pos.zoom:Math.min(view.clientWidth/fw,view.clientHeight*ratio/fh);
-   film.style.width=w+'px';film.style.height=w/ratio+'px';film.style.overflow='hidden';
-   if(panel)placePanel(img,panel);
-   else if(tile){
+  if(panel)placePanel(img,panel);
+  else if(f.tile!=null){
+   const tile=()=>{
     img.style.width=(100*img.naturalWidth/256)+'%';
     img.style.transform='translate('+(-100*(f.tile%6)*256/img.naturalWidth)+'%,'+(-100*Math.floor(f.tile/6)*256/img.naturalHeight)+'%)';
-   }
-   // The image may be narrower than the viewport and centred by CSS.
-   drawn=true;
-   view.scrollTo(pos.x??(w*cx-view.clientWidth/2),pos.y??(w/ratio*cy-view.clientHeight/2));
+   };
+   img.addEventListener('load',tile);
   }
-  function pressed(){
-   for(const b of tools.querySelectorAll('[data-scale]'))b.setAttribute('aria-pressed',String(Number(b.dataset.scale)===pos.zoom));
-  }
-  for(const z of f.focus&&index===first?[0,1,2,3]:[1,2,3]){
-   const b=action(z===0?'Прицельно':z===1?'Весь кадр':'×'+z,()=>{
-    const rect=film.getBoundingClientRect(),frame=view.getBoundingClientRect();
-    delete pos.x;delete pos.y;
-    if(z>1&&rect.width&&rect.height&&img.naturalWidth){
-     const x=(frame.left+frame.width/2-rect.left)/rect.width;
-     const y=(frame.top+frame.height/2-rect.top)/rect.height;
-     const ratio=aspect();
-     const w=Math.min(view.clientWidth,view.clientHeight*ratio)*z;
-     pos.x=x*w-view.clientWidth/2;pos.y=y*w/ratio-view.clientHeight/2;
-    }
-    pos.zoom=z;box.dataset.zoom=z;draw();pressed();
-   });
-   b.dataset.scale=z;tools.append(b);
-  }
-  pressed();
+  film.style.overflow='hidden';film.replaceChildren(img);tools.replaceChildren();
+  press=zoomButtons(tools,camera.setZoom,!!focus);
   if(f.point){
    const dot=node('i');dot.style.left=f.point[0]+'%';dot.style.top=f.point[1]+'%';film.append(dot);
-   const toggle=action('Метка',()=>{dot.hidden=!dot.hidden;toggle.setAttribute('aria-pressed',!dot.hidden)});
-   toggle.setAttribute('aria-pressed','true');tools.append(toggle);
+   const toggle=action('Метка',()=>{
+    dot.hidden=!dot.hidden;marks.set(key,!dot.hidden);toggle.setAttribute('aria-pressed',!dot.hidden);
+   });
+   dot.hidden=marks.get(key)===false;
+   toggle.setAttribute('aria-pressed',!dot.hidden);tools.append(toggle);
   }
-  box.restoreView=(zoom,x,y,part)=>{if(!fixed&&list[part]&&part!==index){show(i,part);box.restoreView(zoom,x,y);return;}box.dataset.zoom=zoom;Object.assign(pos,{zoom,x,y});pressed();draw()};
-  img.onload=draw;img.onerror=()=>{if(current===i)caption.textContent='Не удалось открыть снимок'};
+  tools.append(expandButton);
   img.src=f.file;
-  box.redrawFrame=draw;
-  if(img.complete)draw();
+  camera.show(key,film,img,{ratio:panel?panel.w/panel.h:f.tile!=null?1:undefined,focus,keepScale,
+   point:panel?.focus||focus?.slice(0,2)||f.point?.map(v=>v/100)});
+  box.snapshotView=()=>({...camera.snapshot(),file:f.file,tile:f.tile,part:index,marker:marks.get(key)});
  }
+ box.restoreView=state=>{
+  const f=frames[current];
+  if(!state||state.file!==f.file||state.tile!==f.tile||!linkedReport(f,state.part))return;
+  if(typeof state.marker==='boolean')marks.set(current+':'+state.part,state.marker);
+  show(current,state.part);camera.restore(state);
+ };
  frames.forEach((f,i)=>buttons.append(action(f.tab,()=>show(i))));
-
  box.chooseFrame=show;
  show(start);
- let width=view.clientWidth,height=view.clientHeight;
- const observer=new ResizeObserver(()=>{
-  if(!view.clientWidth||!view.clientHeight||!view.isConnected)return;
-  if(width===view.clientWidth&&height===view.clientHeight)return;
-  width=view.clientWidth;height=view.clientHeight;
-  const pos=positions[current];
-  if(!pos.zoom){delete pos.x;delete pos.y}
-  box.redrawFrame();
- });
- observer.observe(view);
- return ()=>{if(current>=0)box.redrawFrame()};
+ return camera.draw;
 }
-
 export const reportGroups={
  "spine/epidural21": [
   "infection",
@@ -446,7 +432,7 @@ export function mountWork(host,area,group,mode){
   photos.hidden=next!=='photos';form.hidden=!photos.hidden;
   const i=Number(photos.dataset.frame??0);
   if(!photos.hidden){
-   if(!redraw)redraw=viewer(photos,data.frames,area,i);else redraw();
+   if(!redraw)redraw=viewer(photos,data.frames,i);else redraw();
   }else update(i);
  }
  select(mode);return select;

@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{background:#0d171e;color:#eef6fa;font:16px/1.42 system-ui;margin:auto;max-width:760px;padding:12px}nav,section{display:flex;flex-wrap:wrap;gap:6px;align-items:center}a,button,select,summary{font:inherit;color:#93e8da;padding:10px;border:1px solid #33515b;background:#162832;border-radius:12px;min-height:44px;text-decoration:none;max-width:100%}select{flex:1;min-width:0}button[aria-pressed=true]{background:#98e6d3;color:#092833}h2{font-size:19px;margin:12px 0 6px}p{margin:9px 0}article,details{margin:10px 0;background:#14232d;border-radius:14px;padding:10px}small{display:block;color:#b5cbd6;margin:6px 0}img{display:block;width:100%;max-height:54vh;object-fit:contain;background:black}dialog{background:#101b22;color:white;width:98vw;max-width:98vw;padding:8px;border:0}dialog img{max-height:none}#pan{max-height:75vh;overflow:auto}svg{display:block;margin:auto;width:min(100%,380px);max-height:245px}input,textarea{width:100%;accent-color:#7ce6ce}textarea{font:inherit;background:#0b1922;color:white;padding:8px}summary{cursor:pointer}output{color:#ffda8d;font-weight:bold}
 </style><nav><a href="region.html?area=hip">‹ ТБС</a><select aria-label="Находка" id="pick"></select></nav><details id="filter"><summary>Подобрать по признакам</summary><select id="where" aria-label="Область"><option value="">Любая область</option><option value="bone">Головка и шейка</option><option value="rim">Впадина и переход головки в шейку</option><option value="other">Синовия, травма, протез и очаги</option></select><input id="query" type="search" placeholder="Например, линия, киста, отёк" style="padding:12px;font:inherit"><section id="hits"></section></details><main></main>
-<dialog><section><button onclick="scale(1)">Весь кадр</button><button onclick="scale(2)">×2</button><button onclick="scale(3)">×3</button><button onclick="this.closest('dialog').close()">Закрыть</button></section><div id="pan"><img alt="Увеличенный снимок"></div></dialog>
+<dialog><section><button type="button">Закрыть</button></section><div id="pan"><img alt="Увеличенный снимок"></div></dialog>
 <script>
 const descriptions421={
  "on": "В передневерхней нагрузочной зоне головки бедренной кости сегмент 24 × 16 мм с центральным жировым сигналом и серпигинозной границей низкого сигнала на T1. Субхондральной линии перелома и депрессии нет. Рентгенограммы для разграничения ARCO I и II не представлены.",
@@ -38,12 +38,12 @@ $('#query').oninput=$('#where').onchange=update;
 $('#hits').onclick=()=>$('#filter').open=false;
 $('#filter').ontoggle=update;
 pick.onchange=()=>location.hash=pick.value;
-function scale(n){const p=$('#pan');p.firstChild.style.width=n*100+'%';p.scrollLeft=(p.scrollWidth-p.clientWidth)/2;p.scrollTop=(p.scrollHeight-p.clientHeight)/2}
+
 function photo(d){
  const f=d[7],mak=typeof f==='number',src=mak?'hip275/mak-'+f+'.jpg':f;
  return '<div><img alt="'+d[8]+'" src="'+src+'" onclick="zoom(this)" onerror="this.parentNode.querySelector(\'small\').textContent=\'Кадр отсутствует в этой сборке. Откройте связанный раздел ниже.\';this.hidden=true;this.style.display=\'none\';this.nextElementSibling.hidden=true"><button onclick="zoom(this.previousElementSibling)">Увеличить</button><small>'+d[8]+' · '+(mak?'© Polish Medical Society of Radiology · Mak, Teh 2020 · рис. '+f+' · CC BY-NC-ND 4.0 · DOI 10.5114/pjr.2020.99414':d[0]==='post'?'Albano и соавт. 2024 · рис. 6 · CC BY 4.0 · DOI 10.1186/s13244-024-01717-5':d[0]==='lesion'?'Kumar и соавт. 2023 · рис. 10 · CC BY 4.0 · DOI 10.1186/s13244-023-01514-6':['neck','trauma'].includes(d[0])?'Tins и соавт. 2014 · 9c · CC BY · DOI 10.1007/s13244-014-0371-z':'Ochi и соавт. 2022 · 8b · CC BY · DOI 10.1007/s11604-021-01224-3')+'</small><section><a href="'+d[9]+'">Связанный раздел ›</a></section></div>'
 }
-function zoom(img){$('#pan img').onload=()=>scale(2);$('#pan img').src=img.src;dlg.showModal();if($('#pan img').complete)scale(2)}
+
 const rules={
  post:'Albano и соавт. 2024 · обзор МРТ после эндопротезирования, PMC11189891.',
  lesion:'SSR Bone-RADS, 2022 · DOI 10.1007/s00256-022-04022-8.',
@@ -107,6 +107,8 @@ window.onhashchange=render;render()
 </script>
 <script type="module">
 import {hipReport22} from './report-forms18.js';
+import {singleImageZoom} from './frame-zoom421.js';
+window.zoom=singleImageZoom(dlg);
 window.syncHip22=()=>{
  const host=document.getElementById('rep');
  if(!host)return;
