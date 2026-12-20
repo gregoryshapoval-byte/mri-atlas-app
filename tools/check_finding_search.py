@@ -32,10 +32,10 @@ with sync_playwright() as pw:
         p.click('.submit21')
     select_pair('hip','Седалищный нерв','Эндометриоз')
     link=p.locator('#searchList252 a').first
-    assert link.get_attribute('href')=='hip-soft.html#sci'
+    assert link.get_attribute('href')=='hip-soft.html?case421=sci#sci'
     link.click()
     p.go_back()
-    assert link.get_attribute('href')=='hip-soft.html#sci'
+    assert link.get_attribute('href')=='hip-soft.html?case421=sci#sci'
     p.click('#clearSearch252')
     for area,url,title,signs in rows:
         p.fill('#areaSearch',' + '.join(reversed(signs)))

@@ -189,7 +189,9 @@ export function matchFindings(raw,region=''){
   seen.add(url);
   const missing=missingFor(url,signs);
   if(missing.length){pending.push(missing);continue}
-  rows.push({area,url,title,kind:'По признакам · '+signs.join(' + '),remaining:set.length-signs.length});
+  // Only an explicit endometriosis query should skip the normal anatomy view.
+  const pathology=url==='hip-soft.html#sci'&&selected.has('Эндометриоз');
+  rows.push({area,url:pathology?'hip-soft.html?case421=sci#sci':url,title,kind:'По признакам · '+signs.join(' + '),remaining:set.length-signs.length});
  }
  rows.sort((a,b)=>a.remaining-b.remaining);
  const prompt=!rows.length&&pending.length?clarification(pending):'';

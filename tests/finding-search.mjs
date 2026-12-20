@@ -13,19 +13,21 @@ for(const [area,url,title,signs] of combinations){
   const q=signs[i]+' + '+signs[j];
   for(const [text,scope] of [[q,area],[names.get(area)+' · '+q,''],[[signs[j],signs[i]].join(', '),area]]){
    const {rows}=matchFindings(text,scope);
+   const target=url==='hip-soft.html#sci'&&[signs[i],signs[j]].includes('Эндометриоз')?'hip-soft.html?case421=sci#sci':url;
    const eligible=(prerequisites.get(url)||[]).every(s=>[signs[i],signs[j]].includes(s));
-   assert.equal(rows.some(x=>x.url===url),eligible,text+' '+area);
+   assert.equal(rows.some(x=>x.url===target),eligible,text+' '+area);
    assert.equal(new Set(rows.map(r=>r.url)).size,rows.length);
   }
   for(const prefix of ['без ','не выявлено ','нет ','неизвестно '])assert.equal(matchFindings(prefix+q,area).rows.length,0);
   pairs++;
  }
+ const full=url==='hip-soft.html#sci'?'hip-soft.html?case421=sci#sci':url;
  const raw=signs.join(' + ');
- assert.ok(matchFindings(raw,area).rows.some(x=>x.url===url));
+ assert.ok(matchFindings(raw,area).rows.some(x=>x.url===full));
  assert.equal(matchFindings(raw+' + другой признак',area).rows.length,0);
 }
 for(const [query,target] of [
- ['ТБС · эндометриоз + седалищный нерв','hip-soft.html#sci'],
+ ['ТБС · эндометриоз + седалищный нерв','hip-soft.html?case421=sci#sci'],
  ['Т1ВИ↑ + яичник + T2 shading','ovcase=endo'],
  ['колено ОКМ + субхондральная линия','knee-sif.html'],
  ['ПЗ + DWI↑ + ADC↓','assessment'],

@@ -69,10 +69,17 @@ const photos={
 function path(){
  const extra=photos[d[0]],n=extra||d[9],endo=[5,6,10].includes(n),url=endo?'endometriosis.html?tab=cases&endocase=nerve-'+({5:'sciatic',6:'gluteal',10:'obturator'}[n]):d[0]==='obt'?'hip-nerves.html':d[0]==='lfc'?'hip-nerves.html#topic271-meralgia':isNerve()?'hip-nerves.html':d[0]==='ifi'?'hip-impingement.html':'hip-tendons.html';
  $('#box').innerHTML=(n?'<img alt="Клинический пример"><small>'+(extra?extra[0]:d[10])+' · '+(extra?extra[1]:endo?'Pelvic nerve endometriosis, 2025 · PMC12179019':'Mak и Teh, 2020 · PMC7571513 · CC BY-NC-ND')+(extra?'':' · рис. '+n)+'</small>':'<small>Отдельного снимка этой патологии в карточке нет.</small>')+'<nav><a href="'+url+'">Связанный раздел ›</a>'+(d[0]==='obt'?'<a href="endometriosis.html?tab=cases&endocase=nerve-obturator">Пример при эндометриозе</a>':'')+'</nav><p>'+d[7]+'</p>';
- if(n){const img=$('#box img');img.onerror=()=>{img.nextElementSibling.textContent='Снимок недоступен в сборке. Открой связанный раздел.';img.remove()};img.src=extra?'hip6/'+d[0]+'.jpg':endo?'endo-stage5/nerve'+n+'.jpg':'hip275/mak-'+n+'.jpg'}
+ if(n){const img=$('#box img');img.onerror=()=>{
+  const box=$('#box');if(!box.contains(img))return;
+  box.querySelector('small').textContent='Снимок недоступен. Открой связанный раздел.';
+  box.querySelector('.panel421')?.remove();
+  (img.closest('[data-panel-frame]')||img).remove();
+ };img.src=extra?'hip6/'+d[0]+'.jpg':endo?'endo-stage5/nerve'+n+'.jpg':'hip275/mak-'+n+'.jpg'}
 }
 function isNerve(){return ['sci','glut','fem','obt','lfc'].includes(d[0])}
-function change(v){mode=v;point=null;$('#norm').setAttribute('aria-pressed',!v);$('#case').setAttribute('aria-pressed',v);if(v)path();else normal()}
+function change(v){
+ try{history.replaceState({...history.state,hipView421:{topic:d[0],pathology:v}},'')}catch{}
+ mode=v;point=null;$('#norm').setAttribute('aria-pressed',!v);$('#case').setAttribute('aria-pressed',v);if(v)path();else normal()}
 const rootNames={s3:'S3',s4:'S4',plexus:'Крестцовое сплетение'};
 const endoCases={sci:'sciatic',glut:'gluteal',fem:'femoral',obt:'obturator',s3:'roots',s4:'roots',plexus:'roots'};
 const entry=new URLSearchParams(location.search);
@@ -121,7 +128,10 @@ function render(){
  };return b});
  const remembered=facet?Number(sessionStorage.getItem('hipFacet.'+d[0])):0;
  facetID=[147103,147101,147102,2415].includes(remembered)?remembered:0;
- bs[facetID?[147103,147101,147102,2415].indexOf(facetID):facet?({med:1,min:0,bursa:3}[d[0]]):0].click();change(false);window.scrollTo(0,0);
+ bs[facetID?[147103,147101,147102,2415].indexOf(facetID):facet?({med:1,min:0,bursa:3}[d[0]]):0].click();
+ const saved=history.state?.hipView421;
+ change(saved?.topic===key?saved.pathology:key==='sci'&&entry.get('case421')==='sci');
+ window.scrollTo(0,0);
  if(facet)bs.forEach((b,i)=>{
   const select=b.onclick;b.onclick=()=>{
    select();facetID=[147103,147101,147102,2415][i];const related=['min','med','med','bursa'][i];sessionStorage.setItem('hipFacet.'+related,facetID);

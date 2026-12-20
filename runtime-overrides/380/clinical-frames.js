@@ -185,7 +185,7 @@ export function panelPicker(list,index,change){
   const b=document.createElement('button');b.type='button';b.textContent=j+1;
   b.style.cssText='min-height:44px;min-width:44px;flex:none;padding:4px;font-size:16px;border:1px solid #49717e;border-radius:10px';
   b.setAttribute('aria-label','Кадр '+(j+1)+' из '+list.length+(p.note?' · '+p.note:''));
-  b.onclick=()=>{select(j);change(j)};bar.append(b);return b;
+  b.onclick=()=>choose(j);bar.append(b);return b;
  });
  bar.append(label);
  function select(n){
@@ -195,14 +195,17 @@ export function panelPicker(list,index,change){
   });
   label.textContent=list[n].note||'Кадр '+(n+1)+' из '+list.length;
  }
- select(index);return bar;
+ function choose(j){select(j);change(j)}
+ select(index);
+ bar.choosePanel=choose;
+ return bar;
 }
 function slot(){
  const s=document.createElement('span');
  s.style.cssText='position:relative;min-width:0;display:block;width:100%;overflow:hidden;margin:auto;background:#03070a;cursor:zoom-in';
  return s;
 }
-function enlarge(img,list,index){
+function enlarge(img,list,index,commit){
  const dlg=document.createElement('dialog'),pan=document.createElement('div'),frame=slot();
  dlg.style.cssText='background:#0b1821;padding:6px;width:98vw;max-width:98vw;max-height:96dvh;box-sizing:border-box;border:0;color:white';
  pan.style.cssText='overflow:auto;max-height:65dvh;overscroll-behavior:contain';
@@ -218,7 +221,7 @@ function enlarge(img,list,index){
   b.style.minHeight='44px';if(z)b.dataset.mag=z;b.onclick=()=>z?scale(z):dlg.close();controls.append(b);
  }
  function show(j){const p=list[j];frame.style.aspectRatio=p.w+'/'+p.h;placePanel(pic,p);scale(1)}
- dlg.append(controls,pan,panelPicker(list,index,show));document.body.append(dlg);
+ dlg.append(controls,pan,panelPicker(list,index,j=>{show(j);commit(j)}));document.body.append(dlg);
  dlg.onclose=()=>dlg.remove();dlg.showModal();show(index);
 }
 // Only plain clinical illustrations in the selected viewers. Atlas slices,
@@ -236,14 +239,23 @@ export function installPanels(root){
   const old=img.style.cssText,frame=slot(),outer=img.closest('button,a');
   const route=outer?.matches('a')&&!/\.(?:jpe?g|png|webp)$/i.test(outer.getAttribute('href')||'');
   const zoom=img.nextElementSibling?.matches('button[onclick^="zoom"]')?img.nextElementSibling:img.closest('[data-fig]')?.querySelector('.enlarge');
-  let index=selected.get(file)||0;
-  const open=e=>{e.preventDefault();e.stopImmediatePropagation();enlarge(img,list,index)};
+  frame.dataset.panelFrame='';
+  const saved=history.state?.panel421;
+  const remembered=saved?.file===file&&Number.isInteger(saved.index)&&list[saved.index]?saved.index:0;
+  let index=selected.get(file)??remembered;
+  const open=e=>{e.preventDefault();e.stopImmediatePropagation();enlarge(img,list,index,j=>{
+   if(root.contains(img)&&seen.get(img)?.file===file)bar.choosePanel(j);
+  })};
   function show(j){
    index=j;selected.set(file,j);
    const p=list[j];frame.style.aspectRatio=p.w+'/'+p.h;
    frame.style.maxWidth=(60*p.w/p.h)+'dvh';placePanel(img,p);
   }
-  const bar=panelPicker(list,index,show);
+  const bar=panelPicker(list,index,j=>{
+   show(j);
+   // Keep the last selected panel only within this navigation entry.
+   try{history.replaceState({...history.state,panel421:{file,index:j}},'')}catch{}
+  });
   img.before(frame);frame.append(img);
   (outer||img.closest('[data-fig] .frame')||frame).after(bar);
   if(route){
