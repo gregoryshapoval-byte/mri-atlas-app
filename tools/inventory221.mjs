@@ -124,6 +124,9 @@ class Element {
 }
 globalThis.Option=class {};
 globalThis.document={createElement:t=>new Element(t),body:new Element('body')};
+const stage2=fs.readFileSync('tests/standard221-reports.tsv','utf8').trim().split('\n').map(l=>l.split('\t'));
+const updated=new Map(stage2.map(([a,q,u,id])=>[q+'|'+u,id]));
+assert.equal(updated.size,43);
 const prior=new Map();
 for(const [a,q,u,id] of expected)prior.set(q+'|'+u,id);
 for(const s of routes){
@@ -136,9 +139,11 @@ for(const s of routes){
   document.body.replaceChildren();showPageExample(p,new Element('button'));
   candidate=byId.get(document.body.all().find(n=>n.dataset.example)?.dataset.example);
  }
- const target=type==='Признаки'?prior.get(query+'|'+url):null;
+ const revised=type==='Признаки'&&updated.get(query+'|'+url);
+ const target=revised||(type==='Признаки'?prior.get(query+'|'+url):null);
+ if(revised)assert(candidate,query);
  if(target&&candidate)assert.equal(target,candidate.id,query);
- const control=target?'Контроль 2.2':candidate?candidate.id===list[0].id?'Первый в списке':'Другой из списка':'Отдельный интерфейс';
+ const control=revised?'Контроль 2.2.1':target?'Контроль 2.2':candidate?candidate.id===list[0].id?'Первый в списке':'Другой из списка':'Отдельный интерфейс';
  s.push(candidate?.id,candidate?.title,list.map(x=>x.id).join(' '),control,target,exists(p+'.html')?'Есть':'Нет страницы');
 }
 console.log('sizes',pages.length,routes.length,links.length,placements.length,groups.length,library.length);
@@ -270,8 +275,9 @@ for(const [i,r] of routes.filter(r=>r[0]==='Признаки').entries()){
  assert.equal(t,r[2]);
  const reason=issues.get(i);
  const exact=links.filter(l=>l[2]===r[3]||(l[1]==='Стопа'&&l[2]===r[3].split('#')[0]));
- const state=reason||(r[10]?'Контроль 2.2':!r[6]?'Отдельный интерфейс':'Вне теста');
- flags.push([i+1,area(a),r[4],t,r[3],r[7],state,r[6],r[8],exact.map(l=>l[5]).filter(Boolean).join(' | '),exact[0]?.[9],r[5],r[10]]);
+ assert.equal(!!reason,r[9]==='Контроль 2.2.1',r[4]);
+ const state=r[10]?r[9]:!r[6]?'Отдельный интерфейс':'Вне теста';
+ flags.push([i+1,area(a),r[4],t,r[3],r[7],state,r[6],r[8],exact.map(l=>l[5]).filter(Boolean).join(' | '),exact[0]?.[9],r[5],r[10],reason]);
 }
 const libraryRows=all.map(r=>[r.id,r.title,r.description,r.conclusion,r.refs?.join(' '),differentialFor(r.id,r.title)?.title,placements.filter(p=>p[3]===r.id).map(p=>p[1]).join(' | ')]);
 // Join only on a complete URL. A shared file or page is insufficient.
@@ -286,10 +292,10 @@ for(const r of routes){
  const u=r[3],ids=cross.get(u)||[];
  r.push(ids.join(' '),byId.get(r[6])?.description,byId.get(r[6])?.conclusion);
 }
-for(const r of flags)r.push(byId.get(r[7])?.description,byId.get(r[7])?.conclusion);
+for(const r of flags)r.splice(13,0,byId.get(r[7])?.description,byId.get(r[7])?.conclusion);
 const graph={flags,routes,links,placements,groups,pages,libraryRows,panelRows,layouts,data,files,evidence,modules,parsed};
 console.log(Object.entries(graph).map(([k,v])=>[k,v.length]));
-for(const [k,v] of Object.entries({flags:173,links:773,placements:594,libraryRows:299,pages:263,panelRows:3925,layouts:575}))assert.equal(graph[k].length,v,k);
+for(const [k,v] of Object.entries({flags:173,links:773,placements:640,libraryRows:340,pages:263,panelRows:3925,layouts:575}))assert.equal(graph[k].length,v,k);
 assert(routes.every(r=>r[11]==='Есть'));
 assert(links.every(l=>l[11]!=='Не найден'&&l[8]&&(l[9]||l[4].startsWith('Норма'))));
 assert(groups.every(g=>byId.has(g[2])));

@@ -5,6 +5,9 @@ import {readFileSync} from 'node:fs';
 export async function scenarios22(context,base){
  const cases=readFileSync(new URL('./standard22-scenarios.tsv',import.meta.url),'utf8').trim().split('\n').map(line=>line.split('\t'));
  assert.equal(cases.length,100);
+ const extra=readFileSync(new URL('./standard221-reports.tsv',import.meta.url),'utf8').trim().split('\n').map(line=>line.split('\t'));
+ assert.equal(extra.length,43);
+ cases.push(...extra);
  const failures=[];
  const index=await context.newPage();
  index.setDefaultTimeout(5000);
@@ -65,6 +68,6 @@ export async function scenarios22(context,base){
   }finally{await page?.close()}
  }
  await index.close();
- console.log('MRIAtlas 2.2 Chromium, 100 routes, errors:',failures.length);
+ console.log('MRIAtlas 2.2.1 Chromium, 143 routes, errors:',failures.length);
  return failures;
 }

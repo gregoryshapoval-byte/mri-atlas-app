@@ -305,6 +305,7 @@ function clarification(groups){
 export function findingDestination(row,signs){
  const url=row.url;
  if(!signs)return url;
+ if(url==='shoulder-navigator.html?sign=infra'&&signs.includes('Атрофия'))return url+'&finding22=atrophy';
  if(url==='focus21.html?topic=arm'&&signs.includes('Область плеча'))return url+'&shot=alt-arm';
  if(url==='focus21.html?topic=leg'&&signs.includes('Бедро'))return url+'&shot=alt-leg';
  if(url==='focus21.html?topic=gland'&&signs.includes('ИКД'))return url+'&shot=pleo-adc';

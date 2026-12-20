@@ -1,6 +1,42 @@
 // Stage 6. Only explicit teaching examples and known illustrations get a comparison.
 // The reference is background reading. No network request is needed to read the comparison.
 const reading = {
+ "v221-disc": ["Imaging of lumbar spinal surgery complications","https://pmc.ncbi.nlm.nih.gov/articles/PMC4656239/"],
+ "v221-sup": ["Imaging on the painful and compressed nerve: upper extremity","https://pmc.ncbi.nlm.nih.gov/articles/PMC11971187/"],
+ "v221-head": ["Rapid Destructive Arthrosis Due to Subchondral Insufficiency Fracture of the Shoulder: Clinical Characteristics, Radiographic Appearances, and Outcomes of Treatment","https://pmc.ncbi.nlm.nih.gov/articles/PMC7693670/"],
+ "v221-kien": ["Imaging and staging of avascular osteonecroses at the wrist and hand.","https://pubmed.ncbi.nlm.nih.gov/9283837/"],
+ "v221-zip": ["Lateral Meniscus Zip Lesion of Knee: Classification and Repair Methods","https://pmc.ncbi.nlm.nih.gov/articles/PMC11056721/"],
+ "v221-bcg": ["Granulomatous prostatitis following Bacillus Calmette–Guérin therapy","https://pmc.ncbi.nlm.nih.gov/articles/PMC11450486/"],
+ "v221-torsion": ["Spectrum of magnetic resonance imaging findings in ovarian torsion","https://pmc.ncbi.nlm.nih.gov/articles/PMC6384404/"],
+ "v221-roots": ["Pelvic nerve endometriosis: MRI features and key findings for surgical decision","https://pmc.ncbi.nlm.nih.gov/articles/PMC12179019/"],
+ "v221-psc": ["ESGAR consensus statement on MR imaging in primary sclerosing cholangitis","https://pmc.ncbi.nlm.nih.gov/articles/PMC12417234/"],
+ "v221-li2": ["Liver Imaging Reporting and Data System (LI-RADS) Version 2018: Imaging of Hepatocellular Carcinoma in At-Risk Patients","https://pmc.ncbi.nlm.nih.gov/articles/PMC6677371/"],
+ "v221-rect": ["Local Recurrences in Rectal Cancer: MRI vs. CT","https://pmc.ncbi.nlm.nih.gov/articles/PMC10296819/"],
+ "v221-hydro": ["Diffusion Imaging in Obstructive Hydrocephalus","https://pmc.ncbi.nlm.nih.gov/articles/PMC8148995/"],
+ "v221-orb": ["Optic perineuritis","https://pmc.ncbi.nlm.nih.gov/articles/PMC8144033/"],
+ "v221-sheath": ["Magnetic resonance imaging of the orbit, Part 2: Characterization of orbital pathologies","https://pmc.ncbi.nlm.nih.gov/articles/PMC8597442/"],
+ "v221-ccf": ["Imaging Lesions of the Cavernous Sinus","https://pmc.ncbi.nlm.nih.gov/articles/PMC7051469/"],
+ "v221-cuff": ["Classifications in Brief: Goutallier Classification of Fatty Infiltration of the Rotator Cuff Musculature","https://pmc.ncbi.nlm.nih.gov/articles/PMC4814439/"],
+ "v221-ac": ["Post-traumatic and stress-induced osteolysis of the distal clavicle: MR imaging findings in 17 patients.","https://pubmed.ncbi.nlm.nih.gov/10384990/"],
+ "v221-pron": ["Nerve entrapment around elbow","https://pmc.ncbi.nlm.nih.gov/articles/PMC8190494/"],
+ "v221-wrist": ["SLAC and SNAC Wrist: The Top Five Things That General Radiologists Need to Know","https://pmc.ncbi.nlm.nih.gov/articles/PMC8544666/"],
+ "v221-men": ["A Current Review of the Meniscus Imaging: Proposition of a Useful Tool for Its Radiologic Analysis","https://pmc.ncbi.nlm.nih.gov/articles/PMC4766355/"],
+ "v221-acl": ["Review of magnetic resonance imaging features of complications after anterior cruciate ligament reconstruction","https://pmc.ncbi.nlm.nih.gov/articles/PMC6395843/"],
+ "v221-dwi": ["PI-QUAL version 2: an update of a standardised scoring system for the assessment of image quality of prostate MRI","https://pmc.ncbi.nlm.nih.gov/articles/PMC11519155/"],
+ "v221-focal": ["Prostate Cancer and Its Mimics—A Pictorial Review","https://pmc.ncbi.nlm.nih.gov/articles/PMC10378330/"],
+ "v221-testis": ["Identifying the deceiver: the non-neoplastic mimickers of genital system neoplasms","https://pmc.ncbi.nlm.nih.gov/articles/PMC8263845/"],
+ "v221-sb2": ["Findings beyond Crohn’s disease encountered on magnetic resonance enterography: a pictorial review of diseases inside and outside the bowel","https://pmc.ncbi.nlm.nih.gov/articles/PMC8801825/"],
+ "v221-pan": ["Imaging lexicon for acute pancreatitis: 2012 Atlanta Classification revisited","https://pmc.ncbi.nlm.nih.gov/articles/PMC4760067/"],
+ "v221-gb": ["Gallbladder adenomyomatosis: imaging findings, tricks and pitfalls","https://pmc.ncbi.nlm.nih.gov/articles/PMC5359147/"],
+ "v221-breast": ["Beyond N Staging in Breast Cancer: Importance of MRI and Ultrasound-based Imaging","https://pmc.ncbi.nlm.nih.gov/articles/PMC9454572/"],
+ "v221-ach": ["Partial Achilles Tendon Rupture—A Neglected Entity: A Narrative Literature Review on Diagnostics and Treatment Options","https://pmc.ncbi.nlm.nih.gov/articles/PMC7589987/"],
+ "v221-pf": ["Magnetic resonance imaging of the ankle and foot","https://pmc.ncbi.nlm.nih.gov/articles/PMC7571512/"],
+ "v221-tal": ["Traumatic and non-traumatic bone marrow edema in ankle MRI: a pictorial essay","https://pmc.ncbi.nlm.nih.gov/articles/PMC7431516/"],
+ "v221-marrow": ["Imaging of bone marrow pitfalls with emphasis on MRI","https://pmc.ncbi.nlm.nih.gov/articles/PMC9975530/"],
+ "v221-pnst": ["Pictorial essay: imaging of peripheral nerve sheath tumours.","https://pubmed.ncbi.nlm.nih.gov/20510574/"],
+ "v221-shoulder": ["Parsonage-Turner Syndrome","https://pmc.ncbi.nlm.nih.gov/articles/PMC10143934/"],
+ "v221-fist": ["Guidelines on postoperative magnetic resonance imaging in patients operated for cryptoglandular anal fistula: Experience from 2404 scans","https://pmc.ncbi.nlm.nih.gov/articles/PMC8433608/"],
+ "v221-adn2": ["Adrenal hemorrhage and hemorrhagic masses; diagnostic workup and imaging findings","https://pmc.ncbi.nlm.nih.gov/articles/PMC8553189/"],
  abd: ["I thought it was a hemangioma! A pictorial essay about common and uncommon liver hemangiomas’ mimickers", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11413281/"],
  acl: ["Review of magnetic resonance imaging features of complications after anterior cruciate ligament reconstruction", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6395843/"],
  aden: ["MRI for adenomyosis: a pictorial review", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5707223/"],
@@ -934,6 +970,171 @@ group("@mrf", "mrf",
  "Глубина инвазии или расстояние до фасции",
  "Измерьте выход опухоли за наружный контур мышечного слоя и отдельно кратчайшее расстояние от опухолевой ткани до мезоректальной фасции. Укажите, какой компонент ближе всего к фасции.",
  "Большая глубина экстрамуральной инвазии не равнозначна вовлечению фасции. Проверьте уровень опухоли и толщину мезоректума.");
+
+group("v221-fragment", "v221-disc",
+ "Дисковый материал или послеоперационная ткань",
+ "Неусиливающийся центр отграниченного фрагмента среди диффузно усиливающейся ткани говорит в пользу дискового материала.",
+ "Без данных об исходе операции и бессимптомном интервале нельзя уверенно называть грыжу рецидивной.");
+group("v221-scar", "v221-disc",
+ "Рубец или рецидив грыжи",
+ "Рубец обычно усиливается диффузно, у фрагмента диска возможно тонкое периферическое усиление.",
+ "На отсроченных сериях контраст может проникать в дисковый материал. Оценивать прежде всего ранние серии.");
+group("v221-infra", "v221-sup",
+ "Денервация или разрыв манжеты",
+ "Сохранность сухожилия и надостной мышцы помогает локализовать возможное поражение нерва дистальнее ветви к надостной мышце.",
+ "Изолированная атрофия сама по себе не доказывает текущую компрессию нерва.");
+group("v221-head", "v221-head",
+ "Перелом или остеонекроз",
+ "При остеонекрозе ищут географически очерченный сегмент с извилистым ободком и сохранённым жиром в центре.",
+ "Один лишь отёк костного мозга не позволяет диагностировать перелом.");
+group("v221-kien", "v221-kien",
+ "Болезнь Кинбека или локтезапястная импакция",
+ "Для импакции типичнее изменения с локтевой стороны полулунной кости, в трёхгранной кости и центральной части ТФХК.",
+ "Изолированное снижение сигнала на T1 неспецифично. Стадию уточняют с учётом геометрии запястья.");
+group("v221-zip", "v221-zip",
+ "Разрыв или прикрепление связки Врисберга",
+ "При ZIP вертикальная щель продолжается латеральнее прикрепления менискофеморальной связки в задний рог мениска.",
+ "Короткую щель между связкой и мениском проверять на последовательных срезах во второй плоскости.");
+group("v221-bcg", "v221-bcg",
+ "Гранулематозное воспаление или опухоль",
+ "Сопоставить двусторонние изменения с исходной МРТ до инстилляций и сроками БЦЖ-терапии.",
+ "Снижение ИКД и раннее усиление возможны при обоих процессах. Для гранулематозного воспаления некроз не обязателен.");
+group("v221-torsion", "v221-torsion",
+ "Перекрут или геморрагическая киста",
+ "Закрученная сосудистая ножка и диффузный отёк стромы имеют большее значение, чем содержимое отдельной кисты.",
+ "Сохранённое контрастирование части стромы не исключает перекрута.");
+group("v221-roots", "v221-roots",
+ "Контакт с корешком или его вовлечение",
+ "Асимметричное утолщение корешка и изменение его структуры повышают подозрение на поражение нерва.",
+ "Отсутствие видимой жировой прослойки само по себе не доказывает интраневральное распространение.");
+group("v221-psc", "v221-psc",
+ "Первичный или вторичный процесс",
+ "Многоуровневость изменений требует сопоставления с анамнезом ишемического повреждения, операций и инфекций.",
+ "Проекционные реконструкции могут имитировать стриктуры. Подтвердить их по исходным тонким срезам.");
+group("v221-lr5", "v221-li2",
+ "LR-5 или мишеневидное образование",
+ "Для этого примера существенны популяция высокого риска, размер узла, неободковое гиперусиление и непериферическое вымывание.",
+ "Гипоинтенсивность только в гепатобилиарную фазу не равнозначна вымыванию.");
+group("v221-recurrence", "v221-rect",
+ "Рецидив или стабильный рубец",
+ "В пользу рецидива говорит появление нового узла при сравнении с первым послеоперационным исследованием.",
+ "Короткий интервал после операции сам по себе не позволяет отличить рецидив от остаточной опухоли.");
+group("v221-rect", "v221-rect",
+ "Рубец или местный рецидив",
+ "Нарастающий узловой компонент промежуточного сигнала на T2 с ограничением диффузии подозрителен на рецидив.",
+ "Малый объём опухоли и муцинозный компонент могут снижать информативность DWI. Сравнить с предыдущей МРТ.");
+group("v221-hydro", "v221-hydro",
+ "Интерстициальный отёк или микроангиопатия",
+ "Появление перивентрикулярных изменений одновременно с нарастанием вентрикуломегалии поддерживает ликворный механизм.",
+ "Изолированный перивентрикулярный гиперинтенсивный сигнал на FLAIR неспецифичен.");
+group("v221-perioptic", "v221-orb",
+ "Периневрит или неврит",
+ "На T1 FS после контрастирования в двух плоскостях уточнить, усиливаются оболочки или вещество зрительного нерва.",
+ "Усиление оболочек бывает и при опухолевой инфильтрации. Учитывать темп снижения зрения.");
+group("v221-sheath", "v221-sheath",
+ "Менингиома или периневрит",
+ "За опухоль говорят фокальный объёмный компонент и медленное безболезненное прогрессирование симптомов.",
+ "Симптом трамвайных рельсов не специфичен для менингиомы.");
+group("v221-ccf", "v221-ccf",
+ "Соустье или венозный застой",
+ "Раннее артериальное заполнение венозных структур указывает на шунтирование.",
+ "По одному диаметру вены нельзя установить тип соустья и пути венозного оттока.");
+group("v221-gout", "v221-cuff",
+ "Goutallier II или III",
+ "При II степени мышечной ткани больше, чем жира, при III их доли сопоставимы.",
+ "Уменьшение объёма и жировую инфильтрацию оценивать раздельно.");
+group("v221-ac", "v221-ac",
+ "Остеолиз или артроз АКС",
+ "Преобладание резорбции со стороны ключицы и расширение щели отличают этот вариант от типичного артроза с остеофитами.",
+ "Изолированный отёк дистального конца ключицы недостаточен для вывода об остеолизе.");
+group("v221-pron", "v221-pron",
+ "Синдром пронатора или переднего межкостного нерва",
+ "Вовлечение лучевого сгибателя запястья выходит за пределы иннервации переднего межкостного нерва.",
+ "Повышенный сигнал нерва оценивать вместе с изменением калибра и распределением мышечного отёка.");
+group("v221-snac", "v221-wrist",
+ "SNAC или SLAC",
+ "Для SNAC определяющим признаком служит несращение ладьевидной кости, для SLAC — хроническая ладьевидно-полулунная нестабильность.",
+ "По одному распределению артроза различить эти варианты удаётся не всегда.");
+group("v221-slac", "v221-wrist",
+ "Связочная нестабильность или несращение",
+ "Для SLAC важны состояние ладьевидно-полулунной связки и взаимное положение костей при целой ладьевидной кости.",
+ "Оценить лучеполулунное и головчато-полулунное сочленения до определения распространённости артроза.");
+group("v221-bucket", "v221-men",
+ "Смещённый фрагмент или нормальная связка",
+ "Фрагмент в вырезке следует проследить до мениска и найти соответствующий дефект его тела.",
+ "Менискофеморальная связка также может создавать картину второй ЗКС.");
+group("v221-tunnels", "v221-acl",
+ "Импинджмент или разрыв трансплантата",
+ "Учитывать положение отверстий обоих каналов, деформацию трансплантата у крыши вырезки и непрерывность его волокон.",
+ "Повышение сигнала в период перестройки трансплантата само по себе не означает разрыв.");
+group("v221-qual", "v221-dwi",
+ "Артефакт или ограничение диффузии",
+ "Деформация контуров на DWI относительно T2 и границы артефакта у прямой кишки помогают распознать искажение.",
+ "Высокое качество T2 не компенсирует недиагностическую DWI в этом бесконтрастном исследовании.");
+group("v221-prostatitis", "v221-focal",
+ "Очаговый простатит или опухоль",
+ "Фокальное воспаление может сочетать выраженное ограничение диффузии и раннее усиление. Полезно сравнение с предыдущей МРТ.",
+ "Вероятность воспаления сама по себе не основание для понижения категории подозрительного очага.");
+group("v221-testis", "v221-testis",
+ "Инфаркт или гиповаскулярная опухоль",
+ "Клиновидная форма, отсутствие внутренней перфузии и последующее уменьшение очага поддерживают диагноз инфаркта.",
+ "На одном исследовании отсутствие усиления не исключает опухоль с некрозом.");
+group("v221-sbo", "v221-sb2",
+ "Механическая непроходимость или парез",
+ "Локальная смена калибра с декомпрессией дистальных петель поддерживает механическую обструкцию.",
+ "Без оценки стенки и брыжейки нельзя исключить ишемию. Проверить наличие второй точки перехода.");
+group("v221-won", "v221-pan",
+ "Отграниченный некроз или псевдокиста",
+ "После некротизирующего панкреатита искать внутри сформированной капсулы нежидкостный некротический компонент.",
+ "По одному сроку и наличию капсулы назвать скопление псевдокистой нельзя. Отсутствие газа не исключает инфицирование.");
+group("v221-gb", "v221-gb",
+ "Аденомиоматоз или опухоль",
+ "Цепочка интрамуральных жидкостных полостей соответствует расширенным синусам Рокитанского — Ашоффа.",
+ "При неровности наружного контура или солидном компоненте требуется отдельная оценка подозрительной зоны.");
+group("v221-lrm", "v221-li2",
+ "LR-M или типичный ГЦР",
+ "Ободковое артериальное гиперусиление и отсроченное центральное усиление формируют мишеневидный паттерн.",
+ "Категория LR-M не определяет гистологический тип опухоли и не исключает атипичный ГЦР.");
+group("v221-node", "v221-breast",
+ "Реактивный узел или метастатическое поражение",
+ "Фокальное выбухание коры и изменение жировых ворот важнее изолированного увеличения длинной оси узла.",
+ "Учесть недавнюю вакцинацию и воспаление. По МРТ метастатическая природа не доказана.");
+group("v221-ach", "v221-ach",
+ "Частичный разрыв или тендинопатия",
+ "При частичном разрыве часть волокон прерывается, а остальные волокна прослеживаются до пяточной кости.",
+ "Неоднородность и утолщение сухожилия без дефекта волокон не доказывают разрыв.");
+group("v221-pf", "v221-pf",
+ "Разрыв или выраженная фасциопатия",
+ "Подтвердить прерывание пучка в двух плоскостях и уточнить, какие волокна сохраняют непрерывность.",
+ "Разрыв одного пучка не равнозначен полному разрыву всей фасции.");
+group("v221-tal", "v221-tal",
+ "Инфаркт кости или линия перелома",
+ "Географическую зону с извилистой границей оценить отдельно от линейного дефекта трабекулярной структуры.",
+ "Проверить субхондральную пластинку и контур блока. Не каждую линию в таранной кости объясняет остеонекроз.");
+group("v221-marrow", "v221-marrow",
+ "Замещение или реконверсия костного мозга",
+ "При сохранении микроскопического жира в красном костном мозге сигнал обычно снижается в противофазе.",
+ "Отсутствие снижения сигнала в противофазе не доказывает метастатическое поражение.");
+group("v221-pnst", "v221-pnst",
+ "Шваннома или нейрофиброма",
+ "Эксцентричный рост с оттеснением пучков чаще характерен для шванномы, центральное включение пучков в узел — для нейрофибромы.",
+ "Чёткие контуры не гарантируют доброкачественность. Учитывать темп роста, боль и неврологический дефицит.");
+group("v221-plexus", "v221-shoulder",
+ "Невралгическая амиотрофия или локальная компрессия",
+ "Поражение дельтовидной мышцы не объясняется изолированной невропатией надлопаточного нерва.",
+ "Распределение отёка не исключает поражения корешков C5–C6. Нужна клинико-электрофизиологическая корреляция.");
+group("v221-fist", "v221-fist",
+ "Фиброз или сохраняющийся активный ход",
+ "Сопоставить с исходной картой свища, отдельно проверить внутреннее отверстие и межсфинктерный компонент.",
+ "В ранние сроки после вмешательства отёк и грануляции могут имитировать сохраняющийся свищ.");
+group("v221-bleed", "v221-adn2",
+ "Гематома или кровоизлияние в опухоль",
+ "Усиливающийся узел на субтракции либо отсутствие уменьшения образования в динамике требуют исключения опухоли.",
+ "Высокий исходный сигнал крови на T1 может скрыть усиление. Сверить совмещение серий.");
+group("v221-pheo", "v221-adn2",
+ "Феохромоцитома или другая опухоль с кровоизлиянием",
+ "Контрастирующийся тканевый компонент отличает этот вариант от простой гематомы, но не определяет тип опухоли.",
+ "До инвазивных манипуляций необходимо биохимически исключить феохромоцитому.");
 
 // Keep the tile in the key. A composite figure can illustrate several different topics.
 const figures=new Map([

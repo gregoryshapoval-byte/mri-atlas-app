@@ -1536,10 +1536,17 @@ const contextual={
  'female-pelvis-navigator':['cc','ec','ov','endo'],'female-pelvis-clinical':['cc','ec','ov','endo'],
  'knee':['ramp','root'],'brain-oncology247':['glioma'],'shoulder-navigator':['partial','slap','labrum']
 };
+const related221={
+ 'shoulder-navigator':'supra','knee-navigator':'aclpost','bone-marrow':'sif',
+ 'bowel79':'perit','orads-mri':'perit'
+};
 export function pageExamples(page){
  const list=examples.filter(f=>f.pages.includes(page));
  const known=forms.filter(f=>f.pages.includes(page)||contextual[page]?.includes(f.id));
- return page==='rectal-cancer'||page==='cuff-supraspinatus'?[...list,...known]:[...known,...list];
+ const ordered=page==='rectal-cancer'||page==='cuff-supraspinatus'?[...list,...known]:[...known,...list];
+ const extra=related221[page];
+ if(extra&&!ordered.some(r=>r.id===extra))ordered.push(...[...forms,...examples].filter(r=>r.id===extra));
+ return ordered;
 }
 export function arcoExample(hash,query){
  const photo=hash.startsWith('#case275-')?hash.slice(9):query.get('case275');
@@ -1578,6 +1585,60 @@ function guideExample22(page,q,hash){
   case 'osteonecrosis':if(!q.has('case275')&&at('stages275')&&q.get('finding22')==='collapse')return 'collapse';break;
  }
 }
+// Viewer position and return destination can change after the page opens.
+// Preserve the actual choice of case, topic, tab, guide and fragment.
+function caseAddress221(page,params,hash){
+ const q=new URLSearchParams(params);
+ for(const key of ['from','frame','panel306','pair','postCompare'])q.delete(key);
+ q.sort();
+ const search=q.toString();
+ return page+'.html'+(search?'?'+search:'')+hash;
+}
+const examples221=new Map([
+ ["spine-guide.html?post21=disc#postop","v221-fragment"],
+ ["shoulder-navigator.html?sign=infra","supra"],
+ ["shoulder-navigator.html?finding22=atrophy&sign=infra","v221-infra"],
+ ["shoulder-navigator.html?sign=line","v221-head"],
+ ["wrist-clinical.html#kienbock","v221-kien"],
+ ["knee.html?guide419=zipKnee#zipKnee","v221-zip"],
+ ["prostate-cancer.html?case338=bcg-gp#real338","v221-bcg"],
+ ["orads-mri.html?acute21=1#acute21","v221-torsion"],
+ ["endometriosis.html?endocase=nerve-roots&tab=cases","v221-roots"],
+ ["biliary-mrcp.html?duct21=psc#map21","v221-psc"],
+ ["bowel79.html?guide419=implants79#implants79","perit"],
+ ["liver.html?guide419=li-rads#li-rads","v221-lr5"],
+ ["bone-marrow.html?focus252=edema&tab252=features","sif"],
+ ["rectal-post-treatment.html?postCase=rec-02&scenario=postoperative#cases","v221-recurrence"],
+ ["glioma-followup.html?case306=pseudo","v22-29"],
+ ["csf-disorders.html?case306=edema1","v221-hydro"],
+ ["optic-pathway.html?topic=perineuritis","v221-perioptic"],
+ ["orbit-tumors.html?topic=sheath-meningioma","v221-sheath"],
+ ["orbit-vascular.html?topic=ccf","v221-ccf"],
+ ["cuff.html?guide419=cuff-muscles-t1#cuff-muscles-t1","v221-gout"],
+ ["shoulder-stage7.html?case=osteo","v221-ac"],
+ ["elbow-nerves.html?guide419=topic271-pronator#topic271-pronator","v221-pron"],
+ ["wrist-cartilage-atlas.html#slac-snac","v221-snac"],
+ ["knee-navigator.html#case=meniscus-bucket-handle","v221-bucket"],
+ ["knee-navigator.html#case=post-node","aclpost"],
+ ["acl-postop.html?desk18=tunnels&guide419=tunnels#tunnels","v221-tunnels"],
+ ["prostate-comparisons.html?guide419=quality#quality","v221-qual"],
+ ["prostate-cancer.html?case338=focal-prostatitis#real338","v221-prostatitis"],
+ ["testis-benign.html#case10","v221-testis"],
+ ["orads-mri.html?guide419=spread-stage4#spread-stage4","perit"],
+ ["bowel79.html?guide419=sbo79#sbo79","v221-sbo"],
+ ["pancreas.html?guide419=atl456#atl456","v221-won"],
+ ["biliary-mrcp.html?guide419=gb420#gb420","v221-gb"],
+ ["liver.html?guide419=hcc-icc#hcc-icc","v221-lrm"],
+ ["breast-staging.html?guide419=nodes#nodes","v221-node"],
+ ["ankle-tendons.html?case274=achilles-partial","v221-ach"],
+ ["heel-pain.html?case274=g19","v221-pf"],
+ ["talar-olt.html?case274=infarct","v221-tal"],
+ ["bone-marrow.html?focus252=focal&tab252=features","v221-marrow"],
+ ["soft-tissue-tumors.html?focus255=pnst","v221-pnst"],
+ ["shoulder-stage8.html?case=plexus","v221-plexus"],
+ ["perianal-cases.html?desk18=stage8Followup&guide419=stage8Followup#stage8Followup","v221-fist"],
+ ["adrenals.html?guide419=pheo-bleed#pheo-bleed","v221-bleed"],
+]);
 export function showPageExample(page,entry,photoId){
  const rows=pageExamples(page),q=new URLSearchParams(location.search);
  const knee=page==='knee-navigator'?kneeForm(location.hash.slice(6)):null;
@@ -1590,7 +1651,8 @@ export function showPageExample(page,entry,photoId){
   page==='breast-mri'&&q.get('guide419')==='texture419'?'nme':
   page==='spine-guide'?({abscess:'v22-65',disc:'disc'})[q.get('post21')]:
   page==='brain-oncology247'&&q.get('openDwi21')?'abs':knee?.id;
- const guide=photoId?null:guideExample22(page,q,location.hash);
+ const address=caseAddress221(page,q,location.hash);
+ const guide=photoId?null:(examples221.get(address)??guideExample22(page,q,location.hash));
  openForms(rows,entry,guide??key);
 }
 export const forRegion=area=>forms.filter(f=>f.area===area||f.area==='pelvis'&&['male-pelvis','female-pelvis'].includes(area));
