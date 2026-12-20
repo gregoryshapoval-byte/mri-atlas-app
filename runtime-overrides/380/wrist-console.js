@@ -1,3 +1,4 @@
+import {appendCasePair} from './report-forms18.js';
 import {diagnostic} from './diagnostic-pairs.js';
 import {review as foldCase, following} from './clinical-review.js';
 import {entries} from './wrist-navigator-index.js';
@@ -165,21 +166,15 @@ function present(t,resolve,image){
    const a=el('a','Срез с ориентирами');a.href=$('#atlas').href;panel.append(a)
   }else{
    const desc=i===2;
-   const blank=desc?'[Справа / слева]. '+(t.tfcc?'Диск [толщина, дефект, сообщение с поверхностями]. Шиловидные волокна […]. Фовеальные волокна […]. Дистальный лучелоктевой сустав […].':'[Структура и отдел]. [Локализация, размеры, сигнал и контуры]. [Смежные изменения].')+' [Ограничения].':'МР-признаки [изменение, сторона, структура, уровень]. [Степень уверенности и ограничения].';
    if(t.tfcc){
     const current=$('#wrist-case-photos article:not([hidden]) h3');
     panel.append(el('small',current?'На выбранном кадре · '+current.textContent:'Нет снимка для выбранного метода.'));
    }
    if(desc)panel.append(el('small',context));
-   if(!desc&&!t.end)panel.append(el('small','Ориентир для заключения по материалам темы. Сохраните оговорки об уверенности.'));
    if(t.referenceOnly)panel.append(el('small','В подборке только норма. Пример относится к теме, а не к этому снимку.'));
-   panel.append(el('b',(desc?'Описание':'Заключение')+' · '+t.title),el('p',desc?t.report:t.end||t.report),el('small','Учебный ориентир по теме. Сверьте с выбранным срезом и методом. Копируется только пустой шаблон.'));
+   const [description,end]=(t.report||'').split(/\s*(?:Заключение|Вывод)\s*[:.]\s*/i);
+   if(!appendCasePair(panel,t.title,description,t.end||end,t.id))panel.append(el('b',t.title),el('p',t.sign));
    if(!desc&&t.limit)panel.append(el('p',t.limit));
-   const area=el('textarea'),status=el('p');area.readOnly=true;area.rows=4;area.value=blank;area.setAttribute('aria-label','Пустой шаблон');status.setAttribute('role','status');
-   panel.append(area,button('Копировать шаблон',async()=>{
-    try{await navigator.clipboard.writeText(blank);status.textContent='Шаблон скопирован'}
-    catch{area.focus();area.select();status.textContent='Скопируйте выделенный текст.'}
-   }),status)
   }
   panel.append(button('К ориентирам и снимкам',()=>{show(0);jump(brief)}));jump(panel)
  }

@@ -1,3 +1,4 @@
+import {displayExamples} from './report-forms18.js';
 import {installReader,caseDetails} from './knee-reader.js';
 import {installKneeSchool,quick,normalizeKnee,caseLink} from './knee-quick.js';
 import {createComparisonViewer} from './navigator-compare.js';
@@ -198,9 +199,7 @@ function render(){
   const info=el('details','');
   info.append(el('summary',c.report?'Ловушки и пример описания':'Что проверить'),el('p',c.trap));
   if(c.report){
-   const use=el('button','Добавить пример в черновик');
-   use.onclick=()=>{appendExample(c);use.disabled=true;use.textContent='Добавлено'};
-   info.append(el('p',[c.report,c.conclusion].filter(Boolean).join('\n')),use);
+   info.append(el('small','Учебный пример. Размеры и сторона условны.'),el('b','Описание'),el('p',c.report),el('b','Заключение'),el('p',c.conclusion));
   }
   const picked=chosen.includes(c),button=el('button',picked?'Убрать':'Сравнить');
   button.setAttribute('aria-pressed',String(picked));
@@ -238,34 +237,11 @@ function toggle(c){
  else if(chosen.length<3)chosen.push(c);
  render();show();
 }
-const fields={context:'Показания, операция и сроки',tech:'Методика и ограничения',meniscus:'Мениски и корни',cruciate:'Крестообразные связки',collateral:'Коллатеральные связки и углы',motion:'Надколенник и разгибательный аппарат',cartilage:'Суставной хрящ',subchondral:'Кости и костный мозг',spaces:'Сумки и кисты',inflammation:'Выпот и синовия',nerves:'Нервы и сосуды',post:'Послеоперационные изменения'};
-for(const [id,title] of Object.entries(fields)){
- const label=el('label',title),area=el('textarea','');area.id=id;area.rows=2;label.append(area);$('fields').append(label);
-}
-function invalidate(){$('draft').hidden=true;$('output').value='';$('notice').textContent=''}
-$('report').oninput=invalidate;
-function appendExample(c){
- const addText=(id,text)=>{if(text)$(id).value=[$(id).value.trim(),text.trim()].filter(Boolean).join('\n')};
- addText(c.zone==='focal'?'subchondral':c.zone,c.report);addText('conclusion',c.conclusion);invalidate();
-}
-$('build').onclick=()=>{
- const lines=Object.entries(fields).filter(([id])=>$(id).value.trim()).map(([id,title])=>title+'. '+$(id).value.trim());
- const findings=Object.keys(fields).some(id=>!['tech','context'].includes(id)&&$(id).value.trim());
- const conclusion=$('conclusion').value.trim();
- $('output').value=[$('side').value?$('side').value+' коленный сустав':'Коленный сустав',...lines,conclusion?'Заключение. '+conclusion:''].filter(Boolean).join('\n\n');
- $('draft').hidden=false;
- $('notice').textContent=[!$('side').value?'Укажите сторону.':'',!findings?'Нет описания.':'',!conclusion?'Нет заключения.':'',/\[|\]/.test($('output').value)?'Остались поля шаблона.':''].join(' ');
- $('copy').disabled=!findings||!conclusion||!$('side').value||/\[|\]/.test($('output').value);
-};
-$('copy').onclick=async()=>{
- try{await navigator.clipboard.writeText($('output').value);$('notice').textContent='Скопировано'}
- catch{$('output').focus();$('output').select();$('notice').textContent='Текст выделен. Выберите «Копировать».'}
-};
+const examples421=library.map(({id,title,report,conclusion})=>({id,title,description:report,conclusion}));
+displayExamples($('kneeSamples'),examples421,location.hash.slice(6));
 $('reset').onclick=()=>{
- if([...document.querySelectorAll('#report textarea')].some(a=>a.value)&&!confirm('Очистить черновик и сравнение?'))return;
- for(const a of document.querySelectorAll('#report textarea'))a.value='';
  document.getElementById('scanForm').reset();
- chosen=[];zone.value=query.value=$('side').value='';limit=6;invalidate();controls();render();show();
+ chosen=[];zone.value=query.value='';limit=6;controls();render();show();
 };
 controls();render();show();
 

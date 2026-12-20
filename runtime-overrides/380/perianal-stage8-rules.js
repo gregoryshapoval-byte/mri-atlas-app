@@ -4,6 +4,13 @@ export function classifyFistula({type='',extent='',complex='',height='',risk=''}
  const parks=known?({inter:'I · межсфинктерный',trans:'II · транссфинктерный',supra:'III · супрасфинктерный',extra:'IV · экстрасфинктерный'})[type]:'Не установлен';
  let james='Не установлен',garg='Не установлен';
  if(!known)return {parks,james,garg};
+ const review=reason=>({parks,james,garg,reason});
+ if(complex==='complex'&&extent==='none')
+  return review('Указаны ветви, подкова или абсцесс, но распространение исключено. Уточните пространство.');
+ if(complex==='simple'&&['inter','ischio'].includes(extent))
+  return review('Указан одиночный ход без полости. Уточните, есть ли дополнительная ветвь или абсцесс.');
+ if(type==='inter'&&height==='high')
+  return review('Сверьте тип хода и долю пересечённого наружного сфинктера.');
  const highSpace=['supra','through'].includes(extent);
  if(highSpace||type==='extra')james='5';
  else if(type==='inter'&&extent==='inter')james='2';

@@ -55,3 +55,5 @@ if(requested && (await import('./guide-data419.js')).guideRows.some(([,url])=>
  }
  if(document.readyState==='complete')ready();else window.addEventListener('load',ready,{once:true});
 }
+
+if(typeof document!=='undefined')void import('./examples-entry421.js');

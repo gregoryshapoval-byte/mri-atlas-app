@@ -1,5 +1,7 @@
-import{stages,protocol,mrfStatus,mrfAssessment,report,measurement}from'./rectal-cancer-data.js';
+import {pageExamples,displayExamples} from './report-forms18.js';
+import{stages,protocol,mrfStatus,mrfAssessment,report,measurement,stagingConflict}from'./rectal-cancer-data.js';
 const $=id=>document.getElementById(id);
+displayExamples($('rectalExample'),pageExamples('rectal-cancer'));
 for(const s of stages){const o=document.createElement('option');o.value=s.id;o.textContent=s.name+' · '+s.short;$('stage').append(o)}
 for(const row of protocol){const tr=document.createElement('tr');for(const v of row){const td=document.createElement('td');td.textContent=v;tr.append(td)}$('protocolRows').append(tr)}
 function scheme(){const s=stages.find(v=>v.id===$('stage').value);$('stageTitle').textContent=s.name+' · '+s.short;$('stageDetail').textContent=s.detail;
@@ -21,18 +23,41 @@ for(const button of document.querySelectorAll('[data-tab]'))button.addEventListe
  button.scrollIntoView({block:'nearest',inline:'nearest'});
 });
 let draftEdited=false;
+const conflict=()=>stagingConflict({ct:$('clinicalT').value,depth:$('extraDepth').value});
+function stale(value){
+ $('reportText').dataset.stale=String(value);
+ $('keepDraft').hidden=true;
+ $('copyReport').disabled=value;
+ $('copyStatus').textContent='';
+}
 function make(){
+ if(conflict()){
+  stale(true);$('reportStatus').textContent=conflict();$('replaceDraft').hidden=true;return;
+ }
+ stale(false);
  $('reportText').value=report({height:$('height').value,length:$('length').value,mrf:$('mrf').value,source:$('source').value,emvi:$('emvi').value,arj:$('arj').value,sto:$('stoLocation').value,ct:$('clinicalT').value,depth:$('extraDepth').value,cn:$('cnConfidence').value,emviGrade:$('emviGrade').value});
  $('replaceDraft').hidden=true;draftEdited=false;$('reportStatus').textContent='Шаблон обновлён; заполните пропуски по исследованию.';$('copyStatus').textContent='';
 }
-$('reportText').addEventListener('input',()=>{draftEdited=true;$('reportStatus').textContent='В тексте есть ручные правки.';$('copyStatus').textContent='';});
+$('reportText').addEventListener('input',()=>{draftEdited=true;
+ $('reportStatus').textContent=conflict()||($('copyReport').disabled?'Сверьте ручные правки с изменёнными полями. Обновите шаблон или подтвердите сверку.':'В тексте есть ручные правки.');
+ $('keepDraft').hidden=!$('copyReport').disabled||!!conflict();$('copyStatus').textContent='';});
 for(const id of ['height','length','mrf','source','emvi','arj','stoLocation','clinicalT','extraDepth','cnConfidence','emviGrade'])$(id).addEventListener(['source','emvi','stoLocation','clinicalT','cnConfidence','emviGrade'].includes(id)?'change':'input',()=>{
- $('reportStatus').textContent='Поля изменены. Обновите шаблон, чтобы перенести новые значения.';
+ stale(true);
+ $('keepDraft').hidden=!draftEdited||!!conflict();
+ $('replaceDraft').hidden=true;
+ $('reportStatus').textContent=conflict()||'Поля изменены. Обновите шаблон, чтобы перенести новые значения.';
  if(['height','length','arj','extraDepth'].includes(id))$(id).setAttribute('aria-invalid',$(id).value.trim()!==''&&measurement($(id).value,{positive:id==='length'||id==='extraDepth'})===null);
 });
-$('makeReport').addEventListener('click',()=>{if(draftEdited){$('replaceDraft').hidden=false;$('replaceDraft').scrollIntoView({block:'nearest'});}else make();});
+$('keepDraft').addEventListener('click',()=>{
+ if(conflict()||!draftEdited)return;
+ stale(false);$('replaceDraft').hidden=true;
+ $('reportStatus').textContent='Ручная сверка подтверждена. Текст сохранён без автозамены.';
+});
+$('makeReport').addEventListener('click',()=>{if(draftEdited&&!conflict()){$('replaceDraft').hidden=false;$('replaceDraft').scrollIntoView({block:'nearest'});}else make();});
 $('confirmReplace').addEventListener('click',make);$('cancelReplace').addEventListener('click',()=>{$('replaceDraft').hidden=true;});
 $('copyReport').addEventListener('click',async()=>{
+ if($('copyReport').disabled)return;
+ if(!$('reportText').value.trim()){$('copyStatus').textContent='Поле пустое';return}
  let copied=false;
  try{if(navigator.clipboard){await navigator.clipboard.writeText($('reportText').value);copied=true;}}catch{}
  if(!copied){$('reportText').focus();$('reportText').select();try{copied=document.execCommand('copy');}catch{}}

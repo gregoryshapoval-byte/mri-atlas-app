@@ -168,3 +168,5 @@ function compactFilters(){
 if(typeof document!=='undefined'&&typeof document.addEventListener==='function'&&typeof location!=='undefined'&&/-navigator\.html$/.test(location.pathname)){
  document.addEventListener('DOMContentLoaded',compactFilters,{once:true});
 }
+
+if(typeof document!=='undefined')void import('./examples-entry421.js');

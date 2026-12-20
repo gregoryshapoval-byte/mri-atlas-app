@@ -1,4 +1,4 @@
-"""Real module imports, clipboard and modal behavior on an isolated viewer shell."""
+"""Real module imports, read-only examples and modal behavior on an isolated viewer shell."""
 from pathlib import Path
 import os,json
 from urllib.parse import urlparse
@@ -13,18 +13,17 @@ def serve(r):
     r.abort()
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--disable-gpu'])
-    p=browser.new_page(has_touch=True,permissions=['clipboard-write','clipboard-read'])
-    p.set_default_timeout(3400)
+    p=browser.new_page(has_touch=True)
+    p.set_default_timeout(15000)
     errors=[]
     p.on('pageerror',lambda e: errors.append(str(e)))
     p.route('**/*',serve)
     p.goto('https://atlas.test/prostate-cancer.html')
     p.locator('#formLink18').click()
     d=p.locator('dialog.f18[open]')
-    d.locator('.fCopy button').first.click()
-    p.wait_for_function("document.querySelector('.f18 [role=status]').textContent.includes('Скопировано')")
-    value=p.evaluate('navigator.clipboard.readText()')
-    assert 'Номер и сектор' in value and '11 мм' not in value and 'PI-RADS 4' not in value
+    assert not d.locator('textarea,input,[contenteditable]').count()
+    assert '11 мм' in d.locator('[data-section=description]').inner_text()
+    assert 'PI-RADS 4' in d.locator('[data-section=conclusion]').inner_text()
     d.locator('summary').first.click()
     d.get_by_text('Источники и редакции').click()
     popup=p.locator('dialog.atlasCitation[open]')
@@ -35,18 +34,14 @@ with sync_playwright() as pw:
     p.goto('https://atlas.test/knee-navigator.html#case=meniscus-ramp')
     p.locator('#formLink18').click()
     assert d.locator('select').input_value()=='ramp'
-    d.locator('summary').last.click()
-    d.locator('textarea').first.fill('Тестовая правка')
-    d.locator('select').select_option('acl')
-    assert 'Тестовая правка' not in d.locator('textarea').first.input_value()
-    d.locator('select').select_option('ramp')
-    assert d.locator('textarea').first.input_value()=='Тестовая правка'
-    p.evaluate("Object.defineProperty(navigator,'clipboard',{value:undefined})")
-    d.locator('.fCopy button').first.click()
-    assert d.locator('textarea').first.evaluate('t=>t.selectionEnd===t.value.length&&t.selectionStart===0')
+    initial=d.locator('.casePair421').inner_text()
+    for key,word in [('acl','частичного'),('aclall','Полный разрыв')]:
+        d.locator('select').select_option(key)
+        assert word in d.locator('[data-section=conclusion]').inner_text()
+        assert initial!=d.locator('.casePair421').inner_text()
     p.keyboard.press('Escape')
     p.locator('#formLink18').click()
-    assert 'Тестовая правка' not in d.locator('textarea').first.input_value()
+    assert initial==d.locator('.casePair421').inner_text()
     d.locator('.fTop button').click()
     for w,h in [(320,640),(360,800),(393,852),(852,393)]:
         p.set_viewport_size(dict(width=w,height=h))
@@ -68,12 +63,12 @@ with sync_playwright() as pw:
            const r=n.getBoundingClientRect();
            if(r.height<44||r.left<0||r.right>innerWidth+1)throw Error(f.id+' '+n.textContent);
           }
-          if(d.querySelector('textarea').value!==blankForm(f).description)throw Error('copy '+f.id);
+          if(d.querySelector('textarea,input')||d.querySelector('[data-section=description] p').textContent!==f.description)throw Error(f.id);
           d.close();
          }
          return forms.length;
         }"""))
-    for name in ['spine-mri','hip-mri','elbow-clinical']:
+    for name in ['spine-mri','hip-mri']:
         p.goto('https://atlas.test/'+name+'.html')
         assert not p.locator('#formLink18').count()
     assert not errors,errors

@@ -1041,7 +1041,7 @@ function render(){
   const section=[...host.querySelectorAll('.consoleRoutes details')].find(d=>d.querySelector('summary').textContent==='Описания');
   if(section){
    const b=document.createElement('button');b.type='button';b.setAttribute('aria-haspopup','dialog');
-   b.textContent='Шаблоны по находке';
+   b.textContent='Примеры описаний и заключений';
    b.style.cssText='display:block;width:100%;min-height:44px;background:#1a414a;color:#a8e9da;border:0;text-align:left;padding:9px;font:600 14px system-ui;cursor:pointer';
    b.onclick=async()=>{
     const m=await import('./report-forms18.js');

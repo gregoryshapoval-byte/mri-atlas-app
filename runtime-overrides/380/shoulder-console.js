@@ -1,3 +1,4 @@
+import {appendCasePair} from './report-forms18.js';
 import {labrumVisibility,levels as visibilityLevels} from './shoulder-visibility-data.js';
 import {diagnostic} from './diagnostic-pairs.js';
 import {review as foldCase, following} from './clinical-review.js';
@@ -48,15 +49,6 @@ const groupAxis={
  'cuff/muscle':'Оцените объём мышцы и жировую инфильтрацию отдельно.',
  'cuff/measure':'Уточните положение свободного края сухожилия относительно головки.',
  'biceps/impingement':'Сопоставьте клиническую локализацию и зону контакта.'
-};
-const prompts={
- cuff:'[Сухожилие, отдел, поверхность, глубина и ширина, ретракция, состояние мышцы].',
- biceps:'[Уровень, положение сухожилия, непрерывность, удерживающий комплекс].',
- labrum:'[Сектор, якорь бицепса, прикрепление, смещение, хрящ, костный край].',
- bone:'[Локализация, размеры дефекта, отёк, состояние края гленоида].',
- joint:'[Структура, отдел, характер и размеры изменений, смежные ткани].',
- other:'[Локализация, протяжённость, сигнал, смежные структуры].',
- postop:'[Вмешательство и срок, зона фиксации, целостность, артефакты, динамика].'
 };
 const css=`
 body.shWork .shBar button,body.shWork #cuff-stage3 .shBar button{font:600 clamp(11px,3vw,14px)/1.1 system-ui;padding:2px;min-height:44px}
@@ -147,7 +139,7 @@ function install(kind){
  document.body.classList.add('shWork');
  const compactTools=()=>{
   const tools=$('.atlasTools251');if(!tools)return;
-  for(const [sel,label] of [['button:not(.atlasFavorite252)','Конструктор'],['.atlasSearchLink252','Поиск']]){
+  for(const [sel,label] of [['.atlasSearchLink252','Поиск']]){
    const item=tools.querySelector(sel);
    if(item){item.title=item.textContent;item.textContent=label}
   }
@@ -163,6 +155,7 @@ function install(kind){
   if(title&&title.parentElement===root.parentElement){
    while(title.nextElementSibling&&title.nextElementSibling!==root)aux.append(title.nextElementSibling);
    root.after(aux);
+   const entry=aux.querySelector('#formLink18');if(entry)title.after(entry);
   }
  }
  bar.id=kind==='labrum'?'caseKeys':'clinicalKeys';
@@ -255,13 +248,7 @@ export function shoulderConsole(kind,c,cases,frame,extra={}){
     panel.append(a);
    }
   }else{
-   const blank=i===2?'[Правое / левое плечо]. '+(c.group==='nerve'?'[Уровень, структура, отношение к нерву, изменённые и сохранные мышцы, ограничения].':prompts[kind]):'МР-признаки [изменения, сторона, структура, локализация]. [Ограничения и степень уверенности].';
-   panel.append(create('b',i===2?'Описание · учебный пример':'Заключение · учебный пример'),create('p',i===2?sample:ending),create('small','Сверьте с собственным исследованием. Копируется только пустой шаблон.'));
-   const status=create('p'),area=create('textarea');area.value=blank;area.readOnly=true;area.rows=3;area.setAttribute('aria-label','Пустой шаблон');status.setAttribute('role','status');
-   panel.append(area,button('Копировать шаблон',async()=>{
-    try{await navigator.clipboard.writeText(blank);status.textContent='Шаблон скопирован'}
-    catch{area.focus();area.select();status.textContent='Скопируйте выделенный текст.'}
-   }),status);
+   if(!appendCasePair(panel,c.title,sample,ending,c.id))panel.append(create('b',c.title),create('p',sign));
   }
   panel.append(button('К ориентирам и снимкам',()=>{show(0);jump(brief)}));jump(panel);
  }

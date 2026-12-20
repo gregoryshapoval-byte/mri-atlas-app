@@ -1,3 +1,4 @@
+import {appendCasePair} from './report-forms18.js';
 import {cases as atlasCases,leadingFrame as leadFrame} from './male-pelvis-navigator-data.js';
 import {diagnostic,material} from './diagnostic-pairs.js';
 import {review as foldCase, following} from './clinical-review.js';
@@ -196,17 +197,12 @@ export function pelvicCase(host,c,kind,config={}){
    body.append(nav);
   }else{
    const desc=i===2;
-   body.append(el('strong',desc?'Описание · учебный пример':'Заключение · ориентир по теме'),el('p',desc?description||sign:end&&end.length<6?c.title+' · '+end:end||c.classification||description||sign));
+   if(!appendCasePair(body,c.title,description,end&&end.length<6?c.title+' · '+end:end,c.id))
+    body.append(el('strong',c.title),el('p',sign));
    if(!desc)body.append(el('p',trap));
    if(c.panels?.some(f=>f.method==='КТ'))body.append(el('small','В подборке есть КТ. Уточните метод выбранной панели.'));
    if(kind==='fistula')body.append(el('small','Часы и классификации относятся к условному примеру.'));
-   body.append(el('small','Сверьте с исследованием. Размеры и категории примера не переносятся в шаблон.'));
-   const area=el('textarea'),status=el('p');area.rows=4;area.readOnly=true;area.setAttribute('aria-label','Пустой шаблон');area.value=desc?prompt:'[Основная находка, локализация, распространение]. [Применимая категория и обоснование]. [Динамика и ограничения].';
-   status.setAttribute('role','status');
-   body.append(area,button('Копировать шаблон',async()=>{
-    try{await navigator.clipboard.writeText(area.value);status.textContent='Шаблон скопирован'}
-    catch{area.focus();area.select();status.textContent='Скопируйте выделенный текст.'}
-   }),status)
+
   }
   if(i)body.append(button('К ориентирам и снимкам',()=>{show(0);jump()}))
  };

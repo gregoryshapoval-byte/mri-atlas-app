@@ -345,3 +345,5 @@ export function linkStructures(plates,rescan){
   anchor.after(host);mounted.set(node,host);
  }
 }
+
+if(typeof document!=='undefined')void import('./examples-entry421.js');

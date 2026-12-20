@@ -351,7 +351,7 @@ if(document.body.dataset.module==='diffuse-liver'){
  }
 }
 if(document.body.dataset.module==='diffuse-liver'){
- const expand=()=>document.querySelectorAll('details.essence260-detail:has([data-choices])').forEach(d=>d.open=true);
+ const expand=()=>document.querySelectorAll('details.essence260-detail').forEach(d=>{if(d.querySelector('[data-choices]'))d.open=true});
  const deep=()=>{
   expand();
   const id=new URLSearchParams(location.search).get('focus252');

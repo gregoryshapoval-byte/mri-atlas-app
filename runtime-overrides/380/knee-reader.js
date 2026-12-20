@@ -1,4 +1,5 @@
-import {blankForm,kneeForm,openForms} from './report-forms18.js';
+import {kneeExamples} from './knee-examples421.js';
+import {kneeForm,openForms} from './report-forms18.js';
 import {diagnostic} from './diagnostic-pairs.js';
 import {rememberCase,favoriteButton} from './personal252.js';
 import {attachmentCard} from './knee-attachments.js';
@@ -44,6 +45,8 @@ export function caseDetails(c){
  const row=findings[c.zone]?.[c.key];
  const [peer,axis]=pairs.get(c.id)||[];
  const diff=axis||(Array.isArray(row)?row[1]:row)||axes[c.zone];
+ const example=kneeExamples[c.id];
+ if(example)return {peer,diff,report:example[0],conclusion:example[1]};
  const conclusion=c.conclusion||(Array.isArray(row)?row[2]:null)||examples[c.zone]?.[c.key];
  return {peer,diff,conclusion,report:c.report||descriptions[c.id]};
 }
@@ -51,19 +54,6 @@ const node=(tag,text='')=>{const el=document.createElement(tag);el.textContent=t
 function action(text,fn){
  const b=node('button',text);b.type='button';b.onclick=fn;return b;
 }
-const templates={
- meniscus:'[Мениск, отдел, тип и протяжённость дефекта, смещение, состояние корней].',
- cruciate:'[Связка, отдел, ход и непрерывность волокон, прикрепления].',
- collateral:'[Сторона, связка, слой, уровень, непрерывность, ретракция].',
- motion:'[Структура, уровень, протяжённость, целостность волокон].',
- cartilage:'[Поверхность, размеры, глубина дефекта, субхондральная кость].',
- subchondral:'[Мыщелок или плато, сторона, линия, зона изменённого сигнала, размеры, контур пластинки].',
- spaces:'[Локализация, размеры, содержимое, сообщение с суставом].',
- inflammation:'[Выпот, синовиальная оболочка, усиление при наличии контраста].',
- nerves:'[Структура, уровень, калибр, сигнал, отношение к соседним структурам].',
- focal:'[Кость, отдел, размеры, сигнал, границы, кортикальный слой, мягкие ткани].',
- post:'[Операция, срок, состояние оперированной структуры, динамика].'
-};
 export function installReader(library){
  const byId=new Map(library.map(c=>[c.id,c]));
  const dlg=node('dialog');dlg.id='kReader';dlg.setAttribute('aria-labelledby','kTitle');
@@ -164,19 +154,11 @@ export function installReader(library){
     }
    }
    if(mode>=2){
-    const value=mode===2?c.report:c.conclusion;
     const form=kneeForm(c.id);
-    const blank=form?blankForm(form)[mode===2?'description':'conclusion']:mode===2?'[Правый / левый] коленный сустав. '+templates[c.zone]:'МР-признаки [изменения, сторона, структура, локализация, степень уверенности].';
-    const msg=node('p'),area=node('textarea');area.value=blank;area.readOnly=true;area.rows=4;
-    area.setAttribute('aria-label','Пустой шаблон');msg.setAttribute('role','status');
-    detail.append(node('h3',mode===2?'Описание':'Заключение'),
-      node('p',value?'Учебный пример. Сверьте с исследованием.':'Для этого случая есть только пустой шаблон.'),
-      node('p',value||''),node('b','Пустой шаблон'),area,
-      action('Копировать шаблон',async()=>{
-       try{await navigator.clipboard.writeText(blank);msg.textContent='Пустой шаблон скопирован'}
-       catch{area.focus();area.select();msg.textContent='Скопируйте выделенный текст.'}
-      }),msg);
-    if(form)detail.append(action('Если есть сомнения · что проверить',e=>openForms([form],e.currentTarget)));
+    detail.append(node('h3',c.title),node('small','Учебный пример по теме. Размеры и сторона условны.'),
+      node('b','Описание'),node('p',c.report||form?.description||c.sign),
+      node('b','Заключение'),node('p',c.conclusion||form?.conclusion||c.title));
+    if(form)detail.append(action('Если есть сомнения · что проверить',e=>openForms([{...form,title:c.title,description:c.report,conclusion:c.conclusion}],e.currentTarget,form.id,true)));
    }
    body.scrollTop=0;
   };

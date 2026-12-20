@@ -5,7 +5,9 @@ for(const [value,label] of stations){const o=make('option',label);o.value=value;
 for(const [value,label] of cnOptions){const o=make('option',label);o.value=value;E('cnConfidence').append(o)}
 function depth(){const r=t3Substage(E('extraDepth').value);E('extraResult').textContent=r?r+' · только при доказанном выходе за мышечную оболочку без T4-инвазии':'Укажите положительную глубину экстрамурального компонента в мм.'}
 E('extraDepth').addEventListener('input',depth);depth();
-function emvi(){const r=emviStatus(E('emviGrade').value);E('emviGradeResult').textContent=r||'Не оценено';if(r){E('emvi').value=r==='EMVI+'?'выявлена':'не выявлена';E('emvi').dispatchEvent(new Event('change'))}}
+function emvi(event){const r=emviStatus(E('emviGrade').value);E('emviGradeResult').textContent=r||'Не оценено';
+ if(!r&&event){E('emvi').value='не оценена';E('emvi').dispatchEvent(new Event('change'))}
+ if(r){E('emvi').value=r==='EMVI+'?'выявлена':'не выявлена';E('emvi').dispatchEvent(new Event('change'))}}
 E('emviGrade').addEventListener('change',emvi);emvi();
 E('emvi').addEventListener('change',()=>{const r=emviStatus(E('emviGrade').value);if(r&&((r==='EMVI+'?'выявлена':'не выявлена')!==E('emvi').value)){E('emviGrade').value='';E('emviGradeResult').textContent='Не оценено'}});
 function nodes(){const station=E('nodeStation').value;E('dentateWrap').hidden=station!=='inguinal';E('dorsalWrap').hidden=station!=='external';

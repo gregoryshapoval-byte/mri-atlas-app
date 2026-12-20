@@ -57,7 +57,7 @@ function postoperative(id,shortTitle,reading) {
   const entry = newCases.find(c=>c.id===id);
   const credit = attribution.find(c=>c.file===entry.file);
   const file = 'rectal-post-images/'+entry.file;
-  const layout=structuredClone(postoperativeLayouts[file]);
+  const layout=JSON.parse(JSON.stringify(postoperativeLayouts[file]));
   if(id==='comp-04')layout.panels[1].label='B · МРТ T1 после контраста · SAG';
   if(id==='rec-07')layout.panels.push(layout.panels.splice(2,1)[0]);
   return {

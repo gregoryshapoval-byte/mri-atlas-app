@@ -109,3 +109,9 @@ body.hasClinicalKeys .a274{margin-top:5px}
 body.hasClinicalKeys .ankTasks #hepple274{flex-basis:26%}
 body.hasClinicalKeys .ankTasks #criteria274{flex-basis:28%}
 body.hasClinicalKeys .ankTasks>.atlasCite{flex-basis:36%}
+
+/* Keep the current case action inside the header on narrow WebViews. */
+@media(max-width:420px){
+ body>header{flex-wrap:wrap;row-gap:4px}
+ body>header .atlasFavorite252[data-current-case]{font-size:13px;padding:6px;max-width:100%;white-space:normal}
+}

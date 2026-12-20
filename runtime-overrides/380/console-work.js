@@ -1,8 +1,7 @@
 import {panels,panelPicker,placePanel} from './clinical-frames.js';
 import {media} from './console-media.js';
-import {forms} from './report-forms18.js';
-import {composeReport,reportIssues} from './report251-core.js';
-import {regions} from './anatomy-regions.js';
+import {forms,displayExamples} from './report-forms18.js';
+import {examples} from './casebook421.js';
 
 function node(tag,text,cls){
  const n=document.createElement(tag);
@@ -25,14 +24,10 @@ function style(){
  .work419 .row419 button{flex:1 1 auto;min-width:44px;margin:0!important;min-height:44px;background:#1a3549;color:#edfaff;border:1px solid #486478;border-radius:9px;padding:6px;font:600 14px/1.2 system-ui}
  .work419 .row419 button[aria-pressed=true]{color:#a1ffeb!important;background:#194743!important;border-color:#51b29d!important}
  .work419 small,.work419 output{display:block;color:#b6cddd;margin:6px 0;font-size:14px}
- .work419 .viewport419{display:grid;align-items:center;background:black;height:clamp(170px,34dvh,410px);overflow:auto;overscroll-behavior:contain}
+ .work419 .viewport419{display:grid;align-items:center;background:black;height:clamp(170px,34vh,410px);height:clamp(170px,34dvh,410px);overflow:auto;overscroll-behavior:contain}
  .work419 .film419{position:relative;line-height:0;margin:auto}
  .work419 .film419 img{display:block;width:100%;height:auto;max-height:none;max-width:none;margin:0;border:0;border-radius:0}
  .work419 i{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);border:2px solid #69ffce;border-radius:50%;box-shadow:0 0 2px 1px #132338}
- .work419 textarea{display:block;resize:vertical;width:100%;font:16px/1.35 system-ui;background:#0b1521;color:#eff8ff;border:1px solid #526779;border-radius:8px;padding:8px;min-height:44px;margin:4px 0 8px}
- .work419 label{display:block;font-size:14px}
- .work419 label.review6{position:static;display:flex;align-items:center;gap:8px;white-space:normal;min-height:44px;width:100%;margin:0;padding:4px 0}
- .work419 .review6 input[type=checkbox]{position:static;flex:0 0 22px;width:22px!important;height:22px!important;min-height:22px!important;min-width:0!important;margin:0!important;padding:0!important}
  .work419 button:disabled{opacity:.5}
  .work419 [hidden]{display:none!important}
  .work419 a{color:#97e6dd;display:block;padding:10px}
@@ -145,53 +140,197 @@ function viewer(box,frames,area){
  return ()=>{if(current>=0)box.redrawFrame()};
 }
 
-function report(box,area,fields){
- const form=typeof fields==='string'?forms.find(f=>f.id===fields):null;
- const labels=form?.fields||fields;
- const region=regions.find(r=>r.id===area)?.name||'Малый таз';
- box.append(node('small','Заполняйте по своему исследованию без персональных данных. Пустые строки пропускаются. Схемы можно открыть без потери текста. При выходе из области черновик удаляется.'));
- function entry(label,n=1){
-  const l=node('label',label),v=node('textarea');v.rows=n;v.autocomplete='off';v.spellcheck=false;l.append(v);box.append(l);return v;
- }
- const inputs=labels.map(label=>entry(label));
- const conclusion=entry('Заключение',2);
- if(form?.summary)box.append(node('small','Проверить в заключении — '+form.summary));
- const preview=entry('Предпросмотр',6);preview.readOnly=true;
- const l=node('label','','review6'),review=node('input');review.type='checkbox';
- l.append(review,'Сверил описание и заключение со своим исследованием');
- const status=node('output'),tools=node('div','','row419');
- const copy=action('Копировать',async()=>{
-  const v=values();
-  if(reportIssues(v).length||preview.value!==composeReport(v))return;
-  try{await navigator.clipboard.writeText(preview.value);status.textContent='Скопировано'}
-  catch{preview.focus();preview.select();status.textContent='Текст выделен. Выберите «Копировать» в системном меню.'}
- });
- const reset=action('Очистить',()=>{
-  if(![...inputs,conclusion].some(i=>i.value)||!confirm('Очистить этот черновик?'))return;
-  for(const x of [...inputs,conclusion])x.value='';update();
- });
- tools.append(copy,reset);box.append(l,tools,status);
- function values(){
-  const description=inputs.flatMap((v,i)=>v.value.trim()?[labels[i]+' — '+v.value.trim()]:[]).join('\n');
-  return {description,region,conclusion:conclusion.value.trim(),reviewed:review.checked};
- }
- function update(changed=true){
-  if(changed)review.checked=false;
-  const v=values(),issues=reportIssues(v);
-  box.toggleAttribute('data-draft',!!(v.description||v.conclusion));
-  const tab=box.closest('.regionalWork')?.querySelector('[data-mode=report]');
-  if(tab)tab.textContent=box.hasAttribute('data-draft')?'Черновик':'Описание';
-  preview.value=v.description||v.conclusion?composeReport(v):'';
-  copy.disabled=!!issues.length;status.textContent=issues[0]||'Текст проверен';
- }
- for(const v of [...inputs,conclusion])v.oninput=()=>update();
- review.onchange=()=>update(false);
- box.invalidate=()=>update();
- box.clearDraft=()=>{for(const x of [...inputs,conclusion])x.value='';update()};
- update();
+export const reportGroups={
+ "spine/epidural21": [
+  "infection",
+  "disc"
+ ],
+ "brain/white": [
+  "wm",
+  "ms"
+ ],
+ "brain/vent": [
+  "vent",
+  "atrophy"
+ ],
+ "orbits/nerve": [
+  "optic"
+ ],
+ "orbits/mass": [
+  "orb",
+  "apex"
+ ],
+ "shoulder/instability": [
+  "labrum",
+  "slap"
+ ],
+ "shoulder/nerve": [
+  "supra"
+ ],
+ "wrist/disc": [
+  "central",
+  "fovea"
+ ],
+ "wrist/cross": [
+  "sl",
+  "scaphol"
+ ],
+ "knee/line": [
+  "sif"
+ ],
+ "knee/meniscus": [
+  "ramp",
+  "root",
+  "medmen"
+ ],
+ "knee/cartilage": [
+  "cart",
+  "cart2"
+ ],
+ "male-pelvis/pirads": [
+  "pi",
+  "pzt"
+ ],
+ "male-pelvis/pirr": [
+  "rr"
+ ],
+ "female-pelvis/myoma": [
+  "myo",
+  "myo3"
+ ],
+ "female-pelvis/cyst": [
+  "ov"
+ ],
+ "foot/cross": [
+  "foot-lat",
+  "foot-synd",
+  "foot-del"
+ ],
+ "foot/cartilage": [
+  "foot-olt"
+ ],
+ "breast/mass": [
+  "mass"
+ ],
+ "breast/nme": [
+  "nme"
+ ],
+ "temporal-bone/Очаг в ВСП": [
+  "vest"
+ ],
+ "spine/Стеноз": [
+  "sten"
+ ],
+ "spine/Отёк позвонка": [
+  "modic",
+  "infection"
+ ],
+ "face-neck/Масса шеи": [
+  "gland"
+ ],
+ "face-neck/Узел на шее": [
+  "neck"
+ ],
+ "elbow/nerve": [
+  "ulnar",
+  "pin"
+ ],
+ "elbow/front": [
+  "biceps",
+  "epic"
+ ],
+ "hip/hip-0": [
+  "on",
+  "neckfx",
+  "collapse"
+ ],
+ "hip/hip-6": [
+  "sci",
+  "obt"
+ ],
+ "abdomen/Очаг в почке": [
+  "renal",
+  "rcc"
+ ],
+ "abdomen/Очаг печени": [
+  "liver",
+  "fnh"
+ ],
+ "abdomen/Протоки": [
+  "pancr",
+  "stone"
+ ],
+ "abdomen/За брюшиной": [
+  "retro"
+ ],
+ "bones/": [
+  "on",
+  "sacrum",
+  "bone",
+  "red"
+ ],
+ "upper-limb/Нерв": [
+  "pin",
+  "ulnar",
+  "median"
+ ],
+ "upper-limb/Мягкие ткани": [
+  "lip",
+  "alt"
+ ],
+ "lower-limb/Нерв": [
+  "obt",
+  "peroneal",
+  "tars"
+ ],
+ "lower-limb/Мягкие ткани": [
+  "alt",
+  "lip"
+ ],
+ "pelvis/Ход в перианальной клетчатке": [
+  "fist",
+  "absf"
+ ],
+ "pelvis/Ткань за мышечным слоем прямой кишки": [
+  "rectfull",
+  "rect"
+ ],
+ "brain/ring21": [
+  "abs",
+  "gbm"
+ ],
+ "spine/veins21": [
+  "sdavf"
+ ],
+ "wrist/lunate21": [
+  "lunate",
+  "imp"
+ ],
+ "female-pelvis/param21": [
+  "cc"
+ ],
+ "face-neck/primary21": [
+  "pharynx",
+  "tongue"
+ ],
+ "lower-limb/trauma21": [
+  "mov",
+  "ham"
+ ]
+};
+const byId=new Map([...forms,...examples].map(f=>[f.id,f]));
+function report(box,key,tab){
+ const rows=reportGroups[key].map(id=>byId.get(id));
+ const preferred={'РС':'ms','Расширены':'atrophy','Диск и рубец':'disc','ЗМН':'pin','Отрыв':'ham',
+  'Приводящие':'obt','ПКР':'rcc','Перелом':'neckfx','Запирательный':'obt','Инфекция':'infection',
+  'Язык':'tongue','Глиобластома':'gbm','Импакция':'imp','Полость':'absf','АЛО':'alt','Липома':'lip'};
+ const current=key==='bones/'&&tab==='Перелом'?'sacrum':preferred[tab];
+ const initial=new URLSearchParams(location.search).get('topic')==='tongue'?'tongue':current;
+ displayExamples(box,rows,initial);
 }
 export function mountWork(host,area,group,mode){
- const data=media[area+'/'+(group.key||(area==='pelvis'?group.title:''))];
+ const key=area+'/'+(group.key||(area==='bones'?'':group.title)||'');
+ const data=media[key];
  if(!data)return;
  style();
  const box=node('div','','work419'),photos=node('div'),form=node('div');
@@ -201,8 +340,12 @@ export function mountWork(host,area,group,mode){
   photos.hidden=next!=='photos';form.hidden=!photos.hidden;
   if(!photos.hidden){
    if(!redraw)redraw=viewer(photos,data.frames,area);else redraw();
-  }else if(!form.childNodes.length)report(form,area,data.fields);
-  else form.invalidate();
+  }else{
+   const tab=data.frames[Number(photos.dataset.frame)]?.tab;
+   if(!form.childNodes.length||tab!==form.selectedFrame){
+    report(form,key,tab);form.selectedFrame=tab;
+   }
+  }
  }
  select(mode);return select;
 }

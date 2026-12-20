@@ -1,6 +1,6 @@
 import {revealReview} from './clinical-review.js';
 import {essence} from './essence260-data.js';
-import {openReport251} from './report251.js';
+import {pageExamples,showPageExample} from './report-forms18.js';
 
 const byId=id=>document.getElementById(id);
 const make=(tag,label)=>{const e=document.createElement(tag);if(label)e.textContent=label;return e};
@@ -63,29 +63,11 @@ function goTo(node,bar,focusFrame=false){
    node.scrollIntoView({block:'start',behavior:'instant'});
  }));
 }
-function addDraft(draft,data,title){
- const shell=make('div'),status=make('div'),fallback=make('textarea');
- status.setAttribute('role','status');fallback.readOnly=true;fallback.hidden=true;
- fallback.setAttribute('aria-label','Текст для ручного копирования');
- let description='[Область, сторона и локализация]. [Основные МР-признаки и размеры по показаниям]. [Сопутствующие изменения]. [Ограничения исследования].';
- let conclusion='МР-картина [изменения, локализация]. [Дифференциальный ряд и степень уверенности по показаниям].';
- // Existing copy and report-constructor actions use the same topic-specific blank.
- draft.useForm18=fields=>{description=fields.description;conclusion=fields.conclusion};
- const copy=async value=>{
-   fallback.hidden=true;
-   try{await navigator.clipboard.writeText(value);status.textContent='Шаблон скопирован'}
-   catch{fallback.value=value;fallback.hidden=false;fallback.focus();fallback.select();status.textContent='Скопируйте выделенный текст вручную.'}
- };
- shell.append(make('b','Что включить в заключение'),make('p',data.report),make('b','Пустые шаблоны'),make('p','Заполните по исследованию. Удалите неприменимые поля.'),
- control('Описание',()=>copy(description)),control('Заключение',()=>copy(conclusion)));
- if(document.body.hasAttribute('data-report-tools'))shell.append(control('В конструктор',e=>openReport251(description+'\nЗаключение: '+conclusion,title,e.currentTarget)));
- draft.append(shell,status,fallback);
-}
 // Named destinations only. Never expose an answer from a quiz or clone a report.
 const taskTargets={
- 'prostate-recurrence':[['PI-RR','assessment'],['Критерии','criteria'],['Шаблон','report']],
+ 'prostate-recurrence':[['PI-RR','assessment'],['Критерии','criteria'],['Разбор','report']],
  'prostate-cancer':[['Плотность ПСА','primaryVolume'],['PI-RADS','assessment'],['Стадирование','primaryStaging'],['Примеры','reportCards']],
- 'rectal-cancer':[['Глубина','localStage'],['Узлы','nodeTool'],['EMVI','emviTool'],['Шаблон','report']],
+ 'rectal-cancer':[['Глубина','localStage'],['Узлы','nodeTool'],['EMVI','emviTool'],['Разбор','report']],
  'cervical-cancer':[['Размеры','cc9-map'],['FIGO','ccGuide'],['Черновик','cc9-draft']],
  'endometrial-cancer':[['Инвазия','ec8-assessment'],['FIGO','ec-stages'],['Примеры','ec-reports']],
  'orads-mri':[['Оценка','score'],['Критерии','ov-guide'],['Шаблон','report280']],
@@ -172,15 +154,13 @@ export function installClinicalKeys(){
  bar.setAttribute('aria-label','У консоли');brief.setAttribute('aria-label','Ориентиры раздела');
  summary.append(field('Признак',data.key),field('Отличие',data.mimic),field('Ловушка',data.nonspecific));
  brief.append(summary,field('Проверить',data.look),field('Дополнительно',data.support),field('Для протокола',data.report));
- addDraft(draft,data,title.innerText);
+
  const style=make('style',css);document.head.append(style);
  document.body.classList.add('hasClinicalKeys');
  const tools=main.querySelector('.atlasTools251');
  if(tools){
   const search=tools.querySelector('.atlasSearchLink252');
   if(search){search.title=search.textContent;search.textContent='Поиск'}
-  const build=tools.querySelector('button:not(.atlasFavorite252)');
-  if(build){build.title=build.textContent;build.textContent='Конструктор'}
  }
  const old=document.querySelector('.essence260');
  if(old&&!old.closest('details,[hidden],[role=tabpanel]')){
@@ -216,10 +196,10 @@ export function installClinicalKeys(){
    jump('Отличия',()=>byId('ligReview')||details||brief);
    jump('Описание',()=>byId('notes274'));
    jump('Заключение',()=>byId('ankleConclusion')||byId('notes274'));
-   bar.append(control('Шаблон',()=>{
+   bar.append(control('Пример',()=>{
      const current=byId('report274');
      if(current)current.click();
-     else{draft.hidden=false;goTo(draft,bar)}
+     else showPageExample(page,bar.lastChild)
    }));
    bar.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';
    return;
@@ -227,12 +207,9 @@ export function installClinicalKeys(){
  const firstPanel=target(tabs[0])||get(['topics271','features','patterns','primary','criteria']);
  if(viewer||firstPanel)jump(viewer?'Снимки':'Разбор',()=>viewer||firstPanel);
  jump('Отличия',()=>details||brief);
- const nativeReport=()=>main.querySelector('.n306-report,.u9report,#realCase .report,.report269');
- if(protocol||nativeReport())jump('Описание',()=>nativeReport()||protocol||draft);
- else if(reviewed19.has(page))jump('Описание',()=>draft);
- else jump('Шаблон',()=>draft);
- if(reviewed19.has(page))jump('Заключение',()=>draft);
- else if(protocol||nativeReport())jump('Вывод',()=>draft);
+ if(pageExamples(page).length){
+  bar.append(control('Пример',e=>showPageExample(page,e.currentTarget)));
+ }else if(protocol)jump('Описание',()=>protocol);
  bar.style.gridTemplateColumns='repeat('+bar.childElementCount+',minmax(0,1fr))';
 }
 // Specialised viewers keep their own case-dependent guidance. Resolve the
@@ -255,6 +232,7 @@ function nativeKeys(page,main,title){
  bar.setAttribute('aria-label','У консоли');
  document.head.append(make('style',css));
  for(const [name,path] of Object.entries(links)){
+  if(name==='Описание'&&pageExamples(page).length){bar.append(control('Пример',e=>showPageExample(page,e.currentTarget)));continue}
   const button=control(name,()=>{
    const dest=path.split('|').map(s=>main.querySelector(s)).find(n=>n&&(!n.closest('[hidden]')||n.matches('[role=tabpanel]')));
    if(!dest)return;

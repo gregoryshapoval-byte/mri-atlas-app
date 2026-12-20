@@ -10,7 +10,7 @@ const fields=[
 if(root){
  const controls={};for(const [id,title,options] of fields){const l=document.createElement('label'),s=document.createElement('select');l.textContent=title;for(const [value,name] of options){const o=document.createElement('option');o.value=value;o.textContent=name;s.append(o)}l.append(s);root.append(l);controls[id]=s;s.onchange=render;}
  const out=document.createElement('p');out.setAttribute('aria-live','polite');root.append(out);
- function render(){const r=classifyFistula(Object.fromEntries(Object.entries(controls).map(([k,s])=>[k,s.value])));out.textContent='Parks: '+r.parks+' · St James: '+r.james+' · Garg: '+r.garg;}render();
+ function render(){const r=classifyFistula(Object.fromEntries(Object.entries(controls).map(([k,s])=>[k,s.value])));out.textContent='Parks: '+r.parks+' · St James: '+r.james+' · Garg: '+r.garg+(r.reason?' · '+r.reason:'');}render();
 }
 const follow=document.getElementById('stage8Followup');
 if(follow){

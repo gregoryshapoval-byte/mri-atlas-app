@@ -19,3 +19,5 @@ if(entry){
 }
 
 if(document.getElementById('pitfall'))void import('./wrist-console.js').then(m=>m.installAtlas());
+
+if(typeof document!=='undefined')void import('./examples-entry421.js');

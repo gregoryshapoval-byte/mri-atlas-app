@@ -1,8 +1,6 @@
 // Practical individual descriptors, not a patient-level automated cancer diagnosis.
 import {measurement} from './rectal-cancer-data.js';
-export function t3Substage(raw){
- const n=measurement(raw,{positive:true});return n===null?null:n<1?'T3a':n<=5?'T3b':n<=15?'T3c':'T3d';
-}
+export {t3Substage} from './rectal-cancer-data.js';
 export const emviGrades=[
  ['0','Вне мышечного слоя нет признаков опухолевого распространения у вен.'],
  ['1','Небольшие тяжи / узелки вне стенки, без непосредственного отношения к венам.'],

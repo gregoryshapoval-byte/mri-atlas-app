@@ -277,3 +277,5 @@ export function installPanels(root){
  }).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
  root.querySelectorAll('img').forEach(mount);
 }
+
+if(typeof document!=='undefined')void import('./examples-entry421.js');

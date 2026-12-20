@@ -27,7 +27,19 @@ export function mrfAssessment(raw,source){
  if(!mrfSources.includes(source))return {status:'не оценена',reason:'Укажите допустимый источник расстояния до MRF.'};
  const status=mrfStatus(raw);return {status,reason:status==='не оценена'?'Укажите корректное расстояние.':status};
 }
+export function t3Substage(raw){
+ const n=measurement(raw,{positive:true});return n===null?null:n<1?'T3a':n<=5?'T3b':n<=15?'T3c':'T3d';
+}
+export function stagingConflict({ct,depth}){
+ const measured=t3Substage(depth);
+ if(!measured)return '';
+ if(ct==='cT1–2'||ct==='cT2')return 'Для выбранной cT указана экстрамуральная инвазия. Проверьте стадию и глубину.';
+ if(/^cT3[a-d]$/.test(ct)&&ct!=='c'+measured)
+  return 'Выбрана '+ct+', но указанная глубина соответствует диапазону '+measured+'. Сверьте стадию и измерение.';
+ return '';
+}
 export function report(v){
+ if(stagingConflict(v))return null;
  const format=(raw,positive=false)=>{const n=measurement(raw,{positive});return n===null?'___':String(n).replace('.',',')};
  const validSource=mrfSources.includes(v.source),distance=validSource?measurement(v.mrf):null,{status}=mrfAssessment(v.mrf,v.source);
  const sourceText=validSource?v.source:v.source==='Гладкий лимфоузел'?'___ (гладкий лимфоузел не определяет MRF+)':'___';

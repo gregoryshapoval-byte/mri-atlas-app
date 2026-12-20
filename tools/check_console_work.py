@@ -66,18 +66,21 @@ with sync_playwright() as pw:
            total++;
           }
           report.click();
-          const fields=wrap.querySelectorAll('textarea'),copy=wrap.querySelector('.work419 > div:last-child .row419 button');
-          if(fields.length<5||[...fields].some(f=>f.value)||!copy.disabled)throw Error('Unsafe default');
-          const set=(el,text)=>{el.value=text;el.dispatchEvent(new Event('input'))};
-          set(fields[0],'TEST-1');set(fields[fields.length-2],'TEST-2');
-          if(!copy.disabled)throw Error('Missing review');
-          wrap.querySelector('input').click();copy.click();
-          if(!window.copied?.includes('TEST-1')||!window.copied.includes('TEST-2')||window.copied.split('\n').length!==7)throw Error(window.copied);
-          window.copied=null;
-          set(fields[0],'CHANGED');
-          if(!copy.disabled)throw Error('Review not reset');
+          const panel=wrap.querySelector('.work419 > div:last-child');
+          if(panel.querySelector('input,textarea,[contenteditable]'))throw Error('Expected read-only example');
+          const select=panel.querySelector('select');
+          for(const option of select?.options||[null]){
+           if(option){select.value=option.value;select.dispatchEvent(new Event('change'))}
+           const pair=panel.querySelector('.casePair421');
+           if(!pair?.offsetHeight||option&&option.value!==pair.dataset.example)throw Error('Selection');
+           for(const key of ['description','conclusion']){
+            const p=pair.querySelector('[data-section='+key+'] p');
+            if(!p?.offsetHeight||!p.innerText.trim()||p.innerText.includes('___'))throw Error('Incomplete example');
+           }
+          }
+          const id=panel.querySelector('.casePair421').dataset.example;
           photo.click();report.click();
-          if(fields[0].value!=='CHANGED')throw Error('Lost draft');
+          if(panel.querySelector('.casePair421').dataset.example!==id)throw Error('Lost selection');
           const d=wrap.closest('dialog');
           if(d.scrollWidth>d.clientWidth+1)throw Error('Overflow');
           report.click();

@@ -1100,7 +1100,7 @@ export const forms = [
     ],
     "summary": "Отдел, mrT и глубина, статус MRF и расстояние, EMVI, mrN и латеральные узлы",
     "description": "В средней трети прямой кишки опухолевая ткань распространяется за наружный контур мышечной оболочки на 4 мм. До мезоректальной фасции от опухоли 6 мм.",
-    "conclusion": "Местная распространённость опухоли прямой кишки соответствует mrT3b. В приведённом фрагменте описана только категория T.",
+    "conclusion": "Местная распространённость опухоли прямой кишки соответствует mrT3b.",
     "doubt": "Тонкие тяжи в мезоректальной клетчатке могут соответствовать десмоплазии. Уверенных признаков узлового выхода не выявлено.",
     "limit": "Приведите измеренное расстояние и его источник. Не подменяйте оценку MRF заключением о гистологическом крае резекции."
   },
@@ -1437,38 +1437,54 @@ dialog.f18::backdrop{background:#010710ca}
 .f18 [role=status]{color:#a6e5de;font:14px system-ui}
 .f18 small{display:block;color:#c3d6e0;line-height:1.4;margin:8px 0}
 `;
-export function openForms(rows,opener,initial,criteria=false){
- if(!rows.length)return;
- const dlg=element('dialog'),top=element('div'),body=element('div'),select=element('select'),content=element('div');
- dlg.className='f18';dlg.setAttribute('aria-label','Описание и заключение');
- top.className='fTop';body.className='fBody';
- top.append(element('b','Описание и заключение'),button('Закрыть',()=>dlg.close()));
- const edits=new Map();
- select.setAttribute('aria-label','Выберите тему шаблона');
- if(rows.length>1){
-  select.append(new Option('Выберите находку',''));
-  for(const f of rows)select.append(new Option(f.title,f.id));
-  body.append(select);
+// A legacy worksheet may have blanks or only a heading. Never present it as a completed case.
+export function appendCasePair(host,title,description,conclusion,key){
+ const target=element('div');
+ const page=location.pathname.split('/').pop().replace(/\.html$/,'');
+ const list=pageExamples(page);
+ const usable=text=>typeof text==='string'&&text.trim().length>8&&!/_{2,}|\[|\]|…|\.{3}|выберите|укажите/i.test(text);
+ if(usable(description)&&usable(conclusion)){
+  target.append(element('small','Учебный пример по теме'));
+  const box=element('div');
+  showPair(box,{id:key||page,title,description,conclusion});target.append(box);
+ }else if(list.length){
+  target.append(element('b','Другие примеры раздела'));
+  const box=element('div');
+  displayExamples(box,list,key);target.append(box);
+ }else return false;
+ host.append(target);
+ return true;
+}
+export function showPair(host,f){
+ host.replaceChildren();
+ const pair=element('div');
+ pair.className='casePair421';pair.dataset.example=f.id;
+ pair.style.cssText='display:block;text-align:left;overflow-wrap:anywhere;white-space:normal;font:16px/1.45 system-ui;color:#edf4f8';
+ const title=element('b',f.title);
+ title.style.cssText='color:#f3f8fa;font-size:17px';
+ pair.append(title);
+ for(const [label,key] of [['Описание','description'],['Заключение','conclusion']]){
+  const block=element('div'),heading=element('b',label),text=element('p',f[key]);
+  block.dataset.section=key;
+  block.style.cssText='display:block;margin:10px 0;padding:10px;border-radius:10px;background:'+(key==='conclusion'?'#153835':'#172e3e');
+  heading.style.color='#9ce5d6';text.style.cssText='font:inherit;color:inherit;margin:4px 0 0';
+  block.append(heading,text);pair.append(block);
  }
- body.append(content);
+ host.append(pair);
+}
+export function displayExamples(host,rows,initial,criteria=false){
+ const select=element('select'),content=element('div');
+ select.setAttribute('aria-label','Выберите клинический пример');
+ select.style.cssText='box-sizing:border-box;display:block;width:100%;max-width:100%;min-width:0;min-height:44px;background:#172e3e;color:#a6e8df;border:1px solid #49717e;border-radius:9px;font:15px system-ui;padding:6px';
  function render(f){
-  content.replaceChildren();dlg.scrollTop=0;
-  if(!f){
-   for(const form of rows)content.append(button(form.title,()=>{select.value=form.id;render(form)}));
-   return;
-  }
-  const fields=edits.get(f.id)||blankForm(f);
-  edits.set(f.id,fields);
-  const note=element('small',f.notice||'Учебный пример. Размеры и сторона условны. Сверьте с исследованием.');
-  const sample=element('div');
-  sample.append(note,element('b','Пример описания'),element('p',f.description),element('b','Заключение'),element('p',f.conclusion),
-   element('b','Если данных недостаточно'),element('p',f.doubt));
-  const caution=element('p',f.limit);caution.className='caution';
+  showPair(content,f);
   const review=element('details');
-  review.append(element('summary','Что проверить · ограничения на 1,5 Т'),element('b','Проверить для протокола'),
-   element('p',f.fields.join(' · ')),element('b','Ограничения интерпретации'),caution);
-  if(f.method)review.querySelector('summary').after(element('p',f.method));
-  if(f.refs.length)review.append(button('Источники и редакции',async e=>{
+  review.append(element('summary','Что проверить'));
+  if(f.doubt)review.append(element('b','Если данных недостаточно'),element('p',f.doubt));
+  if(f.fields?.length)review.append(element('p',f.fields.join(' · ')));
+  if(f.limit)review.append(element('p',f.limit));
+  if(f.method)review.append(element('p',f.method));
+  if(f.refs?.length)review.append(button('Источники и редакции',async e=>{
    const anchor=e.currentTarget;
    const {showReference}=await import('./atlas-references.js');
    if(anchor.isConnected)showReference(f.refs,anchor);
@@ -1476,105 +1492,68 @@ export function openForms(rows,opener,initial,criteria=false){
   if(sources[f.id]){
    const link=element('a','Публикация по теме ↗');link.href=sources[f.id];review.append(link);
   }
-  const editor=element('details'),status=element('div'),actions=element('div');
-  status.setAttribute('role','status');actions.className='fCopy';
-  editor.append(element('summary','Редактировать шаблон'),element('small','Правки сохраняются только до закрытия окна. Учебный пример в шаблон не переносится.'));
-  const inputs={};
-  for(const [key,title] of [['description','Описание'],['conclusion','Заключение']]){
-   const field=element('textarea');field.rows=key==='description'?7:3;field.value=fields[key];
-   field.setAttribute('aria-label',title);field.autocomplete='off';field.spellcheck=false;
-   field.oninput=()=>{fields[key]=field.value;status.textContent=''};
-   inputs[key]=field;editor.append(element('b',title),field);
-  }
-  // Only a physician-entered addition may supplement the blank conclusion.
-  const extra=element('textarea'),toggle=element('input'),label=element('label');
-  toggle.type='checkbox';toggle.checked=!!fields.includeExtra;
-  label.style.cssText='display:flex;align-items:center;gap:8px;min-height:44px';
-  label.append(toggle,'Добавить сопутствующие изменения в заключение');
-  extra.rows=2;extra.autocomplete='off';extra.value=fields.extra||'';
-  extra.placeholder='Только подтверждённые изменения';
-  extra.setAttribute('aria-label','Сопутствующие изменения');
-
-  toggle.onchange=()=>{
-   fields.includeExtra=toggle.checked;
-   if(toggle.checked)editor.append(extra);else extra.remove();status.textContent='';
-   if(toggle.checked)extra.focus();
-  };
-  extra.oninput=()=>{fields.extra=extra.value;status.textContent=''};
-  editor.append(label);if(toggle.checked)editor.append(extra);
-  const editLinks=element('div');editLinks.className='edit19';
-  for(const [key,name] of [['description','Описание'],['conclusion','Заключение']]){
-   editLinks.append(button(name,()=>{
-    editor.open=true;
-    inputs[key].focus({preventScroll:true});inputs[key].scrollIntoView({block:'center'});
-   }));
-  }
-  async function copy(key){
-   let value=inputs[key].value.trim();
-   if(key==='conclusion'&&toggle.checked){
-    if(!extra.value.trim()){editor.open=true;extra.focus();status.textContent='Заполните сопутствующие изменения или снимите отметку';return}
-    if(value)value+='\n'+extra.value.trim();
-   }
-   if(!value){status.textContent='Поле пустое';editor.open=true;inputs[key].focus();return}
-   try{await navigator.clipboard.writeText(value);status.textContent='Скопировано'+(/…|\[/.test(value)?' · остались незаполненные поля':'')}
-   catch{
-    editor.open=true;
-    let field=inputs[key];
-    if(key==='conclusion'&&toggle.checked){
-     field=element('textarea');field.readOnly=true;field.value=value;field.setAttribute('aria-label','Текст для копирования');
-     status.replaceChildren('Скопируйте выделенный текст вручную.',field);
-    }else status.textContent='Скопируйте выделенный текст вручную.';
-    field.focus();field.select();
-   }
-  }
-  actions.append(button('Описание',()=>copy('description')),button('Заключение',()=>copy('conclusion')));
-  review.open=criteria;
-  content.append(element('b',f.title),element('small','Редактировать пустой шаблон'),editLinks,...(criteria?[review,sample]:[sample,review]),element('b','Копировать шаблон'),actions,status,editor);
+  if(review.childElementCount>1){review.open=criteria;criteria?content.prepend(review):content.append(review)}
+  host.closest('dialog')?.scrollTo(0,0);
  }
- select.onchange=()=>render(rows.find(f=>f.id===select.value));
- const first=rows.length===1?rows[0]:rows.find(f=>f.id===initial);
- select.value=first?.id||'';
+ const first=rows.find(f=>f.id===initial)||rows[0];
+ host.replaceChildren();
+ if(rows.length>1){
+  for(const f of rows)select.append(new Option(f.title,f.id));
+  select.value=first.id;
+  select.onchange=()=>render(rows[select.selectedIndex]);
+  host.append(select);
+ }
+ host.append(element('small','Учебный пример по теме. Размеры и сторона условны.'),content);
+ render(first);
+}
+export function openForms(rows,opener,initial,criteria=false){
+ if(!rows.length)return;
+ const dlg=element('dialog'),top=element('div'),body=element('div');
+ dlg.className='f18';dlg.setAttribute('aria-label','Описание и заключение');
+ top.className='fTop';body.className='fBody';
+ top.append(element('b','Описание и заключение'),button('Закрыть',()=>dlg.close()));
  dlg.append(element('style',css),top,body);
- dlg.onclose=()=>{edits.clear();dlg.remove();if(opener?.isConnected)opener.focus({preventScroll:true})};
- document.body.append(dlg);render(first);dlg.showModal();
+ displayExamples(body,rows,initial,criteria);
+ dlg.onclose=()=>{dlg.remove();if(opener?.isConnected)opener.focus({preventScroll:true})};
+ document.body.append(dlg);dlg.showModal();
+}
+import {examples} from './casebook421.js';
+const contextual={
+ 'cartilage-legacy':['cart'],'cuff-supraspinatus':['cuff','partial'],'wrist-instability':['sl'],
+ 'breast-birads':['mass','nme'],'bladder-urethra':['vi'],'orbits-optic':['optic','ted'],
+ 'orbit-navigator':['optic','ted'],'male-pelvis-navigator':['pi','rr','vi','fist'],
+ 'female-pelvis-navigator':['cc','ec','ov','endo'],'female-pelvis-clinical':['cc','ec','ov','endo'],
+ 'knee':['ramp','root'],'brain-oncology247':['glioma'],'shoulder-navigator':['partial','slap','labrum']
+};
+export function pageExamples(page){
+ const list=examples.filter(f=>f.pages.includes(page));
+ const known=forms.filter(f=>f.pages.includes(page)||contextual[page]?.includes(f.id));
+ return page==='rectal-cancer'||page==='cuff-supraspinatus'?[...list,...known]:[...known,...list];
+}
+export function showPageExample(page,entry){
+ const rows=pageExamples(page),q=new URLSearchParams(location.search);
+ const knee=page==='knee-navigator'?kneeForm(location.hash.slice(6)):null;
+ const key=page==='wrist-clinical'?({central:'central',fovea:'fovea','sl-tear':'sl'})[location.hash.slice(1)]:
+  page==='cuff'?({full:'cuff',articular:'partial',bursal:'rc'})[q.get('cuffCase')]:
+  page==='shoulder-labrum'?({'slap-curve':'slap','bankart-conventional':'labrum'})[q.get('labrum267')]:
+  page==='osteonecrosis'&&/^#case275-.*(?:iii|iv)/i.test(location.hash)?'collapse':
+  page==='knee-navigator'&&location.hash==='#case=cruciate-acl-complete'?'aclall':
+  page==='endometriosis'&&['nerve-5','nerve-sciatic'].includes(q.get('endocase'))?'sci':
+  page==='breast-mri'&&q.get('guide419')==='texture419'?'nme':
+  page==='spine-guide'?({abscess:'infection',disc:'disc'})[q.get('post21')]:
+  page==='brain-oncology247'&&q.get('openDwi21')?'abs':knee?.id;
+ openForms(rows,entry,key);
 }
 export const forRegion=area=>forms.filter(f=>f.area===area||f.area==='pelvis'&&['male-pelvis','female-pelvis'].includes(area));
 export function installForms(page){
- const rows=forms.filter(f=>f.pages.includes(page));
- if(!rows.length||document.getElementById('formLink18'))return;
- const main=document.querySelector('main');
- if(!main)return;
- if(rows.length===1)document.getElementById('clinicalDraft')?.useForm18?.(blankForm(rows[0]));
- const entry=button('Шаблоны по находке',()=>{
-  const q=new URLSearchParams(location.search);
-  const knee=page==='knee-navigator'?kneeForm(location.hash.slice(6)):null;
-  const key=page==='wrist-clinical'?({central:'central',fovea:'fovea','sl-tear':'sl'})[location.hash.slice(1)]:
-   page==='cuff'?({full:'cuff',articular:'partial',bursal:'partial'})[q.get('cuffCase')]:
-   page==='shoulder-labrum'?({ 'slap-curve':'slap','bankart-conventional':'labrum'})[q.get('labrum267')]:
-   knee?.id;
-  openForms(knee?rows.map(f=>f.id===key?knee:f):rows,entry,key);
-  const legacy=entry.legacyTemplates;
-  if(legacy){
-   const dlg=document.querySelector('dialog.f18[open]');
-   dlg.querySelector('.fBody').append(button('Все шаблоны раздела',()=>{
-    dlg.addEventListener('close',()=>legacy.click(),{once:true});
-    dlg.close();
-   }));
-  }
- });
+ if(['hip-soft','hip-findings'].includes(page)||!pageExamples(page).length||document.getElementById('formLink18'))return;
+ const main=document.querySelector('main')||document.body;
+ const entry=button('Описание и заключение',()=>showPageExample(page,entry));
  entry.id='formLink18';entry.setAttribute('aria-haspopup','dialog');
  entry.style.cssText='display:block;cursor:pointer;grid-column:1/-1;min-height:44px;max-width:100%;padding:6px 10px;white-space:normal;color:#a5e8dc;background:#17323f;border:1px solid #39616c;border-radius:10px;font:600 14px system-ui;margin:4px 0';
  entry.joinTasks=nav=>{
-  const legacy=[...nav.children].find(b=>b!==entry&&/^Шаблоны?$/.test(b.textContent));
-  if(legacy){entry.legacyTemplates=legacy;legacy.remove()}
-  entry.textContent=legacy?'Шаблоны':'Шаблон';
-  if(page==='prostate-cancer'){
-   for(const [b,name] of [...nav.children].map((b,i)=>[b,['PSAD','PI-RADS','Стадия','Примеры'][i]])){
-    if(!name||b===entry)continue;
-    b.setAttribute('aria-label',b.textContent);b.title=b.textContent;b.textContent=name;
-   }
-  }
-  entry.setAttribute('aria-label','Шаблоны по находке');
+  entry.textContent='Пример';
+  entry.setAttribute('aria-label','Пример описания и заключения');
   entry.style.cssText='cursor:pointer;min-height:44px';
   nav.append(entry);
   if(nav.childElementCount===5){
@@ -1584,7 +1563,7 @@ export function installForms(page){
  };
  const nav=main.querySelector('#atlasTasks');
  if(nav){entry.joinTasks(nav);return}
- const anchor=main.querySelector('#topic')?.closest('label')||main.querySelector('h1');
- if(anchor&&!anchor.closest('details,[hidden],template,dialog'))anchor.after(entry);
+ const anchor=main.querySelector('h1');
+ if(anchor&&anchor.offsetWidth&&!anchor.closest('details,[hidden],template,dialog'))anchor.after(entry);
  else main.prepend(entry);
 }

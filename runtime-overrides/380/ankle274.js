@@ -1,5 +1,5 @@
 import {galleryZoom} from './frame-zoom421.js';
-import {ankleForm,blankForm,openForms} from './report-forms18.js';
+import {ankleForm,openForms} from './report-forms18.js';
 import './atlas-references.js';
 import {deltoidModel} from './deltoid3d.js';
 import {syncCase} from './personal252.js';
@@ -431,25 +431,11 @@ function init() {
       schemeSection.append(box);
       card.append(schemeSection);
     }
-    let selectedConclusion=conclusion;
     if (conclusion) {
       const heading=el('h3',learning?'Учебный вариант заключения':teaching?'Учебное заключение IIB':photo?'Вариант заключения':'Учебный вариант заключения');
       heading.id='ankleConclusion';
       const line=el('p',conclusion);
       description.append(heading,line);
-      if(id==='deltoid-deep-partial'&&conclusion.includes('. Реактивный отёк')){
-        const split=conclusion.indexOf('. ')+1;
-        const label=el('label'),check=el('input');
-        check.type='checkbox';check.checked=false;
-        label.style.cssText='display:flex;align-items:center;gap:8px;min-height:44px';
-        label.append(check,'Включить в копию · '+conclusion.slice(split).trim());
-        check.onchange=()=>{
-          line.textContent=selectedConclusion=check.checked?conclusion:conclusion.slice(0,split);
-          const copy=description.querySelector('[data-conclusion19]');
-          if(copy)copy.textContent='Копировать заключение';
-        };
-        check.onchange();description.append(label);
-      }
     }
     card.append(description);
 
@@ -471,31 +457,7 @@ function init() {
     }
     if(photo)shots.querySelector('figure').after(nav);
     else schemeSection.after(nav);
-    const copyText=(caption,text)=>{
-      const button=el('button',caption);
-      button.onclick=async()=>{
-        if(caption==='Копировать заключение')text=selectedConclusion;
-        const value=caption==='Пустой шаблон'?text:(learning?'Учебный пример':teaching?'Учебный пример IIB':photo?'МР-пример':'Учебная схема')+' · '+title+'\n'+text;
-        try{await navigator.clipboard.writeText(value);button.textContent='Скопировано'}
-        catch{
-          const field=el('textarea');field.readOnly=true;field.value=value;
-          field.setAttribute('aria-label',caption);button.replaceWith(field);field.select();
-        }
-      };
-      return button;
-    };
-    const actions=el('div',null,'a274-copy');
-    actions.append(copyText(photo||cue?.[4]?'Копировать описание':'Копировать ориентиры',description.querySelector('p').textContent));
-    if(conclusion){
-      const copy=copyText('Копировать заключение',conclusion);
-      copy.dataset.conclusion19='';actions.append(copy);
-    }
     const form=ankleForm(page,id);
-    if(form){
-      const blank=blankForm(form);
-      actions.append(copyText('Пустой шаблон',blank.description.replaceAll('[…]','___')+'\nЗаключение. '+blank.conclusion));
-    }
-    description.append(actions);
     if(form){
       const tools=el('div',null,'ankTasks');
       tools.dataset.reference=form.refs.join(' ');
