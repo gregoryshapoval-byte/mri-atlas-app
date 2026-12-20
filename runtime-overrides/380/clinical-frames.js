@@ -1,3 +1,4 @@
+import {frameZoom} from './frame-zoom421.js';
 // Source dimensions, individual [x,y,width,height] in source pixels and optional captions.
 const layouts={
  "abd79/27.png":[685,280,[[0,0,342,280],[342,0,343,280]],["КТ · COR · тромб в верхней брыжеечной артерии","КТ · AX · проследите просвет артерии по стрелке"]],
@@ -169,7 +170,9 @@ export function panels(file){
  const entry=layouts[file];
  if(!entry)return [];
  const [width,height,boxes,notes]=entry;
- return boxes.map(([x,y,w,h],i)=>({width,height,x,y,w,h,note:notes?.[i]||''}));
+ // Local fractions of each panel, centred on the printed circle or arrow.
+ const points=file.endsWith('endo-stage5/nerve5.jpg')?[[.21,.55],[.17,.67],[.29,.59]]:null;
+ return boxes.map(([x,y,w,h],i)=>({width,height,x,y,w,h,note:notes?.[i]||'',focus:points?.[i]}));
 }
 export function placePanel(img,p){
  img.style.cssText='display:block!important;position:absolute!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:none!important;border-radius:0!important;object-fit:fill!important;'+
@@ -207,20 +210,12 @@ function slot(){
 }
 function enlarge(img,list,index,commit){
  const dlg=document.createElement('dialog'),pan=document.createElement('div'),frame=slot();
- dlg.style.cssText='background:#0b1821;padding:6px;width:98vw;max-width:98vw;max-height:96dvh;box-sizing:border-box;border:0;color:white';
- pan.style.cssText='overflow:auto;max-height:65dvh;overscroll-behavior:contain';
+ dlg.style.cssText='background:#0b1821;padding:6px;width:98vw;max-width:98vw;max-height:96vh;max-height:96dvh;box-sizing:border-box;border:0;color:white';
  const pic=new Image();pic.src=img.src;pic.alt=img.alt;frame.append(pic);pan.append(frame);
- const controls=document.createElement('div');controls.style.cssText='display:flex;gap:5px;flex-wrap:wrap';
- function scale(z){
-  frame.style.width=z*100+'%';
-  pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)/2;pan.scrollTop=(pan.scrollHeight-pan.clientHeight)/2;
-  for(const b of controls.querySelectorAll('[data-mag]'))b.setAttribute('aria-pressed',+b.dataset.mag===z);
- }
- for(const z of [1,2,3,0]){
-  const b=document.createElement('button');b.type='button';b.textContent=z?'×'+z:'Закрыть';
-  b.style.minHeight='44px';if(z)b.dataset.mag=z;b.onclick=()=>z?scale(z):dlg.close();controls.append(b);
- }
- function show(j){const p=list[j];frame.style.aspectRatio=p.w+'/'+p.h;placePanel(pic,p);scale(1)}
+ const controls=document.createElement('div'),close=document.createElement('button');
+ close.type='button';close.textContent='Закрыть';close.onclick=()=>dlg.close();
+ const zoom=frameZoom(controls,pan,close);
+ function show(j){const p=list[j];frame.style.aspectRatio=p.w+'/'+p.h;placePanel(pic,p);zoom(frame,p.focus,true)}
  dlg.append(controls,pan,panelPicker(list,index,j=>{show(j);commit(j)}));document.body.append(dlg);
  dlg.onclose=()=>dlg.remove();dlg.showModal();show(index);
 }

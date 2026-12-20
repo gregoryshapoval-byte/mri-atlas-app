@@ -1386,6 +1386,7 @@
     "adrenals.html",
     "biliary-mrcp.html",
     "hip-impingement.html",
+    "hip275.js",
     "tunnel-neuropathies.html",
     "stress-fractures.html",
     "home359.js",
@@ -1410,6 +1411,7 @@
   "additions": [
     "finding-search.js",
     "clinical-frames.js",
+    "frame-zoom421.js",
     "bowel79.html",
     "bowel79.js",
     "abd79/49.png",

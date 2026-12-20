@@ -1,3 +1,4 @@
+import {galleryZoom} from './frame-zoom421.js';
 import {ankleForm,blankForm,openForms} from './report-forms18.js';
 import './atlas-references.js';
 import {deltoidModel} from './deltoid3d.js';
@@ -123,6 +124,7 @@ function makeGallery() {
         event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
   document.body.append(dialog);
+  const openZoom=galleryZoom(dialog,close,title,body);
 
   return (file, label, caption, box, index = 0) => {
     const figure = el('figure');
@@ -135,7 +137,7 @@ function makeGallery() {
       title.textContent = label;
       desc.textContent = caption;
       body.replaceChildren(frame(file, label, box));
-      dialog.showModal();
+      openZoom();
     };
     figure.append(button, el('figcaption', caption));
     return figure;
