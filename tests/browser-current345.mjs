@@ -89,8 +89,12 @@ try{
   await page.locator('.searchCard252 a').first().click();
   await page.waitForURL('**/perianal-cases.html?case252=maps-26#cases');
   assert.equal(await page.locator('#caseSelect').inputValue(),'maps-26');
-  await choices();
-  await page.locator('#caseSearch').fill('подковообразный свищ');
+  // The case picker can be inline or behind the compact menu.
+  const caseSearch=page.locator('#caseSearch');
+  await page.locator('#caseSearch:visible, .intro14:visible').first().waitFor();
+  if(!await caseSearch.isVisible())await choices();
+  assert.ok(await caseSearch.isVisible(),'Perianal case search must be accessible');
+  await caseSearch.fill('подковообразный свищ');
   assert.equal(await page.locator('#caseSelect').inputValue(),'maps-26');
   assert.match(await page.locator('#realCase .perianalScanHint').innerText(),/соединение обеих сторон кпереди/);
   await review();
