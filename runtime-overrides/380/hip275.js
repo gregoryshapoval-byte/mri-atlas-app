@@ -1,3 +1,4 @@
+import {hipIllustration22,showPair} from './report-forms18.js';
 import {galleryZoom} from './frame-zoom421.js';
 import {hipPages,sources275} from './hip275-data.js';
 const page=location.pathname.split('/').pop().replace(/\.html$/,''),config=hipPages[page];
@@ -29,8 +30,15 @@ for (const group of config.caseGroups || []) {
 const dialog=el('dialog',null,'a274-zoom'),close=el('button','Закрыть','a274-close'),dh=el('h2'),body=el('div'),desc=el('p');close.type='button';dialog.append(close,dh,body,desc);document.body.append(dialog);let opener;close.onclick=()=>dialog.close();dialog.addEventListener('close',()=>opener?.focus());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 const openZoom=galleryZoom(dialog,close,dh,body);
 for(const c of config.photos){const card=el('article',null,'a274-case');card.id='case275-'+c.id;card.append(el('h3',c.title),el('p',c.sequence,'a274-sequence'));if(c.criterion)card.append(el('p','Критерий стадии: '+c.criterion,'a274-trap'));const source=sources275[c.source];for(const p of(c.panels.length?c.panels:[null])){const f=el('figure'),button=el('button',null,'a274-image');button.type='button';button.setAttribute('aria-label','Увеличить: '+c.title+(p?' · '+p.label:''));button.append(frame(c,p));button.onclick=()=>{opener=button;dh.textContent=c.title+(p?' · '+p.label:'');body.replaceChildren(frame(c,p));desc.textContent=(p?p.sequence:c.sequence)+' · '+c.sign;openZoom();};f.append(button,el('figcaption',(p?p.label+' · '+p.sequence+' · ':'')+(source.short+' · рис. '+c.figure+' · '+source.license)));if(p?.sign)f.append(el('p',p.sign,'h275-panel-note'));card.append(f);}card.append(el('p',c.sign));
+const linked=hipIllustration22[c.id];
+if(linked){
+ const pair=el('details'),body=el('div');
+ pair.append(el('summary','Описание и заключение по иллюстрации · рис. '+c.figure),body);
+ showPair(body,{id:'hip22-'+c.id,title:c.title,description:linked[0],conclusion:linked[1]});
+ card.append(pair);
+}
 if(config.stages&&c.stage){
- const sample=el('button','Описание и заключение · ARCO '+c.stage);
+ const sample=el('button','Описание и заключение · условный пример ARCO '+c.stage);
  sample.type='button';
  sample.style.cssText='max-width:100%;min-height:44px;background:#17323f;color:#a5e8dc;border:1px solid #39616c;border-radius:10px;padding:8px;white-space:normal';
  sample.onclick=async()=>{

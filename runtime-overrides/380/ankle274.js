@@ -465,9 +465,9 @@ function init() {
       if(id==='tibial'||id==='g20')tools.dataset.reference+=' tunnel22';
       const source=description.querySelector('p').textContent;
       const sample={...form,title,refs:tools.dataset.reference.split(' '),description:source,
-        conclusion:conclusion||'На представленных срезах убедительного нарушения непрерывности оцениваемых волокон не видно.'};
+        conclusion:conclusion||'В этом примере приведён анатомический ориентир. Данных для отдельного заключения недостаточно.'};
       sample.method=[cue?.[3],form.id==='foot-olt'?stability:null].filter(Boolean).join(' ');
-      sample.notice=photo&&!learning&&!teaching?'Описание текущего примера. В шаблон данные примера не переносятся.':'Учебный вариант. Сверьте с собственным исследованием.';
+      sample.notice=teaching?'Учебная схема Hepple IIB. На снимке для сравнения показана IIA.':learning?'Учебная ситуация. Кадры приведены для сравнения.':photo?'По материалам выбранной иллюстрации.':'Учебный вариант. Сверьте с собственным исследованием.';
       if(teaching)sample.title='Hepple IIB · учебная схема. На сравнительной МРТ — IIA';
       if(learning)sample.title=title+' · учебная ситуация, кадры для сравнения';
       const action=(key,label,run)=>{

@@ -97,8 +97,8 @@ function render(){
  (angle||clock?'<output id="out"></output><input aria-label="Положение луча" id="val" type="range" min="'+(clock?1:0)+'" max="'+(clock?12:k==='cam'?90:60)+'" value="'+(clock?2:k==='cam'?65:18)+'" oninput="draw()"><small>'+(clock?'Для обеих сторон 3 ч спереди, 9 ч сзади, 6 ч у середины поперечной связки. Сверь метки ориентации серии.':'Двигай ползунок. Зелёная линия — ось отсчёта, оранжевая — луч к ориентиру. Значение учебное, измеряй на рабочей станции.')+'</small>':'<small>Оранжевый — условная зона изменений. Переключи норму для сравнения.</small>')+'</article>'+
  '<details><summary>Полный разбор</summary><p>'+body+'</p><p>'+(rules[k]||'')+'</p>'+(angle?'<p>Уорикский консенсус 2016. Для синдрома фемороацетабулярного импинджмента необходимы симптомы, клинические признаки и соответствующие данные визуализации.</p>':'')+'<small>Mak и Teh, 2020 · обзор МРТ тазобедренного сустава · PMC7571513</small></details>'+
  '<details><summary>'+(['on','sif','syn','septic','tgct','bodies'].includes(k)?'С чем перепутать? ':'Сопоставить · ')+other[1]+'</summary>'+photo(d)+'<p>'+title+' · '+hint+'</p>'+photo(other)+'<p>'+other[3]+'</p><a style="display:block" href="#'+other[0]+'">Открыть разбор ›</a></details>'+
- '<details id="rep" class="casePair421"><summary>Описание и заключение</summary><small>Учебный пример по теме. Размеры и сторона условны.</small><p><b>Описание</b></p><p data-section="description">'+descriptions421[k]+'</p><p><b>Заключение</b></p><p data-section="conclusion">'+report+'</p></details>';
- function mode(n){normal=n;$('#norm').setAttribute('aria-pressed',n);$('#pat').setAttribute('aria-pressed',!n);$('#pic').innerHTML=n?'<p>'+({post:'Проиллюстрирована анатомия собственного сустава до протезирования.',syn:'Оцени капсулу и завороты.',septic:'Сравни костный мозг и мягкие ткани.',bodies:'Проследи суставную щель и завороты.',tgct:'Синовия без узлового утолщения.',lesion:'Проверь контур ветви лобковой кости.',cam:'Плавный переход головки в шейку.',cover:'Оцени латеральный край нагрузочной крыши.',lab:'Губа обычно треугольная, низкого сигнала.',cart:'Хрящ ровный, непрерывный.'}[k]||'Сферичная головка, сохранённый жировой сигнал на T1, непрерывный кортикальный слой.')+'</p><section><a href="hip-mri.html">Срезы нормы ›</a></section>':photo(d);if(n){const box=document.createElement('div');$('#pic').prepend(box);reference(k,box).catch(()=>box.remove())}draw()}
+ '<details id="rep" class="casePair421"><summary>Описание и заключение</summary><div data-illustration></div><details><summary>Другой учебный пример · сторона и размеры условны</summary><p><b>Описание</b></p><p data-section="description">'+descriptions421[k]+'</p><p><b>Заключение</b></p><p data-section="conclusion">'+report+'</p></details></details>';
+ function mode(n){normal=n;$('#norm').setAttribute('aria-pressed',n);$('#pat').setAttribute('aria-pressed',!n);$('#pic').innerHTML=n?'<p>'+({post:'Проиллюстрирована анатомия собственного сустава до протезирования.',syn:'Оцени капсулу и завороты.',septic:'Сравни костный мозг и мягкие ткани.',bodies:'Проследи суставную щель и завороты.',tgct:'Синовия без узлового утолщения.',lesion:'Проверь контур ветви лобковой кости.',cam:'Плавный переход головки в шейку.',cover:'Оцени латеральный край нагрузочной крыши.',lab:'Губа обычно треугольная, низкого сигнала.',cart:'Хрящ ровный, непрерывный.'}[k]||'Сферичная головка, сохранённый жировой сигнал на T1, непрерывный кортикальный слой.')+'</p><section><a href="hip-mri.html">Срезы нормы ›</a></section>':photo(d);if(n){const box=document.createElement('div');$('#pic').prepend(box);reference(k,box).catch(()=>box.remove())}draw();window.syncHip22?.()}
  $('#norm').onclick=()=>mode(true);$('#pat').onclick=()=>mode(false);mode(false);
 
  window.scrollTo(0,0)
@@ -106,6 +106,14 @@ function render(){
 window.onhashchange=render;render()
 </script>
 <script type="module">
+import {hipReport22} from './report-forms18.js';
+window.syncHip22=()=>{
+ const host=document.getElementById('rep');
+ if(!host)return;
+ const row=get(pick.value);
+ hipReport22(host,(typeof row[7]==='number'?'mak'+row[7]:({lesion:'kumar10',trauma:'neck'}[row[0]]||row[0])),!normal,row[1]);
+};
+window.syncHip22();
 import {installPanels} from './clinical-frames.js';
 installPanels(document.querySelector('main'));
 </script></html>

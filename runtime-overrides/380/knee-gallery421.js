@@ -71,6 +71,18 @@ export function mountGallery(num,zone,cases,sources,target){
    if(f.context)caption.append(make('small',f.context));
    const source=sources[f.source];
    caption.append(make('small',source.name+' · '+source.license,'credit'));
+   const report=make('details'),text=make('div');
+   const summary=make('summary','Описание и заключение к кадру');
+   summary.style.cssText='cursor:pointer;min-height:44px;padding:10px 0';
+   report.append(summary,text);
+   report.ontoggle=async()=>{
+    if(!report.open||text.childElementCount)return;
+    const [{kneeFrameReport},{showPair}]=await Promise.all([import('./knee-examples421.js'),import('./report-forms18.js')]);
+    const row=kneeFrameReport(zone+'-'+c.id,f);
+    if(row)showPair(text,row);
+    else text.textContent='Для этого кадра нет связанного описания.';
+   };
+   caption.append(report);
    figure.append(b,caption);grid.append(figure);
   });
   const signs=make('div',undefined,'signs');
@@ -78,7 +90,7 @@ export function mountGallery(num,zone,cases,sources,target){
    const p=make('p');p.append(make('b',t+' · '),document.createTextNode(v));signs.append(p);
   }
   card.append(grid,signs);
-  const link=make('button','Описание и заключение','reportLink');
+  const link=make('button','Описание и заключение · условный пример','reportLink');
   link.type='button';
   link.onclick=async()=>{
    active=c;

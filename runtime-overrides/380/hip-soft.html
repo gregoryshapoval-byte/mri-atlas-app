@@ -6,6 +6,7 @@
 <nav><a href="region.html?area=hip">‹ ТБС</a><select id="topic" aria-label="Тема"></select></nav>
 <main></main><dialog><nav><button id="whole">Весь кадр</button><button id="big">×2</button><button id="close">Закрыть</button></nav><div id="pan"><img alt="МРТ"></div></dialog>
 <script type="module">
+import {hipReport22} from './report-forms18.js';
 import {annotationSlice} from './anatomy-regions-layer.js';
 import {addJointAnatomy} from './joint-anatomy.js';
 import {addJointLines} from './joint-lines.js';
@@ -93,7 +94,7 @@ function path(){
 function isNerve(){return ['sci','glut','fem','obt','lfc'].includes(d[0])}
 function change(v){
  try{history.replaceState({...history.state,hipView421:{topic:d[0],pathology:v}},'')}catch{}
- mode=v;point=null;$('#norm').setAttribute('aria-pressed',!v);$('#case').setAttribute('aria-pressed',v);if(v)path();else normal()}
+ mode=v;point=null;$('#norm').setAttribute('aria-pressed',!v);$('#case').setAttribute('aria-pressed',v);if(v)path();else normal();hipReport22($('#report'),({med:'mak33',bursa:'mak32',psoas:'mak31',ifi:'mak30'}[d[0]]||d[0]),mode,d[1])}
 const rootNames={s3:'S3',s4:'S4',plexus:'Крестцовое сплетение'};
 const endoCases={sci:'sciatic',glut:'gluteal',fem:'femoral',obt:'obturator',s3:'roots',s4:'roots',plexus:'roots'};
 const entry=new URLSearchParams(location.search);
@@ -129,7 +130,7 @@ function render(){
  '<section><b>'+(facet?'Большой вертел · фасетки':isNerve()?'Ход нерва и ветви':'Анатомические ориентиры')+'</b><div id="diagram"></div><nav id="levels"></nav><p id="note"></p></section>'+
  '<details><summary>Полный разбор · 1,5 Т</summary><p>'+d[7]+'</p><p>'+(isNerve()?'Проследи нерв на аксиальных T1 и PD/T2 FS. Сравни калибр, пучки, сигнал и мышцы с другой стороной. Для кисты укажи уровень до или после отхождения ветвей, смещение и уплощение. Контакт сам по себе не доказывает компрессию. Невидимая мелкая ветвь не исключает невропатию.':'Проверь находку в двух плоскостях. Изолированное повышение сигнала на коротком TE перепроверь на T2 с длинным TE.')+'</p><small>'+(isNerve()?'Обзор туннельных невропатий, 2023 · PMC10545616. Эндометриоз нервов таза, 2025 · PMC12179019.':'Mak и Teh, 2020 · PMC7571513. Анатомия вертела, 2021 · PMC8369823. Тендинопатии ТБС, 2024 · PMID 38601140.')+'</small></details>'+
  '<details><summary>С чем сопоставить · '+other[1]+'</summary><p>'+d[1]+' · '+d[5].replace('|',' — ')+'</p><p>'+other[1]+' · '+other[5].replace('|',' — ')+'</p><nav><a href="#'+other[0]+'">Перейти ›</a></nav></details>'+
- '<details id="report" class="casePair421"><summary>Описание и заключение</summary><small>Учебный пример по теме. Размеры и сторона условны.</small><p><b>Описание</b></p><p data-section="description">'+descriptions421[d[0]]+'</p><p><b>Заключение</b></p><p data-section="conclusion">'+(d[0]==='sci'?'МР-признаки глубокого эндометриоза в области правой большой седалищной вырезки с подозрением на вовлечение седалищного нерва.':d[8])+'</p></details>';
+ '<details id="report" class="casePair421"><summary>Описание и заключение</summary><div data-illustration></div><details><summary>Другой учебный пример · сторона и размеры условны</summary><p><b>Описание</b></p><p data-section="description">'+descriptions421[d[0]]+'</p><p><b>Заключение</b></p><p data-section="conclusion">'+(d[0]==='sci'?'МР-признаки глубокого эндометриоза в области правой большой седалищной вырезки с подозрением на вовлечение седалищного нерва.':d[8])+'</p></details></details>';
  $('#norm').onclick=()=>change(false);$('#case').onclick=()=>change(true);$('#rep').onclick=()=>{$('#report').open=true;$('#report').scrollIntoView()};
 
  const targets={sci:['Хамстринги','Мышцы голени и стопы'],glut:['Средняя и малая ягодичные','Напрягатель широкой фасции'],fem:['Портняжная, четырёхглавая','Подкожный нерв · голень'],obt:['Передняя · длинная приводящая','Задняя · наружная запирательная'],lfc:['Кожа бедра','Двигательных ветвей нет'],ham:['Полуперепончатая','Общее сухожилие'],psoas:['Передняя капсула','Малый вертел'],add:['Энтезис','Переход в мышцу'],ifi:['Костный интервал','Мышечный интервал']}[d[0]];

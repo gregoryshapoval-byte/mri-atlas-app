@@ -1,6 +1,6 @@
 import {panels,panelPicker,placePanel} from './clinical-frames.js';
 import {sources,frames,topics} from './focus21-data.js';
-import {mountWork} from './console-work.js';
+import {renderFocusReport} from './console-work.js';
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
 const topic=Object.prototype.hasOwnProperty.call(topics,query.get('topic'))?query.get('topic'):'node';
@@ -63,7 +63,7 @@ function select(key){
  const list=panels(f.file);
  bar.replaceChildren();bar.hidden=!list.length;
  function part(j){
-  parts.set(key,j);address(j);const p=list[j];
+  parts.set(key,j);address(j);syncReport();const p=list[j];
   pic.alt=f.title+(p.note?' · '+p.note:'');
   pane.style.aspectRatio=p.w+'/'+p.h;placePanel(pic,p);
  }
@@ -73,7 +73,7 @@ function select(key){
   const initial=query.get('shot')===key&&Number.isInteger(requested)&&list[requested]?requested:0;
   const index=parts.get(key)??initial;part(index);
   bar.append(panelPicker(list,index,j=>{part(j);zoom(1)}));
- }else address(0);
+ }else {address(0);syncReport();}
  pic.src=f.file;
  const [author,journal,year,doi]=sources[f.ref];
  const box=$('source');box.replaceChildren(author+' · '+journal+' · '+year+' · рис. '+f.fig+'. Отдельные панели выделены из публикации и масштабированы. Подписи MRI Atlas. Внешние ссылки требуют интернета.',document.createElement('br'));
@@ -86,11 +86,11 @@ for(const key of ids){
  const b=document.createElement('button');b.textContent=frames[key].tab;b.dataset.frame=key;b.onclick=()=>select(key);$('choices').append(b);
 }
 select(ids.includes(query.get('shot'))?query.get('shot'):ids[0]);
-let form;
-$('report').ontoggle=()=>{
- if($('report').open&&!form)form=mountWork($('draft'),info.area,{key:info.key},'report');
-};
-addEventListener('pagehide',()=>{$('draft').querySelector('.work419')?.clearDraft?.()});
+function syncReport(){
+ if(!$('report').open)return;
+ renderFocusReport($('draft'),info.area+'/'+info.key,frames[active].file,active,parts.get(active)??0);
+}
+$('report').ontoggle=syncReport;
 const shapes={
  node:['Сопоставляйте морфологию, уровень и другие узлы. При воспалении утолщение стенки и неоднородное содержимое возможны в обоих случаях.',
  '<ellipse cx="76" cy="86" rx="49" ry="55" fill="#276785" stroke="#98d4e4" stroke-width="4"/><path d="M37 111Q76 154 115 111Z" fill="#e2b875"/><path d="M197 45Q230 13 273 46Q309 95 264 132Q207 152 188 106Z" fill="#276785" stroke="#efa76c" stroke-width="8"/><path d="M199 49Q246 45 212 84Z" fill="#efa76c"/><circle cx="298" cy="55" r="13" fill="#276785" stroke="#efa76c" stroke-width="3"/><text x="76" y="168">Слой жидкости</text><text x="238" y="168">Стенка и узлы</text>'],

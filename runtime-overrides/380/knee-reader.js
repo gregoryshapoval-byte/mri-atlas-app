@@ -1,5 +1,5 @@
-import {kneeExamples} from './knee-examples421.js';
-import {kneeForm,openForms} from './report-forms18.js';
+import {kneeExamples,kneeFrameReport} from './knee-examples421.js';
+import {kneeForm,openForms,showPair} from './report-forms18.js';
 import {diagnostic} from './diagnostic-pairs.js';
 import {rememberCase,favoriteButton} from './personal252.js';
 import {attachmentCard} from './knee-attachments.js';
@@ -155,11 +155,24 @@ export function installReader(library){
    }
    if(mode>=2){
     const form=kneeForm(c.id);
-    detail.append(node('h3',c.title),node('small','Учебный пример по теме. Размеры и сторона условны.'),
+    const i=index.get(c.id)??0,f=c.frames[i],row=kneeFrameReport(c.id,f);
+    const example=node('details');
+    example.append(node('summary','Учебный пример · сторона и размеры условны'),
       node('b','Описание'),node('p',c.report||form?.description||c.sign),
       node('b','Заключение'),node('p',c.conclusion||form?.conclusion||c.title));
-    if(mode===3)detail.lastElementChild.previousElementSibling.dataset.focusConclusion='1';
-    if(form)detail.append(action('Если есть сомнения · что проверить',e=>openForms([{...form,title:c.title,description:c.report,conclusion:c.conclusion}],e.currentTarget,form.id,true)));
+    if(row){
+     const linked=node('div');
+     showPair(linked,row);
+     detail.append(node('small','По материалам иллюстрации · кадр '+(i+1)+' из '+c.frames.length),linked);
+     if(mode===3)linked.querySelector('[data-section=conclusion]').dataset.focusConclusion='1';
+     if(f.source)detail.append(node('small',f.source.replace(/<[^>]*>/g,'')));
+    }else{
+     detail.append(node('small',f?'Для этого кадра нет связанного описания.':'Карточка без МР-кадра.'));
+     example.open=true;
+     if(mode===3)example.lastElementChild.previousElementSibling.dataset.focusConclusion='1';
+    }
+    if(form)example.append(action('Если есть сомнения · что проверить',e=>openForms([{...form,title:c.title,description:c.report,conclusion:c.conclusion}],e.currentTarget,form.id,true)));
+    detail.append(example);
    }
    body.scrollTop=0;
    if(mode===3){

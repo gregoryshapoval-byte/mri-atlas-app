@@ -13,6 +13,7 @@ export const media={
       "tab": "Коллекция",
       "title": "Эпидуральный абсцесс",
       "caption": "Дорсальные полости с краевым усилением деформируют мешок · Malhotra и соавт., 2015 · CC BY 4.0",
+      "report22": {"description": "Дорсально в эпидуральном пространстве определяются полости с периферическим контрастным усилением, деформирующие дуральный мешок.", "conclusion": "Картина подозрительна на эпидуральные абсцессы с компрессией дурального мешка."},
       "file": "spine6/op5.jpg",
       "url": "spine-guide.html?post21=abscess#postop"
     },
@@ -20,6 +21,7 @@ export const media={
       "tab": "Диск и рубец",
       "title": "Дисковый материал и грануляции",
       "caption": "На панели c центр фрагмента не усиливается · Malhotra и соавт., 2015 · CC BY 4.0",
+      "report22": {"description": "На фоне усиливающейся послеоперационной ткани виден фрагмент с неусиливающимся центром (панель c).", "conclusion": "Вероятен дисковый материал в окружении грануляционной ткани."},
       "file": "spine6/op12.jpg",
       "url": "spine-guide.html?post21=disc#postop"
     }
@@ -32,6 +34,7 @@ export const media={
     "title": "Лучистый венец",
     "caption": "Норма · T1 · акс. 44",
     "url": "brain.html?set=multiplanar&series=ax&frame=44&point=6881",
+    "report22": {"description": "На аксиальном T1-ВИ прослеживается белое вещество лучистого венца над телом бокового желудочка.", "conclusion": "Анатомический ориентир нормы. Для оценки очаговых изменений необходима серия FLAIR."},
     "file": "brain-images/ax-044.jpg",
     "tab": "Норма"
    },
@@ -40,6 +43,7 @@ export const media={
     "caption": "Микроангиопатия · Fazekas 2",
     "url": "small-vessel.html?case306=dwmh2",
     "focus": [0.53, 0.47, 0.74, 0.72],
+    "report22": {"description": "В глубоком белом веществе определяются множественные очаги повышенного сигнала, местами сливающиеся между собой.", "conclusion": "Изменения белого вещества предположительно сосудистого генеза, Fazekas 2 по представленному примеру."},
     "file": "neuro288/dwmh2.png",
     "tab": "Слияние"
    },
@@ -47,6 +51,7 @@ export const media={
     "title": "Перивентрикулярные изменения",
     "caption": "Fazekas 3",
     "url": "small-vessel.html?case306=pvh3",
+    "report22": {"description": "Зона изменённого сигнала у стенки бокового желудочка имеет неровный наружный контур и распространяется в глубокое белое вещество.", "conclusion": "Выраженные перивентрикулярные изменения, Fazekas 3."},
     "file": "neuro288/pvh3.png",
     "tab": "У желудочка"
    },
@@ -55,6 +60,7 @@ export const media={
     "caption": "Рассеянный склероз",
     "url": "demyelination.html?case306=ms-pv",
     "focus": [0.5, 0.48, 0.78, 0.62],
+    "report22": {"description": "Определяются очаги изменённого сигнала, непосредственно прилежащие к стенкам боковых желудочков.", "conclusion": "Перивентрикулярные очаги в представленном случае рассеянного склероза. По одному срезу диссеминацию во времени оценить нельзя."},
     "file": "demy286/ms-pv.png",
     "tab": "РС"
    }
@@ -68,6 +74,7 @@ export const media={
     "caption": "Норма · T1 · акс. 57",
     "url": "brain.html?set=multiplanar&series=ax&frame=57&point=6671",
     "focus": [0.5, 0.46, 0.74, 0.6],
+    "report22": {"description": "На аксиальном T1-ВИ виден передний рог бокового желудочка, медиально от него расположена прозрачная перегородка.", "conclusion": "Нормальная анатомия переднего рога. По этому кадру форму всей желудочковой системы не оценить."},
     "file": "brain-images/ax-057.jpg",
     "tab": "Норма"
    },
@@ -76,6 +83,7 @@ export const media={
     "caption": "Нормотензивная гидроцефалия · DESH",
     "url": "csf-disorders.html?case306=nph",
     "focus": [0.5, 0.28, 0.84, 0.52],
+    "report22": {"description": "На фоне вентрикуломегалии конвекситальные субарахноидальные пространства у свода черепа сужены.", "conclusion": "Диспропорция ликворных пространств по типу DESH. Для оценки нормотензивной гидроцефалии необходимо сопоставление с клиникой."},
     "file": "neuro288/nph.png",
     "tab": "Борозды узкие"
    },
@@ -84,6 +92,7 @@ export const media={
     "caption": "Заместительное расширение",
     "url": "csf-disorders.html?case306=exvacuo",
     "focus": [0.5, 0.38, 0.84, 0.6],
+    "report22": {"description": "Расширение желудочков сочетается с расширением борозд больших полушарий.", "conclusion": "Вероятно заместительное расширение ликворных пространств."},
     "file": "neuro288/exvacuo.png",
     "tab": "Расширены"
    },
@@ -92,6 +101,7 @@ export const media={
     "caption": "Обструктивная гидроцефалия",
     "url": "csf-disorders.html?case306=aqueduct1",
     "focus": [0.5, 0.56, 0.58, 0.48],
+    "report22": {"description": "Просвет водопровода мозга сужен, вышележащие отделы желудочковой системы расширены.", "conclusion": "Признаки окклюзионной гидроцефалии с вероятным блоком на уровне водопровода мозга."},
     "file": "neuro288/aqueduct1.png",
     "tab": "Водопровод"
    }
@@ -105,6 +115,7 @@ export const media={
     "caption": "Корональная T1 · 25",
     "url": "brain.html?set=multiplanar&series=cor&frame=25&orbit=4902",
     "focus": [0.34719, 0.5283, 0.31185, 0.23585],
+    "report22": {"description": "На корональном T1-ВИ зрительный нерв прослеживается в ретробульбарной клетчатке внутри мышечного конуса.", "conclusion": "Анатомический ориентир нормы. Сигнал нерва оценивают дополнительно на серии с подавлением жира."},
     "file": "brain-images/cor-025.jpg",
     "tab": "Норма"
    },
@@ -113,6 +124,7 @@ export const media={
     "caption": "Повышенный сигнал справа",
     "url": "optic-pathway.html?topic=optic-neuritis&frame=2",
     "focus": [0.17, 0.715, 0.17399, 0.23],
+    "report22": {"description": "Сигнал от правого зрительного нерва повышен по сравнению с контралатеральным.", "conclusion": "Изменения соответствуют правостороннему оптическому невриту."},
     "file": "optic-cases/neuritis.png",
     "tab": "Неврит"
    },
@@ -121,6 +133,7 @@ export const media={
     "caption": "Корональная · кадр 1",
     "url": "optic-pathway.html?topic=mog-pattern&frame=1",
     "focus": [0.255, 0.255, 0.11224, 0.15],
+    "report22": {"description": "На корональных срезах определяются изменения сигнала в проекции обоих зрительных нервов, на постконтрастных изображениях видно усиление.", "conclusion": "Двусторонний оптический неврит. Связь с MOGAD установлена в исходном случае, по МРТ этиология не определяется."},
     "file": "optic-cases/mog.jpg",
     "tab": "MOGAD"
    }
@@ -140,6 +153,7 @@ export const media={
     "caption": "Корональная T1 · 25",
     "url": "brain.html?set=multiplanar&series=cor&frame=25&orbit=5823",
     "focus": [0.33056, 0.53616, 0.31185, 0.23585],
+    "report22": {"description": "На корональном срезе прямые мышцы глазного яблока окружают зрительный нерв и интракональную клетчатку.", "conclusion": "Нормальные анатомические взаимоотношения в пределах мышечного конуса."},
     "file": "brain-images/cor-025.jpg",
     "tab": "Норма"
    },
@@ -148,6 +162,7 @@ export const media={
     "caption": "Аксиальная · кадр 1",
     "url": "orbit-vascular.html?topic=cvm&frame=1",
     "focus": [0.18421, 0.13259, 0.36842, 0.24861],
+    "report22": {"description": "В орбите определяется отграниченное объёмное образование с высоким сигналом на T2-ВИ и постепенным накоплением контрастного препарата.", "conclusion": "Картина наиболее характерна для кавернозной венозной мальформации орбиты."},
     "file": "orbit-vascular-cases/cvm.jpg",
     "tab": "Венозная"
    },
@@ -156,6 +171,7 @@ export const media={
     "caption": "Аксиальная · кадр 2",
     "url": "orbit-tumors.html?topic=schwannoma&frame=2",
     "focus": [0.66, 0.225, 0.23479, 0.43],
+    "report22": {"description": "В орбите определяется объёмное образование с дольчатым контуром и неоднородным постконтрастным усилением, смещающее глазное яблоко.", "conclusion": "В представленном случае образование соответствует шванноме. По форме узла его гистологический тип не устанавливается."},
     "file": "orbit-tumor-cases/schwannoma.jpg",
     "tab": "Шваннома"
    },
@@ -164,6 +180,7 @@ export const media={
     "caption": "Аксиальная · кадр 3",
     "url": "orbit-tumors.html?topic=lymphoma&frame=3",
     "focus": [0.16, 0.725, 0.23041, 0.43],
+    "report22": {"description": "В верхнелатеральном отделе орбиты определяется мягкотканное образование, распространяющееся вдоль поверхности глазного яблока.", "conclusion": "Возможен лимфопролиферативный процесс. В исходном случае установлена MALT-лимфома орбиты."},
     "file": "orbit-tumor-cases/malt.png",
     "tab": "Лимфома"
    }
@@ -175,6 +192,7 @@ export const media={
    {
     "title": "Суставная впадина",
     "focus": [0.5218, 0.55775, 0.51303, 0.42414],
+    "report22": {"description": "На аксиальном срезе прослеживаются передний край суставной впадины лопатки и прилежащая суставная губа.", "conclusion": "Анатомический ориентир для оценки переднего отдела суставной губы."},
     "file": "shoulder-mri-source/b6d5ed8f3ea27db561af816db27be04b12e27c8a85cacd5d8f8f87d951a39f05.jpg",
     "caption": "Атлас · Акс. PD-SPIR · 19/42",
     "url": "shoulder-mri.html?series=656-contraste_dp&frame=19&structure=1060",
@@ -183,6 +201,7 @@ export const media={
    {
     "title": "Bankart на обычной МРТ и МР-артрографии",
     "caption": "Аксиальная T2 GRE",
+    "report22": {"description": "Передненижняя часть суставной губы отделена от края гленоида. При МР-артрографии в зону отрыва проникает контрастный препарат.", "conclusion": "Повреждение передненижней суставной губы по типу Банкарта."},
     "file": "shoulder380/bankart-native.webp",
     "url": "shoulder-labrum.html?labrum267=bankart-conventional&mode=mri&frame=0",
     "tab": "Bankart"
@@ -190,6 +209,7 @@ export const media={
    {
     "title": "Хилл–Сакс",
     "caption": "Аксиальная МРТ",
+    "report22": {"description": "По заднелатеральной поверхности головки плечевой кости определяется локальное вдавление костного контура.", "conclusion": "Импрессионный дефект головки плечевой кости типа Хилла — Сакса."},
     "file": "shoulder380/hill.jpg",
     "url": "shoulder-instability.html?bone=hill&frame=0",
     "tab": "Хилл–Сакс"
@@ -208,6 +228,7 @@ export const media={
    {
     "title": "Вырезка лопатки",
     "focus": [0.73358, 0.58485, 0.51303, 0.42414],
+    "report22": {"description": "На аксиальном срезе определяется вырезка верхнего края лопатки медиальнее основания клювовидного отростка.", "conclusion": "Анатомический ориентир проксимального участка хода надлопаточного нерва."},
     "file": "shoulder-mri-source/8db4d71990b86d48c615660eaca1a691c4f4454a9b5e1d00718fc95b8cdd3e09.jpg",
     "caption": "Атлас · Акс. PD-SPIR · 15/42",
     "url": "shoulder-mri.html?series=656-contraste_dp&frame=15&structure=1056",
@@ -217,6 +238,7 @@ export const media={
     "title": "Надлопаточный нерв · спиногленоидальная вырезка",
     "caption": "Косая сагиттальная T2 FS",
     "focus": [0.42, 0.43, 0.73, 0.68],
+    "report22": {"description": "В спиногленоидальной вырезке определяется многокамерное образование жидкостного сигнала. Сигнал от подостной мышцы на T2 FS повышен.", "conclusion": "Киста спиногленоидальной вырезки с признаками денервационного отёка подостной мышцы."},
     "file": "shoulder-stage11/notch-cyst-t2.jpg",
     "url": "shoulder-stage8.html?case=distal&frame=0",
     "tab": "Спиногленоидальная"
@@ -225,6 +247,7 @@ export const media={
     "title": "Надлопаточный нерв · проксимальный уровень",
     "caption": "Киста на уровне надлопаточной вырезки.",
     "focus": [0.46, 0.34, 0.7, 0.64],
+    "report22": {"description": "Кистозное образование расположено в области надлопаточной вырезки по ходу надлопаточного нерва.", "conclusion": "Возможна компрессия надлопаточного нерва проксимальнее отхождения ветвей к надостной мышце."},
     "file": "shoulder321/nerve-1.jpg",
     "url": "shoulder-stage8.html?case=proximal&frame=0",
     "tab": "Проксимально"
@@ -233,6 +256,7 @@ export const media={
     "title": "Подмышечный нерв · четырёхстороннее отверстие",
     "caption": "Сагиттальная T1",
     "focus": [0.69, 0.55, 0.57, 0.6],
+    "report22": {"description": "На сагиттальном T1-ВИ в малой круглой мышце выражены жировые включения, объём мышцы уменьшен.", "conclusion": "Жировая атрофия малой круглой мышцы. Изолированная атрофия не доказывает компрессию в четырёхстороннем отверстии."},
     "file": "shoulder-nerve-mri/fig9.png",
     "url": "shoulder-stage8.html?case=axillary&frame=0",
     "tab": "Подмышечный"
@@ -247,6 +271,7 @@ export const media={
     "caption": "Атлас · Корональная PD FS · 12",
     "url": "wrist-mri.html?series=668-contraste_dpfs&frame=36&landmark=tfcc",
     "focus": [0.68333, 0.35, 0.55, 0.52537],
+    "report22": {"description": "На корональном срезе виден низкосигнальный диск ТФХК и область его локтевых прикреплений.", "conclusion": "Анатомический ориентир для раздельной оценки диска и локтевых прикреплений."},
     "file": "wrist-images/pd-ax-036.jpg",
     "flipY": true,
     "tab": "Норма"
@@ -256,6 +281,7 @@ export const media={
     "caption": "Palmer 1A · перфорация · 3 Т",
     "url": "wrist-clinical.html?quickPhoto=borstel-11#central",
     "focus": [0.5, 0.5, 0.32912, 1.0],
+    "report22": {"description": "В центральной части диска ТФХК определяется сквозной дефект с жидкостным сигналом.", "conclusion": "Центральная перфорация диска ТФХК, в исходном случае Palmer 1A."},
     "file": "wrist-comparisons/borstel-fig11.jpg",
     "flipY": false,
     "tab": "Центр"
@@ -265,6 +291,7 @@ export const media={
     "caption": "Palmer 1D · после перелома · 3 Т",
     "url": "wrist-clinical.html?quickPhoto=radial-avulsion#palmer-1d",
     "focus": [0.51008, 0.43016, 0.59377, 0.46979],
+    "report22": {"description": "Непрерывность диска ТФХК у места прикрепления к лучевой кости нарушена.", "conclusion": "Отрыв ТФХК от лучевой кости, Palmer 1D."},
     "file": "wrist-comparisons/radial-avulsion.webp",
     "flipY": false,
     "tab": "Лучевой край"
@@ -279,6 +306,7 @@ export const media={
     "caption": "Атлас · Корональная PD FS · 16",
     "url": "wrist-mri.html?series=668-contraste_dpfs&frame=40&landmark=intercarpal-dorsal",
     "focus": [0.61823, 0.399, 0.55, 0.52537],
+    "report22": {"description": "На корональном срезе прослеживаются тыльные отделы связок проксимального ряда запястья.", "conclusion": "Анатомический ориентир для оценки тыльных связочных пучков."},
     "file": "wrist-images/pd-ax-040.jpg",
     "flipY": true,
     "tab": "Норма"
@@ -287,14 +315,16 @@ export const media={
     "title": "Расширение межкостного интервала",
     "caption": "Разрыв ладьевидно-полулунной связки",
     "url": "wrist-interosseous.html#sl-complete",
+    "report22": {"description": "Ладьевидно-полулунный промежуток расширен, непрерывность межкостной связки нарушена.", "conclusion": "Разрыв ладьевидно-полулунной связки с диастазом."},
     "file": "wrist-comparisons/sl-tilt.jpg",
     "flipY": false,
     "tab": "Диастаз"
    },
    {
-    "title": "Частичный дефект волокон",
-    "caption": "Локтево-трёхгранная связка",
+    "title": "Дистальные локтезапястные связки",
+    "caption": "A · схема, B–D · разные случаи",
     "url": "wrist-instability.html#ulnocarpal",
+    "report22": {"description": "На иллюстрации сопоставлены повреждения дистальных локтезапястных связок.", "conclusion": "Заключение зависит от выбранной панели.", "panels": [{"label": "A · схема", "description": "На схеме показаны дистальные локтезапястные связки и их прикрепления к костям запястья.", "conclusion": "Анатомическая схема. Разные варианты повреждения показаны на панелях B–D."}, {"label": "B · локтево-трёхгранная связка", "description": "В части волокон локтево-трёхгранной связки определяется локальный дефект с сохранением прилежащих пучков.", "conclusion": "Признаки частичного повреждения локтево-трёхгранной связки."}, {"label": "C · локтево-полулунная связка", "description": "В части волокон локтево-полулунной связки определяется локальный дефект.", "conclusion": "Частичное повреждение локтево-полулунной связки."}, {"label": "D · костный отрыв", "description": "В зоне прикрепления связки определяется отделившийся костный фрагмент.", "conclusion": "Отрывное повреждение с костным фрагментом."}]},
     "file": "wrist-comparisons/distal-avulsion.png",
     "flipY": false,
     "tab": "Дефект"
@@ -307,6 +337,7 @@ export const media={
    {
     "title": "Медиальный мыщелок большеберцовой кости",
     "focus": [0.6338, 0.75916, 0.51303, 0.46164],
+    "report22": {"description": "Виден субхондральный отдел медиального мыщелка большеберцовой кости под суставной поверхностью плато.", "conclusion": "Нормальная анатомия медиального плато."},
     "file": "knee-mri-source/66457507966d7a3630458db1ba98652ce3582ecb5c6b7b80027edfa30658a18b.jpg",
     "caption": "Атлас · Фро. PD-SPIR · 14/32",
     "url": "knee-mri.html?series=654-contraste_dp&frame=96&structure=1293",
@@ -316,6 +347,7 @@ export const media={
     "title": "SIFK: тонкая линия перелома",
     "caption": "Корональная PD FS",
     "focus": [0.33998, 0.46998, 0.59898, 0.51578],
+    "report22": {"description": "На фоне отёкоподобных изменений костного мозга прослеживается тонкая субхондральная линия низкого сигнала.", "conclusion": "Признаки субхондрального недостаточностного перелома коленного сустава (SIFK)."},
     "file": "stress269/knee-fig4-a.png",
     "url": "knee-navigator.html?quickFrame=0#case=subchondral-sifk",
     "tab": "SIFK"
@@ -324,6 +356,7 @@ export const media={
     "title": "SIF-ON: остеонекроз и коллапс",
     "caption": "Исходно",
     "focus": [0.72275, 0.59999, 0.55451, 0.69004],
+    "report22": {"description": "На исходном исследовании в нагружаемой части медиального мыщелка бедренной кости определяется субхондральная зона пониженного сигнала.", "conclusion": "Недостаточностный перелом с последующим остеонекрозом (SIF-ON) по данным наблюдения. Коллапс в динамике нельзя датировать по исходному кадру."},
     "file": "stress269/on-fig17-a.png",
     "url": "knee-navigator.html?quickFrame=0#case=subchondral-sif-on",
     "tab": "SIF-ON"
@@ -342,6 +375,7 @@ export const media={
    {
     "title": "Медиальный мениск",
     "focus": [0.5139, 0.71674, 0.51303, 0.46164],
+    "report22": {"description": "На сагиттальном срезе виден задний рог медиального мениска и его переход к задним капсульным структурам.", "conclusion": "Нормальная анатомия заднемедиального отдела сустава."},
     "file": "knee-mri-source/fb31794a1d55db8e50420015be033b0f13b839f93e2282591a490da26a3dfc5f.jpg",
     "caption": "Атлас · Саг. PD-SPIR · 24/32",
     "url": "knee-mri.html?series=653-contraste_dp&frame=74&structure=1708",
@@ -351,6 +385,7 @@ export const media={
     "title": "Ramp · менискокапсулярное повреждение",
     "caption": "Сагиттальная PD",
     "focus": [0.65154, 0.45997, 0.69691, 0.79732],
+    "report22": {"description": "Между задним рогом медиального мениска и капсулой определяется линейный дефект с жидкостным сигналом.", "conclusion": "Признаки менискокапсулярного повреждения типа ramp."},
     "file": "meniscus266/ssr-fig5-a.jpg",
     "url": "knee-navigator.html?quickFrame=0#case=meniscus-ramp",
     "tab": "RAMP"
@@ -359,6 +394,7 @@ export const media={
     "title": "ZIP · периферический разрыв латерального мениска",
     "caption": "Сагиттальная T2 FS",
     "focus": [0.64499, 0.56001, 0.3746, 0.35199],
+    "report22": {"description": "В периферической части заднего рога латерального мениска определяется продольная линия разрыва в области менискофеморальной связки.", "conclusion": "Периферический разрыв заднего рога латерального мениска типа ZIP."},
     "file": "knee-zip/zip-sag-a.webp",
     "url": "knee-navigator.html?quickFrame=0#case=meniscus-zip-lateral",
     "tab": "ZIP"
@@ -371,6 +407,7 @@ export const media={
    {
     "title": "Медиальный мыщелок бедренной кости",
     "focus": [0.65309, 0.61656, 0.51303, 0.46164],
+    "report22": {"description": "На корональном срезе прослеживается хрящевое покрытие нагружаемой поверхности медиального мыщелка бедренной кости.", "conclusion": "Нормальная анатомия суставного хряща медиального мыщелка."},
     "file": "knee-mri-source/aed2148d39c20c61bbeac23cc5407b6c147fcd5b3f8e3209aabda39530250caf.jpg",
     "caption": "Атлас · Фро. PD-SPIR · 16/32",
     "url": "knee-mri.html?series=654-contraste_dp&frame=98&structure=1277",
@@ -380,6 +417,7 @@ export const media={
     "title": "МР-Outerbridge II: поверхностный дефект",
     "caption": "Аксиальная PD FS",
     "focus": [0.37519, 0.54, 0.15197, 0.55096],
+    "report22": {"description": "В поверхностных слоях суставного хряща определяется дефект, глубокие слои сохранены.", "conclusion": "Поверхностный хондральный дефект, МР-Outerbridge II."},
     "file": "chondral326/tomo2024-4-pdf.jpeg",
     "url": "knee-navigator.html?quickFrame=0#case=cartilage-shallow",
     "tab": "II"
@@ -388,6 +426,7 @@ export const media={
     "title": "МР-Outerbridge III: глубокий частичный дефект",
     "caption": "Аксиальная PD FS",
     "focus": [0.62368, 0.50998, 0.14886, 0.53972],
+    "report22": {"description": "Дефект распространяется на глубокие слои хряща, над субхондральной пластинкой сохраняется тонкий слой хряща.", "conclusion": "Глубокий неполнослойный хондральный дефект, МР-Outerbridge III."},
     "file": "chondral326/tomo2024-4-pdf.jpeg",
     "url": "knee-navigator.html?quickFrame=0#case=cartilage-deep",
     "tab": "III"
@@ -396,6 +435,7 @@ export const media={
     "title": "МР-Outerbridge IV: полнослойная утрата",
     "caption": "Аксиальная PD FS",
     "focus": [0.8708, 0.53001, 0.1533, 0.5558],
+    "report22": {"description": "На участке дефекта суставной хрящ утрачен на всю толщину до субхондральной пластинки.", "conclusion": "Полнослойный хондральный дефект, МР-Outerbridge IV."},
     "file": "chondral326/tomo2024-4-pdf.jpeg",
     "url": "knee-navigator.html?quickFrame=0#case=cartilage-full",
     "tab": "IV"
@@ -410,6 +450,7 @@ export const media={
     "caption": "Атлас · Аксиальная · 23",
     "url": "male-pelvis-mri.html?series=312-contraste_&frame=23&structure=9661",
     "focus": [0.43058, 0.52459, 0.54, 0.51586],
+    "report22": {"description": "На аксиальном срезе по заднему и латеральным контурам предстательной железы прослеживается периферическая зона.", "conclusion": "Нормальная зональная анатомия. Категорию PI-RADS по этому анатомическому кадру не присваивают."},
     "file": "male-pelvis-mri-images/ax-023.jpg",
     "tab": "Норма"
    },
@@ -418,6 +459,7 @@ export const media={
     "caption": "T2 AX",
     "url": "prostate-cancer.html?pelvisOrigin=male&case338=esur-pz2&frame=0#real338",
     "focus": [0.75, 0.58, 0.5, 0.56],
+    "report22": {"description": "В периферической зоне виден клиновидный участок сниженного сигнала на T2-ВИ. По данным серии раннего фокального усиления нет.", "conclusion": "Клиновидные изменения периферической зоны неспецифичны. Для итоговой оценки необходимы DWI и карта ИКД."},
     "file": "prostate-stage4/esur-1.jpg",
     "tab": "Клин"
    },
@@ -426,6 +468,7 @@ export const media={
     "caption": "DWI 3 · PI-RADS 3",
     "url": "prostate-cancer.html?pelvisOrigin=male&case338=esur-pz3&frame=1#real338",
     "focus": [0.31, 0.53, 0.58, 0.6],
+    "report22": {"description": "В периферической зоне определяется фокальное изменение диффузионного сигнала, оценённое в исходном исследовании в 3 балла по DWI.", "conclusion": "Очаг неопределённой вероятности клинически значимого рака, PI-RADS 3 по данным случая."},
     "file": "prostate-stage4/esur-6.jpg",
     "tab": "Очаг"
    },
@@ -434,6 +477,7 @@ export const media={
     "caption": "Периферическая зона · PI-RADS 4",
     "url": "prostate-cancer.html?pelvisOrigin=male&case338=dce-upgrade&frame=4#real338",
     "focus": [0.53, 0.5, 0.63, 0.64],
+    "report22": {"description": "В периферической зоне участку с оценкой DWI 3 соответствует раннее фокальное контрастное усиление.", "conclusion": "Очаг периферической зоны категории PI-RADS 4 с учётом положительного DCE."},
     "file": "prostate-stage4/hamm-5.jpg",
     "tab": "DCE+"
    }
@@ -447,6 +491,7 @@ export const media={
     "caption": "Атлас · Аксиальная · 19",
     "url": "male-pelvis-mri.html?series=312-contraste_&frame=19&structure=3374",
     "focus": [0.4961, 0.42921, 0.54, 0.51586],
+    "report22": {"description": "На аксиальном срезе видны шейка мочевого пузыря и прилежащие ткани в области основания простаты.", "conclusion": "Анатомический ориентир до операции. Состояние анастомоза по этому кадру не оценивается."},
     "file": "male-pelvis-mri-images/ax-019.jpg",
     "tab": "Норма"
    },
@@ -455,6 +500,7 @@ export const media={
     "caption": "T2 SAG",
     "url": "prostate-recurrence.html?pelvisOrigin=male&case338=rp-scar&frame=0#real338",
     "focus": [0.5, 0.52, 0.63, 0.59],
+    "report22": {"description": "В ложе удалённой предстательной железы прослеживаются рубцовая ткань и остаточные фрагменты семенных пузырьков.", "conclusion": "Послеоперационные изменения после радикальной простатэктомии. Оценка рецидива требует сопоставления с DCE."},
     "file": "prostate-stage5/rp-scar-1.jpg",
     "tab": "Рубец"
    },
@@ -463,6 +509,7 @@ export const media={
     "caption": "ADC",
     "url": "prostate-recurrence.html?pelvisOrigin=male&case338=pirr-6&frame=4#real338",
     "focus": [0.53, 0.52, 0.65, 0.65],
+    "report22": {"description": "В ложе удалённой предстательной железы на карте ИКД определяется локальный участок сниженного сигнала.", "conclusion": "Высокая вероятность местного рецидива после РПЭ, PI-RR 4 по совокупности серий исходного исследования."},
     "file": "prostate338/pirr-6-5.jpg",
     "tab": "РПЭ · 4"
    },
@@ -471,6 +518,7 @@ export const media={
     "caption": "После ЛТ",
     "url": "prostate-recurrence.html?pelvisOrigin=male&case338=rt-change&frame=4#real338",
     "focus": [0.61, 0.39, 0.61, 0.52],
+    "report22": {"description": "После лучевой терапии структура предстательной железы изменена диффузно, очагового раннего усиления в представленном примере нет.", "conclusion": "Постлучевые изменения без убедительного очага патологического контрастирования."},
     "file": "prostate-stage5/rt-after-1.jpg",
     "tab": "После ЛТ"
    },
@@ -479,6 +527,7 @@ export const media={
     "caption": "DCE",
     "url": "prostate-recurrence.html?pelvisOrigin=male&case338=pirr-3&frame=5#real338",
     "focus": [0.61, 0.42, 0.55, 0.58],
+    "report22": {"description": "На фоне постлучевых изменений в предстательной железе определяется очаг раннего контрастного усиления.", "conclusion": "Очень высокая вероятность местного рецидива после лучевой терапии, PI-RR 5 по данным полного исследования."},
     "file": "prostate338/pirr-3-6.jpg",
     "tab": "ЛТ · 5"
    }
@@ -499,6 +548,7 @@ export const media={
     "caption": "Атлас · Сагиттальная T2 · 10",
     "url": "female-pelvis-mri.html?series=630-contraste_&frame=34&structure=3480",
     "focus": [0.33464, 0.40111, 0.54, 0.51006],
+    "report22": {"description": "На сагиттальном T2-ВИ прослеживаются эндометрий, переходная зона и наружные отделы миометрия.", "conclusion": "Нормальная зональная анатомия тела матки."},
     "file": "female-pelvis-mri-images/630-contraste_-0034.jpg",
     "tab": "Норма"
    },
@@ -507,6 +557,7 @@ export const media={
     "caption": "Косая AX T2",
     "url": "fibroids.html?pelvisOrigin=female&caseMyoma=typical&frame=0",
     "focus": [0.1716, 0.16357, 0.22323, 0.31011],
+    "report22": {"description": "В миометрии определяется чётко отграниченный узел преимущественно низкого сигнала на T2-ВИ.", "conclusion": "Картина типична для лейомиомы с преобладанием фиброзного компонента."},
     "file": "myoma-stage7/esur3.jpg",
     "tab": "Фиброзный"
    },
@@ -515,6 +566,7 @@ export const media={
     "caption": "AX T2 · FIGO 1",
     "url": "fibroids.html?pelvisOrigin=female&caseMyoma=figo-1&frame=0",
     "focus": [0.82265, 0.49, 0.25016, 0.86],
+    "report22": {"description": "Узел выступает в полость матки. Интрамуральная часть составляет менее половины его диаметра.", "conclusion": "Субмукозная лейомиома, FIGO 1."},
     "file": "myoma-stage7/esur4.jpg",
     "tab": "Субмукозный"
    },
@@ -523,6 +575,7 @@ export const media={
     "caption": "SAG T2 · FIGO 3",
     "url": "fibroids.html?pelvisOrigin=female&caseMyoma=figo-3&frame=0",
     "focus": [0.23572, 0.45265, 0.12605, 0.15781],
+    "report22": {"description": "Узел целиком расположен в миометрии и соприкасается с эндометрием, без внутриполостного компонента.", "conclusion": "Интрамуральная лейомиома с контактом с эндометрием, FIGO 3."},
     "file": "myoma-stage7/umd-fig5.png",
     "tab": "Контакт"
    }
@@ -536,6 +589,7 @@ export const media={
     "caption": "Атлас · Аксиальная T2 · 5",
     "url": "female-pelvis-mri.html?series=629-contraste_&frame=5&structure=3410",
     "focus": [0.34834, 0.44362, 0.54, 0.51006],
+    "report22": {"description": "На аксиальном T2-ВИ видна ткань яичника с фолликулами жидкостного сигнала.", "conclusion": "Фолликулярный аппарат яичника в анатомическом примере нормы."},
     "file": "female-pelvis-mri-images/629-contraste_-0005.jpg",
     "tab": "Норма"
    },
@@ -544,6 +598,7 @@ export const media={
     "caption": "Эндометриома · T1 FS",
     "url": "orads-mri.html?pelvisOrigin=female&ovcase=endo&frame=2#real",
     "focus": [0.5, 0.5, 0.77426, 1.0],
+    "report22": {"description": "Содержимое кистозного образования яичника сохраняет высокий сигнал на T1-ВИ с подавлением жира.", "conclusion": "Геморрагическое содержимое кисты. В представленном случае эндометриома, изолированное повышение сигнала на T1 FS неспецифично."},
     "file": "ovary280/endo-D.jpg",
     "tab": "T1 FS ↑"
    },
@@ -552,6 +607,7 @@ export const media={
     "caption": "T2 AX",
     "url": "orads-mri.html?pelvisOrigin=female&ovcase=dermoid-confirmed&frame=0#real",
     "focus": [0.1645, 0.24963, 0.329, 0.49007],
+    "report22": {"description": "В образовании яичника выявлен макроскопический жир с подавлением сигнала на жироподавленных изображениях.", "conclusion": "Зрелая кистозная тератома. В публикации образование отнесено к O-RADS MRI 2."},
     "file": "ovary-stage4/elged2.jpg",
     "tab": "Тератома"
    },
@@ -560,6 +616,7 @@ export const media={
     "caption": "T2 coronal",
     "url": "orads-mri.html?pelvisOrigin=female&ovcase=mucinous&frame=0#real",
     "focus": [0.51, 0.44, 0.7, 0.65],
+    "report22": {"description": "В области придатков определяются многокамерные кистозные образования с различной интенсивностью сигнала содержимого камер на T2-ВИ.", "conclusion": "В данном примере муцинозные цистаденомы. По многокамерности определить гистологический тип невозможно."},
     "file": "ovary280/mucinous-C.jpg",
     "tab": "Цистаденома"
    }
@@ -573,6 +630,7 @@ export const media={
     "caption": "Атлас · Аксиальная PD · 20",
     "url": "foot-mri.html?series=541-contraste_dp&frame=20&structure=9830",
     "focus": [0.41667, 0.68618, 0.55, 0.45073],
+    "report22": {"description": "На аксиальном срезе видна передняя таранно-малоберцовая связка от переднего края латеральной лодыжки к таранной кости.", "conclusion": "Нормальная анатомия передней таранно-малоберцовой связки."},
     "file": "foot-mri-source/831b431ecae1523aba9c18a998510fcc40b975c9ef166c3cb48b9edd7bc1d095.jpg",
     "flipY": false,
     "tab": "Норма"
@@ -582,6 +640,7 @@ export const media={
     "caption": "Частичный разрыв передней таранно-малоберцовой связки",
     "url": "ankle-ligaments.html?case274=partial",
     "focus": [0.16427, 0.43483, 0.32853, 0.16877],
+    "report22": {"description": "Часть волокон передней таранно-малоберцовой связки прерывается, оставшиеся волокна прослеживаются на протяжении.", "conclusion": "Частичный разрыв передней таранно-малоберцовой связки."},
     "file": "ankle-console/ligaments-9.jpg",
     "flipY": false,
     "tab": "Частичный"
@@ -591,6 +650,7 @@ export const media={
     "caption": "Разрыв латеральных связок",
     "url": "ankle-ligaments.html?case274=lateral-complete",
     "focus": [0.76373, 0.3727, 0.28747, 0.50729],
+    "report22": {"description": "Вблизи латеральной лодыжки определяется дефект связочных волокон с нарушением их непрерывности.", "conclusion": "Признаки разрыва латерального связочного комплекса голеностопного сустава."},
     "file": "ankle-console/ligaments-7.jpg",
     "flipY": false,
     "tab": "Дефект"
@@ -605,6 +665,7 @@ export const media={
     "caption": "Атлас · Корональная PD · 47",
     "url": "foot-mri.html?series=543-contraste_dp&frame=124&structure=1344",
     "focus": [0.54365, 0.41951, 0.55, 0.45073],
+    "report22": {"description": "На корональном срезе прослеживаются суставная поверхность блока таранной кости и подлежащая костная пластинка.", "conclusion": "Анатомический ориентир для оценки остеохондральных повреждений блока."},
     "file": "foot-mri-source/980306654f41c2f5f6d15e2910f4eaf68bb16817efdc4bcd43b0c0d3b7080fd7.jpg",
     "flipY": false,
     "tab": "Норма"
@@ -614,6 +675,7 @@ export const media={
     "caption": "Hepple I",
     "url": "talar-olt.html?case274=r2a",
     "focus": [0.16217, 0.2082, 0.26233, 0.4164],
+    "report22": {"description": "Дефект ограничен суставным хрящом блока таранной кости, подлежащая костная пластинка сохранена.", "conclusion": "Повреждение хряща блока таранной кости, Hepple I."},
     "file": "hepple276/rungprai-2.jpg",
     "flipY": false,
     "tab": "Хрящ"
@@ -623,6 +685,7 @@ export const media={
     "caption": "Hepple IIA",
     "url": "talar-olt.html?case274=r2cd",
     "focus": [0.80957, 0.23243, 0.2673, 0.42429],
+    "report22": {"description": "Под повреждённым хрящом блока таранной кости видна линия субхондрального перелома с перифокальным отёком костного мозга.", "conclusion": "Остеохондральное повреждение блока таранной кости, Hepple IIA."},
     "file": "hepple276/rungprai-2.jpg",
     "flipY": false,
     "tab": "Перелом"
@@ -632,6 +695,7 @@ export const media={
     "caption": "Hepple III",
     "url": "talar-olt.html?case274=r2e",
     "focus": [0.48628, 0.72296, 0.23482, 0.37273],
+    "report22": {"description": "Остеохондральный фрагмент отделён от подлежащей кости, остаётся в пределах ложа.", "conclusion": "Остеохондральное повреждение с отделением фрагмента без смещения, Hepple III."},
     "file": "hepple276/rungprai-2.jpg",
     "flipY": false,
     "tab": "Фрагмент"
@@ -642,6 +706,7 @@ export const media={
   "fields": "mass",
   "frames": [
    {
+    "report22": {"description": "После введения контрастного препарата определяется слабое усиление фиброгландулярной ткани.", "conclusion": "Слабое фоновое паренхиматозное усиление. Категорию BI-RADS по уровню фона не определяют."},
     "file": "breast-bpe/bpe-mild.webp",
     "title": "Слабое фоновое паренхиматозное усиление",
     "tab": "Фон"
@@ -651,6 +716,7 @@ export const media={
     "caption": "Динамическая T1",
     "url": "breast-real.html?quickPhoto=1#fibroadenoma",
     "focus": [0.24857, 0.54667, 0.47619, 0.90665],
+    "report22": {"description": "В молочной железе определяется овальное узловое образование с чётким контуром, накапливающее контрастный препарат.", "conclusion": "Морфология узла согласуется с фиброаденомой, установленной в исходном случае."},
     "file": "breast-real/fibroadenoma-dce.webp",
     "tab": "Фиброаденома"
    },
@@ -659,6 +725,7 @@ export const media={
     "caption": "Динамическая T1",
     "url": "breast-real.html?quickPhoto=1#invasive-mass",
     "focus": [0.73742, 0.51938, 0.51546, 0.8756],
+    "report22": {"description": "В молочной железе определяется узловое образование неправильной формы с неоднородным постконтрастным усилением.", "conclusion": "Образование подозрительно на злокачественное. В исходном случае установлена инвазивная карцинома."},
     "file": "breast-real/invasive-mass-dce.webp",
     "tab": "Карцинома"
    }
@@ -668,6 +735,7 @@ export const media={
   "fields": "nme",
   "frames": [
    {
+    "report22": {"description": "На постконтрастном изображении ткань молочной железы слабо накапливает контрастный препарат.", "conclusion": "Слабое фоновое паренхиматозное усиление. Этот кадр служит ориентиром для сравнения с NME."},
     "file": "breast-bpe/bpe-mild.webp",
     "title": "Слабое фоновое паренхиматозное усиление",
     "tab": "Фон"
@@ -676,6 +744,7 @@ export const media={
     "title": "Сегментарное усиление · DCIS",
     "caption": "Усиление в пределах сегмента",
     "url": "breast-real.html?quickPhoto=1#segmental-dcis",
+    "report22": {"description": "Определяется зона контрастного усиления без формирования объёмного образования, распределённая в пределах сегмента молочной железы.", "conclusion": "Сегментарное немассовое усиление (NME). В исходном случае установлена протоковая карцинома in situ."},
     "file": "breast-real/segmental-dcis-post.webp",
     "tab": "Сегмент"
    },
@@ -684,6 +753,7 @@ export const media={
     "caption": "После контрастирования",
     "url": "breast-real.html?quickPhoto=1#clumped-ilc",
     "focus": [0.55324, 0.48817, 0.70423, 0.80198],
+    "report22": {"description": "В зоне немассового усиления определяются неодинаковые по размеру сливные группы усиливающейся ткани.", "conclusion": "Немассовое усиление с внутренним рисунком clumped. В данном случае выявлена дольковая карцинома."},
     "file": "breast-real/clumped-ilc-sub.webp",
     "tab": "Clumped"
    },
@@ -692,6 +762,7 @@ export const media={
     "caption": "После контрастирования",
     "url": "breast-real.html?quickPhoto=1#linear-inflammation",
     "focus": [0.43286, 0.47762, 0.68027, 0.69876],
+    "report22": {"description": "В ретроареолярном отделе определяется участок контрастного усиления вдоль протоков.", "conclusion": "Перидуктальные изменения воспалительного характера по данным случая. Рисунок усиления неспецифичен."},
     "file": "breast-real/linear-inflammation-sub.webp",
     "tab": "Воспаление"
    }
@@ -707,16 +778,19 @@ export const media={
   ],
   "frames": [
    {
+    "report22": {"description": "На FIESTA на фоне яркого сигнала ликвора видны нервные структуры внутреннего слухового прохода.", "conclusion": "Нормальная анатомия внутреннего слухового прохода."},
     "file": "temporal-bone/iac-fiesta-ax.jpg",
     "title": "Внутренний слуховой проход · FIESTA",
     "tab": "Норма"
    },
    {
+    "report22": {"description": "В пределах внутреннего слухового прохода определяется контрастирующееся образование без видимого выхода в мостомозжечковую цистерну.", "conclusion": "Внутриканальная вестибулярная шваннома, Koos I."},
     "file": "neuro300/koos-0.jpg",
     "title": "Внутриканальная шваннома · T1 после контрастирования",
     "tab": "Koos I"
    },
    {
+    "report22": {"description": "Образование распространяется из внутреннего слухового прохода в мостомозжечковую цистерну.", "conclusion": "Вестибулярная шваннома, Koos III по данным полного исследования. На увеличенном фрагменте отношение к стволу видно не полностью."},
     "file": "neuro300/koos-2.jpg",
     "title": "Шваннома · Koos III",
     "tab": "Koos III"
@@ -736,6 +810,7 @@ export const media={
     "title": "Спинномозговой нерв L4",
     "caption": "T2 · Поперечный T2 Мультипланарная реконструкция",
     "focus": [0.3531, 0.3851, 0.52, 0.52],
+    "report22": {"description": "На поперечной реконструкции прослеживается спинномозговой нерв L4 в области межпозвонкового отверстия.", "conclusion": "Анатомический ориентир для оценки выходящего корешка L4."},
     "file": "spine-mri-source/fed56c7b31e52d18e4d60243075ed9a88830b54a66f3582152963ef25e7686e5.jpg",
     "point": [
      35.31,
@@ -745,13 +820,15 @@ export const media={
    },
    {
     "focus": [0.74, 0.65, 0.5, 0.53],
+    "report22": {"description": "На уровне L4–L5 определяются сужение латерального рецессуса и уменьшение просвета межпозвонкового отверстия.", "conclusion": "Сочетанный латеральный и фораминальный стеноз на уровне L4–L5."},
     "file": "spine6/zones.jpg",
     "title": "L4–L5 · рецессус и отверстие",
     "tab": "L4–L5"
    },
    {
+    "report22": {"description": "В таблице сопоставлены изменения просвета центрального канала, латерального рецессуса и межпозвонкового отверстия при разной выраженности стеноза.", "conclusion": "Сравнительная таблица. Единого заключения для всех ячеек нет."},
     "file": "spine6/29.jpg",
-    "title": "Три зоны сужения",
+    "title": "Стеноз · сравнительная таблица",
     "tab": "Три зоны"
    }
   ]
@@ -769,6 +846,7 @@ export const media={
     "title": "Межпозвоночный диск",
     "caption": "T2 · Поперечный T2 Мультипланарная реконструкция",
     "focus": [0.5219, 0.2313, 0.52, 0.52],
+    "report22": {"description": "На поперечном T2-ВИ видны задний контур межпозвонкового диска и прилежащая передняя стенка позвоночного канала.", "conclusion": "Анатомический ориентир для оценки заднего контура диска."},
     "file": "spine-mri-source/d2bfbfb5b934a4d9042c08ec7fe2d17d5175949a28d6a1207584ea0f0853c49b.jpg",
     "point": [
      52.19,
@@ -777,11 +855,13 @@ export const media={
     "tab": "Норма"
    },
    {
+    "report22": {"description": "В костном мозге по обе стороны диска вдоль замыкательных пластинок определяются зоны сниженного сигнала на T1-ВИ и повышенного на жидкостно-чувствительной серии.", "conclusion": "Дегенеративные изменения прилежащего костного мозга по типу Modic I."},
     "file": "spine246/infection-5.png",
     "title": "Изменения Modic I",
     "tab": "Modic I"
    },
    {
+    "report22": {"description": "Изменения сигнала распространяются на диск, смежные замыкательные пластинки и прилежащие отделы тел позвонков. Видны паравертебральные изменения.", "conclusion": "Картина подозрительна на инфекционный спондилодисцит."},
     "file": "spine246/infection-1.png",
     "title": "Спондилодисцит",
     "tab": "Инфекция"
@@ -801,6 +881,7 @@ export const media={
     "title": "Боковое окологлоточное пространство",
     "caption": "Фронтальный",
     "focus": [0.6141, 0.2903, 0.52, 0.52],
+    "report22": {"description": "На корональном срезе латеральнее стенки глотки прослеживается жировая клетчатка окологлоточного пространства.", "conclusion": "Нормальная анатомия окологлоточного пространства."},
     "file": "face-neck-mri-source/e0139437cb4f553fb0418ba2ed01a007fc26888d77afe7c4ba6808e383ec79a3.jpg",
     "point": [
      61.41,
@@ -812,6 +893,7 @@ export const media={
     "title": "Околоушное пространство",
     "caption": "Аксиальный",
     "focus": [0.7535, 0.4593, 0.52, 0.52],
+    "report22": {"description": "На аксиальном срезе видна околоушная слюнная железа позади ветви нижней челюсти.", "conclusion": "Нормальная анатомия околоушного пространства."},
     "file": "face-neck-mri-source/bc08ba5eae68495cdf9f5b49711c578c1c17305acb176deb03edcb3c2e51f152.jpg",
     "point": [
      75.35,
@@ -825,6 +907,7 @@ export const media={
     "caption": "Корональная T2 · компонент в обеих долях железы, конфигурация песочных часов. · Kim et al. 2022, рис. 1A",
     "url": "focus21.html?topic=gland&shot=pleo",
     "focus": [0.8, 0.51, 0.4, 0.52],
+    "report22": {"description": "В левой околоушной железе определяется образование в форме песочных часов, занимающее поверхностную и глубокую доли.", "conclusion": "Образование обеих долей левой околоушной железы. В опубликованном случае плеоморфная аденома."},
     "file": "evidence21/pleo.jpg"
    },
    {
@@ -833,6 +916,7 @@ export const media={
     "caption": "Аксиальная T2 · дорсальный компонент относительно тёмный. Спереди отмечено кровоизлияние после пункции. · Kim et al. 2022, рис. 2C",
     "url": "focus21.html?topic=gland&shot=war",
     "focus": [0.21, 0.52, 0.42, 0.5],
+    "report22": {"description": "В правой околоушной железе определяется неоднородное образование с относительно низким сигналом дорсального компонента на T2-ВИ и кровоизлиянием спереди.", "conclusion": "Образование правой околоушной железы, в исходном случае опухоль Уортина."},
     "file": "evidence21/war.jpg"
    },
    {
@@ -841,6 +925,7 @@ export const media={
     "caption": "ИКД · высокий сигнал в опухоли. Сравните с T2 того же пациента. · Kim et al. 2022, рис. 1F",
     "url": "focus21.html?topic=gland&shot=pleo-adc",
     "focus": [0.79, 0.65, 0.42, 0.52],
+    "report22": {"description": "Образование левой околоушной железы имеет высокий сигнал на карте ИКД.", "conclusion": "Высокий ИКД в плеоморфной аденоме левой околоушной железы по данным случая."},
     "file": "evidence21/pleo-adc.jpg"
    },
    {
@@ -849,6 +934,7 @@ export const media={
     "caption": "ИКД снижен в усиливающемся компоненте. Изолированно этот признак неспецифичен. · Kim et al. 2022, рис. 2F",
     "url": "focus21.html?topic=gland&shot=war-adc",
     "focus": [0.23, 0.62, 0.44, 0.46],
+    "report22": {"description": "В усиливающейся части образования правой околоушной железы ИКД снижен.", "conclusion": "Участок ограничения диффузии в опухоли Уортина. Низкий ИКД сам по себе не доказывает злокачественность."},
     "file": "evidence21/war-adc.jpg"
    }
   ]
@@ -866,6 +952,7 @@ export const media={
     "title": "Поднижнечелюстные узлы",
     "caption": "Фронтальный",
     "focus": [0.7051, 0.4393, 0.52, 0.52],
+    "report22": {"description": "В поднижнечелюстной области по краю слюнной железы видны лимфатические узлы.", "conclusion": "Анатомический ориентир для локализации узлов уровня Ib."},
     "file": "face-neck-mri-source/1458244d68aaf9c662013a58dc7284b8447fe2d28d48cccd53bbc9e61d291621.jpg",
     "point": [
      70.51,
@@ -877,6 +964,7 @@ export const media={
     "title": "Поверхностные околоушные узлы",
     "caption": "Аксиальный",
     "focus": [0.8162, 0.4224, 0.52, 0.52],
+    "report22": {"description": "Поверхностно в околоушной области прослеживаются лимфатические узлы.", "conclusion": "Нормальное расположение поверхностных околоушных лимфатических узлов."},
     "file": "face-neck-mri-source/c61e4a85ff17c442e1b8c59b04e2ed36ae45f2cb67dde0d1e726f1ced7bea19e.jpg",
     "point": [
      81.62,
@@ -890,6 +978,7 @@ export const media={
     "caption": "T2 · аксиально. Узел с жидкостным центром напоминает гнойный лимфаденит. · Hirvonen et al. 2023, рис. 32a",
     "url": "focus21.html?topic=node&shot=node0",
     "focus": [0.27, 0.45, 0.48, 0.55],
+    "report22": {"description": "В шейном лимфатическом узле определяется центральная зона жидкостного сигнала на T2-ВИ.", "conclusion": "Некротически изменённый лимфоузел. В исходном случае подтверждён инфицированный метастаз."},
     "file": "evidence21/node0.jpg"
    },
    {
@@ -898,6 +987,7 @@ export const media={
     "caption": "T2 · аксиально. Под грудино-ключично-сосцевидной мышцей видна жидкостная полость. · Hirvonen et al. 2023, рис. 31a",
     "url": "focus21.html?topic=node&shot=cyst0",
     "focus": [0.72, 0.46, 0.54, 0.56],
+    "report22": {"description": "Под грудино-ключично-сосцевидной мышцей определяется полость с высоким сигналом содержимого на T2-ВИ.", "conclusion": "Боковое кистозное образование шеи. В исходном случае инфицированная киста второй жаберной щели."},
     "file": "evidence21/cyst0.jpg"
    },
    {
@@ -906,6 +996,7 @@ export const media={
     "caption": "T1 + КУ · аксиально. Пунктирная стрелка указывает на второй изменённый узел с противоположной стороны. · Hirvonen et al. 2023, рис. 32b",
     "url": "focus21.html?topic=node&shot=node1",
     "focus": [0.31, 0.52, 0.51, 0.54],
+    "report22": {"description": "Контрастный препарат накапливается по периферии некротически изменённого узла. На противоположной стороне виден ещё один изменённый узел.", "conclusion": "Двусторонние изменения шейных лимфоузлов. В исходном случае верифицирован метастаз с вторичным инфицированием."},
     "file": "evidence21/node1.jpg"
    },
    {
@@ -914,6 +1005,7 @@ export const media={
     "caption": "T1 + КУ · аксиально. Оцените стенку и воспалительную реакцию вокруг полости. · Hirvonen et al. 2023, рис. 31b",
     "url": "focus21.html?topic=node&shot=cyst1",
     "focus": [0.71, 0.5, 0.51, 0.55],
+    "report22": {"description": "После введения контрастного препарата отчётливо видны стенка бокового кистозного образования шеи и воспалительные изменения окружающей клетчатки.", "conclusion": "Воспалительные изменения вокруг кисты второй жаберной щели по данным случая."},
     "file": "evidence21/cyst1.jpg"
    },
    {
@@ -922,6 +1014,7 @@ export const media={
     "caption": "ИКД · аксиально. Низкий ИКД содержимого возможен при вторичной инфекции метастаза. · Hirvonen et al. 2023, рис. 32c",
     "url": "focus21.html?topic=node&shot=node2",
     "focus": [0.29, 0.49, 0.5, 0.53],
+    "report22": {"description": "В жидкостном центре изменённого шейного узла определяется участок сниженного ИКД.", "conclusion": "Ограничение диффузии содержимого некротического узла. В данном случае инфекция осложнила метастатическое поражение."},
     "file": "evidence21/node2.jpg"
    },
    {
@@ -930,6 +1023,7 @@ export const media={
     "caption": "ИКД · аксиально. Обратите внимание на слоистость содержимого. · Hirvonen et al. 2023, рис. 31c",
     "url": "focus21.html?topic=node&shot=cyst2",
     "focus": [0.73, 0.46, 0.48, 0.53],
+    "report22": {"description": "Содержимое бокового кистозного образования шеи неоднородно, на карте ИКД различимы слои с разным сигналом.", "conclusion": "Неоднородное содержимое инфицированной кисты второй жаберной щели. Характер полости по ИКД не устанавливается."},
     "file": "evidence21/cyst2.jpg"
    }
   ]
@@ -947,6 +1041,7 @@ export const media={
     "title": "Локтевой нерв",
     "caption": "PD-SPIR · Аксиальный",
     "focus": [0.8203, 0.5597, 0.52, 0.52],
+    "report22": {"description": "Позади медиального надмыщелка плечевой кости в кубитальном канале прослеживается локтевой нерв.", "conclusion": "Нормальное расположение локтевого нерва в кубитальном канале."},
     "file": "elbow-images/pd-ax1-017.jpg",
     "point": [
      82.03,
@@ -956,11 +1051,13 @@ export const media={
    },
    {
     "focus": [0.42, 0.72, 0.54, 0.5],
+    "report22": {"description": "В кубитальном канале локтевой нерв локально утолщён, сигнал от него повышен на жидкостно-чувствительной серии.", "conclusion": "МР-признаки невропатии локтевого нерва на уровне кубитального канала."},
     "file": "elbow-nerves-synovium/cubital-axial.jpg",
     "title": "Кубитальный канал · аксиальный срез",
     "tab": "Локтевой"
    },
    {
+    "report22": {"description": "В области супинатора изменён сигнал от глубокой ветви лучевого нерва, в мышцах-разгибателях видны отёкоподобные изменения.", "conclusion": "Признаки невропатии заднего межкостного нерва с денервационными изменениями разгибателей."},
     "file": "elbow-nerves-synovium/pin-fs.jpg",
     "title": "Задний межкостный нерв · FS",
     "tab": "ЗМН"
@@ -980,6 +1077,7 @@ export const media={
     "title": "Двуглавая мышца плеча - Сухожилие",
     "caption": "PD-SPIR · Аксиальный",
     "focus": [0.5406, 0.4806, 0.52, 0.52],
+    "report22": {"description": "В локтевой ямке прослеживается низкосигнальное дистальное сухожилие двуглавой мышцы плеча.", "conclusion": "Анатомический ориентир для оценки хода дистального сухожилия бицепса."},
     "file": "elbow-images/pd-ax2-012.jpg",
     "point": [
      54.06,
@@ -989,12 +1087,14 @@ export const media={
    },
    {
     "focus": [0.56, 0.5, 0.61, 0.61],
+    "report22": {"description": "Дистальное сухожилие двуглавой мышцы плеча неоднородно, вокруг него определяется жидкостный сигнал.", "conclusion": "МР-картина тендинопатии дистального сухожилия бицепса."},
     "file": "elbow-tendons/biceps-tend-axial.jpg",
     "title": "Тендинопатия бицепса",
     "tab": "Тендинопатия"
    },
    {
     "focus": [0.49, 0.24, 0.46, 0.47],
+    "report22": {"description": "Непрерывность дистального сухожилия двуглавой мышцы плеча нарушена на всю толщину. В зоне повреждения определяется гематома.", "conclusion": "Полный разрыв дистального сухожилия двуглавой мышцы плеча."},
     "file": "elbow-tendons/biceps-full.jpg",
     "title": "Полный разрыв",
     "tab": "Разрыв"
@@ -1014,6 +1114,7 @@ export const media={
     "title": "Головка бедренной кости",
     "caption": "PD-SPIR · Сагиттальный",
     "focus": [0.4422, 0.4627, 0.52, 0.52],
+    "report22": {"description": "На сагиттальном срезе головка бедренной кости имеет плавный контур, прослеживается субхондральная пластинка.", "conclusion": "Нормальная анатомия головки бедренной кости."},
     "file": "hip-mri-source/c6399755725230d38c8935826cf8f28f06305b1a5c59fb094d5717a0953e7f98.jpg",
     "point": [
      44.22,
@@ -1023,18 +1124,21 @@ export const media={
    },
    {
     "focus": [0.72, 0.5, 0.51, 0.92],
+    "report22": {"description": "На T1-ВИ субхондральный сегмент головки бедренной кости очерчен низкосигнальным ободком. На STIR видна двойная линия.", "conclusion": "МР-признаки остеонекроза головки бедренной кости. Для стадирования необходима оценка целостности и контура субхондральной кости."},
     "file": "hip275/mak-8.jpg",
     "title": "МР-паттерн: географический сегмент и двойная линия",
     "tab": "Некроз"
    },
    {
     "focus": [0.76, 0.51, 0.51, 0.95],
+    "report22": {"description": "В головке бедренной кости на фоне отёкоподобных изменений костного мозга видна субхондральная полоса низкого сигнала.", "conclusion": "Картина наиболее соответствует субхондральному недостаточностному перелому головки бедренной кости."},
     "file": "hip275/mak-7.jpg",
     "title": "Имитатор: субхондральный недостаточностный перелом",
     "tab": "Перелом"
    },
    {
     "focus": [0.47, 0.5, 0.7, 0.7],
+    "report22": {"description": "Отёкоподобные изменения костного мозга распространяются на головку и шейку бедренной кости. Очерченного некротического сегмента в данном примере нет.", "conclusion": "Синдром отёка костного мозга проксимального отдела бедренной кости. Транзиторный характер подтверждается в динамике."},
     "file": "hip275/mak-11.jpg",
     "title": "Имитатор: транзиторный отёк / остеопороз",
     "tab": "Отёк"
@@ -1054,6 +1158,7 @@ export const media={
     "title": "Седалищный нерв",
     "caption": "PD-SPIR · Аксиальный",
     "focus": [0.5703, 0.6045, 0.52, 0.52],
+    "report22": {"description": "В глубоком ягодичном пространстве виден седалищный нерв под большой ягодичной мышцей.", "conclusion": "Нормальная анатомия седалищного нерва в ягодичной области."},
     "file": "hip-mri-source/cac7f7aa30474aa07be05466517b6d5618888254b19f8d5ba3b2f1f78f7d9da9.jpg",
     "point": [
      57.03,
@@ -1063,11 +1168,13 @@ export const media={
    },
    {
     "focus": [0.5, 0.74, 0.99, 0.52],
+    "report22": {"description": "Одна из ветвей седалищного нерва проходит через толщу грушевидной мышцы.", "conclusion": "Вариант взаимоотношений седалищного нерва и грушевидной мышцы. Сам по себе не доказывает компрессию."},
     "file": "hip275/kumar-1.jpg",
     "title": "Седалищный нерв и грушевидная мышца",
     "tab": "Грушевидная"
    },
    {
+    "report22": {"description": "Внекостный компонент опухоли переднего отдела вертлужной впадины распространяется к запирательному каналу.", "conclusion": "Возможная опухолевая компрессия запирательного нерва при хондросаркоме в представленном случае."},
     "file": "hip275/kumar-10.jpg",
     "title": "Запирательный нерв: объёмная причина компрессии",
     "tab": "Запирательный"
@@ -1085,6 +1192,7 @@ export const media={
   ],
   "frames": [
    {
+    "report22": {"description": "На T2-ВИ в области почечного синуса прослеживаются сосудистые структуры и почечная лоханка.", "conclusion": "Анатомический ориентир ворот почки."},
     "file": "abd-mr1.webp",
     "tile": 18,
     "title": "Ворота почек",
@@ -1093,12 +1201,14 @@ export const media={
    },
    {
     "focus": [0.5, 0.57, 0.37, 0.87],
+    "report22": {"description": "В почке определяется чётко очерченное образование с однородным жидкостным содержимым и тонкой стенкой, без усиливающегося тканевого компонента.", "conclusion": "Простая киста почки, Bosniak I по данным исследования."},
     "file": "renal-adrenal-mri/renal-cyst.jpg",
     "title": "Простая киста · Bosniak I",
     "tab": "Киста"
    },
    {
     "focus": [0.73, 0.72, 0.53, 0.55],
+    "report22": {"description": "В образовании почки на субтракционном изображении выявляется слабое накопление контрастного препарата.", "conclusion": "Гиповаскулярное образование почки. В исходном случае установлен почечно-клеточный рак."},
     "file": "renal-adrenal-mri/renal-subtraction.jpg",
     "title": "Гиповаскулярный ПКР · усиление на субтракции",
     "tab": "ПКР"
@@ -1116,6 +1226,7 @@ export const media={
   ],
   "frames": [
    {
+    "report22": {"description": "В области ворот печени прослеживаются ветви воротной вены и прилежащие структуры портальных трактов.", "conclusion": "Нормальная анатомия ворот печени."},
     "file": "abd-mr1.webp",
     "tile": 9,
     "title": "Ворота печени",
@@ -1123,6 +1234,7 @@ export const media={
     "tab": "Норма"
    },
    {
+    "report22": {"description": "На T2-ВИ приведены исходное и контрольное изображения образования печени с изменением его объёма и структуры.", "conclusion": "Склерозирование гемангиомы печени в динамике по данным публикации.", "panels": [{"label": "A · корональная T2", "description": "На исходном T2-ВИ видно крупное неоднородное образование печени с дольчатым контуром.", "conclusion": "Гигантская гемангиома печени в исходном исследовании."}, {"label": "B · корональная T2 через 6 лет", "description": "Через 6 лет объём образования печени значительно уменьшился, структура изменилась.", "conclusion": "Инволюция гемангиомы с развитием склероза по данным публикации."}, {"label": "C · аксиальная T2", "description": "На исходном T2-ВИ видно крупное неоднородное образование печени с дольчатым контуром.", "conclusion": "Гигантская гемангиома печени в исходном исследовании."}, {"label": "D · аксиальная T2 через 6 лет", "description": "Через 6 лет объём образования печени значительно уменьшился, структура изменилась.", "conclusion": "Инволюция гемангиомы с развитием склероза по данным публикации."}]},
     "file": "liver-mri/hemangioma-t2.jpg",
     "title": "Гемангиома · T2",
     "tab": "Гемангиома"
@@ -1139,6 +1251,7 @@ export const media={
   ],
   "frames": [
    {
+    "report22": {"description": "На T2-ВИ видна паренхима поджелудочной железы и прилежащие сосудистые структуры.", "conclusion": "Анатомический ориентир для оценки взаимоотношений поджелудочной железы с сосудами."},
     "file": "abd-mr1.webp",
     "tile": 12,
     "title": "Поджелудочная железа и сосуды",
@@ -1147,6 +1260,7 @@ export const media={
    },
    {
     "focus": [0.74, 0.27, 0.54, 0.54],
+    "report22": {"description": "Общий жёлчный и главный панкреатический протоки расширены с резким обрывом на уровне головки поджелудочной железы.", "conclusion": "Блок обоих протоков на уровне головки поджелудочной железы. В исходном случае протоковая аденокарцинома."},
     "file": "pancreas-mri/pdac-head.jpg",
     "title": "PDAC головки · обрыв двух протоков",
     "tab": "Обрыв протоков"
@@ -1163,18 +1277,21 @@ export const media={
   ],
   "frames": [
    {
+    "report22": {"description": "Хвост поджелудочной железы расположен кпереди от левой почки, между ними прослеживается жировая прослойка.", "conclusion": "Нормальные взаимоотношения органов левого забрюшинного пространства."},
     "file": "retroperitoneum-imaging/anatomy-mr.jpg",
     "title": "МР-анатомия · хвост поджелудочной и левая почка",
     "tab": "Норма"
    },
    {
     "focus": [0.25, 0.48, 0.49, 0.93],
+    "report22": {"description": "В полости малого таза определяется объёмное образование с неоднородной структурой и выраженным мягкотканным компонентом.", "conclusion": "В исходном случае установлена дедифференцированная липосаркома. Тип опухоли требует морфологической верификации."},
     "file": "retroperitoneum-imaging/dedifferentiated.jpg",
     "title": "Дедифференцированная липосаркома · МРТ малого таза",
     "tab": "Липосаркома"
    },
    {
     "focus": [0.25, 0.51, 0.51, 0.66],
+    "report22": {"description": "В забрюшинном пространстве вдоль аорты определяется пласт мягкотканного сигнала, охватывающий сосуд.", "conclusion": "Периаортальные изменения, характерные для забрюшинного фиброза."},
     "file": "retroperitoneum-imaging/fibrosis-mr.jpg",
     "title": "Забрюшинный фиброз · МРТ периаортальных изменений",
     "tab": "Фиброз"
@@ -1194,6 +1311,7 @@ export const media={
     "title": "Головка бедренной кости",
     "caption": "PD-SPIR · Сагиттальный",
     "focus": [0.4422, 0.4627, 0.52, 0.52],
+    "report22": {"description": "На сагиттальном срезе прослеживается ровный контур головки бедренной кости с непрерывной субхондральной пластинкой.", "conclusion": "Анатомический ориентир для оценки субхондральной кости."},
     "file": "hip-mri-source/c6399755725230d38c8935826cf8f28f06305b1a5c59fb094d5717a0953e7f98.jpg",
     "point": [
      44.22,
@@ -1203,12 +1321,14 @@ export const media={
    },
    {
     "focus": [0.72, 0.5, 0.51, 0.92],
+    "report22": {"description": "На T1-ВИ субхондральный сегмент головки бедренной кости отграничен ободком низкого сигнала. На STIR видна двойная линия.", "conclusion": "МР-признаки остеонекроза головки бедренной кости."},
     "file": "hip275/mak-8.jpg",
     "title": "МР-паттерн: географический сегмент и двойная линия",
     "tab": "Некроз"
    },
    {
     "focus": [0.24, 0.52, 0.52, 0.82],
+    "report22": {"description": "Вдоль нижнемедиальной поверхности шейки бедренной кости определяется линейная зона низкого сигнала с прилежащим отёком костного мозга.", "conclusion": "Стресс-перелом шейки бедренной кости на стороне компрессии."},
     "file": "hip275/mak-6.jpg",
     "title": "Шейка бедра: компрессионный стресс-перелом",
     "tab": "Перелом"
@@ -1228,11 +1348,13 @@ export const media={
     "title": "Вход в канал Гийона у гороховидной кости",
     "caption": "Аксиальная PD FS",
     "focus": [0.57031, 0.42612, 0.39844, 0.3806],
+    "report22": {"description": "На уровне гороховидной кости виден вход в канал Гийона с проходящим в нём локтевым сосудисто-нервным пучком.", "conclusion": "Нормальная топография входа в канал Гийона."},
     "file": "wrist-images/pd-ax-012.jpg",
     "tab": "Норма"
    },
    {
     "focus": [0.78958, 0.5, 0.42083, 0.74594],
+    "report22": {"description": "В канале Гийона определяется кистозное образование, прилежащее к ветвям локтевого нерва.", "conclusion": "Ганглий канала Гийона с возможным компрессионным воздействием на локтевой нерв."},
     "file": "wrist-comparisons/guyon-compression.webp",
     "title": "Ганглий в канале Гийона",
     "tab": "Ганглий"
@@ -1243,6 +1365,7 @@ export const media={
     "caption": "Аксиальная PD FS · уровень компрессии и дистальнее. Жёлтые стрелки показывают изменения разгибателей. · Mangi et al. 2022, рис. 8d–e",
     "url": "focus21.html?topic=forearm&shot=pin",
     "focus": [0.25, 0.49, 0.5, 0.9],
+    "report22": {"description": "Изменения заднего межкостного нерва сочетаются с повышением сигнала от мышц-разгибателей на PD FS дистальнее уровня компрессии.", "conclusion": "Денервационные изменения разгибателей в зоне иннервации заднего межкостного нерва."},
     "file": "evidence21/pin.jpg"
    },
    {
@@ -1250,6 +1373,7 @@ export const media={
     "title": "Передний межкостный нерв · квадратный пронатор",
     "caption": "Аксиальные PD FS и PD · отёк и уменьшение объёма квадратного пронатора. Отдельная сдавливающая масса не выявлена. · Mangi et al. 2022, рис. 13",
     "url": "focus21.html?topic=forearm&shot=ain",
+    "report22": {"description": "Сигнал от квадратного пронатора повышен на PD FS, объём мышцы уменьшен.", "conclusion": "Денервационные изменения квадратного пронатора в зоне иннервации переднего межкостного нерва. Причина по этим срезам не установлена."},
     "file": "evidence21/ain.jpg"
    }
   ]
@@ -1269,6 +1393,7 @@ export const media={
     "caption": "Аксиальная T1 · синяя стрелка указывает на жировое образование, белая — на задний межкостный нерв. · Mangi et al. 2022, рис. 8c",
     "url": "focus21.html?topic=arm&shot=sup",
     "focus": [0.43, 0.44, 0.62, 0.62],
+    "report22": {"description": "В толще супинатора определяется образование с сигналом жировой ткани, прилежащее к глубокой ветви лучевого нерва.", "conclusion": "Липома супинатора в зоне прохождения глубокой ветви лучевого нерва."},
     "file": "evidence21/sup.jpg"
    },
    {
@@ -1277,6 +1402,7 @@ export const media={
     "caption": "Аксиальная T1 · в жировой массе видны толстые тёмные перегородки. Сравните с подкожным жиром. · Mashima et al. 2020, рис. 2a",
     "url": "focus21.html?topic=arm&shot=alt-arm",
     "focus": [0.42, 0.38, 0.73, 0.61],
+    "report22": {"description": "В подкожной клетчатке плеча определяется жировое образование с толстыми низкосигнальными перегородками.", "conclusion": "Признаки атипичного липоматозного образования. В исходном случае подтверждена атипичная липоматозная опухоль."},
     "file": "evidence21/alt-arm.jpg"
    },
    {
@@ -1285,6 +1411,7 @@ export const media={
     "caption": "Аксиальная PD FS · уровень компрессии и дистальнее. Жёлтые стрелки показывают изменения разгибателей. · Mangi et al. 2022, рис. 8d–e",
     "url": "focus21.html?topic=arm&shot=pin",
     "focus": [0.25, 0.49, 0.5, 0.9],
+    "report22": {"description": "На аксиальных PD FS видны изменения заднего межкостного нерва и отёкоподобное повышение сигнала в мышцах-разгибателях.", "conclusion": "Признаки невропатии заднего межкостного нерва с денервацией разгибателей."},
     "file": "evidence21/pin.jpg"
    }
   ]
@@ -1302,6 +1429,7 @@ export const media={
     "title": "Общий малоберцовый нерв",
     "caption": "Колено",
     "focus": [0.3434, 0.7602, 0.52, 0.52],
+    "report22": {"description": "В области шейки малоберцовой кости прослеживается общий малоберцовый нерв.", "conclusion": "Нормальная топография общего малоберцового нерва."},
     "file": "lower-limb-mri-source/58ca45e50ecb4b114b1e080e82bfd500b9e7d60c4ed101d15a7fde56e448d800.jpg",
     "point": [
      34.34,
@@ -1311,6 +1439,7 @@ export const media={
    },
    {
     "focus": [0.3057, 0.67998, 0.6114, 0.59873],
+    "report22": {"description": "По ходу общего малоберцового нерва определяется вытянутое жидкостное образование, расширяющее ствол нерва.", "conclusion": "Интраневральный ганглий общего малоберцового нерва."},
     "file": "knee272/chien-fig40.jpeg",
     "title": "Интраневральный ганглий малоберцового нерва",
     "tab": "Ганглий"
@@ -1321,6 +1450,7 @@ export const media={
     "caption": "T1, PD FS и КТ (d). Внекостный компонент хондросаркомы у запирательного канала. Жёлтый круг — денервация наружной запирательной, короткой и большой приводящих мышц. · Kumar et al. 2023, рис. 10",
     "url": "focus21.html?topic=adductor&shot=obt",
     "focus": [0.74, 0.28, 0.54, 0.55],
+    "report22": {"description": "Слева внекостный компонент опухоли распространяется к запирательному каналу. В приводящих мышцах видны денервационные изменения.", "conclusion": "Признаки компрессии левого запирательного нерва опухолью. В исходном случае хондросаркома."},
     "file": "evidence21/obt.jpg"
    }
   ]
@@ -1340,6 +1470,7 @@ export const media={
     "caption": "Аксиальные T1 FS и T2 · чёткая граница. Диагноз подтверждён после удаления. · Knebel et al. 2019, рис. 2a–b",
     "url": "focus21.html?topic=leg&shot=glute",
     "focus": [0.25, 0.51, 0.5, 0.94],
+    "report22": {"description": "В толще ягодичной мышцы выявлено отграниченное образование с сигналом жировой ткани, подавляющимся на T1 FS.", "conclusion": "МР-картина внутримышечной липомы ягодичной области."},
     "file": "evidence21/glute.jpg"
    },
    {
@@ -1347,6 +1478,7 @@ export const media={
     "title": "Атипичная липоматозная опухоль бедра",
     "caption": "Корональные T1 и T1 FS с КУ · нежировые участки и выраженное усиление. Разное жироподавление учитывайте при сравнении. · Knebel et al. 2019, рис. 3a–b",
     "url": "focus21.html?topic=leg&shot=alt-leg",
+    "report22": {"description": "В жировом образовании бедра определяются нежировые участки с выраженным постконтрастным усилением.", "conclusion": "МР-признаки атипичного липоматозного образования. Верифицирована атипичная липоматозная опухоль."},
     "file": "evidence21/alt-leg.jpg"
    }
   ]
@@ -1358,6 +1490,7 @@ export const media={
     "title": "≈ Межсфинктерное пространство",
     "caption": "Сагиттальный · область анального канала",
     "focus": [0.4886, 0.6636, 0.52, 0.52],
+    "report22": {"description": "На сагиттальном срезе видны анальный канал и окружающие сфинктерные структуры.", "conclusion": "Анатомический ориентир. Отношение хода к сфинктерам уточняют на косоаксиальных и косокорональных срезах."},
     "file": "male-pelvis-mri-images/sag-001.jpg",
     "point": [
      48.86,
@@ -1367,12 +1500,14 @@ export const media={
    },
    {
     "focus": [0.16723, 0.25443, 0.33446, 0.45644],
+    "report22": {"description": "Слева между внутренним и наружным анальными сфинктерами прослеживается свищевой ход без пересечения наружного сфинктера.", "conclusion": "Левосторонний межсфинктерный свищ, Parks I."},
     "file": "perianal-cases/aly-1.jpg",
     "title": "Межсфинктерный ход",
     "tab": "Ход"
    },
    {
     "focus": [0.5, 0.5, 0.33333, 0.9119],
+    "report22": {"description": "Справа между внутренним и наружным анальными сфинктерами определяется полость с жидкостным содержимым.", "conclusion": "Правостороннее межсфинктерное скопление жидкости. Для градации по St James необходимо оценить верхнюю границу и дополнительные ходы."},
     "file": "perianal-cases/aly-2.jpg",
     "title": "Межсфинктерная полость",
     "tab": "Полость"
@@ -1386,6 +1521,7 @@ export const media={
     "title": "Прямая кишка",
     "caption": "Сагиттальный",
     "focus": [0.6256, 0.3696, 0.52, 0.52],
+    "report22": {"description": "На сагиттальном срезе прослеживаются прямая кишка, окружающая мезоректальная клетчатка и аноректальный переход.", "conclusion": "Нормальная топография прямой кишки в сагиттальной плоскости."},
     "file": "male-pelvis-mri-images/sag-007.jpg",
     "point": [
      62.56,
@@ -1395,12 +1531,14 @@ export const media={
    },
    {
     "focus": [0.24, 0.51, 0.51, 0.96],
+    "report22": {"description": "Опухолевая ткань выходит за наружный контур мышечного слоя стенки прямой кишки в мезоректальную клетчатку.", "conclusion": "Признаки экстрамуральной инвазии опухоли прямой кишки, mrT3.", "panels": [{"label": "a · пациент 1", "description": "В секторе 12–2 часов опухоль выходит за мышечный слой менее чем на 5 мм. Расстояние до мезоректальной фасции более 1 мм.", "conclusion": "Опухоль прямой кишки с экстрамуральной инвазией, mrT3. По отношению к первичной опухоли MRF свободна."}, {"label": "b · пациент 2", "description": "В секторе 4–6 часов опухоль распространяется в мезоректальную клетчатку и на широком протяжении прилежит к мезоректальной фасции.", "conclusion": "Опухоль прямой кишки с выраженной экстрамуральной инвазией, mrT3, MRF+."}]},
     "file": "rectal-cases/anatomy-01.jpg",
     "title": "T3 · экстрамуральный компонент",
     "tab": "T3"
    },
    {
     "focus": [0.25, 0.5, 0.45204, 1.0],
+    "report22": {"description": "На изображениях показано отношение опухоли прямой кишки к окружающим анатомическим структурам.", "conclusion": "Два разных случая. Положение опухоли и состояние фасции оцениваются раздельно.", "panels": [{"label": "a · пациент 1", "description": "Слева экстрамуральный компонент опухоли прямой кишки распространяется до мезоректальной фасции с её вовлечением.", "conclusion": "Опухоль прямой кишки, mrT3d по исходной публикации, MRF+."}, {"label": "b · пациент 2", "description": "Между нижнеампулярной опухолью и сфинктерным комплексом сохранена жировая прослойка толщиной 1–2 мм по данным авторов.", "conclusion": "Низко расположенная опухоль прямой кишки, mrT3b по публикации. Измерена прослойка до сфинктерного комплекса, статус MRF по ней не определяется."}]},
     "file": "rectal-cases/staging-13.png",
     "title": "Мезоректальная фасция",
     "tab": "MRF"
@@ -1420,6 +1558,7 @@ export const media={
     "title": "Абсцесс · пример",
     "caption": "T1 после контрастирования",
     "focus": [0.39, 0.6, 0.7, 0.57],
+    "report22": {"description": "В паренхиме головного мозга определяется многокамерное образование с относительно тонким усиливающимся ободком вокруг неусиливающегося содержимого.", "conclusion": "Возможен абсцесс головного мозга. Для дифференциальной диагностики необходима оценка содержимого на DWI и карте ИКД."},
     "file": "infect287/abscess-gd.png",
     "url": "brain-infections.html?condition306=abscess&case306=abscess-gd&panel306=1&infectionCompare=1#infection-comparisons"
    },
@@ -1428,6 +1567,7 @@ export const media={
     "title": "Глиобластома · пример",
     "caption": "T1 после контрастирования",
     "focus": [0.46, 0.51, 0.59, 0.56],
+    "report22": {"description": "В веществе головного мозга определяется образование с неравномерным кольцевидным усилением и неусиливающимся центральным участком.", "conclusion": "Подозрение на опухоль с некротическим компонентом. В представленном случае глиобластома."},
     "file": "infect287/gbm-gd.png",
     "url": "brain-infections.html?condition306=abscess&case306=abscess-gd&panel306=1&infectionCompare=1#infection-comparisons"
    }
@@ -1446,6 +1586,7 @@ export const media={
     "title": "Расширенная перимедуллярная вена",
     "caption": "Сагиттальная T2 · красная стрелка",
     "focus": [0.67, 0.61, 0.76, 0.35],
+    "report22": {"description": "На сагиттальном T2-ВИ вдоль поверхности спинного мозга прослеживается расширенная сосудистая структура с потерей сигнала от кровотока.", "conclusion": "Расширение перимедуллярной вены. Изолированный признак не подтверждает дуральную артериовенозную фистулу."},
     "file": "davf/spine-a.webp",
     "url": "dural-av-fistula.html?branch=spine"
    },
@@ -1454,6 +1595,7 @@ export const media={
     "title": "Извитой сосуд по поверхности спинного мозга",
     "caption": "Тот же пациент · после контрастирования",
     "focus": [0.65, 0.62, 0.68, 0.35],
+    "report22": {"description": "После контрастирования по поверхности спинного мозга отчётливо прослеживается извитой сосуд.", "conclusion": "Расширенный перимедуллярный сосуд. При подозрении на артериовенозный шунт необходима оценка всего сосудистого рисунка."},
     "file": "davf/spine-b.webp",
     "url": "dural-av-fistula.html?branch=spine"
    }
@@ -1472,6 +1614,7 @@ export const media={
     "title": "Болезнь Кинбека · деформация кости",
     "caption": "Составная иллюстрация · рентгенография, КТ и МРТ",
     "focus": [0.24935, 0.75, 0.45984, 0.5],
+    "report22": {"description": "На сопоставленных рентгенограммах, КТ и МРТ определяются изменение структуры и деформация полулунной кости.", "conclusion": "Признаки остеонекроза полулунной кости с деформацией, болезнь Кинбека."},
     "file": "wrist-comparisons/kienbock.jpg",
     "url": "wrist-clinical.html#kienbock"
    },
@@ -1480,6 +1623,7 @@ export const media={
     "title": "Локтезапястная импакция",
     "caption": "Корональная T2 FS · локтевая сторона полулунной кости",
     "focus": [0.68, 0.64, 0.59, 0.59],
+    "report22": {"description": "В локтевой части полулунной кости на T2 FS видны субхондральные изменения с повышением сигнала костного мозга.", "conclusion": "Изменения характерны для локтезапястной импакции."},
     "file": "wrist-comparisons/impaction-wear.jpg",
     "url": "wrist-clinical.html#ulnocarpal-impaction"
    }
@@ -1499,6 +1643,7 @@ export const media={
     "title": "Опухоль шейки матки",
     "caption": "T2 · сагиттальная плоскость",
     "focus": [0.55, 0.57, 0.78, 0.73107],
+    "report22": {"description": "На сагиттальном T2-ВИ в шейке матки определяется объёмное образование, нарушающее нормальную зональную структуру стромы.", "conclusion": "Опухоль шейки матки. Отношение к параметрию уточняется на косоаксиальных срезах."},
     "file": "uterine281/cc-6-a.jpg",
     "url": "cervical-cancer.html?ucase281=cc-6&frame=0#real281"
    },
@@ -1507,6 +1652,7 @@ export const media={
     "title": "Распространение в параметрий",
     "caption": "Тот же случай · косая T2",
     "focus": [0.52, 0.48, 0.78, 0.71037],
+    "report22": {"description": "На косоаксиальном T2-ВИ низкосигнальное стромальное кольцо прервано, опухолевая ткань распространяется за контур шейки в параметрий.", "conclusion": "МР-признаки параметриальной инвазии опухоли шейки матки."},
     "file": "uterine281/cc-6-b.jpg",
     "url": "cervical-cancer.html?ucase281=cc-6&frame=1#real281"
    }
@@ -1526,6 +1672,7 @@ export const media={
     "title": "Рак носоглотки",
     "caption": "T2 FS и T1 FS с КУ · асимметрия, утрачены перегородки, слева прерывается глубокая линия усиления слизистой. · Li et al. 2025, рис. 1a–b",
     "url": "focus21.html?topic=naso&shot=npc",
+    "report22": {"description": "Ткань носоглотки асимметрично утолщена, внутренние перегородки не прослеживаются. Слева прерывается глубокая линия контрастирования.", "conclusion": "Изменения подозрительны на злокачественную опухоль носоглотки."},
     "file": "evidence21/npc.jpg"
    },
    {
@@ -1533,6 +1680,7 @@ export const media={
     "title": "Аденоидная гиперплазия",
     "caption": "T2 FS и T1 FS с КУ · симметричная ткань, прослеживаются перегородки и глубокая линия усиления. · Li et al. 2025, рис. 1c–d",
     "url": "focus21.html?topic=naso&shot=hyper",
+    "report22": {"description": "Лимфоидная ткань носоглотки увеличена симметрично. Внутренние перегородки и глубокая линия контрастирования сохранены.", "conclusion": "Картина характерна для аденоидной гиперплазии."},
     "file": "evidence21/hyper.jpg"
    },
    {
@@ -1540,6 +1688,7 @@ export const media={
     "title": "Рак носоглотки · периневральное распространение",
     "caption": "T1 с КУ и нативная T1 · слева изменены видиев канал и область круглого отверстия. Сверьте крылонёбную ямку с другой стороной. · Li et al. 2025, рис. 3",
     "url": "focus21.html?topic=naso&shot=v2",
+    "report22": {"description": "Слева на стороне опухоли носоглотки определяются изменения по ходу видиева канала и в области круглого отверстия.", "conclusion": "Признаки периневрального распространения опухоли носоглотки слева по ходу нерва крыловидного канала и V2."},
     "file": "evidence21/v2.jpg"
    },
    {
@@ -1548,6 +1697,7 @@ export const media={
     "caption": "T2, карта ИКД, e-THRIVE и T1 с КУ. На ИКД белой звёздочкой обозначена опухоль, чёрной — отёк. · Tang et al. 2022, рис. 1",
     "url": "focus21.html?topic=tongue&shot=tongue",
     "focus": [0.25, 0.25, 0.51, 0.51],
+    "report22": {"description": "Вдоль правого края языка определяется опухоль с участком сниженного ИКД. На карте ИКД различимы опухолевая ткань и перифокальный отёк.", "conclusion": "Опухоль правого края языка. В исходном случае плоскоклеточный рак. По схеме без масштаба глубина инвазии не измеряется."},
     "file": "evidence21/tongue.jpg"
    }
   ]
@@ -1566,6 +1716,7 @@ export const media={
     "title": "Повреждение Мореля — Лавалле",
     "caption": "Корональная T1 и аксиальная T2 · скопление между подкожной клетчаткой и широкой фасцией бедра. Звёздочкой отмечена долька жира. · Kirchgesner et al. 2019, рис. 2",
     "url": "focus21.html?topic=thigh&shot=morel",
+    "report22": {"description": "Между подкожной клетчаткой и широкой фасцией бедра определяется протяжённое жидкостное скопление, содержащее жировую дольку.", "conclusion": "Картина закрытой отслойки мягких тканей типа Мореля — Лавалле."},
     "file": "evidence21/morel.jpg"
    },
    {
@@ -1574,6 +1725,7 @@ export const media={
     "caption": "Аксиальные PD FS от проксимального уровня к дистальному. На b сохранены медиальные волокна, на c видна ретрагированная культя. Кадр 5 показывает уровни срезов. · Weber et al. 2026, рис. 5",
     "url": "focus21.html?topic=thigh&shot=ham",
     "focus": [0.51, 0.22, 0.93, 0.46],
+    "report22": {"description": "Проксимальное сухожилие полуперепончатой мышцы почти полностью отделено от места прикрепления. Медиальные волокна сохранены, оторванная часть ретрагирована.", "conclusion": "Субтотальный проксимальный отрыв сухожилия полуперепончатой мышцы с ретракцией."},
     "file": "evidence21/ham.jpg"
    }
   ]
