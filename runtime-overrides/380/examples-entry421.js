@@ -64,6 +64,34 @@ export async function showPageExample(page,entry){
   entry.removeAttribute('aria-busy');
  }
 }
+// Retain the original controls and bookmarks inside an optional section.
+function groupWorksheets(page,entry){
+ const cards=document.querySelector('#reportCards,#neck-report,body[data-clinical] #panel3');
+ if(!cards||cards.querySelector('[data-worksheets22]'))return;
+ const drafts=[...cards.children].filter(c=>c.matches('article,.card')&&c.querySelector('.reportText,.example')&&c.querySelector('button'));
+ if(!drafts.length){
+  // uterine-cancer.js loads its data asynchronously, sometimes after window.load.
+  if(page==='cervical-cancer'&&cards.id==='reportCards'){
+   const observer=new MutationObserver(()=>{
+    if(!cards.querySelector('article .reportText'))return;
+    observer.disconnect();groupWorksheets(page,entry);
+   });
+   observer.observe(cards,{childList:true});
+  }
+  return;
+ }
+ const more=document.createElement('details'),label=document.createElement('summary');
+ more.dataset.worksheets22='1';label.textContent='Дополнительно · заготовки для заполнения';
+ more.append(label,...drafts);
+ const open=document.createElement('button');
+ open.type='button';open.textContent='Примеры описаний и заключений';
+ open.style.cssText=entry.style.cssText;
+ open.onclick=()=>showPageExample(page,open);
+ cards.prepend(open,more);
+ const hint=cards.querySelector(':scope > p.hint')||cards.previousElementSibling;
+ if(hint?.matches('p')&&/заготовки требуют заполнения|шаблоны требуют заполнения|заполните заготовку/i.test(hint.textContent))label.after(hint);
+ if(location.hash&&drafts.some(c=>c.id&&'#'+c.id===location.hash))more.open=true;
+}
 export function installForms(page){
  if(!hasExamples(page)||document.getElementById('formLink18'))return;
  const main=document.querySelector('main')||document.body;
@@ -72,6 +100,7 @@ export function installForms(page){
  entry.onclick=()=>showPageExample(page,entry);
  entry.id='formLink18';entry.setAttribute('aria-haspopup','dialog');
  entry.style.cssText='display:block;cursor:pointer;grid-column:1/-1;min-height:44px;max-width:100%;padding:6px 10px;white-space:normal;color:#a5e8dc;background:#17323f;border:1px solid #39616c;border-radius:10px;font:600 14px system-ui;margin:4px 0';
+ groupWorksheets(page,entry);
  entry.joinTasks=nav=>{
   entry.textContent='Пример';
   entry.setAttribute('aria-label','Пример описания и заключения');

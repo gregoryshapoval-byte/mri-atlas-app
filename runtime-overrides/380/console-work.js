@@ -143,29 +143,36 @@ function viewer(box,frames,area){
 export const reportGroups={
  "spine/epidural21": [
   "infection",
-  "disc"
+  "disc",
+  "v22-65"
  ],
  "brain/white": [
   "wm",
-  "ms"
+  "ms",
+  "v22-35"
  ],
  "brain/vent": [
   "vent",
-  "atrophy"
+  "atrophy",
+  "v22-33"
  ],
  "orbits/nerve": [
-  "optic"
+  "optic",
+  "v22-46"
  ],
  "orbits/mass": [
   "orb",
-  "apex"
+  "apex",
+  "v22-51"
  ],
  "shoulder/instability": [
   "labrum",
-  "slap"
+  "slap",
+  "v22-112"
  ],
  "shoulder/nerve": [
-  "supra"
+  "supra",
+  "v22-113"
  ],
  "wrist/disc": [
   "central",
@@ -176,7 +183,8 @@ export const reportGroups={
   "scaphol"
  ],
  "knee/line": [
-  "sif"
+  "sif",
+  "v22-106"
  ],
  "knee/meniscus": [
   "ramp",
@@ -189,47 +197,59 @@ export const reportGroups={
  ],
  "male-pelvis/pirads": [
   "pi",
-  "pzt"
+  "pzt",
+  "v22-14"
  ],
  "male-pelvis/pirr": [
-  "rr"
+  "rr",
+  "v22-16"
  ],
  "female-pelvis/myoma": [
   "myo",
-  "myo3"
+  "myo3",
+  "v22-27"
  ],
  "female-pelvis/cyst": [
-  "ov"
+  "ov",
+  "v22-25"
  ],
  "foot/cross": [
   "foot-lat",
   "foot-synd",
-  "foot-del"
+  "foot-del",
+  "v22-130"
  ],
  "foot/cartilage": [
-  "foot-olt"
+  "foot-olt",
+  "v22-125"
  ],
  "breast/mass": [
-  "mass"
+  "mass",
+  "v22-132"
  ],
  "breast/nme": [
-  "nme"
+  "nme",
+  "v22-3"
  ],
  "temporal-bone/Очаг в ВСП": [
-  "vest"
+  "vest",
+  "v22-48"
  ],
  "spine/Стеноз": [
-  "sten"
+  "sten",
+  "v22-60"
  ],
  "spine/Отёк позвонка": [
   "modic",
   "infection"
  ],
  "face-neck/Масса шеи": [
-  "gland"
+  "gland",
+  "v22-53"
  ],
  "face-neck/Узел на шее": [
-  "neck"
+  "neck",
+  "v22-133"
  ],
  "elbow/nerve": [
   "ulnar",
@@ -237,42 +257,53 @@ export const reportGroups={
  ],
  "elbow/front": [
   "biceps",
-  "epic"
+  "epic",
+  "v22-117"
  ],
  "hip/hip-0": [
   "on",
   "neckfx",
-  "collapse"
+  "collapse",
+  "v22-137",
+  "v22-138",
+  "v22-84"
  ],
  "hip/hip-6": [
   "sci",
-  "obt"
+  "obt",
+  "v22-140"
  ],
  "abdomen/Очаг в почке": [
   "renal",
-  "rcc"
+  "rcc",
+  "v22-70"
  ],
  "abdomen/Очаг печени": [
   "liver",
-  "fnh"
+  "fnh",
+  "v22-67"
  ],
  "abdomen/Протоки": [
   "pancr",
-  "stone"
+  "stone",
+  "v22-68"
  ],
  "abdomen/За брюшиной": [
-  "retro"
+  "retro",
+  "v22-73"
  ],
  "bones/": [
   "on",
   "sacrum",
   "bone",
-  "red"
+  "red",
+  "v22-86"
  ],
  "upper-limb/Нерв": [
   "pin",
   "ulnar",
-  "median"
+  "median",
+  "v22-119"
  ],
  "upper-limb/Мягкие ткани": [
   "lip",
@@ -281,7 +312,8 @@ export const reportGroups={
  "lower-limb/Нерв": [
   "obt",
   "peroneal",
-  "tars"
+  "tars",
+  "v22-108"
  ],
  "lower-limb/Мягкие ткани": [
   "alt",
@@ -289,7 +321,8 @@ export const reportGroups={
  ],
  "pelvis/Ход в перианальной клетчатке": [
   "fist",
-  "absf"
+  "absf",
+  "v22-12"
  ],
  "pelvis/Ткань за мышечным слоем прямой кишки": [
   "rectfull",
@@ -300,14 +333,16 @@ export const reportGroups={
   "gbm"
  ],
  "spine/veins21": [
-  "sdavf"
+  "sdavf",
+  "v22-134"
  ],
  "wrist/lunate21": [
   "lunate",
   "imp"
  ],
  "female-pelvis/param21": [
-  "cc"
+  "cc",
+  "v22-21"
  ],
  "face-neck/primary21": [
   "pharynx",
@@ -321,7 +356,7 @@ export const reportGroups={
 const byId=new Map([...forms,...examples].map(f=>[f.id,f]));
 function report(box,key,tab){
  const rows=reportGroups[key].map(id=>byId.get(id));
- const preferred={'РС':'ms','Расширены':'atrophy','Диск и рубец':'disc','ЗМН':'pin','Отрыв':'ham',
+ const preferred={'РС':'ms','Расширены':'atrophy','Диск и рубец':'disc','Коллекция':'v22-65','ЗМН':'pin','Отрыв':'ham',
   'Приводящие':'obt','ПКР':'rcc','Перелом':'neckfx','Запирательный':'obt','Инфекция':'infection',
   'Язык':'tongue','Глиобластома':'gbm','Импакция':'imp','Полость':'absf','АЛО':'alt','Липома':'lip'};
  const current=key==='bones/'&&tab==='Перелом'?'sacrum':preferred[tab];

@@ -158,9 +158,14 @@ export function installReader(library){
     detail.append(node('h3',c.title),node('small','Учебный пример по теме. Размеры и сторона условны.'),
       node('b','Описание'),node('p',c.report||form?.description||c.sign),
       node('b','Заключение'),node('p',c.conclusion||form?.conclusion||c.title));
+    if(mode===3)detail.lastElementChild.previousElementSibling.dataset.focusConclusion='1';
     if(form)detail.append(action('Если есть сомнения · что проверить',e=>openForms([{...form,title:c.title,description:c.report,conclusion:c.conclusion}],e.currentTarget,form.id,true)));
    }
    body.scrollTop=0;
+   if(mode===3){
+    const heading=detail.querySelector('[data-focus-conclusion]');
+    if(heading)body.scrollTop+=heading.getBoundingClientRect().top-body.getBoundingClientRect().top-12;
+   }
   };
   [c.frames.length?'Снимки':'Ориентиры','Отличия','Описание','Заключение'].forEach((label,i)=>tabs.append(action(label,()=>show(i))));
   show(0);

@@ -66,12 +66,12 @@ function goTo(node,bar,focusFrame=false){
 // Named destinations only. Never expose an answer from a quiz or clone a report.
 const taskTargets={
  'prostate-recurrence':[['PI-RR','assessment'],['Критерии','criteria'],['Разбор','report']],
- 'prostate-cancer':[['Плотность ПСА','primaryVolume'],['PI-RADS','assessment'],['Стадирование','primaryStaging'],['Примеры','reportCards']],
+ 'prostate-cancer':[['Плотность ПСА','primaryVolume'],['PI-RADS','assessment'],['Стадирование','primaryStaging'],['Проверка','report']],
  'rectal-cancer':[['Глубина','localStage'],['Узлы','nodeTool'],['EMVI','emviTool'],['Разбор','report']],
- 'cervical-cancer':[['Размеры','cc9-map'],['FIGO','ccGuide'],['Черновик','cc9-draft']],
- 'endometrial-cancer':[['Инвазия','ec8-assessment'],['FIGO','ec-stages'],['Примеры','ec-reports']],
- 'orads-mri':[['Оценка','score'],['Критерии','ov-guide'],['Шаблон','report280']],
- 'breast-mri':[['BI-RADS','birads'],['Циферблат','breastClock'],['Шаблоны','report']],
+ 'cervical-cancer':[['Размеры','cc9-map'],['FIGO','ccGuide']],
+ 'endometrial-cancer':[['Инвазия','ec8-assessment'],['FIGO','ec-stages'],['Подробно','ec-reports']],
+ 'orads-mri':[['Оценка','score'],['Критерии','ov-guide'],['Подробно','report280']],
+ 'breast-mri':[['BI-RADS','birads'],['Циферблат','breastClock'],['Проверка','report']],
  'knee-sif':[['Все примеры','reports325']],
  cartilage:[['Размеры','anatomy326'],['Шкалы','compare326'],['Все примеры','reports326']],
  virads:[['Критерии','u9rules'],['Сравнение','compare'],['Ловушки','pitfalls']]
