@@ -1,3 +1,4 @@
+import {appendDifferential} from './differential22.js';
 // Teaching examples and empty forms are deliberately separate. No patient data.
 export const forms = [
   {
@@ -1455,6 +1456,7 @@ export function showPair(host,f){
  title.style.display='block';
  title.style.cssText='color:#f3f8fa;font-size:17px';
  pair.append(title);
+ appendDifferential(pair,f.comparisonId??f.id,f.title);
  for(const [label,key] of [['Описание','description'],['Заключение','conclusion']]){
   const block=element('div'),heading=element('b',label),text=element('p',f[key]);
   block.dataset.section=key;
@@ -1732,15 +1734,17 @@ export function hipReport22(host,key,pathology,title){
  const linked=host.querySelector('[data-illustration]');
  if(!linked||!pair)return;
  linked.replaceChildren();
+ const other=host.querySelector('details');
+ if(other)other.open=false;
  const label=element('small',pathology?'По материалам показанного случая':'Открыта норма. Для разбора клинического случая выберите «Патология».');
  const d=element('p',pathology?pair[0]:'Анатомические ориентиры по теме «'+title+'».');
  const c=element('p',pathology?pair[1]:'Диагностическое заключение по анатомическому ориентиру не формируется.');
  d.dataset.section='description';c.dataset.section='conclusion';
+ if(pathology)appendDifferential(linked,'hip22-'+key);
  linked.append(label,element('b',pathology?'Описание':'Режим просмотра'),d,element('b',pathology?'Заключение':'Ограничение'),c);
  if(!pathology)linked.append(button('Показать случай и заключение',()=>{
   const selected=document.getElementById(host.id==='report'?'case':'pat');
   selected.click();
   host.scrollIntoView({block:'start'});
  }));
- host.querySelector('details').open=false;
 }

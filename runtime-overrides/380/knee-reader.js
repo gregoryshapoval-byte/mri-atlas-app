@@ -1,3 +1,4 @@
+import {appendDifferential} from './differential22.js';
 import {kneeExamples,kneeFrameReport} from './knee-examples421.js';
 import {kneeForm,openForms,showPair} from './report-forms18.js';
 import {diagnostic} from './diagnostic-pairs.js';
@@ -168,6 +169,7 @@ export function installReader(library){
      if(f.source)detail.append(node('small',f.source.replace(/<[^>]*>/g,'')));
     }else{
      detail.append(node('small',f?'Для этого кадра нет связанного описания.':'Карточка без МР-кадра.'));
+     appendDifferential(detail,c.id);
      example.open=true;
      if(mode===3)example.lastElementChild.previousElementSibling.dataset.focusConclusion='1';
     }

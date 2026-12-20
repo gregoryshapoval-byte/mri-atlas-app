@@ -248,5 +248,5 @@ export function kneeFrameReport(id,f){
  const j=frames.findIndex(([file,box,label])=>file===f.file&&label===(f.label??null)&&JSON.stringify(box)===JSON.stringify(f.box??null));
  if(j<0)return null;
  const [description,conclusion]=pairs[frames[j][3]];
- return {id:'image-'+id+'-'+j,title:f.label||'Иллюстрация',description,conclusion};
+ return {id:'image-'+id+'-'+j,comparisonId:id,title:f.label||'Иллюстрация',description,conclusion};
 }
