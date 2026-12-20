@@ -893,7 +893,14 @@ try{
    assert.equal(await nfViewer.locator('#case306').inputValue(),caseId);
    const shot=nfViewer.locator('#n306-case-'+caseId);
    await shot.waitFor();
-   await shot.locator('.neuro-view-image').first().click();
+   const nfButton=shot.locator('.neuro-view-image').first();
+   await nfButton.scrollIntoViewIfNeeded();
+   await nfButton.locator('img').first().evaluate(async img=>{
+    await img.decode();
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+   });
+   await nfButton.click();
+   console.log('NF zoom',viewport.width,caseId,await page.locator('dialog[open]').evaluateAll(ds=>ds.map(d=>d.className)),errors.slice(-3));
    const nfZoom=page.locator('.neuro-view-zoom[open]');
    await nfZoom.locator('img').evaluate(img=>img.decode());
    await nfZoom.getByRole('button',{name:'Закрыть',exact:true}).click();
