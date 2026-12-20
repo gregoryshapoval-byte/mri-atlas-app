@@ -42,8 +42,7 @@ async def main():
                     await page.goto(base+name)
                     await page.wait_for_timeout(350)
                     result=await page.evaluate(r"""async name=>{
-                      const {pageExamples}=await import('./report-forms18.js');
-                      const rows=pageExamples(name);
+                      const {hasExamples}=await import('./examples-entry421.js');
                       if(['hip-soft','hip-findings'].includes(name)){
                        const menu=document.querySelector('#topic,#pick');
                        const ids=[...menu.options].map(o=>o.value),seen=new Set();
@@ -78,15 +77,19 @@ async def main():
                         }
                        }
                       }
-                      if(!rows.length)return ['other'];
+                      if(!hasExamples(name))return ['other'];
                       for(let i=0;i<60&&!document.getElementById('formLink18')?.offsetWidth;i++)
                        await new Promise(resolve=>setTimeout(resolve,50));
                       const entry=document.getElementById('formLink18');
                       if(!entry||!entry.offsetWidth||!entry.offsetHeight)
                        throw Error('missing entry '+entry?.parentElement?.outerHTML.slice(0,95));
                       entry.click();
+                      for(let i=0;i<60&&!document.querySelector('dialog.f18[open]');i++)
+                       await new Promise(resolve=>setTimeout(resolve,30));
                       const d=document.querySelector('dialog.f18[open]');
                       if(!d||d.querySelector('textarea,input,[contenteditable]'))throw Error('not read-only');
+                      const {pageExamples}=await import('./report-forms18.js');
+                      const rows=pageExamples(name);
                       const select=d.querySelector('select');
                       if((select?.options.length||1)!==rows.length)throw Error('missing cases');
                       for(const row of rows){
@@ -96,7 +99,7 @@ async def main():
                          throw Error('pair layout '+row.id);
                        for(const key of ['description','conclusion']){
                         const n=pair.querySelector('[data-section='+key+'] p');
-                        if(!n?.offsetHeight||n.textContent!==row[key]||!row[key]?.trim()||/___|…|\\[.*?\\]/.test(row[key]))
+                        if(!n?.offsetHeight||n.textContent!==row[key]||!row[key]?.trim()||/___|…|\[.*?\]/.test(row[key]))
                           throw Error('wording '+row.id+' '+key);
                        }
                       }

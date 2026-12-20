@@ -23,7 +23,7 @@ for (const [id, title] of categories) {
 }
 
 function renderRank(id) {
-  const selected = Object.hasOwn(sections, id) ? id : 'all';
+  const selected = Object.prototype.hasOwnProperty.call(sections, id) ? id : 'all';
   const groups = selected === 'all' ? Object.values(sections) : [sections[selected]];
   for (const [key, choice] of choices) {
     if (key === selected) choice.setAttribute('aria-current', 'true');
@@ -71,7 +71,7 @@ function renderRank(id) {
 function revealTopic() {
   const id = location.hash.slice(1);
   renderRank(id);
-  if (Object.hasOwn(sections, id) && !topics.contains(document.activeElement)) {
+  if (Object.prototype.hasOwnProperty.call(sections, id) && !topics.contains(document.activeElement)) {
     requestAnimationFrame(() => content.scrollIntoView());
   }
 }

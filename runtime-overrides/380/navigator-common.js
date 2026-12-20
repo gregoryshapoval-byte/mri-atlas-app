@@ -1,3 +1,4 @@
+import './webview421.js';
 // Shared console navigator: observations are not probabilities or diagnostic criteria.
 export const Observation=Object.freeze({unknown:'unknown',present:'present',absent:'absent'});
 export function compareObservations(positive=[],negative=[],present=[],absent=[]){

@@ -1,5 +1,5 @@
 export function normalize(value) {
-  return String(value || '').toLocaleLowerCase('ru').replace(/ё/g, 'е')
+  return String(value || '').toLowerCase().replace(/ё/g, 'е')
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
@@ -106,17 +106,8 @@ export function clinicalQueries(value) {
   return [...new Set([value,canonical])];
 }
 
-const areaNames = new Map([
-  ['shoulder', 'Плечо'], ['pelvis', 'Малый таз'], ['male-pelvis', 'Малый таз'], ['female-pelvis', 'Малый таз'], ['Плечевой сустав', 'Плечо'], ['Запястье', 'Кисть и запястье'],
-  ['Колено', 'Коленный сустав'], ['Мужской таз', 'Малый таз'], ['Женский таз', 'Малый таз'],
-  ['Брюшная полость и таз', 'Брюшная полость · Малый таз'],
-  ['Верхняя и нижняя конечности', 'Верхняя конечность · Нижняя конечность'],
-]);
-
-export function searchAreas(value = '') {
-  return value.split(' · ').filter(Boolean)
-    .flatMap(area => (areaNames.get(area) ?? area).split(' · '));
-}
+import {searchAreas} from './search-areas421.js';
+export {searchAreas};
 
 // Only fill reviewed legacy routes. Keep published records and explicit scopes intact.
 const legacyAreas = new Map([
@@ -133,6 +124,12 @@ const legacyAreas = new Map([
 export const bonesArea = 'Кости и костный мозг';
 export const isBonePage = url => /^bone-(marrow|lesions)\.html(?:[?#]|$)/.test(url);
 
+export function scopesFor(entry){
+ const bone=isBonePage(entry.url);
+ if(bone)return [...new Set([bonesArea,...searchAreas(entry.area)])];
+ return searchAreas(entry.area||legacyAreas.get(entry.url?.split(/[?#]/)[0])||'');
+}
+
 export function prepare(entries) {
   return entries.map(entry => {
     const area = isBonePage(entry.url) ? bonesArea : entry.area || legacyAreas.get(entry.url?.split(/[?#]/)[0]) || '';
@@ -144,7 +141,7 @@ export function prepare(entries) {
       nAliases: (entry.aliases ?? []).map(searchText),
       nText: original===canonical ? canonical : canonical+' '+original,
       // Many old pattern rows were filed under the lower limb only.
-      scopes: isBonePage(entry.url) ? [...new Set([bonesArea,...searchAreas(entry.area)])] : searchAreas(area),
+      scopes: scopesFor(entry),
     };
   });
 }

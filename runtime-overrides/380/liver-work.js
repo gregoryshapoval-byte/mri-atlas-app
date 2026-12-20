@@ -169,7 +169,8 @@ function mount(card,id,figures,indices,menu=false){
  foldCase(card,plate||caption,following(plate||caption),id);
  function paint(){
   figures.forEach((f,j)=>f.hidden=j!==i);
-  const f=figures[i];f.querySelector('img').loading='eager';
+  const f=figures[i];
+  if(!f.closest('[hidden]'))f.querySelector('img').loading='eager';
   label.textContent=f.querySelector('.g283band span,figcaption').textContent;
   caption.textContent=menu?row[4]:f.querySelector('figcaption').textContent;
   toggle.hidden=!current();toggle.textContent=full?'Приблизить область':'Весь кадр';

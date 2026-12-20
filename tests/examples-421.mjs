@@ -11,6 +11,12 @@ import {t3Substage,report} from '../runtime-overrides/380/rectal-cancer-data.js'
 import {emviStatus} from '../runtime-overrides/380/rectal-stage6-rules.js';
 import '../runtime-overrides/380/prostate-rules.js';
 
+import {examplePages} from '../runtime-overrides/380/examples-entry421.js';
+import {readdirSync} from 'node:fs';
+const pages=readdirSync(new URL('../build/runtime-assets/',import.meta.url))
+ .filter(n=>n.endsWith('.html')).map(n=>n.slice(0,-5))
+ .filter(p=>!['hip-soft','hip-findings'].includes(p)&&pageExamples(p).length);
+assert.deepEqual(new Set(pages),examplePages);
 const rows=[...forms,...examples],ids=new Set(rows.map(f=>f.id));
 assert.equal(ids.size,rows.length);
 for(const f of rows){

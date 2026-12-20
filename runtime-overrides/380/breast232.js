@@ -100,7 +100,7 @@ function categoryDiagram(key, title) {
     +'<g transform="translate(547 20) scale(-.56 .56)">'+tissue+'</g>',title,560,285);
  }
  if (['fat','fibro','mass'].includes(key)) return pattern({id:key,label:title,category:true});
- if (!Object.hasOwn(pictures,key)) throw new Error('Unknown BI-RADS diagram: '+key);
+ if (!Object.prototype.hasOwnProperty.call(pictures,key)) throw new Error('Unknown BI-RADS diagram: '+key);
  return svg(breast()+pictures[key],title,560,425);
 }
 

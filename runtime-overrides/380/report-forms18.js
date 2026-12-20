@@ -1545,25 +1545,3 @@ export function showPageExample(page,entry){
  openForms(rows,entry,key);
 }
 export const forRegion=area=>forms.filter(f=>f.area===area||f.area==='pelvis'&&['male-pelvis','female-pelvis'].includes(area));
-export function installForms(page){
- if(['hip-soft','hip-findings'].includes(page)||!pageExamples(page).length||document.getElementById('formLink18'))return;
- const main=document.querySelector('main')||document.body;
- const entry=button('Описание и заключение',()=>showPageExample(page,entry));
- entry.id='formLink18';entry.setAttribute('aria-haspopup','dialog');
- entry.style.cssText='display:block;cursor:pointer;grid-column:1/-1;min-height:44px;max-width:100%;padding:6px 10px;white-space:normal;color:#a5e8dc;background:#17323f;border:1px solid #39616c;border-radius:10px;font:600 14px system-ui;margin:4px 0';
- entry.joinTasks=nav=>{
-  entry.textContent='Пример';
-  entry.setAttribute('aria-label','Пример описания и заключения');
-  entry.style.cssText='cursor:pointer;min-height:44px';
-  nav.append(entry);
-  if(nav.childElementCount===5){
-   nav.style.display='grid';nav.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';
-   for(const b of nav.children){b.style.fontSize='clamp(11px,3vw,13px)';b.style.paddingInline='1px'}
-  }
- };
- const nav=main.querySelector('#atlasTasks');
- if(nav){entry.joinTasks(nav);return}
- const anchor=main.querySelector('h1');
- if(anchor&&anchor.offsetWidth&&!anchor.closest('details,[hidden],template,dialog'))anchor.after(entry);
- else main.prepend(entry);
-}

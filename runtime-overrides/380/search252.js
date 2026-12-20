@@ -1,15 +1,30 @@
 import {addFindingCue,matchFindings,installFindingPicker,noCombination} from './finding-search.js';
 import {catalog} from './search252-catalog.js';
 import {regions} from "./anatomy-regions.js";
-import {searchAreas,prepare, search, normalize, queryPrompt, routesForQuery, directCases, isBonePage} from './search252-core.js';
+import {searchAreas,scopesFor,prepare, search, normalize, queryPrompt, routesForQuery, directCases, isBonePage} from './search252-core.js';
 import {getItems, resumeURL, favoriteButton, clearRecent, storageAvailable} from './personal252.js';
 
 const byDestination=new Map(catalog.map(e=>[e.url,e]));
 const regionNames = new Map(regions.map(r=>[r.id,r.name]));
 const regionScopes = id => searchAreas(regionNames.get(id));
 // Titles, aliases, recent items and exact console routes work without loading the texts.
-let entries = prepare(catalog);
-let byId = new Map(entries.map(entry => [entry.id, entry]));
+let entries = [];
+let byId = new Map(catalog.map(entry => [entry.id, entry]));
+// Build the title index between paints, without completing a large batch on
+// the input event. Curated routes and combinations work from the first tap.
+function prepareTitles(){
+  if(full||entries.length===catalog.length)return;
+  const start=performance.now();
+  do{
+    entries.push(...prepare(catalog.slice(entries.length,entries.length+48)));
+    if(entries.length===catalog.length){
+      byId=new Map(entries.map(entry=>[entry.id,entry]));
+      if(input.value.trim())render();
+      return;
+    }
+  }while(performance.now()-start<7);
+  setTimeout(prepareTitles,0);
+}
 const byElementId = id => document.getElementById(id);
 const input = byElementId('areaSearch');
 const root = byElementId('searchResults252');
@@ -24,7 +39,7 @@ const more = byElementId('searchMore252');
 const clearHistory = byElementId('clearRecent252');
 const viewButtons = [...document.querySelectorAll('[data-search-view]')];
 const views = new Set(viewButtons.map(button => button.dataset.searchView));
-const areas = [...new Set(entries.flatMap(entry => entry.scopes))].sort((a, b) => a.localeCompare(b, 'ru'));
+const areas = [...new Set(catalog.flatMap(scopesFor))].sort((a, b) => a.localeCompare(b, 'ru'));
 const area = document.createElement('select');
 area.id = 'searchArea252';
 area.append(new Option('Весь атлас', ''), ...areas.map(name => new Option(name, name)));
@@ -117,9 +132,11 @@ function render() {
   picker.hidden=view!=='all';
   const combined=combination?.rows.filter(h=>!area.value||regionScopes(h.area).includes(area.value))||[];
   const bySigns=combined.length>0||combination?.explicit;
+  const titlesReady=entries.length===catalog.length;
   if(query&&!bySigns&&!full&&!failed)loadFullSearch();
   const personal = view === 'all' ? null : getItems(view).map(entry => byId.get(entry.id)).filter(Boolean);
-  let found = query&&!bySigns ? search(personal || entries, query, kind.value, area.value) : personal || [];
+  let found = personal || [];
+  if(query&&!bySigns)found=titlesReady?search(personal || entries,query,kind.value,area.value):[];
   if(query&&!bySigns&&!personal&&kind.value==='all'){
     const hits=directCases(query).filter(h=>!area.value||regionScopes(h.area).includes(area.value));
     if(hits.length){
@@ -127,7 +144,7 @@ function render() {
       const seen=new Set(hits.map(e=>e.url));
       const scopes=new Set(hits.flatMap(h=>regionScopes(h.area)));
       // Keep canonical IDs and favorites. Avoid unrelated full-text hits for a localised finding.
-      const direct=hits.map(h=>({...byUrl.get(h.url),...h,area:regionNames.get(h.area),text:''}));
+      const direct=hits.map(h=>({...(byUrl.get(h.url)||byDestination.get(h.url)),...h,area:regionNames.get(h.area),text:''}));
       const local=found.filter(e=>!seen.has(e.url)&&(isBonePage(e.url)?scopes.has(e.area):!e.scopes.length||e.scopes.some(a=>scopes.has(a))));
       found=[...direct,...local];
     }
@@ -137,7 +154,7 @@ function render() {
     const routes=routesForQuery(query,area.value);
     if(routes.length){
       prompt=queryPrompt(query);
-      const linked=routes.map(r=>({...found.find(e=>e.url===r.url),...r,text:''}));
+      const linked=routes.map(r=>({...(found.find(e=>e.url===r.url)||byDestination.get(r.url)),...r,text:''}));
       found=routes[0].normalOnly?linked:[...linked,...found.filter(e=>!routes.some(r=>r.url===e.url))];
     }
   }
@@ -161,7 +178,8 @@ function render() {
   filters.hidden = !query;
   status.textContent = (query ? 'Найдено: ' : view === 'favorites' ? 'Избранное: ' : 'Недавно открытые: ') + found.length;
   if(query&&!full&&!bySigns)status.textContent+=failed?' · доступны только названия и синонимы':' · ищу в текстах…';
-  root.setAttribute('aria-busy',String(!!query&&!bySigns&&!full&&!failed));
+  if(query&&!bySigns&&!titlesReady&&!found.length)status.textContent='Ищу в атласе…';
+  root.setAttribute('aria-busy',String(!!query&&!bySigns&&(!titlesReady||!full&&!failed)));
   list.replaceChildren(...found.slice(0, limit).map(entry => searchCard(entry, query)));
   if(prompt){
     const label=document.createElement('h3');
@@ -169,7 +187,7 @@ function render() {
     label.style.cssText='font-size:15px;color:#94e6d8;margin:6px 0';
     list.prepend(label);
   }
-  if (showResults && !found.length && (!query||full||failed||bySigns)) {
+  if (showResults && !found.length && (!query||full||failed&&titlesReady||bySigns)) {
     const empty = document.createElement('p');
     empty.className = 'searchEmpty252';
     empty.textContent = combination?.explicit ? (combination.prompt||noCombination) : query ? 'Совпадений нет. Попробуйте другое название, сокращение или снимите фильтр.'
@@ -236,3 +254,4 @@ window.addEventListener('pageshow', event => {
 window.addEventListener('popstate', restoreSearch);
 window.addEventListener('atlas-personal-change', render);
 restoreSearch();
+requestAnimationFrame(()=>setTimeout(prepareTitles,0));

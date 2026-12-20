@@ -1,6 +1,6 @@
 import {revealReview} from './clinical-review.js';
 import {essence} from './essence260-data.js';
-import {pageExamples,showPageExample} from './report-forms18.js';
+import {hasExamples,showPageExample} from './examples-entry421.js';
 
 const byId=id=>document.getElementById(id);
 const make=(tag,label)=>{const e=document.createElement(tag);if(label)e.textContent=label;return e};
@@ -72,8 +72,8 @@ const taskTargets={
  'endometrial-cancer':[['Инвазия','ec8-assessment'],['FIGO','ec-stages'],['Примеры','ec-reports']],
  'orads-mri':[['Оценка','score'],['Критерии','ov-guide'],['Шаблон','report280']],
  'breast-mri':[['BI-RADS','birads'],['Циферблат','breastClock'],['Шаблоны','report']],
- 'knee-sif':[['Шаблоны','reports325']],
- cartilage:[['Размеры','anatomy326'],['Шкалы','compare326'],['Шаблоны','reports326']],
+ 'knee-sif':[['Все примеры','reports325']],
+ cartilage:[['Размеры','anatomy326'],['Шкалы','compare326'],['Все примеры','reports326']],
  virads:[['Критерии','u9rules'],['Сравнение','compare'],['Ловушки','pitfalls']]
 };
 function taskLinks(page,title){
@@ -207,7 +207,7 @@ export function installClinicalKeys(){
  const firstPanel=target(tabs[0])||get(['topics271','features','patterns','primary','criteria']);
  if(viewer||firstPanel)jump(viewer?'Снимки':'Разбор',()=>viewer||firstPanel);
  jump('Отличия',()=>details||brief);
- if(pageExamples(page).length){
+ if(hasExamples(page)){
   bar.append(control('Пример',e=>showPageExample(page,e.currentTarget)));
  }else if(protocol)jump('Описание',()=>protocol);
  bar.style.gridTemplateColumns='repeat('+bar.childElementCount+',minmax(0,1fr))';
@@ -232,7 +232,7 @@ function nativeKeys(page,main,title){
  bar.setAttribute('aria-label','У консоли');
  document.head.append(make('style',css));
  for(const [name,path] of Object.entries(links)){
-  if(name==='Описание'&&pageExamples(page).length){bar.append(control('Пример',e=>showPageExample(page,e.currentTarget)));continue}
+  if(name==='Описание'&&hasExamples(page)){bar.append(control('Пример',e=>showPageExample(page,e.currentTarget)));continue}
   const button=control(name,()=>{
    const dest=path.split('|').map(s=>main.querySelector(s)).find(n=>n&&(!n.closest('[hidden]')||n.matches('[role=tabpanel]')));
    if(!dest)return;

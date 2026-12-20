@@ -2,7 +2,7 @@
 import os, json
 from playwright.sync_api import sync_playwright
 base=os.getenv('ATLAS_URL','http://127.0.0.1:8153/').rstrip('/')+'/'
-pages=['index.html','region.html?area=brain','brain-infections.html?condition306=abscess#neuro306','prostate-cancer.html?case338=bcg-gp#real338','orads-mri.html?acute21=1#acute21','spine-guide.html?post21=disc#postop']
+pages=['knee-sif.html','morton-neuroma.html','index.html','region.html?area=brain','brain-infections.html?condition306=abscess#neuro306','prostate-cancer.html?case338=bcg-gp#real338','orads-mri.html?acute21=1#acute21','spine-guide.html?post21=disc#postop']
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     for i in range(int(os.getenv('RUNS','3'))):

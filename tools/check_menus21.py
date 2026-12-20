@@ -74,7 +74,11 @@ with sync_playwright() as pw:
            await g.querySelector('[data-mode=photos]').onclick();
            check(g.querySelector('.viewport419 img'),'viewer');
            await g.querySelector('[data-mode=report]').onclick();
-           check(g.querySelector('textarea'),'report');
+           const pair=g.querySelector('.casePair421');
+           check(pair?.offsetHeight&&!g.querySelector('textarea,[contenteditable]'),'read-only example');
+           for(const key of ['description','conclusion']){
+            check(pair.querySelector('[data-section='+key+'] p')?.textContent.trim(),key);
+           }
            await g.querySelector('[data-mode=report]').onclick();
           }
           return [groups.length,term,hit,before.size];
