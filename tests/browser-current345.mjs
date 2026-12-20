@@ -900,9 +900,10 @@ try{
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
    });
    await nfButton.click();
-   console.log('NF zoom',viewport.width,caseId,await page.locator('dialog[open]').evaluateAll(ds=>ds.map(d=>d.className)),errors.slice(-3));
-   const nfZoom=page.locator('.neuro-view-zoom[open]');
-   await nfZoom.locator('img').evaluate(img=>img.decode());
+   // Split plates use the shared frame viewer, standalone images the NF viewer.
+   const nfZoom=page.locator('dialog[open]:is(.neuro-view-zoom,:has(.panel421))');
+   const expanded=await nfZoom.locator('img').evaluate(async img=>{await img.decode();return img.src});
+   assert.equal(expanded,await nfButton.locator('img').first().evaluate(img=>img.src),caseId);
    await nfZoom.getByRole('button',{name:'Закрыть',exact:true}).click();
    await nfZoom.waitFor({state:'hidden'});
   }
