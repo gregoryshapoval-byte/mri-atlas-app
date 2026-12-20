@@ -300,6 +300,20 @@ function clarification(groups){
 }
 
 // Do not infer a positive finding from unparsed words, polarity, numbers or missing criteria.
+// Keep the canonical URL for ranking and bookmarks. Only the clicked result
+// carries the distinguishing sign when several findings share one guide.
+export function findingDestination(row,signs){
+ const url=row.url;
+ if(!signs)return url;
+ if(url==='focus21.html?topic=arm'&&signs.includes('Область плеча'))return url+'&shot=alt-arm';
+ if(url==='focus21.html?topic=leg'&&signs.includes('Бедро'))return url+'&shot=alt-leg';
+ if(url==='focus21.html?topic=gland'&&signs.includes('ИКД'))return url+'&shot=pleo-adc';
+ const hint=url.startsWith('breast-mri.html?guide419=texture419#')&&signs.includes('Clustered-ring')?'ring':
+  url.startsWith('prostate-cancer.html?guide419=assessment#')&&signs.includes('Переходная зона')?'tz':
+  url.startsWith('osteonecrosis.html?guide419=stages275#')&&signs.includes('Коллапс')?'collapse':'';
+ return hint?url.replace('#','&finding22='+hint+'#'):url;
+}
+
 export function matchFindings(raw,region=''){
  const explicit=/\S\s*\+\s*\S/.test(raw)&&!/^([тt]1|[тt]2)\s*\+\s*[сc]$/iu.test(raw.trim());
  const miss={explicit,rows:[],signs:[],region};

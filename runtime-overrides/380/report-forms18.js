@@ -1545,6 +1545,39 @@ export function arcoExample(hash,query){
  const photo=hash.startsWith('#case275-')?hash.slice(9):query.get('case275');
  return ({chen4:'v22-135',chen5:'v22-136',arco3a:'v22-137',arco3b:'collapse',chen7:'v22-138',chen6:'arco-no-depth',mak7:'v22-84',mak11:'v22-139',mak8:'on'})[photo]||'on';
 }
+// Use a case/guide only as a shortcut into the existing educational examples.
+// The active photograph or case takes precedence over an incoming search hint.
+function guideExample22(page,q,hash){
+ const at=id=>hash==='#'+id||(!hash&&q.get('guide419')===id);
+ switch(page){
+  case 'orbit-muscles':if(q.get('topic')==='myositis')return 'v22-50';break;
+  case 'spinal-infection':if(q.get('focus252')==='modic')return 'modic';break;
+  case 'dural-av-fistula':if(q.get('branch')==='spine')return 'sdavf';break;
+  case 'disc-nerve':if(at('tab-foramen'))return 'v22-59';break;
+  case 'shoulder-stage7':return ({axillary:'caps',oa:'v22-115'})[q.get('case')];
+  case 'shoulder-stage8':if(q.get('case')==='proximal')return 'v22-113';break;
+  case 'elbow-clinical':return ({'biceps-partial':'v22-117',lateral:'epic',5:'v22-117',1:'epic'})[q.get('pattern240')||q.get('pattern252')];
+  case 'elbow-nerves':if(at('topic271-pin'))return 'pin';break;
+  case 'wrist-clinical':if(at('ulnocarpal-impaction'))return 'imp';break;
+  case 'wrist-nerve-atlas':if(at('guyon-normal'))return 'v22-119';break;
+  case 'knee':if(at('rampClassification335'))return 'ramp';break;
+  case 'knee-navigator':return ({'#case=motion-6':'pat','#case=spaces-0':'baker'})[hash];
+  case 'prostate-cancer':if(at('assessment')&&q.get('finding22')==='tz')return 'pzt';break;
+  case 'breast-mri':if(at('texture419')&&q.get('finding22')==='ring')return 'v22-3';break;
+  case 'breast-response':if(at('reading'))return 'resp';break;
+  case 'pancreas':if(at('pdac-aip'))return 'pancr';break;
+  case 'kidneys':if(at('bos456'))return 'v22-70';break;
+  case 'bowel79':if(at('stenosis79'))return 'v22-74';break;
+  case 'liver':if(at('fnh-adenoma'))return 'fnh';break;
+  case 'ankle-tendons':if(q.get('case274')==='g16')return 'foot-per';break;
+  case 'heel-pain':if(q.get('case274')==='hp-fascia')return 'foot-fas';break;
+  case 'ankle-impingement':if(q.get('case274')==='stieda')return 'foot-imp';break;
+  case 'bone-diffuse':if(at('replacement'))return 'spread';break;
+  case 'rectal-cancer':if(q.get('case252')==='mrf')return 'rect';break;
+  case 'perianal-mri':if(at('jamesDiagrams'))return 'absf';break;
+  case 'osteonecrosis':if(!q.has('case275')&&at('stages275')&&q.get('finding22')==='collapse')return 'collapse';break;
+ }
+}
 export function showPageExample(page,entry,photoId){
  const rows=pageExamples(page),q=new URLSearchParams(location.search);
  const knee=page==='knee-navigator'?kneeForm(location.hash.slice(6)):null;
@@ -1557,7 +1590,8 @@ export function showPageExample(page,entry,photoId){
   page==='breast-mri'&&q.get('guide419')==='texture419'?'nme':
   page==='spine-guide'?({abscess:'v22-65',disc:'disc'})[q.get('post21')]:
   page==='brain-oncology247'&&q.get('openDwi21')?'abs':knee?.id;
- openForms(rows,entry,key);
+ const guide=photoId?null:guideExample22(page,q,location.hash);
+ openForms(rows,entry,guide??key);
 }
 export const forRegion=area=>forms.filter(f=>f.area===area||f.area==='pelvis'&&['male-pelvis','female-pelvis'].includes(area));
 

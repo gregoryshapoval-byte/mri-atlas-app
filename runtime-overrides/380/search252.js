@@ -1,4 +1,4 @@
-import {addFindingCue,matchFindings,installFindingPicker,noCombination} from './finding-search.js';
+import {findingDestination,addFindingCue,matchFindings,installFindingPicker,noCombination} from './finding-search.js';
 import {catalog} from './search252-catalog.js';
 import {regions} from "./anatomy-regions.js";
 import {searchAreas,scopesFor,prepare, search, normalize, queryPrompt, routesForQuery, directCases, isBonePage} from './search252-core.js';
@@ -73,7 +73,7 @@ function searchCard(entry, query) {
   const card = document.createElement('article');
   card.className = 'searchCard252';
   const link = document.createElement('a');
-  link.href = destination(view==='all'?entry.url:resumeURL(entry));
+  link.href = destination(view==='all'?(entry.findingURL||entry.url):resumeURL(entry));
   if(entry.id)link.dataset.searchEntry = entry.id;
   const title = document.createElement('h3');
   title.textContent = entry.title;
@@ -159,7 +159,7 @@ function render() {
     }
   }
   if(bySigns){
-    found=combined.map(h=>({...byDestination.get(h.url),...h,area:regionNames.get(h.area),text:''}));
+    found=combined.map(h=>({...byDestination.get(h.url),...h,findingURL:findingDestination(h,combination.signs),area:regionNames.get(h.area),text:''}));
     prompt=found.length?'Темы для сопоставления':'';
   }
   const showResults = Boolean(query) || view !== 'all';

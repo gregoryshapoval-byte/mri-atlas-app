@@ -1,3 +1,4 @@
+import {scenarios22} from './standard22-browser.mjs';
 import {technicalBrowser} from './technical-browser.mjs';
 import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 const {chromium}=await import(process.env.PLAYWRIGHT_IMPORT);const repo=path.dirname(path.dirname(fileURLToPath(import.meta.url))),root=path.join(repo,'build/runtime-assets');
@@ -7,6 +8,7 @@ try{
  for(const viewport of [{width:360,height:800},{width:393,height:852},{width:852,height:393},{width:1280,height:800}]){
   const context=await browser.newContext({viewport}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await context.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin!==origin)return route.abort();const f=path.resolve(root,'.'+decodeURIComponent(u.pathname).replace(/^\/assets/,''));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)){errors.push('Missing '+u.pathname);return route.fulfill({status:404,body:''});}await route.fulfill({status:200,contentType:mime[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)});});
+  if(viewport.width===360)errors.push(...await scenarios22(context,origin+'/assets/'));
   await page.goto(origin+'/assets/endometrial-cancer.html?ucase281=ec-4');
   const expand = async selector => {
    const collapsed=page.locator(selector+'[aria-expanded=false]:visible');
@@ -458,6 +460,10 @@ try{
   await page.getByRole('link',{name:'Вернуться к клиническому примеру'}).click();
   assert.equal(await elbowCase.inputValue(),'triceps-full');
   await page.locator('#tab3').click();
+  const elbowDrafts=page.locator('#panel3 [data-worksheets22]');
+  assert(await page.locator('#panel3').getByRole('button',{name:'Примеры описаний и заключений'}).isVisible());
+  assert.equal(await elbowDrafts.evaluate(node=>node.open),false);
+  await elbowDrafts.locator('summary').click();
   assert(await page.locator('#panel3 .copy').first().isVisible());
   await page.goto(origin+'/assets/elbow-clinical.html?pattern240=normal#elbow-lateral');
   await review();
@@ -567,6 +573,7 @@ try{
   await page.goto(origin+'/assets/presacral-masses.html?topic10=chordoma&frame=2#stage10PresacralTopics');
   assert.equal(await page.locator('#stage10PresacralTopics .p10-controls output').innerText(),'3 / 5');
   assert.match(await page.locator('#stage10PresacralTopics .p10-caption').innerText(),/T1 FS COR/);
+  if(viewport.width===360)errors.push(...await scenarios22(context,origin+'/assets/'));
   await page.goto(origin+'/assets/endometrial-cancer.html?ucase281=ec-4');
   await choices();
   await page.getByRole('link',{name:'Критерии FIGO IB'}).click();
