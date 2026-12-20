@@ -175,7 +175,9 @@ const track={
   31:[[5,139,232]],32:[[5,138,233]],33:[[5,138,233]]
  },
  '657-contraste_dp':{
-  6:[[3,261,166]],7:[[2,256,142]],8:[[2,262,126]],9:[[2,262,126],[4,243,210],[5,255,273]],
+  // At the lateral edge the superior low-signal band cannot be
+  // separated from the cuff. Retain the visible distal course on cut 9.
+  9:[[4,243,210],[5,255,273]],
   10:[[2,262,124],[3,236,158],[4,237,201]],11:[[1,262,123],[2,244,137],[3,231,162]],
   12:[[1,262,122]],13:[[1,262,121]],14:[[1,262,120]],15:[[1,265,121]],
   16:[[1,269,122]],17:[[1,272,123]],18:[[1,276,124]],
@@ -195,7 +197,12 @@ function bicepsRows(series,frame){
 }
 function bicepsSlice(slice,series,frame){
  const rows=bicepsRows(series,frame);
- if(!rows||!slice?.points)return slice;
+ if(!slice?.points)return slice;
+ // Suppress the source fallback as well as the segment label on lateral cuts.
+ if(series?.sourceSeries===657&&frame&&[5,6,7].includes(series.frames.indexOf(frame))){
+  return {...slice,points:slice.points.filter(p=>p.structure!==9344)};
+ }
+ if(!rows)return slice;
  return {...slice,points:slice.points.map(p=>{
   if(p.structure!==9344)return p;
   const distance=r=>Math.hypot(r[1]-p.x,r[2]-p.y);
@@ -268,7 +275,7 @@ function bicepsOverlay(layer,series,frame,w,h){
  state.select.value=current?String(current[0]):'';
  const points=rows.map(([i,x,y,path])=>({i,...project([x,y]),path})).filter(p=>p.sx>3&&p.sx<w-3&&p.sy>3&&p.sy<h-3);
  if(!points.length){
-  svg('text',{x:w/2,y:24,fill:'white',stroke:'#081820','stroke-width':4,'paint-order':'stroke','font-size':12,'text-anchor':'middle'},rows.length?'Метка за краем · выберите отдел':'Вне разметки · выберите отдел');
+  svg('text',{x:w/2,y:24,fill:'white',stroke:'#081820','stroke-width':4,'paint-order':'stroke','font-size':12,'text-anchor':'middle'},rows.length?'Метка за краем · выберите отдел':series.sourceSeries===657&&[5,6,7].includes(series.frames.indexOf(frame))?'Сухожилие неотчётливо · выберите отдел':'Вне разметки · выберите отдел');
   return true;
  }
  const mid=points.reduce((s,p)=>s+p.sx,0)/points.length;
@@ -286,9 +293,10 @@ function bicepsOverlay(layer,series,frame,w,h){
   const width=Math.min(w*.46,15+text.length*6.6);
   const edge=right?x-width:x+width;
   if(p.path)put('polyline',{points:p.path.map(xy=>{const a=project(xy);return a.sx+','+a.sy}).join(' '),fill:'none',stroke:color,'stroke-width':3,opacity:0.72,'stroke-dasharray':'4 3'});
-  put('line',{x1:p.sx,y1:p.sy,x2:edge,y2:y,stroke:color,'stroke-width':1.2,'stroke-dasharray':'4 3'});
+  const dx=edge-p.sx,dy=y-p.sy,len=Math.hypot(dx,dy),radius=selected?6:4;
+  if(len>radius)put('line',{x1:p.sx+dx*radius/len,y1:p.sy+dy*radius/len,x2:edge,y2:y,stroke:color,'stroke-width':1.2,'stroke-dasharray':'4 3'});
   put('circle',{cx:p.sx,cy:p.sy,r:9,fill:'transparent'});
-  put('circle',{cx:p.sx,cy:p.sy,r:selected?6:4,stroke:color,'stroke-width':2,fill:'none'});
+  put('circle',{cx:p.sx,cy:p.sy,r:radius,stroke:color,'stroke-width':2,fill:'none'});
   put('rect',{x:right?edge:x,y:y-13,width,height:26,rx:7,fill:'#091923','fill-opacity':.91,stroke:selected?color:'none'});
   put('text',{x:right?x-5:x+5,y:y+4,'text-anchor':right?'end':'start',fill:color,'font-size':12,'font-weight':600,...(text.length*7>width-10?{textLength:width-10,lengthAdjust:'spacingAndGlyphs'}:{})},text);
   const describe=e=>{

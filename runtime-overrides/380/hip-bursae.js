@@ -86,6 +86,17 @@ export function addHipBursae(data) {
   // Projection fields use the source slice coordinates. Never interpolate unlabelled slices.
   const nerves=new Set([7255,7256,7428,7412,7413,7421,7432,7449]);
   data.masksInPoints=true;
+  // Mark the point and the area alike. The same source annotation can be
+  // used by both T1 and PD FS, so update it only once.
+  for(const id of nerves){
+    const note=data.structureNotes[id]||'';
+    data.structureNotes[id]='Пунктирное поле отмечает проекцию по точке атласа. Размер поля условный. '+note;
+  }
+  for(const id of annotations){
+    const slice=data.slices[id];
+    if(slice)slice.points=slice.points.map(p=>nerves.has(p.structure)
+      ?{...p,approximate:true,shortName:'≈ '+(p.shortName||p.name)}:p);
+  }
   for(const series of data.seriesIndex.filter(s=>s.group==='multiplanar')){
     const ss=data.seriesSlices[series.id]??={};
     for(const f of series.frames){
@@ -98,7 +109,6 @@ export function addHipBursae(data) {
           closed:true,width:1,lineMarker:true,labelAnchor:false,vertices:Array.from({length:16},(_,i)=>{
            const t=i*Math.PI/8;return [p.x+radius*Math.cos(t),p.y+radius*Math.sin(t)]
           })});
-        data.structureNotes[p.structure]='Пунктирное поле отмечает проекцию по точке атласа. Размер поля условный. '+(data.structureNotes[p.structure]||'').replace(/^Пунктирное поле.*?условный\. /,'');
       }
     }
   }

@@ -1,13 +1,14 @@
+import {linkedSpace} from './space-masks22.js'
 const $=id=>document.getElementById(id)
 // Native superior-first indices, CT sourceFrame and T2 landmarks.
 const levels=[
  ['Печень · верхние отделы',0,5,21,[[74,120,'Правая доля печени'],[129,94,'Левая доля печени'],[106,133,'Нижняя полая вена'],[188,151,'Селезёнка']]],
  ['Ворота печени · селезёнка',4,9,36,[[59,121,'Печень'],[194,151,'Селезёнка'],[137,130,'Аорта'],[108,131,'Нижняя полая вена'],[96,105,'Область ворот печени']]],
- ['Надпочечники · зоны поиска',6,10,38,[[113,127,'Нижняя полая вена'],[140,132,'Аорта'],[104,144,'Зона правого надпочечника позади НПВ'],[157,132,'Зона левого надпочечника медиальнее верхнего полюса почки']]],
- ['Поджелудочная железа · сосуды',8,12,43,[[119,95,'Тело поджелудочной железы'],[168,93,'Область хвоста железы'],[138,129,'Аорта'],[109,124,'Нижняя полая вена']]],
+ ['Надпочечники · зоны поиска',6,10,38,[[113,127,'Нижняя полая вена'],[139,133,'Аорта'],[104,144,'Зона правого надпочечника позади НПВ'],[157,132,'Зона левого надпочечника медиальнее верхнего полюса почки']]],
+ ['Поджелудочная железа · сосуды',8,12,43,[[133,100,'Тело поджелудочной железы'],[157,108,'Зона хвоста железы'],[138,129,'Аорта'],[109,124,'Нижняя полая вена']]],
  ['Жёлчный пузырь · почки',11,15,51,[[74,96,'Жёлчный пузырь'],[77,159,'Правая почка'],[179,159,'Левая почка']]],
  ['Ворота почек · аорта',14,18,57,[[77,151,'Правая почка'],[173,154,'Левая почка'],[133,119,'Аорта']]],
- ['Нижние отделы почек',20,21,66,[[77,151,'Правая почка'],[169,147,'Левая почка']]]
+ ['Нижние отделы почек',20,21,66,[[77,151,'Правая почка'],[174,151,'Левая почка']]]
 ]
 const organs=[['liver','Печень'],['biliary-mrcp','МРХПГ'],['pancreas','Поджелудочная железа'],['spleen','Селезёнка'],['kidneys','Почки'],['adrenals','Надпочечники'],['retroperitoneum','Забрюшинное пространство'],['peritoneum-spaces','Брюшина и фасции'],['bowel79','Брюшина и кишечник']]
 for(const [url,name] of organs){const a=document.createElement('a');a.href=url+'.html';a.textContent=name;$('links').append(a)}
@@ -24,6 +25,24 @@ const img=await Promise.all(['abd-mr0.webp','abd-mr1.webp','abd-k.png'].map(asyn
 levels.forEach(([name],j)=>$('level').add(new Option(name,j)))
 $('level').add(new Option('Выбрать ориентир…',''))
 const clamp=(v,a,b)=>Math.max(a,Math.min(v,b))
+let space=restore?.linked!==false&&query.has('slice')&&!query.has('level')&&/^\d+$/.test(query.get('slice'))
+ ?linkedSpace(query.get('space262'),Number(query.get('slice'))):null
+function target(X,Y,color,number){
+ if(X<0||Y<0||X>=256||Y>=256)return false
+ ctx.save()
+ ctx.beginPath()
+ ctx.arc(X,Y,3.8,0,Math.PI*2)
+ ctx.strokeStyle='#07111d';ctx.lineWidth=1.8;ctx.stroke()
+ ctx.strokeStyle=color;ctx.lineWidth=.95;ctx.stroke()
+ if(number){
+  const y=Y+(Y<20||(color==='#8fe7ee'&&Y<236)?14:-14)
+  ctx.beginPath();ctx.moveTo(X,Y+Math.sign(y-Y)*4);ctx.lineTo(X,y);ctx.stroke()
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(X,y,5.6,0,Math.PI*2);ctx.fill()
+  ctx.fillStyle='#101820';ctx.font='bold 9px sans-serif';ctx.textAlign='center';ctx.fillText(number,X,y+3)
+ }
+ ctx.restore()
+ return true
+}
 let persistTimer
 function draw(){
  i=clamp(i,0,34+s)
@@ -51,17 +70,19 @@ function draw(){
   ctx.putImageData(base,0,0);msg=[...seen].join(' · ')
  }
  if(z>1)ctx.drawImage(canvas,x-r,y-r,2*r,2*r,0,0,256,256)
- if(s&&show&&exact){
+ const atSpace=s&&show&&space&&i===Number(query.get('slice'))
+ if(atSpace){
+  const seen=target((space.x-x)*z+128,(space.y-y)*z+128,'#61f6ff')
+  msg=(seen?'Зона поиска · ':'Ориентир за краем кадра · ')+space.caption
+ }else if(s&&show&&exact){
   msg=near[4].map(([a,b,label],j)=>{
    const X=(a-x)*z+128,Y=(b-y)*z+128
-   ctx.fillStyle=label.startsWith('Зона')?'#8fe7ee':'#ffda78';ctx.beginPath();ctx.arc(X,Y,6,0,7);ctx.fill()
-   ctx.fillStyle='#101820';ctx.font='bold 9px sans-serif';ctx.textAlign='center';ctx.fillText(j+1,X,Y+3)
-   return (j+1)+' · '+label
-  }).join('   ')
+   if(target(X,Y,label.startsWith('Зона')?'#8fe7ee':'#ffda78',j+1))return (j+1)+' · '+label
+  }).filter(Boolean).join('   ')||'Метки за краем кадра. Уменьшите масштаб.'
  }
- if(s&&show&&exact&&near===levels[2])msg+=' · Голубые метки — ориентировочные зоны, контуры желез на этой серии не прослеживаются уверенно.'
+ if(s&&show&&exact&&near===levels[2]&&!atSpace)msg+=' · Голубые метки — ориентировочные зоны, контуры желез на этой серии не прослеживаются уверенно.'
  $('txt').textContent=msg||(show?'На этом срезе нет разметки. Выберите ориентир выше.':'Метки скрыты')
- const state={s,i,x,y,z,show}
+ const state={s,i,x,y,z,show,linked:!!space}
  sessionStorage.setItem(key,JSON.stringify(state))
  clearTimeout(persistTimer)
  persistTimer=setTimeout(()=>history.replaceState({...history.state,abdMR79:state},''),100)
@@ -69,16 +90,16 @@ function draw(){
 function change(n){if(n===s)return
  const anchors=[...levels,[null,34,35]]
  const j=anchors.findIndex(a=>a[1+s]>=i),a=anchors[Math.max(0,j-1)],b=anchors[j]
- i=j===0?Math.round(i*b[1+n]/b[1+s]):Math.round(a[1+n]+(i-a[1+s])*(b[1+n]-a[1+n])/(b[1+s]-a[1+s]))
+ i=j===0?b[1+n]:Math.round(a[1+n]+(i-a[1+s])*(b[1+n]-a[1+n])/(b[1+s]-a[1+s]))
  s=n;x=y=128;z=1;draw()}
-$('level').onchange=e=>{if(e.target.value!==''){i=levels[e.target.value][1+s];z=1;show=true;draw()}}
+$('level').onchange=e=>{if(e.target.value!==''){space=null;i=levels[e.target.value][1+s];z=1;show=true;draw()}}
 $('t1').onclick=()=>change(0);$('t2').onclick=()=>change(1)
 $('mask').onclick=()=>{show=!show;draw()}
 $('zoom').onclick=()=>{z=z===1?2:z===2?3:1;draw()}
 $('pos').oninput=e=>{i=+e.target.value;draw()}
 $('prev').onclick=()=>{i--;draw()};$('next').onclick=()=>{i++;draw()}
 document.addEventListener('click',e=>{
- if(e.target.closest('a'))history.replaceState({...history.state,abdMR79:{s,i,x,y,z,show}},'')
+ if(e.target.closest('a'))history.replaceState({...history.state,abdMR79:{s,i,x,y,z,show,linked:!!space}},'')
 },true)
 let drag
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,x,y,i]}
