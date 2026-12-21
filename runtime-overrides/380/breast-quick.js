@@ -141,6 +141,10 @@ export function breastHome(host){
 function findings(){
  const shot=(title,caption,url,file,crop)=>({title,caption,url,file,crop});
  const casesByFrame={
+  series0:shot("Минимальное · 3 примера","Две MIP и пара T1 FS / MIP","bpe-series.html?grade=0","atlas422/m00.jpg"),
+  series1:shot("Слабое · 3 примера","Две MIP и пара T1 FS / MIP","bpe-series.html?grade=1","atlas422/m10.jpg"),
+  series2:shot("Умеренное · 3 примера","Две MIP и пара T1 FS / MIP","bpe-series.html?grade=2","atlas422/m20.jpg"),
+  series3:shot("Выраженное · 3 примера","Две MIP и пара T1 FS / MIP","bpe-series.html?grade=3","atlas422/m30.jpg"),
   "fibroadenoma":shot("Фиброаденома","Динамическая T1","breast-real.html?quickPhoto=1#fibroadenoma","breast-real/fibroadenoma-dce.webp",[2.1,1.10296,0.022,0.10296]),
   "invasive-mass":shot("Инвазивная карцинома · узел","Динамическая T1","breast-real.html?quickPhoto=1#invasive-mass","breast-real/invasive-mass-dce.webp",[1.94,1.14207,0.9306,0.09317]),
   "papilloma":shot("Внутрипротоковая папиллома","Узел по ходу протока","breast-mimics.html?quickPhoto=1#papilloma","breast-mimics/papilloma-c.png",[1.25,1.41304,0.1125,0.26304]),
@@ -229,7 +233,7 @@ function findings(){
   {key:"diffusion",title:"DWI / ИКД",head:"Диффузия · DWI и карты ИКД",icon:["#b2a1ff","M6 3V20L2 16M6 20L10 16M18 21V4L14 8M18 4L22 8"],
    items:[casesByFrame["fibroadenoma:3"],casesByFrame["fibroadenoma:4"],casesByFrame["invasive-mass:3"],casesByFrame["invasive-mass:4"],casesByFrame["linear-idc:2"],casesByFrame["linear-idc:3"],casesByFrame["linear-inflammation:2"],casesByFrame["linear-inflammation:3"],casesByFrame["clumped-ilc:2"],casesByFrame["clumped-ilc:3"]]},
   {key:"bpe",title:"Фон",head:"Фоновое усиление и количество ткани",icon:["#89dce9","M3 19H21M5 15V12M10 15V9M15 15V6M20 15V3"],
-   items:[casesByFrame["levels"],casesByFrame["levels:2"],casesByFrame["levels:3"],casesByFrame["levels:4"],casesByFrame["fgt"],casesByFrame["fgt:2"],casesByFrame["fgt:3"],casesByFrame["fgt:4"],casesByFrame["radiation"]]},
+   items:[casesByFrame["series0"],casesByFrame["series1"],casesByFrame["series2"],casesByFrame["series3"],casesByFrame["levels"],casesByFrame["levels:2"],casesByFrame["levels:3"],casesByFrame["levels:4"],casesByFrame["fgt"],casesByFrame["fgt:2"],casesByFrame["fgt:3"],casesByFrame["fgt:4"],casesByFrame["radiation"]]},
   {key:"duct",title:"Протоки",head:"Протоки и сосково-ареолярный комплекс",icon:["#77decd","M2 12H8L19 3M8 12H22M8 12L19 21M14 7L21 8M14 17L21 16"],
    items:[casesByFrame["papilloma"],casesByFrame["papilloma:2"],casesByFrame["linear-idc"],casesByFrame["linear-inflammation"],casesByFrame["nipple"],casesByFrame["nipple:2"]]},
   {key:"spread",title:"Стадирование",head:"Протяжённость, кожа и грудная стенка",icon:["#8ebffd","M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15M6 12H18"],
@@ -259,7 +263,7 @@ const tasks={
  diffusion:['Как сопоставить DWI и ИКД','breast-station.html#dwi',
   ['Узел с чётким контуром','Фиброаденома','fibroadenoma:3 fibroadenoma:4'],['Неправильный узел','Инвазивная карцинома','invasive-mass:3 invasive-mass:4'],['Линейное усиление','Опухоль и воспаление','linear-idc:2 linear-idc:3 linear-inflammation:2 linear-inflammation:3'],['Сгруппированное усиление','Дольковая карцинома','clumped-ilc:2 clumped-ilc:3']],
  bpe:['Проверить выбор фазы и карты','breast-station.html#read',
-  ['Фоновое усиление','BPE · четыре степени','levels levels:2 levels:3 levels:4'],['Количество ткани','FGT · категории A–D','fgt fgt:2 fgt:3 fgt:4'],['После облучения','Изменения фона','radiation']],
+  ['Фоновое усиление','BPE · 12 новых примеров и 4 исходных','series0 series1 series2 series3 levels levels:2 levels:3 levels:4'],['Количество ткани','FGT · категории A–D','fgt fgt:2 fgt:3 fgt:4'],['После облучения','Изменения фона','radiation']],
  duct:['Описание по BI-RADS','breast-mri.html#lexicon',
   ['Узел в протоке','Папиллома','papilloma papilloma:2'],['Линейное усиление','Опухоль или воспаление','linear-idc linear-inflammation'],['Сосок и ареола','Две плоскости','nipple nipple:2']],
  spread:['Оценить местную категорию T','breast-staging.html#breastT',

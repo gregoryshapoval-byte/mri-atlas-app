@@ -8,3 +8,11 @@ if(document.body.hasAttribute('data-report-tools')){const bar=document.createEle
 import {installClinicalKeys} from './clinical-console.js';
 if(document.readyState==='complete')installClinicalKeys();
 else document.addEventListener('DOMContentLoaded',installClinicalKeys,{once:true});
+
+if(location.pathname.endsWith('/spinal-cord.html')){
+ const a=document.createElement('a');
+ a.href='b12-cord.html';
+ a.textContent='Фуникулярный миелоз · B12 · МРТ до и после лечения';
+ a.style.cssText='display:block;padding:12px 0';
+ document.querySelector('main h1')?.after(a);
+}
