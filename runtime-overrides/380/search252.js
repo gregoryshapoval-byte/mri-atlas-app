@@ -7,6 +7,8 @@ import {getItems, resumeURL, favoriteButton, clearRecent, storageAvailable} from
 const byDestination=new Map(catalog.map(e=>[e.url,e]));
 const regionNames = new Map(regions.map(r=>[r.id,r.name]));
 const regionScopes = id => searchAreas(regionNames.get(id));
+// Apply the filter before ranking. One atlas filter covers all three pelvic sections.
+const scopeId = name => name==='Малый таз'?'pelvis':regions.find(r=>name&&regionScopes(r.id).includes(name))?.id||'';
 // Titles, aliases, recent items and exact console routes work without loading the texts.
 let entries = [];
 let byId = new Map(catalog.map(entry => [entry.id, entry]));
@@ -128,7 +130,7 @@ export function loadFullSearch(){
 input.addEventListener('focus',loadFullSearch);
 function render() {
   const query = input.value.trim();
-  const combination=view==='all'&&kind.value==='all'?matchFindings(query):null;
+  const combination=view==='all'&&kind.value==='all'?matchFindings(query,scopeId(area.value)):null;
   picker.hidden=view!=='all';
   const combined=combination?.rows.filter(h=>!area.value||regionScopes(h.area).includes(area.value))||[];
   const bySigns=combined.length>0||combination?.explicit;
@@ -159,7 +161,7 @@ function render() {
     }
   }
   if(bySigns){
-    found=combined.map(h=>({...byDestination.get(h.url),...h,findingURL:findingDestination(h,combination.signs),area:regionNames.get(h.area),text:''}));
+    found=combined.map(h=>({...byDestination.get(h.url),...h,findingURL:findingDestination(h,h.signs||combination.signs),area:regionNames.get(h.area),text:''}));
     prompt=found.length?'Темы для сопоставления':'';
   }
   const showResults = Boolean(query) || view !== 'all';
@@ -209,7 +211,9 @@ function saveSearch() {
   }, '');
 }
 
+let restoreId=0;
 function restoreSearch() {
+  const id=++restoreId;
   const saved = history.state?.atlasSearch;
   input.value = typeof saved?.query === 'string' ? saved.query : '';
   kind.value = [...kind.options].some(option => option.value === saved?.category) ? saved.category : 'all';
@@ -217,10 +221,18 @@ function restoreSearch() {
   view = views.has(saved?.view) ? saved.view : 'all';
   limit = Number.isSafeInteger(saved?.limit) && saved.limit >= 40 ? saved.limit : 40;
   render();
-  if (Number.isFinite(saved?.scroll)) requestAnimationFrame(() => window.scrollTo(0, saved.scroll));
+  // A short loading placeholder can clamp the scroll offset before cards appear.
+  if (Number.isFinite(saved?.scroll)) {
+    const restore=()=>requestAnimationFrame(()=>{
+      if(id===restoreId)window.scrollTo(0,saved.scroll);
+    });
+    if(root.getAttribute('aria-busy')==='true'&&loading)loading.then(restore);
+    else restore();
+  }
 }
 
 function resetLimit() {
+  restoreId++;
   limit = 40;
   render();
 }

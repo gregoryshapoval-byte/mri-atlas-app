@@ -95,8 +95,8 @@ try {
 
  await open('index.html');
  await (await query('о радс 4')).click();
- await page.locator('[data-category="4"][aria-pressed="true"]').waitFor({timeout:5000});
- assert(await page.locator('#score').isVisible());
+ await page.locator('#ov-guide:visible #ovGuideContent h3').waitFor({timeout:5000});
+ assert.equal(await page.locator('#ovCategory').inputValue(),'4');
 
  await open('index.html');
  await (await query('лр 5')).click();
@@ -106,6 +106,11 @@ try {
 
  await open('index.html');
  await (await query('Гарг')).click();
+ await page.locator('#stage8Classification:visible').waitFor();
+ assert.match(await page.locator('#stage8Classification').innerText(),/Garg/);
+ await open('index.html');
+ await query('Гарг');
+ await page.locator('.searchCard252 a[href="perianal-cases.html#smart-garg"]').click();
  await page.locator('#smart-garg').waitFor();
 
  await open('index.html');
@@ -133,6 +138,7 @@ try {
  await page.locator('.searchCard252:visible a').nth(41).click();
  await page.goBack();
  assert.equal(await page.locator('#areaSearch').inputValue(), 'карцинома');
+ await page.waitForFunction(count=>document.querySelectorAll('.searchCard252').length===count,count);
  assert.equal(await page.locator('.searchCard252:visible').count(),count);
 
  assert.deepEqual(errors,[]);

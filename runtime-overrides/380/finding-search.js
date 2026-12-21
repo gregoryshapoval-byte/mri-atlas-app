@@ -1,3 +1,4 @@
+import {phraseIndex} from './finding-phrases.js';
 import {normalize,directCases} from './search252-core.js';
 import {regions} from './anatomy-regions.js';
 
@@ -319,7 +320,68 @@ export function findingDestination(row,signs){
  return hint?url.replace('#','&finding22='+hint+'#'):url;
 }
 
+let parsePhrase;
+const denial=/(?:^| )(?:нет|без|не|ни|отсутств\S*|исключ\S*|интакт\S*|сохранен\S*|сомнит\S*|неизвестно|отрица\S*)(?: |$)/u;
+const incompatible=[
+ ['Clumped','Clustered-ring'],['Переходная зона','Периферическая зона'],
+ ['После РПЭ','После ЛТ'],['После РПЭ','После БЦЖ']
+];
+// A shared pattern (e.g. a rim and restricted diffusion) cannot override an
+// explicitly named organ. Keep cross-region topics such as rectal endometriosis.
+const organScopes=new Map([
+ ['Печень','abdomen'],['Киста почки','abdomen'],['Надпочечник','abdomen'],
+ ['Поджелудочная железа','abdomen'],['Селезёнка','abdomen'],['Жёлчный пузырь','abdomen'],
+ ['Яичник','female-pelvis'],['Шейка матки','female-pelvis'],['Простата','male-pelvis'],
+ ['Яичко','male-pelvis'],['Зрительный нерв','orbits'],['Среднее ухо','temporal-bone'],
+ ['Внутренний слуховой проход','temporal-bone'],['NME','breast'],['Глиома','brain']
+]);
+const denied='Есть отрицание или неопределённость. Для подбора укажите только подтверждённые признаки.';
 export function matchFindings(raw,region=''){
+ const strict=matchCatalogue(raw,region);
+ if(strict.rows.length||raw.length>320||!raw.trim())return strict;
+ const text=key(raw);
+ // Preserve named shortcuts (including named examples with "без разрыва").
+ if(!strict.explicit&&!/[?±−]/.test(raw)&&directCases(raw,region).length)return strict;
+ if(denial.test(text)||/[?±−]/.test(raw))return {...strict,explicit:true,prompt:denied};
+ // Never relax the user's explicit combination, a measurement or an operator.
+ if(strict.explicit||/[+!?<>]|(?:^|\s)[–—-]|(?:^|\s)\d/.test(raw))return strict;
+ parsePhrase??=phraseIndex(combinations,aliases,key);
+ const hits=parsePhrase(text);
+ if(hits.size<2)return strict;
+ if(incompatible.some(pair=>pair.every(label=>hits.has(label))))
+  return {...strict,explicit:true,prompt:'Уточните один вариант или выполните два отдельных поиска.'};
+ const scope=tokens.get(key(raw.split(/[·:]/)[0]));
+ const requested=scope?.startsWith('@')?scope.slice(1):'';
+ const organs=new Set([...hits.keys()].map(s=>organScopes.get(s)).filter(Boolean));
+ const candidates=[],pending=[];
+ let outside=false;
+ for(const [area,url,title,set,cue] of combinations){
+  if(!inScope(area,region)||!inScope(area,requested))continue;
+  const signs=set.filter(s=>hits.has(s));
+  if(signs.length<2)continue;
+  if(organs.size&&(organs.size>1||!organs.has(area))){outside=true;continue}
+  const evidence=new Set(signs.flatMap(s=>hits.get(s)));
+  if(evidence.size<2)continue;
+  const missing=missingFor(url,signs);
+  if(missing.length){pending.push(missing);continue}
+  const pathology=url==='hip-soft.html#sci'&&signs.includes('Эндометриоз');
+  candidates.push({area,url:pathology?'hip-soft.html?case421=sci#sci':url,title,cue,signs,
+   kind:'По признакам · '+signs.join(' + '),remaining:set.length-signs.length,coverage:evidence.size});
+ }
+ candidates.sort((a,b)=>b.coverage-a.coverage||b.signs.length-a.signs.length||a.remaining-b.remaining);
+ if(!candidates.length){
+  if(pending.length)return {...strict,explicit:true,prompt:clarification(pending)};
+  return outside?{...strict,explicit:true,prompt:'Уточните область и признаки одной находки.'}:strict;
+ }
+ const seen=new Set(),rows=[];
+ for(const row of candidates){
+  if(row.coverage<candidates[0].coverage||seen.has(row.url))continue;
+  seen.add(row.url);rows.push(row);
+ }
+ return {...strict,rows,signs:rows[0].signs,region:region||rows[0].area};
+}
+
+function matchCatalogue(raw,region=''){
  const explicit=/\S\s*\+\s*\S/.test(raw)&&!/^([тt]1|[тt]2)\s*\+\s*[сc]$/iu.test(raw.trim());
  const miss={explicit,rows:[],signs:[],region};
  if(raw.length>320||/[-–—]\s*(?:$|\+)/.test(raw)||/[!?±−<>]/.test(raw)||/(?:^|\s)[-–—]/.test(raw)||/\+\s*(?:\+|$)|^\s*\+/.test(raw))return miss;

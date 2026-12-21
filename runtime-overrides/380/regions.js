@@ -1,4 +1,4 @@
-import {addFindingCue,matchFindings,installFindingPicker,noCombination} from './finding-search.js';
+import {findingDestination,addFindingCue,matchFindings,installFindingPicker,noCombination} from './finding-search.js';
 import './atlas-references.js';
 import {clinicalQueries} from './search252-core.js';
 import {mountQuickAccess} from './quick-access.js';
@@ -1020,7 +1020,7 @@ function render(){
   if(bones){
    if(!combination.rows.length)host.textContent=(combination.prompt||noCombination);
    for(const hit of combination.rows){
-    const row=brainRow('a',{title:hit.title,url:hit.url,thumb:brainIcon("brain-header"),description:hit.kind});
+    const row=brainRow('a',{title:hit.title,url:findingDestination(hit,hit.signs||combination.signs),thumb:brainIcon("brain-header"),description:hit.kind});
     addFindingCue(row.querySelector('.brainRowText'),hit.cue);
     host.append(row);
    }
