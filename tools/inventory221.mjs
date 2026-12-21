@@ -8,7 +8,7 @@ fs.mkdirSync(out,{recursive:true});
 const read=f=>fs.readFileSync(resolve(root,f),'utf8'),exists=f=>fs.existsSync(resolve(root,f)),load=f=>import(pathToFileURL(resolve(root,f+'.js')));
 const {regions}=await load('anatomy-regions'),{catalog}=await load('search252-catalog'),{guideRows}=await load('guide-data419'),{regionalGuide}=await load('regional-guide');
 const {forms,pageExamples,showPageExample,hipIllustration22}=await load('report-forms18'),{examples}=await load('casebook421'),{examplePages}=await load('examples-entry421');
-const {media}=await load('console-media'),{reportGroups,linkedReport,focusFrame}=await load('console-work'),{panels}=await load('clinical-frames'),{topics,frames}=await load('focus21-data');
+const {media}=await load('console-media'),{reportGroups,linkedReport,focusFrame,panelDestination221}=await load('console-work'),{panels}=await load('clinical-frames'),{topics,frames}=await load('focus21-data');
 const {hipPages}=await load('hip275-data'),{kneeFrameReport,kneeExamples}=await load('knee-examples421'),{differentialFor}=await load('differential22');
 const {combinations,matchFindings,findingDestination}=await load('finding-search');
 const names=Object.fromEntries(regions.map(r=>[r.id,r.name])),page=u=>u.split(/[?#]/)[0].replace(/\.html$/,'');
@@ -65,7 +65,9 @@ function photo(a,source,u,k,f){
  for(let j=0;j<(panels(f.file).length||1);j++){
   const r=linkedReport(f,j);if(!r)continue;
   const p=r.panel;
-  link(a,source,u,k,f.title,f.file,j+1,r,r.scope,p&&[p.x,p.y,p.w,p.h]);
+  const box=p?[p.x,p.y,p.w,p.h]:f.tile!=null?[f.tile%6*256,Math.floor(f.tile/6)*256,256,256]:undefined;
+  const target=source==='Регион'?panelDestination221(f,j):u;
+  link(a,source,target,k,f.title,f.file,j+1,r,r.scope,box);
  }
 }
 for(const [k,g] of Object.entries(media))for(const f of g.frames)photo(k.split('/')[0],'Регион',f.url,k,f);
@@ -97,7 +99,12 @@ for(const [p,blocks] of Object.entries(ankleTopics)){
   const cue=p==='ankle-ligaments'?cues[id]:p==='talar-olt'?bone[id]:p==='heel-pain'&&id==='g10'?insertion:soft[id];
   const description=!f?cue?.[4]:p==='ankle-impingement'?joint[id][5]:id==='olt-iib'?cue[4]:id==='r2cd'?ankle.match(/id==='r2cd'\?'([^']+)'/)[1]:p==='heel-pain'&&id==='g10'?photoNotes[p]:f.id==='g6'?photoNotes.g6:photoNotes[id]??f.sign;
   const ps=indices?indices.map(j=>f.panels[j]):f?.panels;
-  for(const [j,x] of (ps?.length?ps:[null]).entries())link('foot','Стопа',p+'.html?case274='+id,id,title||f?.title||label,x?.file||x?.src||f?.file,indices?indices[j]+1:j+1,{id,description,conclusion},!f?'Схема':learn?'Учебное сравнение':'Случай',x?.box||x?.crop);
+  for(const [j,x] of (ps?.length?ps:[null]).entries()){
+   const normal=!!x?.normal||orig==='g6';
+   const row=normal?{id:'normal274',description:x?.label||title,conclusion:'Анатомический ориентир. Заключение по патологии не формируется.'}:{id,description,conclusion};
+   const url=p+'.html?case274='+id+(f?'#shot-'+j:'');
+   link('foot','Стопа',url,id,title||f?.title||label,x?.file||x?.src||f?.file,indices?indices[j]+1:j+1,row,normal?'Норма':!f?'Схема':learn?'Учебное сравнение':'Случай',x?.box||x?.crop);
+  }
  }
 }
 globalThis.location=split('knee-navigator.html');
@@ -294,8 +301,12 @@ for(const l of links)if(!l[2]&&l[1]==='Регион')l[2]='region.html?area='+l[
 const cross=new Map();
 for(const [i,l] of links.entries()){
  if(!l[2]||l[2].startsWith('region.html'))continue;
- if(!cross.has(l[2]))cross.set(l[2],[]);
- cross.get(l[2]).push(i+1);
+ const urls=[l[2]];
+ if(l[1]==='Стопа'&&l[2].endsWith('#shot-0'))urls.push(l[2].split('#')[0]);
+ for(const url of urls){
+  if(!cross.has(url))cross.set(url,[]);
+  cross.get(url).push(i+1);
+ }
 }
 for(const r of routes){
  const u=r[3],ids=cross.get(u)||[];

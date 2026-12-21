@@ -71,6 +71,8 @@ function diffusion(){
  }
  assert.match(map.get('mets-kiyose-fig5b')[1],/ограничения диффузии нет/);
  assert.match(map.get('mets-kiyose-fig5c')[1],/с ограничением диффузии/);
+ assert.match(map.get('epidermoid-alosaimi-fig2')[0],/левом мостомозжечковом.*ИКД.*ликвора/);
+ assert.match(map.get('stage5-hematoma')[0],/правой лобной доли и базальных ядер/);
  const blank=new Element('section');render(blank,{id:'unknown'});assert.equal(blank.children.length,0);
 }
 class Element {
@@ -278,8 +280,8 @@ Element.prototype.before=function(){};
 Element.prototype.attachShadow=function(){return new Element('shadow')};
 document.getElementById=get;
 document.createTextNode=t=>t;
-globalThis.history={replaceState(_,title,href){globalThis.location=new URL(href,location)}};
-globalThis.location=new URL('https://local/optic-pathway.html?topic=optic-neuritis&frame=2');
+globalThis.history={state:{origin:'search'},replaceState(state,title,href){this.state=state;globalThis.location=new URL(href,location)}};
+globalThis.location=new URL('https://local/optic-pathway.html?topic=optic-neuritis&frame=2&guide419=diff&desk18=diff#diff');
 globalThis.window={addEventListener(){}};
 await import('../build/runtime-assets/optic-pathway.js');
 cards.push(get('topicTitle'));
@@ -295,7 +297,18 @@ assert.match(get('report').textContent,/правого/);
 verifyOptic('v221-optic');
 get('next').onclick();get('full').onclick();verifyOptic('v221-optic');
 get('prev').onclick();verifyOptic('v221-optic');
+assert.equal(location.hash,'#diff');
+assert.equal(location.searchParams.get('guide419'),'diff');
+assert.equal(history.state.origin,'search');
 choose('perineuritis');verifyOptic('v221-perioptic');
+assert.equal(location.hash,'');
+assert(!location.searchParams.has('guide419'));
+for(let i=1;i<=3;i++){
+ if(i>1)get('next').onclick();
+ verifyOptic('v221-perioptic');
+ assert.match(section('conclusion'),/двустороннему оптическому периневриту/);
+ assert.doesNotMatch(section('description'),/левого|левосторонн/);
+}
 for(const id of ['mog-pattern','aqp4-pattern','ms-pattern']){
  choose(id);get('next').onclick();
  verifyOptic('viewer221-optic-pathway-'+id);
@@ -304,6 +317,11 @@ choose('nerve');
 assert.equal(selected(location.href),undefined);
 assert.match(get('conclusion').textContent,/не формируется/);
 choose('optic-neuritis');verifyOptic('v221-optic');
+const clinical=await import('./standard221-clinical.mjs');
+clinical.orbits({choose,get,selected,section});
+clinical.ankle();
+clinical.prostate({Element,cards,selected,section});
+cards.length=0;
 // Exercise the real TFCC filter and pager with storage unavailable.
 globalThis.location=new URL('https://local/wrist-clinical.html#central');
 document.createElementNS=(_,tag)=>new Element(tag);
@@ -345,12 +363,12 @@ for(const [page,groups] of Object.entries(ankleTopics)){
   }};
   const sample={title,conclusion},card=new Element('article');
   const select=runInNewContext('let currentReport,selectReport;'+selectCode+'\n i=>{selectReport(i);return currentReport}',{
-    card,panels,neutral,native,sample,description,bindViewer221,page,id,title
+    card,panels,neutral,native,sample,description,bindViewer221,page,id,title,photo
   });
   const sequence=(panels||[null]).map((_,i)=>i);
   if(!sequence.length)sequence.push(0);
   for(const i of [...sequence,...sequence.reverse()]){
-   const current=select(i),normal=!!panels?.[i]?.normal||['g6','synd-normal'].includes(id);
+   const current=select(i),normal=!!panels?.[i]?.normal||['g6','synd-normal','deltoid-normal','spring-normal'].includes(id);
    assert.equal(card.viewerReport221.normal,normal,id);
    assert.equal(current===sample,!normal,id);
    assert.equal(card.viewerReport221.sample,current);
@@ -389,17 +407,23 @@ await import('../build/runtime-assets/stress269.js');
 assert.equal(selected(stressURL),'v221-neck');
 const setFilter=group=>stressFilters.onclick({target:{closest:()=>({dataset:{filter269:group}})}});
 setFilter('foot');
+assert(!location.searchParams.has('stress269'));
 assert.equal(selected(stressURL),undefined);
 setFilter('all');
 for(const c of stressCases){
  const node=stressNodes.get('#case269-'+c.id);
  stressGallery.onclick({target:node});
+ assert.equal(location.searchParams.get('stress269'),c.id);
  const expected=c.id==='neck'?'v221-neck':'viewer221-stress-fractures-'+c.id;
  assert.equal(selected(stressURL),expected);
  for(const key of ['description','conclusion']){
   const content=node.all().find(n=>n.dataset.section===key)?.textContent;
   assert(content&&content.length>15,c.id);
   assert.equal(section(key),content);
+  if(c.id==='acetabulum')assert.match(content,/крыше правой вертлужной|крыши правой вертлужной/);
+  if(c.id==='neck')assert.match(content,/шейк[еи] правой бедренной/);
+  if(c.id==='metatarsal')assert.match(content,/проксимальной трети диафиза IV/);
+  if(c.id==='aff')assert.match(content,/левой бедренной/);
  }
 }
 console.log('Stress fracture gallery',stressCases.length);

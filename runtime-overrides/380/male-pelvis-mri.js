@@ -248,6 +248,14 @@ function setupMalePelvisProfiles(series, annotations, jumpTo, getPanels) {
     if(params.get('returnNavigator11')==='1'){const back=make('a','‹ К диагностическому навигатору');back.href='male-pelvis-navigator.html';showReturn(back);}
     const requested=params.get('profile');
     if(buttons.has(requested)){selected.add(requested);modeReset=true;}
+    const postProstate=params.get('returnPostProstate');
+    if(/^[a-z][a-z0-9-]{0,59}$/.test(postProstate||'')){
+      const back=make('a','‹ К примеру после лечения простаты');
+      const route=new URLSearchParams({case338:postProstate,frame:/^\d{1,2}$/.test(params.get('returnFrame')||'')?params.get('returnFrame'):'0'});
+      if(/^\d{1,2}$/.test(params.get('returnPair')||''))route.set('pair',params.get('returnPair'));
+      back.href='prostate-recurrence.html?'+route+'#real338';
+      showReturn(back);
+    }
     const caseId=params.get('returnCase'),sector=params.get('returnSector');
     const rectal=params.get('returnRectal'),rectalFrame=params.get('returnFrame');
     const perianal=params.get('returnPerianal');

@@ -1416,7 +1416,8 @@
     "spleen.html",
     "osteonecrosis.html",
     "patellofemoral.html",
-    "stress269.js"
+    "stress269.js",
+    "stress269-data.js"
   ],
   "generated": [
     "app-version-data.js",

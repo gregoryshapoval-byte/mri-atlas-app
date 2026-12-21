@@ -5,7 +5,13 @@ const $=id=>document.getElementById(id), el=(tag,text)=>{const e=document.create
 const params=new URLSearchParams(location.search), byId=new Map(topics.map(t=>[t.id,t]));
 let t=byId.get(params.get('topic'))||topics[0],idx=Math.max(0,Math.min(t.frames.length-1,Math.floor(Number(params.get('frame')))-1||0)),mode='focus';
 const select=$('topic');for(const item of topics)select.append(new Option(({ 'mog-pattern':'MOG-ассоциированный неврит (MOGAD)','aqp4-pattern':'Оптиконейромиелит (AQP4-NMOSD)' })[item.id]||item.title,item.id));select.value=t.id;
-function persist(){const q=new URLSearchParams({topic:t.id,frame:String(idx+1)});history.replaceState(null,'','?'+q);}
+function persist(){
+ const q=new URLSearchParams(location.search);
+ const changed=q.get('topic')!==t.id;
+ if(changed){q.delete('guide419');q.delete('desk18')}
+ q.set('topic',t.id);q.set('frame',String(idx+1));
+ history.replaceState(history.state,'','?'+q+(changed?'':location.hash));
+}
 function external(label,url){const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener';return a;}
 const svg=$('viewer'),im=$('image'),normal=$('normalLink');
 // These pairs describe the entire illustrated case, including adjacent planes.
@@ -20,12 +26,13 @@ function renderFrame(){
  const pair=pageExamples('optic-pathway').find(row=>row.id===id);
  const anatomy=f?.credit==='normal';
  const illustrated=illustrated221[t.id];
- const example=pair?{...pair,notice:t.id==='optic-neuritis'?'По материалам показанного случая.':'Учебный пример по теме. Сторона и размеры условны.'}:
+ const example=pair?{...pair,notice:'По материалам показанного случая, с учётом соседних срезов.'}:
   illustrated?{title:t.title,description:illustrated[0],conclusion:illustrated[1],notice:'По материалам показанного случая.'}:null;
  bindViewer221($('topicTitle'),t.id,example,anatomy);
  $('report').textContent=example?.description||t.report;
  $('conclusion').textContent=anatomy?'Анатомический ориентир. Заключение по патологии не формируется.':example?.conclusion||t.conclusion;
- $('media').hidden=!f;$('missing').hidden=!!f;if(!f)return;
+ $('media').hidden=!f;$('missing').hidden=!!f;normal.hidden=!f;
+ if(!f){normal.removeAttribute('href');im.removeAttribute('href');return}
  const [w,h]=f.size,box=mode==='original'?[0,0,1,1]:mode==='panel'?f.panel:f.focus;
  svg.setAttribute('viewBox',box.map((v,i)=>+(v*(i%2?h:w)).toFixed(2)).join(' '));im.setAttribute('href',f.src);im.setAttribute('width',w);im.setAttribute('height',h);
  $('count').textContent=(idx+1)+' / '+t.frames.length;$('prev').disabled=idx===0;$('next').disabled=idx===t.frames.length-1;

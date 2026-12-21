@@ -91,6 +91,43 @@ export async function scenarios22(context,base){
    failures.push(failure);console.error('SCENARIO',failure);
   }finally{await page?.close()}
  }
+ // Reload from links, including the return URLs created inside the anatomical viewers.
+ const browserPage=await context.newPage();
+ browserPage.setDefaultTimeout(6000);
+ browserPage.on('pageerror',err=>failures.push('return '+err.message));
+ try{
+  const open=async url=>browserPage.goto(new URL(url,base).href);
+  const follow=async locator=>{
+   await locator.waitFor({state:'attached'});
+   const href=await locator.getAttribute('href');
+   assert(href);await open(href);
+  };
+  await open('optic-pathway.html?topic=perineuritis&frame=3');
+  await follow(browserPage.locator('#normalLink'));
+  await follow(browserPage.locator('a[href*="optic-pathway.html?topic=perineuritis"]').first());
+  assert.equal(new URL(browserPage.url()).searchParams.get('frame'),'3');
+  assert.match(await browserPage.locator('#conclusion').innerText(),/двустороннему/);
+  for(const i of [1,4]){
+   await open('ankle-impingement.html?case274=common#shot-'+i);
+   await follow(browserPage.locator('#shot-'+i+' a[href*="knee-mri.html"]').first());
+   await follow(browserPage.locator('#knee-atlas-back'));
+   await browserPage.locator('#shot-'+i+':visible').waitFor();
+   await browserPage.locator('#report274').click();
+   const dlg=browserPage.locator('dialog.f18[open]');
+   const text=await dlg.innerText();
+   if(i===1)assert.match(text,/не формируется/);
+   else assert.match(text,/обеих ветвей/);
+  }
+  for(const id of ['pirr-3','pirr-6']){
+   await open('prostate-recurrence.html?case338='+id+'&frame=4&pair=1#real338');
+   await follow(browserPage.locator('#real338 a[href*="returnPostProstate="]').first());
+   await follow(browserPage.locator('.viewerTop a[href*="prostate-recurrence.html"]').first());
+   const q=new URL(browserPage.url()).searchParams;
+   assert.equal(q.get('case338'),id);assert.equal(q.get('pair'),'1');
+   assert.equal(await browserPage.locator('#real338 .post5-pair img').count(),2);
+  }
+ }catch(e){failures.push('return '+browserPage.url()+' '+e.message.slice(0,600))}
+ finally{await browserPage.close()}
  await index.close();
  console.log('MRIAtlas 2.2.1 Chromium, 173 routes, errors:',failures.length);
  return failures;

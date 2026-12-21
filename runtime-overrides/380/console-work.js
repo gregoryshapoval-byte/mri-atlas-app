@@ -85,7 +85,8 @@ function viewer(box,frames,start){
   title.textContent=f.title;
   caption.textContent=f.report22?.panels?.[index]?.label||panel?.note||f.caption||'Учебный кадр';
   link.textContent=f.url?.startsWith('focus21.html')?'Снимок, схема и источник':'Открыть в атласе';
-  link.hidden=!f.url;if(f.url)link.href=f.url;else link.removeAttribute('href');
+  if(f.file==='optic-cases/neuritis.png'&&index<3)link.textContent='К соответствующему корональному срезу';
+  link.hidden=!f.url;if(f.url)link.href=panelDestination221(f,index);else link.removeAttribute('href');
   if(panel&&f.url?.startsWith('focus21.html')){
    const dest=new URL(f.url,location.href);
    dest.searchParams.set('panel421',String(index+1));link.href=dest.href;
@@ -343,6 +344,15 @@ export const reportGroups={
 const byId=new Map([...forms,...examples].map(f=>[f.id,f]));
 function locked(f){
  return /^(chondral326|hepple276|myoma-stage7|ovary-stage4|ankle-console)\//.test(f.file);
+}
+// The top row of the neuritis figure marks the levels of the three
+// corresponding coronal images. Both rows lead to the matching level.
+export function panelDestination221(f,index){
+ if(f.file==='optic-cases/neuritis.png'||f.file==='optic-cases/mog.jpg'){
+  const frame=f.file.endsWith('/neuritis.png')?index%3+1:index+1;
+  return f.url.replace(/frame=\d+/,'frame='+frame);
+ }
+ return f.url;
 }
 export function initialPanel(f,list=panels(f.file)){
  if(!f.focus)return 0;

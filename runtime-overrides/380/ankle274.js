@@ -311,12 +311,18 @@ function init() {
           line.textContent=prefix+' · '+label;
           if(panel?.vertices||panel?.mark)line.textContent+=' · ≈ область поиска';
           box.before(line);
-          if(panel?.normal&&panel.k){
-            const knee=panel.k===7450;
-            const query=new URLSearchParams({frame:panel.n,structure:panel.k,series:(knee?'652':'541')+'-contraste_dp',ankleModule:page,ankleCase:id,shot:index});
+          if(id==='common'||panel?.normal&&panel.n){
+            // The common fibular nerve belongs to the knee series, including
+            // when the user requests its normal course from a pathological image.
+            const knee=id==='common';
+            const frame=panel.normal?panel.n:tracks.common[1][0];
+            const series=knee?652:frame<46?541:frame<78?542:543;
+            const query=new URLSearchParams({frame,series:series+'-contraste_dp',ankleModule:page,ankleCase:id,shot:index});
+            if(knee||panel.k)query.set('structure',knee?7450:panel.k);
             normal.href=(knee?'knee':'foot')+'-mri.html?'+query;
-            normal.textContent='Атлас · срез '+panel.n+' ↗';
-          }else if(id==='common'||id==='super-fib')normal.textContent=normal.textContent.replace('Норма','Другой уровень');
+            normal.textContent=(knee?'Колено · ':'Атлас · ')+'срез '+frame+' ↗';
+            normal.setAttribute('aria-label','Срез нормы · '+(knee?'общий малоберцовый нерв':'стопа')+' · '+frame);
+          }else if(id==='super-fib')normal.textContent=normal.textContent.replace('Норма','Другой уровень');
           else if(['im-al','im-am','arthritis','bodies','im-anterior'].includes(id))normal.textContent=normal.textContent.replace('Норма','Проекция');
           if(panel?.focus)aim(panelFigure,{file:panel.file,id,panels:[panel]},panel,{[id]:[panel.focus]});
           else aim(panelFigure,photo,panel,jointFocus);
@@ -476,7 +482,7 @@ function init() {
       const native=Array.from(description.childNodes);
       const neutral=el('p','Открыта нормальная анатомия. Заключение по патологии не формируется.');
       selectReport=index=>{
-        const normal=!!panels?.[index]?.normal||id==='g6'||id==='synd-normal';
+        const normal=!!panels?.[index]?.normal||photo?.id==='g6';
         currentReport=normal?{id:'normal274',title:'Норма',description:panels?.[index]?.label||title,
           conclusion:neutral.textContent,notice:'Анатомический ориентир.'}:sample;
         bindViewer221(card,id,currentReport,normal);
@@ -524,6 +530,9 @@ function init() {
       }
       const change=delta=>{
         current=(current+delta+frames.length)%frames.length;
+        if(delta&&/^#shot-\d+$/.test(location.hash)){
+          history.replaceState(history.state,'',location.pathname+location.search+'#shot-'+current);
+        }
         frames.forEach((f,i)=>f.hidden=i!==current);
         if(jump){
           jump.textContent=current<track.length?'Пример':'Норма';
@@ -536,6 +545,7 @@ function init() {
         const frameLink=frames[current].querySelector('a[aria-label^="Срез нормы"]');
         if(frameLink){
           normalAction.href=frameLink.href;
+          if(id==='common')normalAction.textContent='Норма · колено';
           normalAction.setAttribute('aria-label',frameLink.getAttribute('aria-label'));
         }
         for(const a of card.querySelectorAll('a[data-normal]')){

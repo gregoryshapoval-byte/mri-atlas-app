@@ -1430,7 +1430,7 @@ dialog.f18::backdrop{background:#010710ca}
 .f18 small{display:block;color:#c3d6e0;line-height:1.4;margin:8px 0}
 `;
 // A legacy worksheet may have blanks or only a heading. Never present it as a completed case.
-export function appendCasePair(host,title,description,conclusion,key){
+export function appendCasePair(host,title,description,conclusion,key,notice='Учебный пример по теме'){
  const target=element('div');
  const page=location.pathname.split('/').pop().replace(/\.html$/,'');
  const list=pageExamples(page);
@@ -1439,7 +1439,7 @@ export function appendCasePair(host,title,description,conclusion,key){
   description=matched.description;conclusion=matched.conclusion;
  }
  if(complete221(description)&&complete221(conclusion)){
-  target.append(element('small','Учебный пример по теме'));
+  target.append(element('small',notice));
   const box=element('div');
   showPair(box,{id:matched?.id||key||page,title,description,conclusion});target.append(box);
  }else if(list.length){
@@ -1695,7 +1695,7 @@ function liveExample221(page,q,hash,rows){
  if(!Object.hasOwn(caseKeys221,page))return;
  // A classification or calculator can coexist with a previously opened gallery.
  const inGallery=['#real','#real338','#cases'].includes(hash);
- if(!inGallery&&(q.has('guide419')||q.has('acute21')||hash==='#assessment'))return;
+ if(page!=='optic-pathway'&&!inGallery&&(q.has('guide419')||q.has('acute21')||hash==='#assessment'))return;
  const param=caseParams221[page];
  const cards=Array.from(document.querySelectorAll?.('[data-viewer221]')||[])
   .filter(node=>node.isConnected&&!node.closest('[hidden]')&&node.viewerReport221);
@@ -1878,8 +1878,8 @@ export const hipIllustration22={
   "Поражение левого запирательного нерва с признаками денервации мышц на фоне хондросаркомы."
  ],
  "neck": [
-  "В области шейки бедренной кости определяется вколоченный перелом. Отдельно видны последствия ранее перенесённой травмы крыши вертлужной впадины.",
-  "Вколоченный перелом шейки бедренной кости."
+  "В шейке правой бедренной кости определяется вколоченный перелом. В крыше правой вертлужной впадины видны остаточные изменения после ранее выявленного перелома.",
+  "Вколоченный перелом шейки правой бедренной кости после лучевой терапии."
  ],
  "edema": [
   "На T1-ВИ диффузно снижен сигнал костного мозга головки и шейки бедренной кости без отчётливой линии перелома.",

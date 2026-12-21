@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Коленный сустав · МРТ Атлас</title><link rel="stylesheet" href="brain.css"><link rel="stylesheet" href="knee-tendons264.css"><link rel="stylesheet" href="ui-theme.css"><link rel="stylesheet" href="search252.css"><link rel="stylesheet" href="knee272.css"></head><body data-knee272 data-module="knee-mri" data-frame-links data-view-revision="joint144" data-default-series="653-contraste_dp" data-default-index="13">
-<header><a href="region.html?area=knee">‹ Коленный сустав</a><span>МРТ АТЛАС <b>1.44</b></span></header><main>
+<header><a id="knee-atlas-back" href="region.html?area=knee">‹ Коленный сустав</a><span>МРТ АТЛАС <b>1.44</b></span></header><main>
 <div class="intro"><span class="eyebrow">МРТ · ОФЛАЙН</span><h1>Коленный сустав</h1><p id="summary">Открываем серии…</p></div>
 <nav><button id="vascular">3D · ракурсы</button><button id="multi">МРТ</button><button type="button" id="knee-jump">Ориентиры</button><button id="contrast" hidden>Контраст</button></nav>
 <div class="toolbar"><label><input id="compare" type="checkbox"> Два окна</label><label id="linkLabel" hidden><input id="link" type="checkbox"> Связать T1/PD-SPIR одной плоскости</label><button id="reset">Сброс вида</button></div>
@@ -29,4 +29,13 @@
 <p><a href="patella-atlas.html">Надколенник · Insall–Salvati, Wiberg, Saupe</a></p>
 </details>
 <details><summary>О наборе</summary><p>228 исходных кадров T1 и PD-SPIR в аксиальной, сагиттальной и фронтальной плоскостях. Анатомические метки привязаны к каждому исходному срезу.</p><p>Дополнение 1.44: «Анатомия» → «Сумки и завороты · ленты PD». Цветные ленты показывают ожидаемую топографию на явно размеченных PD-срезах, не точные стенки или жидкость. Полные названия, пояснения по связкам, ограничения и литература доступны в справочнике меню. В режиме «Только точки» ленты скрыты, «Без меток» скрывает всю разметку.</p><p>Это JPEG, не DICOM. Изображения и покадровые координаты перенесены из исходного атласа. Параметры сканирования и измерения в миллиметрах недоступны. Группы структур и поиск — в меню «Анатомия».</p></details>
-<p id="error" role="alert" hidden></p></main><script type="module" src="source-mri-viewer.js"></script><script type="module" src="personal252.js"></script><script type="module" src="deeplink252.js"></script><script type="module" src="knee272.js"></script><script type="module" src="knee-reference-pd.js"></script></body></html>
+<p id="error" role="alert" hidden></p></main><script type="module" src="source-mri-viewer.js"></script><script type="module" src="personal252.js"></script><script type="module" src="deeplink252.js"></script><script type="module" src="knee272.js"></script><script type="module" src="knee-reference-pd.js"></script><script type="module">
+const origin221=new URLSearchParams(location.search);
+const shot=origin221.get('shot');
+if(origin221.get('ankleModule')==='ankle-impingement'&&origin221.get('ankleCase')==='common'&&/^[0-4]$/.test(shot||'')){
+ const back=document.getElementById('knee-atlas-back');
+ back.href='ankle-impingement.html?case274=common#shot-'+shot;
+ back.textContent='‹ К примеру';
+ back.setAttribute('aria-label','К выбранному кадру общего малоберцового нерва');
+}
+</script></body></html>
