@@ -1,3 +1,4 @@
+import {bindViewer221} from './report-forms18.js';
 import {gallery as comparisonFrames} from './comparison-frames.js';
 import {diagnostic,fromGallery} from './diagnostic-pairs.js';
 import {review as foldCase, following, revealReview} from './clinical-review.js';
@@ -118,6 +119,7 @@ function mount(card,id,figures,indices,menu=false){
  const row=rows[id],peer=row[6],key=(menu?'menu:':'case:')+id;
  const reference=({hemangioma:'metastasis',metastasis:'hemangioma'})[id]||peer;
  if(!menu){
+  bindViewer221(card,id,{title:row[0],description:row[4],conclusion:row[5],notice:'Учебный пример по выбранному наблюдению.'});
   const offer=fromGallery(comparisonFrames['liver-lesions'][reference],row[2],row[3]);
   if(offer.frame&&reference==='metastasis')offer.frame.zoom=[.37,.47,1.35];
   diagnostic(card,{...offer,noPair:['giant','sclerosed'].includes(id),caseId:id,sign:row[1],peerSign:rows[reference]?.[1]});

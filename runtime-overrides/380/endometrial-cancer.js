@@ -158,7 +158,7 @@ function caseOptions() {
 }
 
 clinicalQuery.oninput = caseOptions;
-clinicalSelect.onchange = () => { selectedCase = clinicalSelect.value; selectedFrame=0; renderClinical(); };
+clinicalSelect.onchange = () => { selectedCase = clinicalSelect.value; selectedFrame=0; renderClinical();const u=new URL(location.href);u.searchParams.delete('ecdiff');u.searchParams.set('ucase281',selectedCase);u.hash='real281';history.replaceState(history.state,'',u); };
 byId('ec-case-reset').onclick = () => { clinicalQuery.value = ''; caseOptions(); };
 
 const comparisonSelect = byId('ec-comparison-select');

@@ -1528,7 +1528,9 @@ export function openForms(rows,opener,initial,criteria=false){
  top.append(element('b','Описание и заключение'),button('Закрыть',()=>dlg.close()));
  dlg.append(element('style',css),top,body);
  displayExamples(body,rows,initial,criteria);
- dlg.onclose=()=>{dlg.remove();if(opener?.isConnected)opener.focus({preventScroll:true})};
+ const dismiss=()=>{if(dlg.open)dlg.close()};
+ globalThis.addEventListener?.('hashchange',dismiss);
+ dlg.onclose=()=>{globalThis.removeEventListener?.('hashchange',dismiss);dlg.remove();if(opener?.isConnected)opener.focus({preventScroll:true})};
  document.body.append(dlg);dlg.showModal();
 }
 import {examples} from './casebook421.js';
@@ -1659,6 +1661,13 @@ const examples221=new Map([
 // The binding lives on the rendered card. Removing the card also removes its
 // context. Do not recover a previous diagnosis from storage or from a filename.
 const caseKeys221={
+ 'spinal-cord':{},'spinal-infection':{},'brain-tumor-cases':{},'rcvs306':{},pacns306:{},moyamoya306:{},
+ 'vascular-mimics306':{},'vascular-malformations':{},'demyelination':{'ms-pv':'ms'},'small-vessel':{},
+ 'glioma-followup':{pseudo:'v22-29'},'brain-metastases':{},'brain-metastases-followup':{},
+ 'knee-navigator':{},'cruciate-ligaments':{},'collateral-ligaments':{},'cartilage':{},'knee-sif':{},
+ 'liver-lesions':{},'perianal-cases':{},'perianal-mri':{},'shoulder-postop':{},'shoulder-ac-joint':{},'prostate-comparisons':{},'male-urethra':{},
+ 'presacral-masses':{},'pilonidal-sinus':{},'biceps-tendon':{},
+ 'endometrial-cancer':{},'cervical-cancer':{'cc-6':'cc'},'mullerian-anomalies':{},adenomyosis:{diffuse:"adeno"},fibroids:{},
  'stress-fractures':{neck:'v221-neck'},
  'wrist-clinical':{central:'central',fovea:'fovea','sl-tear':'sl',kienbock:'v221-kien','ulnocarpal-impaction':'imp'},
  'wrist-cartilage-atlas':{slac:'v221-slac',snac:'v221-snac','slac-snac':'v221-snac'},
@@ -1680,6 +1689,9 @@ const caseKeys221={
  'optic-pathway':{'optic-neuritis':'v221-optic',perineuritis:'v221-perioptic'}
 };
 const caseParams221={
+ 'spinal-cord':'case252','spinal-infection':'case252','brain-tumor-cases':'case252',
+ 'liver-lesions':'case252','presacral-masses':'presacralCase','pilonidal-sinus':'case270',
+ 'perianal-cases':'case252','mullerian-anomalies':'anomaly',adenomyosis:'caseAdeno',fibroids:'caseMyoma',
  'shoulder-stage7':'case','shoulder-stage8':'case','shoulder-labrum':'labrum267',cuff:'cuffCase',
  'ankle-tendons':'case274','heel-pain':'case274','talar-olt':'case274','ankle-impingement':'case274',
  'prostate-cancer':'case338','prostate-recurrence':'case338','rectal-cancer':'case252',
@@ -1696,17 +1708,40 @@ function liveExample221(page,q,hash,rows){
  // A classification or calculator can coexist with a previously opened gallery.
  const inGallery=['#real','#real338','#cases'].includes(hash);
  if(page!=='optic-pathway'&&!inGallery&&(q.has('guide419')||q.has('acute21')||hash==='#assessment'))return;
+ if(q.has('focus252')&&q.get('tab252')==='features')return;
  const param=caseParams221[page];
+ if(page==='perianal-cases'&&hash==='#report'){
+  const pair=document.querySelector?.('[data-example423]');
+  if(pair?.sample423)return pair.sample423;
+ }
+ if(page==='brain-tumor-cases'&&!q.has('case252')&&!q.has('case306'))return;
  const cards=Array.from(document.querySelectorAll?.('[data-viewer221]')||[])
   .filter(node=>node.isConnected&&!node.closest('[hidden]')&&node.viewerReport221);
- const active=cards.length===1?cards[0]:cards.find(node=>node.dataset.viewer221===q.get(param));
- if(!active)return;
+ const visible=cards.filter(n=>!n.getClientRects||n.getClientRects().length);
+ const pool=visible.length?visible:cards;
+ let active=pool.length===1?pool[0]:null;
+ if(page==='cervical-cancer'||page==='endometrial-cancer'){
+  const scope=page==='cervical-cancer'?'cc':'ec';
+  const diff=hash==='#cc9-diff'||hash==='#ec8-differential'||(!hash&&q.has(scope+'diff'));
+  active=cards.find(n=>n.dataset.context423===(diff?scope:'stage'))||active;
+ }else if(!active){
+  const key=page==='brain-tumor-cases'?document.getElementById?.(q.has('case252')?'caseSelect':'case306')?.value:page==='prostate-comparisons'?hash.slice(1):
+   page==='perianal-cases'&&hash==='#vaginal'?(document.getElementById?.('vaginalFistulaChoice')?.value||q.get('variant')):q.get(param);
+  active=pool.find(node=>node.dataset.viewer221===key);
+ }
+ if(!active&&visible.length>1&&param&&q.has(param))return {unavailable:'Выберите случай в галерее для просмотра описания.'};
+ if(!active){
+  if((page==='perianal-mri'&&q.has('variant'))||(page==='knee-navigator'&&hash.startsWith('#case=')&&document.getElementById?.('kReader')?.open)){
+   return {unavailable:'Для текущего выбора отдельный разбор ещё недоступен.'};
+  }
+  return;
+ }
  const {id,sample,normal}=active.viewerReport221;
  if(page==='stress-fractures'&&!id)return {unavailable:'Выберите снимок или раскройте разбор нужного случая.'};
  if(active.viewerReport221.empty)return {unavailable:'Для выбранного метода нет доступного снимка.'};
  const row=rows.find(r=>r.id===caseKey221(page,id));
  if(!normal&&complete221(sample?.description)&&complete221(sample?.conclusion)){
-  const key=row?.id||'viewer221-'+page+'-'+id;
+  const key=row?.id||(id.startsWith?.('image-')&&sample.id)||'viewer221-'+page+'-'+id;
   return {...sample,refs:row?.refs?.length?row.refs:sample.refs,id:key,comparisonId:row?.id||sample.comparisonId||
     (page==='shoulder-stage9'&&id.startsWith('sugaya-')?'retear':
      page==='shoulder-instability'&&id==='hill'?'labrum':key),

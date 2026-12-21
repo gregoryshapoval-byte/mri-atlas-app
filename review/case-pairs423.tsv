@@ -1,0 +1,524 @@
+Область	Адрес	Тип	В знаменателе	Исходный статус	ID	Файл	ID диалога	Растр	Совпадение	Локальная проверка для 115	Отрисованные ID	Статус	Ошибки
+Брюшная полость	liver-lesions.html?case252=hemangioma&tab252=cases	Случай	Да	Есть два поля	hemangioma	liver-cases/frontiers-01.jpg	viewer221-liver-lesions-hemangioma	Да	Да	Да	hemangioma	OK
+Брюшная полость	liver-lesions.html?case252=hemangioma-dwi&tab252=cases	Случай	Да	Есть два поля	hemangioma-dwi	liver-cases/mimickers-03.png	viewer221-liver-lesions-hemangioma-dwi	Да	Да	Да	hemangioma-dwi	OK
+Брюшная полость	liver-lesions.html?case252=giant&tab252=cases	Случай	Да	Есть два поля	giant	liver-mri/hemangioma-giant.jpg	viewer221-liver-lesions-giant	Да	Да	Да	giant	OK
+Брюшная полость	liver-lesions.html?case252=sclerosed&tab252=cases	Случай	Да	Есть два поля	sclerosed	liver-mri/hemangioma-follow-up.jpg	viewer221-liver-lesions-sclerosed	Да	Да	Да	sclerosed	OK
+Брюшная полость	liver-lesions.html?case252=fnh-hbp&tab252=cases	Случай	Да	Есть два поля	fnh-hbp	liver-cases/frontiers-07.jpg	viewer221-liver-lesions-fnh-hbp	Да	Да	Да	fnh-hbp	OK
+Брюшная полость	liver-lesions.html?case252=fnh-vessels&tab252=cases	Случай	Да	Есть два поля	fnh-vessels	liver-cases/mimickers-04.png	viewer221-liver-lesions-fnh-vessels	Да	Да	Да	fnh-vessels	OK
+Брюшная полость	liver-lesions.html?case252=adenomas&tab252=cases	Случай	Да	Есть два поля	adenomas	liver-cases/frontiers-08.jpg	viewer221-liver-lesions-adenomas	Да	Да	Да	adenomas	OK
+Брюшная полость	liver-lesions.html?case252=inflammatory&tab252=cases	Случай	Да	Есть два поля	inflammatory	liver-cases/mimickers-06.png	viewer221-liver-lesions-inflammatory	Да	Да	Да	inflammatory	OK
+Брюшная полость	liver-lesions.html?case252=hcc&tab252=cases	Случай	Да	Есть два поля	hcc	liver-cases/frontiers-04.jpg	viewer221-liver-lesions-hcc	Да	Да	Да	hcc	OK
+Брюшная полость	liver-lesions.html?case252=nodule&tab252=cases	Случай	Да	Есть два поля	nodule	liver-cases/frontiers-05.jpg	viewer221-liver-lesions-nodule	Да	Да	Да	nodule	OK
+Брюшная полость	liver-lesions.html?case252=icc&tab252=cases	Случай	Да	Есть два поля	icc	liver-cases/mimickers-09.png	viewer221-liver-lesions-icc	Да	Да	Да	icc	OK
+Брюшная полость	liver-lesions.html?case252=metastasis&tab252=cases	Случай	Да	Есть два поля	metastasis	liver-cases/frontiers-02.jpg	viewer221-liver-lesions-metastasis	Да	Да	Да	metastasis	OK
+Брюшная полость	liver-lesions.html?case252=mucinous&tab252=cases	Случай	Да	Есть два поля	mucinous	liver-cases/frontiers-03.jpg	viewer221-liver-lesions-mucinous	Да	Да	Да	mucinous	OK
+Брюшная полость	liver-lesions.html?case252=mucin-shine&tab252=cases	Случай	Да	Есть два поля	mucin-shine	liver-cases/mimickers-10.png	viewer221-liver-lesions-mucin-shine	Да	Да	Да	mucin-shine	OK
+Брюшная полость	liver-lesions.html?case252=abscess&tab252=cases	Случай	Да	Есть два поля	abscess	liver-cases/frontiers-09.jpg	viewer221-liver-lesions-abscess	Да	Да	Да	abscess	OK
+Брюшная полость	liver-lesions.html?case252=residual&tab252=cases	Случай	Да	Есть два поля	residual	liver-cases/frontiers-10.jpg	viewer221-liver-lesions-residual	Да	Да	Да	residual	OK
+Брюшная полость	liver-lesions.html?case252=motion&tab252=cases	Случай	Да	Есть два поля	motion	liver-cases/frontiers-06.jpg	viewer221-liver-lesions-motion	Да	Да	Да	motion	OK
+Брюшная полость	liver-lesions.html?case252=fistula&tab252=cases	Случай	Да	Есть два поля	fistula	liver-cases/mimickers-07.png	viewer221-liver-lesions-fistula	Да	Да	Да	fistula	OK
+Брюшная полость	liver-lesions.html?case252=aml&tab252=cases	Случай	Да	Есть два поля	aml	liver-cases/mimickers-08.png	viewer221-liver-lesions-aml	Да	Да	Да	aml	OK
+Брюшная полость	liver-lesions.html?case252=ehe&tab252=cases	Случай	Да	Есть два поля	ehe	liver-cases/peripheral-07.jpg	viewer221-liver-lesions-ehe	Да	Да	Да	ehe	OK
+Брюшная полость	liver-lesions.html?case252=cyst&tab252=cases	Случай	Да	Есть два поля	cyst	liver-cases/cystic-03.jpg	viewer221-liver-lesions-cyst	Да	Да	Да	cyst	OK
+Брюшная полость	liver-lesions.html?case252=blood-cyst&tab252=cases	Случай	Да	Есть два поля	blood-cyst	liver-cases/cystic-07.jpg	viewer221-liver-lesions-blood-cyst	Да	Да	Да	blood-cyst	OK
+Брюшная полость	liver-lesions.html?case252=mcn&tab252=cases	Случай	Да	Есть два поля	mcn	liver-cases/cystic-19.jpg	viewer221-liver-lesions-mcn	Да	Да	Да	mcn	OK
+Брюшная полость	liver-lesions.html?case252=hydatid&tab252=cases	Случай	Да	Есть два поля	hydatid	liver-cases/cystic-29.jpg	viewer221-liver-lesions-hydatid	Да	Да	Да	hydatid	OK
+Малый таз	rectal-cancer.html?case252=stages&tab252=cases	Случай	Да	Есть два поля	stages	rectal-cases/staging-12.png	viewer221-rectal-cancer-stages	Да	Да	Да	stages	OK
+Малый таз	rectal-cancer.html?case252=t3-mrf&tab252=cases	Случай	Да	Есть два поля	t3-mrf	rectal-cases/anatomy-01.jpg	viewer221-rectal-cancer-t3-mrf	Да	Да	Да	t3-mrf	OK
+Малый таз	rectal-cancer.html?case252=t4b&tab252=cases	Случай	Да	Есть два поля	t4b	rectal-cases/anatomy-09.jpg	viewer221-rectal-cancer-t4b	Да	Да	Да	t4b	OK
+Малый таз	rectal-cancer.html?case252=mrf&tab252=cases	Случай	Да	Есть два поля	mrf	rectal-cases/staging-13.png	rect	Да	Да	Да	mrf	OK
+Малый таз	rectal-cancer.html?case252=sphincter&tab252=cases	Случай	Да	Предупреждение	sphincter	rectal-cases/anatomy-05.png	viewer221-rectal-cancer-sphincter	Да	Да	Да	sphincter	OK
+Малый таз	rectal-cancer.html?case252=emvi&tab252=cases	Случай	Да	Есть два поля	emvi	rectal-cases/anatomy-11.jpg	rectfull	Да	Да	Да	emvi	OK
+Малый таз	rectal-cancer.html?case252=lateral&tab252=cases	Случай	Да	Предупреждение	lateral	rectal-cases/staging-15.png	viewer221-rectal-cancer-lateral	Да	Да	Да	lateral	OK
+Малый таз	rectal-cancer.html?case252=reactive&tab252=cases	Случай	Да	Предупреждение	reactive	rectal-cases/staging-10.png	viewer221-rectal-cancer-reactive	Да	Да	Да	reactive	OK
+Малый таз	rectal-cancer.html?case252=deposit&tab252=cases	Случай	Да	Предупреждение	deposit	rectal-cases/staging-16.png	viewer221-rectal-cancer-deposit	Да	Да	Да	deposit	OK
+Малый таз	rectal-cancer.html?case252=sto&tab252=cases	Ориентир / измерение	Нет	Предупреждение	sto	rectal-cases/anatomy-03.jpg	viewer221-rectal-cancer-sto	Да	Да	Да	sto	OK
+Малый таз	rectal-cancer.html?case252=reflection&tab252=cases	Ориентир / измерение	Нет	Предупреждение	reflection	rectal-cases/staging-06.png	viewer221-rectal-cancer-reflection	Да	Да	Да	reflection	OK
+Малый таз	rectal-cancer.html?case252=mucin&tab252=cases	Случай	Да	Предупреждение	mucin	rectal-cases/staging-21.png	viewer221-rectal-cancer-mucin	Да	Да	Да	mucin	OK
+Малый таз	rectal-cancer.html?case252=fibrosis&tab252=cases	Случай	Да	Есть два поля	fibrosis	rectal-cases/anatomy-13.jpg	viewer221-rectal-cancer-fibrosis	Да	Да	Да	fibrosis	OK
+Малый таз	rectal-cancer.html?case252=complete&tab252=cases	Случай	Да	Есть два поля	complete	rectal-cases/mdpi-02.png	viewer221-rectal-cancer-complete	Да	Да	Да	complete	OK
+Малый таз	rectal-cancer.html?case252=residual-dwi&tab252=cases	Случай	Да	Есть два поля	residual-dwi	rectal-cases/mdpi-03.png	viewer221-rectal-cancer-residual-dwi	Да	Да	Да	residual-dwi	OK
+Малый таз	rectal-cancer.html?case252=incomplete&tab252=cases	Случай	Да	Есть два поля	incomplete	rectal-cases/mdpi-04.png	viewer221-rectal-cancer-incomplete	Да	Да	Да	incomplete	OK
+Малый таз	rectal-cancer.html?case252=mucin-post&tab252=cases	Случай	Да	Есть два поля	mucin-post	rectal-cases/mdpi-05.png	viewer221-rectal-cancer-mucin-post	Да	Да	Да	mucin-post	OK
+Малый таз	rectal-cancer.html?case252=shine&tab252=cases	Случай	Да	Есть два поля	shine	rectal-cases/mdpi-06.png	viewer221-rectal-cancer-shine	Да	Да	Да	shine	OK
+Малый таз	rectal-cancer.html?case252=dark&tab252=cases	Случай	Да	Есть два поля	dark	rectal-cases/mdpi-07.png	viewer221-rectal-cancer-dark	Да	Да	Да	dark	OK
+Малый таз	rectal-cancer.html?case252=edema&tab252=cases	Случай	Да	Есть два поля	edema	rectal-cases/mdpi-08.png	viewer221-rectal-cancer-edema	Да	Да	Да	edema	OK
+Женский таз	endometriosis.html?case252=ovary&tab252=cases	Случай	Да	Предупреждение	ovary	endometriosis-cases/figure-07.png	viewer221-endometriosis-ovary	Да	Да	Да	ovary	OK
+Женский таз	endometriosis.html?case252=tube&tab252=cases	Случай	Да	Предупреждение	tube	endometriosis-cases/figure-08.png	viewer221-endometriosis-tube	Да	Да	Да	tube	OK
+Женский таз	endometriosis.html?case252=usl&tab252=cases	Случай	Да	Предупреждение	usl	endometriosis-cases/figure-03.png	viewer221-endometriosis-usl	Да	Да	Да	usl	OK
+Женский таз	endometriosis.html?case252=kissing&tab252=cases	Случай	Да	Предупреждение	kissing	endometriosis-cases/figure-04.png	viewer221-endometriosis-kissing	Да	Да	Да	kissing	OK
+Женский таз	endometriosis.html?case252=rectum&tab252=cases	Случай	Да	Предупреждение	rectum	endometriosis-cases/figure-05.png	viewer221-endometriosis-rectum	Да	Да	Да	rectum	OK
+Женский таз	endometriosis.html?case252=mushroom&tab252=cases	Случай	Да	Предупреждение	mushroom	endometriosis-cases/figure-06.png	viewer221-endometriosis-mushroom	Да	Да	Да	mushroom	OK
+Женский таз	endometriosis.html?case252=anterior&tab252=cases	Случай	Да	Предупреждение	anterior	endometriosis-cases/figure-01.png	viewer221-endometriosis-anterior	Да	Да	Да	anterior	OK
+Женский таз	endometriosis.html?case252=ureter&tab252=cases	Случай	Да	Предупреждение	ureter	endometriosis-cases/figure-16.png	viewer221-endometriosis-ureter	Да	Да	Да	ureter	OK
+Женский таз	endometriosis.html?case252=adenomyosis&tab252=cases	Случай	Да	Предупреждение	adenomyosis	endometriosis-cases/figure-09.png	viewer221-endometriosis-adenomyosis	Да	Да	Да	adenomyosis	OK
+Женский таз	endometriosis.html?case252=contraction&tab252=cases	Случай	Да	Предупреждение	contraction	endometriosis-cases/figure-10.png	viewer221-endometriosis-contraction	Да	Да	Да	contraction	OK
+Женский таз	endometriosis.html?case252=scar&tab252=cases	Случай	Да	Предупреждение	scar	endometriosis-cases/figure-12.png	viewer221-endometriosis-scar	Да	Да	Да	scar	OK
+Женский таз	endometriosis.html?case252=nerve&tab252=cases	Случай	Да	Предупреждение	nerve	endometriosis-cases/figure-14.png	viewer221-endometriosis-nerve	Да	Да	Да	nerve	OK
+Малый таз	perianal-cases.html?case252=aly-1	Случай	Да	Есть два поля	aly-1	perianal-cases/aly-1.jpg	viewer221-perianal-cases-aly-1	Да	Да	Да	aly-1,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=aly-2	Случай	Да	Есть два поля	aly-2	perianal-cases/aly-2.jpg	viewer221-perianal-cases-aly-2	Да	Да	Да	aly-2,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=aly-3	Случай	Да	Есть два поля	aly-3	perianal-cases/aly-3.jpg	viewer221-perianal-cases-aly-3	Да	Да	Да	aly-3,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=aly-4	Случай	Да	Есть два поля	aly-4	perianal-cases/aly-4.jpg	viewer221-perianal-cases-aly-4	Да	Да	Да	aly-4,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=aly-5	Случай	Да	Есть два поля	aly-5	perianal-cases/aly-5.jpg	viewer221-perianal-cases-aly-5	Да	Да	Да	aly-5,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=aly-6	Случай	Да	Есть два поля	aly-6	perianal-cases/aly-6.jpg	viewer221-perianal-cases-aly-6	Да	Да	Да	aly-6,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=arkenbosch-1	Случай	Да	Есть два поля	arkenbosch-1	perianal-cases/arkenbosch-1.jpg	viewer221-perianal-cases-arkenbosch-1	Да	Да	Да	arkenbosch-1,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=arkenbosch-2	Случай	Да	Есть два поля	arkenbosch-2	perianal-cases/arkenbosch-2.jpg	viewer221-perianal-cases-arkenbosch-2	Да	Да	Да	arkenbosch-2,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=arkenbosch-3	Случай	Да	Есть два поля	arkenbosch-3	perianal-cases/arkenbosch-3.jpg	viewer221-perianal-cases-arkenbosch-3	Да	Да	Да	arkenbosch-3,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=arkenbosch-4	Случай	Да	Есть два поля	arkenbosch-4	perianal-cases/arkenbosch-4.jpg	viewer221-perianal-cases-arkenbosch-4	Да	Да	Да	arkenbosch-4,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=maps-22	Случай	Да	Есть два поля	maps-22	perianal-cases/maps-22.png	viewer221-perianal-cases-maps-22	Да	Да	Да	maps-22,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=maps-23	Случай	Да	Есть два поля	maps-23	perianal-cases/maps-23.png	viewer221-perianal-cases-maps-23	Да	Да	Да	maps-23,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=maps-24	Случай	Да	Есть два поля	maps-24	perianal-cases/maps-24.png	viewer221-perianal-cases-maps-24	Да	Да	Да	maps-24,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=maps-25	Случай	Да	Есть два поля	maps-25	perianal-cases/maps-25.png	viewer221-perianal-cases-maps-25	Да	Да	Да	maps-25,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=maps-26	Случай	Да	Есть два поля	maps-26	perianal-cases/maps-26.png	viewer221-perianal-cases-maps-26	Да	Да	Да	maps-26,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=maps-27	Случай	Да	Есть два поля	maps-27	perianal-cases/maps-27.png	viewer221-perianal-cases-maps-27	Да	Да	Да	maps-27,ano,anovaginal,drainage	OK
+Головной мозг	brain-tumor-cases.html?case252=medullo	Случай	Да	Отдельный интерфейс	medullo	oncology247/pediatric-001a.webp	viewer221-brain-tumor-cases-medullo	Да	Да	Да	medullo	OK
+Головной мозг	brain-tumor-cases.html?case252=medullo-spread	Случай	Да	Отдельный интерфейс	medullo-spread	oncology247/pediatric-002.webp	viewer221-brain-tumor-cases-medullo-spread	Да	Да	Да	medullo-spread	OK
+Головной мозг	brain-tumor-cases.html?case252=atrt	Случай	Да	Отдельный интерфейс	atrt	oncology247/pediatric-004a.webp	viewer221-brain-tumor-cases-atrt	Да	Да	Да	atrt	OK
+Головной мозг	brain-tumor-cases.html?case252=dmg	Случай	Да	Отдельный интерфейс	dmg	oncology247/pediatric-006a.webp	viewer221-brain-tumor-cases-dmg	Да	Да	Да	dmg	OK
+Головной мозг	brain-tumor-cases.html?case252=g34	Случай	Да	Отдельный интерфейс	g34	oncology247/pediatric-007a.webp	viewer221-brain-tumor-cases-g34	Да	Да	Да	g34	OK
+Головной мозг	brain-tumor-cases.html?case252=pilocytic	Случай	Да	Отдельный интерфейс	pilocytic	oncology247/pediatric-008.webp	viewer221-brain-tumor-cases-pilocytic	Да	Да	Да	pilocytic	OK
+Головной мозг	brain-tumor-cases.html?case252=ependymoma	Случай	Да	Отдельный интерфейс	ependymoma	oncology247/pediatric-009.webp	viewer221-brain-tumor-cases-ependymoma	Да	Да	Да	ependymoma	OK
+Головной мозг	brain-tumor-cases.html?case252=ganglioglioma	Случай	Да	Отдельный интерфейс	ganglioglioma	oncology247/pediatric-010.webp	viewer221-brain-tumor-cases-ganglioglioma	Да	Да	Да	ganglioglioma	OK
+Головной мозг	brain-tumor-cases.html?case252=bifocal	Случай	Да	Отдельный интерфейс	bifocal	oncology247/pediatric-012.webp	viewer221-brain-tumor-cases-bifocal	Да	Да	Да	bifocal	OK
+Позвоночник	spinal-cord.html?case252=ms&tab252=cases	Случай	Да	Отдельный интерфейс	ms	spine246/cord-1.webp	viewer221-spinal-cord-ms	Да	Да	Да	ms	OK
+Позвоночник	spinal-cord.html?case252=aqp4&tab252=cases	Случай	Да	Отдельный интерфейс	aqp4	spine246/cord-1.webp	viewer221-spinal-cord-aqp4	Да	Да	Да	aqp4	OK
+Позвоночник	spinal-cord.html?case252=mog&tab252=cases	Случай	Да	Отдельный интерфейс	mog	spine246/cord-1.webp	viewer221-spinal-cord-mog	Да	Да	Да	mog	OK
+Позвоночник	spinal-cord.html?case252=sarcoid&tab252=cases	Случай	Да	Отдельный интерфейс	sarcoid	spine246/cord-1.webp	viewer221-spinal-cord-sarcoid	Да	Да	Да	sarcoid	OK
+Позвоночник	spinal-cord.html?case252=paraneoplastic&tab252=cases	Случай	Да	Отдельный интерфейс	paraneoplastic	spine246/cord-1.webp	viewer221-spinal-cord-paraneoplastic	Да	Да	Да	paraneoplastic	OK
+Позвоночник	spinal-cord.html?case252=infarct&tab252=cases	Случай	Да	Отдельный интерфейс	infarct	spine246/cord-2.webp	viewer221-spinal-cord-infarct	Да	Да	Да	infarct	OK
+Позвоночник	spinal-cord.html?case252=copper&tab252=cases	Случай	Да	Отдельный интерфейс	copper	spine246/cord-2.webp	viewer221-spinal-cord-copper	Да	Да	Да	copper	OK
+Позвоночник	spinal-cord.html?case252=spondylosis&tab252=cases	Случай	Да	Отдельный интерфейс	spondylosis	spine246/cord-2.webp	viewer221-spinal-cord-spondylosis	Да	Да	Да	spondylosis	OK
+Позвоночник	spinal-cord.html?case252=davf&tab252=cases	Случай	Да	Отдельный интерфейс	davf	spine246/cord-2.webp	viewer221-spinal-cord-davf	Да	Да	Да	davf	OK
+Позвоночник	spinal-cord.html?case252=glioma&tab252=cases	Случай	Да	Отдельный интерфейс	glioma	spine246/cord-2.webp	viewer221-spinal-cord-glioma	Да	Да	Да	glioma	OK
+Позвоночник	spinal-cord.html?case252=ependymoma&tab252=cases	Случай	Да	Отдельный интерфейс	ependymoma	spine246/lesions-13.png	viewer221-spinal-cord-ependymoma	Да	Да	Да	ependymoma	OK
+Позвоночник	spinal-cord.html?case252=hemangioblastoma&tab252=cases	Случай	Да	Отдельный интерфейс	hemangioblastoma	spine246/lesions-14.png	viewer221-spinal-cord-hemangioblastoma	Да	Да	Да	hemangioblastoma	OK
+Позвоночник	spinal-cord.html?case252=davf-vessels&tab252=cases	Случай	Да	Отдельный интерфейс	davf-vessels	spine246/lesions-18.png	viewer221-spinal-cord-davf-vessels	Да	Да	Да	davf-vessels	OK
+Позвоночник	spinal-cord.html?case252=cavernoma&tab252=cases	Случай	Да	Отдельный интерфейс	cavernoma	spine246/lesions-21.png	viewer221-spinal-cord-cavernoma	Да	Да	Да	cavernoma	OK
+Позвоночник	spinal-cord.html?case252=compression-focal&tab252=cases	Случай	Да	Отдельный интерфейс	compression-focal	spine246/lesions-23.png	viewer221-spinal-cord-compression-focal	Да	Да	Да	compression-focal	OK
+Позвоночник	spinal-infection.html?case252=modic-followup&tab252=cases	Случай	Да	Отдельный интерфейс	modic-followup	spine246/mimics-1.jpg	viewer221-spinal-infection-modic-followup	Да	Да	Да	modic-followup	OK
+Позвоночник	spinal-infection.html?case252=inflammatory&tab252=cases	Случай	Да	Отдельный интерфейс	inflammatory	spine246/mimics-2.jpg	viewer221-spinal-infection-inflammatory	Да	Да	Да	inflammatory	OK
+Позвоночник	spinal-infection.html?case252=andersson&tab252=cases	Случай	Да	Отдельный интерфейс	andersson	spine246/mimics-3.jpg	viewer221-spinal-infection-andersson	Да	Да	Да	andersson	OK
+Позвоночник	spinal-infection.html?case252=pyogenic&tab252=cases	Случай	Да	Отдельный интерфейс	pyogenic	spine246/infection-1.png	viewer221-spinal-infection-pyogenic	Да	Да	Да	pyogenic	OK
+Позвоночник	spinal-infection.html?case252=tb-psoas&tab252=cases	Случай	Да	Отдельный интерфейс	tb-psoas	spine246/infection-2.png	viewer221-spinal-infection-tb-psoas	Да	Да	Да	tb-psoas	OK
+Позвоночник	spinal-infection.html?case252=deformity&tab252=cases	Случай	Да	Отдельный интерфейс	deformity	spine246/infection-3.png	viewer221-spinal-infection-deformity	Да	Да	Да	deformity	OK
+Позвоночник	spinal-infection.html?case252=modic&tab252=cases	Случай	Да	Отдельный интерфейс	modic	spine246/infection-5.png	viewer221-spinal-infection-modic	Да	Да	Да	modic	OK
+Позвоночник	spinal-infection.html?case252=schmorl&tab252=cases	Случай	Да	Отдельный интерфейс	schmorl	spine246/infection-6.png	viewer221-spinal-infection-schmorl	Да	Да	Да	schmorl	OK
+Головной мозг	rcvs306.html#rcvs7	Случай	Да	Есть два поля	rcvs7	vascular306/rcvs7-1.jpg	viewer221-rcvs306-rcvs7	Да	Да	Да	rcvs7	OK
+Головной мозг	rcvs306.html#rcvs9	Случай	Да	Подписи вместо пары	rcvs9	vascular306/rcvs9-1.jpg	viewer221-rcvs306-rcvs9	Да	Да	Да	rcvs9	OK
+Головной мозг	pacns306.html#biopsy2	Случай	Да	Есть два поля	biopsy2	vascular306/biopsy2-1.jpg	viewer221-pacns306-biopsy2	Да	Да	Да	biopsy2	OK
+Головной мозг	pacns306.html#pacns5	Случай	Да	Подписи вместо пары	pacns5	vascular306/pacns5-1.jpg	viewer221-pacns306-pacns5	Да	Да	Да	pacns5	OK
+Головной мозг	moyamoya306.html#moya1	Случай	Да	Подписи вместо пары	moya1	vascular306/moya1-1.jpg	viewer221-moyamoya306-moya1	Да	Да	Да	moya1	OK
+Головной мозг	vascular-mimics306.html#rcvs10	Случай	Да	Подписи вместо пары	rcvs10	vascular306/rcvs10-1.jpg	viewer221-vascular-mimics306-rcvs10	Да	Да	Да	rcvs10	OK
+Головной мозг	vascular-mimics306.html#rcvs12	Случай	Да	Есть два поля	rcvs12	vascular306/rcvs12-1.jpg	viewer221-vascular-mimics306-rcvs12	Да	Да	Да	rcvs12	OK
+Головной мозг	vascular-mimics306.html#rcvs14	Случай	Да	Подписи вместо пары	rcvs14	vascular306/rcvs14-1.jpg	viewer221-vascular-mimics306-rcvs14	Да	Да	Да	rcvs14	OK
+Коленный сустав	cruciate-ligaments.html?case323=acl-partial	Случай	Да	Есть два поля	image-cruciate-acl-partial-0	knee272/chien-fig17.jpeg	image-cruciate-acl-partial-0	Да	Да	Да	image-cruciate-acl-partial-0	OK
+Коленный сустав	cruciate-ligaments.html?case323=acl-complete	Случай	Да	Есть два поля	image-cruciate-acl-complete-0	cruciate323/parkar-5.jpg	image-cruciate-acl-complete-0	Да	Да	Да	image-cruciate-acl-complete-0	OK
+Коленный сустав	cruciate-ligaments.html?case323=acl-avulsion	Случай	Да	Есть два поля	image-cruciate-acl-avulsion-0	cruciate323/parkar-5.jpg	image-cruciate-acl-avulsion-0	Да	Да	Да	image-cruciate-acl-avulsion-0	OK
+Коленный сустав	cruciate-ligaments.html?case323=acl-mucoid	Случай	Да	Есть два поля	image-cruciate-acl-mucoid-0	knee272/chien-fig19.jpeg	image-cruciate-acl-mucoid-0	Да	Да	Да	image-cruciate-acl-mucoid-0	OK
+Коленный сустав	cruciate-ligaments.html?case323=pcl-partial	Случай	Да	Есть два поля	image-cruciate-pcl-partial-0	cruciate323/winkler-4.jpg	image-cruciate-pcl-partial-0	Да	Да	Да	image-cruciate-pcl-partial-0	OK
+Коленный сустав	cruciate-ligaments.html?case323=pcl-mucoid	Случай	Да	Есть два поля	image-cruciate-pcl-mucoid-0	cruciate323/chien-25.jpeg	image-cruciate-pcl-mucoid-0	Да	Да	Да	image-cruciate-pcl-mucoid-0	OK
+Коленный сустав	cruciate-ligaments.html?case323=pcl-complete	Случай	Да	Есть два поля	image-cruciate-pcl-complete-0	knee272/chien-fig27.jpeg	image-cruciate-pcl-complete-0	Да	Да	Да	image-cruciate-pcl-complete-0	OK
+Коленный сустав	cruciate-ligaments.html?case323=pcl-avulsion	Случай	Да	Есть два поля	image-cruciate-pcl-avulsion-0	cruciate323/chien-26.jpeg	image-cruciate-pcl-avulsion-0	Да	Да	Да	image-cruciate-pcl-avulsion-0	OK
+Коленный сустав	cruciate-ligaments.html?case323=pcl-chronic	Случай	Да	Есть два поля	image-cruciate-pcl-chronic-0	cruciate323/parkar-19.jpg	image-cruciate-pcl-chronic-0	Да	Да	Да	image-cruciate-pcl-chronic-0	OK
+Коленный сустав	collateral-ligaments.html?case324=mcl-edema	Случай	Да	Есть два поля	image-collateral-mcl-edema-0	knee272/chien-fig28.jpeg	image-collateral-mcl-edema-0	Да	Да	Да	image-collateral-mcl-edema-0	OK
+Коленный сустав	collateral-ligaments.html?case324=mcl-partial	Случай	Да	Есть два поля	image-collateral-mcl-partial-0	knee272/chien-fig28.jpeg	image-collateral-mcl-partial-0	Да	Да	Да	image-collateral-mcl-partial-0	OK
+Коленный сустав	collateral-ligaments.html?case324=mcl-full	Случай	Да	Есть два поля	image-collateral-mcl-full-0	knee272/chien-fig28.jpeg	image-collateral-mcl-full-0	Да	Да	Да	image-collateral-mcl-full-0	OK
+Коленный сустав	collateral-ligaments.html?case324=mcl-both	Случай	Да	Есть два поля	image-collateral-mcl-both-0	collateral324/cristiani-1.png	image-collateral-mcl-both-0	Да	Да	Да	image-collateral-mcl-both-0	OK
+Коленный сустав	collateral-ligaments.html?case324=deep-mcl	Случай	Да	Есть два поля	image-collateral-deep-mcl-0	collateral324/cristiani-2.png	image-collateral-deep-mcl-0	Да	Да	Да	image-collateral-deep-mcl-0	OK
+Коленный сустав	collateral-ligaments.html?case324=pol	Случай	Да	Есть два поля	image-collateral-pol-0	collateral324/cristiani-3.png	image-collateral-pol-0	Да	Да	Да	image-collateral-pol-0	OK
+Коленный сустав	collateral-ligaments.html?case324=stener	Случай	Да	Есть два поля	image-collateral-stener-0	collateral324/stener-1.jpg	image-collateral-stener-0	Да	Да	Да	image-collateral-stener-0	OK
+Коленный сустав	collateral-ligaments.html?case324=entrapment	Случай	Да	Есть два поля	image-collateral-entrapment-0	collateral324/entrapment-1.jpeg	image-collateral-entrapment-0	Да	Да	Да	image-collateral-entrapment-0	OK
+Коленный сустав	collateral-ligaments.html?case324=lcl-partial	Случай	Да	Есть два поля	image-collateral-lcl-partial-0	collateral324/lcl-partial.png	image-collateral-lcl-partial-0	Да	Да	Да	image-collateral-lcl-partial-0	OK
+Коленный сустав	collateral-ligaments.html?case324=lcl-distal	Случай	Да	Есть два поля	image-collateral-lcl-distal-0	knee272/chien-fig30.jpeg	image-collateral-lcl-distal-0	Да	Да	Да	image-collateral-lcl-distal-0	OK
+Коленный сустав	collateral-ligaments.html?case324=pfl	Случай	Да	Есть два поля	image-collateral-pfl-0	collateral324/plc2022-3.png	image-collateral-pfl-0	Да	Да	Да	image-collateral-pfl-0	OK
+Коленный сустав	collateral-ligaments.html?case324=popliteus	Случай	Да	Есть два поля	image-collateral-popliteus-0	collateral324/plc2022-5.png	image-collateral-popliteus-0	Да	Да	Да	image-collateral-popliteus-0	OK
+Коленный сустав	collateral-ligaments.html?case324=multi	Случай	Да	Есть два поля	image-collateral-multi-0	collateral324/plc2022-6.png	image-collateral-multi-0	Да	Да	Да	image-collateral-multi-0	OK
+Коленный сустав	collateral-ligaments.html?case324=proximal-avulsion	Случай	Да	Есть два поля	image-collateral-proximal-avulsion-0	collateral324/plc2022-7.png	image-collateral-proximal-avulsion-0	Да	Да	Да	image-collateral-proximal-avulsion-0	OK
+Коленный сустав	collateral-ligaments.html?case324=arcuate-uncertain	Случай	Да	Есть два поля	image-collateral-arcuate-uncertain-0	collateral324/plc2022-4.png	image-collateral-arcuate-uncertain-0	Да	Да	Да	image-collateral-arcuate-uncertain-0	OK
+Коленный сустав	knee-sif.html?case325=sifk	Случай	Да	Есть два поля	image-subchondral-sifk-0	stress269/knee-fig4-a.png	image-subchondral-sifk-0	Да	Да	Да	image-subchondral-sifk-0	OK
+Коленный сустав	knee-sif.html?case325=sifk-root	Случай	Да	Есть два поля	image-subchondral-sifk-root-0	stress269/knee-fig7-a.png	image-subchondral-sifk-root-0	Да	Да	Да	image-subchondral-sifk-root-0	OK
+Коленный сустав	knee-sif.html?case325=sifk-healing	Случай	Да	Есть два поля	image-subchondral-sifk-healing-0	stress269/on-fig12-a.png	image-subchondral-sifk-healing-0	Да	Да	Да	image-subchondral-sifk-healing-0	OK
+Коленный сустав	knee-sif.html?case325=borderline	Случай	Да	Есть два поля	image-subchondral-borderline-0	sif325/malghem-19.png	image-subchondral-borderline-0	Да	Да	Да	image-subchondral-borderline-0	OK
+Коленный сустав	knee-sif.html?case325=sif-early	Случай	Да	Есть два поля	image-subchondral-sif-early-0	sif325/malghem-7.png	image-subchondral-sif-early-0	Да	Да	Да	image-subchondral-sif-early-0	OK
+Коленный сустав	knee-sif.html?case325=sif-osteomalacia	Случай	Да	Есть два поля	image-subchondral-sif-osteomalacia-0	sif325/malghem-4.png	image-subchondral-sif-osteomalacia-0	Да	Да	Да	image-subchondral-sif-osteomalacia-0	OK
+Коленный сустав	knee-sif.html?case325=sif-plateau2025	Случай	Да	Есть два поля	image-subchondral-sif-plateau2025-0	sif325/bml2025-2.jpg	image-subchondral-sif-plateau2025-0	Да	Да	Да	image-subchondral-sif-plateau2025-0	OK
+Коленный сустав	knee-sif.html?case325=sif-on	Случай	Да	Есть два поля	image-subchondral-sif-on-0	stress269/on-fig17-a.png	image-subchondral-sif-on-0	Да	Да	Да	image-subchondral-sif-on-0	OK
+Коленный сустав	knee-sif.html?case325=pd-zone	Случай	Да	Есть два поля	image-subchondral-pd-zone-0	sif271/knee-fig5-a.png	image-subchondral-pd-zone-0	Да	Да	Да	image-subchondral-pd-zone-0	OK
+Коленный сустав	knee-sif.html?case325=pd-progression	Случай	Да	Есть два поля	image-subchondral-pd-progression-0	sif271/knee-fig6-a.png	image-subchondral-pd-progression-0	Да	Да	Да	image-subchondral-pd-progression-0	OK
+Коленный сустав	knee-sif.html?case325=early-on	Случай	Да	Есть два поля	image-subchondral-early-on-0	sif271/on-fig18-a.png	image-subchondral-early-on-0	Да	Да	Да	image-subchondral-early-on-0	OK
+Коленный сустав	knee-sif.html?case325=on-evolution	Случай	Да	Есть два поля	image-subchondral-on-evolution-0	sif271/on-fig15-a.png	image-subchondral-on-evolution-0	Да	Да	Да	image-subchondral-on-evolution-0	OK
+Коленный сустав	knee-sif.html?case325=on-enhancement	Случай	Да	Есть два поля	image-subchondral-on-enhancement-0	sif325/malghem-10.png	image-subchondral-on-enhancement-0	Да	Да	Да	image-subchondral-on-enhancement-0	OK
+Коленный сустав	knee-sif.html?case325=on-dissect	Случай	Да	Есть два поля	image-subchondral-on-dissect-0	sif325/malghem-16.png	image-subchondral-on-dissect-0	Да	Да	Да	image-subchondral-on-dissect-0	OK
+Коленный сустав	knee-sif.html?case325=on-and-sif	Случай	Да	Есть два поля	image-subchondral-on-and-sif-0	sif325/malghem-1.png	image-subchondral-on-and-sif-0	Да	Да	Да	image-subchondral-on-and-sif-0	OK
+Коленный сустав	knee-sif.html?case325=on-late	Случай	Да	Есть два поля	image-subchondral-on-late-0	sif325/malghem-20.png	image-subchondral-on-late-0	Да	Да	Да	image-subchondral-on-late-0	OK
+Коленный сустав	knee-sif.html?case325=on-small	Случай	Да	Есть два поля	image-subchondral-on-small-0	sif325/malghem-23.png	image-subchondral-on-small-0	Да	Да	Да	image-subchondral-on-small-0	OK
+Коленный сустав	knee-sif.html?case325=on-pd2025	Случай	Да	Есть два поля	image-subchondral-on-pd2025-0	sif325/bml2025-3.jpg	image-subchondral-on-pd2025-0	Да	Да	Да	image-subchondral-on-pd2025-0	OK
+Коленный сустав	knee-sif.html?case325=avn	Случай	Да	Есть два поля	image-subchondral-avn-0	stress269/knee-fig10-a.png	image-subchondral-avn-0	Да	Да	Да	image-subchondral-avn-0	OK
+Коленный сустав	knee-sif.html?case325=cartilage	Случай	Да	Есть два поля	image-subchondral-cartilage-0	stress269/on-fig27-a.png	image-subchondral-cartilage-0	Да	Да	Да	image-subchondral-cartilage-0	OK
+Коленный сустав	cartilage.html?case326=signal	Случай	Да	Есть два поля	image-cartilage-signal-0	chondral326/tomo2024-4-pdf.jpeg	image-cartilage-signal-0	Да	Да	Да	image-cartilage-signal-0	OK
+Коленный сустав	cartilage.html?case326=shallow	Случай	Да	Есть два поля	image-cartilage-shallow-0	chondral326/tomo2024-4-pdf.jpeg	image-cartilage-shallow-0	Да	Да	Да	image-cartilage-shallow-0	OK
+Коленный сустав	cartilage.html?case326=deep	Случай	Да	Есть два поля	image-cartilage-deep-0	chondral326/tomo2024-4-pdf.jpeg	image-cartilage-deep-0	Да	Да	Да	image-cartilage-deep-0	OK
+Коленный сустав	cartilage.html?case326=full	Случай	Да	Есть два поля	image-cartilage-full-0	chondral326/tomo2024-4-pdf.jpeg	image-cartilage-full-0	Да	Да	Да	image-cartilage-full-0	OK
+Коленный сустав	cartilage.html?case326=patella-chondropathy	Случай	Да	Есть два поля	image-cartilage-patella-chondropathy-0	chondral326/life2023-9-pdf.jpeg	image-cartilage-patella-chondropathy-0	Да	Да	Да	image-cartilage-patella-chondropathy-0	OK
+Коленный сустав	cartilage.html?case326=patella-full	Случай	Да	Есть два поля	image-cartilage-patella-full-0	chondral326/life2023-10-pdf.jpeg	image-cartilage-patella-full-0	Да	Да	Да	image-cartilage-patella-full-0	OK
+Коленный сустав	cartilage.html?case326=medial-full	Случай	Да	Есть два поля	image-cartilage-medial-full-0	chondral326/life2023-10-pdf.jpeg	image-cartilage-medial-full-0	Да	Да	Да	image-cartilage-medial-full-0	OK
+Коленный сустав	cartilage.html?case326=chondral-fragment	Случай	Да	Есть два поля	image-cartilage-chondral-fragment-0	chondral326/life2023-11-pdf.jpeg	image-cartilage-chondral-fragment-0	Да	Да	Да	image-cartilage-chondral-fragment-0	OK
+Коленный сустав	cartilage.html?case326=delamination	Случай	Да	Есть два поля	image-cartilage-delamination-0	chondral326/delam2022-2.jpg	image-cartilage-delamination-0	Да	Да	Да	image-cartilage-delamination-0	OK
+Коленный сустав	cartilage.html?case326=full-femoral	Случай	Да	Есть два поля	image-cartilage-full-femoral-0	knee272/chien-fig34.jpeg	image-cartilage-full-femoral-0	Да	Да	Да	image-cartilage-full-femoral-0	OK
+Коленный сустав	cartilage.html?case326=osteochondral	Случай	Да	Есть два поля	image-cartilage-osteochondral-0	knee272/chien-fig35.jpeg	image-cartilage-osteochondral-0	Да	Да	Да	image-cartilage-osteochondral-0	OK
+Коленный сустав	cartilage.html?case326=ocd	Случай	Да	Есть два поля	image-cartilage-ocd-0	chondral326/life2023-12-pdf.jpeg	image-cartilage-ocd-0	Да	Да	Да	image-cartilage-ocd-0	OK
+Коленный сустав	cartilage.html?case326=dislocation	Случай	Да	Есть два поля	image-cartilage-dislocation-0	knee272/chien-fig33.jpeg	image-cartilage-dislocation-0	Да	Да	Да	image-cartilage-dislocation-0	OK
+Коленный сустав	cartilage.html?case326=mosaic	Случай	Да	Есть два поля	image-cartilage-mosaic-0	knee272/chien-fig36.jpeg	image-cartilage-mosaic-0	Да	Да	Да	image-cartilage-mosaic-0	OK
+Головной мозг	glioma-followup.html?case306=hist-glioma-necrosis#neuro306	Случай	Да	Есть два поля	hist-glioma-necrosis	neuro353/glioma-1-4.webp	viewer221-glioma-followup-hist-glioma-necrosis	Да	Да	Да	hist-glioma-necrosis	OK
+Головной мозг	glioma-followup.html?case306=hist-glioma-recurrence#neuro306	Случай	Да	Есть два поля	hist-glioma-recurrence	neuro353/glioma-2-4.webp	viewer221-glioma-followup-hist-glioma-recurrence	Да	Да	Да	hist-glioma-recurrence	OK
+Головной мозг	brain-metastases-followup.html?case306=asl-tumor-series#neuro306	Случай	Да	Есть два поля	asl-tumor-series	neuro290/asl-00.png	viewer221-brain-metastases-followup-asl-tumor-series	Да	Да	Да	asl-tumor-series	OK
+Головной мозг	brain-metastases-followup.html?case306=asl-necrosis-series#neuro306	Случай	Да	Есть два поля	asl-necrosis-series	neuro290/asl-10.png	viewer221-brain-metastases-followup-asl-necrosis-series	Да	Да	Да	asl-necrosis-series	OK
+Головной мозг	brain-metastases-followup.html?case306=cbv-progression-series#neuro306	Случай	Да	Есть два поля	cbv-progression-series	neuro290/cbv-00.png	viewer221-brain-metastases-followup-cbv-progression-series	Да	Да	Да	cbv-progression-series	OK
+Головной мозг	brain-metastases-followup.html?case306=cbv-treatment-series#neuro306	Случай	Да	Есть два поля	cbv-treatment-series	neuro290/cbv-10.png	viewer221-brain-metastases-followup-cbv-treatment-series	Да	Да	Да	cbv-treatment-series	OK
+Головной мозг	brain-metastases-followup.html?case306=hist-mets-necrosis#neuro306	Случай	Да	Есть два поля	hist-mets-necrosis	neuro353/radnec-1.webp	viewer221-brain-metastases-followup-hist-mets-necrosis	Да	Да	Да	hist-mets-necrosis	OK
+Головной мозг	brain-metastases-followup.html?case306=hist-mets-recurrence#neuro306	Случай	Да	Есть два поля	hist-mets-recurrence	neuro353/recmets-1.webp	viewer221-brain-metastases-followup-hist-mets-recurrence	Да	Да	Да	hist-mets-recurrence	OK
+Головной мозг	brain-metastases.html?case306=met-1-series#neuro306	Случай	Да	Есть два поля	met-1-series	neuro290/met-1-01.png	viewer221-brain-metastases-met-1-series	Да	Да	Да	met-1-series	OK
+Головной мозг	brain-metastases.html?case306=met-2-series#neuro306	Случай	Да	Есть два поля	met-2-series	neuro290/met-2-01.png	viewer221-brain-metastases-met-2-series	Да	Да	Да	met-2-series	OK
+Головной мозг	brain-metastases.html?case306=met-3-series#neuro306	Случай	Да	Есть два поля	met-3-series	neuro290/met-3-11.png	viewer221-brain-metastases-met-3-series	Да	Да	Да	met-3-series	OK
+Мужской таз	male-urethra.html#stricture	Случай	Да	Отдельный интерфейс	stricture	urinary-stage9/stricture-b.jpg	viewer221-male-urethra-stricture	Да	Да	Да	stricture	OK
+Мужской таз	male-urethra.html#trauma	Случай	Да	Отдельный интерфейс	trauma	pelvis-clinical/urethral-trauma.jpg	viewer221-male-urethra-trauma	Да	Да	Да	trauma	OK
+Мужской таз	male-urethra.html#anastomosis	Случай	Да	Отдельный интерфейс	anastomosis	urinary-stage9/vua-a.jpg	viewer221-male-urethra-anastomosis	Да	Да	Да	anastomosis	OK
+Мужской таз	male-urethra.html#fistula-abscess	Случай	Да	Отдельный интерфейс	fistula-abscess	urinary-stage9/abscess-b.jpg	viewer221-male-urethra-fistula-abscess	Да	Да	Да	fistula-abscess	OK
+Мужской таз	prostate-comparisons.html#tz	Случай	Да	Есть два поля	tz	pelvis-clinical/bph-a.jpg	viewer221-prostate-comparisons-tz	Да	Да	Да	tz,pz,epe,svi,rp,rt,quality	OK
+Мужской таз	prostate-comparisons.html#pz	Случай	Да	Есть два поля	pz	pelvis-clinical/prostatitis.jpg	viewer221-prostate-comparisons-pz	Да	Да	Да	tz,pz,epe,svi,rp,rt,quality	OK
+Мужской таз	prostate-comparisons.html#epe	Случай	Да	Есть два поля	epe	pelvis-clinical/epe-grades.jpg	viewer221-prostate-comparisons-epe	Да	Да	Да	tz,pz,epe,svi,rp,rt,quality	OK
+Мужской таз	prostate-comparisons.html#svi	Случай	Да	Есть два поля	svi	pelvis-clinical/svi.jpg	viewer221-prostate-comparisons-svi	Да	Да	Да	tz,pz,epe,svi,rp,rt,quality	OK
+Мужской таз	prostate-comparisons.html#rp	Случай	Да	Есть два поля	rp	pelvis-clinical/rp-scar.jpg	viewer221-prostate-comparisons-rp	Да	Да	Да	tz,pz,epe,svi,rp,rt,quality	OK
+Мужской таз	prostate-comparisons.html#rt	Случай	Да	Есть два поля	rt	pelvis-clinical/rt-before.jpg	viewer221-prostate-comparisons-rt	Да	Да	Да	tz,pz,epe,svi,rp,rt,quality	OK
+Плечо	shoulder-labrum.html?labrum267=kim-example	Случай	Да	Есть два поля	kim-example	labrum267/../shoulder380/kim.png	viewer221-shoulder-labrum-kim-example	Да	Да	Да	kim-example	OK
+Плечо	shoulder-labrum.html?labrum267=polpsa-example	Случай	Да	Есть два поля	polpsa-example	labrum267/../shoulder380/polpsa.jpg	viewer221-shoulder-labrum-polpsa-example	Да	Да	Да	polpsa-example	OK
+Плечо	shoulder-labrum.html?labrum267=bankart-conventional	Случай	Да	Есть два поля	bankart-conventional	labrum267/../shoulder380/bankart-native.webp	labrum	Да	Да	Да	bankart-conventional	OK
+Малый таз	rectal-post-treatment.html?scenario=neoadjuvant&postCase=complete#cases	Случай	Да	Есть два поля	complete	rectal-cases/mdpi-02.png	viewer221-rectal-post-treatment-complete	Да	Да	Да	complete	OK
+Малый таз	rectal-post-treatment.html?scenario=neoadjuvant&postCase=residual-dwi#cases	Случай	Да	Есть два поля	residual-dwi	rectal-cases/mdpi-03.png	viewer221-rectal-post-treatment-residual-dwi	Да	Да	Да	residual-dwi	OK
+Малый таз	rectal-post-treatment.html?scenario=postoperative&postCase=rec-02#cases	Случай	Да	Есть два поля	rec-02	rectal-post-images/rec-02.png	v221-recurrence	Да	Да	Да	rec-02	OK
+Малый таз	rectal-post-treatment.html?scenario=postoperative&postCase=comp-04#cases	Случай	Да	Есть два поля	comp-04	rectal-post-images/comp-04.png	viewer221-rectal-post-treatment-comp-04	Да	Да	Да	comp-04	OK
+Малый таз	rectal-post-treatment.html?scenario=postoperative&postCase=comp-05#cases	Случай	Да	Есть два поля	comp-05	rectal-post-images/comp-05.png	viewer221-rectal-post-treatment-comp-05	Да	Да	Да	comp-05	OK
+Малый таз	perianal-cases.html?variant=anovaginal&pelvisOrigin=female#vaginal	Случай	Да	Отдельный интерфейс	anovaginal	perianal-cases/tonolini-10.webp	viewer221-perianal-cases-anovaginal	Да	Да	Да	aly-1,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?variant=rectovaginal&pelvisOrigin=female#vaginal	Случай	Да	Отдельный интерфейс	rectovaginal	perianal-cases/tonolini-6.webp	viewer221-perianal-cases-rectovaginal	Да	Да	Да	aly-1,ano,rectovaginal,drainage	OK
+Малый таз	perianal-cases.html#followup	Случай	Да	Отдельный интерфейс	drainage	perianal-cases/arkenbosch-1.jpg	viewer221-perianal-cases-drainage	Да	Да	Да	maps-26,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?followup=seton#followup	Случай	Да	Отдельный интерфейс	seton	perianal-cases/tonolini-10.webp	viewer221-perianal-cases-seton	Да	Да	Да	maps-24,ano,anovaginal,seton	OK
+Малый таз	perianal-mri.html?fistula=james-4&variant=khanduri-5	Случай	Да	Отдельный интерфейс	khanduri-5	perianal-cases/khanduri-5.jpg	viewer221-perianal-mri-khanduri-5	Да	Да	Да	khanduri-5	OK
+Малый таз	perianal-cases.html?case252=maps-26#cases	Случай	Да	Есть два поля	maps-26	perianal-cases/maps-26.png	viewer221-perianal-cases-maps-26	Да	Да	Да	maps-26,ano,anovaginal,drainage	OK
+Малый таз	perianal-mri.html?fistula=james-5&variant=pham-1#fistulaExamples	Случай	Да	Отдельный интерфейс	pham-1	perianal-cases/pham-1.png	viewer221-perianal-mri-pham-1	Да	Да	Да	pham-1	OK
+Малый таз	perianal-mri.html?fistula=james-5&variant=aly-5#fistulaExamples	Случай	Да	Отдельный интерфейс	aly-5	perianal-cases/aly-5.jpg	viewer221-perianal-mri-aly-5	Да	Да	Да	aly-5	OK
+Малый таз	perianal-mri.html?fistula=parks-4&variant=zhao-2f#fistulaExamples	Случай	Да	Отдельный интерфейс	zhao-2f	perianal-cases/zhao-2.jpg	viewer221-perianal-mri-zhao-2f	Да	Да	Да	zhao-2f	OK
+Малый таз	perianal-cases.html?case252=vo-low#cases	Случай	Да	Есть два поля	vo-low	perianal-cases/vo-low.jpg	viewer221-perianal-cases-vo-low	Да	Да	Да	vo-low,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=vo-high#cases	Случай	Да	Есть два поля	vo-high	perianal-cases/vo-high.jpg	viewer221-perianal-cases-vo-high	Да	Да	Да	vo-high,ano,anovaginal,drainage	OK
+Малый таз	presacral-masses.html?presacralCase=tailgut#presacralCases	Случай	Да	Есть два поля	tailgut	presacral-cases/tailgut.jpg	viewer221-presacral-masses-tailgut	Да	Да	Да	tailgut,dermoid	OK
+Малый таз	presacral-masses.html?presacralCase=epidermoid#presacralCases	Случай	Да	Есть два поля	epidermoid	presacral-cases/epidermoid-t2.jpg	viewer221-presacral-masses-epidermoid	Да	Да	Да	epidermoid,dermoid	OK
+Малый таз	presacral-masses.html?presacralCase=meningocele#presacralCases	Случай	Да	Есть два поля	meningocele	presacral-cases/meningocele.jpg	viewer221-presacral-masses-meningocele	Да	Да	Да	meningocele,dermoid	OK
+Малый таз	presacral-masses.html?presacralCase=comp-04#presacralCases	Случай	Да	Есть два поля	comp-04	rectal-post-images/comp-04.png	viewer221-presacral-masses-comp-04	Да	Да	Да	comp-04,dermoid	OK
+Малый таз	presacral-masses.html?presacralCase=rec-07#presacralCases	Случай	Да	Есть два поля	rec-07	rectal-post-images/rec-07.png	viewer221-presacral-masses-rec-07	Да	Да	Да	rec-07,dermoid	OK
+Плечо	shoulder-postop.html?condition306=latarjet&case306=latarjet-graft#neuro306	Случай	Да	Отдельный интерфейс	latarjet-graft	shoulder381/latarjet-3-6.jpg	viewer221-shoulder-postop-latarjet-graft	Да	Да	Да	latarjet-graft	OK
+Плечо	shoulder-ac-joint.html?condition306=attachment&case306=ac-clavicular-site#neuro306	Случай	Да	Отдельный интерфейс	ac-clavicular-site	shoulder381/ac-clavicle.webp	viewer221-shoulder-ac-joint-ac-clavicular-site	Да	Да	Да	ac-clavicular-site	OK
+Женский таз	orads-mri.html?ovcase=endo	Случай	Да	Есть два поля	endo	ovary280/endo-B.jpg	ov	Да	Да	Да	endo	OK
+Женский таз	orads-mri.html?ovcase=inclusion	Случай	Да	Предупреждение	inclusion	ovary280/inclusion-1.jpg	viewer221-orads-mri-inclusion	Да	Да	Да	inclusion	OK
+Женский таз	orads-mri.html?ovcase=collision	Случай	Да	Предупреждение	collision	ovary280/collision-A.jpg	viewer221-orads-mri-collision	Да	Да	Да	collision	OK
+Женский таз	orads-mri.html?ovcase=mucinous	Случай	Да	Предупреждение	mucinous	ovary280/mucinous-C.jpg	viewer221-orads-mri-mucinous	Да	Да	Да	mucinous	OK
+Женский таз	orads-mri.html?ovcase=fibroma	Случай	Да	Предупреждение	fibroma	ovary280/fibroma-C.jpg	viewer221-orads-mri-fibroma	Да	Да	Да	fibroma	OK
+Женский таз	orads-mri.html?ovcase=metastasis	Случай	Да	Предупреждение	metastasis	ovary280/metastasis-D.jpg	viewer221-orads-mri-metastasis	Да	Да	Да	metastasis	OK
+Женский таз	endometrial-cancer.html?ucase281=ec-1	Случай	Да	Есть два поля	ec-1	uterine281/ec-1-A.jpg	viewer221-endometrial-cancer-ec-1	Да	Да	Да	ec-1,normal	OK
+Женский таз	endometrial-cancer.html?ucase281=ec-2	Случай	Да	Есть два поля	ec-2	uterine281/ec-2-A.jpg	viewer221-endometrial-cancer-ec-2	Да	Да	Да	ec-2,normal	OK
+Женский таз	endometrial-cancer.html?ucase281=ec-3	Случай	Да	Есть два поля	ec-3	uterine281/ec-3-A.jpg	viewer221-endometrial-cancer-ec-3	Да	Да	Да	ec-3,normal	OK
+Женский таз	endometrial-cancer.html?ucase281=ec-4	Случай	Да	Есть два поля	ec-4	uterine281/ec-4-A.jpg	viewer221-endometrial-cancer-ec-4	Да	Да	Да	ec-4,normal	OK
+Женский таз	endometrial-cancer.html?ucase281=ec-5	Случай	Да	Есть два поля	ec-5	uterine281/ec-5-A.jpg	viewer221-endometrial-cancer-ec-5	Да	Да	Да	ec-5,normal	OK
+Женский таз	endometrial-cancer.html?ucase281=ec-6	Случай	Да	Есть два поля	ec-6	uterine281/ec-6-A.jpg	viewer221-endometrial-cancer-ec-6	Да	Да	Да	ec-6,normal	OK
+Женский таз	endometrial-cancer.html?ucase281=ec-7	Случай	Да	Есть два поля	ec-7	uterine281/ec-7-A.jpg	viewer221-endometrial-cancer-ec-7	Да	Да	Да	ec-7,normal	OK
+Женский таз	endometrial-cancer.html?ucase281=ec-8	Случай	Да	Есть два поля	ec-8	uterine281/ec-8-A.jpg	viewer221-endometrial-cancer-ec-8	Да	Да	Да	ec-8,normal	OK
+Женский таз	endometrial-cancer.html?ucase281=ec-9	Случай	Да	Есть два поля	ec-9	uterine281/ec-9-A.jpg	viewer221-endometrial-cancer-ec-9	Да	Да	Да	ec-9,normal	OK
+Женский таз	endometrial-cancer.html?ucase281=ec-10	Случай	Да	Есть два поля	ec-10	uterine281/ec-10-A.jpg	viewer221-endometrial-cancer-ec-10	Да	Да	Да	ec-10,normal	OK
+Женский таз	endometrial-cancer.html?ucase281=ec-11	Случай	Да	Есть два поля	ec-11	uterine281/ec-11-A.jpg	viewer221-endometrial-cancer-ec-11	Да	Да	Да	ec-11,normal	OK
+Женский таз	endometrial-cancer.html?ucase281=ec-12	Случай	Да	Есть два поля	ec-12	uterine281/ec-12-A.jpg	viewer221-endometrial-cancer-ec-12	Да	Да	Да	ec-12,normal	OK
+Женский таз	endometrial-cancer.html?ucase281=ec-13	Случай	Да	Есть два поля	ec-13	uterine281/ec-13-A.jpg	viewer221-endometrial-cancer-ec-13	Да	Да	Да	ec-13,normal	OK
+Женский таз	endometrial-cancer.html?ucase281=ec-14	Случай	Да	Есть два поля	ec-14	uterine281/ec-14-A.jpg	viewer221-endometrial-cancer-ec-14	Да	Да	Да	ec-14,normal	OK
+Женский таз	endometrial-cancer.html?ucase281=ec-nodes	Случай	Да	Есть два поля	ec-nodes	uterine281/ec-nodes-A.jpg	viewer221-endometrial-cancer-ec-nodes	Да	Да	Да	ec-nodes,normal	OK
+Женский таз	endometrial-cancer.html?ucase281=ec-distant	Случай	Да	Есть два поля	ec-distant	uterine281/ec-distant-A.jpg	viewer221-endometrial-cancer-ec-distant	Да	Да	Да	ec-distant,normal	OK
+Женский таз	cervical-cancer.html?ucase281=cc-3	Случай	Да	Есть два поля	cc-3	uterine281/cc-3-a.jpg	viewer221-cervical-cancer-cc-3	Да	Да	Да	cc-3,normal	OK
+Женский таз	cervical-cancer.html?ucase281=cc-4	Случай	Да	Есть два поля	cc-4	uterine281/cc-4-a.jpg	viewer221-cervical-cancer-cc-4	Да	Да	Да	cc-4,normal	OK
+Женский таз	cervical-cancer.html?ucase281=cc-5	Случай	Да	Есть два поля	cc-5	uterine281/cc-5-a.jpg	viewer221-cervical-cancer-cc-5	Да	Да	Да	cc-5,normal	OK
+Женский таз	cervical-cancer.html?ucase281=cc-6	Случай	Да	Есть два поля	cc-6	uterine281/cc-6-a.jpg	cc	Да	Да	Да	cc-6,normal	OK
+Женский таз	cervical-cancer.html?ucase281=cc-7	Случай	Да	Есть два поля	cc-7	uterine281/cc-7-a.jpg	viewer221-cervical-cancer-cc-7	Да	Да	Да	cc-7,normal	OK
+Женский таз	cervical-cancer.html?ucase281=cc-8	Случай	Да	Есть два поля	cc-8	uterine281/cc-8-a.jpg	viewer221-cervical-cancer-cc-8	Да	Да	Да	cc-8,normal	OK
+Женский таз	cervical-cancer.html?ucase281=cc-9	Случай	Да	Есть два поля	cc-9	uterine281/cc-9-a.jpg	viewer221-cervical-cancer-cc-9	Да	Да	Да	cc-9,normal	OK
+Женский таз	cervical-cancer.html?ucase281=cc-10	Случай	Да	Есть два поля	cc-10	uterine281/cc-10-a.jpg	viewer221-cervical-cancer-cc-10	Да	Да	Да	cc-10,normal	OK
+Женский таз	cervical-cancer.html?ucase281=cc-12	Случай	Да	Есть два поля	cc-12	uterine281/cc-12-a.jpg	viewer221-cervical-cancer-cc-12	Да	Да	Да	cc-12,normal	OK
+Женский таз	cervical-cancer.html?ucase281=cc-bladder	Случай	Да	Есть два поля	cc-bladder	uterine281/cc-bladder-b.jpg	viewer221-cervical-cancer-cc-bladder	Да	Да	Да	cc-bladder,normal	OK
+Женский таз	cervical-cancer.html?ucase281=cc-edema	Случай	Да	Есть два поля	cc-edema	uterine281/cc-edema-a.jpg	viewer221-cervical-cancer-cc-edema	Да	Да	Да	cc-edema,normal	OK
+Женский таз	cervical-cancer.html?ucase281=cc-vagina	Случай	Да	Есть два поля	cc-vagina	uterine281/cc-vagina-a.jpg	viewer221-cervical-cancer-cc-vagina	Да	Да	Да	cc-vagina,normal	OK
+Головной мозг	vascular-malformations.html?condition306=cavernoma&zabramski=I#zabramski-photos	Случай	Да	Отдельный интерфейс	ccm1-peduncle	cavernoma-zabramski/i-t1.webp	viewer221-vascular-malformations-ccm1-peduncle	Да	Да	Да	ccm1-peduncle	OK
+Головной мозг	vascular-malformations.html?condition306=cavernoma&zabramski=II#zabramski-photos	Случай	Да	Отдельный интерфейс	series-ccm2	cavernoma-zabramski/ii-t2.webp	viewer221-vascular-malformations-series-ccm2	Да	Да	Да	series-ccm2	OK
+Головной мозг	vascular-malformations.html?condition306=cavernoma&zabramski=III#zabramski-photos	Случай	Да	Отдельный интерфейс	ccm3-chronic	cavernoma284/type-3-2.png	viewer221-vascular-malformations-ccm3-chronic	Да	Да	Да	ccm3-chronic	OK
+Головной мозг	vascular-malformations.html?condition306=cavernoma&zabramski=IV#zabramski-photos	Случай	Да	Отдельный интерфейс	series-ccm4	neuro290/ccm4-01.png	viewer221-vascular-malformations-series-ccm4	Да	Да	Да	series-ccm4	OK
+Головной мозг	demyelination.html?condition306=ms&case306=ms-pv&panel306=1#neuro306	Случай	Да	Есть два поля	ms-pv	demy286/ms-pv.png	ms	Да	Да	Да	ms-pv	OK
+Головной мозг	demyelination.html?condition306=ms&case306=ms-jc&panel306=1#neuro306	Случай	Да	Есть два поля	ms-jc	demy286/ms-jc.png	viewer221-demyelination-ms-jc	Да	Да	Да	ms-jc	OK
+Головной мозг	demyelination.html?condition306=ms&case306=ms-callosal&panel306=1#neuro306	Случай	Да	Есть два поля	ms-callosal	demy286/ms-callosal.png	viewer221-demyelination-ms-callosal	Да	Да	Да	ms-callosal	OK
+Головной мозг	demyelination.html?condition306=nmosd&case306=postrema&panel306=1#neuro306	Случай	Да	Есть два поля	postrema	demy286/postrema.png	viewer221-demyelination-postrema	Да	Да	Да	postrema	OK
+Головной мозг	demyelination.html?condition306=nmosd&case306=chiasm&panel306=1#neuro306	Случай	Да	Есть два поля	chiasm	demy286/chiasm.png	viewer221-demyelination-chiasm	Да	Да	Да	chiasm	OK
+Головной мозг	demyelination.html?condition306=myelitis&case306=mog-cord-ax&panel306=1#neuro306	Случай	Да	Есть два поля	mog-cord-ax	demy286/mog-cord-ax.png	viewer221-demyelination-mog-cord-ax	Да	Да	Да	mog-cord-ax	OK
+Головной мозг	demyelination.html?condition306=tdl&case306=completion-tdl&panel306=1#neuro306	Случай	Да	Есть два поля	completion-tdl	infect287/tdl-dwi.png	viewer221-demyelination-completion-tdl	Да	Да	Да	completion-tdl	OK
+Головной мозг	demyelination.html?condition306=balo&case306=completion-balo&panel306=1#neuro306	Случай	Да	Есть два поля	completion-balo	neuro-completion/balo-0.jpg	viewer221-demyelination-completion-balo	Да	Да	Да	completion-balo	OK
+Головной мозг	small-vessel.html?condition306=fazekas&case306=faz-zero&panel306=1#neuro306	Случай	Да	Есть два поля	faz-zero	neuro288/faz-zero.png	viewer221-small-vessel-faz-zero	Да	Да	Да	faz-zero	OK
+Головной мозг	small-vessel.html?condition306=fazekas&case306=dwmh1&panel306=1#neuro306	Случай	Да	Есть два поля	dwmh1	neuro288/dwmh1.png	viewer221-small-vessel-dwmh1	Да	Да	Да	dwmh1	OK
+Головной мозг	small-vessel.html?condition306=fazekas&case306=dwmh2&panel306=1#neuro306	Случай	Да	Есть два поля	dwmh2	neuro288/dwmh2.png	viewer221-small-vessel-dwmh2	Да	Да	Да	dwmh2	OK
+Головной мозг	small-vessel.html?condition306=fazekas&case306=dwmh3&panel306=1#neuro306	Случай	Да	Есть два поля	dwmh3	neuro288/dwmh3.png	viewer221-small-vessel-dwmh3	Да	Да	Да	dwmh3	OK
+Головной мозг	small-vessel.html?condition306=fazekas&case306=pvh1&panel306=1#neuro306	Случай	Да	Есть два поля	pvh1	neuro288/pvh1.png	viewer221-small-vessel-pvh1	Да	Да	Да	pvh1	OK
+Головной мозг	small-vessel.html?condition306=fazekas&case306=pvh2&panel306=1#neuro306	Случай	Да	Есть два поля	pvh2	neuro288/pvh2.png	viewer221-small-vessel-pvh2	Да	Да	Да	pvh2	OK
+Головной мозг	small-vessel.html?condition306=fazekas&case306=pvh3&panel306=1#neuro306	Случай	Да	Есть два поля	pvh3	neuro288/pvh3.png	viewer221-small-vessel-pvh3	Да	Да	Да	pvh3	OK
+Головной мозг	small-vessel.html?condition306=lacune-pvs&case306=pvs&panel306=1#neuro306	Случай	Да	Есть два поля	pvs	neuro288/pvs.png	viewer221-small-vessel-pvs	Да	Да	Да	pvs	OK
+Головной мозг	small-vessel.html?condition306=caa&case306=cmb2&panel306=1#neuro306	Случай	Да	Есть два поля	cmb2	neuro288/cmb2.png	viewer221-small-vessel-cmb2	Да	Да	Да	cmb2	OK
+Плечо	biceps-tendon.html?case=tendinopathy	Случай	Да	Есть два поля	tendinopathy	biceps-mri/3.jpg	viewer221-biceps-tendon-tendinopathy	Да	Да	Да	tendinopathy	OK
+Плечо	biceps-tendon.html?case=partial	Случай	Да	Есть два поля	partial	biceps-mri/4.jpg	viewer221-biceps-tendon-partial	Да	Да	Да	partial	OK
+Плечо	biceps-tendon.html?case=complete	Случай	Да	Есть два поля	complete	biceps-mri/5-1.jpg	viewer221-biceps-tendon-complete	Да	Да	Да	complete	OK
+Плечо	biceps-tendon.html?case=pulley-lesion	Случай	Да	Есть два поля	pulley-lesion	shoulder-capsule-mri/8767392-fig9-a.png	viewer221-biceps-tendon-pulley-lesion	Да	Да	Да	pulley-lesion	OK
+Плечо	biceps-tendon.html?case=subluxation	Случай	Да	Есть два поля	subluxation	shoulder-capsule-mri/8767392-fig9-a.png	viewer221-biceps-tendon-subluxation	Да	Да	Да	subluxation	OK
+Плечо	biceps-tendon.html?case=dislocation	Случай	Да	Есть два поля	dislocation	shoulder-capsule-mri/8767392-fig8-a.png	viewer221-biceps-tendon-dislocation	Да	Да	Да	dislocation	OK
+Плечо	biceps-tendon.html?case=subacromial	Случай	Да	Есть два поля	subacromial	cuff279/2c.jpg	viewer221-biceps-tendon-subacromial	Да	Да	Да	subacromial	OK
+Плечо	biceps-tendon.html?case=subcoracoid	Случай	Да	Есть два поля	subcoracoid	shoulder-capsule-mri/8767392-fig7-a.png	viewer221-biceps-tendon-subcoracoid	Да	Да	Да	subcoracoid	OK
+Плечо	biceps-tendon.html?case=internal	Случай	Да	Есть два поля	internal	cuff279/2a.jpg	viewer221-biceps-tendon-internal	Да	Да	Да	internal	OK
+Плечо	biceps-tendon.html?case=acromion	Случай	Да	Есть два поля	acromion	shoulder-mri-source/a809b2b229c10bcea5e846e43ce1fac5fd7f80f0970dca15f4703c87d2c841c5.jpg	viewer221-biceps-tendon-acromion	Да	Да	Да	acromion	OK
+Плечо	biceps-tendon.html?case=os-acromiale	Случай	Да	Есть два поля	os-acromiale	shoulder-stage11/os-acromiale.jpg	viewer221-biceps-tendon-os-acromiale	Да	Да	Да	os-acromiale	OK
+Плечо	shoulder-stage7.html?case=sprain	Случай	Да	Есть два поля	sprain	ac314/bagnoud-5-1.png	viewer221-shoulder-stage7-sprain	Да	Да	Да	sprain	OK
+Плечо	shoulder-stage7.html?case=ac-tear	Случай	Да	Есть два поля	ac-tear	ac314/bagnoud-5-3.png	viewer221-shoulder-stage7-ac-tear	Да	Да	Да	ac-tear	OK
+Плечо	shoulder-stage7.html?case=attachment	Случай	Да	Есть два поля	attachment	shoulder381/ac-clavicle.webp	viewer221-shoulder-stage7-attachment	Да	Да	Да	attachment	OK
+Плечо	shoulder-stage7.html?case=cc-partial	Случай	Да	Есть два поля	cc-partial	ac314/bagnoud-4-1.png	viewer221-shoulder-stage7-cc-partial	Да	Да	Да	cc-partial	OK
+Плечо	shoulder-stage7.html?case=cc-tear	Случай	Да	Есть два поля	cc-tear	ac317/white-fig2.jpg	viewer221-shoulder-stage7-cc-tear	Да	Да	Да	cc-tear	OK
+Плечо	shoulder-stage7.html?case=osteo	Случай	Да	Есть два поля	osteo	shoulder-ac-review/dco-stir.webp	v221-ac	Да	Да	Да	osteo	OK
+Плечо	shoulder-stage7.html?case=oa	Случай	Да	Есть два поля	oa	shoulder-ac-review/oa-t1.webp	v22-115	Да	Да	Да	oa	OK
+Плечо	shoulder-stage7.html?case=rockwood	Случай	Да	Есть два поля	rockwood	shoulder381/ac-distance.jpg	viewer221-shoulder-stage7-rockwood	Да	Да	Да	rockwood	OK
+Плечо	shoulder-stage7.html?case=axillary	Случай	Да	Есть два поля	axillary	shoulder-stage11/capsulitis-a.jpg	caps	Да	Да	Да	axillary	OK
+Плечо	shoulder-stage7.html?case=interval	Случай	Да	Есть два поля	interval	shoulder-stage11/capsulitis-b.jpg	viewer221-shoulder-stage7-interval	Да	Да	Да	interval	OK
+Плечо	shoulder-stage7.html?case=anterior	Случай	Да	Есть два поля	anterior	shoulder-stage11/capsulitis-c.jpg	viewer221-shoulder-stage7-anterior	Да	Да	Да	anterior	OK
+Плечо	shoulder-stage7.html?case=mimic	Случай	Да	Есть два поля	mimic	subcoracoid-triangle/picasso-3c.webp	viewer221-shoulder-stage7-mimic	Да	Да	Да	mimic	OK
+Плечо	shoulder-stage7.html?case=hagl	Случай	Да	Есть два поля	hagl	shoulder321/axillary-capsulitis.jpg	viewer221-shoulder-stage7-hagl	Да	Да	Да	hagl	OK
+Плечо	shoulder-stage7.html?case=sas	Случай	Да	Есть два поля	sas	shoulder-stage11/bursa-calcium-a.jpg	viewer221-shoulder-stage7-sas	Да	Да	Да	sas	OK
+Плечо	shoulder-stage7.html?case=subcoracoid	Случай	Да	Есть два поля	subcoracoid	shoulder-mri-source/8db4d71990b86d48c615660eaca1a691c4f4454a9b5e1d00718fc95b8cdd3e09.jpg	viewer221-shoulder-stage7-subcoracoid	Да	Да	Да	subcoracoid	OK
+Плечо	shoulder-stage7.html?case=subscap	Случай	Да	Есть два поля	subscap	shoulder-mri-source/d7b4faf13640d29e4b7c8269f76fc4959f758e0c1181935858e3060534637cff.jpg	viewer221-shoulder-stage7-subscap	Да	Да	Да	subscap	OK
+Плечо	shoulder-stage7.html?case=recess	Случай	Да	Есть два поля	recess	shoulder-mri-source/87ead58258c1170f4c678af1b84f1dcc87f05a1764366f4bc5b5d10da94b2c56.jpg	viewer221-shoulder-stage7-recess	Да	Да	Да	recess	OK
+Малый таз	perianal-cases.html?case252=aggarwal-1#cases	Случай	Да	Есть два поля	aggarwal-1	perianal-cases/aggarwal-1.jpg	viewer221-perianal-cases-aggarwal-1	Да	Да	Да	aggarwal-1,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=aggarwal-3#cases	Случай	Да	Есть два поля	aggarwal-3	perianal-cases/aggarwal-3.jpg	viewer221-perianal-cases-aggarwal-3	Да	Да	Да	aggarwal-3,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=aggarwal-4#cases	Случай	Да	Есть два поля	aggarwal-4	perianal-cases/aggarwal-4.jpg	viewer221-perianal-cases-aggarwal-4	Да	Да	Да	aggarwal-4,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=khanduri-5#cases	Случай	Да	Есть два поля	khanduri-5	perianal-cases/khanduri-5.jpg	viewer221-perianal-cases-khanduri-5	Да	Да	Да	khanduri-5,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=pham-1#cases	Случай	Да	Есть два поля	pham-1	perianal-cases/pham-1.png	viewer221-perianal-cases-pham-1	Да	Да	Да	pham-1,ano,anovaginal,drainage	OK
+Малый таз	perianal-cases.html?case252=zhao-2f#cases	Случай	Да	Есть два поля	zhao-2f	perianal-cases/zhao-2.jpg	viewer221-perianal-cases-zhao-2f	Да	Да	Да	zhao-2f,ano,anovaginal,drainage	OK
+Малый таз	pilonidal-sinus.html?from=pelvis&case270=cyst	Случай	Да	Есть два поля	cyst	pilonidal270/psd-fig5-a.png	viewer221-pilonidal-sinus-cyst	Да	Да	Да	cyst	OK
+Малый таз	pilonidal-sinus.html?from=pelvis&case270=tract	Случай	Да	Есть два поля	tract	pilonidal270/psd-fig5-b.png	viewer221-pilonidal-sinus-tract	Да	Да	Да	tract	OK
+Малый таз	pilonidal-sinus.html?from=pelvis&case270=branches	Случай	Да	Есть два поля	branches	pilonidal270/psd-fig2-a.png	viewer221-pilonidal-sinus-branches	Да	Да	Да	branches	OK
+Малый таз	pilonidal-sinus.html?from=pelvis&case270=cranial	Случай	Да	Есть два поля	cranial	pilonidal270/fistula-fig6-a.png	viewer221-pilonidal-sinus-cranial	Да	Да	Да	cranial	OK
+Малый таз	pilonidal-sinus.html?from=pelvis&case270=abscess	Случай	Да	Есть два поля	abscess	pilonidal270/psd-fig6-a.png	viewer221-pilonidal-sinus-abscess	Да	Да	Да	abscess	OK
+Малый таз	pilonidal-sinus.html?from=pelvis&case270=sphincter	Случай	Да	Есть два поля	sphincter	pilonidal270/psd-fig3-a.png	viewer221-pilonidal-sinus-sphincter	Да	Да	Да	sphincter	OK
+Малый таз	pilonidal-sinus.html?from=pelvis&case270=coccyx	Случай	Да	Есть два поля	coccyx	pilonidal270/psd-fig4-a.png	viewer221-pilonidal-sinus-coccyx	Да	Да	Да	coccyx	OK
+Малый таз	pilonidal-sinus.html?from=pelvis&case270=anal-fistula	Случай	Да	Есть два поля	anal-fistula	pilonidal270/fistula-fig1-a.png	viewer221-pilonidal-sinus-anal-fistula	Да	Да	Да	anal-fistula	OK
+Женский таз	orads-mri.html?ovcase=hydrosalpinx	Случай	Да	Предупреждение	hydrosalpinx	ovary-stage4/foti3.jpg	viewer221-orads-mri-hydrosalpinx	Да	Да	Да	hydrosalpinx	OK
+Женский таз	orads-mri.html?ovcase=hematosalpinx	Случай	Да	Предупреждение	hematosalpinx	ovary-stage4/foti8.jpg	viewer221-orads-mri-hematosalpinx	Да	Да	Да	hematosalpinx	OK
+Женский таз	orads-mri.html?ovcase=pyosalpinx	Случай	Да	Предупреждение	pyosalpinx	ovary-stage4/foti10.jpg	viewer221-orads-mri-pyosalpinx	Да	Да	Да	pyosalpinx	OK
+Женский таз	orads-mri.html?ovcase=dermoid-confirmed	Случай	Да	Предупреждение	dermoid-confirmed	ovary-stage4/elged2.jpg	viewer221-orads-mri-dermoid-confirmed	Да	Да	Да	dermoid-confirmed	OK
+Женский таз	orads-mri.html?ovcase=dysgerminoma	Случай	Да	Предупреждение	dysgerminoma	ovary-stage4/elged3.jpg	viewer221-orads-mri-dysgerminoma	Да	Да	Да	dysgerminoma	OK
+Женский таз	orads-mri.html?ovcase=serous-highgrade	Случай	Да	Предупреждение	serous-highgrade	ovary-stage4/elged4.jpg	viewer221-orads-mri-serous-highgrade	Да	Да	Да	serous-highgrade	OK
+Женский таз	orads-mri.html?ovcase=dce-incomplete	Случай	Да	Предупреждение	dce-incomplete	ovary-stage4/cabedo3.jpg	viewer221-orads-mri-dce-incomplete	Да	Да	Да	dce-incomplete	OK
+Женский таз	orads-mri.html?ovcase=immature-teratoma	Случай	Да	Предупреждение	immature-teratoma	ovary-stage4/cabedo4.jpg	viewer221-orads-mri-immature-teratoma	Да	Да	Да	immature-teratoma	OK
+Женский таз	orads-mri.html?ovcase=clearcell-dce	Случай	Да	Предупреждение	clearcell-dce	ovary-stage4/cabedo4.jpg	viewer221-orads-mri-clearcell-dce	Да	Да	Да	clearcell-dce	OK
+Женский таз	orads-mri.html?ovcase=borderline-dce	Случай	Да	Предупреждение	borderline-dce	ovary-stage4/cabedo5.jpg	viewer221-orads-mri-borderline-dce	Да	Да	Да	borderline-dce	OK
+Женский таз	endometriosis.html?tab=cases&endocase=esur-ovaries	Случай	Да	Предупреждение	esur-ovaries	endo-stage5/esur1.jpg	viewer221-endometriosis-esur-ovaries	Да	Да	Да	esur-ovaries	OK
+Женский таз	endometriosis.html?tab=cases&endocase=esur-bladder	Случай	Да	Предупреждение	esur-bladder	endo-stage5/esur3.jpg	viewer221-endometriosis-esur-bladder	Да	Да	Да	esur-bladder	OK
+Женский таз	endometriosis.html?tab=cases&endocase=esur-round	Случай	Да	Предупреждение	esur-round	endo-stage5/esur3.jpg	viewer221-endometriosis-esur-round	Да	Да	Да	esur-round	OK
+Женский таз	endometriosis.html?tab=cases&endocase=esur-arc	Случай	Да	Предупреждение	esur-arc	endo-stage5/esur4.jpg	viewer221-endometriosis-esur-arc	Да	Да	Да	esur-arc	OK
+Женский таз	endometriosis.html?tab=cases&endocase=esur-usl-cor	Случай	Да	Предупреждение	esur-usl-cor	endo-stage5/esur4.jpg	viewer221-endometriosis-esur-usl-cor	Да	Да	Да	esur-usl-cor	OK
+Женский таз	endometriosis.html?tab=cases&endocase=esur-usl-blood	Случай	Да	Предупреждение	esur-usl-blood	endo-stage5/esur4.jpg	viewer221-endometriosis-esur-usl-blood	Да	Да	Да	esur-usl-blood	OK
+Женский таз	endometriosis.html?tab=cases&endocase=esur-rvs	Случай	Да	Предупреждение	esur-rvs	endo-stage5/esur4.jpg	viewer221-endometriosis-esur-rvs	Да	Да	Да	esur-rvs	OK
+Женский таз	endometriosis.html?tab=cases&endocase=esur-vagina	Случай	Да	Предупреждение	esur-vagina	endo-stage5/esur4.jpg	viewer221-endometriosis-esur-vagina	Да	Да	Да	esur-vagina	OK
+Женский таз	endometriosis.html?tab=cases&endocase=esur-rectum	Случай	Да	Есть два поля	esur-rectum	endo-stage5/esur5.jpg	endo	Да	Да	Да	esur-rectum	OK
+Женский таз	endometriosis.html?tab=cases&endocase=esur-multibowel	Случай	Да	Предупреждение	esur-multibowel	endo-stage5/esur5.jpg	viewer221-endometriosis-esur-multibowel	Да	Да	Да	esur-multibowel	OK
+Женский таз	endometriosis.html?tab=cases&endocase=esur-inguinal	Случай	Да	Предупреждение	esur-inguinal	endo-stage5/esur6.jpg	viewer221-endometriosis-esur-inguinal	Да	Да	Да	esur-inguinal	OK
+Женский таз	endometriosis.html?tab=cases&endocase=esur-scar	Случай	Да	Предупреждение	esur-scar	endo-stage5/esur6.jpg	viewer221-endometriosis-esur-scar	Да	Да	Да	esur-scar	OK
+Женский таз	endometriosis.html?tab=cases&endocase=esur-umbilical	Случай	Да	Предупреждение	esur-umbilical	endo-stage5/esur6.jpg	viewer221-endometriosis-esur-umbilical	Да	Да	Да	esur-umbilical	OK
+Женский таз	endometriosis.html?tab=cases&endocase=esur-cecum	Случай	Да	Предупреждение	esur-cecum	endo-stage5/esur6.jpg	viewer221-endometriosis-esur-cecum	Да	Да	Да	esur-cecum	OK
+Женский таз	endometriosis.html?tab=cases&endocase=esur-appendix	Случай	Да	Предупреждение	esur-appendix	endo-stage5/esur6.jpg	viewer221-endometriosis-esur-appendix	Да	Да	Да	esur-appendix	OK
+Женский таз	endometriosis.html?tab=cases&endocase=nerve-ihp	Случай	Да	Предупреждение	nerve-ihp	endo-stage5/nerve2.jpg	viewer221-endometriosis-nerve-ihp	Да	Да	Да	nerve-ihp	OK
+Женский таз	endometriosis.html?tab=cases&endocase=nerve-roots	Случай	Да	Есть два поля	nerve-roots	endo-stage5/nerve3.jpg	v221-roots	Да	Да	Да	nerve-roots	OK
+Женский таз	endometriosis.html?tab=cases&endocase=nerve-sciatic	Случай	Да	Есть два поля	nerve-sciatic	endo-stage5/nerve5.jpg	sci	Да	Да	Да	nerve-sciatic	OK
+Женский таз	endometriosis.html?tab=cases&endocase=nerve-gluteal	Случай	Да	Предупреждение	nerve-gluteal	endo-stage5/nerve6.jpg	viewer221-endometriosis-nerve-gluteal	Да	Да	Да	nerve-gluteal	OK
+Женский таз	endometriosis.html?tab=cases&endocase=nerve-pudendal	Случай	Да	Предупреждение	nerve-pudendal	endo-stage5/nerve7.jpg	viewer221-endometriosis-nerve-pudendal	Да	Да	Да	nerve-pudendal	OK
+Женский таз	endometriosis.html?tab=cases&endocase=nerve-obturator	Случай	Да	Предупреждение	nerve-obturator	endo-stage5/nerve10.jpg	viewer221-endometriosis-nerve-obturator	Да	Да	Да	nerve-obturator	OK
+Женский таз	endometriosis.html?tab=cases&endocase=nerve-femoral	Случай	Да	Предупреждение	nerve-femoral	endo-stage5/nerve11.jpg	viewer221-endometriosis-nerve-femoral	Да	Да	Да	nerve-femoral	OK
+Женский таз	adenomyosis.html?caseAdeno=diffuse	Случай	Да	Предупреждение	diffuse	adeno-stage6/fig01.png	adeno	Да	Да	Да	diffuse	OK
+Женский таз	adenomyosis.html?caseAdeno=focal	Случай	Да	Предупреждение	focal	adeno-stage6/fig02.png	viewer221-adenomyosis-focal	Да	Да	Да	focal	OK
+Женский таз	adenomyosis.html?caseAdeno=hemorrhagic	Случай	Да	Предупреждение	hemorrhagic	adeno-stage6/fig03.png	viewer221-adenomyosis-hemorrhagic	Да	Да	Да	hemorrhagic	OK
+Женский таз	adenomyosis.html?caseAdeno=postmeno	Случай	Да	Предупреждение	postmeno	adeno-stage6/fig04.png	viewer221-adenomyosis-postmeno	Да	Да	Да	postmeno	OK
+Женский таз	adenomyosis.html?caseAdeno=contraction	Случай	Да	Предупреждение	contraction	female-clinical/contraction.png	viewer221-adenomyosis-contraction	Да	Да	Да	contraction	OK
+Женский таз	adenomyosis.html?caseAdeno=pseudo-invasion	Случай	Да	Предупреждение	pseudo-invasion	adeno-stage6/fig06.png	viewer221-adenomyosis-pseudo-invasion	Да	Да	Да	pseudo-invasion	OK
+Женский таз	adenomyosis.html?caseAdeno=adenomyoma	Случай	Да	Предупреждение	adenomyoma	female-clinical/focal.png	viewer221-adenomyosis-adenomyoma	Да	Да	Да	adenomyoma	OK
+Женский таз	adenomyosis.html?caseAdeno=polypoid	Случай	Да	Предупреждение	polypoid	adeno-stage6/fig08.png	viewer221-adenomyosis-polypoid	Да	Да	Да	polypoid	OK
+Женский таз	adenomyosis.html?caseAdeno=cystic	Случай	Да	Предупреждение	cystic	adeno-stage6/fig09.png	viewer221-adenomyosis-cystic	Да	Да	Да	cystic	OK
+Женский таз	adenomyosis.html?caseAdeno=swiss-cheese	Случай	Да	Предупреждение	swiss-cheese	adeno-stage6/fig10.png	viewer221-adenomyosis-swiss-cheese	Да	Да	Да	swiss-cheese	OK
+Женский таз	adenomyosis.html?caseAdeno=myoma	Случай	Да	Предупреждение	myoma	adeno-stage6/fig11.png	viewer221-adenomyosis-myoma	Да	Да	Да	myoma	OK
+Женский таз	adenomyosis.html?caseAdeno=combined-myoma	Случай	Да	Предупреждение	combined-myoma	adeno-stage6/fig12.png	viewer221-adenomyosis-combined-myoma	Да	Да	Да	combined-myoma	OK
+Женский таз	adenomyosis.html?caseAdeno=associated-endo	Случай	Да	Предупреждение	associated-endo	adeno-stage6/fig13.png	viewer221-adenomyosis-associated-endo	Да	Да	Да	associated-endo	OK
+Женский таз	adenomyosis.html?caseAdeno=external	Случай	Да	Предупреждение	external	adeno-stage6/fig14.png	viewer221-adenomyosis-external	Да	Да	Да	external	OK
+Женский таз	adenomyosis.html?caseAdeno=polyps	Случай	Да	Предупреждение	polyps	adeno-stage6/fig15.png	viewer221-adenomyosis-polyps	Да	Да	Да	polyps	OK
+Женский таз	adenomyosis.html?caseAdeno=external-posterior	Случай	Да	Предупреждение	external-posterior	endometriosis-cases/figure-05.png	viewer221-adenomyosis-external-posterior	Да	Да	Да	external-posterior	OK
+Женский таз	adenomyosis.html?caseAdeno=combined-internal-external	Случай	Да	Предупреждение	combined-internal-external	endometriosis-cases/figure-09.png	viewer221-adenomyosis-combined-internal-external	Да	Да	Да	combined-internal-external	OK
+Женский таз	adenomyosis.html?caseAdeno=focal-thin-jz	Случай	Да	Предупреждение	focal-thin-jz	endometriosis-cases/figure-10.png	viewer221-adenomyosis-focal-thin-jz	Да	Да	Да	focal-thin-jz	OK
+Женский таз	fibroids.html?caseMyoma=figo-0	Случай	Да	Предупреждение	figo-0	myoma-stage7/umd-fig5.png	viewer221-fibroids-figo-0	Да	Да	Да	figo-0	OK
+Женский таз	fibroids.html?caseMyoma=figo-1	Случай	Да	Предупреждение	figo-1	myoma-stage7/esur4.jpg	viewer221-fibroids-figo-1	Да	Да	Да	figo-1	OK
+Женский таз	fibroids.html?caseMyoma=figo-2	Случай	Да	Предупреждение	figo-2	myoma-stage7/umd-fig5.png	viewer221-fibroids-figo-2	Да	Да	Да	figo-2	OK
+Женский таз	fibroids.html?caseMyoma=figo-3	Случай	Да	Предупреждение	figo-3	myoma-stage7/umd-fig5.png	viewer221-fibroids-figo-3	Да	Да	Да	figo-3	OK
+Женский таз	fibroids.html?caseMyoma=figo-4	Случай	Да	Предупреждение	figo-4	myoma-stage7/esur4.jpg	viewer221-fibroids-figo-4	Да	Да	Да	figo-4	OK
+Женский таз	fibroids.html?caseMyoma=figo-5	Случай	Да	Предупреждение	figo-5	myoma-stage7/umd-fig5.png	viewer221-fibroids-figo-5	Да	Да	Да	figo-5	OK
+Женский таз	fibroids.html?caseMyoma=figo-6	Случай	Да	Предупреждение	figo-6	myoma-stage7/esur4.jpg	viewer221-fibroids-figo-6	Да	Да	Да	figo-6	OK
+Женский таз	fibroids.html?caseMyoma=figo-7	Случай	Да	Предупреждение	figo-7	myoma-stage7/esur5.jpg	viewer221-fibroids-figo-7	Да	Да	Да	figo-7	OK
+Женский таз	fibroids.html?caseMyoma=figo-8	Случай	Да	Предупреждение	figo-8	myoma-stage7/umd-fig5.png	viewer221-fibroids-figo-8	Да	Да	Да	figo-8	OK
+Женский таз	fibroids.html?caseMyoma=figo-2-5	Случай	Да	Предупреждение	figo-2-5	myoma-stage7/umd-fig5.png	viewer221-fibroids-figo-2-5	Да	Да	Да	figo-2-5	OK
+Женский таз	fibroids.html?caseMyoma=typical	Случай	Да	Предупреждение	typical	myoma-stage7/esur3.jpg	viewer221-fibroids-typical	Да	Да	Да	typical	OK
+Женский таз	fibroids.html?caseMyoma=hemorrhage	Случай	Да	Предупреждение	hemorrhage	myoma-stage7/esur1.jpg	viewer221-fibroids-hemorrhage	Да	Да	Да	hemorrhage	OK
+Женский таз	fibroids.html?caseMyoma=cystic	Случай	Да	Предупреждение	cystic	myoma-stage7/esur1.jpg	viewer221-fibroids-cystic	Да	Да	Да	cystic	OK
+Женский таз	fibroids.html?caseMyoma=myxoid	Случай	Да	Предупреждение	myxoid	myoma-stage7/esur1.jpg	viewer221-fibroids-myxoid	Да	Да	Да	myxoid	OK
+Женский таз	fibroids.html?caseMyoma=large-cystic	Случай	Да	Предупреждение	large-cystic	female-clinical/degeneration.jpg	viewer221-fibroids-large-cystic	Да	Да	Да	large-cystic	OK
+Женский таз	fibroids.html?caseMyoma=cellular	Случай	Да	Предупреждение	cellular	myoma-stage7/esur3.jpg	viewer221-fibroids-cellular	Да	Да	Да	cellular	OK
+Женский таз	fibroids.html?caseMyoma=lms	Случай	Да	Предупреждение	lms	myoma-stage7/esur3.jpg	viewer221-fibroids-lms	Да	Да	Да	lms	OK
+Женский таз	fibroids.html?caseMyoma=adenomyoma	Случай	Да	Предупреждение	adenomyoma	myoma-stage7/esur6.jpg	viewer221-fibroids-adenomyoma	Да	Да	Да	adenomyoma	OK
+Женский таз	fibroids.html?caseMyoma=coexist	Случай	Да	Предупреждение	coexist	myoma-stage7/esur6.jpg	viewer221-fibroids-coexist	Да	Да	Да	coexist	OK
+Женский таз	fibroids.html?caseMyoma=ovarian-fibroma	Случай	Да	Предупреждение	ovarian-fibroma	myoma-stage7/esur5.jpg	viewer221-fibroids-ovarian-fibroma	Да	Да	Да	ovarian-fibroma	OK
+Женский таз	fibroids.html?caseMyoma=legacy-submucosal	Случай	Да	Предупреждение	legacy-submucosal	female-clinical/submucosal.jpg	viewer221-fibroids-legacy-submucosal	Да	Да	Да	legacy-submucosal	OK
+Женский таз	fibroids.html?caseMyoma=legacy-intramural	Случай	Да	Предупреждение	legacy-intramural	female-clinical/intramural.jpg	viewer221-fibroids-legacy-intramural	Да	Да	Да	legacy-intramural	OK
+Женский таз	fibroids.html?caseMyoma=legacy-subserosal	Случай	Да	Предупреждение	legacy-subserosal	female-clinical/subserosal.jpg	viewer221-fibroids-legacy-subserosal	Да	Да	Да	legacy-subserosal	OK
+Женский таз	endometrial-cancer.html?ecdiff=hyperplasia#ec8-differential	Случай	Да	Предупреждение	hyperplasia	endometrial-lessons/esr-hyperplasia.png	viewer221-endometrial-cancer-hyperplasia	Да	Да	Да	ec-1,hyperplasia	OK
+Женский таз	endometrial-cancer.html?ecdiff=polyp#ec8-differential	Случай	Да	Предупреждение	polyp	endometrial-stage8/latif2021-fig3.png	viewer221-endometrial-cancer-polyp	Да	Да	Да	ec-1,polyp	OK
+Женский таз	endometrial-cancer.html?ecdiff=adenomyosis#ec8-differential	Случай	Да	Предупреждение	adenomyosis	endometrial-lessons/esr-pitfalls.png	viewer221-endometrial-cancer-adenomyosis	Да	Да	Да	ec-1,adenomyosis	OK
+Женский таз	endometrial-cancer.html?ecdiff=fibroid#ec8-differential	Случай	Да	Предупреждение	fibroid	endometrial-lessons/esr-pitfalls.png	viewer221-endometrial-cancer-fibroid	Да	Да	Да	ec-1,fibroid	OK
+Женский таз	endometrial-cancer.html?ecdiff=cornual#ec8-differential	Случай	Да	Предупреждение	cornual	endometrial-lessons/esr-pitfalls.png	viewer221-endometrial-cancer-cornual	Да	Да	Да	ec-1,cornual	OK
+Женский таз	endometrial-cancer.html?ecdiff=normal-premenopause#ec8-differential	Норма	Нет	Предупреждение	normal-premenopause	endometrial-stage8/latif2021-fig1.png		Да	Да	Да	ec-1,normal-premenopause	OK
+Женский таз	endometrial-cancer.html?ecdiff=normal-postmenopause#ec8-differential	Норма	Нет	Предупреждение	normal-postmenopause	endometrial-stage8/latif2021-fig2.png		Да	Да	Да	ec-1,normal-postmenopause	OK
+Женский таз	endometrial-cancer.html?ecdiff=tamoxifen#ec8-differential	Случай	Да	Предупреждение	tamoxifen	endometrial-stage8/latif2021-fig4.png	viewer221-endometrial-cancer-tamoxifen	Да	Да	Да	ec-1,tamoxifen	OK
+Женский таз	cervical-cancer.html?ccdiff=nabothian#cc9-diff	Случай	Да	Предупреждение	nabothian	female-clinical/nabothian.jpg	viewer221-cervical-cancer-nabothian	Да	Да	Да	cc-3,nabothian	OK
+Женский таз	cervical-cancer.html?ccdiff=tunnel#cc9-diff	Случай	Да	Предупреждение	tunnel	cervical-stage9/fig20.png	viewer221-cervical-cancer-tunnel	Да	Да	Да	cc-3,tunnel	OK
+Женский таз	cervical-cancer.html?ccdiff=legh#cc9-diff	Схема	Нет	Предупреждение	legh	Не подтверждён	viewer221-cervical-cancer-legh	Нет	Да	Да	cc-3,legh	OK
+Женский таз	cervical-cancer.html?ccdiff=gas#cc9-diff	Случай	Да	Предупреждение	gas	cervical-stage9/fig21.png	viewer221-cervical-cancer-gas	Да	Да	Да	cc-3,gas	OK
+Женский таз	cervical-cancer.html?ccdiff=cervicitis#cc9-diff	Схема	Нет	Предупреждение	cervicitis	Не подтверждён	viewer221-cervical-cancer-cervicitis	Нет	Да	Да	cc-3,cervicitis	OK
+Женский таз	cervical-cancer.html?ccdiff=polyp#cc9-diff	Схема	Нет	Предупреждение	polyp	Не подтверждён	viewer221-cervical-cancer-polyp	Нет	Да	Да	cc-3,polyp	OK
+Женский таз	cervical-cancer.html?ccdiff=myoma#cc9-diff	Схема	Нет	Предупреждение	myoma	Не подтверждён	viewer221-cervical-cancer-myoma	Нет	Да	Да	cc-3,myoma	OK
+Женский таз	cervical-cancer.html?ccdiff=endo#cc9-diff	Схема	Нет	Предупреждение	endo	Не подтверждён	viewer221-cervical-cancer-endo	Нет	Да	Да	cc-3,endo	OK
+Женский таз	cervical-cancer.html?ccdiff=origin#cc9-diff	Случай	Да	Предупреждение	origin	uterine281/ec-6-A.jpg	viewer221-cervical-cancer-origin	Да	Да	Да	cc-3,origin	OK
+Женский таз	cervical-cancer.html?ccdiff=iia#cc9-diff	Схема	Нет	Предупреждение	iia	Не подтверждён	viewer221-cervical-cancer-iia	Нет	Да	Да	cc-3,iia	OK
+Женский таз	cervical-cancer.html?ccdiff=rectum#cc9-diff	Схема	Нет	Предупреждение	rectum	Не подтверждён	viewer221-cervical-cancer-rectum	Нет	Да	Да	cc-3,rectum	OK
+Женский таз	cervical-cancer.html?ccdiff=bladder-origin#cc9-diff	Случай	Да	Предупреждение	bladder-origin	cervical-stage9/fig22.png	viewer221-cervical-cancer-bladder-origin	Да	Да	Да	cc-3,bladder-origin	OK
+Женский таз	mullerian-anomalies.html?anomaly=cervical-agenesis	Случай	Да	Есть два поля	cervical-agenesis	anomaly-stage11/kraiem-fig1.jpg	viewer221-mullerian-anomalies-cervical-agenesis	Да	Да	Да	cervical-agenesis	OK
+Женский таз	mullerian-anomalies.html?anomaly=distal	Случай	Да	Предупреждение	distal	anomaly-stage11/aboueddahab-fig3-deidentified.png	viewer221-mullerian-anomalies-distal	Да	Да	Да	distal	OK
+Плечо	shoulder-stage7.html?case=ac-septic	Случай	Да	Есть два поля	ac-septic	shoulder-ac-review/septic-1.webp	viewer221-shoulder-stage7-ac-septic	Да	Да	Да	ac-septic	OK
+Коленный сустав	knee-navigator.html#case=meniscus-horizontal	Случай	Да	Есть два поля	image-meniscus-horizontal-0	meniscus266/pitfalls-fig20-a.jpg	image-meniscus-horizontal-0	Да	Да	Да	image-meniscus-horizontal-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-longitudinal	Случай	Да	Есть два поля	image-meniscus-longitudinal-0	meniscus266/ssr-fig10-a.jpg	image-meniscus-longitudinal-0	Да	Да	Да	image-meniscus-longitudinal-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-partial-thickness	Случай	Да	Есть два поля	image-meniscus-partial-thickness-0	meniscus266/ssr-fig14-a.jpg	image-meniscus-partial-thickness-0	Да	Да	Да	image-meniscus-partial-thickness-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-radial	Случай	Да	Есть два поля	image-meniscus-radial-0	meniscus266/ssr-fig15-a.jpg	image-meniscus-radial-0	Да	Да	Да	image-meniscus-radial-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-root-avulsion	Случай	Да	Есть два поля	image-meniscus-root-avulsion-0	meniscus266/ssr-fig3-a.jpg	image-meniscus-root-avulsion-0	Да	Да	Да	image-meniscus-root-avulsion-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-extrusion	Случай	Да	Есть два поля	image-meniscus-extrusion-0	meniscus266/ssr-fig18-a.jpg	image-meniscus-extrusion-0	Да	Да	Да	image-meniscus-extrusion-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-ramp	Случай	Да	Есть два поля	image-meniscus-ramp-0	meniscus266/ssr-fig5-a.jpg	image-meniscus-ramp-0	Да	Да	Да	image-meniscus-ramp-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-vertical-flap	Случай	Да	Есть два поля	image-meniscus-vertical-flap-0	meniscus266/ssr-fig11-a.jpg	image-meniscus-vertical-flap-0	Да	Да	Да	image-meniscus-vertical-flap-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-horizontal-flap	Случай	Да	Есть два поля	image-meniscus-horizontal-flap-0	meniscus266/ssr-fig12-a.jpg	image-meniscus-horizontal-flap-0	Да	Да	Да	image-meniscus-horizontal-flap-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-bucket-handle	Случай	Да	Есть два поля	image-meniscus-bucket-handle-0	meniscus266/ssr-fig16-a.jpg	image-meniscus-bucket-handle-0	Да	Да	Да	image-meniscus-bucket-handle-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-transverse-ligament	Случай	Да	Есть два поля	image-meniscus-transverse-ligament-0	meniscus266/pitfalls-fig13-a.jpg	image-meniscus-transverse-ligament-0	Да	Да	Да	image-meniscus-transverse-ligament-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-meniscofemoral	Случай	Да	Есть два поля	image-meniscus-meniscofemoral-0	meniscus266/pitfalls-fig19-a.jpg	image-meniscus-meniscofemoral-0	Да	Да	Да	image-meniscus-meniscofemoral-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-ramp-type1	Случай	Да	Есть два поля	image-meniscus-ramp-type1-0	meniscus335/fig3-a.jpg	image-meniscus-ramp-type1-0	Да	Да	Да	image-meniscus-ramp-type1-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-ramp-type2	Случай	Да	Есть два поля	image-meniscus-ramp-type2-0	meniscus335/fig5-a.jpg	image-meniscus-ramp-type2-0	Да	Да	Да	image-meniscus-ramp-type2-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-ramp-type3a	Случай	Да	Есть два поля	image-meniscus-ramp-type3a-0	meniscus335/fig7-a.jpg	image-meniscus-ramp-type3a-0	Да	Да	Да	image-meniscus-ramp-type3a-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-ramp-type3b	Случай	Да	Есть два поля	image-meniscus-ramp-type3b-0	meniscus335/fig9-a.jpg	image-meniscus-ramp-type3b-0	Да	Да	Да	image-meniscus-ramp-type3b-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-ramp-type4a	Случай	Да	Есть два поля	image-meniscus-ramp-type4a-0	meniscus335/fig11-a.jpg	image-meniscus-ramp-type4a-0	Да	Да	Да	image-meniscus-ramp-type4a-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-ramp-type4b	Случай	Да	Есть два поля	image-meniscus-ramp-type4b-0	meniscus335/fig13-a.jpg	image-meniscus-ramp-type4b-0	Да	Да	Да	image-meniscus-ramp-type4b-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-ramp-type5	Случай	Да	Есть два поля	image-meniscus-ramp-type5-0	meniscus335/fig15-a.jpg	image-meniscus-ramp-type5-0	Да	Да	Да	image-meniscus-ramp-type5-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-zip-lateral	Случай	Да	Есть два поля	image-meniscus-zip-lateral-0	knee-zip/zip-sag-a.webp	image-meniscus-zip-lateral-0	Да	Да	Да	image-meniscus-zip-lateral-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-flipped-posterior-horn	Случай	Да	Есть два поля	image-meniscus-flipped-posterior-horn-0	meniscus335/fig19-a.jpg	image-meniscus-flipped-posterior-horn-0	Да	Да	Да	image-meniscus-flipped-posterior-horn-0	OK
+Коленный сустав	knee-navigator.html#case=meniscus-posterior-root-three-planes	Случай	Да	Есть два поля	image-meniscus-posterior-root-three-planes-0	meniscus335/fig20-a.jpg	image-meniscus-posterior-root-three-planes-0	Да	Да	Да	image-meniscus-posterior-root-three-planes-0	OK
+Коленный сустав	knee-navigator.html#case=cruciate-acl-partial	Случай	Да	Есть два поля	image-cruciate-acl-partial-0	knee272/chien-fig17.jpeg	image-cruciate-acl-partial-0	Да	Да	Да	image-cruciate-acl-partial-0	OK
+Коленный сустав	knee-navigator.html#case=cruciate-acl-complete	Случай	Да	Есть два поля	image-cruciate-acl-complete-0	cruciate323/parkar-5.jpg	image-cruciate-acl-complete-0	Да	Да	Да	image-cruciate-acl-complete-0	OK
+Коленный сустав	knee-navigator.html#case=cruciate-acl-avulsion	Случай	Да	Есть два поля	image-cruciate-acl-avulsion-0	cruciate323/parkar-5.jpg	image-cruciate-acl-avulsion-0	Да	Да	Да	image-cruciate-acl-avulsion-0	OK
+Коленный сустав	knee-navigator.html#case=cruciate-acl-mucoid	Случай	Да	Есть два поля	image-cruciate-acl-mucoid-0	knee272/chien-fig19.jpeg	image-cruciate-acl-mucoid-0	Да	Да	Да	image-cruciate-acl-mucoid-0	OK
+Коленный сустав	knee-navigator.html#case=cruciate-pcl-partial	Случай	Да	Есть два поля	image-cruciate-pcl-partial-0	cruciate323/winkler-4.jpg	image-cruciate-pcl-partial-0	Да	Да	Да	image-cruciate-pcl-partial-0	OK
+Коленный сустав	knee-navigator.html#case=cruciate-pcl-mucoid	Случай	Да	Есть два поля	image-cruciate-pcl-mucoid-0	cruciate323/chien-25.jpeg	image-cruciate-pcl-mucoid-0	Да	Да	Да	image-cruciate-pcl-mucoid-0	OK
+Коленный сустав	knee-navigator.html#case=cruciate-pcl-complete	Случай	Да	Есть два поля	image-cruciate-pcl-complete-0	knee272/chien-fig27.jpeg	image-cruciate-pcl-complete-0	Да	Да	Да	image-cruciate-pcl-complete-0	OK
+Коленный сустав	knee-navigator.html#case=cruciate-pcl-avulsion	Случай	Да	Есть два поля	image-cruciate-pcl-avulsion-0	cruciate323/chien-26.jpeg	image-cruciate-pcl-avulsion-0	Да	Да	Да	image-cruciate-pcl-avulsion-0	OK
+Коленный сустав	knee-navigator.html#case=cruciate-pcl-chronic	Случай	Да	Есть два поля	image-cruciate-pcl-chronic-0	cruciate323/parkar-19.jpg	image-cruciate-pcl-chronic-0	Да	Да	Да	image-cruciate-pcl-chronic-0	OK
+Коленный сустав	knee-navigator.html#case=collateral-mcl-edema	Случай	Да	Есть два поля	image-collateral-mcl-edema-0	knee272/chien-fig28.jpeg	image-collateral-mcl-edema-0	Да	Да	Да	image-collateral-mcl-edema-0	OK
+Коленный сустав	knee-navigator.html#case=collateral-mcl-partial	Случай	Да	Есть два поля	image-collateral-mcl-partial-0	knee272/chien-fig28.jpeg	image-collateral-mcl-partial-0	Да	Да	Да	image-collateral-mcl-partial-0	OK
+Коленный сустав	knee-navigator.html#case=collateral-mcl-full	Случай	Да	Есть два поля	image-collateral-mcl-full-0	knee272/chien-fig28.jpeg	image-collateral-mcl-full-0	Да	Да	Да	image-collateral-mcl-full-0	OK
+Коленный сустав	knee-navigator.html#case=collateral-mcl-both	Случай	Да	Есть два поля	image-collateral-mcl-both-0	collateral324/cristiani-1.png	image-collateral-mcl-both-0	Да	Да	Да	image-collateral-mcl-both-0	OK
+Коленный сустав	knee-navigator.html#case=collateral-deep-mcl	Случай	Да	Есть два поля	image-collateral-deep-mcl-0	collateral324/cristiani-2.png	image-collateral-deep-mcl-0	Да	Да	Да	image-collateral-deep-mcl-0	OK
+Коленный сустав	knee-navigator.html#case=collateral-pol	Случай	Да	Есть два поля	image-collateral-pol-0	collateral324/cristiani-3.png	image-collateral-pol-0	Да	Да	Да	image-collateral-pol-0	OK
+Коленный сустав	knee-navigator.html#case=collateral-stener	Случай	Да	Есть два поля	image-collateral-stener-0	collateral324/stener-1.jpg	image-collateral-stener-0	Да	Да	Да	image-collateral-stener-0	OK
+Коленный сустав	knee-navigator.html#case=collateral-entrapment	Случай	Да	Есть два поля	image-collateral-entrapment-0	collateral324/entrapment-1.jpeg	image-collateral-entrapment-0	Да	Да	Да	image-collateral-entrapment-0	OK
+Коленный сустав	knee-navigator.html#case=collateral-lcl-partial	Случай	Да	Есть два поля	image-collateral-lcl-partial-0	collateral324/lcl-partial.png	image-collateral-lcl-partial-0	Да	Да	Да	image-collateral-lcl-partial-0	OK
+Коленный сустав	knee-navigator.html#case=collateral-lcl-distal	Случай	Да	Есть два поля	image-collateral-lcl-distal-0	knee272/chien-fig30.jpeg	image-collateral-lcl-distal-0	Да	Да	Да	image-collateral-lcl-distal-0	OK
+Коленный сустав	knee-navigator.html#case=collateral-pfl	Случай	Да	Есть два поля	image-collateral-pfl-0	collateral324/plc2022-3.png	image-collateral-pfl-0	Да	Да	Да	image-collateral-pfl-0	OK
+Коленный сустав	knee-navigator.html#case=collateral-popliteus	Случай	Да	Есть два поля	image-collateral-popliteus-0	collateral324/plc2022-5.png	image-collateral-popliteus-0	Да	Да	Да	image-collateral-popliteus-0	OK
+Коленный сустав	knee-navigator.html#case=collateral-multi	Случай	Да	Есть два поля	image-collateral-multi-0	collateral324/plc2022-6.png	image-collateral-multi-0	Да	Да	Да	image-collateral-multi-0	OK
+Коленный сустав	knee-navigator.html#case=collateral-proximal-avulsion	Случай	Да	Есть два поля	image-collateral-proximal-avulsion-0	collateral324/plc2022-7.png	image-collateral-proximal-avulsion-0	Да	Да	Да	image-collateral-proximal-avulsion-0	OK
+Коленный сустав	knee-navigator.html#case=collateral-arcuate-uncertain	Случай	Да	Есть два поля	image-collateral-arcuate-uncertain-0	collateral324/plc2022-4.png	image-collateral-arcuate-uncertain-0	Да	Да	Да	image-collateral-arcuate-uncertain-0	OK
+Коленный сустав	knee-navigator.html#case=cartilage-signal	Случай	Да	Есть два поля	image-cartilage-signal-0	chondral326/tomo2024-4-pdf.jpeg	image-cartilage-signal-0	Да	Да	Да	image-cartilage-signal-0	OK
+Коленный сустав	knee-navigator.html#case=cartilage-shallow	Случай	Да	Есть два поля	image-cartilage-shallow-0	chondral326/tomo2024-4-pdf.jpeg	image-cartilage-shallow-0	Да	Да	Да	image-cartilage-shallow-0	OK
+Коленный сустав	knee-navigator.html#case=cartilage-deep	Случай	Да	Есть два поля	image-cartilage-deep-0	chondral326/tomo2024-4-pdf.jpeg	image-cartilage-deep-0	Да	Да	Да	image-cartilage-deep-0	OK
+Коленный сустав	knee-navigator.html#case=cartilage-full	Случай	Да	Есть два поля	image-cartilage-full-0	chondral326/tomo2024-4-pdf.jpeg	image-cartilage-full-0	Да	Да	Да	image-cartilage-full-0	OK
+Коленный сустав	knee-navigator.html#case=cartilage-patella-chondropathy	Случай	Да	Есть два поля	image-cartilage-patella-chondropathy-0	chondral326/life2023-9-pdf.jpeg	image-cartilage-patella-chondropathy-0	Да	Да	Да	image-cartilage-patella-chondropathy-0	OK
+Коленный сустав	knee-navigator.html#case=cartilage-patella-full	Случай	Да	Есть два поля	image-cartilage-patella-full-0	chondral326/life2023-10-pdf.jpeg	image-cartilage-patella-full-0	Да	Да	Да	image-cartilage-patella-full-0	OK
+Коленный сустав	knee-navigator.html#case=cartilage-medial-full	Случай	Да	Есть два поля	image-cartilage-medial-full-0	chondral326/life2023-10-pdf.jpeg	image-cartilage-medial-full-0	Да	Да	Да	image-cartilage-medial-full-0	OK
+Коленный сустав	knee-navigator.html#case=cartilage-chondral-fragment	Случай	Да	Есть два поля	image-cartilage-chondral-fragment-0	chondral326/life2023-11-pdf.jpeg	image-cartilage-chondral-fragment-0	Да	Да	Да	image-cartilage-chondral-fragment-0	OK
+Коленный сустав	knee-navigator.html#case=cartilage-delamination	Случай	Да	Есть два поля	image-cartilage-delamination-0	chondral326/delam2022-2.jpg	image-cartilage-delamination-0	Да	Да	Да	image-cartilage-delamination-0	OK
+Коленный сустав	knee-navigator.html#case=cartilage-full-femoral	Случай	Да	Есть два поля	image-cartilage-full-femoral-0	knee272/chien-fig34.jpeg	image-cartilage-full-femoral-0	Да	Да	Да	image-cartilage-full-femoral-0	OK
+Коленный сустав	knee-navigator.html#case=cartilage-osteochondral	Случай	Да	Есть два поля	image-cartilage-osteochondral-0	knee272/chien-fig35.jpeg	image-cartilage-osteochondral-0	Да	Да	Да	image-cartilage-osteochondral-0	OK
+Коленный сустав	knee-navigator.html#case=cartilage-ocd	Случай	Да	Есть два поля	image-cartilage-ocd-0	chondral326/life2023-12-pdf.jpeg	image-cartilage-ocd-0	Да	Да	Да	image-cartilage-ocd-0	OK
+Коленный сустав	knee-navigator.html#case=cartilage-dislocation	Случай	Да	Есть два поля	image-cartilage-dislocation-0	knee272/chien-fig33.jpeg	image-cartilage-dislocation-0	Да	Да	Да	image-cartilage-dislocation-0	OK
+Коленный сустав	knee-navigator.html#case=cartilage-mosaic	Случай	Да	Есть два поля	image-cartilage-mosaic-0	knee272/chien-fig36.jpeg	image-cartilage-mosaic-0	Да	Да	Да	image-cartilage-mosaic-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-sifk	Случай	Да	Есть два поля	image-subchondral-sifk-0	stress269/knee-fig4-a.png	image-subchondral-sifk-0	Да	Да	Да	image-subchondral-sifk-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-sifk-root	Случай	Да	Есть два поля	image-subchondral-sifk-root-0	stress269/knee-fig7-a.png	image-subchondral-sifk-root-0	Да	Да	Да	image-subchondral-sifk-root-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-sifk-healing	Случай	Да	Есть два поля	image-subchondral-sifk-healing-0	stress269/on-fig12-a.png	image-subchondral-sifk-healing-0	Да	Да	Да	image-subchondral-sifk-healing-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-borderline	Случай	Да	Есть два поля	image-subchondral-borderline-0	sif325/malghem-19.png	image-subchondral-borderline-0	Да	Да	Да	image-subchondral-borderline-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-sif-early	Случай	Да	Есть два поля	image-subchondral-sif-early-0	sif325/malghem-7.png	image-subchondral-sif-early-0	Да	Да	Да	image-subchondral-sif-early-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-sif-osteomalacia	Случай	Да	Есть два поля	image-subchondral-sif-osteomalacia-0	sif325/malghem-4.png	image-subchondral-sif-osteomalacia-0	Да	Да	Да	image-subchondral-sif-osteomalacia-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-sif-plateau2025	Случай	Да	Есть два поля	image-subchondral-sif-plateau2025-0	sif325/bml2025-2.jpg	image-subchondral-sif-plateau2025-0	Да	Да	Да	image-subchondral-sif-plateau2025-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-sif-on	Случай	Да	Есть два поля	image-subchondral-sif-on-0	stress269/on-fig17-a.png	image-subchondral-sif-on-0	Да	Да	Да	image-subchondral-sif-on-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-pd-zone	Случай	Да	Есть два поля	image-subchondral-pd-zone-0	sif271/knee-fig5-a.png	image-subchondral-pd-zone-0	Да	Да	Да	image-subchondral-pd-zone-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-pd-progression	Случай	Да	Есть два поля	image-subchondral-pd-progression-0	sif271/knee-fig6-a.png	image-subchondral-pd-progression-0	Да	Да	Да	image-subchondral-pd-progression-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-early-on	Случай	Да	Есть два поля	image-subchondral-early-on-0	sif271/on-fig18-a.png	image-subchondral-early-on-0	Да	Да	Да	image-subchondral-early-on-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-on-evolution	Случай	Да	Есть два поля	image-subchondral-on-evolution-0	sif271/on-fig15-a.png	image-subchondral-on-evolution-0	Да	Да	Да	image-subchondral-on-evolution-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-on-enhancement	Случай	Да	Есть два поля	image-subchondral-on-enhancement-0	sif325/malghem-10.png	image-subchondral-on-enhancement-0	Да	Да	Да	image-subchondral-on-enhancement-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-on-dissect	Случай	Да	Есть два поля	image-subchondral-on-dissect-0	sif325/malghem-16.png	image-subchondral-on-dissect-0	Да	Да	Да	image-subchondral-on-dissect-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-on-and-sif	Случай	Да	Есть два поля	image-subchondral-on-and-sif-0	sif325/malghem-1.png	image-subchondral-on-and-sif-0	Да	Да	Да	image-subchondral-on-and-sif-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-on-late	Случай	Да	Есть два поля	image-subchondral-on-late-0	sif325/malghem-20.png	image-subchondral-on-late-0	Да	Да	Да	image-subchondral-on-late-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-on-small	Случай	Да	Есть два поля	image-subchondral-on-small-0	sif325/malghem-23.png	image-subchondral-on-small-0	Да	Да	Да	image-subchondral-on-small-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-on-pd2025	Случай	Да	Есть два поля	image-subchondral-on-pd2025-0	sif325/bml2025-3.jpg	image-subchondral-on-pd2025-0	Да	Да	Да	image-subchondral-on-pd2025-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-avn	Случай	Да	Есть два поля	image-subchondral-avn-0	stress269/knee-fig10-a.png	image-subchondral-avn-0	Да	Да	Да	image-subchondral-avn-0	OK
+Коленный сустав	knee-navigator.html#case=subchondral-cartilage	Случай	Да	Есть два поля	image-subchondral-cartilage-0	stress269/on-fig27-a.png	image-subchondral-cartilage-0	Да	Да	Да	image-subchondral-cartilage-0	OK
+Коленный сустав	knee-navigator.html#case=motion-0	Случай	Да	Есть два поля	image-motion-0-0	knee272/chien-fig31.jpeg	image-motion-0-0	Да	Да	Да	image-motion-0-0	OK
+Коленный сустав	knee-navigator.html#case=motion-1	Случай	Да	Есть два поля	image-motion-1-0	knee272/chien-fig32.jpeg	image-motion-1-0	Да	Да	Да	image-motion-1-0	OK
+Коленный сустав	knee-navigator.html#case=motion-2	Случай	Да	Есть два поля	image-motion-2-0	collateral324/plc2022-5.png	image-motion-2-0	Да	Да	Да	image-motion-2-0	OK
+Коленный сустав	knee-navigator.html#case=motion-3	Случай	Да	Есть два поля	image-motion-3-0	collateral324/plc2022-6.png	image-motion-3-0	Да	Да	Да	image-motion-3-0	OK
+Коленный сустав	knee-navigator.html#case=motion-6	Случай	Да	Есть два поля	image-motion-6-0	knee272/chien-fig33.jpeg	image-motion-6-0	Да	Да	Да	image-motion-6-0	OK
+Коленный сустав	knee-navigator.html#case=spaces-0	Случай	Да	Есть два поля	image-spaces-0-0	knee272/chien-fig39.jpeg	image-spaces-0-0	Да	Да	Да	image-spaces-0-0	OK
+Коленный сустав	knee-navigator.html#case=spaces-1	Случай	Да	Есть два поля	image-spaces-1-0	knee272/cysts-fig15.jpg	image-spaces-1-0	Да	Да	Да	image-spaces-1-0	OK
+Коленный сустав	knee-navigator.html#case=spaces-2	Случай	Да	Есть два поля	image-spaces-2-0	knee272/cysts-fig16.jpg	image-spaces-2-0	Да	Да	Да	image-spaces-2-0	OK
+Коленный сустав	knee-navigator.html#case=spaces-3	Случай	Да	Есть два поля	image-spaces-3-0	knee272/cysts-fig17.jpg	image-spaces-3-0	Да	Да	Да	image-spaces-3-0	OK
+Коленный сустав	knee-navigator.html#case=spaces-4	Случай	Да	Есть два поля	image-spaces-4-0	knee272/cysts-fig21.jpg	image-spaces-4-0	Да	Да	Да	image-spaces-4-0	OK
+Коленный сустав	knee-navigator.html#case=spaces-5	Случай	Да	Есть два поля	image-spaces-5-0	knee272/cysts-fig14.jpg	image-spaces-5-0	Да	Да	Да	image-spaces-5-0	OK
+Коленный сустав	knee-navigator.html#case=inflammation-0	Случай	Да	Есть два поля	image-inflammation-0-0	knee272/cysts-fig14.jpg	image-inflammation-0-0	Да	Да	Да	image-inflammation-0-0	OK
+Коленный сустав	knee-navigator.html#case=inflammation-1	Случай	Да	Есть два поля	image-inflammation-1-0	knee272/synovitis-fig2.png	image-inflammation-1-0	Да	Да	Да	image-inflammation-1-0	OK
+Коленный сустав	knee-navigator.html#case=inflammation-2	Случай	Да	Есть два поля	image-inflammation-2-0	knee272/chien-fig39.jpeg	image-inflammation-2-0	Да	Да	Да	image-inflammation-2-0	OK
+Коленный сустав	knee-navigator.html#case=nerves-0	Случай	Да	Есть два поля	image-nerves-0-0	knee272/chien-fig40.jpeg	image-nerves-0-0	Да	Да	Да	image-nerves-0-0	OK
+Коленный сустав	knee-navigator.html#case=nerves-1	Случай	Да	Есть два поля	image-nerves-1-0	knee272/cysts-fig7.jpg	image-nerves-1-0	Да	Да	Да	image-nerves-1-0	OK
+Коленный сустав	knee-navigator.html#case=focal-0	Случай	Да	Есть два поля	image-focal-0-0	knee272/cysts-fig22.jpg	image-focal-0-0	Да	Да	Да	image-focal-0-0	OK
+Коленный сустав	knee-navigator.html#case=focal-1	Случай	Да	Есть два поля	image-focal-1-0	bone282/chondroblastoma-knee-C.jpg	image-focal-1-0	Да	Да	Да	image-focal-1-0	OK
+Коленный сустав	knee-navigator.html#case=focal-2	Случай	Да	Есть два поля	image-focal-2-0	bone282/gct-knee-A.jpg	image-focal-2-0	Да	Да	Да	image-focal-2-0	OK
+Коленный сустав	knee-navigator.html#case=focal-3	Случай	Да	Есть два поля	image-focal-3-0	bone282/osteoid-fig8-a.png	image-focal-3-0	Да	Да	Да	image-focal-3-0	OK
+Коленный сустав	knee-navigator.html#case=focal-4	Случай	Да	Есть два поля	image-focal-4-0	bone282/osteoid-fig8-e.png	image-focal-4-0	Да	Да	Да	image-focal-4-0	OK
+Коленный сустав	knee-navigator.html#case=focal-5	Случай	Да	Есть два поля	image-focal-5-0	knee272/cysts-fig8.jpg	image-focal-5-0	Да	Да	Да	image-focal-5-0	OK
+Коленный сустав	knee-navigator.html#case=focal-6	Случай	Да	Есть два поля	image-focal-6-0	knee272/chien-fig35.jpeg	image-focal-6-0	Да	Да	Да	image-focal-6-0	OK
+Коленный сустав	knee-navigator.html#case=post-intact	Случай	Да	Есть два поля	image-post-intact-0	knee272/chien-fig21.jpeg	image-post-intact-0	Да	Да	Да	image-post-intact-0	OK
+Коленный сустав	knee-navigator.html#case=post-tear	Случай	Да	Есть два поля	image-post-tear-0	knee272/chien-fig22.jpeg	image-post-tear-0	Да	Да	Да	image-post-tear-0	OK
+Коленный сустав	knee-navigator.html#case=post-node	Случай	Да	Есть два поля	image-post-node-0	knee272/chien-fig22.jpeg	image-post-node-0	Да	Да	Да	image-post-node-0	OK
+Коленный сустав	knee-navigator.html#case=post-roof	Случай	Да	Есть два поля	image-post-roof-0	knee272/chien-fig23.jpeg	image-post-roof-0	Да	Да	Да	image-post-roof-0	OK
+Коленный сустав	knee-navigator.html#case=post-cyst	Случай	Да	Есть два поля	image-post-cyst-0	knee272/chien-fig23.jpeg	image-post-cyst-0	Да	Да	Да	image-post-cyst-0	OK
+Коленный сустав	knee-navigator.html#case=post-repair	Случай	Да	Есть два поля	image-post-repair-0	meniscus266/ssr-fig19-b.jpg	image-post-repair-0	Да	Да	Да	image-post-repair-0	OK
+Коленный сустав	knee-navigator.html#case=post-retear	Случай	Да	Есть два поля	image-post-retear-0	meniscus266/ssr-fig20-b.jpg	image-post-retear-0	Да	Да	Да	image-post-retear-0	OK
+Коленный сустав	knee-navigator.html#case=post-ramp	Случай	Да	Есть два поля	image-post-ramp-0	meniscus335/fig17-b.jpg	image-post-ramp-0	Да	Да	Да	image-post-ramp-0	OK
+Коленный сустав	knee-navigator.html#case=post-mosaic	Случай	Да	Есть два поля	image-post-mosaic-0	knee272/chien-fig36.jpeg	image-post-mosaic-0	Да	Да	Да	image-post-mosaic-0	OK
+Коленный сустав	knee-navigator.html#case=post-flap	Случай	Да	Есть два поля	image-post-flap-0	chondral326/delam2022-4.jpg	image-post-flap-0	Да	Да	Да	image-post-flap-0	OK

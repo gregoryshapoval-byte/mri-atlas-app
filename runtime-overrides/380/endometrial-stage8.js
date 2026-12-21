@@ -64,7 +64,7 @@ export function mountDifferential(zoom){
   if(c.link)target.append(link('Перейти к подробному разделу',c.link));
   target.append(editableReport(c.report));
  }
- select.onchange=()=>render();render(q.get('diffFrame')||0);
+ select.onchange=()=>{render();const u=new URL(location.href);u.searchParams.set('ecdiff',select.value);u.searchParams.delete('ucase281');u.hash='ec8-differential';history.replaceState(history.state,'',u)};render(q.get('diffFrame')||0);
 }
 export function depthCategory(depth,wall){
  if(depth===''||wall==='')return null;

@@ -28,6 +28,8 @@ if (examples.has(requested)) select.value = requested;
 
 function renderExample() {
   const example = examples.get(select.value);
+  select.dataset.example423=select.value;
+  select.sample423={id:'lesson-'+select.value,title:example.title,description:example.description,conclusion:example.impression,notice:'Условный учебный пример.'};
   el('reportExampleTitle').textContent = example.title;
   el('reportDescription').textContent = example.description;
   el('reportImpression').textContent = example.impression;

@@ -1,3 +1,4 @@
+import {worked423} from './case-pairs423.js';
 import {publishedFigures} from './perianal-stage8-figures.js';
 import {makeScanHint, reportExample} from './perianal-report-examples.js';
 import {initPanelZoom, createPanelGallery} from './case-panels.js';
@@ -197,6 +198,7 @@ export function createFistulaLesson() {
   initPanelZoom();
 
   return model => {
+    delete lesson.dataset.viewer221;delete lesson.viewerReport221;
     lesson.hidden = !model;
     examples.replaceChildren();
     diagram.replaceChildren();
@@ -208,6 +210,11 @@ export function createFistulaLesson() {
     examples.append(example);
 
     const report = reportExample(model.variant);
+    const sample=worked423('fistula',model.variant,{title:model.label||report.title,notice:'По опубликованной иллюстрации. Параметры учебной схемы приведены отдельно.'});
+    if(sample.conclusion){
+      lesson.dataset.viewer221=model.variant;
+      lesson.viewerReport221={id:model.variant,sample};
+    }
     const grades = document.createElement('dl');
     grades.className = 'fistulaClassification';
     grades.setAttribute('aria-label','Классификации условного учебного примера, не отдельного опубликованного пациента');

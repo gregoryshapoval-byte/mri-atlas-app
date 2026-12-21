@@ -1,6 +1,6 @@
 import {appendDifferential} from './differential22.js';
 import {kneeExamples,kneeFrameReport} from './knee-examples421.js';
-import {kneeForm,openForms,showPair} from './report-forms18.js';
+import {bindViewer221,kneeForm,openForms,showPair} from './report-forms18.js';
 import {diagnostic} from './diagnostic-pairs.js';
 import {rememberCase,favoriteButton} from './personal252.js';
 import {attachmentCard} from './knee-attachments.js';
@@ -117,6 +117,9 @@ export function installReader(library){
     index.set(c.id,i);
     try{sessionStorage.setItem(frameKey,String(i))}catch{}
     const f=c.frames[i];
+    const linked=kneeFrameReport(c.id,f);
+    if(linked)bindViewer221(title,linked.id,{...linked,notice:'По выбранному кадру.'});
+    else{delete title.dataset.viewer221;delete title.viewerReport221}
     label.textContent=(i+1)+'/'+length+' · '+(f.label||'МРТ');
     note.textContent=[f.note,f.context].filter(Boolean).join(' ');
     credit.textContent=(f.source||'').replace(/<[^>]*>/g,'');

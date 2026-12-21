@@ -1,3 +1,5 @@
+import {bindViewer221} from './report-forms18.js';
+import {kneeFrameReport} from './knee-examples421.js';
 import {galleryControls} from './viewer-state22.js';
 import {galleryImage} from './gallery-images421.js';
 const normals={
@@ -50,6 +52,14 @@ export function mountGallery(num,zone,cases,sources,target){
  const exampleHost=get('reportCards');
  let active=cases.find(c=>c.id===target)||cases[0];
  let examples;
+ function bindFrame(c,f){
+  const host=cards.get(c.id);
+  if(!host||!f)return;
+  for(const other of cards.values())if(other!==host){delete other.dataset.viewer221;delete other.viewerReport221}
+  const key=zone+'-'+c.id;
+  const row=kneeFrameReport(key,f);
+  bindViewer221(host,row?.id||key,row?{...row,notice:'По выбранному кадру.'}:null,!!normals[key]);
+ }
  async function renderExample(){
   const [{kneeExamples},{displayExamples}]=await Promise.all([import('./knee-examples421.js'),import('./report-forms18.js')]);
   examples??=cases.map(c=>{
@@ -95,7 +105,7 @@ export function mountGallery(num,zone,cases,sources,target){
   const link=make('button','Описание и заключение · условный пример','reportLink');
   link.type='button';
   link.onclick=async()=>{
-   active=c;
+   active=c;bindFrame(c,c.frames[0]);
    await renderExample();
    if(active!==c||document.querySelector('dialog[open]'))return;
    const {openForms}=await import('./report-forms18.js');
@@ -118,6 +128,8 @@ export function mountGallery(num,zone,cases,sources,target){
    }
   }
   for(const b of groups)b.setAttribute('aria-pressed',String(b.dataset.group===state.group));
+  const current=Array.from(cards.values()).find(n=>n.dataset.viewer221);
+  if(current?.hidden){delete current.dataset.viewer221;delete current.viewerReport221}
   get('count').textContent=visible.length+' разборов · '+frames.length+' МР-кадров';
   get('empty').hidden=frames.length>0;
  }
@@ -129,7 +141,7 @@ export function mountGallery(num,zone,cases,sources,target){
   get('query').value='';get('sequence').value='all';filter();
  };
  function paint(paging=false){
-  const {c,f}=frames[index];
+  const {c,f}=frames[index];bindFrame(c,f);
   get('zoomTitle').textContent=c.title+' · '+f.label;
   const frame=get('zoomPanel'),crop=panel(f,true);
   frame.replaceChildren(crop);
@@ -159,6 +171,7 @@ export function mountGallery(num,zone,cases,sources,target){
   p.append(a,document.createTextNode(' · '),license);get('sourceList').append(p);
  }
  filter();
+ if(target)bindFrame(active,active.frames[0]);
  if(target)cards.get(target)?.scrollIntoView({block:'start'});
  // Old report bookmarks still point to the associated case.
  function route(){

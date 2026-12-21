@@ -1,3 +1,4 @@
+import {worked423} from './case-pairs423.js';
 import {appendCasePair,bindViewer221} from './report-forms18.js';
 import {diagnostic} from './diagnostic-pairs.js';
 import {review as foldCase, following} from './clinical-review.js';
@@ -115,7 +116,7 @@ const short=s=>String(s||'').split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z])/)[0];
 function present(t,resolve,image){
  const {pick,summary,bar,brief,panel,links}=ui;
  const [description,end]=(t.report||'').split(/\s*(?:Заключение|Вывод)\s*[:.]\s*/i);
- if(!t.tfcc)bindViewer221(bar,t.id,{title:t.title,description,conclusion:t.end||end},anatomy||t.referenceOnly||t.id==='normal');
+ if(!t.tfcc)bindViewer221(bar,t.id,worked423('wrist',t.id,{title:t.title,description,conclusion:t.end||end}),anatomy||t.referenceOnly||t.id==='normal');
  const list=pairs[kind].split('|').map(x=>x.split(' ')).find(x=>x.includes(t.id));
  const peer=list&&resolve(list[(list.indexOf(t.id)+1)%list.length]);
  const axis=t.axis||axes[kind]||(peer?'Сопоставьте с темой «'+peer.title+'».':'Проверьте анатомические ориентиры.');
@@ -183,7 +184,8 @@ function present(t,resolve,image){
    if(desc)panel.append(el('small',context));
    if(t.referenceOnly)panel.append(el('small','В подборке только норма. Пример относится к теме, а не к этому снимку.'));
    const [description,end]=(t.report||'').split(/\s*(?:Заключение|Вывод)\s*[:.]\s*/i);
-   if(!appendCasePair(panel,t.title,description,t.end||end,t.id))panel.append(el('b',t.title),el('p',t.sign));
+   const worked=worked423('wrist',t.id,{description,conclusion:t.end||end});
+   if(!appendCasePair(panel,t.title,worked.description,worked.conclusion,t.id))panel.append(el('b',t.title),el('p',t.sign));
    if(!desc&&t.limit)panel.append(el('p',t.limit));
    }
   }
@@ -259,7 +261,7 @@ export function clinicalCase(item,cases,comparisons,hints,chooser,photos,jumps,f
     comparisonId:item.id==='fovea'?'fovea':undefined,notice:'По выбранной иллюстрации.'}:
     {title:t.title,description,conclusion:t.end||end,notice:'Учебный пример по теме. Он может отличаться от показанного кадра.'};
    const bar=ui.bar;
-   bindViewer221(bar,pair?photo:item.id,sample,frame?.normal||['normal','recess','bursa'].includes(photo));
+   bindViewer221(bar,pair?photo:item.id,pair?sample:worked423('wrist',item.id,sample),frame?.normal||['normal','recess','bursa'].includes(photo));
    bar.viewerReport221.empty=photos.classList.contains('tfcc-gallery')&&!photo;
    if(!ui.panel.hidden)bar.firstChild.click();
    if(!frame)return;

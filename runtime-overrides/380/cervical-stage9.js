@@ -89,13 +89,20 @@ function mount(){
   select.replaceChildren(...list.map(c=>opt(c.id,(caseLabels[c.id]||c.why)+' · '+c.stage)));if(list.some(c=>c.id===preferred))select.value=preferred;
   $('u281count').textContent='Примеров: '+list.length+' из '+cases.length+' · кадров: '+list.reduce((n,c)=>n+c.panels.length,0);renderCase(start);
  }
- query.oninput=filter.onchange=()=>update();select.onchange=()=>renderCase();$('u281reset').onclick=()=>{query.value=filter.value='';update();};
+ query.oninput=filter.onchange=()=>update();select.onchange=()=>{renderCase();remember423(false)};$('u281reset').onclick=()=>{query.value=filter.value='';update();};
  update(q.get('ucase281'),q.get('frame')||0);
  for(const c of differential)diff.append(opt(c.id,c.title));
  diff.value=differential.some(c=>c.id===q.get('ccdiff'))?q.get('ccdiff'):'normal';
  function renderDiff(start=0){const c=differential.find(c=>c.id===diff.value),refs=el('div',null,'ec8-controls');diffRoot.replaceChildren(el('h3',c.title));if(c.panels.length){diffRoot.append(frameViewer(c.panels,{start,zoom,original:c.original,onFrame:i=>refs.replaceChildren(...normalLinks(c.id,i,'diff'))}));if(c.id==='nabothian')diffRoot.append(el('p','Shroff и Bhargava 2021 · рис. 1 · CC BY-NC-ND 4.0 · без изменения композиции. A — КТ, B–E — МРТ.','ec-note'));}else{diffRoot.append(el('p','Отдельный подтверждённый локальный МР-пример отсутствует; ниже схема и критерии.','ec-note'));refs.replaceChildren(...normalLinks(c.id,0,'diff'));}
   femalePanel('cc',c,diffRoot.children[1]);diffRoot.append(scheme(c.scheme),el('h4','На что смотреть'),el('p',c.finding),el('h4','Ловушки'),el('p',c.trap),refs);if(c.credit)diffRoot.append(el('p',c.credit,'ec-note'),link('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'));if(c.source)diffRoot.append(link('Источник и клинические примеры',c.source));if(c.link)diffRoot.append(link('Связанный модуль',c.link));diffRoot.append(editableReport(c.report));}
- diff.onchange=()=>renderDiff();renderDiff(q.get('diffFrame')||0);
+ function remember423(isDiff){
+  const u=new URL(location.href);
+  u.searchParams.delete(isDiff?'ucase281':'ccdiff');
+  u.searchParams.delete('frame');u.searchParams.delete('diffFrame');
+  u.searchParams.set(isDiff?'ccdiff':'ucase281',isDiff?diff.value:select.value);
+  u.hash=isDiff?'cc9-diff':'real281';history.replaceState(history.state,'',u);
+ }
+ diff.onchange=()=>{renderDiff();remember423(true)};renderDiff(q.get('diffFrame')||0);
  const measurements=['ap','tr','cc','os','stroma'].map(id=>$('cc9-'+id)),uncertain=$('cc9-uncertain'),notes=$('cc9-notes'),draft=$('cc9-draft'),controls=[];
  for(const name of fields){const label=el('label',name),s=el('select');for(const v of ['Не оценено','Не выявлено','Подозрительно','Неопределённо','Вне зоны сканирования'])s.append(opt(v,v));label.append(s);$('cc9-fields').append(label);controls.push([name,s]);s.onchange=assessment;}
  function assessment(){const b=uncertain.checked?null:sizeBand(measurements.slice(0,3).map(x=>x.value));$('cc9-size').textContent=uncertain.checked?'Размер неопределён':b?'Максимум '+b.max+' мм. Только размерные диапазоны: '+b.ib+' при ограничении шейкой и морфологически подтверждённой IB; '+b.iia+' при подтверждённом местном критерии IIA.':'Введите три положительных размера.';draft.value='Первичное МР-стадирование шейки (не окончательная FIGO).\nРазмеры: '+(b?measurements.slice(0,3).map(x=>x.value).join(' × ')+' мм':'не оценены / неопределённы')+'.\nДо внутреннего зева: '+(measurements[3].value!==''&&measurements[3].valueAsNumber>=0?measurements[3].value+' мм':'не оценено')+'.\nМинимальная остаточная строма: '+(measurements[4].value!==''&&measurements[4].valueAsNumber>=0?measurements[4].value+' мм':'не оценено')+'.\n'+controls.map(([t,s])=>t+': '+s.value).join('.\n')+'.\n'+notes.value+'\nЗаключение: местная распространённость и подозрительные узлы отдельно. IA и подтверждение слизистой — морфология; IIICr — визуализация, IIICp — патология.';}

@@ -1,3 +1,4 @@
+import {worked423} from './case-pairs423.js';
 import {appendCasePair,bindViewer221} from './report-forms18.js';
 import {cases as atlasCases,leadingFrame as leadFrame} from './male-pelvis-navigator-data.js';
 import {diagnostic,material} from './diagnostic-pairs.js';
@@ -143,9 +144,14 @@ export function pelvicCase(host,c,kind,config={}){
  const reference=target&&atlasCases.find(x=>x.id===target);
  const ref=kind==='sinus'?peer?.frames?.[0]:reference&&material(atlasCases,target,leadFrame);
  diagnostic(host,{caseId:c.id,sign,peerSign:reference?.finding||reference?.sign,title:reference?.title||peer?.title,frame:ref,axis:diff,limit:caution});
- const [description,end]=reportParts(config.report||c.report);
+ const parts=reportParts(config.report||c.report);
+ const scope=location.pathname.endsWith('perianal-cases.html')?'fistula':
+  location.pathname.endsWith('prostate-comparisons.html')?'primary':kind;
+ const sample=worked423(scope,c.id,{description:parts[0],conclusion:parts[1]});
+ const {description,conclusion:end}=sample;
+ const notice=scope==='fistula'?'По материалам выбранной публикации.':config.notice;
  const root=el('div'),head=el('div'),bar=el('div'),body=el('div'),title=el('span',config.label||context);
- bindViewer221(root,c.id,{title:c.title,description,conclusion:end,notice:config.notice});
+ bindViewer221(root,c.id,{title:c.title,description,conclusion:end,notice});
  root.className='pcStrip';root.dataset.case=c.id;root.dataset.kind=kind;
  head.className='pcHead';bar.className='pcBar';body.className='pcBody';
  title.append(el('strong',c.title));head.append(title);root.append(head,bar,body);
@@ -198,11 +204,11 @@ export function pelvicCase(host,c,kind,config={}){
    body.append(nav);
   }else{
    const desc=i===2;
-   if(!appendCasePair(body,c.title,description,end&&end.length<6?c.title+' · '+end:end,c.id,config.notice))
+   if(!appendCasePair(body,c.title,description,end&&end.length<6?c.title+' · '+end:end,c.id,notice))
     body.append(el('strong',c.title),el('p',sign));
    if(!desc)body.append(el('p',trap));
    if(c.panels?.some(f=>f.method==='КТ'))body.append(el('small','В подборке есть КТ. Уточните метод выбранной панели.'));
-   if(kind==='fistula')body.append(el('small','Часы и классификации относятся к условному примеру.'));
+   if(kind==='fistula'&&scope!=='fistula')body.append(el('small','Часы и классификации относятся к условному примеру.'));
 
   }
   if(i)body.append(button('К ориентирам и снимкам',()=>{show(0);jump()}))

@@ -173,6 +173,8 @@ export function makeCaseTools(page,entry,{scheme,comparison,timeline,reference,r
  const report=e('details');report.append(e('summary','Описание и заключение по кадрам'));
  const explicit=isWhiteMatterPage(page)?whiteMatterReports[entry.id]:isVascularPage(page)?vascularReport(page,entry):isInfectionPage(page)?infectionReport(entry):isStage7Page(page)?stage7Report(page,entry):isStage8Page(page)?stage8Report(page,entry):reportExamples[entry.id];
  if(explicit){
+   study.dataset.viewer221=entry.id;
+   study.viewerReport221={id:entry.id,sample:{title:entry.title,description:explicit[0],conclusion:explicit[1],notice:"Учебный пример по выбранной серии."}};
    report.append(e('h4','Описание'),e('p',explicit[0]),e('h4','Заключение (учебный пример)'),e('p',explicit[1]));
  }else{
    const notes=[...new Set([entry.note,...entry.panels.map(p=>p.note)].filter(Boolean))];
