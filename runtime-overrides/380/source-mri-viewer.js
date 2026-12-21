@@ -32,7 +32,8 @@ function initialIndex(series){
 }
 function highlightStructure(viewer,structure){
  const frame=viewer.series.frames[viewer.index];
- if(moduleName==='hip-mri'&&[147101,147102,147103,2415,2416,2417].includes(structure)){
+ if(viewer.ann.data.hipBursae?.focus(viewer.ann,structure))return;
+ if(moduleName==='hip-mri'&&[147101,147102,147103].includes(structure)){
   const r=viewer.ann.slice(frame)?.regions?.find(r=>r.structure===structure);
   if(r){
    viewer.ann.active().add(r.filter);viewer.ann.hiddenStructures.delete(structure);
@@ -51,7 +52,7 @@ function highlightStructure(viewer,structure){
     return {...slice,points:slice.points.filter(p=>p.structure===structure),regions:(slice.regions||[]).filter(p=>p.structure===structure),masks:[]}};
    ann.hipSolo=true;ann.hipFocusButton=button;
    button.onclick=()=>{ann.hipSolo=!ann.hipSolo;button.textContent=ann.hipSolo?'Все метки':'Только нерв';ann.render()};
-   document.querySelector('a[href="#hip-bursae"]')?.after(button);
+   viewer.ann.bursaSwitch?.after(button);
    if(!button.isConnected)document.querySelector('main').prepend(button);
    ann.setMode('labels',true);
   }
@@ -174,6 +175,7 @@ let elbowModule;
 function build(restore,opening=false){
  const ss=data.series.filter(s=>s.group===group),count=$('#compare').checked?2:1;for(const p of panels){p.ann.frameLoader.version++;p.sizeObserver?.disconnect();p.setFullscreen(false)}panels=[];$('#viewers').replaceChildren();$('#viewers').classList.toggle('compare',count===2);
  for(let i=0;i<count;i++){const series=ss.find(s=>s.id===restore?.ids?.[i])||(i===0&&ss.find(s=>s.id===document.body.dataset.defaultSeries))||((femalePelvis||wrist)&&i===1&&ss.find(s=>pairedSequence(panels[0].series,s)))||((pelvicAtlas||wrist)&&i===1&&ss.find(s=>s!==panels[0].series))||ss[i]||ss[0];const p=new Viewer(series,restore?.indices?.[i]??initialIndex(series));panels.push(p);if(pelvicAtlas&&!Object.hasOwn(pelvisPositions,series.id))pelvisPositions[series.id]=p.index;$('#viewers').append(p.el);p.ann=new AnnotationLayer(p,annotationData);p.reset();
+ if(group==='multiplanar')annotationData.hipBursae?.attach(p,i===0&&opening&&location.hash==='#hip-bursae');
  if(elbowModule&&group==='multiplanar'){
   try{elbowModule.attachElbow(p,ss,new URLSearchParams(location.search),i===0&&opening)}catch(error){console.error('Elbow landmarks',error)}
  }

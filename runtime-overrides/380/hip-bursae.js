@@ -1,6 +1,11 @@
+import {bursaPaths} from './hip-bursa-paths.js';
+import {hipMenu} from './hip-bursa-menu.js';
 // Reuse the original atlas coordinates for potential spaces around the hip.
 const bursaFilter = 1167;
 const trochantericFilter = 14703;
+// Preserve the original three trochanteric colours across sequences and planes.
+const palette=['#D2A6FF','#72A9FF','#FF8FB6','#79D6EB','#B0A3FF','#FFC47C',
+ '#8CE1AC','#FFD87C','#76DBCA','#65E0D3','#FFB17C','#EDA6EF'];
 
 const bursae = {
   2414: {
@@ -62,10 +67,27 @@ export function addHipBursae(data) {
   const group = data.filters[code].find(group=>group.id===bursaFilter);
   Object.assign(group,{name:'Сумки ТБС', default:true, layer:null});
 
+  const menu=[
+    [1163,'joint'],[14702,'hipLabrum','Суставная губа'],[1167,'hipBursa'],
+    [14701,'tendon'],[1164,'ligament'],[1165,'muscle'],[1166,'fascia','Фасции и апоневрозы'],
+    [1159,'bone'],[1160,'hipSacrum','Крестец'],[1161,'hipBone'],[1162,'hipFemur'],
+    [15442,'hipSymphysis'],[15443,'hipSpine'],[15441,'hipCanal'],
+    [1175,'nerve'],[1172,'vessel'],[1173,'vein'],[1174,'node'],
+    [1171,'pelvis'],[1169,'hipUrinary'],[1170,'male','Мужские половые органы'],
+    [1168,'digestive'],[1158,'layers']
+  ];
+  for(const [order,[id,key,name]] of menu.entries()){
+    const item=data.filters[code].find(f=>f.id===id);
+    if(item){item.hipGlyph=key;item.hipOrder=order;if(name)item.name=name}
+  }
+  data.filters[code].sort((a,b)=>(a.hipOrder??99)-(b.hipOrder??99));
+
   data.searchAliases ??= {};
   for (const [id, bursa] of Object.entries(bursae)) {
     if (bursa.aliases) data.searchAliases[id] = bursa.aliases;
-    if (bursa.note) data.structureNotes[id] = bursa.note+' ≈ отмечает потенциальное пространство на МРТ нормы.';
+    bursa.color=palette[id-2414];
+    const note=bursa.note||data.structureNotes[id]?.split(' Пунктир')[0]||'';
+    data.structureNotes[id]=(note+' ≈ Ориентир, не контур жидкости.').trim();
   }
 
   const annotations = new Set(data.seriesIndex
@@ -102,7 +124,22 @@ export function addHipBursae(data) {
     for(const f of series.frames){
       const slice=ss[f.annotation]??={points:[],regions:[]};
       slice.regions??=[];
-      for(const p of data.slices[f.annotation]?.points||[]){
+      // Join only to the same annotated image. Supplemental landmarks may exist on PD alone.
+      const base=data.slices[f.annotation]?.points||[];
+      const points=[...base.filter(p=>!slice.suppress?.includes(p.structure)),...(slice.points||[])];
+      for(const p of points){
+        if(p.filter!==bursaFilter||!bursae[p.structure])continue;
+        let ribbon=slice.regions.find(r=>r.structure===p.structure);
+        if(!ribbon){
+          const vertices=bursaPaths[series.id]?.[f.annotation+'/'+p.structure];
+          if(!vertices)continue;
+          ribbon={...p,vertices,closed:false};
+          slice.regions.push(ribbon);
+        }
+        Object.assign(ribbon,{kind:'bursa',approximate:true,color:bursae[p.structure].color,preserveColor:true,
+          width:7,labelAnchor:true,shortName:p.shortName,name:p.name});
+      }
+      for(const p of base){
         if(!nerves.has(p.structure))continue;
         const radius=p.structure===7449?13:9;
         slice.regions.push({...p,name:'Проекция · '+p.name,color:'#FFCD72',preserveColor:true,approximate:true,
@@ -112,6 +149,7 @@ export function addHipBursae(data) {
       }
     }
   }
+  data.hipBursae=hipMenu(data,bursae,bursaFilter);
   try {
     const saved = JSON.parse(localStorage.getItem(data.storageKey));
     const enabled = saved?.groups?.[code];

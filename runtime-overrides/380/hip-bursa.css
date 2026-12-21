@@ -1,0 +1,19 @@
+.hipBursaBar{display:flex;gap:6px;flex:none;padding:2px 6px 5px;background:#102029}
+.hipBursaBar button,.hipBursaPlanes button{flex:1;min-width:0;min-height:36px;border:1px solid #34525f;border-radius:9px;padding:4px;background:#1a303b;color:#d9eef4;font:600 13px system-ui}
+.hipBursaBar button:first-child{color:#ffb1cb}
+.hipBursaBar button[aria-pressed=true],.hipBursaPlanes button:active{background:#28514d;color:#b1ffed;border-color:#50958b}
+.hipDrawer .compactGroup .groupOpen{min-height:48px;line-height:1.28;white-space:normal;overflow-wrap:anywhere}
+.hipDrawer .compactGroup .brainMenuGlyph{width:30px;height:30px;flex:none;margin-right:9px}
+.hipDrawer .drawerBody{scroll-padding-top:8px;overscroll-behavior:contain}
+.hipDrawer .hipBursaHeading{font:600 14px system-ui;color:#80e0d0;margin:16px 0 3px}
+.hipDrawer .hipBursaTip{font:13px/1.35 system-ui;color:#b7cdd5;margin:8px 0}
+.hipDrawer .hipBursaItem{border-bottom:1px solid #30454f;padding-bottom:8px}
+.hipDrawer .hipBursaItem label{display:flex;align-items:center;gap:10px;font:14px/1.25 system-ui;min-height:44px;padding:4px 0}
+.hipBursaItem input{flex:none;width:18px;height:18px;accent-color:#69ddc7}
+.hipBursaPlanes{display:flex;gap:6px;padding:0 1px}
+.hipBursaPlanes button{min-height:40px}
+@media(max-height:500px){.hipBursaBar button{min-height:30px;font-size:12px}.hipBursaBar{padding:1px 5px 2px}}
+.hipBursaSwatch{width:5px;height:20px;border-radius:4px;flex:none}
+body[data-module=hip-mri] .labelModes button{white-space:nowrap;min-width:0;padding-inline:3px}
+body[data-module=hip-mri] .pointPopup{max-height:28%}
+.hipDrawer .hipLabrumJump{background:#1d443f;color:#adf8e9;min-height:44px;width:100%;border-radius:9px}

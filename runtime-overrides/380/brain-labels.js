@@ -160,7 +160,7 @@ export class AnnotationLayer{
  }
  setupModes(){
   this.modeBar=document.createElement('div');this.modeBar.className='labelModes';this.modeBar.setAttribute('role','group');this.modeBar.setAttribute('aria-label','Режим меток');
-  for(const [mode,title,fields]of ((this.data.shoulderStage2||this.data.pelvicProfileModes||this.data.wristProfileModes||this.data.footModes||this.data.kneeNerveModes)?[['labels','Подписи'],['points','Точки + поля',true],['pointsPlain',this.data.wristProfileModes?'Только точки':'Точки без полей',false],['off','Без меток']]:[['labels','Подписи'],['points','Только точки'],['off','Без меток']])){const b=document.createElement('button');b.textContent=title;b.dataset.mode=mode;b.onclick=()=>this.setMode(mode==='pointsPlain'?'points':mode,fields);this.modeBar.append(b)}
+  for(const [mode,title,fields]of ((this.data.shoulderStage2||this.data.pelvicProfileModes||this.data.wristProfileModes||this.data.footModes||this.data.kneeNerveModes||this.data.hipBursae&&this.v.series.group==='multiplanar')?[['labels','Подписи'],['points','Точки + поля',true],['pointsPlain',this.data.wristProfileModes?'Только точки':'Точки без полей',false],['off','Без меток']]:[['labels','Подписи'],['points','Только точки'],['off','Без меток']])){const b=document.createElement('button');b.textContent=title;b.dataset.mode=mode;b.onclick=()=>this.setMode(mode==='pointsPlain'?'points':mode,fields);this.modeBar.append(b)}
   this.v.el.querySelector('.panelHead').after(this.modeBar);
   this.data.biceps?.setup(this);
   if(this.data.segmentControls){const b=document.createElement('button');b.className='segmentToggle';b.textContent='Сегменты печени';b.onclick=()=>{const enabled=this.masks&&this.active().has(4);this.masks=!enabled;this.active().add(4);if(!enabled)this.on=true;this.syncSwitches();this.render()};this.v.el.querySelector('.controls').append(b);this.segmentToggle=b;}
@@ -181,7 +181,7 @@ export class AnnotationLayer{
   }
  }
  setMode(mode,showMasks){this.lhbt?.stop();this.fieldSelection=null;this.on=mode!=='off';this.names=mode==='labels';this.markers=mode!=='off';if(this.data.masksInPoints&&this.on)this.masks=showMasks??true;this.selected=null;this.syncSwitches();this.render()}
- updateModeButtons(){if(this.segmentToggle)this.segmentToggle.setAttribute('aria-pressed',String(this.on&&this.masks&&this.active().has(4)));const mode=!this.on?'off':this.names?'labels':(this.data.shoulderStage2||this.data.pelvicProfileModes||this.data.wristProfileModes||this.data.footModes||this.data.kneeNerveModes)&&!this.masks?'pointsPlain':'points';for(const b of this.modeBar?.children||[])b.setAttribute('aria-pressed',String(b.dataset.mode===mode));this.v.el.dataset.labelMode=mode}
+ updateModeButtons(){if(this.segmentToggle)this.segmentToggle.setAttribute('aria-pressed',String(this.on&&this.masks&&this.active().has(4)));const mode=!this.on?'off':this.names?'labels':(this.data.shoulderStage2||this.data.pelvicProfileModes||this.data.wristProfileModes||this.data.footModes||this.data.kneeNerveModes||this.data.hipBursae&&this.v.series.group==='multiplanar')&&!this.masks?'pointsPlain':'points';for(const b of this.modeBar?.children||[])b.setAttribute('aria-pressed',String(b.dataset.mode===mode));this.v.el.dataset.labelMode=mode}
  slice(frame,series=this.v.series){const a=annotationSlice(this.data,series,frame);return this.data.biceps?.slice(a,series,frame)??a}
  filters(){return this.data.filters[this.v.series.module]||[]}
  active(){const mod=this.v.series.module;if(!this.enabled.has(mod)){const fs=this.filters();this.enabled.set(mod,new Set(fs.filter(f=>(this.data.useSourceDefaults||mod==='cerveau'||mod.startsWith('vascular'))?f.default:(!f.parent && (f.id===1001 || f.id!==4490 && /Желудочки|Доли/.test(f.name)))).map(f=>f.id)));if(mod==='brain3dmri')for(const id of this.data.atlasDefaultFilters??[])this.enabled.get(mod).add(id)}return this.enabled.get(mod)}
@@ -413,6 +413,7 @@ export class AnnotationLayer{
   const category=overview?(majorBrainCategory(parent)??brainAnatomyGroups.find(group=>group.id===parent)):null;
   const majorPath=overview&&majorBrainPath(this.filterPath);
   if(parent){const back=document.createElement('button');back.className='groupBack';back.textContent='‹ '+(category?.name||(majorPath?majorBrainLabel(parent,fs.find(f=>f.id===parent)?.name):fs.find(f=>f.id===parent)?.name)||'Анатомия');back.onclick=()=>{this.filterPath.pop();this.filtersUI()};box.append(back)}
+  if(this.data.hipBursae?.render(this,box,parent))return;
   if(overview && !parent){
    const anatomy=document.createElement('button');
    anatomy.className='groupOpen brainMainFields';
@@ -755,6 +756,8 @@ export class AnnotationLayer{
    }else if(overview && isSkullSpaceGroup(f.id)){const swatch=document.createElement('span');swatch.style.cssText='width:.8rem;height:.8rem;border-radius:50%;flex:0 0 .8rem;margin-inline-end:.5rem;background:'+f.color;open.append(swatch);
    }else if(overview && isHeadMuscleFilter(f.id)){const swatch=document.createElement('span');swatch.style.cssText='width:.8rem;height:.8rem;border-radius:50%;flex:0 0 .8rem;margin-inline-end:.5rem;background:#CF9BFF';open.append(swatch);
    }else if(overview && isNerveFilter(f.id)){const swatch=document.createElement('span');swatch.style.cssText='width:.8rem;height:.8rem;border-radius:50%;flex:0 0 .8rem;margin-inline-end:.5rem;background:#FFE34B';open.append(swatch);
+   }else if(f.hipGlyph){
+    open.append(anatomyGlyph19(f.hipGlyph,f.name));
    }else if(!overview&&['foot-mri','wrist-mri','hand-mri','shoulder-mri','knee-mri','male-pelvis-mri','female-pelvis-mri','orbits-anatomy','breast-mri'].includes(document.body.dataset.module)){
     const glyph=anatomyGlyph19(anatomyIconKey(f,this.v.series.module),f.name);
     glyph.style.cssText='display:block;flex:0 0 27px;width:27px;height:27px;margin-inline-end:6px';
@@ -833,7 +836,7 @@ export class AnnotationLayer{
   const found=new Map();for(let i=0;i<this.v.series.frames.length;i++){const a=this.slice(this.v.series.frames[i]);for(const p of [...(a?.points||[]),...(a?.regions||[])])if(normalizeSearch(p.name+' '+(this.data.searchAliases?.[p.structure]||'')).includes(q)&&!found.has(p.structure))found.set(p.structure,{...p,index:i})}for(const p of [...found.values()].slice(0,40)){const b=document.createElement('button');b.textContent=p.name+' · кадр '+(p.index+1);b.onclick=()=>{this.active().add(p.filter);this.hiddenStructures.delete(p.structure);this.selected=p.structure;this.v.move(p.index);this.render();this.filtersUI();this.controls.close()};box.append(b)}if(!box.childElementCount)box.textContent='В этой серии не найдено.'}
  transform(){this.scene.style.transform=this.v.img.style.transform;this.scene.style.filter=this.v.img.style.filter;this.drawOverlay()}
  drawOverlay(){
-  if(!this.overlay)return;const v=this.v,f=this.displayedFrame;if(!f)return;const a=this.slice(f,this.displayedSeries||v.series);this.overlay.dataset.frame=f.src;const w=v.stage.clientWidth||360,h=v.stage.clientHeight||500;
+  if(!this.overlay)return;const v=this.v,f=this.displayedFrame;if(!f)return;let a=this.slice(f,this.displayedSeries||v.series);this.overlay.dataset.frame=f.src;const w=v.stage.clientWidth||360,h=v.stage.clientHeight||500;
   this.overlay.replaceChildren();this.overlay.setAttribute('viewBox',`0 0 ${w} ${h}`);this.overlay.hidden=!this.on;this.overlay.style.display=this.on?'block':'none';this.labelPager.hidden=true;
   if(this.data.biceps?.draw(this,this.displayedSeries||v.series,f,w,h))return;
   drawTraining(this,this.displayedSeries||v.series,f,w,h);if(!this.on){this.popup.hidden=true;this.info.textContent='';return;}
@@ -848,6 +851,12 @@ export class AnnotationLayer{
   if(this.data.orbitalFields)drawOrbitalFields(this,f,v,w,h);
   if(this.data.headMuscleFields)drawHeadMuscleFields(this,f,v,w,h);
   if(this.data.cranialNerveFields)drawCranialNerveFields(this,f,v,w,h);
+  if(this.data.hipBursae&&a){
+   const keep=p=>!this.bursaeOnly||p.filter===this.data.hipBursae.filter;
+   const regions=(a.regions||[]).filter(keep);
+   const covered=new Set(this.masks?regions.filter(r=>r.kind==='bursa').map(r=>r.structure):[]);
+   a={...a,regions,points:a.points.filter(p=>keep(p)&&!covered.has(p.structure))};
+  }
   const pts=(a?.points||[]).filter(p=>{if(p.nerveTrajectory&&this.names)return false;if(p.structure===6340&&active.has(4917)&&p.filter!==4917)return false;if([6811,6813].includes(p.structure)&&active.has(4901)&&p.filter!==4901)return false;if(p.structure===6342&&active.has(4918)&&p.filter!==4918)return false;if((!active.has(p.filter) && !(active.has(1012)&&this.data.whiteMatterIds&&p.filter>=6886&&p.filter<=6899) && !(p.filter===1004 && this.data.arterialFields && active.has(p.structure))) || this.hiddenStructures.has(p.structure))return false;if(compare&&p.filter>=4600&&p.filter<4800&&!this.active().has(p.filter))return false;if(!boneDetailVisible(p,f,active)||!orbitMarkerVisible(p,f,active,a?.points??[],this.hiddenStructures)||!sinonasalPointVisible(p,active,f)||!sellarPointVisible(p,active,f)||!softTissueDetailVisible(p.filter,p.x,p.y,f,active))return false;if(skullSpaceGroupFor(p.filter)&&!skullDetailVisible(p.filter,active,f,p.x,p.y))return false;if(compare&&p.structure!==this.selected&&!fieldPointVisible(p,f,fieldFilters,active))return false;if(p.filter===1011 && (p.atlasLabel?!this.masks:atlasLabels.has(p.structure)))return false;const key=p.structure+'|'+p.x+'|'+p.y;if(seen.has(key))return false;seen.add(key);return true}).map(p=>paintPoint(p.filter===1004 && this.data.arterialFields
    ? {...p,name:arterialPointName(p,f)} : p,this.filters())),visible=distinctReviewPoints(visiblePoints(pts,f,v,w,h),this.selected);
   visible.push(...drawRegions(this.overlay,(a?.regions||[]).filter(r=>(r.lineMarker?this.markers:(this.names||this.data.masksInPoints)&&this.masks)&&this.active().has(r.filter)&&!this.hiddenStructures.has(r.structure)),f,v,w,h,this.selected));

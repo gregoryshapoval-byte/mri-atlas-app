@@ -170,7 +170,7 @@ for(const file of readdirSync(root).filter(n=>n.endsWith('-labels.json')&&!n.inc
 assert.equal(stats.excluded,14);
 assert.ok(stats.atlases>=21);
 console.log(stats);
-assert.equal(stats.regions,1276);
+assert.equal(stats.regions,1276+308); // 36 original hip bursa paths + 308 additional per-image ribbons
 
 // Exercise the real event handlers with a recording 2D context. No browser
 // layout or Android pixel rendering is implied by these assertions.
