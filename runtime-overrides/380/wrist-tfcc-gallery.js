@@ -42,6 +42,7 @@ export function mountTfccGallery(host,articles,photoIds,caseId,scope,legacy=fals
  function render(){
    const enabled=allowed();let index=enabled.findIndex(x=>x.id===current);if(index<0)index=0;
    const item=enabled[index];current=item?.id||'';
+   host.dataset.activePhoto221=current;
    for(const x of items)x.card.hidden=x!==item;
    empty.hidden=!!item;previous.disabled=!item||index===0;next.disabled=!item||index===enabled.length-1;
    fullBtn.disabled=!item||!item.focus;fullBtn.textContent=item?.focus?(full?'Прицельно':'Весь кадр'):'Весь кадр';fullBtn.setAttribute('aria-pressed',String(full||!item?.focus));

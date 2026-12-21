@@ -1,3 +1,4 @@
+import {bindViewer221,appendCasePair} from './report-forms18.js';
 import {cases as atlasCases,leadingFrame as leadFrame} from './female-pelvis-navigator-data.js';
 import {diagnostic,material} from './diagnostic-pairs.js';
 import {review as foldCase, following} from './clinical-review.js';
@@ -78,6 +79,7 @@ export function femalePanel(kind,c,anchor,after=anchor,extra={}){
   frame:cyst&&ref?{...ref,zoom:[.39,.72,1.5],label:'Справа киста, слева дисгерминома'}:ref});
  host.querySelectorAll(':scope > .fcStrip,:scope > .fcBelow').forEach(n=>n.remove());
  const root=node('div'),bar=node('nav'),body=node('div'),below=node('div');
+ bindViewer221(root,c.id,{title,description:report,conclusion:extra.conclusion||c.conclusion||end},id===normal[key]);
  root.dataset.fc=id;root.className='fcStrip';below.className='fcBelow';
  const jump=()=>{const tabs=[...document.querySelectorAll('header,.sectionTabs,.tabs')].filter(n=>n.offsetHeight&&['sticky','fixed'].includes(getComputedStyle(n).position));root.style.scrollMarginTop=(8+tabs.reduce((s,n)=>s+n.offsetHeight,0))+'px';root.scrollIntoView({block:'start',behavior:'instant'})};
  root.append(node('strong',title),body,bar);anchor.before(root);after.after(below);
@@ -121,11 +123,16 @@ export function femalePanel(kind,c,anchor,after=anchor,extra={}){
      a.href=url.href;a.textContent='Открыть сравниваемый случай';box.append(a)
     }).catch(()=>{box.textContent='Сравнение недоступно. Откройте норму из галереи.'})
    }else{
-    const example=i===2?report:(extra.conclusion||c.conclusion||end||[title,sign].join('. '));
-    body.append(node('small','Учебный пример · '+(i===2?'описание':'заключение')),node('p',example),node('small','Шаблон для заполнения'));
+    if(id===normal[key])body.append(node('p','Открыта норма. Заключение по патологии не формируется.'));
+    else if(!appendCasePair(body,title,report,extra.conclusion||c.conclusion||end,c.id)){
+     body.append(node('strong',title),node('p',sign));
+    }
+    const more=node('details');
+    more.append(node('summary','Дополнительно · шаблон для заполнения'));
     const area=node('textarea'),status=node('small');area.value=i===2?fields:'МР-признаки […]. Локализация […]. Степень уверенности и ограничения […].';
     area.setAttribute('aria-label','Шаблон для заполнения');status.setAttribute('role','status');
-    body.append(area,button('Копировать шаблон',async()=>{try{await navigator.clipboard.writeText(area.value);status.textContent=' Скопировано'}catch{area.focus();area.select();status.textContent=' Текст выделен для копирования'}}),status)
+    more.append(area,button('Копировать шаблон',async()=>{try{await navigator.clipboard.writeText(area.value);status.textContent=' Скопировано'}catch{area.focus();area.select();status.textContent=' Текст выделен для копирования'}}),status)
+    body.append(more);
    }
   }
  }

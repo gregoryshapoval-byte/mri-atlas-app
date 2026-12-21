@@ -1,0 +1,30 @@
+brain	Высокий DWI + Низкий ИКД	brain-oncology247.html?openDwi21=1	diffusion327
+brain	Кольцевидное усиление + Перифокальный отёк	brain-infections.html?condition306=abscess&case306=abscess-gd&panel306=1&infectionCompare=1#infection-comparisons	abs
+brain	Очаги на FLAIR + Глубокое белое вещество	small-vessel.html?condition306=fazekas&case306=dwmh2&wmCompare=0&guide419=white-matter-comparisons#white-matter-comparisons	wm
+orbits	Зрительный нерв + Усиление оболочек	optic-pathway.html?topic=perineuritis&desk18=diff&guide419=diff#diff	v221-perioptic
+face-neck	Кистозное образование + Боковая поверхность шеи	focus21.html?topic=node	frame22:evidence21/node0.jpg::0
+hip	Шейка бедра + Перелом + После ЛТ	stress-fractures.html?stress269=neck	v221-neck
+female-pelvis	Яичник + Высокий T1 + Низкий T2	orads-mri.html?ovcase=endo&frame=2#real	ov
+breast	Раннее усиление + Вымывание	breast-mri.html?guide419=tab-lexicon#tab-lexicon	mass
+brain	Расширены желудочки + Каллозальный угол	csf-disorders.html?case306=angle	v221-angle
+brain	Объёмное образование мозга + Перифокальный отёк	brain-metastases-module.html	met
+orbits	Зрительный нерв + Усиление нерва	optic-pathway.html?topic=optic-neuritis&frame=2	v221-optic
+orbits	Глазодвигательные мышцы + Утолщение	orbit-muscles.html?topic=ted	ted
+face-neck	Носоглотка + Асимметрия	focus21.html?topic=naso	frame22:evidence21/npc.jpg::0
+shoulder	Дефект гленоида + Дефект головки плечевой кости	shoulder-instability.html?guide419=glenoid-track-example#glenoid-track-example	v221-track
+elbow	Дистальный бицепс + Бугристость лучевой кости	biceps-elbow.html	biceps
+wrist	ТФХК + Линейный сигнал	wrist-clinical.html?guide419=check#check	v221-tfcc
+hip	Крестцовое сплетение + Крестцовые корешки	hip-soft.html#plexus	normal:7428
+male-pelvis	Простата + ПСА + Объём простаты	prostate-cancer.html?guide419=primaryVolume#primaryVolume	v221-psad
+male-pelvis	Простата + Контакт с капсулой	prostate-cancer.html?tab252=report&guide419=primaryStaging#primaryStaging	v221-epe
+male-pelvis	Простата + После ЛТ + Раннее усиление	prostate-recurrence.html?case338=pirr-3&frame=5#real338	v221-rr
+female-pelvis	Шейка матки + Стромальное кольцо	cervical-cancer.html?guide419=cc9-map#cc9-map	cc
+abdomen	Жёлчные протоки + Обрыв протока	biliary-mrcp.html?duct21=single#map21	pancr
+abdomen	Киста почки + Высокий T1	kidneys.html?guide419=roi456#roi456	v221-kid
+breast	NME + Протяжённость	breast-staging.html?guide419=extent#extent	nme
+foot	Ахиллово сухожилие + Дефект волокон	ankle-tendons.html?case274=g10	foot-ach
+bones	Отёк костного мозга + Линия перелома	stress-fractures.html?guide419=tab-signs#tab-signs	sacrum
+lower-limb	Малоберцовый нерв + Головка малоберцовой кости	knee-mri.html?series=652-contraste_dp&frame=26&structure=7450	normal:7450
+pelvis	Прямая кишка + Мезоректальные лимфоузлы	rectal-cancer.html?guide419=nodeTool#nodeTool	v221-nodes
+pelvis	Прямая кишка + Экстрамуральная инвазия	rectal-cancer.html?tab252=staging&guide419=localStage#localStage	rectfull
+female-pelvis	Яичник + Высокий T1	orads-mri.html?guide419=score#score	ov

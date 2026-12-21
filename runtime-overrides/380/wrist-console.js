@@ -1,4 +1,4 @@
-import {appendCasePair} from './report-forms18.js';
+import {appendCasePair,bindViewer221} from './report-forms18.js';
 import {diagnostic} from './diagnostic-pairs.js';
 import {review as foldCase, following} from './clinical-review.js';
 import {entries} from './wrist-navigator-index.js';
@@ -114,6 +114,8 @@ function install(anchor,picker){
 const short=s=>String(s||'').split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z])/)[0];
 function present(t,resolve,image){
  const {pick,summary,bar,brief,panel,links}=ui;
+ const [description,end]=(t.report||'').split(/\s*(?:Заключение|Вывод)\s*[:.]\s*/i);
+ if(!t.tfcc)bindViewer221(bar,t.id,{title:t.title,description,conclusion:t.end||end},anatomy||t.referenceOnly||t.id==='normal');
  const list=pairs[kind].split('|').map(x=>x.split(' ')).find(x=>x.includes(t.id));
  const peer=list&&resolve(list[(list.indexOf(t.id)+1)%list.length]);
  const axis=t.axis||axes[kind]||(peer?'Сопоставьте с темой «'+peer.title+'».':'Проверьте анатомические ориентиры.');
@@ -166,6 +168,14 @@ function present(t,resolve,image){
    const a=el('a','Срез с ориентирами');a.href=$('#atlas').href;panel.append(a)
   }else{
    const desc=i===2;
+   if(t.tfcc&&bar.viewerReport221?.empty){
+    panel.append(el('small','Для выбранного метода нет доступного снимка.'));
+   }else if(t.tfcc&&bar.viewerReport221?.normal){
+    panel.append(el('p','Открыт анатомический ориентир. Заключение по патологии не формируется.'));
+   }else if(t.tfcc&&bar.viewerReport221?.sample?.byPhoto){
+    const sample=bar.viewerReport221.sample;
+    appendCasePair(panel,sample.title,sample.description,sample.conclusion,bar.viewerReport221.id);
+   }else{
    if(t.tfcc){
     const current=$('#wrist-case-photos article:not([hidden]) h3');
     panel.append(el('small',current?'На выбранном кадре · '+current.textContent:'Нет снимка для выбранного метода.'));
@@ -175,6 +185,7 @@ function present(t,resolve,image){
    const [description,end]=(t.report||'').split(/\s*(?:Заключение|Вывод)\s*[:.]\s*/i);
    if(!appendCasePair(panel,t.title,description,t.end||end,t.id))panel.append(el('b',t.title),el('p',t.sign));
    if(!desc&&t.limit)panel.append(el('p',t.limit));
+   }
   }
   panel.append(button('К ориентирам и снимкам',()=>{show(0);jump(brief)}));jump(panel)
  }
@@ -233,11 +244,24 @@ export function clinicalCase(item,cases,comparisons,hints,chooser,photos,jumps,f
  };
  const t=resolve(item.id);
  if(t.tfcc){
-  const key='tfccStage4:'+item.id;
+  const byPhoto={
+   'complete-ulnar':['Полный отрыв локтевого комплекса','У локтевой кости нарушена непрерывность глубоких и поверхностных волокон ТФХК.','Полный отрыв локтевого комплекса ТФХК с вовлечением фовеального прикрепления.'],
+   styloid:['Шиловидное прикрепление','Часть поверхностных волокон ТФХК прерывается у шиловидного отростка локтевой кости.','Частичный отрыв поверхностного локтевого прикрепления ТФХК.'],
+   fovea:['Фовеальное прикрепление','Нарушена непрерывность глубоких волокон ТФХК у ямки головки локтевой кости.',conclusions.fovea],
+   central:['Центральная перфорация','В центральной части диска ТФХК прослеживается сквозной дефект.',conclusions.central]
+  };
   const update=()=>{
-   let chosen;
-   try{chosen=JSON.parse(sessionStorage.getItem(key)||'null')}catch{}
-   const frame=entries.find(x=>x.page===page&&x.topic===item.id)?.frames.find(f=>f.photoId===chosen?.id);
+   const photo=photos.dataset.activePhoto221;
+   const frame=entries.find(x=>x.page===page&&x.topic===item.id)?.frames.find(f=>f.photoId===photo);
+   const pair=Object.hasOwn(byPhoto,photo)?byPhoto[photo]:null;
+   const [description,end]=(t.report||'').split(/\s*(?:Заключение|Вывод)\s*[:.]\s*/i);
+   const sample=pair?{title:pair[0],description:pair[1],conclusion:pair[2],byPhoto:true,
+    comparisonId:item.id==='fovea'?'fovea':undefined,notice:'По выбранной иллюстрации.'}:
+    {title:t.title,description,conclusion:t.end||end,notice:'Учебный пример по теме. Он может отличаться от показанного кадра.'};
+   const bar=ui.bar;
+   bindViewer221(bar,pair?photo:item.id,sample,frame?.normal||['normal','recess','bursa'].includes(photo));
+   bar.viewerReport221.empty=photos.classList.contains('tfcc-gallery')&&!photo;
+   if(!ui.panel.hidden)bar.firstChild.click();
    if(!frame)return;
    const note=photos.querySelector('.tfcc-method-note');
    if(note&&frame.photoId==='complete-ulnar')note.append(' · Полный отрыв локтевого комплекса. Фовеа — часть повреждения.');

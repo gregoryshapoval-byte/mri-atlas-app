@@ -63,7 +63,7 @@ for(const [i,r] of rows.entries()){
  select.onchange();
  verify(root,r);
 }
-assert.equal(rows.length,340);
+assert.equal(rows.length,350);
 const knee=new Set([...Object.keys(kneeExamples),...'cruciate-acl-normal cruciate-pcl-normal post-node post-repair post-flap motion-5 post-mosaic post-cyst meniscus-transverse-ligament meniscus-meniscofemoral nerves-5 nerves-6 nerves-8'.split(' ')]);
 assert.equal(knee.size,132);
 for(const id of knee)check(id);
@@ -115,5 +115,5 @@ for(const id of ['','not-a-case','frame22:unknown::0','frame22:brain-images/cor-
  showPair(root,{id,title:'unknown',description:'D',conclusion:'C'});
  assert.equal(blocks(root).length,0);
 }
-assert.equal(seen.size,251);
+assert.equal(seen.size,261);
 console.log({examples:rows.length,knee:knee.size,kneeFrames,hip:Object.keys(hipIllustration22).length,photos,states,comparisons:seen.size,reading:sources.size});

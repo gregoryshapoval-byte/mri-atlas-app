@@ -1,4 +1,4 @@
-import {appendCasePair} from './report-forms18.js';
+import {appendCasePair,bindViewer221} from './report-forms18.js';
 import {cases as atlasCases,leadingFrame as leadFrame} from './male-pelvis-navigator-data.js';
 import {diagnostic,material} from './diagnostic-pairs.js';
 import {review as foldCase, following} from './clinical-review.js';
@@ -145,6 +145,7 @@ export function pelvicCase(host,c,kind,config={}){
  diagnostic(host,{caseId:c.id,sign,peerSign:reference?.finding||reference?.sign,title:reference?.title||peer?.title,frame:ref,axis:diff,limit:caution});
  const [description,end]=reportParts(config.report||c.report);
  const root=el('div'),head=el('div'),bar=el('div'),body=el('div'),title=el('span',config.label||context);
+ bindViewer221(root,c.id,{title:c.title,description,conclusion:end});
  root.className='pcStrip';root.dataset.case=c.id;root.dataset.kind=kind;
  head.className='pcHead';bar.className='pcBar';body.className='pcBody';
  title.append(el('strong',c.title));head.append(title);root.append(head,bar,body);

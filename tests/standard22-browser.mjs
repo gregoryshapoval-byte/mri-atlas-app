@@ -7,7 +7,9 @@ export async function scenarios22(context,base){
  assert.equal(cases.length,100);
  const extra=readFileSync(new URL('./standard221-reports.tsv',import.meta.url),'utf8').trim().split('\n').map(line=>line.split('\t'));
  assert.equal(extra.length,43);
- cases.push(...extra);
+ const viewers=readFileSync(new URL('./standard221-viewers.tsv',import.meta.url),'utf8').trim().split('\n').map(line=>line.split('\t'));
+ assert.equal(viewers.length,30);
+ cases.push(...extra,...viewers);
  const failures=[];
  const index=await context.newPage();
  index.setDefaultTimeout(5000);
@@ -29,6 +31,28 @@ export async function scenarios22(context,base){
    page.setDefaultTimeout(5000);
    page.on('pageerror',err=>failures.push(query+' '+err.message));
    await page.goto(hrefs[rank]);
+   if(id==='normal:7428'){
+    await page.locator('#roots button[aria-pressed=true]').waitFor();
+    await page.locator('#scan img').waitFor();
+    assert.equal(await page.locator('#report .casePair421').count(),0);
+    continue;
+   }
+   if(id==='normal:7450'){
+    await page.locator('[data-structure="7450"]').first().waitFor({state:'attached'});
+    assert.equal(await page.locator('dialog.f18[open]').count(),0);
+    continue;
+   }
+   if(id==='diffusion327'){
+    for(const answer of ['low','not-low']){
+     await page.locator('[data-adc-answer="'+answer+'"]').click();
+     const reports=page.locator('[data-diffusion-report]');
+     assert.equal(await reports.count(),19);
+     const first=page.locator('[data-diffusion-report]:visible').first();
+     await first.locator('summary').click();
+     for(const key of ['description','conclusion'])assert(await first.locator('[data-section="'+key+'"]').isVisible());
+    }
+    continue;
+   }
    let pair,key=id;
    if(link.startsWith('focus21.')){
     await page.locator('#report > summary').click();
@@ -68,6 +92,6 @@ export async function scenarios22(context,base){
   }finally{await page?.close()}
  }
  await index.close();
- console.log('MRIAtlas 2.2.1 Chromium, 143 routes, errors:',failures.length);
+ console.log('MRIAtlas 2.2.1 Chromium, 173 routes, errors:',failures.length);
  return failures;
 }

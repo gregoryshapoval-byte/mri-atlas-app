@@ -1434,15 +1434,17 @@ export function appendCasePair(host,title,description,conclusion,key){
  const target=element('div');
  const page=location.pathname.split('/').pop().replace(/\.html$/,'');
  const list=pageExamples(page);
- const usable=text=>typeof text==='string'&&text.trim().length>8&&!/_{2,}|\[|\]|…|\.{3}|выберите|укажите/i.test(text);
- if(usable(description)&&usable(conclusion)){
+ const matched=list.find(f=>f.id===caseKey221(page,key));
+ if(matched&&(!complete221(description)||!complete221(conclusion))){
+  description=matched.description;conclusion=matched.conclusion;
+ }
+ if(complete221(description)&&complete221(conclusion)){
   target.append(element('small','Учебный пример по теме'));
   const box=element('div');
-  showPair(box,{id:key||page,title,description,conclusion});target.append(box);
+  showPair(box,{id:matched?.id||key||page,title,description,conclusion});target.append(box);
  }else if(list.length){
-  target.append(element('b','Другие примеры раздела'));
-  const box=element('div');
-  displayExamples(box,list,key);target.append(box);
+  target.append(element('small','Для выбранного случая нет полной пары описания и заключения.'),
+   button('Другие примеры раздела',e=>openForms(list,e.currentTarget)));
  }else return false;
  host.append(target);
  return true;
@@ -1467,10 +1469,11 @@ export function showPair(host,f){
  host.append(pair);
 }
 export function displayExamples(host,rows,initial,criteria=false){
- const select=element('select'),content=element('div');
+ const select=element('select'),content=element('div'),note=element('small');
  select.setAttribute('aria-label','Выберите клинический пример');
  select.style.cssText='box-sizing:border-box;display:block;width:100%;max-width:100%;min-width:0;min-height:44px;background:#172e3e;color:#a6e8df;border:1px solid #49717e;border-radius:9px;font:15px system-ui;padding:6px';
  function render(f){
+  note.textContent=f.notice||'Учебные примеры по теме. Сторона и размеры условны и могут отличаться от снимка.';
   showPair(content,f);
   if(rows.length>1){
    const line=element('div');
@@ -1514,7 +1517,7 @@ export function displayExamples(host,rows,initial,criteria=false){
   select.onchange=()=>render(rows[select.selectedIndex]);
   host.append(select);
  }
- host.append(element('small',rows.length===1&&first.notice||'Учебные примеры по теме. Сторона и размеры условны и могут отличаться от снимка.'),content);
+ host.append(note,content);
  render(first);
 }
 export function openForms(rows,opener,initial,criteria=false){
@@ -1538,7 +1541,7 @@ const contextual={
 };
 const related221={
  'shoulder-navigator':'supra','knee-navigator':'aclpost','bone-marrow':'sif',
- 'bowel79':'perit','orads-mri':'perit'
+ 'bowel79':'perit','orads-mri':'perit','breast-staging':'nme'
 };
 export function pageExamples(page){
  const list=examples.filter(f=>f.pages.includes(page));
@@ -1595,6 +1598,7 @@ function caseAddress221(page,params,hash){
  return page+'.html'+(search?'?'+search:'')+hash;
 }
 const examples221=new Map([
+ ["optic-pathway.html?desk18=diff&guide419=diff&topic=optic-neuritis#diff","v221-optic"],
  ["spine-guide.html?post21=disc#postop","v221-fragment"],
  ["shoulder-navigator.html?sign=infra","supra"],
  ["shoulder-navigator.html?finding22=atrophy&sign=infra","v221-infra"],
@@ -1638,7 +1642,91 @@ const examples221=new Map([
  ["shoulder-stage8.html?case=plexus","v221-plexus"],
  ["perianal-cases.html?desk18=stage8Followup&guide419=stage8Followup#stage8Followup","v221-fist"],
  ["adrenals.html?guide419=pheo-bleed#pheo-bleed","v221-bleed"],
+ ["optic-pathway.html?desk18=diff&guide419=diff&topic=perineuritis#diff","v221-perioptic"],
+ ["stress-fractures.html?stress269=neck","v221-neck"],
+ ["csf-disorders.html?case306=angle","v221-angle"],
+ ["optic-pathway.html?topic=optic-neuritis","v221-optic"],
+ ["shoulder-instability.html?guide419=glenoid-track-example#glenoid-track-example","v221-track"],
+ ["wrist-clinical.html?guide419=check#check","v221-tfcc"],
+ ["prostate-cancer.html?guide419=primaryVolume#primaryVolume","v221-psad"],
+ ["prostate-cancer.html?guide419=primaryStaging&tab252=report#primaryStaging","v221-epe"],
+ ["prostate-recurrence.html?case338=pirr-3#real338","v221-rr"],
+ ["biliary-mrcp.html?duct21=single#map21","pancr"],
+ ["kidneys.html?guide419=roi456#roi456","v221-kid"],
+ ["breast-staging.html?guide419=extent#extent","nme"],
+ ["rectal-cancer.html?guide419=nodeTool#nodeTool","v221-nodes"],
 ]);
+// The binding lives on the rendered card. Removing the card also removes its
+// context. Do not recover a previous diagnosis from storage or from a filename.
+const caseKeys221={
+ 'stress-fractures':{neck:'v221-neck'},
+ 'wrist-clinical':{central:'central',fovea:'fovea','sl-tear':'sl',kienbock:'v221-kien','ulnocarpal-impaction':'imp'},
+ 'wrist-cartilage-atlas':{slac:'v221-slac',snac:'v221-snac','slac-snac':'v221-snac'},
+ 'ankle-ligaments':{},'shoulder-instability':{},'shoulder-stage9':{},
+ 'shoulder-stage7':{axillary:'caps',oa:'v22-115',osteo:'v221-ac'},
+ 'shoulder-stage8':{distal:'supra',proximal:'v22-113',plexus:'v221-plexus'},
+ 'shoulder-labrum':{'slap-curve':'slap','bankart-conventional':'labrum'},
+ cuff:{full:'cuff',articular:'partial',bursal:'rc'},
+ 'ankle-tendons':{'achilles-partial':'v221-ach',g10:'foot-ach',g16:'foot-per'},
+ 'heel-pain':{g19:'v221-pf','hp-fascia':'foot-fas'},
+ 'talar-olt':{infarct:'v221-tal',r2a:'foot-olt'},
+ 'ankle-impingement':{stieda:'foot-imp'},
+ 'prostate-cancer':{'bcg-gp':'v221-bcg','focal-prostatitis':'v221-prostatitis'},
+ 'prostate-recurrence':{'pirr-3':'v221-rr'},
+ 'rectal-post-treatment':{'rec-02':'v221-recurrence'},
+ 'rectal-cancer':{mrf:'rect',emvi:'rectfull'},
+ 'orads-mri':{endo:'ov'},
+ endometriosis:{'esur-rectum':'endo','nerve-roots':'v221-roots','nerve-sciatic':'sci','nerve-5':'sci'},
+ 'optic-pathway':{'optic-neuritis':'v221-optic',perineuritis:'v221-perioptic'}
+};
+const caseParams221={
+ 'shoulder-stage7':'case','shoulder-stage8':'case','shoulder-labrum':'labrum267',cuff:'cuffCase',
+ 'ankle-tendons':'case274','heel-pain':'case274','talar-olt':'case274','ankle-impingement':'case274',
+ 'prostate-cancer':'case338','prostate-recurrence':'case338','rectal-cancer':'case252',
+ 'rectal-post-treatment':'postCase','orads-mri':'ovcase',endometriosis:'endocase','optic-pathway':'topic'
+};
+export const caseKey221=(page,id)=>Object.hasOwn(caseKeys221,page)&&Object.hasOwn(caseKeys221[page],id)?caseKeys221[page][id]:undefined;
+const complete221=text=>typeof text==='string'&&text.trim().length>8&&!/_{2,}|\[|\]|…|\.{3}|выберите|укажите/i.test(text);
+export function bindViewer221(host,id,sample,normal=false){
+ host.dataset.viewer221=id;
+ host.viewerReport221={id,sample,normal};
+}
+function liveExample221(page,q,hash,rows){
+ if(!Object.hasOwn(caseKeys221,page))return;
+ // A classification or calculator can coexist with a previously opened gallery.
+ const inGallery=['#real','#real338','#cases'].includes(hash);
+ if(!inGallery&&(q.has('guide419')||q.has('acute21')||hash==='#assessment'))return;
+ const param=caseParams221[page];
+ const cards=Array.from(document.querySelectorAll?.('[data-viewer221]')||[])
+  .filter(node=>node.isConnected&&!node.closest('[hidden]')&&node.viewerReport221);
+ const active=cards.length===1?cards[0]:cards.find(node=>node.dataset.viewer221===q.get(param));
+ if(!active)return;
+ const {id,sample,normal}=active.viewerReport221;
+ if(page==='stress-fractures'&&!id)return {unavailable:'Выберите снимок или раскройте разбор нужного случая.'};
+ if(active.viewerReport221.empty)return {unavailable:'Для выбранного метода нет доступного снимка.'};
+ const row=rows.find(r=>r.id===caseKey221(page,id));
+ if(!normal&&complete221(sample?.description)&&complete221(sample?.conclusion)){
+  const key=row?.id||'viewer221-'+page+'-'+id;
+  return {...sample,refs:row?.refs?.length?row.refs:sample.refs,id:key,comparisonId:row?.id||sample.comparisonId||key,
+   notice:sample.notice||'Учебный пример по выбранному случаю. Размеры и сторона могут быть условными.'};
+ }
+ if(!normal&&row)return row;
+ return {unavailable:normal?'Открыта нормальная анатомия. Заключение по патологии не формируется.':
+  'Для выбранного случая нет отдельной пары описания и заключения.'};
+}
+function viewerDialog221(entry,rows,active){
+ if(active.unavailable){
+  const dlg=element('dialog'),body=element('div');
+  dlg.className='f18';dlg.setAttribute('aria-label','Разбор выбранного случая');
+  body.className='fBody';
+  body.append(element('p',active.unavailable),button('Другие примеры раздела',()=>{
+   dlg.close();openForms(rows,entry);
+  }),button('Закрыть',()=>dlg.close()));
+  dlg.append(element('style',css),body);dlg.onclose=()=>dlg.remove();
+  document.body.append(dlg);dlg.showModal();return;
+ }
+ openForms([active,...rows.filter(f=>f.id!==active.id)],entry,active.id);
+}
 export function showPageExample(page,entry,photoId){
  const rows=pageExamples(page),q=new URLSearchParams(location.search);
  const knee=page==='knee-navigator'?kneeForm(location.hash.slice(6)):null;
@@ -1650,10 +1738,20 @@ export function showPageExample(page,entry,photoId){
   page==='endometriosis'&&['nerve-5','nerve-sciatic'].includes(q.get('endocase'))?'sci':
   page==='breast-mri'&&q.get('guide419')==='texture419'?'nme':
   page==='spine-guide'?({abscess:'v22-65',disc:'disc'})[q.get('post21')]:
-  page==='brain-oncology247'&&q.get('openDwi21')?'abs':knee?.id;
+  knee?.id;
+ const active=!photoId&&liveExample221(page,q,location.hash,rows);
+ if(active)return viewerDialog221(entry,rows,active);
+ // Pelvic viewers persist their last case even when a tool is opened directly.
+ if(!['#real','#real338','#cases'].includes(location.hash)&&(q.has('guide419')||q.has('acute21'))){
+  const param=caseParams221[page];
+  if(param&&['case338','case252','postCase','ovcase'].includes(param))q.delete(param);
+  if(page==='perianal-cases')q.delete('case252');
+ }
  const address=caseAddress221(page,q,location.hash);
  const guide=photoId?null:(examples221.get(address)??guideExample22(page,q,location.hash));
- openForms(rows,entry,guide??key);
+ const selected=!photoId&&!q.has('guide419')&&location.hash!=='#assessment'
+  ?caseKey221(page,q.get(caseParams221[page])):undefined;
+ openForms(rows,entry,selected??guide??key);
 }
 export const forRegion=area=>forms.filter(f=>f.area===area||f.area==='pelvis'&&['male-pelvis','female-pelvis'].includes(area));
 

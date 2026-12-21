@@ -1,4 +1,4 @@
-import {appendCasePair} from './report-forms18.js';
+import {appendCasePair,bindViewer221} from './report-forms18.js';
 import {labrumVisibility,levels as visibilityLevels} from './shoulder-visibility-data.js';
 import {diagnostic} from './diagnostic-pairs.js';
 import {review as foldCase, following} from './clinical-review.js';
@@ -218,6 +218,8 @@ export function shoulderConsole(kind,c,cases,frame,extra={}){
  const image=()=>root.querySelector('.nerveWindow,.images,.ls4-frame,#cs3-picture,.inst5-images')||stop;
  const sample=extra.description||c.description;
  const ending=extra.conclusion||c.conclusion;
+ const normal=/(^|-)normal(-|$)/.test(c.id)||(!c.frames.length&&!!frame?.structure);
+ bindViewer221(bar,c.id,{title:c.title,description:sample,conclusion:ending},normal);
  function jump(target){
   target.style.scrollMarginTop=bar.offsetHeight+8+'px';
   target.scrollIntoView({block:'start',behavior:'instant'});
@@ -248,7 +250,8 @@ export function shoulderConsole(kind,c,cases,frame,extra={}){
     panel.append(a);
    }
   }else{
-   if(!appendCasePair(panel,c.title,sample,ending,c.id))panel.append(create('b',c.title),create('p',sign));
+   if(normal)panel.append(create('p','Открыта нормальная анатомия. Сопоставьте ориентиры на смежных срезах.'));
+   else if(!appendCasePair(panel,c.title,sample,ending,c.id))panel.append(create('b',c.title),create('p',sign));
   }
   panel.append(button('К ориентирам и снимкам',()=>{show(0);jump(brief)}));jump(panel);
  }

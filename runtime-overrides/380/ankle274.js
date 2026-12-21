@@ -1,5 +1,5 @@
 import {galleryZoom} from './frame-zoom421.js';
-import {ankleForm,openForms} from './report-forms18.js';
+import {ankleForm,openForms,bindViewer221,caseKey221} from './report-forms18.js';
 import './atlas-references.js';
 import {deltoidModel} from './deltoid3d.js';
 import {syncCase} from './personal252.js';
@@ -457,6 +457,7 @@ function init() {
     if(photo)shots.querySelector('figure').after(nav);
     else schemeSection.after(nav);
     const form=ankleForm(page,id);
+    let selectReport=()=>{};
     if(form){
       const tools=el('div',null,'ankTasks');
       tools.dataset.reference=form.refs.join(' ');
@@ -469,11 +470,25 @@ function init() {
       sample.notice=teaching?'Учебная схема Hepple IIB. На снимке для сравнения показана IIA.':learning?'Учебная ситуация. Кадры приведены для сравнения.':photo?'По материалам выбранной иллюстрации.':'Учебный вариант. Сверьте с собственным исследованием.';
       if(teaching)sample.title='Hepple IIB · учебная схема. На сравнительной МРТ — IIA';
       if(learning)sample.title=title+' · учебная ситуация, кадры для сравнения';
+      const linked=caseKey221(page,id);
+      if(linked)sample.id=linked;
+      let currentReport=sample;
+      const native=Array.from(description.childNodes);
+      const neutral=el('p','Открыта нормальная анатомия. Заключение по патологии не формируется.');
+      selectReport=index=>{
+        const normal=!!panels?.[index]?.normal||id==='g6'||id==='synd-normal';
+        currentReport=normal?{id:'normal274',title:'Норма',description:panels?.[index]?.label||title,
+          conclusion:neutral.textContent,notice:'Анатомический ориентир.'}:sample;
+        bindViewer221(card,id,currentReport,normal);
+        if(normal)description.replaceChildren(neutral);
+        else if(neutral.parentNode===description)description.replaceChildren(...native);
+      };
+      selectReport(0);
       const action=(key,label,run)=>{
         const b=el('button',label);b.type='button';b.id=key;b.onclick=()=>run(b);tools.append(b);
       };
-      action('report274','Описание и заключение',b=>openForms([sample],document.activeElement?.closest('#clinicalKeys button')||b));
-      action('criteria274',track?'Что проверить':'Измерения',b=>openForms([sample],b,null,true));
+      action('report274','Описание и заключение',b=>openForms([currentReport],document.activeElement?.closest('#clinicalKeys button')||b));
+      action('criteria274',track?'Что проверить':'Измерения',b=>openForms([currentReport],b,null,true));
       if(form.id==='foot-olt'){
         const stages=el('div',null,'ankStages');
         stages.hidden=true;
@@ -516,6 +531,7 @@ function init() {
         }
         const image=frames[current].querySelector('img');
         if(image)image.loading='eager';
+        selectReport(current);
         offer(current);
         const frameLink=frames[current].querySelector('a[aria-label^="Срез нормы"]');
         if(frameLink){

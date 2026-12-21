@@ -1,6 +1,16 @@
 // Stage 6. Only explicit teaching examples and known illustrations get a comparison.
 // The reference is background reading. No network request is needed to read the comparison.
 const reading = {
+ "v221-neck": ["Insufficiency fracture after radiation therapy","https://pmc.ncbi.nlm.nih.gov/articles/PMC4282995/"],
+ "v221-angle": ["Guidelines for Management of Idiopathic Normal Pressure Hydrocephalus (Third Edition): Endorsed by the Japanese Society of Normal Pressure Hydrocephalus","https://pmc.ncbi.nlm.nih.gov/articles/PMC7905302/"],
+ "v221-optic": ["Magnetic resonance imaging of optic nerve","https://pmc.ncbi.nlm.nih.gov/articles/pmid/26752822/"],
+ "v221-track": ["All-Arthroscopic Treatment of Off-Track Hill–Sachs Lesions Using Fresh Osteochondral Allograft Plugs: “Rocks in a Stream”","https://pmc.ncbi.nlm.nih.gov/articles/PMC10628156/"],
+ "v221-tfcc": ["The triangular fibrocartilage complex (TFCC): updated anatomy, variants, and MRI diagnostic pitfalls","https://pmc.ncbi.nlm.nih.gov/articles/PMC13652943/"],
+ "v221-psad": ["EAU Guidelines on Prostate Cancer - DIAGNOSTIC EVALUATION","https://uroweb.org/guidelines/prostate-cancer/chapter/diagnostic-evaluation"],
+ "v221-epe": ["ESR Essentials: MRI-based T-staging in prostate cancer—practice recommendations by the European Society of Urogenital Radiology","https://pmc.ncbi.nlm.nih.gov/articles/PMC13282209/"],
+ "v221-rr": ["PI-RR: A Reporting System for Local Prostate Cancer Recurrence Evaluation After Radiation Therapy or Radical Prostatectomy","https://pmc.ncbi.nlm.nih.gov/articles/PMC12710292/"],
+ "v221-kid": ["Bosniak Classification of Cystic Renal Masses, Version 2019: An Update Proposal and Needs Assessment","https://pmc.ncbi.nlm.nih.gov/articles/PMC6677285/"],
+ "v221-nodes": ["MRI to guide clinical management of rectal cancer: updated consensus recommendations from the European Society of Gastrointestinal and Abdominal Radiology (ESGAR) — PART I primary staging","https://pmc.ncbi.nlm.nih.gov/articles/PMC13212678/"],
  "v221-disc": ["Imaging of lumbar spinal surgery complications","https://pmc.ncbi.nlm.nih.gov/articles/PMC4656239/"],
  "v221-sup": ["Imaging on the painful and compressed nerve: upper extremity","https://pmc.ncbi.nlm.nih.gov/articles/PMC11971187/"],
  "v221-head": ["Rapid Destructive Arthrosis Due to Subchondral Insufficiency Fracture of the Shoulder: Clinical Characteristics, Radiographic Appearances, and Outcomes of Treatment","https://pmc.ncbi.nlm.nih.gov/articles/PMC7693670/"],
@@ -1135,6 +1145,47 @@ group("v221-pheo", "v221-adn2",
  "Феохромоцитома или другая опухоль с кровоизлиянием",
  "Контрастирующийся тканевый компонент отличает этот вариант от простой гематомы, но не определяет тип опухоли.",
  "До инвазивных манипуляций необходимо биохимически исключить феохромоцитому.");
+
+group("v221-neck", "v221-neck",
+ "Недостаточностный или опухолевый перелом",
+ "Сопоставить ход линии на T1 с распределением отёка на STIR, оценить наличие очага костной деструкции и мягкотканного компонента.",
+ "Сам факт лучевой терапии не исключает метастатического поражения.");
+group("v221-angle", "v221-angle",
+ "Гидроцефалия или заместительная вентрикуломегалия",
+ "Оценить соотношение размеров сильвиевых щелей и борозд высокой конвекситальной поверхности.",
+ "Значение угла зависит от плоскости реконструкции. Изолированное измерение не устанавливает диагноз.");
+group("v221-optic", "v221-optic",
+ "Неврит или периневрит",
+ "На постконтрастных T1 с жироподавлением различают усиление самого нерва и усиление вдоль его оболочек.",
+ "По серии T2 нельзя судить о наличии контрастного усиления.");
+group("v221-track", "v221-track",
+ "On-track или off-track",
+ "Сопоставить ширину дорожки с суммой ширины дефекта головки и ширины костного мостика до прикрепления манжеты.",
+ "Ширина самого дефекта Хилла–Сакса не равна интервалу Хилла–Сакса.");
+group("v221-tfcc", "v221-tfcc",
+ "Сосудистая прослойка или отрыв",
+ "Проследить глубокие волокна до ямки головки локтевой кости на смежных срезах. Оценить наличие дефекта с сигналом жидкости.",
+ "Промежуточный сигнал между интактными пучками не следует принимать за разрыв.");
+group("v221-psad", "v221-psad",
+ "Объём железы и оценка риска",
+ "Разделить концентрацию общего ПСА на объём всей железы в см³, включая переходную и периферическую зоны.",
+ "Плотность ПСА не определяет категорию отдельного очага и не исключает рак.");
+group("v221-epe", "v221-epe",
+ "Контакт или видимый выход опухоли",
+ "Оценить непрерывность контура, определяемую за его пределами ткань и отношение опухоли к сосудисто-нервному пучку.",
+ "Протяжённость контакта сама по себе не доказывает макроскопическую инвазию.");
+group("v221-rr", "v221-rr",
+ "Рецидив или постлучевые изменения",
+ "Сопоставить локализацию очага на DWI, картах ИКД и ранних фазах контрастирования с картой исходной опухоли.",
+ "После облучения оценивают сохранённую железу. Критерии для ложа после простатэктомии отличаются.");
+group("v221-kid", "v221-kid",
+ "Кровь или усиливающийся узел",
+ "Проверить однородность содержимого на нативной T1 FS и отсутствие усиливающегося компонента по субтракционным изображениям.",
+ "Смещение почки между фазами создаёт ложное краевое усиление. Неоднородное содержимое требует отдельной оценки.");
+group("v221-nodes", "v221-nodes",
+ "Реактивный узел или метастатическое поражение",
+ "Оценить короткую ось, округлость, неоднородность сигнала и неровность контура узла в совокупности.",
+ "Признаки первичного стадирования нельзя автоматически переносить на оценку после неоадъювантного лечения.");
 
 // Keep the tile in the key. A composite figure can illustrate several different topics.
 const figures=new Map([

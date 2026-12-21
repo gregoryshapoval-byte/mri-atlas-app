@@ -1,3 +1,4 @@
+import {bindViewer221,pageExamples} from './report-forms18.js';
 import {switcher,palette} from './visual-links.js';
 import {topics,credits,references,comparison} from './optic-pathway-data.js';
 const $=id=>document.getElementById(id), el=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
@@ -7,8 +8,24 @@ const select=$('topic');for(const item of topics)select.append(new Option(({ 'mo
 function persist(){const q=new URLSearchParams({topic:t.id,frame:String(idx+1)});history.replaceState(null,'','?'+q);}
 function external(label,url){const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener';return a;}
 const svg=$('viewer'),im=$('image'),normal=$('normalLink');
+// These pairs describe the entire illustrated case, including adjacent planes.
+const illustrated221={
+ 'ms-pattern':['На корональных T2 и аксиальных FLAIR справа повышен сигнал от зрительного нерва, нерв утолщён. На FLAIR головного мозга виден юкстакортикальный очаг.','Признаки правостороннего оптического неврита. Для оценки демиелинизирующего процесса необходимы остальные серии МРТ головного мозга и клинические данные.'],
+ 'mog-pattern':['На STIR сигнал от обоих зрительных нервов повышен, больше слева. Отмечается усиление левого нерва и его оболочек, а также задних отделов обоих нервов до прехиазмальной области.','Двусторонний оптический неврит с периневральным усилением слева. В данном наблюдении изменения ассоциированы с антителами к MOG.'],
+ 'aqp4-pattern':['На T1 с жироподавлением после контрастирования определяется усиление зрительного нерва с вовлечением прехиазмального отдела и хиазмы.','Оптический неврит с вовлечением хиазмы. Этиологию уточняют с учётом клиники и серологических данных.']
+};
 function renderFrame(){
- const f=t.frames[idx];$('media').hidden=!f;$('missing').hidden=!!f;if(!f)return;
+ const f=t.frames[idx];
+ const id=({'optic-neuritis':'v221-optic',perineuritis:'v221-perioptic'})[t.id];
+ const pair=pageExamples('optic-pathway').find(row=>row.id===id);
+ const anatomy=f?.credit==='normal';
+ const illustrated=illustrated221[t.id];
+ const example=pair?{...pair,notice:t.id==='optic-neuritis'?'По материалам показанного случая.':'Учебный пример по теме. Сторона и размеры условны.'}:
+  illustrated?{title:t.title,description:illustrated[0],conclusion:illustrated[1],notice:'По материалам показанного случая.'}:null;
+ bindViewer221($('topicTitle'),t.id,example,anatomy);
+ $('report').textContent=example?.description||t.report;
+ $('conclusion').textContent=anatomy?'Анатомический ориентир. Заключение по патологии не формируется.':example?.conclusion||t.conclusion;
+ $('media').hidden=!f;$('missing').hidden=!!f;if(!f)return;
  const [w,h]=f.size,box=mode==='original'?[0,0,1,1]:mode==='panel'?f.panel:f.focus;
  svg.setAttribute('viewBox',box.map((v,i)=>+(v*(i%2?h:w)).toFixed(2)).join(' '));im.setAttribute('href',f.src);im.setAttribute('width',w);im.setAttribute('height',h);
  $('count').textContent=(idx+1)+' / '+t.frames.length;$('prev').disabled=idx===0;$('next').disabled=idx===t.frames.length-1;

@@ -127,6 +127,9 @@ globalThis.document={createElement:t=>new Element(t),body:new Element('body')};
 const stage2=fs.readFileSync('tests/standard221-reports.tsv','utf8').trim().split('\n').map(l=>l.split('\t'));
 const updated=new Map(stage2.map(([a,q,u,id])=>[q+'|'+u,id]));
 assert.equal(updated.size,43);
+const stage3=fs.readFileSync('tests/standard221-viewers.tsv','utf8').trim().split('\n').map(l=>l.split('\t'));
+const finalChecks=new Map(stage3.map(([a,q,u,id])=>[q+'|'+u,id]));
+assert.equal(finalChecks.size,30);
 const prior=new Map();
 for(const [a,q,u,id] of expected)prior.set(q+'|'+u,id);
 for(const s of routes){
@@ -140,10 +143,16 @@ for(const s of routes){
   candidate=byId.get(document.body.all().find(n=>n.dataset.example)?.dataset.example);
  }
  const revised=type==='Признаки'&&updated.get(query+'|'+url);
- const target=revised||(type==='Признаки'?prior.get(query+'|'+url):null);
- if(revised)assert(candidate,query);
+ const reviewed=type==='Признаки'&&finalChecks.get(query+'|'+url);
+ const target=reviewed||revised||(type==='Признаки'?prior.get(query+'|'+url):null);
+ if(type==='Признаки')assert(target,query);
+ if(reviewed&&/^(normal:|diffusion327)/.test(reviewed))candidate=undefined;
+ else if(reviewed&&reviewed.startsWith('frame22:')){
+  const topic=topics[split(url).searchParams.get('topic')],shot=topic.frames[0];
+  candidate=linkedReport(focusFrame(topic.area+'/'+topic.key,frames[shot].file,shot),0);
+ }else if(revised||reviewed)assert(candidate,query);
  if(target&&candidate)assert.equal(target,candidate.id,query);
- const control=revised?'Контроль 2.2.1':target?'Контроль 2.2':candidate?candidate.id===list[0].id?'Первый в списке':'Другой из списка':'Отдельный интерфейс';
+ const control=reviewed?'Контроль 2.2.1 · этап 3':revised?'Контроль 2.2.1':target?'Контроль 2.2':candidate?candidate.id===list[0].id?'Первый в списке':'Другой из списка':'Отдельный интерфейс';
  s.push(candidate?.id,candidate?.title,list.map(x=>x.id).join(' '),control,target,exists(p+'.html')?'Есть':'Нет страницы');
 }
 console.log('sizes',pages.length,routes.length,links.length,placements.length,groups.length,library.length);
@@ -295,7 +304,7 @@ for(const r of routes){
 for(const r of flags)r.splice(13,0,byId.get(r[7])?.description,byId.get(r[7])?.conclusion);
 const graph={flags,routes,links,placements,groups,pages,libraryRows,panelRows,layouts,data,files,evidence,modules,parsed};
 console.log(Object.entries(graph).map(([k,v])=>[k,v.length]));
-for(const [k,v] of Object.entries({flags:173,links:773,placements:640,libraryRows:340,pages:263,panelRows:3925,layouts:575}))assert.equal(graph[k].length,v,k);
+for(const [k,v] of Object.entries({flags:173,links:773,placements:651,libraryRows:350,pages:263,panelRows:3925,layouts:575}))assert.equal(graph[k].length,v,k);
 assert(routes.every(r=>r[11]==='Есть'));
 assert(links.every(l=>l[11]!=='Не найден'&&l[8]&&(l[9]||l[4].startsWith('Норма'))));
 assert(groups.every(g=>byId.has(g[2])));

@@ -305,6 +305,10 @@ function clarification(groups){
 export function findingDestination(row,signs){
  const url=row.url;
  if(!signs)return url;
+ if(url==='optic-pathway.html?topic=optic-neuritis&desk18=diff&guide419=diff#diff'&&signs.includes('Усиление оболочек'))
+  return url.replace('topic=optic-neuritis','topic=perineuritis');
+ if(url==='prostate-recurrence.html#assessment'&&signs.includes('После ЛТ'))
+  return 'prostate-recurrence.html?case338=pirr-3&frame=5#real338';
  if(url==='shoulder-navigator.html?sign=infra'&&signs.includes('Атрофия'))return url+'&finding22=atrophy';
  if(url==='focus21.html?topic=arm'&&signs.includes('Область плеча'))return url+'&shot=alt-arm';
  if(url==='focus21.html?topic=leg'&&signs.includes('Бедро'))return url+'&shot=alt-leg';
