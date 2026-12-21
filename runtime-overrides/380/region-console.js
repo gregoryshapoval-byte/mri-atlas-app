@@ -93,6 +93,11 @@ export function regionalSearch(region,items,input,host){
      const related=lookup?clinicalQueries(input.value).flatMap(q=>lookup(q,region.id)):[];
      const routes=routesForQuery(input.value,region.id);
      results=routes[0]?.normalOnly?routes:[...routes,...exact,...related,...results];
+     if(region.id==='elbow'){
+       // Numeric aliases in the legacy search catalogue point to the same clinical examples.
+       const aliases={'elbow-clinical.html?pattern252=12':'olecranon','elbow-clinical.html?pattern252=13':'biceps-bursa'};
+       results=results.map(r=>aliases[r.url]?{...r,url:'elbow-clinical.html?pattern240='+aliases[r.url]}:r);
+     }
    }
    const seen=new Set([...host.querySelectorAll('a[href]')].filter(a=>!a.closest('details:not([open])')).map(a=>a.getAttribute('href')));
    const direct=results.filter(e=>{const dest=href(e.url);if(!mode&&seen.has(dest))return false;seen.add(dest);return true});
@@ -127,9 +132,9 @@ export const elbowFindings=[
  ['front','Спереди','Спереди · бицепс и плечевая мышца','спереди передняя боль',[
   ['biceps-tend','Бицепс · тендинопатия','магический угол'],['brachialis','Плечевая мышца · норма и повреждение','брахиалис brachialis локтевая бугристость'],['biceps-partial','Бицепс · частичный разрыв','апоневроз lacertus fabs фабс'],['biceps-full','Бицепс · полный разрыв','ретракция'],
   ['biceps-elbow.html?from=elbow','Раздельное повреждение пучков','длинная короткая головка'],
-  ['biceps-bursa','Двуглаволучевой бурсит'],['elbow-mri.html#distal-biceps-anatomy','Анатомия дистального бицепса']]],
+  ['biceps-bursa','Двуглаволучевой бурсит','бурсит бицепса двуглаволучевая сумка бицепиторадиальный'],['elbow-mri.html#distal-biceps-anatomy','Анатомия дистального бицепса']]],
  ['back','Сзади','Сзади · трицепс или локтевая сумка?','сзади задняя боль локтевой отросток',[
-  ['triceps-partial','Трицепс · частичный разрыв','трицепса'],['triceps-full','Трицепс · полный разрыв','трицепса'],['olecranon-stress','Апофиз локтевого отростка','стрессовое повреждение апофизит'],['olecranon','Локтевой бурсит','олекранон припухлость']]],
+  ['triceps-partial','Трицепс · частичный разрыв','трицепса'],['triceps-full','Трицепс · полный разрыв','трицепса'],['olecranon-stress','Апофиз локтевого отростка','стрессовое повреждение апофизит'],['olecranon','Локтевой бурсит','олекранон припухлость подкожная сумка локтевого отростка']]],
  ['injury','Травма','После травмы · что повреждено?','после травмы падение',[
   ['dislocation','Вывих и ужасная триада','головка лучевой кости'],['occult-fracture','Скрытый перелом или ушиб','отек костного мозга'],
   ['anteromedial-coronoid','Переднемедиальная фасетка венечного отростка','перелом'],['posttraumatic-instability','Посттравматическая нестабильность'],['traumatic-cartilage','Травматический дефект хряща']]],
@@ -145,7 +150,7 @@ export const elbowFindings=[
   ['elbow-plica','Синовиальная складка','щелчок plica'],['synovitis-arthritis','Синовит и артрит'],['synovial-chondromatosis','Синовиальный хондроматоз','свободные тела'],
   ['tenosynovial-giant-cell-tumor','Теносиновиальная гигантоклеточная опухоль','tgct пвнс pvns гемосидерин'],['elbow-arthritis.html','Обзор артритов']]],
  ['atlas','Норма','Нормальная МР-анатомия','анатомия норма срезы',[
-  ['elbow-mri.html','Норма на МРТ']]]
+  ['elbow-mri.html','Норма на МРТ'],['elbow-mri.html#elbow-bursae','Сумки локтя на МРТ','сумка сумки трицепс бицепс межкостная двуглаволучевая']]]
 ].map(([key,title,head,terms,rows],i)=>({
  key,title,head,icon:[['#7ce0cb','#91beff','#f6c889','#edabce','#beafff','#ffda72'][i%6],[
  'M10 3v6l-4 5 3 7M14 3v7l-4 5 3 6M3 9v8',

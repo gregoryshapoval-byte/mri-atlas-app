@@ -32,7 +32,7 @@ function initialIndex(series){
 }
 function highlightStructure(viewer,structure){
  const frame=viewer.series.frames[viewer.index];
- if(viewer.ann.data.hipBursae?.focus(viewer.ann,structure))return;
+ if(viewer.ann.data.bursaMenu?.focus(viewer.ann,structure))return;
  if(moduleName==='hip-mri'&&[147101,147102,147103].includes(structure)){
   const r=viewer.ann.slice(frame)?.regions?.find(r=>r.structure===structure);
   if(r){
@@ -134,7 +134,7 @@ class Viewer{
  move(i,sync=true){
   this.applyFrame(resolveSeriesFrame(data,moduleName,this.series,i));
   this.renderFrame();
-  if((femalePelvis||footView||['hip-mri','spine-mri','brachial-plexus-mri'].includes(moduleName))&&this.focusedStructure!=null)this.focusAnatomyPoint();
+  if((femalePelvis||footView||this.ann?.bursaeOnly||['hip-mri','spine-mri','brachial-plexus-mri'].includes(moduleName))&&this.focusedStructure!=null)this.focusAnatomyPoint();
   if(pelvicAtlas)pelvisPositions[this.series.id]=this.index;
   if(sync&&$('#link')?.checked)for(const p of panels)if(p!==this){
    if(zoneSeries(data,moduleName,this.series).includes(p.series)){
@@ -175,7 +175,7 @@ let elbowModule;
 function build(restore,opening=false){
  const ss=data.series.filter(s=>s.group===group),count=$('#compare').checked?2:1;for(const p of panels){p.ann.frameLoader.version++;p.sizeObserver?.disconnect();p.setFullscreen(false)}panels=[];$('#viewers').replaceChildren();$('#viewers').classList.toggle('compare',count===2);
  for(let i=0;i<count;i++){const series=ss.find(s=>s.id===restore?.ids?.[i])||(i===0&&ss.find(s=>s.id===document.body.dataset.defaultSeries))||((femalePelvis||wrist)&&i===1&&ss.find(s=>pairedSequence(panels[0].series,s)))||((pelvicAtlas||wrist)&&i===1&&ss.find(s=>s!==panels[0].series))||ss[i]||ss[0];const p=new Viewer(series,restore?.indices?.[i]??initialIndex(series));panels.push(p);if(pelvicAtlas&&!Object.hasOwn(pelvisPositions,series.id))pelvisPositions[series.id]=p.index;$('#viewers').append(p.el);p.ann=new AnnotationLayer(p,annotationData);p.reset();
- if(group==='multiplanar')annotationData.hipBursae?.attach(p,i===0&&opening&&location.hash==='#hip-bursae');
+ if(group==='multiplanar')annotationData.bursaMenu?.attach(p,i===0&&opening&&location.hash===annotationData.bursaMenu.hash);
  if(elbowModule&&group==='multiplanar'){
   try{elbowModule.attachElbow(p,ss,new URLSearchParams(location.search),i===0&&opening)}catch(error){console.error('Elbow landmarks',error)}
  }
@@ -247,7 +247,10 @@ try{
   footView.footAtlas(annotationData);
  }
  if(moduleName==='wrist-mri'){await (await import('./wrist-capitate.js')).addWristCapitate(annotationData);await (await import('./wrist-ligaments.js')).addWristLigaments(annotationData);await (await import('./wrist-review.js')).addWristReview(annotationData);(await import('./wrist-viewer.js')).configureWristViewer(annotationData);}annotationData.useSourceDefaults=true;annotationData.storageKey||=moduleName+'-anatomy-v1';if(moduleName==='female-pelvis-mri')for(const f of Object.values(annotationData.filters).flat())f.icon='female-pelvis-mri-icons/group-'+f.id+'.png';if(!data.series.some(s=>s.group===group))group=data.series[0].group;let saved;try{saved=JSON.parse(localStorage.getItem(viewKey));if(saved?.group!==group)saved=null;if(pelvicAtlas&&saved?.positions)pelvisPositions=saved.positions}catch{}const params=new URLSearchParams(location.search);const seriesParam=params.get('series');const temporalCT=moduleName==='temporal-bone-ct';const legacyFacial=temporalCT&&seriesParam==='cn-vii-reference';const requested=legacyFacial?'cor':seriesParam;const matchingSeries=data.series.find(s=>s.id===requested&&s.group===group);if(matchingSeries){const frame=legacyFacial?74:Number(params.get('frame'));const frameLinks=['spine-mri','brachial-plexus-mri'].includes(moduleName)||temporalCT||nodalOverview||moduleName==='face-neck-mri'||document.body.hasAttribute('data-frame-links');const index=frameLinks?matchingSeries.frames.findIndex(f=>f.sourceFrame===frame):0;if(pelvicAtlas&&index>=0)pelvisPositions[requested]=index;saved={ids:[requested],indices:[index<0&&pelvicAtlas?initialIndex(matchingSeries):Math.max(index,0)]}}const beforePosition=saved;saved=position.initial(data,saved);group=saved?.group||group;
- if(moduleName==='elbow-mri')elbowModule=await import('./elbow-atlas.js');
+ if(moduleName==='elbow-mri'){
+  elbowModule=await import('./elbow-atlas.js');
+  (await import('./elbow-bursae.js')).addElbowBursae(annotationData);
+ }
  build(saved,saved===beforePosition?true:'restored');
  if(wrist&&params.has('landmark')){
   const {selectWristLandmark}=await import('./wrist-viewer.js');

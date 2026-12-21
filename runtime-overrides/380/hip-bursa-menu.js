@@ -1,18 +1,20 @@
 // Display state is per panel. Isolating a ribbon never clears other anatomy filters.
-const chapters=[
+const hipChapters=[
  ['Большой вертел',[2415,2416,2417,2414]],
  ['Подвздошно-поясничная область',[2423,2424]],
  ['Глубокая ягодичная область',[2418,2419,2420,2421]],
  ['Седалищный бугор',[2422,2425]]
 ];
-const planeName={'632':'Акс','633':'Кор','634':'Саг'};
+const hipPlanes={'632':'Акс','633':'Кор','634':'Саг'};
 function el(tag,text,cls){
  const node=document.createElement(tag);node.textContent=text;
  if(cls)node.className=cls;
  if(tag==='button')node.type='button';
  return node;
 }
-export function hipMenu(data,bursae,filter){
+export function createBursaMenu(data,bursae,filter,{
+ chapters=hipChapters,planeName=hipPlanes,title='Сумки ТБС',hash='#hip-bursae',alternative
+}={}){
  const targets=new Map();
  for(const series of data.seriesIndex.filter(s=>s.group==='multiplanar')){
   const frames=data.seriesSlices[series.id];
@@ -25,6 +27,7 @@ export function hipMenu(data,bursae,filter){
   }
  }
  function isolate(layer,on){
+  if(!on&&layer.bursaeOnly)layer.leaveBursa?.();
   layer.bursaeOnly=on;
   layer.bursaSwitch.textContent=on?'Все слои':'Только сумки';
   layer.bursaSwitch.setAttribute('aria-pressed',String(on));
@@ -33,6 +36,7 @@ export function hipMenu(data,bursae,filter){
   const v=layer.v;
   if(!layer.bursaSwitch||!bursae[id]||!layer.slice(v.series.frames[v.index]).regions?.some(r=>r.structure===id))return false;
   if(layer.hipSolo)layer.hipFocusButton.click();
+  layer.enterBursa?.(id);
   layer.active().add(filter);layer.hiddenStructures.delete(id);
   layer.setMode('labels',true);
   isolate(layer,true);
@@ -47,7 +51,7 @@ export function hipMenu(data,bursae,filter){
   layer.modeBar.querySelector('[data-mode=points]').textContent='Ленты';
   layer.modeBar.querySelector('[data-mode=pointsPlain]').textContent='Точки';
   const bar=el('div','','hipBursaBar');
-  const choose=el('button','Сумки ТБС ▾'),toggle=el('button','Только сумки');
+  const choose=el('button',title+' ▾'),toggle=el('button','Только сумки');
   choose.setAttribute('aria-haspopup','dialog');
   layer.bursaSwitch=toggle;isolate(layer,false);
   choose.onclick=()=>{
@@ -58,6 +62,7 @@ export function hipMenu(data,bursae,filter){
   toggle.onclick=()=>{
    if(layer.hipSolo)layer.hipFocusButton.click();
    if(!layer.bursaeOnly){
+    layer.exitLandmark?.();
     layer.active().add(filter);
     if(Object.keys(bursae).every(id=>layer.hiddenStructures.has(+id)))
      for(const id of Object.keys(bursae))layer.hiddenStructures.delete(+id);
@@ -85,6 +90,7 @@ export function hipMenu(data,bursae,filter){
  function render(layer,box,parent){
   const v=layer.v;
   if(!layer.bursaSwitch)return false;
+  if(alternative?.(layer,box,parent,el))return true;
   if(parent===14702&&!v.series.id.endsWith('dpfs')){
    const series=data.seriesIndex.find(s=>s.sourceSeries===v.series.sourceSeries&&s.id.endsWith('dpfs'));
    const frames=series?.frames.flatMap((f,index)=>{
@@ -120,9 +126,13 @@ export function hipMenu(data,bursae,filter){
     check.onchange=()=>{
      if(check.checked){
       if(!layer.active().has(filter))for(const key of Object.keys(bursae))layer.hiddenStructures.add(+key);
-      layer.active().add(filter);layer.hiddenStructures.delete(id);
+      layer.enterBursa?.(id);
+  layer.active().add(filter);layer.hiddenStructures.delete(id);
       layer.on=layer.masks=layer.markers=true;layer.syncSwitches();
-     }else layer.hiddenStructures.add(id);
+     }else{
+      layer.hiddenStructures.add(id);
+      if(layer.selected===id){layer.selected=null;layer.leaveBursa?.()}
+     }
      layer.render();
     };
     const swatch=el('span','','hipBursaSwatch');
@@ -131,7 +141,10 @@ export function hipMenu(data,bursae,filter){
     const planes=el('div','','hipBursaPlanes');
     for(const [key,caption] of Object.entries(planeName)){
      const target=targets.get(key+'-contraste_'+(pd?'dpfs':'')+'/'+id);
-     if(!target)continue;
+     if(!target){
+      const disabled=el('button',caption+' · нет метки');
+      disabled.disabled=true;planes.append(disabled);continue;
+     }
      const {series,index}=target;
      const jump=el('button',caption+' · '+(index+1));
      jump.dataset.bursa=id;jump.dataset.series=series.id;
@@ -148,5 +161,5 @@ export function hipMenu(data,bursae,filter){
   }
   return true;
  }
- return {attach,render,focus,filter};
+ return {attach,render,focus,filter,hash,isolate};
 }

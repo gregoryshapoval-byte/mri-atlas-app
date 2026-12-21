@@ -152,8 +152,55 @@ export function installClinicalKeys(){
  const bar=make('nav'),brief=make('details'),draft=make('section'),summary=make('summary');
  bar.id='clinicalKeys';brief.id='clinicalBrief';draft.id='clinicalDraft';draft.hidden=true;
  bar.setAttribute('aria-label','У консоли');brief.setAttribute('aria-label','Ориентиры раздела');
- summary.append(field('Признак',data.key),field('Отличие',data.mimic),field('Ловушка',data.nonspecific));
- brief.append(summary,field('Проверить',data.look),field('Дополнительно',data.support),field('Для протокола',data.report));
+ function fillBrief(item){
+  summary.replaceChildren(field('Признак',item.key),field('Отличие',item.mimic),field('Ловушка',item.nonspecific));
+  brief.replaceChildren(summary,field('Проверить',item.look),field('Дополнительно',item.support),field('Для протокола',item.report));
+ }
+ let updateElbow;
+ if(page==='elbow-clinical'){
+  // Keep the summary in sync with the current example, including in-page case changes.
+  const bursae={
+   'biceps-bursa':{
+    key:'Жидкость вокруг дистального сухожилия бицепса у бугристости лучевой кости.',
+    mimic:'Проследите волокна до прикрепления в двух плоскостях.',
+    nonspecific:'Жидкость в сумке сама по себе не доказывает разрыв.',
+    look:'Сопоставьте содержимое сумки с сигналом в сухожилии.',
+    support:'На аксиальном примере стрелка указывает на двуглаволучевую сумку, наконечник — на межкостную.',
+    report:'Размеры сумки, стенки, содержимое и состояние дистального сухожилия бицепса.'
+   },
+   olecranon:{
+    key:'Скопление жидкости в подкожной сумке над локтевым отростком.',
+    mimic:'Проверьте непрерывность дистального сухожилия трицепса.',
+    nonspecific:'По МР-сигналу нельзя надёжно определить причину бурсита.',
+    look:'Сопоставьте аксиальные и сагиттальные срезы.',
+    support:'Оцените толщину стенок, перегородки и окружающую клетчатку.',
+    report:'Размеры скопления, содержимое, состояние стенок, прилежащего сухожилия и кости.'
+   }
+  };
+  updateElbow=()=>{
+   const normalKeys=[...bar.children];
+   const jumps=main.querySelector('.elbow-case-jumps');
+   const run=selector=>()=>{
+    if(byId('panel0')?.hidden)byId('tab0')?.click();
+    jumps.querySelector(selector)?.click();
+   };
+   const actions=[
+    control('Сравнить',run('[aria-expanded]')),
+    control('Норма',run('a[href*="elbow-mri"]')),
+    control('Описание',run('[data-elbow-report]'))
+   ];
+   const update=()=>{
+    const item=bursae[byId('elbow-case')?.value];
+    fillBrief(item||data);
+    if(!jumps)return;
+    const keys=item?[normalKeys[0],...actions,...normalKeys.slice(2)]:normalKeys;
+    bar.replaceChildren(...keys);
+    bar.style.gridTemplateColumns='repeat('+keys.length+',minmax(0,1fr))';
+   };
+   update();
+   main.addEventListener('change',e=>{if(e.target.matches('#elbow-case,#elbow-group'))update()});
+  };
+ }else fillBrief(data);
 
  const style=make('style',css);document.head.append(style);
  document.body.classList.add('hasClinicalKeys');
@@ -211,6 +258,7 @@ export function installClinicalKeys(){
   bar.append(control('Пример',e=>showPageExample(page,e.currentTarget)));
  }else if(protocol)jump('Описание',()=>protocol);
  bar.style.gridTemplateColumns='repeat('+bar.childElementCount+',minmax(0,1fr))';
+ updateElbow?.();
 }
 // Specialised viewers keep their own case-dependent guidance. Resolve the
 // current case on each click, including after a filter or a tab change.

@@ -1,5 +1,5 @@
 import {bursaPaths} from './hip-bursa-paths.js';
-import {hipMenu} from './hip-bursa-menu.js';
+import {createBursaMenu} from './hip-bursa-menu.js';
 // Reuse the original atlas coordinates for potential spaces around the hip.
 const bursaFilter = 1167;
 const trochantericFilter = 14703;
@@ -78,7 +78,7 @@ export function addHipBursae(data) {
   ];
   for(const [order,[id,key,name]] of menu.entries()){
     const item=data.filters[code].find(f=>f.id===id);
-    if(item){item.hipGlyph=key;item.hipOrder=order;if(name)item.name=name}
+    if(item){item.menuGlyph=key;item.hipOrder=order;if(name)item.name=name}
   }
   data.filters[code].sort((a,b)=>(a.hipOrder??99)-(b.hipOrder??99));
 
@@ -149,7 +149,7 @@ export function addHipBursae(data) {
       }
     }
   }
-  data.hipBursae=hipMenu(data,bursae,bursaFilter);
+  data.bursaMenu=createBursaMenu(data,bursae,bursaFilter);
   try {
     const saved = JSON.parse(localStorage.getItem(data.storageKey));
     const enabled = saved?.groups?.[code];

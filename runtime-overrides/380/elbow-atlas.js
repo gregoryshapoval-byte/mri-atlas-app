@@ -15,7 +15,7 @@ export function nerveField5(f,p){
  if(f.width!==640||f.height!==670)return;
  return fields[p.structure+':'+f.sourceFrame]?.map(([x,y])=>[p.x+x,p.y+y]);
 }
-Object.assign(frames,{7354:[20,79,108],7337:[52,79,114],9372:[40,74,107],7360:[62,87,112]});
+Object.assign(frames,{2388:[24,94,121],2389:[25,92,122],2391:[49,81,null],7354:[20,79,108],7337:[52,79,114],9372:[40,74,107],7360:[62,87,112]});
 const landmarks=[
  [7354,'Лучевой нерв до деления',0],
  [7337,'Передний межкостный нерв',0],
@@ -33,8 +33,11 @@ const landmarks=[
  [932002,'≈ Короткая головка · прикрепление',0],
  [1112,'Бугристость лучевой кости',0],
  [9311,'Сухожилие трицепса',2,'triceps-partial triceps-full'],
- [2390,'≈ Двуглаволучевая сумка',0,'biceps-bursa'],
  [2387,'≈ Подкожная сумка локтевого отростка',2,'olecranon'],
+ [2388,'≈ Внутрисухожильная сумка трицепса',2],
+ [2389,'≈ Подсухожильная сумка трицепса',2],
+ [2390,'≈ Двуглаволучевая сумка',0,'biceps-bursa'],
+ [2391,'≈ Межкостная локтевая сумка',0],
  [1626,'Локтевая коллатеральная связка',1,'ucl-full'],
  [146201,'≈ Передний пучок локтевой коллатеральной связки',1,'ucl-partial'],
  [1627,'Лучевая коллатеральная связка',1,'lcl'],
@@ -121,7 +124,35 @@ export function attachElbow(panel,seriesList,params,initial){
   Object.assign(ann,prior);
   prior=null;
  }
- for(const [key,name] of landmarks)select.add(new Option(name,key));
+ const isBursa=k=>k>=2387&&k<=2391;
+ const group=document.createElement('optgroup');group.label='Сумки локтя';
+ for(const [key,name] of landmarks){
+  if(isBursa(key))group.append(new Option(name,key));
+  else select.add(new Option(name,key));
+ }
+ select.append(group);
+ // A ribbon replaces the old landmark ring. Release the transient nerve or tendon
+ // filter before switching to the shared menu, including when a second panel is open.
+ ann.exitLandmark=()=>{
+  if(!id)return;
+  restore();id=0;select.value='';bar.hidden=true;status.textContent='';
+  select.options[0].textContent='Все структуры · выбрать ориентир';
+  panel.focusedStructure=null;ann.syncSwitches();
+ };
+ ann.enterBursa=key=>{
+  ann.exitLandmark();sheet.open=false;
+  select.options[0].textContent='Вернуться к общей разметке';select.value=String(key);
+ };
+ ann.leaveBursa=()=>{
+  if(isBursa(ann.selected))ann.selected=null;
+  if(isBursa(panel.focusedStructure))panel.focusedStructure=null;
+  select.value='';select.options[0].textContent='Все структуры · выбрать ориентир';
+ };
+ ann.controls.addEventListener('click',e=>{
+  if(id&&e.target.closest('.hipBursaItem label,.filterButtons,.searchResults button,.individualRow,.compactGroup input')){
+   ann.exitLandmark();ann.render();
+  }
+ },true);
  const pd=i=>seriesList.find(s=>s.id===(642+i)+'-contraste_dpfs');
  function draw(){model(q('svg'),Number(angle.value),id,go);q('output').value=angle.value+'°'}
  angle.oninput=draw;
@@ -155,8 +186,18 @@ export function attachElbow(panel,seriesList,params,initial){
  const original=ann.drawOverlay.bind(ann);
  ann.drawOverlay=(...args)=>{original(...args);refresh()};
  function go(key,plane=find(key)?.[2],source=null){
+  if(ann.bursaeOnly&&!isBursa(key))ann.data.bursaMenu.isolate(ann,false);
   if(!key){restore();id=0;panel.reset();select.options[0].textContent='Все структуры · выбрать ориентир';bar.hidden=true;status.textContent='';ann.syncSwitches();ann.filtersUI();ann.render();return}
   if(!find(key))return;
+  if(isBursa(key)){
+   const suffix=panel.series.id.endsWith('dpfs')?'dpfs':'';
+   const s=seriesList.find(s=>s.id===(642+plane)+'-contraste_'+suffix);
+   const index=locate(panel,s,key,plane);
+   if(index<0)return;
+   if(panel.series!==s){panel.select.value=s.id;panel.select.onchange()}
+   panel.move(index,false);ann.data.bursaMenu.focus(ann,key);
+   return;
+  }
   id=key;select.options[0].textContent='Вернуться к общей разметке';select.value=String(id);sheet.open=false;bar.hidden=false;
   const indexes=[0,1,2].map(i=>locate(panel,pd(i),id,i));
   if(source&&plane===0){
@@ -187,6 +228,7 @@ export function attachElbow(panel,seriesList,params,initial){
  select.onchange=()=>go(Number(select.value));
  for(let i=0;i<3;i++)buttons[i].onclick=()=>go(id,i);
  buttons[3].onclick=()=>{zone=!zone;ann.drawOverlay()};
+ if(initial&&isBursa(Number(params.get('structure')))&&ann.data.bursaMenu.focus(ann,Number(params.get('structure'))))return;
  if(initial==='restored'){
   const key=Number(params.get('structure'));
   if(find(key)&&at(panel,panel.series,panel.series.frames[panel.index],key)){

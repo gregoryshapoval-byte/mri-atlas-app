@@ -160,7 +160,7 @@ export class AnnotationLayer{
  }
  setupModes(){
   this.modeBar=document.createElement('div');this.modeBar.className='labelModes';this.modeBar.setAttribute('role','group');this.modeBar.setAttribute('aria-label','Режим меток');
-  for(const [mode,title,fields]of ((this.data.shoulderStage2||this.data.pelvicProfileModes||this.data.wristProfileModes||this.data.footModes||this.data.kneeNerveModes||this.data.hipBursae&&this.v.series.group==='multiplanar')?[['labels','Подписи'],['points','Точки + поля',true],['pointsPlain',this.data.wristProfileModes?'Только точки':'Точки без полей',false],['off','Без меток']]:[['labels','Подписи'],['points','Только точки'],['off','Без меток']])){const b=document.createElement('button');b.textContent=title;b.dataset.mode=mode;b.onclick=()=>this.setMode(mode==='pointsPlain'?'points':mode,fields);this.modeBar.append(b)}
+  for(const [mode,title,fields]of ((this.data.shoulderStage2||this.data.pelvicProfileModes||this.data.wristProfileModes||this.data.footModes||this.data.kneeNerveModes||this.data.bursaMenu&&this.v.series.group==='multiplanar')?[['labels','Подписи'],['points','Точки + поля',true],['pointsPlain',this.data.wristProfileModes?'Только точки':'Точки без полей',false],['off','Без меток']]:[['labels','Подписи'],['points','Только точки'],['off','Без меток']])){const b=document.createElement('button');b.textContent=title;b.dataset.mode=mode;b.onclick=()=>this.setMode(mode==='pointsPlain'?'points':mode,fields);this.modeBar.append(b)}
   this.v.el.querySelector('.panelHead').after(this.modeBar);
   this.data.biceps?.setup(this);
   if(this.data.segmentControls){const b=document.createElement('button');b.className='segmentToggle';b.textContent='Сегменты печени';b.onclick=()=>{const enabled=this.masks&&this.active().has(4);this.masks=!enabled;this.active().add(4);if(!enabled)this.on=true;this.syncSwitches();this.render()};this.v.el.querySelector('.controls').append(b);this.segmentToggle=b;}
@@ -181,7 +181,7 @@ export class AnnotationLayer{
   }
  }
  setMode(mode,showMasks){this.lhbt?.stop();this.fieldSelection=null;this.on=mode!=='off';this.names=mode==='labels';this.markers=mode!=='off';if(this.data.masksInPoints&&this.on)this.masks=showMasks??true;this.selected=null;this.syncSwitches();this.render()}
- updateModeButtons(){if(this.segmentToggle)this.segmentToggle.setAttribute('aria-pressed',String(this.on&&this.masks&&this.active().has(4)));const mode=!this.on?'off':this.names?'labels':(this.data.shoulderStage2||this.data.pelvicProfileModes||this.data.wristProfileModes||this.data.footModes||this.data.kneeNerveModes||this.data.hipBursae&&this.v.series.group==='multiplanar')&&!this.masks?'pointsPlain':'points';for(const b of this.modeBar?.children||[])b.setAttribute('aria-pressed',String(b.dataset.mode===mode));this.v.el.dataset.labelMode=mode}
+ updateModeButtons(){if(this.segmentToggle)this.segmentToggle.setAttribute('aria-pressed',String(this.on&&this.masks&&this.active().has(4)));const mode=!this.on?'off':this.names?'labels':(this.data.shoulderStage2||this.data.pelvicProfileModes||this.data.wristProfileModes||this.data.footModes||this.data.kneeNerveModes||this.data.bursaMenu&&this.v.series.group==='multiplanar')&&!this.masks?'pointsPlain':'points';for(const b of this.modeBar?.children||[])b.setAttribute('aria-pressed',String(b.dataset.mode===mode));this.v.el.dataset.labelMode=mode}
  slice(frame,series=this.v.series){const a=annotationSlice(this.data,series,frame);return this.data.biceps?.slice(a,series,frame)??a}
  filters(){return this.data.filters[this.v.series.module]||[]}
  active(){const mod=this.v.series.module;if(!this.enabled.has(mod)){const fs=this.filters();this.enabled.set(mod,new Set(fs.filter(f=>(this.data.useSourceDefaults||mod==='cerveau'||mod.startsWith('vascular'))?f.default:(!f.parent && (f.id===1001 || f.id!==4490 && /Желудочки|Доли/.test(f.name)))).map(f=>f.id)));if(mod==='brain3dmri')for(const id of this.data.atlasDefaultFilters??[])this.enabled.get(mod).add(id)}return this.enabled.get(mod)}
@@ -413,7 +413,7 @@ export class AnnotationLayer{
   const category=overview?(majorBrainCategory(parent)??brainAnatomyGroups.find(group=>group.id===parent)):null;
   const majorPath=overview&&majorBrainPath(this.filterPath);
   if(parent){const back=document.createElement('button');back.className='groupBack';back.textContent='‹ '+(category?.name||(majorPath?majorBrainLabel(parent,fs.find(f=>f.id===parent)?.name):fs.find(f=>f.id===parent)?.name)||'Анатомия');back.onclick=()=>{this.filterPath.pop();this.filtersUI()};box.append(back)}
-  if(this.data.hipBursae?.render(this,box,parent))return;
+  if(this.data.bursaMenu?.render(this,box,parent))return;
   if(overview && !parent){
    const anatomy=document.createElement('button');
    anatomy.className='groupOpen brainMainFields';
@@ -756,8 +756,8 @@ export class AnnotationLayer{
    }else if(overview && isSkullSpaceGroup(f.id)){const swatch=document.createElement('span');swatch.style.cssText='width:.8rem;height:.8rem;border-radius:50%;flex:0 0 .8rem;margin-inline-end:.5rem;background:'+f.color;open.append(swatch);
    }else if(overview && isHeadMuscleFilter(f.id)){const swatch=document.createElement('span');swatch.style.cssText='width:.8rem;height:.8rem;border-radius:50%;flex:0 0 .8rem;margin-inline-end:.5rem;background:#CF9BFF';open.append(swatch);
    }else if(overview && isNerveFilter(f.id)){const swatch=document.createElement('span');swatch.style.cssText='width:.8rem;height:.8rem;border-radius:50%;flex:0 0 .8rem;margin-inline-end:.5rem;background:#FFE34B';open.append(swatch);
-   }else if(f.hipGlyph){
-    open.append(anatomyGlyph19(f.hipGlyph,f.name));
+   }else if(f.menuGlyph){
+    open.append(anatomyGlyph19(f.menuGlyph,f.name));
    }else if(!overview&&['foot-mri','wrist-mri','hand-mri','shoulder-mri','knee-mri','male-pelvis-mri','female-pelvis-mri','orbits-anatomy','breast-mri'].includes(document.body.dataset.module)){
     const glyph=anatomyGlyph19(anatomyIconKey(f,this.v.series.module),f.name);
     glyph.style.cssText='display:block;flex:0 0 27px;width:27px;height:27px;margin-inline-end:6px';
@@ -851,8 +851,8 @@ export class AnnotationLayer{
   if(this.data.orbitalFields)drawOrbitalFields(this,f,v,w,h);
   if(this.data.headMuscleFields)drawHeadMuscleFields(this,f,v,w,h);
   if(this.data.cranialNerveFields)drawCranialNerveFields(this,f,v,w,h);
-  if(this.data.hipBursae&&a){
-   const keep=p=>!this.bursaeOnly||p.filter===this.data.hipBursae.filter;
+  if(this.data.bursaMenu&&a){
+   const keep=p=>!this.bursaeOnly||p.filter===this.data.bursaMenu.filter;
    const regions=(a.regions||[]).filter(keep);
    const covered=new Set(this.masks?regions.filter(r=>r.kind==='bursa').map(r=>r.structure):[]);
    a={...a,regions,points:a.points.filter(p=>keep(p)&&!covered.has(p.structure))};
@@ -868,7 +868,15 @@ export class AnnotationLayer{
    this.pendingPosition=null;
   }
   this.textMeasure??=document.createElement('canvas').getContext('2d');this.textMeasure.font='12px sans-serif';
-  const layout=screenLayout(wristLabels(this,visible),w,h,this.labelPage,this.selected,t=>this.textMeasure.measureText(t).width);this.labelPage=layout.page;this.totalPages=layout.pages;
+  // Three posterior elbow ribbons can otherwise put the last caption behind the detail card.
+  const elbowBursae=this.bursaeOnly&&this.data.bursaMenu?.filter===1198;
+  if(elbowBursae&&w>540)for(const p of visible){
+   if(p.structure===2390)p.name='≈ Двуглаволучевая';
+   if(p.structure===2389)p.name='≈ Под сухожилием';
+  }
+  const labelHeight=elbowBursae&&visible.length>2&&visible.some(p=>p.structure===this.selected)
+   ?Math.floor(h*.72)-6:h;
+  const layout=screenLayout(wristLabels(this,visible),w,labelHeight,this.labelPage,this.selected,t=>this.textMeasure.measureText(t).width);this.labelPage=layout.page;this.totalPages=layout.pages;
   const labelWidth=layout.labelWidth,font=12;
   if(this.names)for(const p of layout.labels.filter(p=>!p.requiresFilter)){const g=svgEl('g',{'data-structure':p.structure,tabindex:0,role:'button','aria-label':p.name});const tx=p.side?w-8:8,edge=p.side?w-labelWidth-8:labelWidth+8;
    g.append(svgEl('polyline',{points:`${p.sx},${p.sy} ${edge},${p.ly}`,fill:'none',stroke:p.color,'stroke-width':p.structure===this.selected?2:1,opacity:.85,'stroke-dasharray':p.approximate?'4 3':'none'}));

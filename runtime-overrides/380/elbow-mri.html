@@ -1,13 +1,26 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Локтевой сустав · МРТ Атлас</title><link rel="stylesheet" href="brain.css"><link rel="stylesheet" href="ui-theme.css"><link rel="stylesheet" href="search252.css"><link rel="stylesheet" href="elbow-lateral.css"><style>
-.elbowAtlas{padding:7px;display:grid;gap:5px;min-width:0;background:#112833;scroll-margin-top:54px}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Локтевой сустав · МРТ Атлас</title><link rel="stylesheet" href="brain.css"><link rel="stylesheet" href="ui-theme.css"><link rel="stylesheet" href="search252.css"><link rel="stylesheet" href="elbow-lateral.css"><link rel="stylesheet" href="hip-bursa.css"><style>
+.elbowAtlas{padding:4px 6px;display:grid;gap:4px;min-width:0;background:#112833;scroll-margin-top:54px}
 .elbowAtlas select,.elbowAtlas button,.elbowAtlas summary{box-sizing:border-box;min-height:44px;background:#1a3b46;border:1px solid #47707d;color:#ddf6ff;padding:7px;border-radius:10px;font:600 14px/1.3 system-ui;white-space:normal}
 .elbowAtlas select{width:100%;min-width:0;text-overflow:ellipsis}
-.elbowAtlas summary{min-height:38px;cursor:pointer}
+.elbowAtlas summary{min-height:36px;cursor:pointer;font-size:13px}
+.elbowAtlas select{min-height:40px}
+.elbowAtlas:has(~ .hipBursaBar [aria-pressed=true]) details:not([open]){display:none}
+@media(max-height:500px){
+ .elbowAtlas{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .elbowAtlas details{min-width:0}
+ .elbowAtlas summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body[data-module=elbow-mri] .panel:not(.fullscreenViewer):has(.hipBursaBar [aria-pressed=true]) .pointPopup{left:auto;width:30%;max-height:35%;padding:4px 8px}
+ .elbowAtlas details:not([open]){grid-column:2;grid-row:1}
+ .elbowAtlas .eaRow,.elbowAtlas small,.elbowAtlas details[open],.elbowAtlas:has(~ .hipBursaBar [aria-pressed=true]) select{grid-column:1/-1}
+ .elbowAtlas select,.elbowAtlas button,.elbowAtlas summary{min-height:32px;padding:4px;font-size:12px}
+}
 .elbowAtlas .eaRow:not([hidden]){display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .elbowAtlas button[aria-pressed=true]{color:#a7ffeb;border-color:#76dfcc;background:#154843}
 .elbowAtlas button:disabled{opacity:.42}
 .elbowAtlas small{color:#c1d7de;font-size:12px}
 .elbowAtlas small:empty{display:none}
+body[data-module=elbow-mri] .pointPopup a{color:#90e8d7;font-weight:600;padding:5px 0 0}
+body[data-module=elbow-mri] .pointPopup{scrollbar-width:thin}
 .elbowAtlas svg{display:block;width:100%;height:220px;background:#0b1924}
 .elbowAtlas label{display:flex;align-items:center;gap:8px}
 .elbowAtlas input{flex:1;min-width:0;height:40px}

@@ -1912,6 +1912,8 @@
     "hip-findings.html",
     "hip-bursae.js",
     "hip-bursa-paths.js",
+    "elbow-bursae.js",
+    "elbow-bursa-paths.js",
     "hip-bursa-menu.js",
     "hip-bursa.css",
     "endometrial-cancer.css",

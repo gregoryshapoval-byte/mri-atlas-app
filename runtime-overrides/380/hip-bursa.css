@@ -14,6 +14,7 @@
 .hipBursaPlanes button{min-height:40px}
 @media(max-height:500px){.hipBursaBar button{min-height:30px;font-size:12px}.hipBursaBar{padding:1px 5px 2px}}
 .hipBursaSwatch{width:5px;height:20px;border-radius:4px;flex:none}
-body[data-module=hip-mri] .labelModes button{white-space:nowrap;min-width:0;padding-inline:3px}
-body[data-module=hip-mri] .pointPopup{max-height:28%}
+body:is([data-module=hip-mri],[data-module=elbow-mri]) .labelModes button{white-space:nowrap;min-width:0;padding-inline:3px}
+body:is([data-module=hip-mri],[data-module=elbow-mri]) .pointPopup{max-height:28%}
 .hipDrawer .hipLabrumJump{background:#1d443f;color:#adf8e9;min-height:44px;width:100%;border-radius:9px}
+.hipBursaPlanes button:disabled{opacity:.65;font-size:12px;background:transparent}

@@ -4,6 +4,7 @@ import {masks,abdomenAnchor,linkedSpace} from '../runtime-overrides/380/space-ma
 import {addJointAnatomy} from '../build/runtime-assets/joint-anatomy.js';
 import {installNerves} from '../build/runtime-assets/knee-nerve-levels.js';
 import {installFields} from '../build/runtime-assets/ankle-fields.js';
+import {addElbowBursae} from '../build/runtime-assets/elbow-bursae.js';
 import {addHipBursae} from '../build/runtime-assets/hip-bursae.js';
 import {annotationSlice,regionGeometry} from '../build/runtime-assets/anatomy-regions-layer.js';
 import {spaces} from '../build/runtime-assets/peritoneum262-data.js';
@@ -11,7 +12,7 @@ import {spaces} from '../build/runtime-assets/peritoneum262-data.js';
 const root='build/runtime-assets/', overrides='runtime-overrides/380/';
 const json=name=>JSON.parse(readFileSync(root+name,'utf8'));
 const manifest=JSON.parse(readFileSync('release-inputs/current.json'));
-for(const name of ['space-masks22','peritoneum262','abdomen-mri','joint-anatomy','shoulder-anatomy','hip-bursae']){
+for(const name of ['space-masks22','peritoneum262','abdomen-mri','joint-anatomy','shoulder-anatomy','hip-bursae','elbow-bursae','elbow-bursa-paths']){
  const file=name+'.js';
  assert.ok([...manifest.additions,...manifest.overrides].includes(file));
  assert.equal(readFileSync(root+file,'utf8'),readFileSync(overrides+file,'utf8'),file);
@@ -108,6 +109,7 @@ for(const file of readdirSync(root).filter(n=>n.endsWith('-labels.json')&&!n.inc
  }
  if(name==='foot-mri')installFields(labels);
  if(name==='hip-mri')addHipBursae(labels);
+ if(name==='elbow-mri')addElbowBursae(labels);
  const raw=json(name+'-anatomy'+({'foot-mri':151,'knee-mri':149,'hip-mri':149}[name]||146)+'.json');
  let changed=0,fields=0;
  for(const [sid,cuts] of Object.entries(labels.seriesSlices))for(const [id,slice] of Object.entries(cuts)){
@@ -170,7 +172,7 @@ for(const file of readdirSync(root).filter(n=>n.endsWith('-labels.json')&&!n.inc
 assert.equal(stats.excluded,14);
 assert.ok(stats.atlases>=21);
 console.log(stats);
-assert.equal(stats.regions,1276+308); // 36 original hip bursa paths + 308 additional per-image ribbons
+assert.equal(stats.regions,1276+308+118); // additional per-image ribbons for hip and elbow
 
 // Exercise the real event handlers with a recording 2D context. No browser
 // layout or Android pixel rendering is implied by these assertions.

@@ -4,7 +4,7 @@ import {pageExamples,arcoExample,forms} from '../runtime-overrides/380/report-fo
 import {examples} from '../runtime-overrides/380/casebook421.js';
 import {reportGroups} from '../runtime-overrides/380/console-work.js';
 import {examplePages} from '../runtime-overrides/380/examples-entry421.js';
-import {hipPages} from '../runtime-overrides/380/hip275-data.js';
+import {hipPages} from '../build/runtime-assets/hip275-data.js';
 const pages = readdirSync(new URL('../build/runtime-assets/', import.meta.url)).filter(p=>p.endsWith('.html')).map(p=>p.slice(0,-5));
 const rows=[...forms,...examples], all=new Set(rows.map(r=>r.id));
 const used=new Set();

@@ -175,6 +175,7 @@ function jump(label, target) {
 const photosJump = jump('Снимки', gallery);
 jump('Схема', figure);
 const reportJump = jump('Описание', notes);
+reportJump.dataset.elbowReport='';
 const signsJump = jump('Признаки', description);
 const pairBox=h('div');pairBox.className='tendonTools';
 const relatedJump = jump('Сравнить', related);
