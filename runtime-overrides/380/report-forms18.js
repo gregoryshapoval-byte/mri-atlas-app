@@ -1707,7 +1707,9 @@ function liveExample221(page,q,hash,rows){
  const row=rows.find(r=>r.id===caseKey221(page,id));
  if(!normal&&complete221(sample?.description)&&complete221(sample?.conclusion)){
   const key=row?.id||'viewer221-'+page+'-'+id;
-  return {...sample,refs:row?.refs?.length?row.refs:sample.refs,id:key,comparisonId:row?.id||sample.comparisonId||key,
+  return {...sample,refs:row?.refs?.length?row.refs:sample.refs,id:key,comparisonId:row?.id||sample.comparisonId||
+    (page==='shoulder-stage9'&&id.startsWith('sugaya-')?'retear':
+     page==='shoulder-instability'&&id==='hill'?'labrum':key),
    notice:sample.notice||'Учебный пример по выбранному случаю. Размеры и сторона могут быть условными.'};
  }
  if(!normal&&row)return row;
@@ -1748,7 +1750,7 @@ export function showPageExample(page,entry,photoId){
   if(page==='perianal-cases')q.delete('case252');
  }
  const address=caseAddress221(page,q,location.hash);
- const guide=photoId?null:(examples221.get(address)??guideExample22(page,q,location.hash));
+ const guide=photoId?null:((page==='perianal-cases'&&q.get('guide419')==='stage8Followup'?'v221-fist':examples221.get(address))??guideExample22(page,q,location.hash));
  const selected=!photoId&&!q.has('guide419')&&location.hash!=='#assessment'
   ?caseKey221(page,q.get(caseParams221[page])):undefined;
  openForms(rows,entry,selected??guide??key);
