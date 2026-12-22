@@ -44,7 +44,7 @@ function render(){
  v.append(f.url?link(f.source,f.url):node('p',f.source,'muted'));if(f.licenseUrl)v.append(link('Лицензия',f.licenseUrl));
  if(f.normal){const p=node('p');p.append(link('Открыть норму в той же плоскости с точками →',normalUrl(f.normal)));v.append(p)}
  const diagram=$('diagram');diagram.replaceChildren(node('h2','Учебная схема · локализация'));diagram.insertAdjacentHTML('beforeend',scheme(active.scheme));diagram.append(node('p','Оригинальная условная схема, не сегментация показанного изображения.','muted'));
- const report=$('report');report.replaceChildren(node('h2','Что искать на МРТ'),node('p',active.sign),node('p',active.trap,'notice'),node('h3','Учебный пример описания (условный)'),node('p',active.description,'reportText'),node('h3','Заключение'),node('p',active.conclusion),button('Скопировать описание и заключение',async()=>{try{await navigator.clipboard.writeText(active.description+'\nЗаключение: '+ active.conclusion)}catch{const selection=window.getSelection();const range=document.createRange();range.selectNodeContents(report);selection.removeAllRanges();selection.addRange(range)}}));
+ const report=$('report');report.replaceChildren(node('h2','Что искать на МРТ'),node('p',active.sign),node('p',active.trap,'notice'),node('h3','Учебный пример описания (условный)'),node('p',active.description,'reportText'),node('h3','Заключение'),node('p',active.conclusion));
  shoulderConsole('biceps',active,cases,f);
 }
 $('closeZoom').onclick=()=>$('zoom').close();$('zoom').onclick=e=>{if(e.target===$('zoom'))$('zoom').close()};

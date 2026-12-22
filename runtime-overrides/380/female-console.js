@@ -161,7 +161,7 @@ export function femalePanel(kind,c,anchor,after=anchor,extra={}){
   const scope=kind==='ov'?host.parentElement:host;
   const plate=scope.querySelector('.case-scheme,.ec-scheme,.f12-scheme,.a11-scheme,.endoScheme,.ovGuideFigure,[data-case-scheme],.ovScheme');
   const end=plate||after;
-  const extra=following(end).filter(n=>!n.matches('.ec8-controls,.endoChoices,.ovPager,#adenoFrames,#myomaFrames,select,.fcStrip'));
+  const extra=following(end).filter(n=>!n.matches('.f12-links:has(a[href*=female-pelvis-mri]),.post-compare,.f12-phase,.ec8-controls,.endoChoices,.ovPager,#adenoFrames,#myomaFrames,select,.fcStrip'));
   foldCase(host,end,[below,...extra],id);
  });
  const param={adeno:'caseAdeno',myoma:'caseMyoma',ov:'ovcase',endo:'endocase',stage:'ucase281',cc:'ccdiff',ec:'ecdiff',vag:'vagcase',anomaly:'anomaly',floor:'floorCase',fist:'fistCase',post:'postCase'}[kind];

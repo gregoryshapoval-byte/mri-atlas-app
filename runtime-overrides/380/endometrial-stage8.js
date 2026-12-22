@@ -33,8 +33,8 @@ export function normalLinks(returnId,frame,kind='case'){
  return normals.map(([label,series,f])=>link('Норма · '+label,'female-pelvis-mri.html?'+new URLSearchParams({series,frame:f,profile:'uterus',structure:'3482',returnEc:returnId,returnEcKind:kind,returnFrame:frame,pelvisOrigin:'female'})));
 }
 export function editableReport(description,conclusion=''){
- const wrap=el('div',null,'ec8-report'),area=el('textarea');area.rows=6;area.value=description+(conclusion?'\nЗаключение: '+conclusion:'');area.setAttribute('aria-label','Редактируемый учебный пример');const status=el('output');status.setAttribute('aria-live','polite');
- wrap.append(el('h4','Учебный пример · не данные пациентки'),area,button('Копировать',async()=>{try{await navigator.clipboard.writeText(area.value);status.textContent='Скопировано';}catch{area.focus();area.select();status.textContent='Выделено для ручного копирования';}}),status);return wrap;
+ const wrap=el('div',null,'ec8-report'),area=el('textarea');area.rows=6;area.value=description+(conclusion?'\nЗаключение: '+conclusion:'');area.readOnly=true;area.setAttribute('aria-label','Учебный пример');
+ wrap.append(el('h4','Учебный пример · не данные пациентки'),area);return wrap;
 }
 function benignScheme(type){
  const n=el('figure',null,'ec-scheme');const pattern={

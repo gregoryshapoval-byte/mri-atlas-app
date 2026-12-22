@@ -282,22 +282,7 @@ export function tools(page) {
     const el=byId(id);
     const box=document.createElement('div');
     box.className='context';
-    const out=document.createElement('textarea');
-    out.readOnly=true;out.hidden=true;out.rows=5;out.style.width='100%';
-    const status=document.createElement('div');status.setAttribute('role','status');
-    async function copy(value){
-      out.hidden=true;
-      try{await navigator.clipboard.writeText(value);status.textContent='Скопировано'}
-      catch{
-        out.value=value;out.hidden=false;out.focus();out.select();
-        try{if(document.execCommand('copy')){out.hidden=true;status.textContent='Скопировано';return}}catch{}
-        status.textContent='Выделите текст и скопируйте вручную';
-      }
-    }
-    const label=id==='description'?'Описание':'Заключение';
-    box.append('Учебный пример. Сверьте все данные с исследованием.',document.createElement('br'),
-      button('Копировать пример',()=>copy('Учебный пример · '+label+'\n'+el.textContent)),
-      out,status);
+    box.textContent='Учебный пример. Сверьте данные с исследованием.';
     el.after(box);
   }
   const practice=byId('practice');

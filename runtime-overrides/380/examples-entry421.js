@@ -1,3 +1,4 @@
+import {modernize} from './case-ui427.js';
 import {routes426} from './routes426.js';
 // Lightweight routing table, verified against the example library by tests/examples-421.mjs.
 export const examplePages=new Set([
@@ -214,6 +215,7 @@ if(typeof document!=='undefined'){
  }
  const load=()=>installForms(page);
  const ready=()=>requestAnimationFrame(()=>{
+  if(hasExamples(page))modernize(page,showPageExample);
   installChoiceDesk(page);
   installDirect426(page);
   if(/^(epilepsy|neurofibromatosis|elbow-clinical|male-urethra|stress-fractures|testis-benign|presacral-masses|foot-stress|patella-atlas)$/.test(page)){
@@ -249,7 +251,7 @@ function followExample(page,entry){
  let pending=false;
  function update(){
   pending=false;
-  const hide=!entry.isConnected||document.querySelector('dialog[open],.fullscreenViewer')||
+  const hide=entry.hidden||!!document.getElementById('flat419')||!entry.isConnected||document.querySelector('dialog[open],.fullscreenViewer')||
    document.activeElement?.matches('input,textarea,[contenteditable=true]')||
    visible(entry)||[...document.querySelectorAll('#clinicalKeys button')].some(n=>n.textContent==='Пример'&&visible(n));
   if(hide){quick.hidden=true;return}

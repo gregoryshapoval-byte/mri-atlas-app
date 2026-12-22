@@ -33,8 +33,8 @@ export function frameViewer(panels,{start=0,onFrame=()=>{},zoom,original}={}){
  host.append(stage,nav,caption,choices);render();return host;
 }
 export function editableReport(description,conclusion=''){
- const wrap=el('div',null,'ec8-report'),area=el('textarea');area.rows=6;area.value=description+(conclusion?'\nЗаключение: '+conclusion:'');area.setAttribute('aria-label','Редактируемый учебный пример');const status=el('output');status.setAttribute('aria-live','polite');
- wrap.append(el('h4','Учебный пример · не данные пациентки'),area,button('Копировать',async()=>{try{await navigator.clipboard.writeText(area.value);status.textContent='Скопировано';}catch{area.focus();area.select();status.textContent='Выделено для ручного копирования';}}),status);return wrap;
+ const wrap=el('div',null,'ec8-report'),area=el('textarea');area.rows=6;area.value=description+(conclusion?'\nЗаключение: '+conclusion:'');area.readOnly=true;area.setAttribute('aria-label','Учебный пример');
+ wrap.append(el('h4','Учебный пример · не данные пациентки'),area);return wrap;
 }
 export function normalLinks(id,frame,kind='case'){
  return normals.map(([label,series,f])=>link('Норма · '+label,'female-pelvis-mri.html?'+new URLSearchParams({series,frame:f,profile:'cervix',structure:'3466',returnCc:id,returnCcKind:kind,returnFrame:frame,pelvisOrigin:'female'})));

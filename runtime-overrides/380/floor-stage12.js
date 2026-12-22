@@ -37,17 +37,20 @@ const fieldsets={
  fist:['Источник / внутреннее отверстие','Уровень влагалища / наружное отверстие','Длина и ширина','Отношение к сфинктерам','Отношение к levator ani / RIFIL','Вторичные ветви','Полости / абсцесс','T2 / DWI / ADC / КУ','Сетон / после лечения','Причина / опухоль / ЛТ','Уретра / пузырь / мочеточники']
 };
 function structuredMap(host,kind){
- const section=add(host,'details',null,'f12-card');add(section,'summary','Структурированный черновик · '+(kind==='floor'?'три компартмента':'карта свища'));
+ const section=add(host,'details',null,'f12-card');add(section,'summary','Что проверить · '+(kind==='floor'?'три компартмента':'карта свища'));
  const map=add(section,'div',null,'f12-grid'),fields=[];
  for(const name of fieldsets[kind]){const wrap=add(map,'div',null,'f12-field'),label=add(wrap,'label',name),s=add(label,'select');statusOptions.forEach(x=>s.append(option(x)));const note=add(wrap,'input');note.placeholder='Уточнение / размер';note.setAttribute('aria-label',name+' — уточнение');fields.push([name,s,note]);}
  const metrics=kind==='floor'?['Пузырь: покой (см)','Пузырь: максимум (см)','Шейка / свод: покой (см)','Шейка / свод: максимум (см)','ARJ: покой (см)','ARJ: максимум (см)','H: покой (см)','H: эвакуация (см)','M: покой (см)','M: эвакуация (см)','ARA: покой (°)','ARA: сокращение (°)','ARA: эвакуация (°)','Глубина ректоцеле (см)']:[];
  const inputs=add(section,'div',null,'f12-grid'),numbers=[];
  for(const name of metrics){const label=add(inputs,'label',name),i=add(label,'input');i.type='number';i.step='0.1';i.setAttribute('aria-label',name);numbers.push([name,i]);}
  if(kind==='floor')add(section,'p','PCL: выше «−», ниже «+». Числа не преобразуются автоматически в диагноз; передний и средний компартменты оценивать также после опорожнения.','f12-note');
- const draft=add(section,'textarea');draft.rows=8;draft.setAttribute('aria-label','Структурированный черновик');
- const status=add(section,'output');
- const build=()=>{draft.value=fields.map(([n,s,i])=>n+': '+s.value+(i.value.trim()?' — '+i.value.trim():'')).concat(numbers.filter(([,i])=>i.value.trim()!==''&&Number.isFinite(+i.value)).map(([n,i])=>n+': '+i.value)).join('\n');};
- section.append(button('Сформировать черновик',build),button('Копировать черновик',async()=>{if(!draft.value)build();try{await navigator.clipboard.writeText(draft.value);status.textContent='Скопировано'}catch{draft.focus();draft.select();status.textContent='Выделено для копирования'}}));build();
+ const summary=add(section,'output');summary.setAttribute('aria-live','polite');
+ section.oninput=()=>{
+  const selected=fields.filter(([,status,note])=>status.selectedIndex>0||note.value.trim()).map(([name,status,note])=>[name,status.value,note.value.trim()].filter(Boolean).join(' · '));
+  for(const [name,input] of numbers)if(input.value&&input.validity.valid)selected.push(name+' · '+input.value);
+  summary.textContent=selected.join(' / ');
+ };
+
 }
 function phaseComparison(t){
  const comparable=t.panels.filter(p=>p.src===t.panels.at(-1)?.src);

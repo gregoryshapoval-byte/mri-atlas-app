@@ -47,7 +47,7 @@ function render(){
    const canvas=node('div'),base=['axillary','interval','anterior','hagl'].includes(active.scheme)?'capsule-base':'ac-base';
    diagram.append(switcher(['Норма','Патология'],1,i=>{canvas.innerHTML=scheme(i?active.scheme:base)}),canvas);
  }else diagram.insertAdjacentHTML('beforeend',scheme(active.scheme));diagram.append(node('p','Оригинальная условная схема, не сегментация показанного изображения.','muted'));
- const report=$('report');report.replaceChildren(node('h2','Что искать на МРТ'),node('p',active.sign),node('p',active.trap,'notice'),node('h3','Учебный пример описания (условный)'),node('p',active.description,'reportText'),node('h3','Заключение'),node('p',active.conclusion),button('Скопировать описание и заключение',async()=>{try{await navigator.clipboard.writeText(active.description+'\nЗаключение: '+ active.conclusion)}catch{const selection=window.getSelection();const range=document.createRange();range.selectNodeContents(report);selection.removeAllRanges();selection.addRange(range)}}));
+ const report=$('report');report.replaceChildren(node('h2','Что искать на МРТ'),node('p',active.sign),node('p',active.trap,'notice'),node('h3','Учебный пример описания (условный)'),node('p',active.description,'reportText'),node('h3','Заключение'),node('p',active.conclusion));
  const topic=active.group==='ac'?'ac':active.group==='capsule'?'capsulitis':null;
  if(topic)report.append(shoulderVisibilityDetails(topic));
  shoulderConsole('joint',active,cases,f);

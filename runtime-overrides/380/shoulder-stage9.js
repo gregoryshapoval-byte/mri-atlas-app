@@ -46,7 +46,7 @@ function render(){
  const controls=node('div',null,'controls');for(const n of active.normals)controls.append(link(n.caption+' →',normalUrl(n)));
  v.append(node('h3','Нативная норма с анатомическими точками'),controls);
  const diagram=$('diagram');diagram.replaceChildren(node('h2','Учебная схема · локализация'));diagram.insertAdjacentHTML('beforeend',scheme(active.scheme));diagram.append(node('p','Условная схема, не сегментация снимка.','muted'));
- const report=$('report');report.replaceChildren(node('h2','Что искать'),node('p',active.sign),node('p',active.trap,'notice'),node('h3','Учебный пример описания (условный)'),node('p',active.description,'reportText'),node('h3','Заключение'),node('p',active.conclusion),button('Скопировать описание и заключение',async()=>{try{await navigator.clipboard.writeText(active.description+'\nЗаключение: '+active.conclusion)}catch{const sel=window.getSelection(),r=document.createRange();r.selectNodeContents(report);sel.removeAllRanges();sel.addRange(r)}}));
+ const report=$('report');report.replaceChildren(node('h2','Что искать'),node('p',active.sign),node('p',active.trap,'notice'),node('h3','Учебный пример описания (условный)'),node('p',active.description,'reportText'),node('h3','Заключение'),node('p',active.conclusion));
  if(active.reference)report.append(link('Клинический источник →',active.reference));
  shoulderConsole('postop',active,cases,f);
 }

@@ -7,6 +7,7 @@ nav,.line{display:flex;gap:6px;flex-wrap:wrap;align-items:center}nav{margin:6px 
 <main></main><dialog><nav><button data-z="1">Весь кадр</button><button data-z="2">×2</button><button data-z="4">×4</button><button id="close">Закрыть</button></nav><div id="pan"><img alt="Увеличенный вид"></div></dialog>
 <script type="module">
 import {data} from './disc-nerve-data.js';
+import {displayExamples,pageExamples} from './report-forms18.js';
 const $=q=>document.querySelector(q),main=$('main'),topic=$('#topic'),pop=$('dialog'),pan=$('#pan');
 function scale(z){if(pan.dataset.case)save(pan.dataset.case,z);pan.firstChild.style.width=z*100+'%';pan.scrollTop=(pan.scrollHeight-pan.clientHeight)/2;pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)/2}
 document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>scale(+b.dataset.z));
@@ -384,39 +385,23 @@ function resetReport(){
  for(const k of ['postReport','stenosis','fields'])sessionStorage.removeItem('spine6.'+k)
 }
 function report(){
- const fresh=()=>({history:'',limits:'',other:'',rows:reportLevels.map(()=>['',''])});
- let doc=read('postReport',fresh()),l=read('stenosis',[3])[0];
- main.innerHTML='<nav>'+goSpine('postop','После операции')+goSpine('stenosis','Оценки стеноза')+goSpine('root','Корешки')+'</nav><small>Поясничный отдел · черновик сохраняется в этой вкладке. Не вводи персональные данные. Перед следующим пациентом очисти исследование.</small><button id="restart">Новое исследование</button><label>Операция, срок, сравнение<textarea id="history10" rows="2"></textarea></label><label>Методика, нумерация и ограничения<textarea id="limits10" rows="2"></textarea></label>'+pick('level10','Уровень',reportLevels,l)+'<p id="grade10"></p><label>Диск, декомпрессия, корешки и мягкие ткани<textarea id="detail10" rows="3"></textarea></label><label>В заключение · только значимое<textarea id="key10" rows="2"></textarea></label><button id="erase">Очистить уровень</button><p><label>Общие изменения и смежные сегменты<textarea id="other10" rows="2"></textarea></label></p><h2>Описание и краткое заключение</h2><small>Выбранные оценки из раздела стеноза включаются автоматически. Проверь сторону и уровень.</small><textarea id="result10" rows="10" readonly></textarea><button id="copy">Копировать</button>';
- function output(){
-  save('postReport',doc);
-  const grades=read('stenosis',[0,[]])[1],lines=[],summary=[];
-  reportLevels.forEach((level,i)=>{
-   const grade=gradeText(grades[i]||[],i),[detail,key]=doc.rows[i].map(x=>x.trim());
-   if(i===l)$('#grade10').textContent=grade||'Оценки стеноза не выбраны';
-   if(detail||grade)lines.push(level+'. '+[grade,detail].filter(Boolean).join(' '));
-   if(key)summary.push(level+' — '+key)
-  });
-  const result=$('#result10');
-  result.value=[doc.history.trim(),doc.limits.trim(),...lines,doc.other.trim(),summary.length?'Заключение\n'+summary.join('\n'):''].filter(Boolean).join('\n');
-  $('#copy').disabled=!result.value;$('#copy').textContent='Копировать'
+ main.innerHTML='<nav>'+goSpine('postop','После операции')+goSpine('stenosis','Оценки стеноза')+goSpine('root','Корешки')+'</nav>';
+ const grades=read('stenosis',[0,[]])[1];
+ const list=document.createElement('ul');
+ reportLevels.forEach((level,i)=>{
+  const grade=gradeText(grades[i]||[],i);
+  if(!grade)return;
+  const item=document.createElement('li');item.textContent=level+' · '+grade;list.append(item);
+ });
+ if(list.children.length){
+  const title=document.createElement('h3');title.textContent='Выбранные оценки стеноза';main.append(title,list);
  }
- function sync(){
-  for(const [id,obj,k] of [['history10',doc,'history'],['limits10',doc,'limits'],['other10',doc,'other'],['detail10',doc.rows[l],0],['key10',doc.rows[l],1]]){
-   const el=$('#'+id);el.value=obj[k];el.oninput=()=>{obj[k]=el.value;output()}
-  }
-  output()
- }
- $('#level10').onchange=e=>{l=+e.target.value;sync()};
- $('#erase').onclick=()=>{
-  if(!confirm('Стереть текст и оценки стеноза '+reportLevels[l]+'?'))return;
-  const grades=read('stenosis',null);if(grades){grades[1][l].fill(0);save('stenosis',grades)}
-  doc.rows[l]=['',''];sync()
- };
- $('#restart').onclick=()=>{if(confirm('Очистить описание, заключение, оценки стеноза и признаки миелопатии?')){resetReport();report()}};
- sync();wire('#result10')
+ const host=document.createElement('section');
+ host.id='spineExamples';main.append(host);
+ displayExamples(host,pageExamples('spine-guide'));
 }
-
 function render(){
+ const shortcut=document.getElementById('formLink18');
  serial++;const k=location.hash.slice(1);topic.value=['postop','report','infection','cord','tail','stenosis','neck','chest','marrow','trauma','tumor','cerv','thor','lum','count','cases'].includes(k)?k:'root';
  switch(topic.value){
  case 'postop':postop();break;case 'report':report();break;
@@ -428,6 +413,8 @@ function render(){
  case 'trauma':trauma();break;
  case 'tumor':tumor();break;
  case 'cerv':upper(true);break;case 'thor':upper(false);break;case 'lum':lumbar();break;case 'cases':cases();break;case 'count':count();break;default:root()}
+ if(shortcut&&!shortcut.isConnected)main.before(shortcut);
+ if(shortcut)shortcut.hidden=topic.value==='report';
  window.scrollTo(0,0)
 }
 topic.onchange=()=>location.hash=topic.value;window.onhashchange=render;render();
