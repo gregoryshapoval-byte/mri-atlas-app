@@ -1,0 +1,39 @@
+version	area	query	target	rank	first	second	third
+before	brain	вентрикуломегалия при тесных конвекситальных бороздах	csf-disorders.html?case306=vertex	0	atrophy.html	csf-disorders.html	csf-disorders.html?condition306=low#neuro306
+before	orbits	увеличены брюшки наружных мышц глаза сухожилия сохранены	orbit-muscles.html?topic=ted&desk18=muscleChecks&guide419=muscleChecks#muscleChecks	0	-	-	-
+before	temporal-bone	рестрикция на месте операции в барабанной полости	middle-ear-cholesteatoma.html	0	-	-	-
+before	spine	отек смежных замыкательных пластинок изменен сигнал диска	spinal-infection.html?focus252=modic&tab252=features	0	-	-	-
+before	face-neck	опухоль носоглотки распространяется вдоль второй ветви тройничного нерва	focus21.html?topic=naso&shot=v2	0	-	-	-
+before	shoulder	отечная подостная и киста у спиногленоидальной вырезки	shoulder-stage8.html?case=distal&frame=0	0	-	-	-
+before	elbow	частично повреждено сухожилие бицепса у бугристости лучевой кости	elbow-clinical.html?pattern252=5	0	elbow-clinical.html	-	-
+before	wrist	отек полулунной кости со стороны локтевой плюс вариант	wrist-clinical.html#ulnocarpal-impaction	0	-	-	-
+before	knee	медиальный мениск выдавлен кнаружи дефект у заднего корня	knee-navigator.html#case=meniscus-posterior-root-three-planes	0	-	-	-
+before	hip	уплощение и коллапс головки бедра	osteonecrosis.html?guide419=stages275&finding22=collapse#stages275	0	osteonecrosis.html	-	-
+before	male-pelvis	в переходной зоне простаты темный на т2 узел с рестрикцией	prostate-cancer.html?guide419=assessment&finding22=tz#assessment	0	-	-	-
+before	female-pelvis	опухоль шейки матки с выходом в параметральную клетчатку	cervical-cancer.html?ucase281=cc-6&frame=1#real281	0	-	-	-
+before	abdomen	перегородки в кисте почки накапливают контраст	kidneys.html?guide419=bos456#bos456	0	-	-	-
+before	breast	сегментарное немассовое усиление мелкими кольцами	breast-mri.html?guide419=texture419&finding22=ring#texture419	0	breast-mri.html	-	-
+before	foot	расхождение концов ахилла	ankle-tendons.html?case274=g10#criteria274	0	-	-	-
+before	bones	диффузно снижен т1 сигнал замещение костного мозга	bone-diffuse.html#replacement	0	-	-	-
+before	upper-limb	денервационный отек разгибателей предплечья	focus21.html?topic=forearm	0	-	-	-
+before	lower-limb	жировой узел в мышцах бедра с толстыми септами	focus21.html?topic=leg&shot=alt-leg	0	-	-	-
+before	pelvis	опухоль прямой кишки прилежит к фасции мезоректума	rectal-cancer.html?tab252=cases&case252=mrf	0	-	-	-
+after	brain	вентрикуломегалия при тесных конвекситальных бороздах	csf-disorders.html?case306=vertex	0	atrophy.html	csf-disorders.html	csf-disorders.html?condition306=low#neuro306
+after	orbits	увеличены брюшки наружных мышц глаза сухожилия сохранены	orbit-muscles.html?topic=ted&desk18=muscleChecks&guide419=muscleChecks#muscleChecks	0	-	-	-
+after	temporal-bone	рестрикция на месте операции в барабанной полости	middle-ear-cholesteatoma.html	0	-	-	-
+after	spine	отек смежных замыкательных пластинок изменен сигнал диска	spinal-infection.html?focus252=modic&tab252=features	1	spinal-infection.html?focus252=modic&tab252=features	-	-
+after	face-neck	опухоль носоглотки распространяется вдоль второй ветви тройничного нерва	focus21.html?topic=naso&shot=v2	0	-	-	-
+after	shoulder	отечная подостная и киста у спиногленоидальной вырезки	shoulder-stage8.html?case=distal&frame=0	1	shoulder-stage8.html?case=distal&frame=0	-	-
+after	elbow	частично повреждено сухожилие бицепса у бугристости лучевой кости	elbow-clinical.html?pattern252=5	0	biceps-elbow.html	-	-
+after	wrist	отек полулунной кости со стороны локтевой плюс вариант	wrist-clinical.html#ulnocarpal-impaction	1	wrist-clinical.html#ulnocarpal-impaction	-	-
+after	knee	медиальный мениск выдавлен кнаружи дефект у заднего корня	knee-navigator.html#case=meniscus-posterior-root-three-planes	1	knee-navigator.html#case=meniscus-posterior-root-three-planes	-	-
+after	hip	уплощение и коллапс головки бедра	osteonecrosis.html?guide419=stages275&finding22=collapse#stages275	1	osteonecrosis.html?guide419=stages275&finding22=collapse#stages275	-	-
+after	male-pelvis	в переходной зоне простаты темный на т2 узел с рестрикцией	prostate-cancer.html?guide419=assessment&finding22=tz#assessment	1	prostate-cancer.html?guide419=assessment&finding22=tz#assessment	-	-
+after	female-pelvis	опухоль шейки матки с выходом в параметральную клетчатку	cervical-cancer.html?ucase281=cc-6&frame=1#real281	0	-	-	-
+after	abdomen	перегородки в кисте почки накапливают контраст	kidneys.html?guide419=bos456#bos456	1	kidneys.html?guide419=bos456#bos456	-	-
+after	breast	сегментарное немассовое усиление мелкими кольцами	breast-mri.html?guide419=texture419&finding22=ring#texture419	0	breast-mri.html?guide419=texture419#texture419	-	-
+after	foot	расхождение концов ахилла	ankle-tendons.html?case274=g10#criteria274	0	-	-	-
+after	bones	диффузно снижен т1 сигнал замещение костного мозга	bone-diffuse.html#replacement	1	bone-diffuse.html#replacement	-	-
+after	upper-limb	денервационный отек разгибателей предплечья	focus21.html?topic=forearm	1	focus21.html?topic=forearm	focus21.html?topic=adductor	-
+after	lower-limb	жировой узел в мышцах бедра с толстыми септами	focus21.html?topic=leg&shot=alt-leg	1	focus21.html?topic=leg&shot=alt-leg	-	-
+after	pelvis	опухоль прямой кишки прилежит к фасции мезоректума	rectal-cancer.html?tab252=cases&case252=mrf	0	-	-	-

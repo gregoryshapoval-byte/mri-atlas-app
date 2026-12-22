@@ -8,3 +8,23 @@ function render(){const host=el('realCase');host.replaceChildren();if(!selected)
  ], {fold:true,target:review});const credit=make('p',null,'caseCredit'),a=make('a','Jaju, Yeom & Ryan, 2022 · Fig. '+c.figure);a.href='https://doi.org/10.3390/diagnostics12040961';a.target='_blank';a.rel='noopener';credit.append(a,document.createTextNode(' · © 2022 авторы · CC BY 4.0. WebP без потерь; исходное разрешение и RGB-пиксели сохранены. Панели разделены для показа. Русский разбор — MRIAtlas.'));review.append(credit);}
 function refresh(){const items=visible();if(!items.includes(selected))selected=items[0];el('caseSelect').replaceChildren();for(const c of items){const o=make('option',c.title);o.value=c.id;el('caseSelect').append(o);}el('caseSelect').value=selected?.id||'';el('caseCount').textContent=`Найдено ${items.length} из ${cases.length}`;for(const id of ['caseSelect','casePrev','caseNext'])el(id).disabled=!items.length;render();}
 el('caseSelect').onchange=e=>{selected=cases.find(c=>c.id===e.target.value);render();};el('caseGroup').onchange=e=>{group=e.target.value;refresh();};el('caseSearch').oninput=e=>{query=e.target.value.trim().toLowerCase();refresh();};for(const[id,delta]of [['casePrev',-1],['caseNext',1]])el(id).onclick=()=>{const items=visible();selected=items[(items.indexOf(selected)+delta+items.length)%items.length];refresh();};initPanelZoom();refresh();
+
+// The second viewer can mount above this gallery after deeplink252 positions
+// the case. Recheck once after layout, without taking over manual navigation.
+const requestedCase=new URLSearchParams(location.search).get('case252');
+if(requestedCase&&!location.hash&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+ const stop=new AbortController();
+ const cancel=()=>stop.abort();
+ for(const event of ['pointerdown','keydown','wheel','touchstart','pagehide']){
+  addEventListener(event,cancel,{capture:true,passive:true,signal:stop.signal});
+ }
+ addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(stop.signal.aborted)return;
+  cancel();
+  if(selected?.id!==requestedCase||location.hash||document.querySelector('dialog[open]'))return;
+  const panel=el('realCase').querySelector('.panelCrop, img');
+  if(!panel)return;
+  const rect=panel.getBoundingClientRect();
+  if(rect.top>=innerHeight||rect.bottom<=0)el('realCase').scrollIntoView({block:'start',behavior:'instant'});
+ })),{once:true,signal:stop.signal});
+}

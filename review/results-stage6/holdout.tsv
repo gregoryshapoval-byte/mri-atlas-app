@@ -1,0 +1,39 @@
+version	area	query	target	rank	first	second	third
+before	brain	перивентрикулярные очаги гиперинтенсивные на флаир	small-vessel.html?condition306=fazekas&case306=pvh2&wmCompare=1&guide419=white-matter-comparisons#white-matter-comparisons	0	small-vessel.html	small-vessel.html?condition306=fazekas#neuro306	toxic-hypoxic.html
+before	orbits	утолщены глазодвигательные мышцы с вовлечением сухожилия	orbit-muscles.html?topic=myositis	0	orbits-optic.html	-	-
+before	temporal-bone	лицевой нерв накапливает контраст в канале	facial-nerve-temporal.html	0	-	-	-
+before	spine	спинной мозг отечен расширены перимедуллярные вены	dural-av-fistula.html?branch=spine	0	-	-	-
+before	face-neck	узел в ткани слюнной железы	salivary-glands.html?guide419=neck-features#neck-features	0	salivary-glands.html	salivary-glands.html?neckFeature252=node	-
+before	shoulder	киста в вырезке лопатки отек надостной и подостной мышц	shoulder-stage8.html?case=proximal&frame=0	0	-	-	-
+before	elbow	изменено общее сухожилие разгибателей у латерального надмыщелка	elbow-clinical.html?pattern252=1	0	elbow-clinical.html	-	-
+before	wrist	перфорация в центре диска тфхк	wrist-clinical.html#central	0	wrist-clinical.html	-	-
+before	knee	нарушено менискокапсулярное соединение заднего рога внутреннего мениска	knee.html?guide419=rampClassification335#rampClassification335	0	knee.html	-	-
+before	hip	эндометриоз по ходу седалищного нерва у седалищной вырезки	hip-soft.html?case421=sci#sci	0	-	-	-
+before	male-pelvis	раннее накопление контраста в ложе простаты после рпэ	prostate-recurrence.html?guide419=assessment#assessment	0	-	-	-
+before	female-pelvis	киста яичника яркая на т1 с затенением на т2	orads-mri.html?ovcase=endo&frame=2#real	0	-	-	-
+before	abdomen	киста поджелудочной железы сообщается с главным протоком	pancreas.html?guide419=kyoto#kyoto	0	-	-	-
+before	breast	асимметрично выражено фоновое усиление	breast-bpe.html?guide419=levels#levels	0	breast-mri.html	small-vessel.html	-
+before	foot	продольное расщепление малоберцового сухожилия за наружной лодыжкой	ankle-tendons.html?case274=g16#criteria274	0	-	-	-
+before	bones	субхондральная линия на фоне отека костного мозга	bone-marrow.html?focus252=edema&tab252=features	0	osteonecrosis.html	-	-
+before	upper-limb	денервация в зоне заднего межкостного нерва	elbow-nerves.html?from=upper-limb&guide419=topic271-pin#topic271-pin	0	-	-	-
+before	lower-limb	отек приводящих мышц бедра по типу денервации	focus21.html?topic=adductor	0	-	-	-
+before	pelvis	опухоль прямой кишки признаки венозной инвазии	rectal-cancer.html?tab252=cases&case252=emvi	0	-	-	-
+after	brain	перивентрикулярные очаги гиперинтенсивные на флаир	small-vessel.html?condition306=fazekas&case306=pvh2&wmCompare=1&guide419=white-matter-comparisons#white-matter-comparisons	1	small-vessel.html?condition306=fazekas&case306=pvh2&wmCompare=1&guide419=white-matter-comparisons#white-matter-comparisons	-	-
+after	orbits	утолщены глазодвигательные мышцы с вовлечением сухожилия	orbit-muscles.html?topic=myositis	3	orbit-muscles.html?topic=ted&desk18=muscleChecks&guide419=muscleChecks#muscleChecks	orbit-muscles.html?topic=ted	orbit-muscles.html?topic=myositis
+after	temporal-bone	лицевой нерв накапливает контраст в канале	facial-nerve-temporal.html	0	-	-	-
+after	spine	спинной мозг отечен расширены перимедуллярные вены	dural-av-fistula.html?branch=spine	1	dural-av-fistula.html?branch=spine	-	-
+after	face-neck	узел в ткани слюнной железы	salivary-glands.html?guide419=neck-features#neck-features	1	salivary-glands.html?guide419=neck-features#neck-features	-	-
+after	shoulder	киста в вырезке лопатки отек надостной и подостной мышц	shoulder-stage8.html?case=proximal&frame=0	1	shoulder-stage8.html?case=proximal&frame=0	-	-
+after	elbow	изменено общее сухожилие разгибателей у латерального надмыщелка	elbow-clinical.html?pattern252=1	1	elbow-clinical.html?pattern252=1	-	-
+after	wrist	перфорация в центре диска тфхк	wrist-clinical.html#central	0	wrist-clinical.html	-	-
+after	knee	нарушено менискокапсулярное соединение заднего рога внутреннего мениска	knee.html?guide419=rampClassification335#rampClassification335	1	knee.html?guide419=rampClassification335#rampClassification335	-	-
+after	hip	эндометриоз по ходу седалищного нерва у седалищной вырезки	hip-soft.html?case421=sci#sci	1	hip-soft.html?case421=sci#sci	-	-
+after	male-pelvis	раннее накопление контраста в ложе простаты после рпэ	prostate-recurrence.html?guide419=assessment#assessment	1	prostate-recurrence.html?guide419=assessment#assessment	-	-
+after	female-pelvis	киста яичника яркая на т1 с затенением на т2	orads-mri.html?ovcase=endo&frame=2#real	2	orads-mri.html?guide419=score#score	orads-mri.html?ovcase=endo&frame=2#real	-
+after	abdomen	киста поджелудочной железы сообщается с главным протоком	pancreas.html?guide419=kyoto#kyoto	1	pancreas.html?guide419=kyoto#kyoto	-	-
+after	breast	асимметрично выражено фоновое усиление	breast-bpe.html?guide419=levels#levels	1	breast-bpe.html?guide419=levels#levels	-	-
+after	foot	продольное расщепление малоберцового сухожилия за наружной лодыжкой	ankle-tendons.html?case274=g16#criteria274	1	ankle-tendons.html?case274=g16#criteria274	-	-
+after	bones	субхондральная линия на фоне отека костного мозга	bone-marrow.html?focus252=edema&tab252=features	1	bone-marrow.html?focus252=edema&tab252=features&from=bones	shoulder-navigator.html?sign=line	knee-sif.html
+after	upper-limb	денервация в зоне заднего межкостного нерва	elbow-nerves.html?from=upper-limb&guide419=topic271-pin#topic271-pin	1	elbow-nerves.html?from=upper-limb&guide419=topic271-pin#topic271-pin	-	-
+after	lower-limb	отек приводящих мышц бедра по типу денервации	focus21.html?topic=adductor	1	focus21.html?topic=adductor	-	-
+after	pelvis	опухоль прямой кишки признаки венозной инвазии	rectal-cancer.html?tab252=cases&case252=emvi	1	rectal-cancer.html?tab252=cases&case252=emvi	-	-

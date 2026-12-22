@@ -342,11 +342,17 @@ export function matchFindings(raw,region=''){
  const text=key(raw);
  // Preserve named shortcuts (including named examples with "без разрыва").
  if(!strict.explicit&&!/[?±−]/.test(raw)&&directCases(raw,region).length)return strict;
- if(denial.test(text)||/[?±−]/.test(raw))return {...strict,explicit:true,prompt:denied};
+ // A preserved tendon does not negate an enlarged extraocular muscle belly.
+ // Only allow this qualifier for the muscle comparison. Any other denial still blocks it.
+ const withoutTendons=text.replace(/(?:^| )сухожилия сохранены(?= |$)/u,' ').trim();
+ const sparing=withoutTendons!==text;
+ if(denial.test(withoutTendons)||/[?±−]/.test(raw))return {...strict,explicit:true,prompt:denied};
  // Never relax the user's explicit combination, a measurement or an operator.
  if(strict.explicit||/[+!?<>]|(?:^|\s)[–—-]|(?:^|\s)\d/.test(raw))return strict;
  parsePhrase??=phraseIndex(combinations,aliases,key);
- const hits=parsePhrase(text);
+ const hits=parsePhrase(withoutTendons);
+ if(sparing&&(!hits.has('Глазодвигательные мышцы')||!hits.has('Утолщение')))
+  return {...strict,explicit:true,prompt:denied};
  if(hits.size<2)return strict;
  if(incompatible.some(pair=>pair.every(label=>hits.has(label))))
   return {...strict,explicit:true,prompt:'Уточните один вариант или выполните два отдельных поиска.'};
@@ -357,6 +363,7 @@ export function matchFindings(raw,region=''){
  let outside=false;
  for(const [area,url,title,set,cue] of combinations){
   if(!inScope(area,region)||!inScope(area,requested))continue;
+  if(sparing&&!(set.includes('Глазодвигательные мышцы')&&set.includes('Утолщение')))continue;
   const signs=set.filter(s=>hits.has(s));
   if(signs.length<2)continue;
   if(organs.size&&(organs.size>1||!organs.has(area))){outside=true;continue}

@@ -87,3 +87,18 @@ for(const [area,url,title,signs,cue] of combinations){
 }
 console.log('Distinct sign sets',new Set(combinations.map(r=>r[3].slice().sort().join('|'))).size,
  'topics',new Set(combinations.map(r=>r[1])).size);
+
+// A neutral extraocular tendon qualifier may coexist with a positive muscle
+// finding. Do not ignore other negative signs or generate unrelated matches.
+for(const raw of ['не увеличены брюшки мышц орбиты сухожилия сохранены',
+ 'сухожилия сохранены утолщение наружных мышц глаза отсутствует',
+ 'утолщение сухожилий не выявлено сухожилия сохранены',
+ 'расхождение концов ахилла сухожилия сохранены','нет расхождения концов ахилла',
+ 'нет выхода в параметральную клетчатку при опухоли шейки матки',
+ 'немассовое усиление без групп мелких колец',
+ 'сегментарное немассовое усиление clumped и мелкими кольцами']){
+ assert.deepEqual(matchFindings(raw).rows,[],raw);
+}
+const muscle=matchFindings('увеличение брюшек мышц орбиты, сухожилия сохранены').rows;
+assert.ok(muscle.length&&muscle.every(r=>r.url.startsWith('orbit-muscles.html?')));
+assert.equal(matchFindings('бицепс у бугристости лучевой кости').rows[0].url,'biceps-elbow.html');

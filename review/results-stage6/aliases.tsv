@@ -1,0 +1,45 @@
+version	area	query	target	actual	rank	in_view	title
+before	knee	Outerbridge	cartilage.html#compare326	cartilage.html?guide419=compare326#compare326	1	1	Шкалы: указывать название Модифицированная Outerbridge ниже — применяе
+before	knee	аутербридж	cartilage.html#compare326	cartilage.html?guide419=compare326#compare326	1	1	Шкалы: указывать название Модифицированная Outerbridge ниже — применяе
+before	male-pelvis	PI-RADS	prostate-cancer.html#assessment	prostate-cancer.html?guide419=assessment#assessment	1	1	Проверить сочетание баллов Указаны стартовые баллы. Выберите значения
+before	male-pelvis	Плотность ПСА	prostate-cancer.html#primaryVolume	prostate-cancer.html?guide419=primaryVolume#primaryVolume	1	1	Плотность ПСА · калькулятор и риск Готовый объём Три размера Общий ПСА
+before	male-pelvis	PSAD	prostate-cancer.html#primaryVolume	prostate-cancer.html?guide419=primaryVolume#primaryVolume	1	1	Плотность ПСА · калькулятор и риск Готовый объём Три размера Общий ПСА
+before	male-pelvis	объем простаты	prostate-cancer.html#primaryVolume	prostate-cancer.html?guide419=primaryVolume#primaryVolume	1	1	Плотность ПСА · калькулятор и риск Готовый объём Три размера Общий ПСА
+before	male-pelvis	плотность PSA	prostate-cancer.html#primaryVolume	prostate-cancer.html?guide419=primaryVolume#primaryVolume	1	1	Плотность ПСА · калькулятор и риск Готовый объём Три размера Общий ПСА
+before	male-pelvis	PI-RR	prostate-recurrence.html#assessment	prostate-recurrence.html?guide419=assessment#assessment	1	1	Проверить категорию одного очага Баллы серий выбирает врач по таблице
+before	pelvis	VI-RADS	virads.html#u9rules	virads.html?guide419=u9rules#u9rules	1	1	Проверка сочетаний VI-RADS VI-RADS · 2018 ⓘ Только для первичной оценк
+before	pelvis	вирадс	virads.html#u9rules	virads.html?guide419=u9rules#u9rules	1	1	Проверка сочетаний VI-RADS VI-RADS · 2018 ⓘ Только для первичной оценк
+before	female-pelvis	Рак шейки матки	cervical-cancer.html?stageGuide=1#ccGuide	cervical-cancer.html?stageGuide=1&guide419=ccGuide#ccGuide	1	1	Определить стадию рака шейки матки FIGO · шейка · 2018 +1 ⓘ Первичное
+before	female-pelvis	РШМ	cervical-cancer.html?stageGuide=1#ccGuide	cervical-cancer.html?stageGuide=1&guide419=ccGuide#ccGuide	1	1	Определить стадию рака шейки матки FIGO · шейка · 2018 +1 ⓘ Первичное
+before	female-pelvis	Рак эндометрия	endometrial-cancer.html#ec-stages	endometrial-cancer.html?guide419=ec-stages#ec-stages	1	1	Стадии FIGO 2023 FIGO · эндометрий · 2023 ⓘ Окончательная стадия опира
+before	female-pelvis	FIGO 2023	endometrial-cancer.html#ec-stages	endometrial-cancer.html?guide419=ec-stages#ec-stages	1	1	Стадии FIGO 2023 FIGO · эндометрий · 2023 ⓘ Окончательная стадия опира
+before	female-pelvis	Миома	fibroids.html#myomaGuide	fibroids.html?guide419=myomaGuide#myomaGuide	1	1	Определить тип миомы по расположению Где расположен узел? Выберите отн
+before	female-pelvis	тип миомы FIGO	fibroids.html#myomaGuide	fibroids.html?guide419=myomaGuide#myomaGuide	1	1	Определить тип миомы по расположению Где расположен узел? Выберите отн
+before	female-pelvis	O-RADS MRI	orads-mri.html#score	orads-mri.html?guide419=score#score	1	1	Оценка O-RADS MRI O-RADS MRI · 2022 ⓘ Острая боль · перекрут придатков
+before	female-pelvis	образование придатков	orads-mri.html#score	orads-mri.html?guide419=score#score	1	1	Оценка O-RADS MRI O-RADS MRI · 2022 ⓘ Острая боль · перекрут придатков
+before	breast	TNM МЖ	breast-staging.html#breastT	breast-staging.html?guide419=breastT#breastT	1	1	Оценить местную категорию T До лечения, при подтверждённом инвазивном
+before	breast	Циферблат	breast-mri.html#breastClock	breast-mri.html?guide419=breastClock#breastClock	1	1	Часы и сторона пациента Вид спереди · сторона пациента ПРАВАЯ · R 12 6
+before	breast	локализация по часам	breast-mri.html#breastClock	breast-mri.html?guide419=breastClock#breastClock	1	1	Часы и сторона пациента Вид спереди · сторона пациента ПРАВАЯ · R 12 6
+before	breast	Лимфоузлы МЖ	breast-staging.html#nodes	breast-staging.html?guide419=nodes#nodes	1	1	Регионарные лимфоузлы Признак Изменение коры лимфоузла Отличие Оцените
+after	knee	Outerbridge	cartilage.html#compare326	cartilage.html?guide419=compare326#compare326	1	1	Шкалы: указывать название Модифицированная Outerbridge ниже — применяе
+after	knee	аутербридж	cartilage.html#compare326	cartilage.html?guide419=compare326#compare326	1	1	Шкалы: указывать название Модифицированная Outerbridge ниже — применяе
+after	male-pelvis	PI-RADS	prostate-cancer.html#assessment	prostate-cancer.html?guide419=assessment#assessment	1	1	Проверить сочетание баллов Указаны стартовые баллы. Выберите значения
+after	male-pelvis	Плотность ПСА	prostate-cancer.html#primaryVolume	prostate-cancer.html?guide419=primaryVolume#primaryVolume	1	1	Плотность ПСА · калькулятор и риск Готовый объём Три размера Общий ПСА
+after	male-pelvis	PSAD	prostate-cancer.html#primaryVolume	prostate-cancer.html?guide419=primaryVolume#primaryVolume	1	1	Плотность ПСА · калькулятор и риск Готовый объём Три размера Общий ПСА
+after	male-pelvis	объем простаты	prostate-cancer.html#primaryVolume	prostate-cancer.html?guide419=primaryVolume#primaryVolume	1	1	Плотность ПСА · калькулятор и риск Готовый объём Три размера Общий ПСА
+after	male-pelvis	плотность PSA	prostate-cancer.html#primaryVolume	prostate-cancer.html?guide419=primaryVolume#primaryVolume	1	1	Плотность ПСА · калькулятор и риск Готовый объём Три размера Общий ПСА
+after	male-pelvis	PI-RR	prostate-recurrence.html#assessment	prostate-recurrence.html?guide419=assessment#assessment	1	1	Проверить категорию одного очага Баллы серий выбирает врач по таблице
+after	pelvis	VI-RADS	virads.html#u9rules	virads.html?guide419=u9rules#u9rules	1	1	Проверка сочетаний VI-RADS VI-RADS · 2018 ⓘ Только для первичной оценк
+after	pelvis	вирадс	virads.html#u9rules	virads.html?guide419=u9rules#u9rules	1	1	Проверка сочетаний VI-RADS VI-RADS · 2018 ⓘ Только для первичной оценк
+after	female-pelvis	Рак шейки матки	cervical-cancer.html?stageGuide=1#ccGuide	cervical-cancer.html?stageGuide=1&guide419=ccGuide#ccGuide	1	1	Определить стадию рака шейки матки FIGO · шейка · 2018 +1 ⓘ Первичное
+after	female-pelvis	РШМ	cervical-cancer.html?stageGuide=1#ccGuide	cervical-cancer.html?stageGuide=1&guide419=ccGuide#ccGuide	1	1	Определить стадию рака шейки матки FIGO · шейка · 2018 +1 ⓘ Первичное
+after	female-pelvis	Рак эндометрия	endometrial-cancer.html#ec-stages	endometrial-cancer.html?guide419=ec-stages#ec-stages	1	1	Стадии FIGO 2023 FIGO · эндометрий · 2023 ⓘ Окончательная стадия опира
+after	female-pelvis	FIGO 2023	endometrial-cancer.html#ec-stages	endometrial-cancer.html?guide419=ec-stages#ec-stages	1	1	Стадии FIGO 2023 FIGO · эндометрий · 2023 ⓘ Окончательная стадия опира
+after	female-pelvis	Миома	fibroids.html#myomaGuide	fibroids.html?guide419=myomaGuide#myomaGuide	1	1	Определить тип миомы по расположению Где расположен узел? Выберите отн
+after	female-pelvis	тип миомы FIGO	fibroids.html#myomaGuide	fibroids.html?guide419=myomaGuide#myomaGuide	1	1	Определить тип миомы по расположению Где расположен узел? Выберите отн
+after	female-pelvis	O-RADS MRI	orads-mri.html#score	orads-mri.html?guide419=score#score	1	1	Оценка O-RADS MRI O-RADS MRI · 2022 ⓘ Острая боль · перекрут придатков
+after	female-pelvis	образование придатков	orads-mri.html#score	orads-mri.html?guide419=score#score	1	1	Оценка O-RADS MRI O-RADS MRI · 2022 ⓘ Острая боль · перекрут придатков
+after	breast	TNM МЖ	breast-staging.html#breastT	breast-staging.html?guide419=breastT#breastT	1	1	Оценить местную категорию T До лечения, при подтверждённом инвазивном
+after	breast	Циферблат	breast-mri.html#breastClock	breast-mri.html?guide419=breastClock#breastClock	1	1	Часы и сторона пациента Вид спереди · сторона пациента ПРАВАЯ · R 12 6
+after	breast	локализация по часам	breast-mri.html#breastClock	breast-mri.html?guide419=breastClock#breastClock	1	1	Часы и сторона пациента Вид спереди · сторона пациента ПРАВАЯ · R 12 6
+after	breast	Лимфоузлы МЖ	breast-staging.html#nodes	breast-staging.html?guide419=nodes#nodes	1	1	Регионарные лимфоузлы Признак Изменение коры лимфоузла Отличие Оцените

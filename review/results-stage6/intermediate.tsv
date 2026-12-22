@@ -1,0 +1,20 @@
+version	area	query	target	rank	first	second	third
+retest	brain	вентрикуломегалия при тесных конвекситальных бороздах	csf-disorders.html?case306=vertex	1	csf-disorders.html?case306=vertex	-	-
+retest	orbits	увеличены брюшки наружных мышц глаза сухожилия сохранены	orbit-muscles.html?topic=ted&desk18=muscleChecks&guide419=muscleChecks#muscleChecks	0	-	-	-
+retest	temporal-bone	рестрикция на месте операции в барабанной полости	middle-ear-cholesteatoma.html	1	middle-ear-cholesteatoma.html	-	-
+retest	spine	отек смежных замыкательных пластинок изменен сигнал диска	spinal-infection.html?focus252=modic&tab252=features	1	spinal-infection.html?focus252=modic&tab252=features	-	-
+retest	face-neck	опухоль носоглотки распространяется вдоль второй ветви тройничного нерва	focus21.html?topic=naso&shot=v2	1	focus21.html?topic=naso&shot=v2	-	-
+retest	shoulder	отечная подостная и киста у спиногленоидальной вырезки	shoulder-stage8.html?case=distal&frame=0	1	shoulder-stage8.html?case=distal&frame=0	-	-
+retest	elbow	частично повреждено сухожилие бицепса у бугристости лучевой кости	elbow-clinical.html?pattern252=5	1	elbow-clinical.html?pattern252=5	-	-
+retest	wrist	отек полулунной кости со стороны локтевой плюс вариант	wrist-clinical.html#ulnocarpal-impaction	1	wrist-clinical.html#ulnocarpal-impaction	-	-
+retest	knee	медиальный мениск выдавлен кнаружи дефект у заднего корня	knee-navigator.html#case=meniscus-posterior-root-three-planes	1	knee-navigator.html#case=meniscus-posterior-root-three-planes	-	-
+retest	hip	уплощение и коллапс головки бедра	osteonecrosis.html?guide419=stages275&finding22=collapse#stages275	1	osteonecrosis.html?guide419=stages275&finding22=collapse#stages275	-	-
+retest	male-pelvis	в переходной зоне простаты темный на т2 узел с рестрикцией	prostate-cancer.html?guide419=assessment&finding22=tz#assessment	1	prostate-cancer.html?guide419=assessment&finding22=tz#assessment	-	-
+retest	female-pelvis	опухоль шейки матки с выходом в параметральную клетчатку	cervical-cancer.html?ucase281=cc-6&frame=1#real281	1	cervical-cancer.html?ucase281=cc-6&frame=1#real281	-	-
+retest	abdomen	перегородки в кисте почки накапливают контраст	kidneys.html?guide419=bos456#bos456	1	kidneys.html?guide419=bos456#bos456	-	-
+retest	breast	сегментарное немассовое усиление мелкими кольцами	breast-mri.html?guide419=texture419&finding22=ring#texture419	0	breast-mri.html?guide419=texture419#texture419	-	-
+retest	foot	расхождение концов ахилла	ankle-tendons.html?case274=g10#criteria274	1	ankle-tendons.html?case274=g10#criteria274	-	-
+retest	bones	диффузно снижен т1 сигнал замещение костного мозга	bone-diffuse.html#replacement	1	bone-diffuse.html#replacement	-	-
+retest	upper-limb	денервационный отек разгибателей предплечья	focus21.html?topic=forearm	1	focus21.html?topic=forearm	focus21.html?topic=adductor	-
+retest	lower-limb	жировой узел в мышцах бедра с толстыми септами	focus21.html?topic=leg&shot=alt-leg	1	focus21.html?topic=leg&shot=alt-leg	-	-
+retest	pelvis	опухоль прямой кишки прилежит к фасции мезоректума	rectal-cancer.html?tab252=cases&case252=mrf	1	rectal-cancer.html?tab252=cases&case252=mrf	-	-

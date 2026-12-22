@@ -1,0 +1,901 @@
+set	area	query	target	before	after
+free	brain	кольцевое накопление контраста с ограничением диффузии	brain-infections.html?condition306=abscess&case306=abscess-gd&panel306=1&infectionCompare=1#infection-comparisons	0	1
+free	orbits	усиление оболочек зрительного нерва	optic-pathway.html?topic=perineuritis&desk18=diff&guide419=diff#diff	1	1
+free	temporal-bone	узел во внутреннем слуховом проходе	vestibular.html?guide419=real300#real300	1	1
+free	spine	рубец после операции на диске	spine-guide.html?post21=disc#postop	0	1
+free	face-neck	киста на боковой поверхности шеи	focus21.html?topic=node	0	1
+free	shoulder	атрофия подостной мышцы	shoulder-navigator.html?sign=infra&finding22=atrophy	1	1
+free	elbow	локтевой нерв в кубитальном канале	elbow-nerves.html?guide419=topic271-cubital#topic271-cubital	0	1
+free	wrist	площадь срединного нерва в карпальном канале	wrist-nerve-atlas.html#median-measure	0	1
+free	knee	экструзия медиального мениска и разрыв заднего корня	knee-navigator.html#case=meniscus-posterior-root-three-planes	0	1
+free	hip	симптом двойной линии в головке бедра	osteonecrosis.html?guide419=stages275#stages275	0	1
+free	male-pelvis	низкий Т2 и рестрикция в переходной зоне простаты	prostate-cancer.html?guide419=assessment&finding22=tz#assessment	1	1
+free	female-pelvis	эндометриоз крестцовых корешков	endometriosis.html?tab=cases&endocase=nerve-roots	0	1
+free	abdomen	артериальное гиперусиление и вымывание в печени	liver.html?guide419=li-rads#li-rads	1	1
+free	breast	сегментарное NME clustered ring	breast-mri.html?guide419=texture419&finding22=ring#texture419	1	1
+free	foot	разрыв ахилла с диастазом	ankle-tendons.html?case274=g10#criteria274	0	1
+free	bones	одиночный очаг в кости гипо на Т1 гипер на Т2	bone-ssr.html	0	1
+free	upper-limb	денервация мышц предплечья	focus21.html?topic=forearm	0	1
+free	lower-limb	интраневральный ганглий малоберцового нерва	knee-nerves.html?nerve=0	0	1
+free	pelvis	опухоль прямой кишки и мезоректальная фасция	rectal-cancer.html?tab252=cases&case252=mrf	0	1
+independent	brain	уменьшение объёма левого гиппокампа	atrophy.html?focus252=mta&tab252=features	0	1
+independent	brain	овальные очаги перивентрикулярно на флаир	demyelination.html?case306=ms-pv	0	1
+independent	brain	вокруг образования головного мозга выражен отек	brain-tumors.html	0	1
+independent	brain	при расширении желудочков измерить каллозальный угол	csf-disorders.html?case306=angle	0	1
+independent	brain	неоднородный центр окружён каймой гемосидерина	vascular-malformations.html?condition306=cavernoma&guide419=neuro306#neuro306	0	1
+independent	orbits	контрастируется сам зрительный нерв	optic-pathway.html?topic=optic-neuritis&desk18=diff&guide419=diff#diff	0	1
+independent	orbits	утолщены наружные мышцы глаза	orbit-muscles.html?topic=ted&desk18=muscleChecks&guide419=muscleChecks#muscleChecks	0	1
+independent	orbits	накопление КВ оболочками зрительного нерва	optic-pathway.html?topic=perineuritis	0	2
+independent	orbits	расширена верхняя глазная вена на фоне экзофтальма	orbit-vascular.html?topic=ccf	0	1
+independent	orbits	глазодвигательные мышцы увеличены в толщине	orbit-muscles.html?topic=ted	0	2
+independent	temporal-bone	небольшое образование в просвете ВСП	vestibular.html?guide419=real300#real300	0	1
+independent	temporal-bone	после операции в среднем ухе очаг рестрикции	middle-ear-cholesteatoma.html	0	1
+independent	temporal-bone	контрастирование лицевого нерва справа	facial-nerve-temporal.html	0	1
+independent	temporal-bone	объемный процесс внутреннего слухового прохода	vestibular.html?guide419=real300#real300	0	1
+independent	temporal-bone	ограничена диффузия в полости среднего уха после вмешательства	middle-ear-cholesteatoma.html	0	1
+independent	spine	межпозвонковое отверстие сужено сдавлен корешок	disc-nerve.html?guide419=tab-foramen#tab-foramen	0	1
+independent	spine	расширены перимедуллярные вены спинной мозг отечен	dural-av-fistula.html?branch=spine	0	1
+independent	spine	широкий поперечный отросток переходного позвонка	castellvi.html	0	1
+independent	spine	послеоперационное скопление жидкости эпидурально	spine-guide.html?post21=abscess#postop	0	1
+independent	spine	центральный стеноз с тесным расположением корешков конского хвоста	schizas.html	1	1
+independent	face-neck	узел околоушной слюнной железы низкий ADC	focus21.html?topic=gland&shot=pleo-adc	0	1
+independent	face-neck	шейный лимфатический узел с центральным некрозом	neck-nodes.html?neckFeature252=suspicious	0	1
+independent	face-neck	асимметричное утолщение стенки носоглотки	focus21.html?topic=naso	0	1
+independent	face-neck	как измерить глубину прорастания опухоли языка	focus21.html?topic=tongue	0	1
+independent	face-neck	распространение опухоли носоглотки по ходу нерва	focus21.html?topic=naso&shot=v2	0	1
+independent	shoulder	повреждение верхней суставной губы у якоря бицепса	shoulder-labrum.html?labrum267=slap-curve&mode=mri&frame=0	0	1
+independent	shoulder	ретрагировано сухожилие ротаторной манжеты	cuff.html?guide419=cs3-scales#cs3-scales	0	1
+independent	shoulder	в аксиллярном кармане капсула утолщена	shoulder-stage7.html?case=axillary&frame=0	0	1
+independent	shoulder	отечная подостная и киста в спиногленоидальной вырезке	shoulder-stage8.html?case=distal&frame=0	0	1
+independent	shoulder	после вывиха дефект головки плеча	shoulder-instability.html?bone=hill&frame=0	0	1
+independent	elbow	неполное повреждение дистального сухожилия бицепса	elbow-clinical.html?pattern252=5	0	1
+independent	elbow	компрессия лучевого нерва в супинаторе	elbow-nerves.html?guide419=topic271-pin#topic271-pin	0	1
+independent	elbow	изменения сухожилий разгибателей у латерального надмыщелка	elbow-clinical.html?pattern252=1	0	1
+independent	elbow	срединный нерв между головками круглого пронатора	elbow-nerves.html?guide419=topic271-pronator#topic271-pronator	0	1
+independent	elbow	прикрепление бицепса к бугристости лучевой кости	biceps-elbow.html	0	1
+independent	wrist	центральная перфорация TFCC	wrist-clinical.html#central	1	1
+independent	wrist	отрыв ТФХК от фовеа	wrist-clinical.html#fovea	1	1
+independent	wrist	нерв локтевой сдавлен в гийоновом канале	wrist-nerve-atlas.html#guyon-normal	0	1
+independent	wrist	полулунная гипоинтенсивна на Т1	wrist-clinical.html#kienbock	0	1
+independent	wrist	артроз запястья после перелома ладьевидной	wrist-cartilage-atlas.html#slac-snac	0	1
+independent	knee	разрыв в зоне менискокапсулярного соединения заднего рога внутреннего мениска	knee.html?guide419=rampClassification335#rampClassification335	0	1
+independent	knee	волокна передней крестообразной связки прерваны	knee-navigator.html#case=cruciate-acl-partial	0	1
+independent	knee	фрагмент мениска смещен в межмыщелковую вырезку	knee-navigator.html#case=meniscus-bucket-handle	0	1
+independent	knee	медиальная фасетка надколенника отечна	knee-navigator.html#case=motion-6	0	1
+independent	knee	узел кпереди от трансплантата после реконструкции ПКС	knee-navigator.html#case=post-node	0	1
+independent	hip	коллапс суставной поверхности головки бедра	osteonecrosis.html?guide419=stages275&finding22=collapse#stages275	0	1
+independent	hip	уменьшен офсет головки бедренной кости	hip-impingement.html?guide419=reference275#reference275	0	1
+independent	hip	эндометриоз седалищного нерва у вырезки	hip-soft.html?case421=sci#sci	0	1
+independent	hip	перелом шейки бедренной кости после облучения	stress-fractures.html?stress269=neck	0	1
+independent	hip	корешки крестцового сплетения на МРТ	hip-soft.html#plexus	0	1
+independent	male-pelvis	рано контрастируется участок в ложе простаты после простатэктомии	prostate-recurrence.html?guide419=assessment#assessment	0	1
+independent	male-pelvis	рестрикция в предстательной железе после БЦЖ терапии	prostate-cancer.html?case338=bcg-gp&frame=0#real338	0	1
+independent	male-pelvis	участок клиновидной формы в яичке	testis-benign.html#case10	0	1
+independent	male-pelvis	объём предстательной железы и уровень PSA	prostate-cancer.html?guide419=primaryVolume#primaryVolume	0	1
+independent	male-pelvis	опухоль простаты контактирует с капсулой	prostate-cancer.html?tab252=report&guide419=primaryStaging#primaryStaging	0	1
+independent	female-pelvis	миоматозный узел прилежит к эндометрию	fibroids.html?guide419=myomaGuide#myomaGuide	0	1
+independent	female-pelvis	при раке шейки матки прорастание в параметрий	cervical-cancer.html?ucase281=cc-6&frame=1#real281	0	1
+independent	female-pelvis	кисты миометрия в утолщенной переходной зоне	adenomyosis.html?caseAdeno=diffuse	0	1
+independent	female-pelvis	острая боль ножка яичника перекручена	orads-mri.html?acute21=1#acute21	0	1
+independent	female-pelvis	инфильтрат эндометриоза в стенке прямой кишки	endometriosis.html?endocase=esur-rectum&tab=cases	0	1
+independent	abdomen	в кисте почки контрастируются перегородки	kidneys.html?guide419=bos456#bos456	0	1
+independent	abdomen	киста поджелудочной сообщается с протоком	pancreas.html?guide419=kyoto#kyoto	0	1
+independent	abdomen	в противофазе сигнал от узла надпочечника падает	adrenals.html?guide419=shift456#shift456	0	1
+independent	abdomen	множественные сужения желчных протоков	biliary-mrcp.html?duct21=psc#map21	0	1
+independent	abdomen	имплантаты по брюшине на фоне асцита	bowel79.html?guide419=implants79#implants79	0	1
+independent	breast	неоднородное немассовое усиление по сегменту clumped	breast-mri.html?guide419=texture419#texture419	0	1
+independent	breast	асимметричное фоновое контрастирование	breast-bpe.html?guide419=levels#levels	0	1
+independent	breast	остаточное накопление в молочной железе после НАХТ	breast-response.html?desk18=reading&guide419=reading#reading	0	1
+independent	breast	кора аксиллярного лимфоузла утолщена	breast-staging.html?guide419=nodes#nodes	0	1
+independent	breast	как измерить распространенность NME	breast-staging.html?guide419=extent#extent	0	1
+independent	foot	субхондральная киста блока таранной с повреждением хряща	talar-olt.html?case274=r2a#hepple274	0	1
+independent	foot	продольно расщеплено сухожилие короткой малоберцовой мышцы	ankle-tendons.html?case274=g16#criteria274	0	1
+independent	foot	утолщен подошвенный апоневроз	heel-pain.html?case274=hp-fascia	1	1
+independent	foot	добавочная косточка при заднем импинджменте голеностопа	ankle-impingement.html?case274=stieda	0	1
+independent	foot	нарушена целостность волокон подошвенной фасции	heel-pain.html?case274=g19	0	1
+independent	bones	диффузно замещен костный мозг сигнал Т1 снижен	bone-diffuse.html#replacement	0	1
+independent	bones	субхондрально видна линия на фоне костномозгового отека	bone-marrow.html?focus252=edema&tab252=features	0	1
+independent	bones	локальное замещение костного мозга гипоинтенсивное на T1	bone-marrow.html?focus252=focal&tab252=features	0	1
+independent	bones	линия перелома с отёком костного мозга	stress-fractures.html?guide419=tab-signs#tab-signs	1	1
+independent	bones	единственный костный очаг темный на Т1 и яркий на Т2	bone-ssr.html	0	1
+independent	upper-limb	жировая опухоль плеча с внутренними септами	focus21.html?topic=arm&shot=alt-arm	0	1
+independent	upper-limb	денервационные изменения на предплечье	focus21.html?topic=forearm	0	1
+independent	upper-limb	признаки денервации по ходу заднего межкостного нерва	elbow-nerves.html?from=upper-limb&guide419=topic271-pin#topic271-pin	0	1
+independent	upper-limb	веретенообразное расширение периферического нерва	soft-tissue-tumors.html?focus255=pnst	0	1
+independent	upper-limb	поражение плечевого сплетения с денервацией	shoulder-stage8.html?case=plexus	0	1
+independent	lower-limb	жировой узел в мышцах бедра с перегородками	focus21.html?topic=leg&shot=alt-leg	0	1
+independent	lower-limb	отечность аддукторов бедра при денервации	focus21.html?topic=adductor	0	1
+independent	lower-limb	оторваны проксимальные сухожилия хамстрингов с ретракцией	focus21.html?topic=thigh&shot=ham	0	1
+independent	lower-limb	скопление жидкости по ходу фасции бедра	focus21.html?topic=thigh	0	1
+independent	lower-limb	общий малоберцовый нерв у головки малоберцовой кости	knee-mri.html?series=652-contraste_dp&frame=26&structure=7450	0	1
+independent	pelvis	свищевой ход пересекает сфинктер	perianal-mri.html?guide419=parksDiagrams#parksDiagrams	0	1
+independent	pelvis	венозная инвазия при раке прямой кишки	rectal-cancer.html?tab252=cases&case252=emvi	0	1
+independent	pelvis	фиброз после лучевой терапии опухоли прямой кишки	rectal-post-treatment.html?guide419=trgTable#trgTable	0	1
+independent	pelvis	вовлечен ли мышечный слой мочевого пузыря	virads.html?guide419=u9rules#u9rules	0	1
+independent	pelvis	лимфоузлы мезоректума при опухоли прямой кишки	rectal-cancer.html?guide419=nodeTool#nodeTool	0	1
+validation	brain	в центре ограничена диффузия стенка копит контраст кольцевидно	brain-infections.html?condition306=abscess&case306=abscess-gd&panel306=1&infectionCompare=1#infection-comparisons	0	1
+validation	brain	узкие борозды у свода при вентрикуломегалии	csf-disorders.html?case306=vertex	0	1
+validation	brain	на FLAIR видны перивентрикулярные очаги	small-vessel.html?condition306=fazekas&case306=pvh2&wmCompare=1&guide419=white-matter-comparisons#white-matter-comparisons	0	1
+validation	brain	нарастает усиление глиомы после лучевой терапии	glioma-followup.html?desk18=followup-context&guide419=followup-context#followup-context	0	1
+validation	brain	множественные очаги в глубоком белом веществе на flair	small-vessel.html?condition306=fazekas&case306=dwmh2&wmCompare=0&guide419=white-matter-comparisons#white-matter-comparisons	0	1
+validation	orbits	утолщение экстраокулярных мышц справа	orbit-muscles.html?topic=myositis	0	3
+validation	orbits	зрительный нерв с усилением оболочки	orbit-tumors.html?topic=sheath-meningioma	0	3
+validation	orbits	экзофтальм слева расширение верхней глазной вены	orbit-vascular.html?topic=ccf	0	1
+validation	orbits	усиление правого зрительного нерва	optic-pathway.html?topic=optic-neuritis&frame=2	0	2
+validation	orbits	утолщена группа глазодвигательных мышц	orbit-muscles.html?topic=ted&desk18=muscleChecks&guide419=muscleChecks#muscleChecks	0	1
+validation	temporal-bone	ВСП слева занят узлом	vestibular.html?guide419=real300#real300	0	1
+validation	temporal-bone	среднее ухо после операции на DWI ограничение диффузии	middle-ear-cholesteatoma.html	0	1
+validation	temporal-bone	асимметрично усиливается лицевой нерв	facial-nerve-temporal.html	0	1
+validation	temporal-bone	образование правого внутреннего слухового прохода	vestibular.html?guide419=real300#real300	0	1
+validation	temporal-bone	рестрикция в среднем ухе после операции	middle-ear-cholesteatoma.html	0	1
+validation	spine	изменены замыкательные пластинки с отеком изменения диска	spinal-infection.html?focus252=modic&tab252=features	0	1
+validation	spine	компрессия корешка в боковом кармане	disc-nerve.html?guide419=tab-recess#tab-recess	0	1
+validation	spine	фораминальный стеноз справа с компрессией корешка	disc-nerve.html?guide419=tab-foramen#tab-foramen	0	1
+validation	spine	эпидуральная коллекция после вмешательства	spine-guide.html?post21=abscess#postop	0	1
+validation	spine	отек спинного мозга с расширением перимедуллярных вен	dural-av-fistula.html?branch=spine	0	1
+validation	face-neck	периневральное распространение из носоглотки	focus21.html?topic=naso&shot=v2	0	1
+validation	face-neck	в слюнной железе округлый узел	salivary-glands.html?guide419=neck-features#neck-features	0	1
+validation	face-neck	кистозное образование по боковой поверхности шеи справа	focus21.html?topic=node	0	1
+validation	face-neck	некроз в лимфоузле шеи	neck-nodes.html?neckFeature252=suspicious	0	1
+validation	face-neck	глубина инвазии новообразования языка	focus21.html?topic=tongue	0	1
+validation	shoulder	вращательная манжета после шва сухожилия	shoulder-stage9.html?group=sugaya	0	1
+validation	shoulder	вырезка лопатки с кистой надостная и подостная мышцы	shoulder-stage8.html?case=proximal&frame=0	0	1
+validation	shoulder	остеолиз АКС отек ключицы	shoulder-stage7.html?case=oa&frame=0	0	2
+validation	shoulder	сквозной дефект сухожилия вращательной манжеты	cuff.html?cuffCase=full&cuffFrame=0	0	1
+validation	shoulder	жировая инфильтрация мышц ротаторной манжеты	cuff.html?guide419=cuff-muscles-t1#cuff-muscles-t1	0	1
+validation	elbow	в кубитальном канале утолщен локтевой нерв	elbow-nerves.html?guide419=topic271-cubital#topic271-cubital	0	1
+validation	elbow	дистальный бицепс с частичным разрывом сухожилия	elbow-clinical.html?pattern252=5	1	1
+validation	elbow	у наружного надмыщелка отек сухожилия разгибателей	elbow-clinical.html?pattern252=1	0	1
+validation	elbow	супинатор и ход лучевого нерва	elbow-nerves.html?guide419=topic271-pin#topic271-pin	0	1
+validation	elbow	круглый пронатор сдавливает срединный нерв	elbow-nerves.html?guide419=topic271-pronator#topic271-pronator	0	1
+validation	wrist	в карпальном канале измерение площади сечения срединного нерва	wrist-nerve-atlas.html#median-measure	0	1
+validation	wrist	при локтезапястной импакции полулунная кость отечна	wrist-clinical.html#ulnocarpal-impaction	0	1
+validation	wrist	линейный сигнал в толще TFCC	wrist-clinical.html?guide419=check#check	0	1
+validation	wrist	на МРТ центральный дефект ТФХК	wrist-clinical.html#central	0	1
+validation	wrist	в канале Гийона утолщение локтевого нерва	wrist-nerve-atlas.html#guyon-normal	0	1
+validation	knee	субхондральная линия и отек костного мозга наружного мыщелка	knee-sif.html	0	1
+validation	knee	определить глубину дефекта хряща	cartilage.html?guide419=anatomy326#anatomy326	0	1
+validation	knee	в подколенной ямке многокамерная киста	knee-navigator.html#case=spaces-0	0	1
+validation	knee	zip поражение заднего рога латерального мениска	knee.html?guide419=zipKnee#zipKnee	0	1
+validation	knee	костные каналы после пластики передней крестообразной связки	acl-postop.html?desk18=tunnels&guide419=tunnels#tunnels	0	1
+validation	hip	двойная линия в правой ГБК	osteonecrosis.html?guide419=stages275#stages275	0	1
+validation	hip	головка бедренной кости с участком коллапса	osteonecrosis.html?guide419=stages275&finding22=collapse#stages275	0	1
+validation	hip	снижен офсет в области головки бедра	hip-impingement.html?guide419=reference275#reference275	0	1
+validation	hip	после ЛТ линия перелома шейки бедра	stress-fractures.html?stress269=neck	0	1
+validation	hip	в седалищной вырезке эндометриоз с поражением седалищного нерва	hip-soft.html?case421=sci#sci	0	1
+validation	male-pelvis	в ПЗ простаты высокий DWI и низкий ADC с ограничением диффузии	prostate-cancer.html?guide419=assessment#assessment	1	1
+validation	male-pelvis	выраженные артефакты на ДВИ простаты	prostate-comparisons.html?guide419=quality#quality	0	1
+validation	male-pelvis	в периферической зоне простаты низкий T2 и ограничение диффузии	prostate-cancer.html?case338=focal-prostatitis&frame=0#real338	1	1
+validation	male-pelvis	раннее усиление в простате после лучевой терапии	prostate-recurrence.html?case338=pirr-3&frame=5#real338	1	1
+validation	male-pelvis	после РПЭ ложе простаты с очагом раннего усиления	prostate-recurrence.html?guide419=assessment#assessment	0	1
+validation	female-pelvis	T2 shading и высокий T1 в кисте яичника	orads-mri.html?ovcase=endo&frame=2#real	0	1
+validation	female-pelvis	рак эндометрия с инвазией миометрия	endometrial-cancer.html?guide419=ec8-assessment#ec8-assessment	0	1
+validation	female-pelvis	видна перегородка в полости матки	mullerian-anomalies.html?guide419=neck-tab-location#neck-tab-location	0	1
+validation	female-pelvis	объемное образование придатков и импланты брюшины	orads-mri.html?guide419=spread-stage4#spread-stage4	0	1
+validation	female-pelvis	оценка стромального кольца шейки матки	cervical-cancer.html?guide419=cc9-map#cc9-map	0	1
+validation	abdomen	обрыв протока на уровне очага в поджелудочной железе	pancreas.html#pdac-aip	0	1
+validation	abdomen	утолщена стенка терминального отдела подвздошной кишки	bowel79.html?guide419=crohn79#crohn79	0	1
+validation	abdomen	тонкая кишка с сужением просвета	bowel79.html?guide419=stenosis79#stenosis79	0	1
+validation	abdomen	артериальное усиление очага печени и сигнал в гепатобилиарную фазу	liver.html?guide419=fnh-adenoma#fnh-adenoma	0	1
+validation	abdomen	участок дефекта перфузии селезенки	spleen.html?guide419=infarct-abscess#infarct-abscess	0	1
+validation	breast	NME с сегментарным распределением тип clustered-ring	breast-mri.html?guide419=texture419&finding22=ring#texture419	0	1
+validation	breast	глыбчатое сегментарное немассовое усиление	breast-mri.html?guide419=texture419#texture419	1	1
+validation	breast	быстрое вымывание после раннего контрастирования	breast-mri.html?guide419=tab-lexicon#tab-lexicon	0	1
+validation	breast	выраженная асимметрия BPE	breast-bpe.html?guide419=levels#levels	0	1
+validation	breast	у подмышечного лимфоузла отмечено утолщение коры	breast-staging.html?guide419=nodes#nodes	0	1
+validation	foot	диастаз концов ахиллова сухожилия	ankle-tendons.html?case274=g10#criteria274	0	1
+validation	foot	дефект волокон правого ахилла	ankle-tendons.html?case274=achilles-partial	0	1
+validation	foot	субхондральная линия в таранной кости	talar-olt.html?case274=infarct	0	1
+validation	foot	подошвенная фасция локально утолщена	heel-pain.html?case274=hp-fascia	0	1
+validation	foot	продольное расщепление одного из малоберцовых сухожилий	ankle-tendons.html?case274=g16#criteria274	0	1
+validation	bones	солитарный очаг в кости сниженный Т1 повышенный Т2	bone-ssr.html	0	1
+validation	bones	низкий сигнал на T1 диффузное замещение костного мозга	bone-diffuse.html#replacement	0	1
+validation	bones	ОКМ в сочетании с субхондральной полосой	bone-marrow.html?focus252=edema&tab252=features	0	1
+validation	bones	очаговое замещение костного мозга с низким сигналом на Т1	bone-marrow.html?focus252=focal&tab252=features	0	1
+validation	bones	отек костного мозга вокруг линии перелома	stress-fractures.html?guide419=tab-signs#tab-signs	0	1
+validation	upper-limb	жировое образование в области плеча с перегородками	focus21.html?topic=arm&shot=alt-arm	0	1
+validation	upper-limb	в мышцах предплечья отмечается денервация	focus21.html?topic=forearm	0	1
+validation	upper-limb	задний межкостный нерв и зона денервации	elbow-nerves.html?from=upper-limb&guide419=topic271-pin#topic271-pin	0	1
+validation	upper-limb	по ходу периферического нерва веретенообразное образование	soft-tissue-tumors.html?focus255=pnst	0	1
+validation	upper-limb	денервация при патологии плечевого сплетения	shoulder-stage8.html?case=plexus	0	1
+validation	lower-limb	в малоберцовом нерве интраневральный ганглий	knee-nerves.html?nerve=0	0	1
+validation	lower-limb	образование жировой структуры с перегородками в бедре	focus21.html?topic=leg&shot=alt-leg	0	1
+validation	lower-limb	денервационный отек приводящих мышц	focus21.html?topic=adductor	0	1
+validation	lower-limb	ретракция после отрыва хамстрингов	focus21.html?topic=thigh&shot=ham	0	1
+validation	lower-limb	по латеральной поверхности бедра жидкость вдоль фасции	focus21.html?topic=thigh	0	1
+validation	pelvis	расстояние от опухоли прямой кишки до мезоректальной фасции	rectal-cancer.html?tab252=cases&case252=mrf	0	1
+validation	pelvis	абсцесс рядом со свищом	perianal-mri.html?guide419=jamesDiagrams#jamesDiagrams	0	1
+validation	pelvis	рубец в зоне прямой кишки после операции	rectal-post-treatment.html?scenario=postoperative&postCase=rec-02&postCompare=1#cases	0	1
+validation	pelvis	свищ после повторной операции	perianal-cases.html?desk18=stage8Followup&guide419=stage8Followup#stage8Followup	0	1
+validation	pelvis	экстрамуральная инвазия опухоли прямой кишки	rectal-cancer.html?tab252=staging&guide419=localStage#localStage	0	1
+profiles	brain	Кольцевидное усиление + Ограничение диффузии	brain-infections.html?condition306=abscess&case306=abscess-gd&panel306=1&infectionCompare=1#infection-comparisons	1	1
+profiles	brain	Расширены желудочки + Узкие борозды у свода	csf-disorders.html?case306=vertex	1	1
+profiles	brain	Очаги на FLAIR + Перивентрикулярно	small-vessel.html?condition306=fazekas&case306=pvh2&wmCompare=1&guide419=white-matter-comparisons#white-matter-comparisons	1	1
+profiles	brain	Гиппокамп + Атрофия	atrophy.html?focus252=mta&tab252=features	1	1
+profiles	brain	Ободок гемосидерина + Неоднородный центр	vascular-malformations.html?condition306=cavernoma&guide419=neuro306#neuro306	1	1
+profiles	brain	Глиома + После ЛТ + Нарастание усиления	glioma-followup.html?desk18=followup-context&guide419=followup-context#followup-context	1	1
+profiles	brain	Очаги на FLAIR + Перивентрикулярно + Овоидные очаги	demyelination.html?case306=ms-pv	1	1
+profiles	brain	Объёмное образование мозга + Перифокальный отёк	brain-tumors.html	1	1
+profiles	orbits	Зрительный нерв + Усиление нерва	optic-pathway.html?topic=optic-neuritis&desk18=diff&guide419=diff#diff	1	1
+profiles	orbits	Глазодвигательные мышцы + Утолщение	orbit-muscles.html?topic=ted&desk18=muscleChecks&guide419=muscleChecks#muscleChecks	1	1
+profiles	orbits	Глазодвигательные мышцы + Утолщение	orbit-muscles.html?topic=myositis	3	3
+profiles	temporal-bone	Образование + Внутренний слуховой проход	vestibular.html?guide419=real300#real300	1	1
+profiles	temporal-bone	После операции + Среднее ухо + Ограничение диффузии	middle-ear-cholesteatoma.html	1	1
+profiles	temporal-bone	Лицевой нерв + Усиление нерва	facial-nerve-temporal.html	1	1
+profiles	spine	Эпидуральная коллекция + После операции	spine-guide.html?post21=abscess#postop	1	1
+profiles	spine	Отёк + Замыкательные пластинки + Изменения диска	spinal-infection.html?focus252=modic&tab252=features	1	1
+profiles	spine	Отёк спинного мозга + Расширенные перимедуллярные вены	dural-av-fistula.html?branch=spine	1	1
+profiles	spine	Центральный стеноз + Корешки конского хвоста	schizas.html	1	1
+profiles	spine	Сужение отверстия + Компрессия корешка	disc-nerve.html?guide419=tab-foramen#tab-foramen	1	1
+profiles	spine	Латеральный карман + Компрессия корешка	disc-nerve.html?guide419=tab-recess#tab-recess	1	1
+profiles	spine	Переходный позвонок + Расширенный поперечный отросток	castellvi.html	1	1
+profiles	face-neck	Околоушная железа + Образование + ИКД	focus21.html?topic=gland&shot=pleo-adc	1	1
+profiles	face-neck	Носоглотка + Периневральное распространение	focus21.html?topic=naso&shot=v2	1	1
+profiles	face-neck	Слюнная железа + Образование	salivary-glands.html?guide419=neck-features#neck-features	1	1
+profiles	face-neck	Лимфоузел шеи + Некроз	neck-nodes.html?neckFeature252=suspicious	1	1
+profiles	face-neck	Язык + Глубина инвазии	focus21.html?topic=tongue	1	1
+profiles	shoulder	После шва + Вращательная манжета	shoulder-stage9.html?group=sugaya	1	1
+profiles	shoulder	Киста + Спиногленоидальная вырезка + Отёк + Подостная мышца	shoulder-stage8.html?case=distal&frame=0	1	1
+profiles	shoulder	Киста + Вырезка лопатки + Надостная и подостная мышцы	shoulder-stage8.html?case=proximal&frame=0	1	1
+profiles	shoulder	Вывих плеча + Дефект головки плечевой кости	shoulder-instability.html?bone=hill&frame=0	1	1
+profiles	shoulder	Верхняя губа + Якорь бицепса	shoulder-labrum.html?labrum267=slap-curve&mode=mri&frame=0	1	1
+profiles	shoulder	Вращательная манжета + Ретракция	cuff.html?guide419=cs3-scales#cs3-scales	1	1
+profiles	shoulder	АКС + Отёк дистального конца ключицы	shoulder-stage7.html?case=oa&frame=0	2	2
+profiles	shoulder	Подмышечный карман + Утолщение капсулы	shoulder-stage7.html?case=axillary&frame=0	1	1
+profiles	shoulder	Вращательная манжета + Сквозной дефект	cuff.html?cuffCase=full&cuffFrame=0	1	1
+profiles	elbow	Локтевой нерв + Кубитальный канал	elbow-nerves.html?guide419=topic271-cubital#topic271-cubital	1	1
+profiles	elbow	Частичный разрыв + Дистальный бицепс	elbow-clinical.html?pattern252=5	1	1
+profiles	elbow	Наружный надмыщелок + Сухожилие разгибателей	elbow-clinical.html?pattern252=1	1	1
+profiles	elbow	Лучевой нерв + Супинатор	elbow-nerves.html?guide419=topic271-pin#topic271-pin	1	1
+profiles	wrist	Срединный нерв + Карпальный канал + Площадь сечения	wrist-nerve-atlas.html#median-measure	1	1
+profiles	wrist	Отёк + Полулунная кость + Локтезапястная импакция	wrist-clinical.html#ulnocarpal-impaction	1	1
+profiles	wrist	ТФХК + Центральный дефект	wrist-clinical.html#central	1	1
+profiles	wrist	ТФХК + Фовеальное прикрепление	wrist-clinical.html#fovea	1	1
+profiles	wrist	Локтевой нерв + Канал Гийона	wrist-nerve-atlas.html#guyon-normal	1	1
+profiles	knee	Отёк костного мозга + Субхондральная линия + Мыщелок	knee-sif.html	1	1
+profiles	knee	Задний корень + Медиальный мениск + Экструзия	knee-navigator.html#case=meniscus-posterior-root-three-planes	1	1
+profiles	knee	Задний рог + Медиальный мениск + Менискокапсулярное соединение	knee.html?guide419=rampClassification335#rampClassification335	1	1
+profiles	knee	Дефект хряща + Глубина	cartilage.html?guide419=anatomy326#anatomy326	1	1
+profiles	knee	ПКС + Нарушение непрерывности	knee-navigator.html#case=cruciate-acl-partial	1	1
+profiles	knee	ПКС + Нарушение непрерывности	knee-navigator.html#case=cruciate-acl-complete	2	2
+profiles	knee	Надколенник + Отёк медиальной фасетки	knee-navigator.html#case=motion-6	1	1
+profiles	knee	Подколенная ямка + Кистозное образование	knee-navigator.html#case=spaces-0	1	1
+profiles	hip	Головка бедренной кости + Двойная линия	osteonecrosis.html?guide419=stages275#stages275	1	1
+profiles	hip	Головка бедренной кости + Коллапс	osteonecrosis.html?guide419=stages275&finding22=collapse#stages275	1	1
+profiles	hip	Седалищный нерв + Эндометриоз + Седалищная вырезка	hip-soft.html?case421=sci#sci	1	1
+profiles	hip	Головка бедренной кости + Сниженный офсет	hip-impingement.html?guide419=reference275#reference275	1	1
+profiles	male-pelvis	Простата + Периферическая зона + Высокий DWI + Низкий ИКД + Низкий T2 + Ограничение диффузии	prostate-cancer.html?guide419=assessment#assessment	1	1
+profiles	male-pelvis	Простата + Переходная зона + Низкий T2 + Ограничение диффузии	prostate-cancer.html?guide419=assessment&finding22=tz#assessment	1	1
+profiles	male-pelvis	Ложе простаты + После РПЭ + Раннее усиление	prostate-recurrence.html?guide419=assessment#assessment	1	1
+profiles	female-pelvis	Миома + Контакт с эндометрием	fibroids.html?guide419=myomaGuide#myomaGuide	1	1
+profiles	female-pelvis	Шейка матки + Инвазия параметрия	cervical-cancer.html?ucase281=cc-6&frame=1#real281	1	1
+profiles	female-pelvis	Яичник + Высокий T1 + Затенение на T2	orads-mri.html?ovcase=endo&frame=2#real	1	1
+profiles	female-pelvis	Переходная зона матки + Миометриальные кисты	adenomyosis.html?caseAdeno=diffuse	1	1
+profiles	female-pelvis	Эндометрий + Инвазия миометрия	endometrial-cancer.html?guide419=ec8-assessment#ec8-assessment	1	1
+profiles	female-pelvis	Эндометриоз + Стенка прямой кишки	endometriosis.html?endocase=esur-rectum&tab=cases	1	1
+profiles	female-pelvis	Полость матки + Перегородка	mullerian-anomalies.html?guide419=neck-tab-location#neck-tab-location	1	1
+profiles	abdomen	Поджелудочная железа + Очаг + Обрыв протока	pancreas.html#pdac-aip	1	1
+profiles	abdomen	Киста почки + Перегородки + Усиление	kidneys.html?guide419=bos456#bos456	1	1
+profiles	abdomen	Киста + Поджелудочная железа + Связь с протоком	pancreas.html?guide419=kyoto#kyoto	1	1
+profiles	abdomen	Подвздошная кишка + Утолщение стенки	bowel79.html?guide419=crohn79#crohn79	1	1
+profiles	abdomen	Тонкая кишка + Сужение просвета	bowel79.html?guide419=stenosis79#stenosis79	1	1
+profiles	abdomen	Надпочечник + Падение сигнала в противофазе	adrenals.html?guide419=shift456#shift456	1	1
+profiles	abdomen	Забрюшинная ткань + Охват аорты	retroperitoneum.html?guide419=fibrosis-lymphoma#fibrosis-lymphoma	1	1
+profiles	abdomen	Печень + Артериальное усиление + Гепатобилиарная фаза	liver.html?guide419=fnh-adenoma#fnh-adenoma	1	1
+profiles	abdomen	Селезёнка + Дефект перфузии	spleen.html?guide419=infarct-abscess#infarct-abscess	1	1
+profiles	breast	NME + Сегментарное распределение + Clumped	breast-mri.html?guide419=texture419#texture419	1	1
+profiles	breast	NME + Сегментарное распределение + Clustered-ring	breast-mri.html?guide419=texture419&finding22=ring#texture419	1	1
+profiles	breast	Фоновое усиление + Асимметрия	breast-bpe.html?guide419=levels#levels	1	1
+profiles	breast	После неоадъювантной терапии + Остаточное усиление в молочной железе	breast-response.html?desk18=reading&guide419=reading#reading	1	1
+profiles	foot	Блок таранной кости + Дефект хряща + Субхондральная киста	talar-olt.html?case274=r2a#hepple274	1	1
+profiles	foot	Ахиллово сухожилие + Диастаз	ankle-tendons.html?case274=g10#criteria274	1	1
+profiles	foot	Малоберцовые сухожилия + Продольное расщепление	ankle-tendons.html?case274=g16#criteria274	1	1
+profiles	foot	Подошвенная фасция + Утолщение	heel-pain.html?case274=hp-fascia	1	1
+profiles	foot	Задний импинджмент + Добавочная кость	ankle-impingement.html?case274=stieda	1	1
+profiles	bones	Солитарный очаг + Кость + Низкий T1 + Высокий T2	bone-ssr.html	1	1
+profiles	bones	Диффузное замещение + Низкий T1	bone-diffuse.html#replacement	1	1
+profiles	upper-limb	Жировое образование + Область плеча + Перегородки	focus21.html?topic=arm&shot=alt-arm	1	1
+profiles	upper-limb	Предплечье + Денервация	focus21.html?topic=forearm	1	1
+profiles	upper-limb	Задний межкостный нерв + Денервация	elbow-nerves.html?from=upper-limb&guide419=topic271-pin#topic271-pin	1	1
+profiles	lower-limb	Малоберцовый нерв + Интраневральный ганглий	knee-nerves.html?nerve=0	1	1
+profiles	lower-limb	Жировое образование + Бедро + Перегородки	focus21.html?topic=leg&shot=alt-leg	1	1
+profiles	lower-limb	Отёк + Приводящие мышцы + Денервация	focus21.html?topic=adductor	1	1
+profiles	lower-limb	Хамстринги + Отрыв + Ретракция	focus21.html?topic=thigh&shot=ham	1	1
+profiles	lower-limb	Бедро + Жидкость вдоль фасции	focus21.html?topic=thigh	1	1
+profiles	pelvis	Свищ + Сфинктер	perianal-mri.html?guide419=parksDiagrams#parksDiagrams	1	1
+profiles	pelvis	Прямая кишка + Мезоректальная фасция	rectal-cancer.html?tab252=cases&case252=mrf	1	1
+profiles	pelvis	Прямая кишка + Венозная инвазия	rectal-cancer.html?tab252=cases&case252=emvi	1	1
+profiles	pelvis	Свищ + Абсцесс	perianal-mri.html?guide419=jamesDiagrams#jamesDiagrams	1	1
+profiles	pelvis	Прямая кишка + После ЛТ + Фиброз	rectal-post-treatment.html?guide419=trgTable#trgTable	1	1
+profiles	pelvis	Мочевой пузырь + Мышечный слой	virads.html?guide419=u9rules#u9rules	1	1
+profiles	spine	Диск + После операции + Рубец	spine-guide.html?post21=disc#postop	1	1
+profiles	shoulder	Отёк + Подостная мышца + Спиногленоидальная вырезка	shoulder-navigator.html?sign=infra	1	1
+profiles	shoulder	Атрофия + Подостная мышца	shoulder-navigator.html?sign=infra&finding22=atrophy	1	1
+profiles	shoulder	Отёк костного мозга + Субхондральная линия + Головка плечевой кости	shoulder-navigator.html?sign=line	1	1
+profiles	wrist	Полулунная кость + Низкий T1	wrist-clinical.html#kienbock	1	1
+profiles	knee	Задний рог + Латеральный мениск + ZIP	knee.html?guide419=zipKnee#zipKnee	1	1
+profiles	male-pelvis	После БЦЖ + Ограничение диффузии + Простата	prostate-cancer.html?case338=bcg-gp&frame=0#real338	1	1
+profiles	female-pelvis	Яичник + Острая боль + Закрученная ножка	orads-mri.html?acute21=1#acute21	1	1
+profiles	female-pelvis	Эндометриоз + Крестцовые корешки	endometriosis.html?tab=cases&endocase=nerve-roots	1	1
+profiles	abdomen	Жёлчные протоки + Множественные стриктуры	biliary-mrcp.html?duct21=psc#map21	1	1
+profiles	abdomen	Асцит + Импланты брюшины	bowel79.html?guide419=implants79#implants79	1	1
+profiles	abdomen	Печень + Артериальное усиление + Вымывание	liver.html?guide419=li-rads#li-rads	1	1
+profiles	bones	Отёк костного мозга + Субхондральная линия	bone-marrow.html?focus252=edema&tab252=features	1	1
+profiles	pelvis	Прямая кишка + После операции + Рубец	rectal-post-treatment.html?scenario=postoperative&postCase=rec-02&postCompare=1#cases	1	1
+profiles	brain	Глиома + После ЛТ + Нарастание усиления	glioma-followup.html?case306=pseudo&panel306=2	2	2
+profiles	brain	Расширены желудочки + Перивентрикулярно	csf-disorders.html?case306=edema1	1	1
+profiles	orbits	Зрительный нерв + Усиление оболочек	optic-pathway.html?topic=perineuritis	2	2
+profiles	orbits	Зрительный нерв + Усиление оболочек	orbit-tumors.html?topic=sheath-meningioma	3	3
+profiles	orbits	Экзофтальм + Расширение верхней глазной вены	orbit-vascular.html?topic=ccf	1	1
+profiles	shoulder	Вращательная манжета + Жировая инфильтрация	cuff.html?guide419=cuff-muscles-t1#cuff-muscles-t1	1	1
+profiles	shoulder	АКС + Отёк дистального конца ключицы	shoulder-stage7.html?case=osteo&frame=0	1	1
+profiles	elbow	Срединный нерв + Круглый пронатор	elbow-nerves.html?guide419=topic271-pronator#topic271-pronator	1	1
+profiles	wrist	Ладьевидная кость + Карпальный артроз	wrist-cartilage-atlas.html#slac-snac	1	1
+profiles	knee	Мениск + Фрагмент в межмыщелковой вырезке	knee-navigator.html#case=meniscus-bucket-handle	1	1
+profiles	knee	После пластики ПКС + Узел перед трансплантатом	knee-navigator.html#case=post-node	1	1
+profiles	knee	После пластики ПКС + Костные каналы	acl-postop.html?desk18=tunnels&guide419=tunnels#tunnels	1	1
+profiles	male-pelvis	Простата + Артефакты DWI	prostate-comparisons.html?guide419=quality#quality	1	1
+profiles	male-pelvis	Простата + Периферическая зона + Низкий T2 + Ограничение диффузии	prostate-cancer.html?case338=focal-prostatitis&frame=0#real338	1	1
+profiles	male-pelvis	Яичко + Клиновидный участок	testis-benign.html#case10	1	1
+profiles	female-pelvis	Придатки + Импланты брюшины	orads-mri.html?guide419=spread-stage4#spread-stage4	1	1
+profiles	abdomen	Тонкая кишка + Расширение петель	bowel79.html?guide419=sbo79#sbo79	1	1
+profiles	abdomen	Панкреатит + Жидкостное скопление	pancreas.html?guide419=atl456#atl456	1	1
+profiles	abdomen	Жёлчный пузырь + Утолщение стенки	biliary-mrcp.html?guide419=gb420#gb420	1	1
+profiles	abdomen	Печень + Ободковое артериальное усиление	liver.html?guide419=hcc-icc#hcc-icc	1	1
+profiles	breast	Подмышечный лимфоузел + Утолщение коры	breast-staging.html?guide419=nodes#nodes	1	1
+profiles	foot	Ахиллово сухожилие + Дефект волокон	ankle-tendons.html?case274=achilles-partial	1	1
+profiles	foot	Подошвенная фасция + Дефект волокон	heel-pain.html?case274=g19	1	1
+profiles	foot	Таранная кость + Субхондральная линия	talar-olt.html?case274=infarct	1	1
+profiles	bones	Очаговое замещение + Низкий T1	bone-marrow.html?focus252=focal&tab252=features	1	1
+profiles	upper-limb	Периферический нерв + Веретенообразное образование	soft-tissue-tumors.html?focus255=pnst	1	1
+profiles	upper-limb	Плечевое сплетение + Денервация	shoulder-stage8.html?case=plexus	1	1
+profiles	pelvis	Свищ + После операции	perianal-cases.html?desk18=stage8Followup&guide419=stage8Followup#stage8Followup	1	1
+profiles	abdomen	Надпочечник + Высокий T1	adrenals.html?guide419=pheo-bleed#pheo-bleed	1	1
+profiles	brain	Высокий DWI + Низкий ИКД	brain-oncology247.html?openDwi21=1	1	1
+profiles	brain	Кольцевидное усиление + Перифокальный отёк	brain-infections.html?condition306=abscess&case306=abscess-gd&panel306=1&infectionCompare=1#infection-comparisons	1	1
+profiles	brain	Очаги на FLAIR + Глубокое белое вещество	small-vessel.html?condition306=fazekas&case306=dwmh2&wmCompare=0&guide419=white-matter-comparisons#white-matter-comparisons	1	1
+profiles	orbits	Зрительный нерв + Усиление оболочек	optic-pathway.html?topic=perineuritis&desk18=diff&guide419=diff#diff	1	1
+profiles	face-neck	Кистозное образование + Боковая поверхность шеи	focus21.html?topic=node	1	1
+profiles	hip	Шейка бедра + Перелом + После ЛТ	stress-fractures.html?stress269=neck	1	1
+profiles	female-pelvis	Яичник + Высокий T1 + Низкий T2	orads-mri.html?ovcase=endo&frame=2#real	1	1
+profiles	breast	Раннее усиление + Вымывание	breast-mri.html?guide419=tab-lexicon#tab-lexicon	1	1
+profiles	brain	Расширены желудочки + Каллозальный угол	csf-disorders.html?case306=angle	1	1
+profiles	brain	Объёмное образование мозга + Перифокальный отёк	brain-metastases-module.html	2	2
+profiles	orbits	Зрительный нерв + Усиление нерва	optic-pathway.html?topic=optic-neuritis&frame=2	2	2
+profiles	orbits	Глазодвигательные мышцы + Утолщение	orbit-muscles.html?topic=ted	2	2
+profiles	face-neck	Носоглотка + Асимметрия	focus21.html?topic=naso	1	1
+profiles	shoulder	Дефект гленоида + Дефект головки плечевой кости	shoulder-instability.html?guide419=glenoid-track-example#glenoid-track-example	1	1
+profiles	elbow	Дистальный бицепс + Бугристость лучевой кости	biceps-elbow.html	1	1
+profiles	wrist	ТФХК + Линейный сигнал	wrist-clinical.html?guide419=check#check	1	1
+profiles	hip	Крестцовое сплетение + Крестцовые корешки	hip-soft.html#plexus	1	1
+profiles	male-pelvis	Простата + ПСА + Объём простаты	prostate-cancer.html?guide419=primaryVolume#primaryVolume	1	1
+profiles	male-pelvis	Простата + Контакт с капсулой	prostate-cancer.html?tab252=report&guide419=primaryStaging#primaryStaging	1	1
+profiles	male-pelvis	Простата + После ЛТ + Раннее усиление	prostate-recurrence.html?case338=pirr-3&frame=5#real338	1	1
+profiles	female-pelvis	Шейка матки + Стромальное кольцо	cervical-cancer.html?guide419=cc9-map#cc9-map	1	1
+profiles	abdomen	Жёлчные протоки + Обрыв протока	biliary-mrcp.html?duct21=single#map21	1	1
+profiles	abdomen	Киста почки + Высокий T1	kidneys.html?guide419=roi456#roi456	1	1
+profiles	breast	NME + Протяжённость	breast-staging.html?guide419=extent#extent	1	1
+profiles	foot	Ахиллово сухожилие + Дефект волокон	ankle-tendons.html?case274=g10	2	2
+profiles	bones	Отёк костного мозга + Линия перелома	stress-fractures.html?guide419=tab-signs#tab-signs	1	1
+profiles	lower-limb	Малоберцовый нерв + Головка малоберцовой кости	knee-mri.html?series=652-contraste_dp&frame=26&structure=7450	1	1
+profiles	pelvis	Прямая кишка + Мезоректальные лимфоузлы	rectal-cancer.html?guide419=nodeTool#nodeTool	1	1
+profiles	pelvis	Прямая кишка + Экстрамуральная инвазия	rectal-cancer.html?tab252=staging&guide419=localStage#localStage	1	1
+profiles	female-pelvis	Яичник + Высокий T1	orads-mri.html?guide419=score#score	1	1
+short	knee	Частичный разрыв ПКС	knee-navigator.html#case=cruciate-acl-partial	1	1
+short	knee	частичное повреждение ПКС	knee-navigator.html#case=cruciate-acl-partial	1	1
+short	knee	неполный разрыв передней крестообразной связки	knee-navigator.html#case=cruciate-acl-partial	1	1
+short	knee	разрыв ПКС	knee-navigator.html#case=cruciate-acl-partial	1	1
+short	knee	Полный разрыв ПКС	knee-navigator.html#case=cruciate-acl-complete	1	1
+short	knee	тотальный разрыв ПКС	knee-navigator.html#case=cruciate-acl-complete	1	1
+short	knee	полный разрыв передней крестообразной связки	knee-navigator.html#case=cruciate-acl-complete	1	1
+short	knee	разрыв ПКС	knee-navigator.html#case=cruciate-acl-complete	2	2
+short	knee	Частичный разрыв ЗКС	knee-navigator.html#case=cruciate-pcl-partial	1	1
+short	knee	частичное повреждение ЗКС	knee-navigator.html#case=cruciate-pcl-partial	1	1
+short	knee	неполный разрыв ЗКС	knee-navigator.html#case=cruciate-pcl-partial	1	1
+short	knee	Частичный разрыв МКС	knee-navigator.html#case=collateral-mcl-partial	1	1
+short	knee	повреждение медиальной коллатеральной связки	knee-navigator.html#case=collateral-mcl-partial	1	1
+short	knee	неполный разрыв МКС	knee-navigator.html#case=collateral-mcl-partial	1	1
+short	knee	Задний корень медиального мениска	knee-navigator.html#case=meniscus-posterior-root-three-planes	1	1
+short	knee	разрыв заднего корня медиального мениска	knee-navigator.html#case=meniscus-posterior-root-three-planes	1	1
+short	knee	отрыв заднего корня	knee-navigator.html#case=meniscus-posterior-root-three-planes	1	1
+short	knee	дефект корня мениска	knee-navigator.html#case=meniscus-posterior-root-three-planes	1	1
+short	knee	RAMP	knee-navigator.html#case=meniscus-ramp	2	2
+short	knee	рамп повреждение	knee-navigator.html#case=meniscus-ramp	2	2
+short	knee	менискокапсулярное повреждение	knee-navigator.html#case=meniscus-ramp	1	1
+short	knee	разрыв менискокапсулярного соединения	knee-navigator.html#case=meniscus-ramp	1	1
+short	knee	Ручка лейки	knee-navigator.html#case=meniscus-bucket-handle	1	1
+short	knee	разрыв по типу ручки лейки	knee-navigator.html#case=meniscus-bucket-handle	1	1
+short	knee	смещенный фрагмент мениска	knee-navigator.html#case=meniscus-bucket-handle	1	1
+short	knee	ZIP	knee-navigator.html#case=meniscus-zip-lateral	2	2
+short	knee	zip lesion	knee-navigator.html#case=meniscus-zip-lateral	1	1
+short	knee	зип повреждение	knee-navigator.html#case=meniscus-zip-lateral	1	1
+short	knee	SIFK	knee-navigator.html#case=subchondral-sifk	2	2
+short	knee	недостаточностный перелом мыщелка	knee-navigator.html#case=subchondral-sifk	1	1
+short	knee	субхондральный перелом колена	knee-navigator.html#case=subchondral-sifk	2	2
+short	knee	SIF-ON	knee-navigator.html#case=subchondral-sif-on	2	2
+short	knee	субхондральный перелом с остеонекрозом	knee-navigator.html#case=subchondral-sif-on	1	1
+short	knee	сиф он	knee-navigator.html#case=subchondral-sif-on	2	2
+short	knee	Вывих надколенника	knee-navigator.html#case=motion-6	1	1
+short	knee	латеральный вывих надколенника	knee-navigator.html#case=motion-6	1	1
+short	knee	вывих пателлы	knee-navigator.html#case=motion-6	1	1
+short	knee	Киста Бейкера	knee-navigator.html#case=spaces-0	1	1
+short	knee	подколенная киста	knee-navigator.html#case=spaces-0	1	1
+short	knee	киста подколенной ямки	knee-navigator.html#case=spaces-0	1	1
+short	knee	Синдром циклопа	knee-navigator.html#case=post-node	1	1
+short	knee	циклоп после пластики ПКС	knee-navigator.html#case=post-node	1	1
+short	knee	узел циклоп	knee-navigator.html#case=post-node	1	1
+short	knee	Дефект хряща	cartilage.html#anatomy326	1	1
+short	knee	повреждение хряща	cartilage.html#anatomy326	1	1
+short	knee	измерить дефект хряща	cartilage.html#anatomy326	1	1
+short	knee	хондральный дефект	cartilage.html#anatomy326	1	1
+short	knee	Outerbridge	cartilage.html#compare326	0	0
+short	knee	аутербридж	cartilage.html#compare326	0	0
+short	knee	степень хондромаляции	cartilage.html#compare326	1	1
+short	knee	SIFK описание	knee-sif.html#reports325	1	1
+short	knee	шаблон SIFK	knee-sif.html#reports325	1	1
+short	knee	как описать SIFK	knee-sif.html#reports325	1	1
+short	shoulder	Bankart	shoulder-labrum.html?labrum267=bankart-conventional&mode=mri&frame=0	1	1
+short	shoulder	повреждение Банкарта	shoulder-labrum.html?labrum267=bankart-conventional&mode=mri&frame=0	1	1
+short	shoulder	разрыв передненижней губы	shoulder-labrum.html?labrum267=bankart-conventional&mode=mri&frame=0	1	1
+short	shoulder	SLAP	shoulder-labrum.html?labrum267=slap-curve&mode=mri&frame=0	1	1
+short	shoulder	разрыв верхней губы	shoulder-labrum.html?labrum267=slap-curve&mode=mri&frame=0	1	1
+short	shoulder	слап повреждение	shoulder-labrum.html?labrum267=slap-curve&mode=mri&frame=0	1	1
+short	shoulder	Hill Sachs	shoulder-instability.html?bone=hill&frame=0	2	2
+short	shoulder	Хилл Сакс	shoulder-instability.html?bone=hill&frame=0	1	1
+short	shoulder	дефект Хилла Сакса	shoulder-instability.html?bone=hill&frame=0	1	1
+short	shoulder	Спиногленоидальная вырезка	shoulder-stage8.html?case=distal&frame=0	1	1
+short	shoulder	изолированный отек подостной мышцы	shoulder-stage8.html?case=distal&frame=0	1	1
+short	shoulder	киста спиногленоидальной вырезки	shoulder-stage8.html?case=distal&frame=0	1	1
+short	shoulder	Вырезка лопатки	shoulder-stage8.html?case=proximal&frame=0	1	1
+short	shoulder	киста вырезки лопатки	shoulder-stage8.html?case=proximal&frame=0	1	1
+short	shoulder	отек надостной и подостной мышц	shoulder-stage8.html?case=proximal&frame=0	1	1
+short	shoulder	Остеолиз ключицы	shoulder-stage7.html?case=osteo&frame=0	1	1
+short	shoulder	остеолиз дистального конца ключицы	shoulder-stage7.html?case=osteo&frame=0	1	1
+short	shoulder	остеолиз АКС	shoulder-stage7.html?case=osteo&frame=0	1	1
+short	shoulder	Артроз АКС	shoulder-stage7.html?case=oa&frame=0	1	1
+short	shoulder	остеоартроз АКС	shoulder-stage7.html?case=oa&frame=0	1	1
+short	shoulder	артроз акромиально ключичного сочленения	shoulder-stage7.html?case=oa&frame=0	1	1
+short	shoulder	Адгезивный капсулит	shoulder-stage7.html?case=axillary&frame=0	1	1
+short	shoulder	замороженное плечо	shoulder-stage7.html?case=axillary&frame=0	1	1
+short	shoulder	капсулит плечевого сустава	shoulder-stage7.html?case=axillary&frame=0	1	1
+short	shoulder	Полнослойный разрыв манжеты	cuff.html?cuffCase=full&cuffFrame=0	1	1
+short	shoulder	полнослойный разрыв надостной мышцы	cuff.html?cuffCase=full&cuffFrame=0	1	1
+short	shoulder	сквозной разрыв манжеты	cuff.html?cuffCase=full&cuffFrame=0	1	1
+short	shoulder	Goutallier	cuff.html?cuffCase=goutallier&cuffFrame=0	2	2
+short	shoulder	жировая инфильтрация манжеты	cuff.html?cuffCase=goutallier&cuffFrame=0	1	1
+short	shoulder	гуталье	cuff.html?cuffCase=goutallier&cuffFrame=0	2	2
+short	wrist	Центральная перфорация ТФХК	wrist-clinical.html#central	1	1
+short	wrist	центральный разрыв TFCC	wrist-clinical.html#central	1	1
+short	wrist	Palmer 1A	wrist-clinical.html#central	1	1
+short	wrist	Фовеальный отрыв ТФХК	wrist-clinical.html#fovea	1	1
+short	wrist	разрыв фовеального прикрепления	wrist-clinical.html#fovea	1	1
+short	wrist	глубокий пучок TFCC	wrist-clinical.html#fovea	1	1
+short	wrist	Palmer	wrist-clinical.html#palmer	2	2
+short	wrist	классификация Пальмера	wrist-clinical.html#palmer	1	1
+short	wrist	типы повреждения ТФХК	wrist-clinical.html#palmer	1	1
+short	wrist	Atzei	wrist-clinical.html#atzei	2	2
+short	wrist	классификация Атцей	wrist-clinical.html#atzei	1	1
+short	wrist	атцей	wrist-clinical.html#atzei	2	2
+short	wrist	Нестабильность ДЛЛС	wrist-druj.html#position	1	1
+short	wrist	дистальный лучелоктевой сустав	wrist-druj.html#position	1	1
+short	wrist	подвывих головки локтевой кости	wrist-druj.html#position	1	1
+short	wrist	Карпальный канал	wrist-nerve-atlas.html#carpal-tunnel	1	1
+short	wrist	синдром запястного канала	wrist-nerve-atlas.html#carpal-tunnel	1	1
+short	wrist	компрессия срединного нерва	wrist-nerve-atlas.html#carpal-tunnel	1	1
+short	wrist	Канал Гийона	wrist-nerve-atlas.html#guyon-normal	1	1
+short	wrist	локтевой нерв на запястье	wrist-nerve-atlas.html#guyon-normal	1	1
+short	wrist	нерв в канале Гийона	wrist-nerve-atlas.html#guyon-normal	1	1
+short	wrist	Болезнь де Кервена	wrist-tendon-atlas.html#de-quervain	1	1
+short	wrist	теносиновит первого канала	wrist-tendon-atlas.html#de-quervain	1	1
+short	wrist	де кервен	wrist-tendon-atlas.html#de-quervain	1	1
+short	brain	Глиома	brain-tumors.html	1	1
+short	brain	глиальные опухоли	brain-tumors.html	1	1
+short	brain	опухоль головного мозга	brain-tumors.html	1	1
+short	brain	Метастазы	brain-metastases-module.html	1	1
+short	brain	метастазы в головной мозг	brain-metastases-module.html	1	1
+short	brain	мтс головного мозга	brain-metastases-module.html	1	1
+short	brain	Перифокальный отёк при метастазе	brain-metastases.html?case306=met-1-10	1	1
+short	brain	отек	brain-metastases.html?case306=met-1-10	1	1
+short	brain	отек белого вещества	brain-metastases.html?case306=met-1-10	1	1
+short	brain	перифокальный отек	brain-metastases.html?case306=met-1-10	1	1
+short	brain	Интерстициальный отёк	csf-disorders.html?case306=edema1	1	1
+short	brain	отек	csf-disorders.html?case306=edema1	2	2
+short	brain	перивентрикулярный отек	csf-disorders.html?case306=edema1	1	1
+short	brain	трансэпендимальный отек	csf-disorders.html?case306=edema1	1	1
+short	brain	Нормотензивная гидроцефалия	csf-disorders.html?case306=nph	2	2
+short	brain	НТГ	csf-disorders.html?case306=nph	2	2
+short	brain	DESH	csf-disorders.html?case306=nph	2	2
+short	brain	Киари	chiari.html?case306=chiari-1	1	1
+short	brain	опущение миндалин мозжечка	chiari.html?case306=chiari-1	1	1
+short	brain	мальформация Арнольда Киари	chiari.html?case306=chiari-1	1	1
+short	brain	Fazekas	small-vessel.html?case306=dwmh2	3	3
+short	brain	лейкоареоз	small-vessel.html?case306=dwmh2	1	1
+short	brain	фазекас 2	small-vessel.html?case306=dwmh2	1	1
+short	brain	Рассеянный склероз	demyelination.html?case306=ms-pv	1	1
+short	brain	РС	demyelination.html?case306=ms-pv	1	1
+short	brain	перивентрикулярные очаги демиелинизации	demyelination.html?case306=ms-pv	1	1
+short	brain	Дуральная АВ фистула	dural-av-fistula.html	1	1
+short	brain	ДАВФ	dural-av-fistula.html	1	1
+short	brain	дуральная артериовенозная фистула	dural-av-fistula.html	1	1
+short	brain	Псевдопрогрессирование	glioma-followup.html?case306=pseudo&panel306=2	1	1
+short	brain	глиома после лечения	glioma-followup.html?case306=pseudo&panel306=2	1	1
+short	brain	прогрессирование или лучевые изменения	glioma-followup.html?case306=pseudo&panel306=2	1	1
+short	orbits	Неврит зрительного нерва	optic-pathway.html?topic=optic-neuritis&frame=2	1	1
+short	orbits	ретробульбарный неврит	optic-pathway.html?topic=optic-neuritis&frame=2	1	1
+short	orbits	оптический неврит	optic-pathway.html?topic=optic-neuritis&frame=2	1	1
+short	orbits	Периневрит	optic-pathway.html?topic=perineuritis	1	1
+short	orbits	периневрит зрительного нерва	optic-pathway.html?topic=perineuritis	1	1
+short	orbits	усиление оболочек зрительного нерва	optic-pathway.html?topic=perineuritis	2	2
+short	orbits	Эндокринная офтальмопатия	orbit-muscles.html?topic=ted	2	2
+short	orbits	тиреоидная орбитопатия	orbit-muscles.html?topic=ted	1	1
+short	orbits	утолщение глазодвигательных мышц	orbit-muscles.html?topic=ted	2	2
+short	orbits	Орбитальный миозит	orbit-muscles.html?topic=myositis	1	1
+short	orbits	миозит прямой мышцы	orbit-muscles.html?topic=myositis	1	1
+short	orbits	миозит орбиты	orbit-muscles.html?topic=myositis	1	1
+short	orbits	Менингиома оболочки зрительного нерва	orbit-tumors.html?topic=sheath-meningioma	1	1
+short	orbits	менингиома зрительного нерва	orbit-tumors.html?topic=sheath-meningioma	1	1
+short	orbits	ONSM	orbit-tumors.html?topic=sheath-meningioma	1	1
+short	orbits	Каротидно кавернозное соустье	orbit-vascular.html?topic=ccf	1	1
+short	orbits	ККС	orbit-vascular.html?topic=ccf	1	1
+short	orbits	расширение верхней глазной вены	orbit-vascular.html?topic=ccf	1	1
+short	orbits	Флегмона орбиты	orbit-inflammation.html?topic=cellulitis	1	1
+short	orbits	орбитальный целлюлит	orbit-inflammation.html?topic=cellulitis	1	1
+short	orbits	воспаление клетчатки орбиты	orbit-inflammation.html?topic=cellulitis	1	1
+short	orbits	Дакриоаденит	orbit-lacrimal.html?topic=dacryoadenitis	1	1
+short	orbits	воспаление слезной железы	orbit-lacrimal.html?topic=dacryoadenitis	1	1
+short	orbits	увеличение слезной железы	orbit-lacrimal.html?topic=dacryoadenitis	1	1
+short	male-pelvis	PI-RADS	prostate-cancer.html#assessment	0	0
+short	male-pelvis	РПЖ	prostate-cancer.html#assessment	1	1
+short	male-pelvis	рак простаты	prostate-cancer.html#assessment	1	1
+short	male-pelvis	рак предстательной железы	prostate-cancer.html#assessment	1	1
+short	male-pelvis	Плотность ПСА	prostate-cancer.html#primaryVolume	0	0
+short	male-pelvis	PSAD	prostate-cancer.html#primaryVolume	0	0
+short	male-pelvis	объем простаты	prostate-cancer.html#primaryVolume	0	0
+short	male-pelvis	плотность PSA	prostate-cancer.html#primaryVolume	0	0
+short	male-pelvis	Стадирование РПЖ	prostate-cancer.html?tab252=report#primaryStaging	1	1
+short	male-pelvis	экстрапростатическое распространение	prostate-cancer.html?tab252=report#primaryStaging	1	1
+short	male-pelvis	инвазия семенных пузырьков	prostate-cancer.html?tab252=report#primaryStaging	1	1
+short	male-pelvis	PI-RR	prostate-recurrence.html#assessment	0	0
+short	male-pelvis	рецидив рака простаты	prostate-recurrence.html#assessment	1	1
+short	male-pelvis	рецидив РПЖ	prostate-recurrence.html#assessment	1	1
+short	male-pelvis	Простата на фоне гормонотерапии	prostate-adt.html?case338=adt-response&frame=3#real338	1	1
+short	male-pelvis	РПЖ после ГТ	prostate-adt.html?case338=adt-response&frame=3#real338	1	1
+short	male-pelvis	андрогенная депривация	prostate-adt.html?case338=adt-response&frame=3#real338	1	1
+short	pelvis	Стадирование РПК	rectal-cancer.html?tab252=staging#staging	2	2
+short	pelvis	рак прямой кишки	rectal-cancer.html?tab252=staging#staging	1	1
+short	pelvis	мезоректальная фасция	rectal-cancer.html?tab252=staging#staging	2	2
+short	pelvis	MRF	rectal-cancer.html?tab252=staging#staging	2	2
+short	pelvis	mrT3b	rectal-cancer.html?case252=t3b-depth&tab252=cases&frame=0#cases	1	1
+short	pelvis	mr T3b	rectal-cancer.html?case252=t3b-depth&tab252=cases&frame=0#cases	1	1
+short	pelvis	РПК T3b	rectal-cancer.html?case252=t3b-depth&tab252=cases&frame=0#cases	1	1
+short	pelvis	прямая кишка T3b	rectal-cancer.html?case252=t3b-depth&tab252=cases&frame=0#cases	1	1
+short	pelvis	EMVI	rectal-cancer.html?tab252=nodes#emviTool	2	2
+short	pelvis	венозная инвазия РПК	rectal-cancer.html?tab252=nodes#emviTool	1	1
+short	pelvis	mrEMVI	rectal-cancer.html?tab252=nodes#emviTool	2	2
+short	pelvis	Лимфоузлы РПК	rectal-cancer.html?tab252=nodes#nodeTool	1	1
+short	pelvis	мезоректальные лимфоузлы	rectal-cancer.html?tab252=nodes#nodeTool	1	1
+short	pelvis	узлы мезоректума	rectal-cancer.html?tab252=nodes#nodeTool	1	1
+short	pelvis	Рестадирование РПК	rectal-post-treatment.html#classifications	1	1
+short	pelvis	mrTRG	rectal-post-treatment.html#classifications	2	2
+short	pelvis	РПК после ХЛТ	rectal-post-treatment.html#classifications	1	1
+short	pelvis	VI-RADS	virads.html#u9rules	0	0
+short	pelvis	рак мочевого пузыря	virads.html#u9rules	1	1
+short	pelvis	вирадс	virads.html#u9rules	0	0
+short	pelvis	Межсфинктерный свищ	perianal-cases.html?case252=aly-1&frame=0#cases	2	2
+short	pelvis	интерсфинктерный свищ	perianal-cases.html?case252=aly-1&frame=0#cases	1	1
+short	pelvis	свищ Parks	perianal-cases.html?case252=aly-1&frame=0#cases	1	1
+short	female-pelvis	Рак шейки матки	cervical-cancer.html?stageGuide=1#ccGuide	0	0
+short	female-pelvis	РШМ	cervical-cancer.html?stageGuide=1#ccGuide	0	0
+short	female-pelvis	FIGO шейка матки	cervical-cancer.html?stageGuide=1#ccGuide	1	1
+short	female-pelvis	Рак эндометрия	endometrial-cancer.html#ec-stages	5	5
+short	female-pelvis	FIGO 2023	endometrial-cancer.html#ec-stages	4	4
+short	female-pelvis	рак тела матки	endometrial-cancer.html#ec-stages	1	1
+short	female-pelvis	Инвазия миометрия	endometrial-cancer.html#ec8-assessment	1	1
+short	female-pelvis	глубина инвазии миометрия	endometrial-cancer.html#ec8-assessment	1	1
+short	female-pelvis	измерить инвазию миометрия	endometrial-cancer.html#ec8-assessment	1	1
+short	female-pelvis	Миома	fibroids.html#myomaGuide	0	0
+short	female-pelvis	тип миомы FIGO	fibroids.html#myomaGuide	0	0
+short	female-pelvis	лейомиома матки	fibroids.html#myomaGuide	1	1
+short	female-pelvis	O-RADS MRI	orads-mri.html#score	0	0
+short	female-pelvis	образование придатков	orads-mri.html#score	0	0
+short	female-pelvis	опухоль яичника	orads-mri.html#score	1	1
+short	female-pelvis	Аденомиоз	adenomyosis.html?caseAdeno=diffuse	1	1
+short	female-pelvis	диффузный аденомиоз	adenomyosis.html?caseAdeno=diffuse	1	1
+short	female-pelvis	утолщение переходной зоны матки	adenomyosis.html?caseAdeno=diffuse	1	1
+short	female-pelvis	Эндометриома	orads-mri.html?ovcase=endo&frame=2#real	1	1
+short	female-pelvis	эндометриоидная киста	orads-mri.html?ovcase=endo&frame=2#real	1	1
+short	female-pelvis	эндометриома яичника	orads-mri.html?ovcase=endo&frame=2#real	1	1
+short	female-pelvis	Глубокий эндометриоз	endometriosis.html?endocase=esur-rectum&tab=cases	2	2
+short	female-pelvis	эндометриоз кишки	endometriosis.html?endocase=esur-rectum&tab=cases	1	1
+short	female-pelvis	инфильтративный эндометриоз	endometriosis.html?endocase=esur-rectum&tab=cases	1	1
+short	breast	Стадирование РМЖ	breast-staging.html#breastT	1	1
+short	breast	рак молочной железы	breast-staging.html#breastT	1	1
+short	breast	РМЖ	breast-staging.html#breastT	1	1
+short	breast	TNM МЖ	breast-staging.html#breastT	0	0
+short	breast	Кинетика	breast-mri.html#lexicon	2	2
+short	breast	кривая накопления контраста	breast-mri.html#lexicon	2	2
+short	breast	кинетика усиления	breast-mri.html#lexicon	1	1
+short	breast	Циферблат	breast-mri.html#breastClock	0	0
+short	breast	локализация по часам	breast-mri.html#breastClock	0	0
+short	breast	условный циферблат	breast-mri.html#breastClock	1	1
+short	breast	BI-RADS	breast-mri.html#birads	2	2
+short	breast	бирадс	breast-mri.html#birads	2	2
+short	breast	категории BI-RADS	breast-mri.html#birads	1	1
+short	breast	Лимфоузлы МЖ	breast-staging.html#nodes	0	0
+short	breast	подмышечные лимфоузлы	breast-staging.html#nodes	1	1
+short	breast	аксильные лимфоузлы	breast-staging.html#nodes	1	1
+short	breast	Размер опухоли МЖ	breast-staging.html#extent	1	1
+short	breast	размах поражения	breast-staging.html#extent	1	1
+short	breast	измерение опухоли молочной железы	breast-staging.html#extent	1	1
+short	breast	BI-RADS 0	breast-mri.html?birads=0#birads	1	1
+short	breast	BIRADS0	breast-mri.html?birads=0#birads	1	1
+short	breast	би радс 0	breast-mri.html?birads=0#birads	1	1
+short	breast	BI-RADS 1	breast-mri.html?birads=1#birads	1	1
+short	breast	BIRADS1	breast-mri.html?birads=1#birads	1	1
+short	breast	би радс 1	breast-mri.html?birads=1#birads	1	1
+short	breast	BI-RADS 2	breast-mri.html?birads=2#birads	1	1
+short	breast	BIRADS2	breast-mri.html?birads=2#birads	1	1
+short	breast	би радс 2	breast-mri.html?birads=2#birads	1	1
+short	breast	BI-RADS 3	breast-mri.html?birads=3#birads	1	1
+short	breast	BIRADS3	breast-mri.html?birads=3#birads	1	1
+short	breast	би радс 3	breast-mri.html?birads=3#birads	1	1
+short	breast	BI-RADS 4	breast-mri.html?birads=4#birads	1	1
+short	breast	BIRADS4	breast-mri.html?birads=4#birads	1	1
+short	breast	би радс 4	breast-mri.html?birads=4#birads	1	1
+short	breast	BI-RADS 4A	breast-mri.html?birads=4A#birads	1	1
+short	breast	BIRADS4A	breast-mri.html?birads=4A#birads	1	1
+short	breast	би радс 4A	breast-mri.html?birads=4A#birads	1	1
+short	breast	BI-RADS 4B	breast-mri.html?birads=4B#birads	1	1
+short	breast	BIRADS4B	breast-mri.html?birads=4B#birads	1	1
+short	breast	би радс 4B	breast-mri.html?birads=4B#birads	1	1
+short	breast	BI-RADS 4C	breast-mri.html?birads=4C#birads	1	1
+short	breast	BIRADS4C	breast-mri.html?birads=4C#birads	1	1
+short	breast	би радс 4C	breast-mri.html?birads=4C#birads	1	1
+short	breast	BI-RADS 5	breast-mri.html?birads=5#birads	1	1
+short	breast	BIRADS5	breast-mri.html?birads=5#birads	1	1
+short	breast	би радс 5	breast-mri.html?birads=5#birads	1	1
+short	breast	BI-RADS 6	breast-mri.html?birads=6#birads	1	1
+short	breast	BIRADS6	breast-mri.html?birads=6#birads	1	1
+short	breast	би радс 6	breast-mri.html?birads=6#birads	1	1
+short	female-pelvis	O-RADS 2	orads-mri.html?cat252=2#ov-guide	1	1
+short	female-pelvis	ORADS2	orads-mri.html?cat252=2#ov-guide	1	1
+short	female-pelvis	о радс 2	orads-mri.html?cat252=2#ov-guide	1	1
+short	female-pelvis	O-RADS 3	orads-mri.html?cat252=3#ov-guide	1	1
+short	female-pelvis	ORADS3	orads-mri.html?cat252=3#ov-guide	1	1
+short	female-pelvis	о радс 3	orads-mri.html?cat252=3#ov-guide	1	1
+short	female-pelvis	O-RADS 4	orads-mri.html?cat252=4#ov-guide	1	1
+short	female-pelvis	ORADS4	orads-mri.html?cat252=4#ov-guide	1	1
+short	female-pelvis	о радс 4	orads-mri.html?cat252=4#ov-guide	1	1
+short	female-pelvis	O-RADS 5	orads-mri.html?cat252=5#ov-guide	1	1
+short	female-pelvis	ORADS5	orads-mri.html?cat252=5#ov-guide	1	1
+short	female-pelvis	о радс 5	orads-mri.html?cat252=5#ov-guide	1	1
+short	male-pelvis	PI-RR 1	prostate-recurrence.html?case338=rp-low-1&frame=0#real338	1	1
+short	male-pelvis	PIRR1	prostate-recurrence.html?case338=rp-low-1&frame=0#real338	1	1
+short	male-pelvis	пи рр 1	prostate-recurrence.html?case338=rp-low-1&frame=0#real338	1	1
+short	male-pelvis	PI-RR 2	prostate-recurrence.html?case338=rp-low-2&frame=0#real338	1	1
+short	male-pelvis	PIRR2	prostate-recurrence.html?case338=rp-low-2&frame=0#real338	1	1
+short	male-pelvis	пи рр 2	prostate-recurrence.html?case338=rp-low-2&frame=0#real338	1	1
+short	male-pelvis	PI-RR 3	prostate-recurrence.html?case338=rp-low-3&frame=0#real338	1	1
+short	male-pelvis	PIRR3	prostate-recurrence.html?case338=rp-low-3&frame=0#real338	1	1
+short	male-pelvis	пи рр 3	prostate-recurrence.html?case338=rp-low-3&frame=0#real338	1	1
+short	male-pelvis	PI-RR 4	prostate-recurrence.html?case338=pirr-6&frame=4#real338	1	1
+short	male-pelvis	PIRR4	prostate-recurrence.html?case338=pirr-6&frame=4#real338	1	1
+short	male-pelvis	пи рр 4	prostate-recurrence.html?case338=pirr-6&frame=4#real338	1	1
+short	male-pelvis	PI-RR 5	prostate-recurrence.html?case338=pirr-5&frame=5#real338	1	1
+short	male-pelvis	PIRR5	prostate-recurrence.html?case338=pirr-5&frame=5#real338	1	1
+short	male-pelvis	пи рр 5	prostate-recurrence.html?case338=pirr-5&frame=5#real338	1	1
+short	pelvis	VI-RADS 1	virads.html?urinaryCase=vi1&frame=0#examples	1	1
+short	pelvis	VIRADS1	virads.html?urinaryCase=vi1&frame=0#examples	1	1
+short	pelvis	ви радс 1	virads.html?urinaryCase=vi1&frame=0#examples	1	1
+short	pelvis	VI-RADS 2	virads.html?urinaryCase=vi2&frame=0#examples	1	1
+short	pelvis	VIRADS2	virads.html?urinaryCase=vi2&frame=0#examples	1	1
+short	pelvis	ви радс 2	virads.html?urinaryCase=vi2&frame=0#examples	1	1
+short	pelvis	VI-RADS 3	virads.html?urinaryCase=vi3&frame=0#examples	1	1
+short	pelvis	VIRADS3	virads.html?urinaryCase=vi3&frame=0#examples	1	1
+short	pelvis	ви радс 3	virads.html?urinaryCase=vi3&frame=0#examples	1	1
+short	pelvis	VI-RADS 4	virads.html?urinaryCase=vi4&frame=0#examples	1	1
+short	pelvis	VIRADS4	virads.html?urinaryCase=vi4&frame=0#examples	1	1
+short	pelvis	ви радс 4	virads.html?urinaryCase=vi4&frame=0#examples	1	1
+short	pelvis	VI-RADS 5	virads.html?urinaryCase=vi5&frame=0#examples	1	1
+short	pelvis	VIRADS5	virads.html?urinaryCase=vi5&frame=0#examples	1	1
+short	pelvis	ви радс 5	virads.html?urinaryCase=vi5&frame=0#examples	1	1
+short	foot	Сочетанная травма латеральных и медиальных связок	ankle-ligaments.html?case274=g8	1	1
+short	foot	Сохранные латеральные связки	ankle-ligaments.html?case274=g6	1	1
+short	foot	PTFL	ankle-ligaments.html?case274=g6	1	1
+short	foot	ЗТМС	ankle-ligaments.html?case274=g6	1	1
+short	foot	CFL норма	ankle-ligaments.html?case274=g6	1	1
+short	foot	интактная ПТМС	ankle-ligaments.html?case274=g6	1	1
+short	foot	Разрыв передней нижней межберцовой связки	ankle-ligaments.html?case274=syndesmosis-anterior	1	1
+short	foot	AITFL	ankle-ligaments.html?case274=syndesmosis-anterior	2	2
+short	foot	разрыв AITFL	ankle-ligaments.html?case274=syndesmosis-anterior	1	1
+short	foot	разрыв синдесмоза	ankle-ligaments.html?case274=syndesmosis-anterior	1	1
+short	foot	Синдесмоз в норме	ankle-ligaments.html?case274=synd-normal	1	1
+short	foot	Дельтовидная связка в норме	ankle-ligaments.html?case274=deltoid-normal	1	1
+short	foot	дельтовидная связка	ankle-ligaments.html?case274=deltoid-normal	2	2
+short	foot	пучки дельтовидной связки	ankle-ligaments.html?case274=deltoid-normal	1	1
+short	foot	дельтовидная связка 3D	ankle-ligaments.html?case274=deltoid-normal#deltoid3d	1	1
+short	foot	дельтовидная связка анатомия	ankle-ligaments.html?case274=deltoid-normal	1	1
+short	foot	Подошвенная пяточно-ладьевидная связка в норме	ankle-ligaments.html?case274=spring-normal	1	1
+short	foot	spring ligament	ankle-ligaments.html?case274=spring-normal	1	1
+short	foot	пружинная связка	ankle-ligaments.html?case274=spring-normal	1	1
+short	foot	Латеральное соударение и пазуха предплюсны	ankle-ligaments.html?case274=sinus-contact	1	1
+short	foot	Частичный разрыв ахиллова сухожилия	ankle-tendons.html?case274=achilles-partial	1	1
+short	foot	частичный разрыв ахилла	ankle-tendons.html?case274=achilles-partial	1	1
+short	foot	надрыв ахилла	ankle-tendons.html?case274=achilles-partial	1	1
+short	foot	разрыв ахилла	ankle-tendons.html?case274=achilles-partial	2	2
+short	foot	Ахиллово сухожилие после операции	ankle-tendons.html?case274=td-postop	1	1
+short	foot	Стрессовый перелом пяточной кости	heel-pain.html?case274=hp-stress	1	1
+short	foot	стресс перелом пятки	heel-pain.html?case274=hp-stress	1	1
+short	foot	Частичный разрыв передней таранно-малоберцовой связки	ankle-ligaments.html?case274=partial	1	1
+short	foot	частичный разрыв ATFL	ankle-ligaments.html?case274=partial	1	1
+short	foot	частичный разрыв ПТМС	ankle-ligaments.html?case274=partial	1	1
+short	foot	неполный разрыв ПТМС	ankle-ligaments.html?case274=partial	1	1
+short	foot	надрыв ATFL	ankle-ligaments.html?case274=partial	1	1
+short	foot	разрыв ПТМС	ankle-ligaments.html?case274=partial	1	1
+short	foot	ATFL	ankle-ligaments.html?case274=partial	1	1
+short	foot	Повреждение без видимого разрыва · голеностоп	ankle-ligaments.html?case274=sprain	1	1
+short	foot	растяжение ПТМС	ankle-ligaments.html?case274=sprain	1	1
+short	foot	Рубцовые изменения · голеностоп	ankle-ligaments.html?case274=chronic	1	1
+short	foot	рубец ПТМС	ankle-ligaments.html?case274=chronic	1	1
+short	foot	хроническая травма ATFL	ankle-ligaments.html?case274=chronic	1	1
+short	foot	Авульсия у синдесмоза	ankle-ligaments.html?case274=avulsion	1	1
+short	foot	перелом Вагстаффа	ankle-ligaments.html?case274=avulsion	1	1
+short	foot	Подтаранные связки	ankle-ligaments.html?case274=sinus-injury	1	1
+short	foot	синдром пазухи предплюсны	ankle-ligaments.html?case274=sinus-injury	1	1
+short	foot	sinus tarsi	ankle-ligaments.html?case274=sinus-injury	1	1
+short	foot	Поверхностный слой дельтовидной связки	ankle-ligaments.html?case274=deltoid-superficial-partial	1	1
+short	foot	разрыв дельтовидной связки	ankle-ligaments.html?case274=deltoid-superficial-partial	1	1
+short	foot	поверхностная часть дельтовидной связки	ankle-ligaments.html?case274=deltoid-superficial-partial	1	1
+short	foot	Разрыв латеральных связок	ankle-ligaments.html?case274=lateral-complete	1	1
+short	foot	ATFL	ankle-ligaments.html?case274=lateral-complete	2	2
+short	foot	полный разрыв ПТМС	ankle-ligaments.html?case274=lateral-complete	1	1
+short	foot	разрыв ATFL	ankle-ligaments.html?case274=lateral-complete	2	2
+short	foot	разрыв ПТМС	ankle-ligaments.html?case274=lateral-complete	2	2
+short	foot	полный разрыв ATFL	ankle-ligaments.html?case274=lateral-complete	1	1
+short	foot	разрыв CFL	ankle-ligaments.html?case274=lateral-complete	1	1
+short	foot	разрыв пяточно-малоберцовой связки	ankle-ligaments.html?case274=lateral-complete	1	1
+short	foot	Повреждение синдесмоза	ankle-ligaments.html?case274=g7	1	1
+short	foot	синдесмоз	ankle-ligaments.html?case274=g7	2	2
+short	foot	дистальный межберцовый синдесмоз	ankle-ligaments.html?case274=g7	1	1
+short	foot	высокое растяжение голеностопа	ankle-ligaments.html?case274=g7	1	1
+short	foot	Частичный разрыв дельтовидной связки	ankle-ligaments.html?case274=deltoid-deep-partial	1	1
+short	foot	глубокий слой дельтовидной связки	ankle-ligaments.html?case274=deltoid-deep-partial	1	1
+short	foot	разрыв дельтовидной связки	ankle-ligaments.html?case274=deltoid-deep-partial	2	2
+short	foot	глубокая часть дельтовидной связки	ankle-ligaments.html?case274=deltoid-deep-partial	1	1
+short	foot	Разрыв подошвенной пяточно-ладьевидной связки	ankle-ligaments.html?case274=g13	1	1
+short	foot	разрыв spring ligament	ankle-ligaments.html?case274=g13	1	1
+short	foot	разрыв пружинной связки	ankle-ligaments.html?case274=g13	1	1
+short	foot	Продольное расщепление короткого малоберцового сухожилия	ankle-tendons.html?case274=g16	1	1
+short	foot	сплит короткой малоберцовой	ankle-tendons.html?case274=g16	1	1
+short	foot	продольный разрыв короткой малоберцовой	ankle-tendons.html?case274=g16	1	1
+short	foot	split peroneus brevis	ankle-tendons.html?case274=g16	1	1
+short	foot	сплит разрыв сухожилия короткой малоберцовой мышцы	ankle-tendons.html?case274=g16	1	1
+short	foot	Повреждение верхнего удерживателя · голеностоп	ankle-tendons.html?case274=g15	1	1
+short	foot	вывих малоберцовых сухожилий	ankle-tendons.html?case274=g15	1	1
+short	foot	подвывих сухожилий малоберцовых мышц	ankle-tendons.html?case274=g15	1	1
+short	foot	Разрыв длинного малоберцового сухожилия	ankle-tendons.html?case274=g17	1	1
+short	foot	Тендинопатия задней большеберцовой мышцы	ankle-tendons.html?case274=g12	1	1
+short	foot	тендинопатия ЗББМ	ankle-tendons.html?case274=g12	1	1
+short	foot	дисфункция сухожилия задней большеберцовой мышцы	ankle-tendons.html?case274=g12	1	1
+short	foot	PTTD	ankle-tendons.html?case274=g12	1	1
+short	foot	Полный разрыв ахиллова сухожилия	ankle-tendons.html?case274=g10	1	1
+short	foot	разрыв ахилла	ankle-tendons.html?case274=g10	3	3
+short	foot	полный разрыв ахилла	ankle-tendons.html?case274=g10	1	1
+short	foot	диастаз ахилла	ankle-tendons.html?case274=g10	1	1
+short	foot	Тендинопатия средней части ахиллова сухожилия	ankle-tendons.html?case274=td-achilles	1	1
+short	foot	тендинопатия ахилла	ankle-tendons.html?case274=td-achilles	1	1
+short	foot	тендиноз ахиллова сухожилия	ankle-tendons.html?case274=td-achilles	1	1
+short	foot	Паратенонит ахиллова сухожилия	ankle-tendons.html?case274=td-paratenon	1	1
+short	foot	Теносиновит длинного сгибателя большого пальца	ankle-tendons.html?case274=td-flex	1	1
+short	foot	теносиновит FHL	ankle-tendons.html?case274=td-flex	1	1
+short	foot	Разрыв сухожилия передней большеберцовой мышцы	ankle-tendons.html?case274=td-ant	1	1
+short	foot	Теносиновит длинного разгибателя пальцев	ankle-tendons.html?case274=td-ext	1	1
+short	foot	Эффект магического угла · голеностоп	ankle-tendons.html?case274=td-angle	1	1
+short	foot	магический угол голеностоп	ankle-tendons.html?case274=td-angle	1	1
+short	foot	Подкожный пяточный бурсит	heel-pain.html?case274=hp-bursae	1	1
+short	foot	Инсерционная тендинопатия без разрыва	heel-pain.html?case274=hp-insertion	1	1
+short	foot	Деформация Хаглунда	heel-pain.html?case274=hp-haglund	1	1
+short	foot	Хаглунд	heel-pain.html?case274=hp-haglund	1	1
+short	foot	синдром Хаглунда	heel-pain.html?case274=hp-haglund	1	1
+short	foot	Подошвенная фасциопатия	heel-pain.html?case274=hp-fascia	1	1
+short	foot	плантарный фасциит	heel-pain.html?case274=hp-fascia	2	2
+short	foot	подошвенный фасциит	heel-pain.html?case274=hp-fascia	2	2
+short	foot	фасциоз подошвенной фасции	heel-pain.html?case274=hp-fascia	1	1
+short	foot	Добавочные мышцы и карта сухожилий	ankle-tendons.html?case274=g9	1	1
+short	foot	Инсерционная тендинопатия и частичный разрыв	heel-pain.html?case274=g10	1	1
+short	foot	разрыв ахилла у прикрепления	heel-pain.html?case274=g10	1	1
+short	foot	Разрыв подошвенной фасции	heel-pain.html?case274=g19	1	1
+short	foot	разрыв подошвенного апоневроза	heel-pain.html?case274=g19	1	1
+short	foot	Ганглий и смещение нерва	heel-pain.html?case274=g20	1	1
+short	foot	ганглий тарзального канала	heel-pain.html?case274=g20	1	1
+short	foot	Задний импинджмент · треугольная кость	ankle-impingement.html?case274=lavery3	1	1
+short	foot	задний импинджмент голеностопа	ankle-impingement.html?case274=lavery3	1	1
+short	foot	os trigonum	ankle-impingement.html?case274=lavery3	1	1
+short	foot	треугольная кость	ankle-impingement.html?case274=lavery3	1	1
+short	foot	Отросток Стайды или os trigonum	ankle-impingement.html?case274=stieda	1	1
+short	foot	отросток Штиды	ankle-impingement.html?case274=stieda	1	1
+short	foot	Заднемедиальный импинджмент	ankle-impingement.html?case274=im-pm	1	1
+short	foot	Передний костный импинджмент	ankle-impingement.html?case274=im-anterior	1	1
+short	foot	передний импинджмент голеностопа	ankle-impingement.html?case274=im-anterior	1	1
+short	foot	Переднелатеральный импинджмент	ankle-impingement.html?case274=im-al	1	1
+short	foot	Переднемедиальный импинджмент	ankle-impingement.html?case274=im-am	1	1
+short	foot	Подмалоберцовый и таранно-пяточный конфликт	ankle-impingement.html?case274=g14	1	1
+short	foot	Пазуха предплюсны · вальгус	ankle-impingement.html?case274=g13	1	1
+short	foot	Артрит и синовит · детский пример · голеностоп	ankle-impingement.html?case274=arthritis	1	1
+short	foot	Теносиновиальная гигантоклеточная опухоль · голеностоп	ankle-impingement.html?case274=tgct	1	1
+short	foot	ТГКО голеностопа	ankle-impingement.html?case274=tgct	1	1
+short	foot	ПВНС голеностопа	ankle-impingement.html?case274=tgct	1	1
+short	foot	Синовиальный хондроматоз и тела · голеностоп	ankle-impingement.html?case274=bodies	1	1
+short	foot	Мягкотканное образование или ганглий · голеностоп	ankle-impingement.html?case274=mass	1	1
+short	foot	Тарзальный канал · большеберцовый нерв	ankle-impingement.html?case274=tibial#shot-4	1	1
+short	foot	тарзальный канал	ankle-impingement.html?case274=tibial#shot-4	1	1
+short	foot	синдром тарзального канала	ankle-impingement.html?case274=tibial#shot-4	1	1
+short	foot	тарзальный туннельный синдром	ankle-impingement.html?case274=tibial#shot-4	1	1
+short	foot	Медиальный подошвенный нерв	ankle-impingement.html?case274=medial#shot-3	1	1
+short	foot	Латеральный подошвенный нерв	ankle-impingement.html?case274=lateral#shot-3	1	1
+short	foot	Нерв Бакстера · нижний пяточный	ankle-impingement.html?case274=baxter#shot-3	1	1
+short	foot	нерв Бакстера	ankle-impingement.html?case274=baxter#shot-3	1	1
+short	foot	нейропатия Бакстера	ankle-impingement.html?case274=baxter#shot-3	1	1
+short	foot	невропатия нерва Бакстера	ankle-impingement.html?case274=baxter#shot-3	1	1
+short	foot	атрофия мышцы отводящей мизинец стопы	ankle-impingement.html?case274=baxter#shot-3	1	1
+short	foot	Baxter	ankle-impingement.html?case274=baxter#shot-3	1	1
+short	foot	Общий малоберцовый нерв	ankle-impingement.html?case274=common#shot-3	1	1
+short	foot	Глубокий малоберцовый нерв	ankle-impingement.html?case274=deep-fib#shot-3	1	1
+short	foot	Поверхностный малоберцовый нерв	ankle-impingement.html?case274=super-fib#shot-3	1	1
+short	foot	Икроножный нерв	ankle-impingement.html?case274=sural#shot-3	1	1
+short	foot	Hepple I	talar-olt.html?case274=r2a	1	1
+short	foot	Hepple	talar-olt.html?case274=r2a#hepple274	1	1
+short	foot	классификация Hepple	talar-olt.html?case274=r2a#hepple274	1	1
+short	foot	стадии Hepple	talar-olt.html?case274=r2a#hepple274	1	1
+short	foot	Hepple 1	talar-olt.html?case274=r2a	1	1
+short	foot	Hepple тип 1	talar-olt.html?case274=r2a	1	1
+short	foot	Hepple IIA	talar-olt.html?case274=r2cd	1	1
+short	foot	Hepple 2a	talar-olt.html?case274=r2cd	1	1
+short	foot	Hepple 2а	talar-olt.html?case274=r2cd	1	1
+short	foot	Hepple IIа	talar-olt.html?case274=r2cd	1	1
+short	foot	Hepple IIB · схема и МРТ IIA	talar-olt.html?case274=olt-iib	1	1
+short	foot	Hepple 2b	talar-olt.html?case274=olt-iib	1	1
+short	foot	Hepple 2б	talar-olt.html?case274=olt-iib	1	1
+short	foot	Hepple IIб	talar-olt.html?case274=olt-iib	1	1
+short	foot	Hepple IIB	talar-olt.html?case274=olt-iib	1	1
+short	foot	Hepple III	talar-olt.html?case274=r2e	1	1
+short	foot	Hepple 3	talar-olt.html?case274=r2e	1	1
+short	foot	Hepple тип 3	talar-olt.html?case274=r2e	1	1
+short	foot	отделенный фрагмент без смещения таранной кости	talar-olt.html?case274=r2e	1	1
+short	foot	Hepple IV	talar-olt.html?case274=r2f	1	1
+short	foot	Hepple 4	talar-olt.html?case274=r2f	1	1
+short	foot	смещенный фрагмент таранной кости	talar-olt.html?case274=r2f	1	1
+short	foot	Hepple V	talar-olt.html?case274=g4	1	1
+short	foot	Hepple 5	talar-olt.html?case274=g4	1	1
+short	foot	субхондральная киста блока таранной кости	talar-olt.html?case274=g4	1	1
+short	foot	Стабильность и измерения · голеностоп	talar-olt.html?case274=g5	1	1
+short	foot	OLT	talar-olt.html?case274=g5	3	3
+short	foot	ОХП блока таранной кости	talar-olt.html?case274=g5	3	3
+short	foot	остеохондральное повреждение блока таранной кости	talar-olt.html?case274=g5	3	3
+short	foot	измерить OLT	talar-olt.html?case274=g5	1	1
+short	foot	стабильность OLT	talar-olt.html?case274=g5	1	1
+short	foot	Недостаточностный перелом таранной кости	talar-olt.html?case274=g1	1	1
+short	foot	субхондральный перелом головки таранной кости	talar-olt.html?case274=g1	1	1
+short	foot	Хрящ блока в динамике	talar-olt.html?case274=cartilage	1	1
+short	foot	Контузия или скрытый перелом · голеностоп	talar-olt.html?case274=bruise	1	1
+short	foot	Реактивный отёк пятки	talar-olt.html?case274=reactive	1	1
+short	foot	Стрессовый перелом ладьевидной кости	talar-olt.html?case274=navicular	1	1
+short	foot	Стрессовые переломы · голеностоп	talar-olt.html?case274=stress	1	1
+short	foot	Остеонекроз и перелом таранной кости · голеностоп	talar-olt.html?case274=infarct	1	1
+short	foot	Добавочная кость или перелом · голеностоп	talar-olt.html?case274=ossicle	1	1
+short	foot	Таранно-пяточная коалиция	talar-olt.html?case274=bridge	1	1
+short	foot	талокальканеальная коалиция	talar-olt.html?case274=bridge	1	1
+short	foot	Пяточно-ладьевидная коалиция	talar-olt.html?case274=anteriorBridge	1	1
+short	foot	кальканеонавикулярная коалиция	talar-olt.html?case274=anteriorBridge	1	1
+short	foot	Голеностопный артроз или конфликт	talar-olt.html?case274=ankleOA	1	1
+short	foot	Подтаранный артроз или конфликт	talar-olt.html?case274=subOA	1	1
+short	foot	шаблон разрыва ахилла	ankle-tendons.html?case274=g10#report274	1	1
+short	foot	описание OLT	talar-olt.html?case274=g5#report274	1	1
+short	foot	измерения ахилла	ankle-tendons.html?case274=g10#criteria274	1	1
+short	foot	описание разрыва ПТМС	ankle-ligaments.html?case274=lateral-complete#report274	1	1
+short	foot	Хеппл 3	talar-olt.html?case274=r2e	1	1
+short	foot	Хеппле 2б	talar-olt.html?case274=olt-iib	1	1
+short	foot	Хепл 1	talar-olt.html?case274=r2a	1	1
+short	foot	Хеппл IV	talar-olt.html?case274=r2f	1	1
+short	foot	Хеппле 5	talar-olt.html?case274=g4	1	1
+short	foot	Хеппл 2а	talar-olt.html?case274=r2cd	1	1

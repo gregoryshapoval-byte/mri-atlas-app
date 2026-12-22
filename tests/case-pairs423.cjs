@@ -19,12 +19,12 @@ function identity(url){
   if(q.has(k))return q.get(k)
  return u.hash==='#followup'?'drainage':u.hash.slice(1)
 }
-async function check(p,base,row){
+async function check(p,base,row,baseline){
  const [area,title,url,type,need,mechanism,prior,asset]=row
  const id=identity(url),src=expected[url]||asset
  await p.goto('about:blank')
  await p.goto(base+url)
- if(url.startsWith('perianal-mri.'))await p.waitForSelector('#fistulaLesson[data-viewer221]')
+ if(url.startsWith('perianal-mri.'))await p.waitForSelector(baseline?'#fistulaLesson':'#fistulaLesson[data-viewer221]')
  const result=await p.evaluate(async ({id,src,prior,type})=>{
   const mod=await import('./report-forms18.js')
   const host=[...document.querySelectorAll('[data-viewer221]')].find(e=>e.dataset.viewer221===id)
@@ -54,10 +54,10 @@ async function check(p,base,row){
  },{id,src,prior,type})
  return [area,url,type,need,prior,id,src,result.actual,result.found?'Да':'Нет',result.exact?'Да':'Нет',result.inline?'Да':'Нет',result.ids]
 }
-async function run(base){
+async function run(base,{baseline=false,makeContext,output='build/pairs423.tsv'}={}){
  const b=await chromium.launch({executablePath:process.env.CHROME,args:['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']})
  try{
- const c=await b.newContext({viewport:{width:384,height:832}})
+ const c=makeContext?await makeContext(b):await b.newContext({viewport:{width:384,height:832}})
  const list=routes.filter(r=>r[4]==='Да'||r[6]==='Предупреждение')
  assert.equal(list.length,523)
  let next=0,rows=[]
@@ -67,18 +67,18 @@ async function run(base){
   p.on('pageerror',e=>errors.push(e.message))
   while(next<list.length){
    const i=next++,row=list[i];errors=[]
-   const values=await check(p,base,row)
+   const values=await check(p,base,row,baseline)
    const pass=values[9]==='Да'&&values[10]==='Да'&&(values[3]!=='Да'||values[8]==='Да')&&!errors.length
    rows[i]=[...values,pass?'OK':'Проверить',errors.join(' ')]
-   if(!pass)console.error(rows[i].join(' | '))
+   if(!pass&&!baseline)console.error(rows[i].join(' | '))
    if(i%40===0||i>510)console.log(i)
   }
  }
  await Promise.all(Array.from({length:5},worker))
  const header=['Область','Адрес','Тип','В знаменателе','Исходный статус','ID','Файл','ID диалога','Растр','Совпадение','Локальная проверка для 115','Отрисованные ID','Статус','Ошибки']
- fs.writeFileSync('build/pairs423.tsv',[header,...rows].map(r=>r.join('\t').trimEnd()).join('\n')+'\n')
+ fs.writeFileSync(output,[header,...rows].map(r=>r.join('\t').trimEnd()).join('\n')+'\n')
  for(const set of [rows.filter(r=>r[3]==='Да'),rows.filter(r=>r[4]==='Предупреждение')])console.log(set.filter(r=>r[12]==='OK').length,'/',set.length)
- assert(rows.every(r=>r[12]==='OK'))
+ if(!baseline)assert(rows.every(r=>r[12]==='OK'))
  }finally{await b.close()}
 }
 module.exports=run
