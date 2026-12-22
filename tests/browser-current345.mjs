@@ -5,10 +5,11 @@ const {chromium}=await import(process.env.PLAYWRIGHT_IMPORT);const repo=path.dir
 const origin='https://appassets.androidplatform.net',mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH}),results=[];
 try{
- for(const viewport of [{width:360,height:800},{width:393,height:852},{width:852,height:393},{width:1280,height:800}]){
+ const viewports=[{width:360,height:800},{width:393,height:852},{width:852,height:393},{width:1280,height:800}];
+ async function checkViewport(viewport){
+  const started=Date.now();
   const context=await browser.newContext({viewport}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await context.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin!==origin)return route.abort();const f=path.resolve(root,'.'+decodeURIComponent(u.pathname).replace(/^\/assets/,''));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)){errors.push('Missing '+u.pathname);return route.fulfill({status:404,body:''});}await route.fulfill({status:200,contentType:mime[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)});});
-  if(viewport.width===360)errors.push(...await scenarios22(context,origin+'/assets/'));
   await page.goto(origin+'/assets/endometrial-cancer.html?ucase281=ec-4');
   const expand = async selector => {
    const collapsed=page.locator(selector+'[aria-expanded=false]:visible');
@@ -579,7 +580,6 @@ try{
   await page.goto(origin+'/assets/presacral-masses.html?topic10=chordoma&frame=2#stage10PresacralTopics');
   assert.equal(await page.locator('#stage10PresacralTopics .p10-controls output').innerText(),'3 / 5');
   assert.match(await page.locator('#stage10PresacralTopics .p10-caption').innerText(),/T1 FS COR/);
-  if(viewport.width===360)errors.push(...await scenarios22(context,origin+'/assets/'));
   await page.goto(origin+'/assets/endometrial-cancer.html?ucase281=ec-4');
   await choices();
   await page.getByRole('link',{name:'Критерии FIGO IB'}).click();
@@ -942,6 +942,20 @@ try{
   assert.equal(await page.locator('#extra-articular .a274-case').count(),3);
   if (viewport.width===360) await technicalBrowser(page,origin+'/assets/');
   assert.deepEqual(errors,[]);results.push({viewport,searchAndDeepLinks:true,nvcComparison:true,diffusionComparison:true,updatedModules:true,noOverflow:true});await context.close();
+  console.log('PASS viewport',viewport.width,Math.round((Date.now()-started)/1000),'s');
  }
+ async function checkRoutes(){
+  const context=await browser.newContext({viewport:viewports[0]}),errors=[];
+  await context.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin!==origin)return route.abort();const f=path.resolve(root,'.'+decodeURIComponent(u.pathname).replace(/^\/assets/,''));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)){errors.push('Missing '+u.pathname);return route.fulfill({status:404,body:''});}await route.fulfill({status:200,contentType:mime[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)});});
+  errors.push(...await scenarios22(context,origin+'/assets/'));
+  assert.deepEqual(errors,[]);
+  await context.close();
+ }
+ // Isolate the 173 search routes. They previously ran twice in the 360px context.
+ const queue=[checkRoutes,...viewports.map(v=>()=>checkViewport(v))];
+ async function worker(){while(queue.length)await queue.shift()()}
+ await Promise.all([worker(),worker(),worker()]);
+ results.sort((a,b)=>a.viewport.width-b.viewport.width);
+ assert.equal(results.length,viewports.length);
  fs.writeFileSync(path.join(repo,'build/browser-current345.json'),JSON.stringify({pass:true,results},null,2));console.log('PASS current browser navigation, clinical comparisons and updates at four viewport sizes.');
 }finally{await browser.close();}

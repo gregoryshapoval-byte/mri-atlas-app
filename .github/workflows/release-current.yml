@@ -22,6 +22,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.npm/_cacache
+            ~/.cache/pip
+          key: atlas-ubuntu24-playwright-1.56.1-python-1.56.0-v1
       - name: Prepare verified current runtime
         run: |
           python3 tools/prepare_runtime.py
@@ -48,7 +55,8 @@ jobs:
           build/test-deps/node_modules/.bin/playwright install --with-deps chromium
           export PLAYWRIGHT_IMPORT="$PWD/build/test-deps/node_modules/playwright/index.mjs"
           result=0
-          node tests/browser-current345.mjs || result=1
+          node tests/browser-current345.mjs &
+          browser_pid=$!
           NODE_PATH="$PWD/build/test-deps/node_modules" node tests/prostate-psad.cjs || result=1
           python3 -m http.server 8765 --bind 127.0.0.1 --directory build/runtime-assets > build/brain-browser-server.log 2>&1 &
           atlas_server=$!
@@ -59,6 +67,7 @@ jobs:
           done
           python3 -m pip install playwright==1.56.0
           CHROMIUM_PATH="$(which google-chrome)" python3 tests/station-guide.py || result=1
+          wait "$browser_pid" || result=1
           exit "$result"
       - name: Restore previous key and sign preserved native payload
         run: |
