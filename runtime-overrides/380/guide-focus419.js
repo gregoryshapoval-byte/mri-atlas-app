@@ -40,8 +40,9 @@ if(requested && (await import('./guide-data419.js')).guideRows.some(([,url])=>
     if(stopped||!node.isConnected)return;
     const q=new URLSearchParams(location.search);
     const collapse=requested==='stages275'&&q.get('finding22')==='collapse'&&!q.has('case275');
-    const target=collapse?document.getElementById('case275-arco3b')||node:node;
-    target.style.scrollMarginTop='72px';target.scrollIntoView({block:'start',behavior:'instant'});
+    // The BI-RADS tab is sticky. Anchor to its choices in the document flow.
+    const target=requested==='tab-birads'?document.getElementById('categoryChoices')||node:collapse?document.getElementById('case275-arco3b')||node:node;
+    target.style.scrollMarginTop=requested==='tab-birads'?'84px':'72px';target.scrollIntoView({block:'start',behavior:'instant'});
   }));
  }
  // Some viewers replace the URL and collapse their reference block during initial render.

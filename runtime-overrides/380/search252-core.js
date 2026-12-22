@@ -4,7 +4,7 @@ export function normalize(value) {
 }
 
 const synonyms = [
-  ['bi rads','birads','би радс','бирадс'], ['bone rads','bonerads','бон радс','бонрадс'],
+  ['bi rads','birads','би радс','бирадс','бирaдс','би рaдс'], ['bone rads','bonerads','бон радс','бонрадс'],
   ['figo','фиго'], ['псад','psad','psa density','плотность пса','плотность psa','плотности пса'],
   ['ршм','рак шейки матки','рака шейки матки'], ['рпк','рак прямой кишки','рака прямой кишки'],
   ['рпж','рак предстательной железы','рак простаты','рака простаты'],
@@ -381,6 +381,10 @@ function addShortcut(area,url,title,...keys){
 import {guideRows} from './guide-data419.js';
 for(const row of guideRows)addShortcut(...row);
 for(const row of shortcuts18)addShortcut(...row);
+addShortcut('abdomen','liver-lesions.html?case252=hemangioma&tab252=cases','Гемангиома печени','гемангиома в печени','гемангиома');
+addShortcut('face-neck','salivary-glands.html','Околоушная железа · слюнные железы','околоушная железа','околоушные железы','околоушной железы');
+addShortcut('upper-limb','wrist-nerve-atlas.html#carpal-tunnel','Срединный нерв · карпальный канал','срединный нерв','срединный','карпальный канал','запястный канал');
+addShortcut('lower-limb','hip-soft.html#sci','Седалищный нерв · тазобедренная область','седалищный нерв','седалищный');
 for(const n of ['0','1','2','3','4','4A','4B','4C','5','6']){
   addShortcut('breast','breast-mri.html?birads='+n+'#birads','BI-RADS '+n);
 }

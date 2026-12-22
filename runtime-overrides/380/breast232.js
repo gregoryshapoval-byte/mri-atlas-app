@@ -11,7 +11,7 @@ import {data} from './breast-mri-data.js';
 import {classifyKinetics} from './breast232-math.js';
 const $=s=>document.querySelector(s),tabs=[...document.querySelectorAll('[data-tab]')];
 function tab(id,focus=false){for(const b of tabs){const on=b.dataset.tab===id;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;$('#'+b.dataset.tab).hidden=!on;if(on&&focus)b.focus()}}
-for(const b of tabs){b.onclick=()=>{tab(b.dataset.tab);if(b.dataset.tab==='patterns')$('#patterns').scrollIntoView({block:'start'})};b.onkeydown=e=>{let i=tabs.indexOf(b);if(e.key==='ArrowRight')i=(i+1)%tabs.length;else if(e.key==='ArrowLeft')i=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=tabs.length-1;else return;e.preventDefault();tab(tabs[i].dataset.tab,true)}}
+for(const b of tabs){b.onclick=()=>{tab(b.dataset.tab);if(b.dataset.tab==='birads')revealCategory();if(b.dataset.tab==='patterns')$('#patterns').scrollIntoView({block:'start'})};b.onkeydown=e=>{let i=tabs.indexOf(b);if(e.key==='ArrowRight')i=(i+1)%tabs.length;else if(e.key==='ArrowLeft')i=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=tabs.length-1;else return;e.preventDefault();tab(tabs[i].dataset.tab,true)}}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const txt=(t,x,y,size=21,color='#dbe8ed',anchor='middle')=>`<text x="${x}" y="${y}" font-family="sans-serif" font-size="${size}" text-anchor="${anchor}" fill="${color}">${esc(t)}</text>`;
 const circle=(x,y,r,fill,stroke='none',w=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
@@ -128,6 +128,12 @@ function renderCategoryExamples(category) {
  }));
 }
 
+function revealCategory(){
+ const choices=$('#categoryChoices');
+ choices.style.scrollMarginTop='84px';
+ choices.scrollIntoView({block:'start',behavior:'instant'});
+}
+$('#categoryTitle').setAttribute('aria-live','polite');
 const realBI=document.createElement('div');
 $('#categoryChoices').after(realBI);
 function selectCategory(c){
@@ -137,6 +143,7 @@ function selectCategory(c){
  $('#categoryBadge').textContent=c[0];$('#categoryBadge').dataset.value=c[0];$('#categoryTitle').textContent='BI-RADS '+c[0]+' · '+c[1];$('#categoryRisk').textContent=c[2];$('#categoryText').textContent=c[3];renderCategoryExamples(c[0]);for(const b of document.querySelectorAll('button[data-category]'))b.setAttribute('aria-pressed',String(b.dataset.category===c[0]))}
 for(const c of data.categories){const b=document.createElement('button');b.type='button';b.dataset.category=c[0];b.textContent=c[0];b.onclick=()=>{
  selectCategory(c);
+ revealCategory();
  const url=new URL(location.href);url.searchParams.delete('scheme');url.searchParams.set('birads',c[0]);url.hash='birads';
  history.replaceState(history.state,'',url);
  };$('#categoryChoices').append(b)}

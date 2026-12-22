@@ -12,7 +12,22 @@ export async function startModel(modulePath,url,title,image){
   const b=document.createElement('button');b.textContent='Повторить запуск 3D';b.onclick=()=>location.reload();
   const home=document.createElement('a');home.href='index.html';home.textContent='Главное меню';
   for(const el of [a,b,home])el.style.cssText='display:block;box-sizing:border-box;width:min(100%,400px);background:#173942;color:#acf4e4;font:600 16px system-ui;padding:13px;border:1px solid #407472;border-radius:12px;text-decoration:none;margin:10px auto';
-  panel.append(h,img,p,a,b,home);document.body.append(panel);a.focus({preventScroll:true});
+  panel.append(h,img,p,a,b,home);
+  function offerExample(){
+   const entry=document.getElementById('formLink18');
+   if(!entry)return false;
+   const example=document.createElement('button');
+   example.type='button';example.textContent='Описание и заключение';
+   example.style.cssText=b.style.cssText;
+   example.onclick=()=>entry.click();
+   a.after(example);
+   return true;
+  }
+  document.body.append(panel);
+  if(!offerExample()&&document.readyState!=='complete'){
+   window.addEventListener('load',()=>requestAnimationFrame(offerExample),{once:true});
+  }
+  a.focus({preventScroll:true});
  }
  host?.addEventListener('webglcontextlost',fallback,true);
  try{await import(modulePath)}catch(error){

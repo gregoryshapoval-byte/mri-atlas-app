@@ -113,7 +113,7 @@ function gallery() {
     const original = element('button', 'Открыть исходную фигуру');
     original.type = 'button';
     original.addEventListener('click', () =>
-      zoom({ file: 'davf/' + source.file, label: source.patient }, original, element('p', source.patient)));
+      zoom({ file: 'davf/originals/' + source.file, label: source.patient }, original, element('p', source.patient)));
     details.append(original);
     const findings=element('div');
     for(const panel of panels)if(panel.caption)findings.append(element('p',panel.sequence+' · '+panel.caption));

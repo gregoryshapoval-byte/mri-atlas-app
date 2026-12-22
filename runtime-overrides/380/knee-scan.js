@@ -35,13 +35,9 @@ function update(){
  byId('scanStatus').textContent='';
 }
 byId('sendTech').onclick=()=>{
- const tech=byId('tech'),line='МРТ коленного сустава, 1,5 Т. Выполнены '+selected().join(', ')+'.';
- if(tech.value.split('\n').includes(line)){byId('scanStatus').textContent='Эта методика уже добавлена.';return}
- if(tech.value.trim()&&!confirm('В методике уже есть текст. Добавить отмеченные серии отдельной строкой?'))return;
- tech.value=[tech.value.trim(),line].filter(Boolean).join('\n');
- tech.dispatchEvent(new Event('input',{bubbles:true}));
- byId('scanStatus').textContent='Серии добавлены. Проверьте текст в описании.';
- tech.scrollIntoView({block:'center'});
+ const output=byId('scanStatus');
+ output.textContent='МРТ коленного сустава, 1,5 Т. Выполнены '+selected().join(', ')+'.';
+ output.scrollIntoView({block:'center',behavior:'instant'});
 };
 function geometry(){
  const fields=[...form.querySelectorAll('.grid input')];
