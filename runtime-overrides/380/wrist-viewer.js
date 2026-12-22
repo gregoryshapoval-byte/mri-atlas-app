@@ -7,6 +7,7 @@ export function configureWristViewer(data) {
   addWristLigamentReview(data);
   addNerveLevels(data);
   russianLigamentNames(data);
+  configureWristGroups(data);
   data.wristLandmarks = wristLandmarks;
   data.wristProfileModes = true;
   data.masksInPoints = true;
@@ -44,7 +45,7 @@ export function selectWristLandmark(layer, key) {
   layer.wristLandmark = key;
   layer.selected = null;
   layer.labelPage = 0;
-  if (!layer.on) layer.on = layer.markers = true;
+  layer.setMode('labels',true);
   if (viewer.series!==series) {
     viewer.select.value = series.id;
     viewer.select.onchange();
@@ -115,5 +116,36 @@ export function mountWristLandmarks(layer) {
     link.textContent = title;
     examples.append(link);
   }
-  input.before(guide,examples,label);
+  const more=document.createElement('details'),summary=document.createElement('summary');
+  more.className='wristExamples';summary.textContent='Сравнить с патологией';
+  more.append(summary,examples);
+  input.placeholder='Найти структуру во всех сериях…';
+  input.after(guide,more,label);
+  layer.controls.addEventListener('click',event=>{
+    if(event.target.closest('.groupOpen,.groupBack'))layer.controls.querySelector('.drawerBody').scrollTop=0;
+  });
+  layer.menuButton.addEventListener('click',()=>{layer.controls.querySelector('.drawerBody').scrollTop=0});
+}
+
+// Keep the source IDs and parent links used by saved filters and landmarks.
+function configureWristGroups(data){
+ const rows=[
+  [91271,'tfccDisc','ТФХК'],[91270,'ligament','Связки запястья'],
+  [1253,'bone'],[1258,'joint'],[15422,'ring'],[1261,'tendon','Сухожилия'],
+  [1263,'wristSheath','Сухожильные влагалища'],[1266,'nerve'],[15421,'wristTunnel'],
+  [1260,'muscle'],[1262,'fascia','Фасции и апоневрозы'],[1264,'vessel'],[1265,'vein'],[1252,'layers'],
+  [1254,'radius'],[1255,'ulna'],[1256,'carpus'],[1257,'metacarpal'],
+  [91311,'tfccDisc'],[91312,'radioulnar'],[91313,'ring'],[91314,'ligament'],[91315,'wristSheath','Футляр локтевого разгибателя кисти (ECU)'],
+  [91301,'carpus','Ладьевидно-полулунная и полулунно-трёхгранная связки'],
+  [91302,'volar'],[91303,'dorsal'],[91304,'ligament'],[1259,'layers','Общие ориентиры связок'],
+  [15501,'wristBand'],[15601,'wristTriad'],[15602,'radialColumn','Связки ладьевидной, трапеции и трапециевидной костей'],
+  [15603,'carpalPair'],[15604,'thumb'],[15605,'metacarpal'],[39001,'pisiform'],[39002,'deepBand'],[39003,'intermetacarpal']
+ ];
+ const filters=data.filters['wrist-mri-3d'];
+ for(const [order,[id,key,name]] of rows.entries()){
+  const f=filters.find(item=>item.id===id);
+  if(!f)continue;
+  f.menuGlyph=key;f.menuOrder=order;if(name)f.name=name;
+ }
+ filters.sort((a,b)=>(a.menuOrder??99)-(b.menuOrder??99));
 }

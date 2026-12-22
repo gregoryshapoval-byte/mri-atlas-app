@@ -38,3 +38,25 @@
   padding: .2rem .4rem;
   color: #b6dafe;
 }
+[data-module=wrist-mri] .wristExamples summary,
+[data-module=wrist-mri] .wristJump{
+ display:block;width:100%;min-height:44px;padding:10px;border-radius:10px;
+ background:#193942;color:#a6e9db;font:600 14px/1.35 system-ui;
+ text-align:left;margin:4px 0;cursor:pointer;border:1px solid #335462;box-sizing:border-box
+}
+.wristExamples summary::after{content:'＋';float:right}
+.wristExamples[open] summary::after{content:'−'}
+[data-module=wrist-mri] .wrist-guide{font-size:14px;min-width:0;margin:6px 0}
+[data-module=wrist-mri] .wrist-guide select{font-size:14px;width:100%;min-height:44px;text-overflow:ellipsis}
+[data-module=wrist-mri] .wrist-all-labels{font-size:14px;margin:0;min-height:40px}
+[data-module=wrist-mri] .compactGroup .groupOpen{min-height:48px;line-height:1.28;white-space:normal;overflow-wrap:anywhere}
+[data-module=wrist-mri] .compactGroup .brainMenuGlyph{width:30px;height:30px;flex:none;margin-right:9px}
+[data-module=wrist-mri] .wristNested :is(.wrist-guide,.wristExamples,.wrist-all-labels){display:none}
+[data-module=wrist-mri] .wristHint{font-size:14px;color:#c2d3e2}
+[data-module=wrist-mri] .wristStructure{
+ display:flex;align-items:center;text-align:left;flex:1;min-width:0;
+ background:transparent;border:0;color:#d4edea;min-height:44px;
+ font:14px/1.3 system-ui;white-space:normal;overflow-wrap:anywhere;padding:4px
+}
+[data-module=wrist-mri] .wristStructure::after{content:'›';margin-left:auto;color:#84dfcc;padding-left:6px}
+[data-module=wrist-mri] .wristExamples{margin:4px 0;padding:0;border:none;background:none}

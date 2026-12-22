@@ -30,6 +30,10 @@ await page.route('**/*', async route => {
  await route.fulfill({body, contentType: types[extname(file)] ?? 'application/octet-stream'});
 });
 const go = path => page.goto(web + path);
+async function selectTopic(id){
+ if(!await page.locator('#topic').isVisible())await page.locator('.wPick > summary').click();
+ await page.selectOption('#topic',id);
+}
  for(const width of [320,390]){
  await page.setViewportSize({width,height:820});
  await go('wrist-nerve-atlas.html#guyon-zone2');
@@ -37,12 +41,12 @@ const go = path => page.goto(web + path);
  const topics=await page.locator('#topic option').evaluateAll(ns=>ns.map(n=>n.value));
  assert.equal(topics.length,16);
  for(const id of topics){
-  await page.selectOption('#topic',id);
+  await selectTopic(id);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id);
   if(await page.isVisible('#cases'))assert.match(await page.innerText('#caseName'),/Клинический/);
  }
  for(const [id,frames] of [['radial-superficial',[4,9]],['guyon-zone2',[11,12,16]]]){
-  await page.selectOption('#topic',id);
+  await selectTopic(id);
   for(const n of frames){
    await page.click('[data-n="'+n+'"]');
    for(const seq of ['pd','t1']){
@@ -58,7 +62,12 @@ const go = path => page.goto(web + path);
    }
   }
  }
- for(const op of ['expand','expand','mask','mask'])await page.click('#'+op);
+ for(const op of ['expand','expand'])await page.click('#'+op);
+ const bar=page.locator('[aria-label="Разметка снимка"]').first();
+ for(const mode of ['Без меток','Только точки','Подписи']){
+  await bar.getByText(mode,{exact:true}).click();
+  assert.equal(await page.locator('#reference polygon').first().isVisible(),mode!=='Без меток');
+ }
  await page.click('#atlas');
  const field=page.locator('.anatomyRegion[data-structure="9299"]');
  await page.locator('button[data-mode=points]').first().click();

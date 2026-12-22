@@ -59,9 +59,13 @@ function jump(layer, hit) {
   }
   layer.active().add(hit.p.filter);
   layer.hiddenStructures.delete(hit.p.structure);
-  layer.on = layer.names = layer.markers = true;
+  layer.setMode('labels',true);
   layer.selected = hit.p.structure;
   viewer.move(hit.index);
+  if(!hit.p.vertices){
+    viewer.focusedStructure=hit.p.structure;
+    viewer.focusAnatomyPoint();
+  }else viewer.reset(true);
   layer.syncSwitches();
   layer.filtersUI();
   layer.render();
@@ -138,4 +142,47 @@ export function catalogSearch(layer) {
     }
   }
   if (!box.childElementCount) box.textContent = 'В текущем наборе не найдено.';
+}
+
+// Some ligament components only have PD-SPIR landmarks, occasionally in one plane.
+// Resolve against the visible point/region index, never reuse a slice number across series.
+export function wristGroupTarget(layer,box,parent){
+ if(!layer.data.wristLandmarks)return false;
+ const v=layer.v;
+ layer.controls.classList.toggle('wristNested',!!parent);
+ if(!parent||layer.structureCache.has(parent)||layer.filters().some(f=>f.parent===parent))return false;
+ const map=seriesIndex(layer.data);
+ const candidates=[];
+ for(const series of layer.data.seriesIndex.filter(s=>s.group==='multiplanar')){
+  const hits=[...map.get(series).values()].flat().filter(h=>h.p.filter===parent).sort((a,b)=>a.index-b.index);
+  if(hits.length)candidates.push(hits[Math.floor(hits.length/2)]);
+ }
+ const info=document.createElement('p');
+ info.className='wristHint';
+ info.textContent='В этой серии нет отдельных меток. '+(candidates.length?'Открыть размеченный срез':'');
+ box.append(info);
+ candidates.sort((a,b)=>Number(b.series.plane===v.series.plane)-Number(a.series.plane===v.series.plane));
+ for(const hit of candidates){
+  const button=document.createElement('button');
+  button.className='wristJump';button.type='button';
+  button.textContent=destination(hit);
+  button.onclick=()=>{
+   if(v.series.group!=='multiplanar'){
+    location.href='wrist-mri.html?'+new URLSearchParams({series:hit.series.id,frame:hit.series.frames[hit.index].sourceFrame,structure:hit.p.structure});
+   }else jump(layer,hit);
+  };
+  box.append(button);
+ }
+ return true;
+}
+
+export function wristStructureButton(layer,id,name){
+ const b=document.createElement('button');
+ b.type='button';b.textContent=name;b.className='wristStructure';
+ b.setAttribute('aria-label','Показать на срезе · '+name);
+ b.onclick=()=>{
+  const hit=match(layer,[id]);
+  if(hit)jump(layer,hit);
+ };
+ return b;
 }

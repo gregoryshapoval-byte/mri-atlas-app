@@ -9,6 +9,7 @@ function snapshot(p){
  const field=a.fieldSelection&&Object.keys(a.fieldHits?.metadata||{}).find(k=>a.fieldHits.metadata[k]===a.fieldSelection);
  return {series:p.series.id,index:p.index,pose:pick(p,pose),
   relative:relativePose(p),display:saveDisplay(p),
+  wristLandmark:a.wristLandmark,wristAllLabels:a.wristAllLabels,bursaeOnly:a.bursaeOnly,
   flags:pick(a,flags),selected:a.selected,field,page:a.labelPage,
   groups:[...a.enabled].map(([k,v])=>[k,[...v]]),hidden:[...a.hiddenStructures],choices:[...a.maskChoices]};
 }
@@ -34,6 +35,16 @@ function restore(p,v){
  for(const k of flags)if(typeof v.flags[k]==='boolean')a[k]=v.flags[k];
  a.enabled=new Map(v.groups.map(([k,ids])=>[k,new Set(ids)]));
  a.hiddenStructures=new Set(v.hidden);a.maskChoices=new Map(v.choices);
+ if(a.data?.wristLandmarks){
+  a.wristLandmark=Object.hasOwn(a.data.wristLandmarks,v.wristLandmark)?v.wristLandmark:undefined;
+  a.wristAllLabels=!!v.wristAllLabels;
+  const toggle=a.controls.querySelector('.wrist-all-labels input');
+  if(toggle)toggle.checked=a.wristAllLabels;
+ }
+ if(a.bursaSwitch&&typeof v.bursaeOnly==='boolean'){
+  a.data.bursaMenu.isolate(a,v.bursaeOnly);
+  if(v.bursaeOnly&&v.selected>=2387&&v.selected<=2391)a.enterBursa?.(v.selected);
+ }
  a.selected=v.selected;
  a.pendingPosition={series:v.series,index:v.index,field:v.field,page:v.page};
  a.filtersUI();a.syncSwitches();p.syncFitBaseline?.();p.transform();a.render();

@@ -51,7 +51,8 @@ function viewer(box,frames,start){
   dlg.style.cssText='max-width:100vw;width:100vw;max-height:100vh;max-height:100dvh;margin:auto;padding:6px;border:0;box-sizing:border-box';
   dlg.setAttribute('aria-label',title.textContent);
   const old=view.style.height;
-  view.style.height='65vh';
+  view.style.height='78vh';
+  view.style.height='min(78dvh,100dvh - 100px)';
   const restore=()=>{
    view.style.height=old;
    box.append(view,bar,tools,title,caption,link);

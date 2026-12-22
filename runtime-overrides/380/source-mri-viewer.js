@@ -252,16 +252,17 @@ try{
   (await import('./elbow-bursae.js')).addElbowBursae(annotationData);
  }
  build(saved,saved===beforePosition?true:'restored');
- if(wrist&&params.has('landmark')){
+ // Do not replay an incoming landmark over a restored series and slice on Back.
+ if(saved===beforePosition&&wrist&&params.has('landmark')){
   const {selectWristLandmark}=await import('./wrist-viewer.js');
   selectWristLandmark(panels[0].ann,params.get('landmark'));
  }
 
-if(moduleName==='shoulder-mri'&&matchingSeries&&params.has('structure')){
+if(saved===beforePosition&&moduleName==='shoulder-mri'&&matchingSeries&&params.has('structure')){
  const {showShoulderLandmark}=await import('./shoulder-anatomy.js');
  showShoulderLandmark(panels[0].ann, matchingSeries, panels[0].index, Number(params.get('structure')));
 }
-if((moduleName==='spine-mri'||moduleName==='brachial-plexus-mri'||moduleName==='head-ct'||moduleName==='face-neck-mri'||moduleName==='hip-mri'||moduleName==='foot-mri'||moduleName==='knee-mri'||pelvicAtlas)&&matchingSeries&&params.has('structure')){
+if(saved===beforePosition&&(wrist||moduleName==='spine-mri'||moduleName==='brachial-plexus-mri'||moduleName==='head-ct'||moduleName==='face-neck-mri'||moduleName==='hip-mri'||moduleName==='foot-mri'||moduleName==='knee-mri'||pelvicAtlas)&&matchingSeries&&params.has('structure')){
  if(femalePelvis)malePelvisProfileController?.allowFocus(Number(params.get('structure')));
  highlightStructure(panels[0],Number(params.get('structure')));
 }

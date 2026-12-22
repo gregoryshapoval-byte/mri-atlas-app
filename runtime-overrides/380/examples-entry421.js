@@ -126,6 +126,7 @@ export function installForms(page){
    for(const b of nav.children){b.style.fontSize='clamp(11px,3vw,13px)';b.style.paddingInline='1px'}
   }
  };
+ followExample(page,entry);
  const nav=main.querySelector('#atlasTasks');
  if(nav){entry.joinTasks(nav);return}
  const anchor=main.querySelector('h1');
@@ -141,4 +142,42 @@ if(typeof document!=='undefined'){
   if(document.readyState!=='complete')window.addEventListener('load',load,{once:true});
   else load();
  }
+}
+
+// Deep links can land many screens away from the report. Keep a single shortcut
+// when neither the page action nor its sticky equivalent is in reach.
+function followExample(page,entry){
+ const quick=document.createElement('button');
+ quick.type='button';quick.dataset.quickReport='';quick.hidden=true;
+ quick.textContent='Пример';
+ quick.setAttribute('aria-label','Пример описания и заключения');
+ quick.setAttribute('aria-haspopup','dialog');
+ quick.style.cssText='position:fixed;z-index:17;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;min-width:44px;min-height:44px;padding:6px 10px;border:1px solid #609e98;border-radius:12px;background:#153b40;color:#bef5ed;font:600 14px system-ui;cursor:pointer;box-shadow:0 2px 6px #0005';
+ quick.onclick=()=>showPageExample(page,quick);
+ document.body.append(quick);
+ const visible=n=>{
+  const r=n.getBoundingClientRect();
+  return r.width&&r.height&&r.top>=0&&r.bottom<=innerHeight&&n.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+ };
+ let pending=false;
+ function update(){
+  pending=false;
+  const hide=!entry.isConnected||document.querySelector('dialog[open],.fullscreenViewer')||
+   document.activeElement?.matches('input,textarea,[contenteditable=true]')||
+   visible(entry)||[...document.querySelectorAll('#clinicalKeys button')].some(n=>n.textContent==='Пример'&&visible(n));
+  if(hide){quick.hidden=true;return}
+  // Avoid pinning the shortcut over a frame or another control at the screen edge.
+  quick.hidden=false;
+  const y=innerHeight-34;
+  const crowded=(x,y)=>document.elementsFromPoint(x,y).some(n=>n!==quick&&n.matches('button,a,input,select,img,canvas,video,summary,svg'));
+  const aboveReturn=!!document.getElementById('reading19');
+  const right=crowded(innerWidth-46,y)||aboveReturn;
+  const left=right&&!crowded(46,y);
+  quick.style.left=left?'10px':'auto';quick.style.right=left?'auto':'10px';
+  quick.style.bottom='calc('+(right&&!left?'64':'10')+'px + env(safe-area-inset-bottom))';
+ }
+ function queue(){if(!pending){pending=true;requestAnimationFrame(update)}}
+ for(const name of ['scroll','resize','pageshow','focusin','focusout','close','toggle','hashchange'])window.addEventListener(name,queue,true);
+ new ResizeObserver(queue).observe(document.body);
+ queue();
 }

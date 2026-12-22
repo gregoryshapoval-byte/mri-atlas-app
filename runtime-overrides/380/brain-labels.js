@@ -23,7 +23,7 @@ import {drawPerianalOrientation} from './perianal-orientation.js';
 import {annotationSlice,drawRegions} from './anatomy-regions-layer.js';
 import {shoulderGuide} from './shoulder-anatomy.js';
 import {paintPoint,categories} from './anatomy-colors.js';
-import {setupBlocks,syncBlocks,catalogMenu,catalogSearch} from './wrist-catalog.js';
+import {setupBlocks,syncBlocks,catalogMenu,catalogSearch,wristGroupTarget,wristStructureButton} from './wrist-catalog.js';
 import {wristLabels} from './wrist-viewer.js';
 import {decodedImage,LatestFrame} from './brain-frame-cache.js';
 import {visiblePoints,screenLayout,distinctReviewPoints} from './brain-screen-labels.js';
@@ -413,7 +413,7 @@ export class AnnotationLayer{
   const category=overview?(majorBrainCategory(parent)??brainAnatomyGroups.find(group=>group.id===parent)):null;
   const majorPath=overview&&majorBrainPath(this.filterPath);
   if(parent){const back=document.createElement('button');back.className='groupBack';back.textContent='‹ '+(category?.name||(majorPath?majorBrainLabel(parent,fs.find(f=>f.id===parent)?.name):fs.find(f=>f.id===parent)?.name)||'Анатомия');back.onclick=()=>{this.filterPath.pop();this.filtersUI()};box.append(back)}
-  if(this.data.bursaMenu?.render(this,box,parent))return;
+  if(this.data.bursaMenu?.render(this,box,parent)||wristGroupTarget(this,box,parent))return;
   if(overview && !parent){
    const anatomy=document.createElement('button');
    anatomy.className='groupOpen brainMainFields';
@@ -808,13 +808,14 @@ export class AnnotationLayer{
    for(const group of groups){
     if(group.name){const heading=document.createElement('h4');heading.className='majorPointHeading';heading.textContent=group.name;box.append(heading);}
     for(const [id,name]of group.entries){
-     const label=document.createElement(majorPath?'div':'label');label.className='individualRow';const check=document.createElement('input');check.type='checkbox';check.setAttribute('aria-label',name);check.checked=this.active().has(parent)&&!this.hiddenStructures.has(id);
+     const label=document.createElement(majorPath||this.data.wristLandmarks?'div':'label');label.className='individualRow';const check=document.createElement('input');check.type='checkbox';check.setAttribute('aria-label',name);check.checked=this.active().has(parent)&&!this.hiddenStructures.has(id);
      check.onchange=()=>{
       if(check.checked){if(!this.active().has(parent))for(const [sid]of entries)this.hiddenStructures.add(sid);this.active().add(parent);this.hiddenStructures.delete(id);
        if(majorPath){this.on=this.markers=true;this.selected=id;this.fieldSelection=null;this.syncSwitches();const target=majorBrainTarget(this.data,this.v.series,this.v.index,[parent],id);if(target){if(target.series!==this.v.series){this.v.select.value=target.series.id;this.v.select.onchange()}if(target.index!==this.v.index)this.v.move(target.index);}}
       }else this.hiddenStructures.add(id);this.render();
      };
      if(majorPath){const jump=document.createElement('button');jump.type='button';jump.className='groupOpen majorPointJump';jump.textContent=name;jump.onclick=()=>this.selectMajorPoint(parent,id);label.append(check,jump);}
+     else if(this.data.wristLandmarks)label.append(check,wristStructureButton(this,id,name));
      else label.append(check,document.createTextNode(name));
      box.append(label);
     }

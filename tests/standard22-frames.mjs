@@ -4,7 +4,7 @@ import {media} from '../runtime-overrides/380/console-media.js';
 import {panels} from '../runtime-overrides/380/clinical-frames.js';
 import {mountWork,initialPanel,linkedReport,focusFrame,renderFocusReport} from '../runtime-overrides/380/console-work.js';
 import {frames,topics} from '../runtime-overrides/380/focus21-data.js';
-import {hipPages} from '../runtime-overrides/380/hip275-data.js';
+import {hipPages} from '../build/runtime-assets/hip275-data.js';
 import {hipIllustration22,hipReport22} from '../runtime-overrides/380/report-forms18.js';
 import {kneeFrameReport} from '../runtime-overrides/380/knee-examples421.js';
 const runtime=new URL('../build/runtime-assets/',import.meta.url);

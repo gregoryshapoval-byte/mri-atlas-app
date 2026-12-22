@@ -1522,6 +1522,7 @@ export function displayExamples(host,rows,initial,criteria=false){
 }
 export function openForms(rows,opener,initial,criteria=false){
  if(!rows.length)return;
+ const reading={url:location.href,x:globalThis.scrollX,y:globalThis.scrollY};
  const dlg=element('dialog'),top=element('div'),body=element('div');
  dlg.className='f18';dlg.setAttribute('aria-label','Описание и заключение');
  top.className='fTop';body.className='fBody';
@@ -1530,7 +1531,12 @@ export function openForms(rows,opener,initial,criteria=false){
  displayExamples(body,rows,initial,criteria);
  const dismiss=()=>{if(dlg.open)dlg.close()};
  globalThis.addEventListener?.('hashchange',dismiss);
- dlg.onclose=()=>{globalThis.removeEventListener?.('hashchange',dismiss);dlg.remove();if(opener?.isConnected)opener.focus({preventScroll:true})};
+ dlg.onclose=()=>{
+  globalThis.removeEventListener?.('hashchange',dismiss);dlg.remove();
+  if(location.href!==reading.url)return;
+  if(opener?.isConnected)opener.focus({preventScroll:true});
+  if(globalThis.scrollX!==reading.x||globalThis.scrollY!==reading.y)globalThis.scrollTo?.({left:reading.x,top:reading.y,behavior:'instant'});
+ };
  document.body.append(dlg);dlg.showModal();
 }
 import {examples} from './casebook421.js';

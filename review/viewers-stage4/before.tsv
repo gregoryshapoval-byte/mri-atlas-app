@@ -1,0 +1,164 @@
+guide	brain	small-vessel.html?condition306=fazekas&case306=dwmh2&wmCompare=0&guide419=white-matter-comparisons#white-matter-comparisons	Fazekas	1	476	-
+text	brain	brain-infections.html?condition306=abscess&case306=abscess-gd&panel306=1&infectionCompare=1#infection-comparisons	abs	1	80	1201	0	abs
+text	brain	csf-disorders.html?case306=vertex	vent	1	77	1619	0	vent
+text	brain	small-vessel.html?condition306=fazekas&case306=pvh2&wmCompare=1&guide419=white-matter-comparisons#white-matter-comparisons	wm	1	76	1104	0	wm
+text	brain	atrophy.html?focus252=mta&tab252=features	atrophy	1	71	-14449	0	atrophy
+text	brain	vascular-malformations.html?condition306=cavernoma&guide419=neuro306#neuro306	avn	1	74	1815	0	avn
+text	brain	glioma-followup.html?desk18=followup-context&guide419=followup-context#followup-context	glioma	1	65	-697	0	glioma
+text	brain	demyelination.html?case306=ms-pv	ms	1	77	1693	0	ms
+text	brain	brain-tumors.html	gbm	1	36	0	1	gbm
+text	brain	glioma-followup.html?case306=pseudo&panel306=2	v22-29	1	79	1891	0	v22-29
+text	brain	csf-disorders.html?case306=edema1	v221-hydro	1	73	1611	0	v221-hydro
+text	brain	brain-infections.html?condition306=abscess&case306=abscess-gd&panel306=1&infectionCompare=1#infection-comparisons	abs	1	66	1120	0	abs
+text	brain	small-vessel.html?condition306=fazekas&case306=dwmh2&wmCompare=0&guide419=white-matter-comparisons#white-matter-comparisons	wm	1	68	1012	0	wm
+text	brain	csf-disorders.html?case306=angle	v221-angle	1	68	1619	0	v221-angle
+text	brain	brain-metastases-module.html	met	1	30	0	1	met
+guide	orbits	orbit-navigator.html	Орбита	1	204	-
+text	orbits	optic-pathway.html?topic=optic-neuritis&desk18=diff&guide419=diff#diff	v221-optic	1	42	-2266	0	v221-optic
+text	orbits	orbit-muscles.html?topic=ted&desk18=muscleChecks&guide419=muscleChecks#muscleChecks	ted	1	69	-4718	0	ted
+text	orbits	orbit-muscles.html?topic=myositis	v22-50	1	28	0	1	v22-50
+text	orbits	optic-pathway.html?topic=perineuritis	v221-perioptic	1	7	0	1	v221-perioptic
+text	orbits	orbit-tumors.html?topic=sheath-meningioma	v221-sheath	1	83	0	1	v221-sheath
+text	orbits	orbit-vascular.html?topic=ccf	v221-ccf	1	92	0	1	v221-ccf
+text	orbits	optic-pathway.html?topic=perineuritis&desk18=diff&guide419=diff#diff	v221-perioptic	1	58	-2067	0	v221-perioptic
+text	orbits	optic-pathway.html?topic=optic-neuritis&frame=2	v221-optic	1	7	0	1	v221-optic
+text	orbits	orbit-muscles.html?topic=ted	ted	1	38	0	1	ted
+guide	temporal-bone	vestibular.html?guide419=real300#real300	Koos	1	393	-
+text	temporal-bone	vestibular.html?guide419=real300#real300	vest	1	75	-854	0	vest
+text	temporal-bone	middle-ear-cholesteatoma.html	chol	1	41	0	1	chol
+text	temporal-bone	facial-nerve-temporal.html	fac	1	90	0	1	fac
+guide	spine	schizas.html	Schizas	1	228	-
+text	spine	spine-guide.html?post21=abscess#postop	v22-65	1	27	0	1	v22-65
+text	spine	spinal-infection.html?focus252=modic&tab252=features	modic	1	91	0	1	modic
+text	spine	dural-av-fistula.html?branch=spine	sdavf	1	31	0	1	sdavf
+text	spine	schizas.html	sten	1	87	0	1	sten
+text	spine	disc-nerve.html?guide419=tab-foramen#tab-foramen	v22-59	1	31	0	1	v22-59
+text	spine	disc-nerve.html?guide419=tab-recess#tab-recess	disc	1	35	0	1	disc
+text	spine	castellvi.html	trans	1	31	0	1	trans
+text	spine	spine-guide.html?post21=disc#postop	v221-fragment	1	27	0	1	v221-fragment
+guide	face-neck	neck-spaces.html?guide419=neck-features#neck-features	Фасции	1	242	-
+text	face-neck	salivary-glands.html?guide419=neck-features#neck-features	gland	1	63	-874	0	gland
+text	face-neck	neck-nodes.html?neckFeature252=suspicious	neck	1	68	-1103	0	neck
+guide	shoulder	shoulder-labrum.html?labrum267=slap-curve&mode=mri&frame=0	SLAP	1	235	-
+text	shoulder	shoulder-stage9.html?group=sugaya	retear	1	9	0	1	retear
+text	shoulder	shoulder-stage8.html?case=distal&frame=0	supra	1	18	0	1	supra
+text	shoulder	shoulder-stage8.html?case=proximal&frame=0	v22-113	1	13	0	1	v22-113
+text	shoulder	shoulder-instability.html?bone=hill&frame=0	labrum	1	58	1036	0	labrum
+text	shoulder	shoulder-labrum.html?labrum267=slap-curve&mode=mri&frame=0	slap	1	10	0	1	slap
+text	shoulder	cuff.html?guide419=cs3-scales#cs3-scales	cuff	1	66	-1391	0	cuff
+text	shoulder	shoulder-stage7.html?case=oa&frame=0	v22-115	1	8	0	1	v22-115
+text	shoulder	shoulder-stage7.html?case=axillary&frame=0	caps	1	7	0	1	caps
+text	shoulder	cuff.html?cuffCase=full&cuffFrame=0	cuff	1	12	0	1	cuff
+text	shoulder	shoulder-navigator.html?sign=infra	supra	1	26	0	1	supra
+text	shoulder	shoulder-navigator.html?sign=infra&finding22=atrophy	v221-infra	1	29	0	1	v221-infra
+text	shoulder	shoulder-navigator.html?sign=line	v221-head	1	30	0	1	v221-head
+text	shoulder	cuff.html?guide419=cuff-muscles-t1#cuff-muscles-t1	v221-gout	1	55	-1853	0	v221-gout
+text	shoulder	shoulder-stage7.html?case=osteo&frame=0	v221-ac	1	7	0	1	v221-ac
+text	shoulder	shoulder-instability.html?guide419=glenoid-track-example#glenoid-track-example	v221-track	1	53	-5684	0	v221-track
+guide	elbow	biceps-elbow.html	Бицепс	1	178	-
+text	elbow	elbow-nerves.html?guide419=topic271-cubital#topic271-cubital	ulnar	1	27	0	1	ulnar
+text	elbow	elbow-clinical.html?pattern252=5	v22-117	1	32	0	1	v22-117
+text	elbow	elbow-clinical.html?pattern252=1	epic	1	34	0	1	epic
+text	elbow	elbow-nerves.html?guide419=topic271-pin#topic271-pin	pin	1	28	0	1	pin
+text	elbow	elbow-nerves.html?guide419=topic271-pronator#topic271-pronator	v221-pron	1	28	0	1	v221-pron
+text	elbow	biceps-elbow.html	biceps	1	138	0	1	biceps
+guide	wrist	wrist-clinical.html?guide419=palmer#palmer	Palmer	1	250	-
+text	wrist	wrist-nerve-atlas.html#median-measure	median	1	12	0	1	median
+text	wrist	wrist-clinical.html#ulnocarpal-impaction	imp	1	7	0	1	imp
+text	wrist	wrist-clinical.html#central	central	1	16	0	1	central
+text	wrist	wrist-clinical.html#fovea	fovea	1	8	0	1	fovea
+text	wrist	wrist-nerve-atlas.html#guyon-normal	v22-119	1	7	0	1	v22-119
+text	wrist	wrist-clinical.html#kienbock	v221-kien	1	7	0	1	v221-kien
+text	wrist	wrist-cartilage-atlas.html#slac-snac	v221-snac	1	11	0	1	v221-snac
+text	wrist	wrist-clinical.html?guide419=check#check	v221-tfcc	1	42	-2975	0	v221-tfcc
+guide	knee	knee.html?guide419=rampClassification335#rampClassification335	RAMP	1	341	-
+text	knee	knee-sif.html	sif	1	30	0	1	sif
+text	knee	knee.html?guide419=rampClassification335#rampClassification335	ramp	1	143	0	1	ramp
+text	knee	cartilage.html?guide419=anatomy326#anatomy326	cart	1	13	0	1	cart
+text	knee	knee.html?guide419=zipKnee#zipKnee	v221-zip	1	41	0	1	v221-zip
+text	knee	acl-postop.html?desk18=tunnels&guide419=tunnels#tunnels	v221-tunnels	1	87	0	1	v221-tunnels
+guide	hip	osteonecrosis.html?guide419=stages275#stages275	ARCO	1	292	-
+text	hip	osteonecrosis.html?guide419=stages275#stages275	on	1	83	-241	0	on
+text	hip	osteonecrosis.html?guide419=stages275&finding22=collapse#stages275	collapse	1	47	-241	0	collapse
+text	hip	hip-impingement.html?guide419=reference275#reference275	cam	1	9	0	1	cam
+text	hip	stress-fractures.html?stress269=neck	v221-neck	1	9	0	1	v221-neck
+guide	male-pelvis	prostate-cancer.html?guide419=assessment#assessment	PI-RADS	1	259	-
+text	male-pelvis	prostate-cancer.html?guide419=assessment#assessment	pi	1	48	-2041	0	pi
+text	male-pelvis	prostate-cancer.html?guide419=assessment&finding22=tz#assessment	pzt	1	46	-2041	0	pzt
+text	male-pelvis	prostate-recurrence.html?guide419=assessment#assessment	rr	1	44	-2395	0	rr
+text	male-pelvis	prostate-cancer.html?case338=bcg-gp&frame=0#real338	v221-bcg	1	60	-303	0	v221-bcg
+text	male-pelvis	prostate-comparisons.html?guide419=quality#quality	v221-qual	1	68	-22236	0	v221-qual
+text	male-pelvis	prostate-cancer.html?case338=focal-prostatitis&frame=0#real338	v221-prostatitis	1	46	-303	0	v221-prostatitis
+text	male-pelvis	testis-benign.html#case10	v221-testis	1	64	-11951	0	v221-testis
+text	male-pelvis	prostate-cancer.html?guide419=primaryVolume#primaryVolume	v221-psad	1	46	-299	0	v221-psad
+text	male-pelvis	prostate-cancer.html?tab252=report&guide419=primaryStaging#primaryStaging	v221-epe	1	56	-2691	0	v221-epe
+text	male-pelvis	prostate-recurrence.html?case338=pirr-3&frame=5#real338	v221-rr	1	59	-350	0	v221-rr
+guide	female-pelvis	fibroids.html?guide419=myomaGuide#myomaGuide	Миомы	1	252	-
+text	female-pelvis	fibroids.html?guide419=myomaGuide#myomaGuide	myo	1	47	-304	0	myo
+text	female-pelvis	cervical-cancer.html?ucase281=cc-6&frame=1#real281	cc	1	44	-293	0	cc
+text	female-pelvis	orads-mri.html?ovcase=endo&frame=2#real	ov	1	46	-351	0	ov
+text	female-pelvis	adenomyosis.html?caseAdeno=diffuse	adeno	1	42	-396	0	adeno
+text	female-pelvis	endometrial-cancer.html?guide419=ec8-assessment#ec8-assessment	ec	1	43	-511	0	ec
+text	female-pelvis	endometriosis.html?endocase=esur-rectum&tab=cases	endo	1	64	-1522	0	endo
+text	female-pelvis	mullerian-anomalies.html?guide419=neck-tab-location#neck-tab-location	sept	1	46	-5662	0	sept
+text	female-pelvis	orads-mri.html?acute21=1#acute21	v221-torsion	1	56	-907	0	v221-torsion
+text	female-pelvis	endometriosis.html?tab=cases&endocase=nerve-roots	v221-roots	1	64	-1494	0	v221-roots
+text	female-pelvis	orads-mri.html?guide419=spread-stage4#spread-stage4	perit	1	43	-1766	0	perit
+text	female-pelvis	orads-mri.html?ovcase=endo&frame=2#real	ov	1	44	-351	0	ov
+text	female-pelvis	cervical-cancer.html?guide419=cc9-map#cc9-map	cc	1	54	-3049	0	cc
+text	female-pelvis	orads-mri.html?guide419=score#score	ov	1	45	-802	0	ov
+guide	abdomen	kidneys.html?guide419=bos456#bos456	Bosniak	1	153	-
+text	abdomen	pancreas.html#pdac-aip	pancr	1	68	-1144	0	pancr
+text	abdomen	kidneys.html?guide419=bos456#bos456	v22-70	1	75	-33	0	v22-70
+text	abdomen	pancreas.html?guide419=kyoto#kyoto	ipmn	1	62	-1026	0	ipmn
+text	abdomen	bowel79.html?guide419=crohn79#crohn79	crohn	1	121	-265	0	crohn
+text	abdomen	bowel79.html?guide419=stenosis79#stenosis79	v22-74	1	67	-265	0	v22-74
+text	abdomen	adrenals.html?guide419=shift456#shift456	adrenal	1	68	-33	0	adrenal
+text	abdomen	retroperitoneum.html?guide419=fibrosis-lymphoma#fibrosis-lymphoma	retro	1	123	-1196	0	retro
+text	abdomen	liver.html?guide419=fnh-adenoma#fnh-adenoma	fnh	1	45	-1430	0	fnh
+text	abdomen	spleen.html?guide419=infarct-abscess#infarct-abscess	spleen	1	122	-1382	0	spleen
+text	abdomen	biliary-mrcp.html?duct21=psc#map21	v221-psc	1	44	0	1	v221-psc
+text	abdomen	bowel79.html?guide419=implants79#implants79	perit	1	65	-265	0	perit
+text	abdomen	liver.html?guide419=li-rads#li-rads	v221-lr5	1	42	-1270	0	v221-lr5
+text	abdomen	bowel79.html?guide419=sbo79#sbo79	v221-sbo	1	69	-265	0	v221-sbo
+text	abdomen	pancreas.html?guide419=atl456#atl456	v221-won	1	173	-33	0	v221-won
+text	abdomen	biliary-mrcp.html?guide419=gb420#gb420	v221-gb	1	80	0	1	v221-gb
+text	abdomen	liver.html?guide419=hcc-icc#hcc-icc	v221-lrm	1	44	-1488	0	v221-lrm
+text	abdomen	adrenals.html?guide419=pheo-bleed#pheo-bleed	v221-bleed	1	66	-844	0	v221-bleed
+text	abdomen	biliary-mrcp.html?duct21=single#map21	pancr	1	28	0	1	pancr
+text	abdomen	kidneys.html?guide419=roi456#roi456	v221-kid	1	121	-33	0	v221-kid
+guide	breast	breast-mri.html?guide419=tab-birads#tab-birads	BI-RADS	1	437	-
+text	breast	breast-bpe.html?guide419=levels#levels	bpe	1	27	0	1	bpe
+text	breast	breast-response.html?desk18=reading&guide419=reading#reading	resp	1	80	-654	0	resp
+text	breast	breast-staging.html?guide419=nodes#nodes	v221-node	1	114	-6294	0	v221-node
+text	breast	breast-mri.html?guide419=tab-lexicon#tab-lexicon	mass	1	29	0	1	mass
+text	breast	breast-staging.html?guide419=extent#extent	nme	1	105	0	1	nme
+guide	foot	talar-olt.html?case274=r2a#hepple274	Hepple	1	295	-
+text	foot	talar-olt.html?case274=r2a#hepple274	foot-olt	1	8	0	1	foot-olt
+text	foot	heel-pain.html?case274=hp-fascia	foot-fas	1	7	0	1	foot-fas
+text	foot	ankle-impingement.html?case274=stieda	foot-imp	1	20	0	1	foot-imp
+text	foot	ankle-tendons.html?case274=achilles-partial	v221-ach	1	8	0	1	v221-ach
+text	foot	heel-pain.html?case274=g19	v221-pf	1	10	0	1	v221-pf
+text	foot	talar-olt.html?case274=infarct	v221-tal	1	13	0	1	v221-tal
+text	foot	ankle-tendons.html?case274=g10	foot-ach	1	13	0	1	foot-ach
+guide	bones	bone-ssr.html	Bone-RADS	1	188	-
+text	bones	bone-ssr.html	bone	1	86	0	1	bone
+text	bones	bone-diffuse.html#replacement	spread	1	32	0	1	spread
+text	bones	bone-marrow.html?focus252=edema&tab252=features	sif	1	34	0	1	sif
+text	bones	bone-marrow.html?focus252=focal&tab252=features	v221-marrow	1	40	0	1	v221-marrow
+text	bones	stress-fractures.html?guide419=tab-signs#tab-signs	sacrum	1	24	0	1	sacrum
+guide	upper-limb	tunnel-neuropathies.html?from=upper-limb&guide419=tab-signs#tab-signs	Туннели	1	266	-
+text	upper-limb	elbow-nerves.html?from=upper-limb&guide419=topic271-pin#topic271-pin	pin	1	31	0	1	pin
+text	upper-limb	soft-tissue-tumors.html?focus255=pnst	v221-pnst	1	73	-2465	0	v221-pnst
+text	upper-limb	shoulder-stage8.html?case=plexus	v221-plexus	1	20	0	1	v221-plexus
+guide	lower-limb	tunnel-neuropathies.html?from=lower-limb&guide419=tab-signs#tab-signs	Туннели	1	166	-
+text	lower-limb	knee-nerves.html?nerve=0	peroneal	1	28	0	1	peroneal
+guide	pelvis	perianal-mri.html?guide419=parksDiagrams#parksDiagrams	Parks	1	273	-
+text	pelvis	rectal-cancer.html?tab252=cases&case252=mrf	rect	1	8	0	1	rect
+text	pelvis	rectal-cancer.html?tab252=cases&case252=emvi	rectfull	1	8	0	1	rectfull
+text	pelvis	rectal-post-treatment.html?guide419=trgTable#trgTable	rectfu	1	42	-2055	0	rectfu
+text	pelvis	virads.html?guide419=u9rules#u9rules	vi	1	52	-3146	0	vi
+text	pelvis	rectal-post-treatment.html?scenario=postoperative&postCase=rec-02&postCompare=1#cases	v221-recurrence	1	127	-2029	0	v221-recurrence
+text	pelvis	perianal-cases.html?desk18=stage8Followup&guide419=stage8Followup#stage8Followup	v221-fist	1	45	-298	0	v221-fist
+text	pelvis	rectal-cancer.html?guide419=nodeTool#nodeTool	v221-nodes	1	25	0	1	v221-nodes
+text	pelvis	rectal-cancer.html?tab252=staging&guide419=localStage#localStage	rectfull	1	60	0	1	rectfull
