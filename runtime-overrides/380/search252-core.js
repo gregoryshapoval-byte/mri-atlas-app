@@ -89,6 +89,7 @@ const routes19=[
   ['триангулярный фиброхрящ','треугольный фиброхрящ','повреждение триангулярного фиброхряща','разрыв триангулярного фиброхряща']],
 ].map(([id,area,url,title,keys])=>[id,area,url,title,keys.map(searchText)]);
 export function routesForQuery(value,scope=''){
+ const male=scope==='male-pelvis';
  if(['male-pelvis','female-pelvis'].includes(scope))scope='pelvis';
  const key=searchText(value);
  const ligament=/^(?:нет (?:признаков )?разрыв |без (?:признаков )?разрыв )(пкс|зкс)$|^(пкс|зкс) (?:целая|сохранена|без разрыв|не повреждена)$/.exec(key);
@@ -97,7 +98,7 @@ export function routesForQuery(value,scope=''){
   const name=ligament[1]||ligament[2];
   return [{title:name.toUpperCase()+' · сравнить с нормой',kind:'Анатомический ориентир',area:'Коленный сустав',url:'knee-navigator.html#case=cruciate-'+(name==='пкс'?'acl':'pcl')+'-normal',normalOnly:true}];
  }
- return routes19.filter(([id,area,,,aliases])=>(!scope||scope===area||scope===id)&&aliases.includes(key))
+ return routes19.filter(([id,area,url,,aliases])=>(!male||!url.includes('pelvisOrigin=female'))&&(!scope||scope===area||scope===id)&&aliases.includes(key))
    .map(([,area,url,title])=>({area,url,title,kind:'Быстрый переход'}));
 }
 export function clinicalQueries(value) {
@@ -381,6 +382,10 @@ function addShortcut(area,url,title,...keys){
 import {guideRows} from './guide-data419.js';
 for(const row of guideRows)addShortcut(...row);
 for(const row of shortcuts18)addShortcut(...row);
+addShortcut('face-neck','neck-nodes.html?guide419=neck-features#neck-features','Лимфоузлы шеи','лимфоузлы','лимфатические узлы');
+addShortcut('spine','schizas.html','Центральный стеноз · Schizas','стеноз');
+addShortcut('spine','disc-nerve.html?guide419=tab-foramen#tab-foramen','Фораминальный стеноз · Lee','стеноз');
+addShortcut('male-pelvis','perianal-mri.html?guide419=parksDiagrams#parksDiagrams','Перианальный свищ · Parks','свищ','свищи');
 addShortcut('abdomen','liver-lesions.html?case252=hemangioma&tab252=cases','Гемангиома печени','гемангиома в печени','гемангиома');
 addShortcut('face-neck','salivary-glands.html','Околоушная железа · слюнные железы','околоушная железа','околоушные железы','околоушной железы');
 addShortcut('upper-limb','wrist-nerve-atlas.html#carpal-tunnel','Срединный нерв · карпальный канал','срединный нерв','срединный','карпальный канал','запястный канал');

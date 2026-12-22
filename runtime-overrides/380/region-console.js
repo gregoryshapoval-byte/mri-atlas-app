@@ -92,7 +92,8 @@ export function regionalSearch(region,items,input,host){
      const exact=directCases(input.value,region.id);
      const related=lookup?clinicalQueries(input.value).flatMap(q=>lookup(q,region.id)):[];
      const routes=routesForQuery(input.value,region.id);
-     results=routes[0]?.normalOnly?routes:[...routes,...exact,...related,...results];
+     const primary=region.id==='male-pelvis'&&/^свищи?$/.test(query)?exact.filter(r=>r.area==='male-pelvis'):[];
+     results=routes[0]?.normalOnly?routes:[...primary,...routes,...exact,...related,...results];
      if(region.id==='elbow'){
        // Numeric aliases in the legacy search catalogue point to the same clinical examples.
        const aliases={'elbow-clinical.html?pattern252=12':'olecranon','elbow-clinical.html?pattern252=13':'biceps-bursa'};
@@ -100,7 +101,10 @@ export function regionalSearch(region,items,input,host){
      }
    }
    const seen=new Set([...host.querySelectorAll('a[href]')].filter(a=>!a.closest('details:not([open])')).map(a=>a.getAttribute('href')));
-   const direct=results.filter(e=>{const dest=href(e.url);if(!mode&&seen.has(dest))return false;seen.add(dest);return true});
+   const direct=results.filter(e=>{
+     // Filter before applying the return breadcrumb, which rewrites pelvisOrigin.
+     if(region.id==='male-pelvis'&&/(?:[?&]pelvisOrigin=female(?:&|#|$)|#vaginal$)/.test(e.url))return false;
+     const dest=href(e.url);if(!mode&&seen.has(dest))return false;seen.add(dest);return true});
    if(!direct.length){if(mode)list.append(text('small','В этом разделе пока нет сохранённых тем.'));return}
    if(query){
      document.getElementById('noModules').hidden=true;
