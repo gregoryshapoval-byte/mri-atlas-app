@@ -129,7 +129,7 @@ export function femalePanel(kind,c,anchor,after=anchor,extra={}){
     }).catch(()=>{box.textContent='Сравнение недоступно. Откройте норму из галереи.'})
    }else{
     if(normalView)body.append(node('p','Открыта норма. Заключение по патологии не формируется.'));
-    else if(!appendCasePair(body,title,sample.description,sample.conclusion,c.id,sample.notice)){
+    else if(!appendCasePair(body,title,sample.description,sample.conclusion,c.id,sample.notice,sample.refs)){
      body.append(node('strong',title),node('p',sign));
     }
     const more=node('details');

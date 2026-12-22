@@ -1,0 +1,214 @@
+Код	Ключ	Адрес	Материал для сверки	Контрольный признак или ограничение
+A001	rect/sphincter	rectal-cancer.html?case252=sphincter&tab252=cases	rectal-cases/anatomy-05.png	Схема a, внутренний сфинктер b и наружный c раздельно
+A002	rect/lateral	rectal-cancer.html?case252=lateral&tab252=cases	rectal-cases/staging-15.png	Мезоректальный и латеральный узлы оценивать по разным критериям
+A003	rect/reactive	rectal-cancer.html?case252=reactive&tab252=cases	rectal-cases/staging-10.png	Короткая ось 10 мм по статье, после операции pN0
+A004	rect/deposit	rectal-cancer.html?case252=deposit&tab252=cases	rectal-cases/staging-16.png	Депозит предположителен, исключить лимфоузел и продолжение вены
+A005	rect/sto	rectal-cancer.html?case252=sto&tab252=cases	rectal-cases/anatomy-03.jpg	Ориентир на сагиттальной T2, без присвоения mrT
+A006	rect/reflection	rectal-cancer.html?case252=reflection&tab252=cases	rectal-cases/staging-06.png	Ориентир на сагиттальной T2, без присвоения mrT
+A007	rect/mucin	rectal-cancer.html?case252=mucin&tab252=cases	rectal-cases/staging-21.png	Проверить плоскость жировой клетчатки на e–f. b=0 не доказывает рестрикцию
+A008	endo/ovary	endometriosis.html?case252=ovary&tab252=cases	endometriosis-cases/figure-07.png	T1 FS и T2, отличать геморрагическое содержимое и фиброз, сопоставить форму и локализацию
+A009	endo/tube	endometriosis.html?case252=tube&tab252=cases	endometriosis-cases/figure-08.png	T1 FS и T2, отличать геморрагическое содержимое и фиброз, сопоставить форму и локализацию
+A010	endo/usl	endometriosis.html?case252=usl&tab252=cases	endometriosis-cases/figure-03.png	T1 FS и T2, отличать геморрагическое содержимое и фиброз, сопоставить форму и локализацию
+A011	endo/kissing	endometriosis.html?case252=kissing&tab252=cases	endometriosis-cases/figure-04.png	T1 FS и T2, отличать геморрагическое содержимое и фиброз, сопоставить форму и локализацию
+A012	endo/rectum	endometriosis.html?case252=rectum&tab252=cases	endometriosis-cases/figure-05.png	Проверить мышечный слой кишки. Контакт не определяет глубину инвазии
+A013	endo/mushroom	endometriosis.html?case252=mushroom&tab252=cases	endometriosis-cases/figure-06.png	Проверить мышечный слой кишки. Контакт не определяет глубину инвазии
+A014	endo/anterior	endometriosis.html?case252=anterior&tab252=cases	endometriosis-cases/figure-01.png	Передний отдел и мочеточник, уровень стеноза и дилатация выше по ходу
+A015	endo/ureter	endometriosis.html?case252=ureter&tab252=cases	endometriosis-cases/figure-16.png	Передний отдел и мочеточник, уровень стеноза и дилатация выше по ходу
+A016	endo/adenomyosis	endometriosis.html?case252=adenomyosis&tab252=cases	endometriosis-cases/figure-09.png	Переходная зона на T2, повторная серия для исключения сокращения
+A017	endo/contraction	endometriosis.html?case252=contraction&tab252=cases	endometriosis-cases/figure-10.png	Переходная зона на T2, повторная серия для исключения сокращения
+A018	endo/scar	endometriosis.html?case252=scar&tab252=cases	endometriosis-cases/figure-12.png	Уточнить локализацию относительно рубца или нерва, проверить T1 FS
+A019	endo/nerve	endometriosis.html?case252=nerve&tab252=cases	endometriosis-cases/figure-14.png	Уточнить локализацию относительно рубца или нерва, проверить T1 FS
+A020	ov/inclusion	orads-mri.html?ovcase=inclusion	ovary280/inclusion-1.jpg	Неполная подборка. Категорию риска по стартовому изображению не подтверждать
+A021	ov/collision	orads-mri.html?ovcase=collision	ovary280/collision-A.jpg	Неполная подборка. Категорию риска по стартовому изображению не подтверждать
+A022	ov/mucinous	orads-mri.html?ovcase=mucinous	ovary280/mucinous-C.jpg	Неполная подборка. Категорию риска по стартовому изображению не подтверждать
+A023	ov/fibroma	orads-mri.html?ovcase=fibroma	ovary280/fibroma-C.jpg	Неполная подборка. Категорию риска по стартовому изображению не подтверждать
+A024	ov/metastasis	orads-mri.html?ovcase=metastasis	ovary280/metastasis-D.jpg	Неполная подборка. Категорию риска по стартовому изображению не подтверждать
+A025	ov/hydrosalpinx	orads-mri.html?ovcase=hydrosalpinx	ovary-stage4/foti3.jpg	Сопоставить форму трубы, T1 FS, T2, DWI и ИКД. Кровь также ограничивает диффузию
+A026	ov/hematosalpinx	orads-mri.html?ovcase=hematosalpinx	ovary-stage4/foti8.jpg	Сопоставить форму трубы, T1 FS, T2, DWI и ИКД. Кровь также ограничивает диффузию
+A027	ov/pyosalpinx	orads-mri.html?ovcase=pyosalpinx	ovary-stage4/foti10.jpg	Сопоставить форму трубы, T1 FS, T2, DWI и ИКД. Кровь также ограничивает диффузию
+A028	ov/dermoid-confirmed	orads-mri.html?ovcase=dermoid-confirmed	ovary-stage4/elged2.jpg	Макроскопический жир, отдельно проверить объём усиливающейся ткани
+A029	ov/dysgerminoma	orads-mri.html?ovcase=dysgerminoma	ovary-stage4/elged3.jpg	Две стороны и две категории O-RADS MRI, 4 слева и 3 справа по статье
+A030	ov/serous-highgrade	orads-mri.html?ovcase=serous-highgrade	ovary-stage4/elged4.jpg	Раннее усиление интенсивнее миометрия по публикации, гистотип по кадру не устанавливать
+A031	ov/dce-incomplete	orads-mri.html?ovcase=dce-incomplete	ovary-stage4/cabedo3.jpg	Утрачен нативный уровень кривой, оценка технически неполна
+A032	ov/immature-teratoma	orads-mri.html?ovcase=immature-teratoma	ovary-stage4/cabedo4.jpg	Жир и значительный солидный компонент, исключить типичную дермоидную кисту
+A033	ov/clearcell-dce	orads-mri.html?ovcase=clearcell-dce	ovary-stage4/cabedo4.jpg	Кривая промежуточного риска, другая опухоль на том же рисунке
+A034	ov/borderline-dce	orads-mri.html?ovcase=borderline-dce	ovary-stage4/cabedo5.jpg	Кривая низкого риска не исключает пограничную опухоль
+A035	endo/esur-ovaries	endometriosis.html?tab=cases&endocase=esur-ovaries	endo-stage5/esur1.jpg	ESUR. T2 в соответствующей плоскости и T1 FS, раздельно по компартментам
+A036	endo/esur-bladder	endometriosis.html?tab=cases&endocase=esur-bladder	endo-stage5/esur3.jpg	ESUR. T2 в соответствующей плоскости и T1 FS, раздельно по компартментам
+A037	endo/esur-round	endometriosis.html?tab=cases&endocase=esur-round	endo-stage5/esur3.jpg	ESUR. T2 в соответствующей плоскости и T1 FS, раздельно по компартментам
+A038	endo/esur-arc	endometriosis.html?tab=cases&endocase=esur-arc	endo-stage5/esur4.jpg	ESUR. T2 в соответствующей плоскости и T1 FS, раздельно по компартментам
+A039	endo/esur-usl-cor	endometriosis.html?tab=cases&endocase=esur-usl-cor	endo-stage5/esur4.jpg	ESUR. T2 в соответствующей плоскости и T1 FS, раздельно по компартментам
+A040	endo/esur-usl-blood	endometriosis.html?tab=cases&endocase=esur-usl-blood	endo-stage5/esur4.jpg	ESUR. T2 в соответствующей плоскости и T1 FS, раздельно по компартментам
+A041	endo/esur-rvs	endometriosis.html?tab=cases&endocase=esur-rvs	endo-stage5/esur4.jpg	ESUR. T2 в соответствующей плоскости и T1 FS, раздельно по компартментам
+A042	endo/esur-vagina	endometriosis.html?tab=cases&endocase=esur-vagina	endo-stage5/esur4.jpg	ESUR. T2 в соответствующей плоскости и T1 FS, раздельно по компартментам
+A043	endo/esur-multibowel	endometriosis.html?tab=cases&endocase=esur-multibowel	endo-stage5/esur5.jpg	Серия разных наблюдений, не объединять кишечные очаги у одной пациентки
+A044	endo/esur-inguinal	endometriosis.html?tab=cases&endocase=esur-inguinal	endo-stage5/esur6.jpg	ESUR. Вне малого таза, привязка к панели и конкретному органу
+A045	endo/esur-scar	endometriosis.html?tab=cases&endocase=esur-scar	endo-stage5/esur6.jpg	ESUR. Вне малого таза, привязка к панели и конкретному органу
+A046	endo/esur-umbilical	endometriosis.html?tab=cases&endocase=esur-umbilical	endo-stage5/esur6.jpg	ESUR. Вне малого таза, привязка к панели и конкретному органу
+A047	endo/esur-cecum	endometriosis.html?tab=cases&endocase=esur-cecum	endo-stage5/esur6.jpg	ESUR. Вне малого таза, привязка к панели и конкретному органу
+A048	endo/esur-appendix	endometriosis.html?tab=cases&endocase=esur-appendix	endo-stage5/esur6.jpg	ESUR. Вне малого таза, привязка к панели и конкретному органу
+A049	endo/nerve-ihp	endometriosis.html?tab=cases&endocase=nerve-ihp	endo-stage5/nerve2.jpg	Ход нерва на T2 и признаки денервации, отличать контакт от интраневральной инвазии
+A050	endo/nerve-gluteal	endometriosis.html?tab=cases&endocase=nerve-gluteal	endo-stage5/nerve6.jpg	Ход нерва на T2 и признаки денервации, отличать контакт от интраневральной инвазии
+A051	endo/nerve-pudendal	endometriosis.html?tab=cases&endocase=nerve-pudendal	endo-stage5/nerve7.jpg	Ход нерва на T2 и признаки денервации, отличать контакт от интраневральной инвазии
+A052	endo/nerve-obturator	endometriosis.html?tab=cases&endocase=nerve-obturator	endo-stage5/nerve10.jpg	Ход нерва на T2 и признаки денервации, отличать контакт от интраневральной инвазии
+A053	endo/nerve-femoral	endometriosis.html?tab=cases&endocase=nerve-femoral	endo-stage5/nerve11.jpg	Ход нерва на T2 и признаки денервации, отличать контакт от интраневральной инвазии
+A054	adeno/diffuse	adenomyosis.html?caseAdeno=diffuse	adeno-stage6/fig01.png	T2 и очаги на T1 FS. Учитывать форму переходной зоны и контур миомы
+A055	adeno/focal	adenomyosis.html?caseAdeno=focal	adeno-stage6/fig02.png	T2 и очаги на T1 FS. Учитывать форму переходной зоны и контур миомы
+A056	adeno/hemorrhagic	adenomyosis.html?caseAdeno=hemorrhagic	adeno-stage6/fig03.png	T2 и очаги на T1 FS. Учитывать форму переходной зоны и контур миомы
+A057	adeno/postmeno	adenomyosis.html?caseAdeno=postmeno	adeno-stage6/fig04.png	После менопаузы переходная зона может не дифференцироваться
+A058	adeno/contraction	adenomyosis.html?caseAdeno=contraction	female-clinical/contraction.png	Проверить динамику сокращения и псевдоинвазию на смежных срезах
+A059	adeno/pseudo-invasion	adenomyosis.html?caseAdeno=pseudo-invasion	adeno-stage6/fig06.png	Проверить динамику сокращения и псевдоинвазию на смежных срезах
+A060	adeno/adenomyoma	adenomyosis.html?caseAdeno=adenomyoma	female-clinical/focal.png	Топография по отношению к полости и миометрию, дифференцировать кистозный узел и добавочную полость
+A061	adeno/polypoid	adenomyosis.html?caseAdeno=polypoid	adeno-stage6/fig08.png	Топография по отношению к полости и миометрию, дифференцировать кистозный узел и добавочную полость
+A062	adeno/cystic	adenomyosis.html?caseAdeno=cystic	adeno-stage6/fig09.png	Топография по отношению к полости и миометрию, дифференцировать кистозный узел и добавочную полость
+A063	adeno/swiss-cheese	adenomyosis.html?caseAdeno=swiss-cheese	adeno-stage6/fig10.png	Топография по отношению к полости и миометрию, дифференцировать кистозный узел и добавочную полость
+A064	adeno/myoma	adenomyosis.html?caseAdeno=myoma	adeno-stage6/fig11.png	Разграничить миому, полип и аденомиоз. Проверить наружные отделы миометрия и сопутствующий эндометриоз
+A065	adeno/combined-myoma	adenomyosis.html?caseAdeno=combined-myoma	adeno-stage6/fig12.png	Разграничить миому, полип и аденомиоз. Проверить наружные отделы миометрия и сопутствующий эндометриоз
+A066	adeno/associated-endo	adenomyosis.html?caseAdeno=associated-endo	adeno-stage6/fig13.png	Разграничить миому, полип и аденомиоз. Проверить наружные отделы миометрия и сопутствующий эндометриоз
+A067	adeno/external	adenomyosis.html?caseAdeno=external	adeno-stage6/fig14.png	Разграничить миому, полип и аденомиоз. Проверить наружные отделы миометрия и сопутствующий эндометриоз
+A068	adeno/polyps	adenomyosis.html?caseAdeno=polyps	adeno-stage6/fig15.png	Разграничить миому, полип и аденомиоз. Проверить наружные отделы миометрия и сопутствующий эндометриоз
+A069	adeno/external-posterior	adenomyosis.html?caseAdeno=external-posterior	endometriosis-cases/figure-05.png	Разграничить миому, полип и аденомиоз. Проверить наружные отделы миометрия и сопутствующий эндометриоз
+A070	adeno/combined-internal-external	adenomyosis.html?caseAdeno=combined-internal-external	endometriosis-cases/figure-09.png	Разграничить миому, полип и аденомиоз. Проверить наружные отделы миометрия и сопутствующий эндометриоз
+A071	adeno/focal-thin-jz	adenomyosis.html?caseAdeno=focal-thin-jz	endometriosis-cases/figure-10.png	Разграничить миому, полип и аденомиоз. Проверить наружные отделы миометрия и сопутствующий эндометриоз
+A072	myoma/figo-0	fibroids.html?caseMyoma=figo-0	myoma-stage7/umd-fig5.png	FIGO. Контакт с эндометрием и серозой, доля интрамурального компонента. Для типа 8 уточнить локализацию
+A073	myoma/figo-1	fibroids.html?caseMyoma=figo-1	myoma-stage7/esur4.jpg	FIGO. Контакт с эндометрием и серозой, доля интрамурального компонента. Для типа 8 уточнить локализацию
+A074	myoma/figo-2	fibroids.html?caseMyoma=figo-2	myoma-stage7/umd-fig5.png	FIGO. Контакт с эндометрием и серозой, доля интрамурального компонента. Для типа 8 уточнить локализацию
+A075	myoma/figo-3	fibroids.html?caseMyoma=figo-3	myoma-stage7/umd-fig5.png	FIGO. Контакт с эндометрием и серозой, доля интрамурального компонента. Для типа 8 уточнить локализацию
+A076	myoma/figo-4	fibroids.html?caseMyoma=figo-4	myoma-stage7/esur4.jpg	FIGO. Контакт с эндометрием и серозой, доля интрамурального компонента. Для типа 8 уточнить локализацию
+A077	myoma/figo-5	fibroids.html?caseMyoma=figo-5	myoma-stage7/umd-fig5.png	FIGO. Контакт с эндометрием и серозой, доля интрамурального компонента. Для типа 8 уточнить локализацию
+A078	myoma/figo-6	fibroids.html?caseMyoma=figo-6	myoma-stage7/esur4.jpg	FIGO. Контакт с эндометрием и серозой, доля интрамурального компонента. Для типа 8 уточнить локализацию
+A079	myoma/figo-7	fibroids.html?caseMyoma=figo-7	myoma-stage7/esur5.jpg	FIGO. Контакт с эндометрием и серозой, доля интрамурального компонента. Для типа 8 уточнить локализацию
+A080	myoma/figo-8	fibroids.html?caseMyoma=figo-8	myoma-stage7/umd-fig5.png	FIGO. Контакт с эндометрием и серозой, доля интрамурального компонента. Для типа 8 уточнить локализацию
+A081	myoma/figo-2-5	fibroids.html?caseMyoma=figo-2-5	myoma-stage7/umd-fig5.png	FIGO. Контакт с эндометрием и серозой, доля интрамурального компонента. Для типа 8 уточнить локализацию
+A082	myoma/typical	fibroids.html?caseMyoma=typical	myoma-stage7/esur3.jpg	T2, T1 и усиление. Исключить дегенерацию, DWI отдельно не определяет гистологию
+A083	myoma/hemorrhage	fibroids.html?caseMyoma=hemorrhage	myoma-stage7/esur1.jpg	T2, T1 и усиление. Исключить дегенерацию, DWI отдельно не определяет гистологию
+A084	myoma/cystic	fibroids.html?caseMyoma=cystic	myoma-stage7/esur1.jpg	T2, T1 и усиление. Исключить дегенерацию, DWI отдельно не определяет гистологию
+A085	myoma/myxoid	fibroids.html?caseMyoma=myxoid	myoma-stage7/esur1.jpg	T2, T1 и усиление. Исключить дегенерацию, DWI отдельно не определяет гистологию
+A086	myoma/large-cystic	fibroids.html?caseMyoma=large-cystic	female-clinical/degeneration.jpg	T2, T1 и усиление. Исключить дегенерацию, DWI отдельно не определяет гистологию
+A087	myoma/cellular	fibroids.html?caseMyoma=cellular	myoma-stage7/esur3.jpg	T2, T1 и усиление. Исключить дегенерацию, DWI отдельно не определяет гистологию
+A088	myoma/lms	fibroids.html?caseMyoma=lms	myoma-stage7/esur3.jpg	T2, T1 и усиление. Исключить дегенерацию, DWI отдельно не определяет гистологию
+A089	myoma/adenomyoma	fibroids.html?caseMyoma=adenomyoma	myoma-stage7/esur6.jpg	Проверить органную принадлежность и границу миометрия. Без точного типа по одной проекции
+A090	myoma/coexist	fibroids.html?caseMyoma=coexist	myoma-stage7/esur6.jpg	Проверить органную принадлежность и границу миометрия. Без точного типа по одной проекции
+A091	myoma/ovarian-fibroma	fibroids.html?caseMyoma=ovarian-fibroma	myoma-stage7/esur5.jpg	Проверить органную принадлежность и границу миометрия. Без точного типа по одной проекции
+A092	myoma/legacy-submucosal	fibroids.html?caseMyoma=legacy-submucosal	female-clinical/submucosal.jpg	Проверить органную принадлежность и границу миометрия. Без точного типа по одной проекции
+A093	myoma/legacy-intramural	fibroids.html?caseMyoma=legacy-intramural	female-clinical/intramural.jpg	Проверить органную принадлежность и границу миометрия. Без точного типа по одной проекции
+A094	myoma/legacy-subserosal	fibroids.html?caseMyoma=legacy-subserosal	female-clinical/subserosal.jpg	Проверить органную принадлежность и границу миометрия. Без точного типа по одной проекции
+A095	ec/hyperplasia	endometrial-cancer.html?ecdiff=hyperplasia#ec8-differential	endometrial-lessons/esr-hyperplasia.png	Полость и переходная зона, сопоставить T2 с DWI и усилением. Без окончательной стадии
+A096	ec/polyp	endometrial-cancer.html?ecdiff=polyp#ec8-differential	endometrial-stage8/latif2021-fig3.png	Полость и переходная зона, сопоставить T2 с DWI и усилением. Без окончательной стадии
+A097	ec/adenomyosis	endometrial-cancer.html?ecdiff=adenomyosis#ec8-differential	endometrial-lessons/esr-pitfalls.png	Полость и переходная зона, сопоставить T2 с DWI и усилением. Без окончательной стадии
+A098	ec/fibroid	endometrial-cancer.html?ecdiff=fibroid#ec8-differential	endometrial-lessons/esr-pitfalls.png	Полость и переходная зона, сопоставить T2 с DWI и усилением. Без окончательной стадии
+A099	ec/cornual	endometrial-cancer.html?ecdiff=cornual#ec8-differential	endometrial-lessons/esr-pitfalls.png	Полость и переходная зона, сопоставить T2 с DWI и усилением. Без окончательной стадии
+A100	ec/normal-premenopause	endometrial-cancer.html?ecdiff=normal-premenopause#ec8-differential	endometrial-stage8/latif2021-fig1.png	Вариант нормы с учётом менопаузального статуса, без патологического заключения
+A101	ec/normal-postmenopause	endometrial-cancer.html?ecdiff=normal-postmenopause#ec8-differential	endometrial-stage8/latif2021-fig2.png	Вариант нормы с учётом менопаузального статуса, без патологического заключения
+A102	ec/tamoxifen	endometrial-cancer.html?ecdiff=tamoxifen#ec8-differential	endometrial-stage8/latif2021-fig4.png	Уточнить терапию и морфологию, кистозные изменения неспецифичны
+A103	cc/nabothian	cervical-cancer.html?ccdiff=nabothian#cc9-diff	female-clinical/nabothian.jpg	Цервикальные кисты. Солидная ткань, граница стромы и глубина, морфология при неопределённости
+A104	cc/tunnel	cervical-cancer.html?ccdiff=tunnel#cc9-diff	cervical-stage9/fig20.png	Цервикальные кисты. Солидная ткань, граница стромы и глубина, морфология при неопределённости
+A105	cc/legh	cervical-cancer.html?ccdiff=legh#cc9-diff	Схема	Только учебная схема шейки матки. МР-признаки и стадию у пациентки не подтверждает
+A106	cc/gas	cervical-cancer.html?ccdiff=gas#cc9-diff	cervical-stage9/fig21.png	Цервикальные кисты. Солидная ткань, граница стромы и глубина, морфология при неопределённости
+A107	cc/cervicitis	cervical-cancer.html?ccdiff=cervicitis#cc9-diff	Схема	Только учебная схема шейки матки. МР-признаки и стадию у пациентки не подтверждает
+A108	cc/polyp	cervical-cancer.html?ccdiff=polyp#cc9-diff	Схема	Только учебная схема шейки матки. МР-признаки и стадию у пациентки не подтверждает
+A109	cc/myoma	cervical-cancer.html?ccdiff=myoma#cc9-diff	Схема	Только учебная схема шейки матки. МР-признаки и стадию у пациентки не подтверждает
+A110	cc/endo	cervical-cancer.html?ccdiff=endo#cc9-diff	Схема	Только учебная схема шейки матки. МР-признаки и стадию у пациентки не подтверждает
+A111	cc/origin	cervical-cancer.html?ccdiff=origin#cc9-diff	uterine281/ec-6-A.jpg	Эпицентр и слизистая смежного органа, контакт не устанавливает FIGO IVA
+A112	cc/iia	cervical-cancer.html?ccdiff=iia#cc9-diff	Схема	Только учебная схема шейки матки. МР-признаки и стадию у пациентки не подтверждает
+A113	cc/rectum	cervical-cancer.html?ccdiff=rectum#cc9-diff	Схема	Только учебная схема шейки матки. МР-признаки и стадию у пациентки не подтверждает
+A114	cc/bladder-origin	cervical-cancer.html?ccdiff=bladder-origin#cc9-diff	cervical-stage9/fig22.png	Эпицентр и слизистая смежного органа, контакт не устанавливает FIGO IVA
+A115	anomaly/distal	mullerian-anomalies.html?anomaly=distal	anomaly-stage11/aboueddahab-fig3-deidentified.png	Дистальный уровень обструкции. Нужна оценка всей анатомии половых и мочевых путей
+B01	rect/stages	rectal-cancer.html?case252=stages&tab252=cases	rectal-cases/staging-12.png	Разные пациенты, mrT1–ранняя T2, T2, T3b и T4b разделены
+B02	rect/t3-mrf	rectal-cancer.html?case252=t3-mrf&tab252=cases	rectal-cases/anatomy-01.jpg	На T2 различать глубину выхода за стенку и расстояние до фасции
+B03	rect/t4b	rectal-cancer.html?case252=t4b&tab252=cases	rectal-cases/anatomy-09.jpg	Проверить инвазию соседнего органа, отличать прилежание
+B04	rect/mrf	rectal-cancer.html?case252=mrf&tab252=cases	rectal-cases/staging-13.png	a и b разные пациенты. Прослойка у сфинктера не равна расстоянию до MRF
+B05	rect/emvi	rectal-cancer.html?case252=emvi&tab252=cases	rectal-cases/anatomy-11.jpg	a контрольный сосуд, b опухолевая инвазия
+B06	fistula/aly-1	perianal-cases.html?case252=aly-1	perianal-cases/aly-1.jpg	Косо-аксиальные и корональные T2. Проверить внутреннее отверстие, сфинктеры и затёки. Не переносить часы из шаблона
+B07	fistula/aly-2	perianal-cases.html?case252=aly-2	perianal-cases/aly-2.jpg	Косо-аксиальные и корональные T2. Проверить внутреннее отверстие, сфинктеры и затёки. Не переносить часы из шаблона
+B08	fistula/aly-3	perianal-cases.html?case252=aly-3	perianal-cases/aly-3.jpg	Косо-аксиальные и корональные T2. Проверить внутреннее отверстие, сфинктеры и затёки. Не переносить часы из шаблона
+B09	fistula/aly-4	perianal-cases.html?case252=aly-4	perianal-cases/aly-4.jpg	Косо-аксиальные и корональные T2. Проверить внутреннее отверстие, сфинктеры и затёки. Не переносить часы из шаблона
+B10	fistula/aly-5	perianal-cases.html?case252=aly-5	perianal-cases/aly-5.jpg	Косо-аксиальные и корональные T2. Проверить внутреннее отверстие, сфинктеры и затёки. Не переносить часы из шаблона
+B11	fistula/aly-6	perianal-cases.html?case252=aly-6	perianal-cases/aly-6.jpg	Косо-аксиальные и корональные T2. Проверить внутреннее отверстие, сфинктеры и затёки. Не переносить часы из шаблона
+B12	fistula/arkenbosch-1	perianal-cases.html?case252=arkenbosch-1	perianal-cases/arkenbosch-1.jpg	Косо-аксиальные и корональные T2. Проверить внутреннее отверстие, сфинктеры и затёки. Не переносить часы из шаблона
+B13	fistula/arkenbosch-2	perianal-cases.html?case252=arkenbosch-2	perianal-cases/arkenbosch-2.jpg	Косо-аксиальные и корональные T2. Проверить внутреннее отверстие, сфинктеры и затёки. Не переносить часы из шаблона
+B14	fistula/arkenbosch-3	perianal-cases.html?case252=arkenbosch-3	perianal-cases/arkenbosch-3.jpg	Косо-аксиальные и корональные T2. Проверить внутреннее отверстие, сфинктеры и затёки. Не переносить часы из шаблона
+B15	fistula/arkenbosch-4	perianal-cases.html?case252=arkenbosch-4	perianal-cases/arkenbosch-4.jpg	Косо-аксиальные и корональные T2. Проверить внутреннее отверстие, сфинктеры и затёки. Не переносить часы из шаблона
+B16	fistula/maps-22	perianal-cases.html?case252=maps-22	perianal-cases/maps-22.png	Косо-аксиальные и корональные T2. Проверить внутреннее отверстие, сфинктеры и затёки. Не переносить часы из шаблона
+B17	fistula/maps-23	perianal-cases.html?case252=maps-23	perianal-cases/maps-23.png	Косо-аксиальные и корональные T2. Проверить внутреннее отверстие, сфинктеры и затёки. Не переносить часы из шаблона
+B18	fistula/maps-24	perianal-cases.html?case252=maps-24	perianal-cases/maps-24.png	Косо-аксиальные и корональные T2. Проверить внутреннее отверстие, сфинктеры и затёки. Не переносить часы из шаблона
+B19	fistula/maps-25	perianal-cases.html?case252=maps-25	perianal-cases/maps-25.png	Косо-аксиальные и корональные T2. Проверить внутреннее отверстие, сфинктеры и затёки. Не переносить часы из шаблона
+B20	fistula/maps-26	perianal-cases.html?case252=maps-26	perianal-cases/maps-26.png	Косо-аксиальные и корональные T2. Проверить внутреннее отверстие, сфинктеры и затёки. Не переносить часы из шаблона
+B21	fistula/maps-27	perianal-cases.html?case252=maps-27	perianal-cases/maps-27.png	Косо-аксиальные и корональные T2. Проверить внутреннее отверстие, сфинктеры и затёки. Не переносить часы из шаблона
+B22	brain-tumor-cases/medullo	brain-tumor-cases.html?case252=medullo	oncology247/pediatric-001a.webp	Сверить локализацию, сигнал, усиление и распространение. Молекулярный вариант только по источнику
+B23	brain-tumor-cases/medullo-spread	brain-tumor-cases.html?case252=medullo-spread	oncology247/pediatric-002.webp	Сверить локализацию, сигнал, усиление и распространение. Молекулярный вариант только по источнику
+B24	brain-tumor-cases/atrt	brain-tumor-cases.html?case252=atrt	oncology247/pediatric-004a.webp	Сверить локализацию, сигнал, усиление и распространение. Молекулярный вариант только по источнику
+B25	brain-tumor-cases/dmg	brain-tumor-cases.html?case252=dmg	oncology247/pediatric-006a.webp	Сверить локализацию, сигнал, усиление и распространение. Молекулярный вариант только по источнику
+B26	brain-tumor-cases/g34	brain-tumor-cases.html?case252=g34	oncology247/pediatric-007a.webp	Сверить локализацию, сигнал, усиление и распространение. Молекулярный вариант только по источнику
+B27	brain-tumor-cases/pilocytic	brain-tumor-cases.html?case252=pilocytic	oncology247/pediatric-008.webp	Сверить локализацию, сигнал, усиление и распространение. Молекулярный вариант только по источнику
+B28	brain-tumor-cases/ependymoma	brain-tumor-cases.html?case252=ependymoma	oncology247/pediatric-009.webp	Сверить локализацию, сигнал, усиление и распространение. Молекулярный вариант только по источнику
+B29	brain-tumor-cases/ganglioglioma	brain-tumor-cases.html?case252=ganglioglioma	oncology247/pediatric-010.webp	Сверить локализацию, сигнал, усиление и распространение. Молекулярный вариант только по источнику
+B30	brain-tumor-cases/bifocal	brain-tumor-cases.html?case252=bifocal	oncology247/pediatric-012.webp	Сверить локализацию, сигнал, усиление и распространение. Молекулярный вариант только по источнику
+B31	spinal-cord/ms	spinal-cord.html?case252=ms&tab252=cases	spine246/cord-1.webp	Распределение очагов на T2, протяжённость, усиление. Для этиологии нужны клиника и дополнительные данные
+B32	spinal-cord/aqp4	spinal-cord.html?case252=aqp4&tab252=cases	spine246/cord-1.webp	Распределение очагов на T2, протяжённость, усиление. Для этиологии нужны клиника и дополнительные данные
+B33	spinal-cord/mog	spinal-cord.html?case252=mog&tab252=cases	spine246/cord-1.webp	Распределение очагов на T2, протяжённость, усиление. Для этиологии нужны клиника и дополнительные данные
+B34	spinal-cord/sarcoid	spinal-cord.html?case252=sarcoid&tab252=cases	spine246/cord-1.webp	Распределение очагов на T2, протяжённость, усиление. Для этиологии нужны клиника и дополнительные данные
+B35	spinal-cord/paraneoplastic	spinal-cord.html?case252=paraneoplastic&tab252=cases	spine246/cord-1.webp	Распределение очагов на T2, протяжённость, усиление. Для этиологии нужны клиника и дополнительные данные
+B36	spinal-cord/infarct	spinal-cord.html?case252=infarct&tab252=cases	spine246/cord-2.webp	Распределение очагов на T2, протяжённость, усиление. Для этиологии нужны клиника и дополнительные данные
+B37	spinal-cord/copper	spinal-cord.html?case252=copper&tab252=cases	spine246/cord-2.webp	Распределение очагов на T2, протяжённость, усиление. Для этиологии нужны клиника и дополнительные данные
+B38	spinal-cord/spondylosis	spinal-cord.html?case252=spondylosis&tab252=cases	spine246/cord-2.webp	Распределение очагов на T2, протяжённость, усиление. Для этиологии нужны клиника и дополнительные данные
+B39	spinal-cord/davf	spinal-cord.html?case252=davf&tab252=cases	spine246/cord-2.webp	Распределение очагов на T2, протяжённость, усиление. Для этиологии нужны клиника и дополнительные данные
+B40	spinal-cord/glioma	spinal-cord.html?case252=glioma&tab252=cases	spine246/cord-2.webp	Объёмное расширение, сосуды, продукты крови и компрессия. Отличать опухоль от сосудистого и механического поражения
+B41	spinal-cord/ependymoma	spinal-cord.html?case252=ependymoma&tab252=cases	spine246/lesions-13.png	Объёмное расширение, сосуды, продукты крови и компрессия. Отличать опухоль от сосудистого и механического поражения
+B42	spinal-cord/hemangioblastoma	spinal-cord.html?case252=hemangioblastoma&tab252=cases	spine246/lesions-14.png	Объёмное расширение, сосуды, продукты крови и компрессия. Отличать опухоль от сосудистого и механического поражения
+B43	spinal-cord/davf-vessels	spinal-cord.html?case252=davf-vessels&tab252=cases	spine246/lesions-18.png	Объёмное расширение, сосуды, продукты крови и компрессия. Отличать опухоль от сосудистого и механического поражения
+B44	spinal-cord/cavernoma	spinal-cord.html?case252=cavernoma&tab252=cases	spine246/lesions-21.png	Объёмное расширение, сосуды, продукты крови и компрессия. Отличать опухоль от сосудистого и механического поражения
+B45	spinal-cord/compression-focal	spinal-cord.html?case252=compression-focal&tab252=cases	spine246/lesions-23.png	Объёмное расширение, сосуды, продукты крови и компрессия. Отличать опухоль от сосудистого и механического поражения
+B46	spinal-infection/modic-followup	spinal-infection.html?case252=modic-followup&tab252=cases	spine246/mimics-1.jpg	T1 и чувствительные к жидкости серии. Диск, замыкательные пластинки, паравертебральные ткани, отличие от Modic I
+B47	spinal-infection/inflammatory	spinal-infection.html?case252=inflammatory&tab252=cases	spine246/mimics-2.jpg	T1 и чувствительные к жидкости серии. Диск, замыкательные пластинки, паравертебральные ткани, отличие от Modic I
+B48	spinal-infection/andersson	spinal-infection.html?case252=andersson&tab252=cases	spine246/mimics-3.jpg	T1 и чувствительные к жидкости серии. Диск, замыкательные пластинки, паравертебральные ткани, отличие от Modic I
+B49	spinal-infection/pyogenic	spinal-infection.html?case252=pyogenic&tab252=cases	spine246/infection-1.png	T1 и чувствительные к жидкости серии. Диск, замыкательные пластинки, паравертебральные ткани, отличие от Modic I
+B50	spinal-infection/tb-psoas	spinal-infection.html?case252=tb-psoas&tab252=cases	spine246/infection-2.png	T1 и чувствительные к жидкости серии. Диск, замыкательные пластинки, паравертебральные ткани, отличие от Modic I
+B51	spinal-infection/deformity	spinal-infection.html?case252=deformity&tab252=cases	spine246/infection-3.png	T1 и чувствительные к жидкости серии. Диск, замыкательные пластинки, паравертебральные ткани, отличие от Modic I
+B52	spinal-infection/modic	spinal-infection.html?case252=modic&tab252=cases	spine246/infection-5.png	T1 и чувствительные к жидкости серии. Диск, замыкательные пластинки, паравертебральные ткани, отличие от Modic I
+B53	spinal-infection/schmorl	spinal-infection.html?case252=schmorl&tab252=cases	spine246/infection-6.png	T1 и чувствительные к жидкости серии. Диск, замыкательные пластинки, паравертебральные ткани, отличие от Modic I
+B54	primary/tz	prostate-comparisons.html#tz	pelvis-clinical/bph-a.jpg	Сравнительные панели. PI-RADS v2.1 по полной серии, отдельно оценить экстрапростатическое распространение
+B55	primary/pz	prostate-comparisons.html#pz	pelvis-clinical/prostatitis.jpg	Сравнительные панели. PI-RADS v2.1 по полной серии, отдельно оценить экстрапростатическое распространение
+B56	primary/epe	prostate-comparisons.html#epe	pelvis-clinical/epe-grades.jpg	Сравнительные панели. PI-RADS v2.1 по полной серии, отдельно оценить экстрапростатическое распространение
+B57	primary/svi	prostate-comparisons.html#svi	pelvis-clinical/svi.jpg	Сравнительные панели. PI-RADS v2.1 по полной серии, отдельно оценить экстрапростатическое распространение
+B58	primary/rp	prostate-comparisons.html#rp	pelvis-clinical/rp-scar.jpg	После лечения использовать PI-RR с учётом метода лечения и динамического усиления
+B59	primary/rt	prostate-comparisons.html#rt	pelvis-clinical/rt-before.jpg	После лечения использовать PI-RR с учётом метода лечения и динамического усиления
+B60	fistula/anovaginal	perianal-cases.html?variant=anovaginal&pelvisOrigin=female#vaginal	perianal-cases/tonolini-10.webp	Свищ, полость или дренаж. Сопоставить Т2, усиление и данные операции
+B61	fistula/rectovaginal	perianal-cases.html?variant=rectovaginal&pelvisOrigin=female#vaginal	perianal-cases/tonolini-6.webp	Свищ, полость или дренаж. Сопоставить Т2, усиление и данные операции
+B62	fistula/drainage	perianal-cases.html#followup	perianal-cases/arkenbosch-1.jpg	Свищ, полость или дренаж. Сопоставить Т2, усиление и данные операции
+B63	fistula/seton	perianal-cases.html?followup=seton#followup	perianal-cases/tonolini-10.webp	Свищ, полость или дренаж. Сопоставить Т2, усиление и данные операции
+B64	fistula/khanduri-5	perianal-mri.html?fistula=james-4&variant=khanduri-5	perianal-cases/khanduri-5.jpg	Ход относительно сфинктеров и ветви, не переносить уровень и сторону из другого наблюдения
+B65	fistula/maps-26	perianal-cases.html?case252=maps-26#cases	perianal-cases/maps-26.png	Ход относительно сфинктеров и ветви, не переносить уровень и сторону из другого наблюдения
+B66	fistula/pham-1	perianal-mri.html?fistula=james-5&variant=pham-1#fistulaExamples	perianal-cases/pham-1.png	Ход относительно сфинктеров и ветви, не переносить уровень и сторону из другого наблюдения
+B67	fistula/aly-5	perianal-mri.html?fistula=james-5&variant=aly-5#fistulaExamples	perianal-cases/aly-5.jpg	Ход относительно сфинктеров и ветви, не переносить уровень и сторону из другого наблюдения
+B68	fistula/zhao-2f	perianal-mri.html?fistula=parks-4&variant=zhao-2f#fistulaExamples	perianal-cases/zhao-2.jpg	Ход относительно сфинктеров и ветви, не переносить уровень и сторону из другого наблюдения
+B69	fistula/vo-low	perianal-cases.html?case252=vo-low#cases	perianal-cases/vo-low.jpg	Ход относительно сфинктеров и ветви, не переносить уровень и сторону из другого наблюдения
+B70	fistula/vo-high	perianal-cases.html?case252=vo-high#cases	perianal-cases/vo-high.jpg	Ход относительно сфинктеров и ветви, не переносить уровень и сторону из другого наблюдения
+B71	ov/endo	orads-mri.html?ovcase=endo	ovary280/endo-B.jpg	T1 FS и T2, геморрагическая киста и эндометриома. Проверить усиливающуюся ткань
+B72	fistula/aggarwal-1	perianal-cases.html?case252=aggarwal-1#cases	perianal-cases/aggarwal-1.jpg	Трассировать ход и осложнения. При применении St James отличать простой ход от затёка
+B73	fistula/aggarwal-3	perianal-cases.html?case252=aggarwal-3#cases	perianal-cases/aggarwal-3.jpg	Трассировать ход и осложнения. При применении St James отличать простой ход от затёка
+B74	fistula/aggarwal-4	perianal-cases.html?case252=aggarwal-4#cases	perianal-cases/aggarwal-4.jpg	Трассировать ход и осложнения. При применении St James отличать простой ход от затёка
+B75	fistula/khanduri-5	perianal-cases.html?case252=khanduri-5#cases	perianal-cases/khanduri-5.jpg	Трассировать ход и осложнения. При применении St James отличать простой ход от затёка
+B76	fistula/pham-1	perianal-cases.html?case252=pham-1#cases	perianal-cases/pham-1.png	Трассировать ход и осложнения. При применении St James отличать простой ход от затёка
+B77	fistula/zhao-2f	perianal-cases.html?case252=zhao-2f#cases	perianal-cases/zhao-2.jpg	Трассировать ход и осложнения. При применении St James отличать простой ход от затёка
+B78	endo/esur-rectum	endometriosis.html?tab=cases&endocase=esur-rectum	endo-stage5/esur5.jpg	T2, мышечный слой прямой кишки и прилежание к серозе
+B79	endo/nerve-roots	endometriosis.html?tab=cases&endocase=nerve-roots	endo-stage5/nerve3.jpg	Проверить уровень и сторону нерва. Контакт не доказывает поражение пучков
+B80	endo/nerve-sciatic	endometriosis.html?tab=cases&endocase=nerve-sciatic	endo-stage5/nerve5.jpg	Проверить уровень и сторону нерва. Контакт не доказывает поражение пучков
+W1	wrist/ulnar-attachment	wrist-clinical.html#ulnar-attachment	wrist-comparisons/complete-ulnar.webp	Тематическая иллюстрация. Сверить непрерывность и место прикрепления, не присваивать степень по косвенному признаку
+W2	wrist/split	wrist-clinical.html#split	wrist316/split.webp	Тематическая иллюстрация. Сверить непрерывность и место прикрепления, не присваивать степень по косвенному признаку
+W3	wrist/sl-tear	wrist-clinical.html#sl-tear	wrist316/sl-tear.webp	Тематическая иллюстрация. Сверить непрерывность и место прикрепления, не присваивать степень по косвенному признаку
+W4	wrist/lt-ligament	wrist-clinical.html#lt-ligament	wrist-comparisons/lt-disruption.jpeg	Тематическая иллюстрация. Сверить непрерывность и место прикрепления, не присваивать степень по косвенному признаку
+W5	wrist/sl-disi	wrist-clinical.html#sl-disi	wrist-comparisons/sl-tilt.jpg	Положение полулунной кости, проверить укладку и метод, рентгенограммы отдельно от МРТ
+W6	wrist/lt-visi	wrist-clinical.html#lt-visi	wrist-comparisons/volar-tilt-radiographs.jpeg	Положение полулунной кости, проверить укладку и метод, рентгенограммы отдельно от МРТ
+W7	wrist/sl-dorsal	wrist-clinical.html#sl-dorsal	wrist-comparisons/sl-dorsal-disrupted.webp	Тематическая иллюстрация. Сверить непрерывность и место прикрепления, не присваивать степень по косвенному признаку
+W8	wrist/peripheral-markers	wrist-clinical.html#peripheral-markers	wrist-comparisons/nevalainen-fig1a.jpg wrist-comparisons/nevalainen-fig2a.jpg	Тематическая иллюстрация. Сверить непрерывность и место прикрепления, не присваивать степень по косвенному признаку
+V1	rcvs9	rcvs306.html#rcvs9	vascular306/rcvs9-original.png	МРА в динамике, обратимость
+V2	pacns5	pacns306.html#pacns5	vascular306/pacns5-original.png	Постконтрастная T1 стенки, усиление неспецифично
+V3	moya1	moyamoya306.html#moya1	vascular306/moya1-original.png	Ангиография, разные пациенты и стадии
+V4	rcvs10	vascular-mimics306.html#rcvs10	vascular306/rcvs10-original.png	МРА и стенка сосуда, остаточный стеноз
+V5	rcvs14	vascular-mimics306.html#rcvs14	vascular306/rcvs14-original.png	Динамика сужения и коллатерали, имитатор вазоконстрикции
+F1	giant	liver-lesions.html?case252=giant&tab252=cases	liver-mri/hemangioma-giant.jpg	Фазы усиления и динамика одной гемангиомы. Гиалинизация меняет типичную картину
+F2	sclerosed	liver-lesions.html?case252=sclerosed&tab252=cases	liver-mri/hemangioma-follow-up.jpg	Фазы усиления и динамика одной гемангиомы. Гиалинизация меняет типичную картину
+F3	stricture	male-urethra.html#stricture	urinary-stage9/stricture-b.jpg	Сагиттальная T2. Уровень сужения, послеоперационные изменения или скопление жидкости. Не измерять по миниатюре
+F4	anastomosis	male-urethra.html#anastomosis	urinary-stage9/vua-a.jpg	Сагиттальная T2. Уровень сужения, послеоперационные изменения или скопление жидкости. Не измерять по миниатюре
+F5	fistula-abscess	male-urethra.html#fistula-abscess	urinary-stage9/abscess-b.jpg	Сагиттальная T2. Уровень сужения, послеоперационные изменения или скопление жидкости. Не измерять по миниатюре

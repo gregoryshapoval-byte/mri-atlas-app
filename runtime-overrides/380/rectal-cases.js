@@ -1,7 +1,7 @@
 import {pelvicCase} from './pelvis-console.js';
 import {specificScheme} from './rectal-stage6-schemes.js';
 import {appendCaseScheme,appendCaseReview} from './case-schemes341.js';
-import {rectalCases as cases,sources,media,stage6Groups,normalLink} from './rectal-stage6-data.js';
+import {rectalCases as cases,sources,media,rectalPanelReport,stage6Groups,normalLink} from './rectal-stage6-data.js';
 import {caseReport,rectalLink} from './rectal-console.js';
 import {setFemalePelvisBreadcrumbs} from './female-pelvis-navigation.js';
 import {setMalePelvisBreadcrumbs} from './male-pelvis-navigation.js';
@@ -12,7 +12,7 @@ const a=(label,href)=>{const n=make('a',label);n.href=href;return n};
 const params=new URLSearchParams(location.search),key='rectal-primary-stage6';let saved={};try{saved=JSON.parse(sessionStorage.getItem(key)||'{}')||{}}catch{}
 const selectedByParam=cases.find(c=>c.id===params.get('case252'));
 let selected=selectedByParam||cases.find(c=>c.id===saved.caseId&&c.tab!=='response')||cases.find(c=>c.id==='t3-mrf');
-const fallbackFrame=c=>c.id==='sphincter'?1:0;
+const fallbackFrame=c=>['sphincter','emvi'].includes(c.id)?1:0;
 let index=selected.id===saved.caseId&&Number.isInteger(saved.frame)?saved.frame:fallbackFrame(selected);
 if(params.has('frame')&&/^\d+$/.test(params.get('frame')))index=+params.get('frame');
 let filter=selected.tab==='response'?'После лечения · архив':'Все',query='';
@@ -63,7 +63,12 @@ function renderCase(){
  const count=make('span');count.setAttribute('aria-live','polite');const controls=make('div',null,'rectal6-page');controls.append(prev,count,next);
  const strip=make('div',null,'rectal6-strip'),caption=make('p',null,'rectal6-label');
  for(const [i,p] of panels.entries()){const b=button(p.label,()=>{index=i;renderFrame(true)});b.dataset.index=i;strip.append(b)}
- function renderFrame(save=false){const p=panels[index];stage.replaceChildren(crop(path,layout,p,true));count.textContent=(index+1)+' / '+panels.length;caption.textContent=p.label+(p.cue?' · '+p.cue:'');prev.disabled=next.disabled=panels.length<2;for(const b of strip.querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.dataset.index===index));for(const [link,plane] of normal)link.href=normalLink(c,index,plane);if(save)rememberCase()}
+ function renderFrame(save=false){const p=panels[index];stage.replaceChildren(crop(path,layout,p,true));count.textContent=(index+1)+' / '+panels.length;caption.textContent=p.label+(p.cue?' · '+p.cue:'');prev.disabled=next.disabled=panels.length<2;for(const b of strip.querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.dataset.index===index));for(const [link,plane] of normal)link.href=normalLink(c,index,plane);const pair=response?null:rectalPanelReport(c,p);
+  if(pair){
+   setPair(pair);
+   if(exampleText)exampleText.textContent=pair.description+' Заключение: '+pair.conclusion;
+  }
+  if(save)rememberCase()}
  function changeFrame(d){index=(index+d+panels.length)%panels.length;renderFrame(true)}
  const jumps=make('div',null,'rectal6-jumps');
  const normal=[];
@@ -73,10 +78,13 @@ function renderCase(){
  root.append(stage,controls,strip,caption,jumps);
  heading.classList.add('pcOld');
  const response=c.tab==='response';
- pelvicCase(root,c,response?'crt':'rect',{image:stage,picker:el('caseSelect'),items:cases.filter(x=>(x.tab==='response')===response),report:c.report||[c.finding,caseReport(c)?.querySelector('p:last-child')?.textContent]});
+ const setPair=pelvicCase(root,c,response?'crt':'rect',{image:stage,picker:el('caseSelect'),items:cases.filter(x=>(x.tab==='response')===response),report:c.report||[c.finding,caseReport(c)?.querySelector('p:last-child')?.textContent]});
  const bespoke=specificScheme(c),scheme=make('div');if(bespoke)root.append(bespoke);else if(appendCaseScheme(scheme,'rectal',c.scheme||c.id))root.append(scheme);
  const review=make('div');appendCaseReview(review,[['На снимках',c.finding],['Что проверить',c.check],['Ловушка',c.trap]],{panelTexts:panels.map(p=>p.label)});root.append(review);
- if(c.report){const example=make('section',null,'rectal6-example');example.append(make('h3','Условный пример описания и заключения'),make('p','Учебная формулировка для паттерна; не полный протокол опубликованного пациента.','muted'),make('p',c.report));const status=make('p');status.setAttribute('role','status');const copy=button('Копировать пример',async()=>{try{await navigator.clipboard.writeText(c.report);status.textContent='Скопировано.'}catch{const tx=make('textarea');tx.value=c.report;tx.readOnly=true;example.append(tx);tx.select();status.textContent='Выделено для ручного копирования'}});copy.className='rectal6-copy';example.append(copy,status);root.append(example)}
+ let exampleText;
+ if(c.report){const example=make('section',null,'rectal6-example');exampleText=make('p',c.report);
+ const tied=!response&&rectalPanelReport(c,panels[index]);
+ example.append(make('h3',tied?'Разбор выбранного наблюдения':'Условный пример описания и заключения'),make('p','Учебный пример. Для полного протокола необходимы все серии исследования.','muted'),exampleText);const status=make('p');status.setAttribute('role','status');const copy=button('Копировать пример',async()=>{try{await navigator.clipboard.writeText(exampleText.textContent);status.textContent='Скопировано.'}catch{const tx=make('textarea');tx.value=exampleText.textContent;tx.readOnly=true;example.append(tx);tx.select();tx.addEventListener('blur',()=>tx.remove(),{once:true});status.textContent='Выделено для ручного копирования'}});copy.className='rectal6-copy';example.append(copy,status);root.append(example)}
  else{const report=caseReport(c);if(report)root.append(report)}
  const jump=button('Открыть критерии →',()=>{if(c.stage){el('stage').value=c.stage;el('stage').dispatchEvent(new Event('change'))}document.querySelector('[data-tab="'+c.tab+'"]').click()});jump.className='caseFeature';root.append(jump);
  const source=sources[c.source],details=make('details');details.className='caseAnswer';details.append(make('summary','Оригинал, источник и ограничения'),make('p',c.series),make('p',data.limit||c.trap),a(source.short+' · рис. '+c.figure,c.source==='mdpi'?source.url+'#fig_body_display_jcm-13-00172-f'+String(c.figure).padStart(3,'0'):source.url+'#Fig'+c.figure),make('span',' · '),a('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'),make('p',c.path?.endsWith('.jpg')?'Полная композиция переведена в JPEG без изменения масштаба и контраста; панели выделены виртуально.':'Исходная композиция не изменена; панели выделены виртуально. Не измерять на учебных изображениях.'));

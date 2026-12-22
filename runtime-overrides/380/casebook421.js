@@ -1,6 +1,11 @@
 // Independent teaching cases. Measurements are illustrative and never inferred from an image.
 // Sources belong to the scenario, independent of which module opened it.
 export const exampleReferences={
+ abs:['absDwi'],ulnar:['limbNerve'],median:['limbNerve'],pin:['limbNerve'],peroneal:['ner23'],
+ 'v221-perioptic':['periOpt'],'v221-pron':['limbNerve'],'v22-119':['limbNerve'],
+ 'v221-infra':['supraNerve','fuchs'],'v22-113':['supraNerve'],'v22-108':['ner23'],
+ 'v221-marrow':['bone'],'v221-track':['gt','gt2'],'v221-bucket':['knee'],
+ 'v22-105':['knee'],'v22-107':['knee'],'v22-17':['pi'],'v221-psad':['psaDensity','pi'],
  "v221-neck":["stress"],
  "v221-angle":["desh"],
  "v221-optic":["optic"],
@@ -9,7 +14,7 @@ export const exampleReferences={
  "v221-kid":["bosc"],
  "v221-nodes":["rect"],
  "v221-fragment":["disc"],
- "v221-scar":["disc"],
+ "v221-scar":["discPost","disc"],
  "v221-zip":["zip"],
  "v221-roots":["endo"],
  "v221-lr5":["li"],
@@ -39,10 +44,10 @@ export const exampleReferences={
  ac:['rock'],retear:['sug'],tars:['tunnel22'],alt:['soft'],scaphol:['ewas'],rc:['ell'],cart2:['out'],
  'v22-3':['bi'],'v22-5':['neo'],'v22-6':['impl'],'v22-7':['bi'],'v22-8':['bi'],
  'v22-10':['rest'],'v22-12':['parks','james','fist'],'v22-14':['pi'],'v22-16':['rr'],
- 'v22-19':['vi'],'v22-21':['cc','escc'],'v22-23':['ec','eces'],'v22-25':['or'],'v22-27':['my'],
+ 'v22-19':['vi'],'v22-21':['cc','escc'],'v22-23':['ec','eces'],'v22-25':['or'],'v22-27':['my','esmy','fibReview'],
  'v22-29':['rano'],'v22-33':['desh'],'v22-34':['strive'],'v22-35':['magnims'],
  'v22-59':['disc','lee'],'v22-60':['sch'],'v22-61':['cast'],'v22-63':['pars'],'v22-64':['asas19'],
- 'v22-68':['kyoto'],'v22-70':['bosc'],'v22-71':['ese'],'v22-74':['sar25'],'v22-79':['musa'],
+ 'v22-68':['kyoto'],'v22-70':['bosc'],'v22-71':['ese'],'v22-74':['sar25'],'v22-79':['adenoMR'],
  'v22-80':['asrm','eshre'],'v22-81':['esfloor'],'v22-87':['bm'],'v22-90':['ssrInf'],'v22-91':['stress'],
  'v22-106':['sif'],'v22-114':['sug'],'v22-125':['hep','dgou'],'v22-130':['ankMR'],'v22-131':['ankMR'],
  'v22-132':['bi'],'v22-135':['arco'],'v22-136':['arco'],'v22-137':['arco'],'v22-138':['arco'],'arco-no-depth':['arco']

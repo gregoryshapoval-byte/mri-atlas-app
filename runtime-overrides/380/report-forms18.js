@@ -1430,7 +1430,14 @@ dialog.f18::backdrop{background:#010710ca}
 .f18 small{display:block;color:#c3d6e0;line-height:1.4;margin:8px 0}
 `;
 // A legacy worksheet may have blanks or only a heading. Never present it as a completed case.
-export function appendCasePair(host,title,description,conclusion,key,notice='Учебный пример по теме'){
+function referenceButton(ids){
+ return button('Источники и редакции',async e=>{
+  const anchor=e.currentTarget;
+  const {showReference}=await import('./atlas-references.js');
+  if(anchor.isConnected)showReference(ids,anchor);
+ });
+}
+export function appendCasePair(host,title,description,conclusion,key,notice='Учебный пример по теме',refs){
  const target=element('div');
  const page=location.pathname.split('/').pop().replace(/\.html$/,'');
  const list=pageExamples(page);
@@ -1442,6 +1449,7 @@ export function appendCasePair(host,title,description,conclusion,key,notice='У�
   target.append(element('small',notice));
   const box=element('div');
   showPair(box,{id:matched?.id||key||page,title,description,conclusion});target.append(box);
+  if(refs?.length)target.append(referenceButton(refs));
  }else if(list.length){
   target.append(element('small','Для выбранного случая нет полной пары описания и заключения.'),
    button('Другие примеры раздела',e=>openForms(list,e.currentTarget)));
@@ -1496,11 +1504,7 @@ export function displayExamples(host,rows,initial,criteria=false){
   if(f.fields?.length)review.append(element('p',f.fields.join(' · ')));
   if(f.limit)review.append(element('p',f.limit));
   if(f.method)review.append(element('p',f.method));
-  if(f.refs?.length)review.append(button('Источники и редакции',async e=>{
-   const anchor=e.currentTarget;
-   const {showReference}=await import('./atlas-references.js');
-   if(anchor.isConnected)showReference(f.refs,anchor);
-  }));
+  if(f.refs?.length)review.append(referenceButton(f.refs));
   if(sources[f.id]){
    const link=element('a','Публикация по теме ↗');link.href=sources[f.id];review.append(link);
   }
@@ -1748,7 +1752,7 @@ function liveExample221(page,q,hash,rows){
  const row=rows.find(r=>r.id===caseKey221(page,id));
  if(!normal&&complete221(sample?.description)&&complete221(sample?.conclusion)){
   const key=row?.id||(id.startsWith?.('image-')&&sample.id)||'viewer221-'+page+'-'+id;
-  return {...sample,refs:row?.refs?.length?row.refs:sample.refs,id:key,comparisonId:row?.id||sample.comparisonId||
+  return {...sample,refs:[...new Set([...(sample.refs||[]),...(row?.refs||[])])],id:key,comparisonId:row?.id||sample.comparisonId||
     (page==='shoulder-stage9'&&id.startsWith('sugaya-')?'retear':
      page==='shoulder-instability'&&id==='hill'?'labrum':key),
    notice:sample.notice||'Учебный пример по выбранному случаю. Размеры и сторона могут быть условными.'};

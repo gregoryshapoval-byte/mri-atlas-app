@@ -148,10 +148,11 @@ export function pelvicCase(host,c,kind,config={}){
  const scope=location.pathname.endsWith('perianal-cases.html')?'fistula':
   location.pathname.endsWith('prostate-comparisons.html')?'primary':kind;
  const sample=worked423(scope,c.id,{description:parts[0],conclusion:parts[1]});
- const {description,conclusion:end}=sample;
  const notice=scope==='fistula'?'По материалам выбранной публикации.':config.notice;
+ let active={...sample,title:c.title,notice:sample.notice||notice};
+ let tab=0;
  const root=el('div'),head=el('div'),bar=el('div'),body=el('div'),title=el('span',config.label||context);
- bindViewer221(root,c.id,{title:c.title,description,conclusion:end,notice});
+ bindViewer221(root,c.id,active);
  root.className='pcStrip';root.dataset.case=c.id;root.dataset.kind=kind;
  head.className='pcHead';bar.className='pcBar';body.className='pcBody';
  title.append(el('strong',c.title));head.append(title);root.append(head,bar,body);
@@ -172,6 +173,7 @@ export function pelvicCase(host,c,kind,config={}){
  };
  if(config.picker)head.append(button('Выбор',pick));
  const show=i=>{
+  tab=i;
   [...bar.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
   body.replaceChildren();body.classList.toggle('pcBrief',i===0);root.classList.toggle('pcFirst',!i&&image?.parentElement===host);
   if(!i){
@@ -204,7 +206,8 @@ export function pelvicCase(host,c,kind,config={}){
    body.append(nav);
   }else{
    const desc=i===2;
-   if(!appendCasePair(body,c.title,description,end&&end.length<6?c.title+' · '+end:end,c.id,notice))
+   const {description,conclusion:end}=active;
+   if(!appendCasePair(body,c.title,description,end&&end.length<6?c.title+' · '+end:end,c.id,active.notice,active.refs))
     body.append(el('strong',c.title),el('p',sign));
    if(!desc)body.append(el('p',trap));
    if(c.panels?.some(f=>f.method==='КТ'))body.append(el('small','В подборке есть КТ. Уточните метод выбранной панели.'));
@@ -251,4 +254,9 @@ export function pelvicCase(host,c,kind,config={}){
    }}));
   if(document.readyState==='complete')position();else window.addEventListener('load',position,{once:true})
  }
+ return panel=>{
+  active={...sample,title:c.title,notice:sample.notice||notice,...panel};
+  bindViewer221(root,c.id,active);
+  if(tab>=2)show(tab);
+ };
 }
