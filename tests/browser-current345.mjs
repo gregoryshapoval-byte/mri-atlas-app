@@ -768,6 +768,7 @@ try{
    }
    await page.goto(origin+'/assets/wrist-mri.html');
    await page.getByRole('button',{name:'☰ Анатомия'}).first().click();
+   await wristDrawer.locator('.wristExamples > summary').click();
    await page.getByRole('navigation',{name:'Сравнение с патологией'}).getByRole('link',{name:'Ганглии'}).click();
    await page.waitForURL('**/wrist-clinical.html#dorsal-ganglion');
    await page.goto(origin+'/assets/wrist-clinical.html#sources');
