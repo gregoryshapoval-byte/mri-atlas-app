@@ -28,16 +28,6 @@ const groups=[
  'g:medulloepithelioma g:retinoblastoma','a:compression a:localization','a:tolosa a:fungal-apex','a:fungal-apex a:infection',
  'a:meningioma a:localization','a:perineural a:localization','a:thrombosis a:fistula','a:trauma a:localization'
 ].map(x=>x.split(' '));
-const prompts={
- n:'Сторона […], сегмент […], длина […] мм, калибр […], T2 […], усиление нерва и оболочек […], хиазма […].',
- m:'Сторона […], мышцы […], толщина […] мм, брюшки и сухожилия […], отёк […], верхушка и зрительный нерв […].',
- i:'Сторона […], отдел относительно перегородки […], клетчатка […], полость […] мм, диффузия […], пазухи […], верхушка и венозные синусы […].',
- t:'Орбита […], компартмент […], размеры […] × […] × […] мм, границы […], T2 […], DWI/ADC […], усиление […], нерв и мышцы […], кости и верхушка […].',
- v:'Сторона […], компартмент […], размеры […], кровоток […], характер усиления […], глазные вены […], кавернозный синус […].',
- l:'Сторона […], железа или слёзоотводящие пути […], размеры […], контур […], усиление […], кость […], распространение […].',
- g:'Сторона […], отдел глазного яблока […], размеры […], сигнал […], усиление […], оболочки […], зрительный нерв […], выход за пределы глаза […].',
- a:'Сторона […], верхушка […], зрительный канал […], верхняя глазничная щель […], нерв […], кавернозный синус […], пазухи […].'
-};
 const tips={
  'n:optic-neuritis':['Повышен T2-сигнал в самом нерве. Проверьте его усиление на T1 с жироподавлением.','При периневрите усиление преимущественно окружает нерв.','Изолированный высокий T2 не доказывает активность.'],
  'n:perineuritis':['Усиление преимущественно вокруг зрительного нерва.','При неврите ищите усиление в толще самого нерва.','Кольцо усиления бывает и при менингиоме оболочки.'],
@@ -63,16 +53,8 @@ export function coneGuide(host){
  for(const [key,name,detail] of [['v:cvm','Внутри конуса','Между прямыми мышцами, рядом с нервом.'],['l:pleomorphic','Вне конуса','Между мышцами и стенкой, в слёзной ямке.']]){
   const m=material(route(key)),f=m.frames[m.leading],a=link('',route(key));a.append(node('b',name),thumbnail(f),node('span',detail),node('p',m.title+' →'));grid.append(a)
  }
- const draft=node('div'),tools=node('div');tools.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin:6px 0';
- for(const [label,value] of [['Описание',prompts.t],['Заключение','Образование […] орбиты, эпицентр […], распространение […]. Отношение к зрительному нерву […]. Дифференциальный ряд […].']]){
-  tools.append(action(label,()=>{
-   const area=node('textarea'),status=node('small');area.value=value;area.style.cssText='display:block;width:100%;height:100px;font:15px system-ui';area.setAttribute('aria-label',label);
-   draft.replaceChildren(node('b',label+' · шаблон'),area,action('Копировать шаблон',async()=>{
-    try{await navigator.clipboard.writeText(area.value);status.textContent=' Скопировано'}catch{area.focus();area.select();status.textContent=' Текст выделен для копирования'}
-   }),status,action('Закрыть',()=>draft.replaceChildren()))
-  }))
- }
- host.append(grid,tools,draft,link('Норма · границы мышечного конуса','brain.html?set=multiplanar&series=cor&frame=25&orbit=5823'),
+ const examples=action('Примеры раздела',()=>document.getElementById('formLink18').click());
+ host.append(grid,examples,link('Норма · границы мышечного конуса','brain.html?set=multiplanar&series=cor&frame=25&orbit=5823'),
  node('p','Признак · Найдите эпицентр на корональных срезах и проверьте его на аксиальных.'),
  node('p','Отличие · При поражении самой мышцы проследите брюшко и сухожилие.'),
  node('p','Ловушка · Ретробульбарное положение не определяет компартмент. При переходе через конус укажите оба отдела.'))
@@ -123,11 +105,7 @@ export function mountOrbit(){
     detail.append(node('p'),link('Открыть второй разбор →',f?.route||peer.id))
    }
   }else if(i>1){
-   const area=node('textarea'),status=node('small');
-   area.value=i===2?prompts[prefix]:'МР-признаки […]. Сторона и локализация […]. Распространение […]. Ограничения […].';
-   area.setAttribute('aria-label','Редактируемый шаблон');status.setAttribute('role','status');
-   detail.append(node('b',i===2?'Описание · учебный пример':'Заключение · учебный пример'),node('p',i===2?topic.report:topic.conclusion),node('b','Шаблон для заполнения'),area,
-    action('Копировать шаблон',async()=>{try{await navigator.clipboard.writeText(area.value);status.textContent=' Скопировано'}catch{area.focus();area.select();status.textContent=' Текст выделен для копирования'}}),status)
+   detail.append(node('b',i===2?'Описание · учебный пример':'Заключение · учебный пример'),node('p',i===2?topic.report:topic.conclusion));
   }
   if(i)detail.append(node('p'),action('К исходному кадру',()=>show(0)));
   select.scrollIntoView({block:'start',behavior:'instant'})

@@ -179,24 +179,10 @@ export function tendonGroup(id){
 const el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n};
 function link(label,url){const a=el('a',label);a.href=url;return a}
 function block(parent,title,body){parent.append(el('h3',title),el('p',body))}
-function reportBox(host,template,example){
- const box=el('section'),area=el('textarea'),load=el('button','Вставить шаблон'),copy=el('button','Копировать текст'),status=el('small');
- box.className='tendonTools';
- block(box,'Учебный пример · размеры условные',example);
- box.append(el('h3','Редактируемое описание'));
- area.rows=6;area.placeholder='Введите описание или вставьте пустой шаблон';area.setAttribute('aria-label','Описание находки');area.autocomplete='off';
- load.type=copy.type='button';copy.disabled=true;status.setAttribute('role','status');
- area.oninput=()=>{load.disabled=!!area.value.trim();copy.disabled=!area.value.trim();status.textContent=''};
- load.onclick=()=>{if(!area.value.trim()){area.value=template;area.oninput();area.focus()}};
- copy.onclick=async()=>{try{await navigator.clipboard.writeText(area.value);status.textContent='Скопировано'}catch{area.focus();area.select();status.textContent='Текст выделен для ручного копирования'}};
- box.append(area,load,copy,status);host.append(box);
-}
 export function tendonNotes(host,id,item,landmarkURL){
  const review=tendonReview[id],group=tendonGroup(id);
  const bursa=['biceps-bursa','olecranon'].includes(id);
- const template=bursa?'Сумка ___, размеры ___ × ___ × ___ мм. Содержимое ___. Стенки ___. Окружающие ткани ___. Прилежащее сухожилие ___.':id==='brachialis'?item.report:
- 'Структура и уровень ___. Сигнал и толщина ___. Непрерывность волокон ___. Порция и размеры дефекта (если есть) ___. Ретракция при отрыве ___. Сопутствующие изменения ___.';
- reportBox(host,template,review[3]);
+ block(host,'Учебный пример · размеры условные',review[3]);
  block(host,'Как измерить',bursa?'Измерьте скопление в трёх осях. Укажите неоднородность, утолщение стенок и окружающий отёк. По одному виду содержимого инфекционную природу установить нельзя.':
  id==='brachialis'?'Измерьте протяжённость отёка вдоль мышцы. Отдельно укажите размеры дефекта и гематомы при наличии.':
  'Для частичного разрыва измерьте протяжённость вдоль волокон и глубину поперёк них. Опишите сохранную порцию. По одному косому срезу процент повреждения не определяйте. При отрыве измерьте расстояние от анатомического прикрепления до конца культи вдоль хода сухожилия. Укажите положение локтя, если известно.');

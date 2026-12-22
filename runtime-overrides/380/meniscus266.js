@@ -134,14 +134,14 @@ for(const c of galleryCases){
  const source=make('small',c.credit||((c.source==='ssr'?'Nguyen et al., 2026 · SSR':'Bolog, Andreisek, 2016')+' · CC BY 4.0'),'credit266');
  const actions=make('div',null,'caseActions266');
  const route=caseLinks[c.id];
- for(const [label,report] of [['Схема и признаки',false],['Шаблон описания',true]]){
+ for(const [label,report] of [['Схема и признаки',false],['Примеры раздела',true]]){
   if(!route||(report&&route[2]===null))continue;
   const b=make('button',label);b.type='button';b.onclick=()=>{
+   if(report){$('#formLink18').click();return}
    const legacy=$('#legacy266');legacy.open=true;
-   const tab=report?'report':route[0];$('[data-tab="'+tab+'"]').click();
+   const tab=route[0];$('[data-tab="'+tab+'"]').click();
    let target;
-   if(report)target=$('#reportCards').children[route[2]];
-   else{const feature=$('[data-feature="'+route[1]+'"]');feature.click();target=$('[data-title="'+tab+'"]');}
+   {const feature=$('[data-feature="'+route[1]+'"]');feature.click();target=$('[data-title="'+tab+'"]');}
    target?.scrollIntoView({block:'start'});if(target){target.tabIndex=-1;target.focus({preventScroll:true});}
   };actions.append(b);
  }

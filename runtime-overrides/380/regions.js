@@ -861,17 +861,17 @@ const consoleRoutes=[
   ['Подошвенная фасциопатия','heel-pain.html?case274=hp-fascia#report274','фасциит','foot'],
   ['Эндометрий · примеры и заключения','endometrial-cancer.html#ec-reports'],
   ['Шейка матки · черновик по измерениям','cervical-cancer.html#cc9-draft','ршм'],
-  ['Придатки · шаблон','orads-mri.html#report280','орадс яичники'],
+  ['Придатки · примеры','orads-mri.html#report280','орадс яичники'],
   ['Простата · примеры','prostate-cancer.html?tab252=report#reportCards','пирадс'],
-  ['Простата после лечения · шаблон','prostate-recurrence.html#report','рецидив'],
+  ['Простата после лечения · примеры','prostate-recurrence.html#report','рецидив'],
   ['Прямая кишка после лечения · примеры заключений','rectal-post-treatment.html#report','рпк'],
-  ['Прямая кишка · шаблон','rectal-cancer.html?tab252=report#report','рпк'],
+  ['Прямая кишка · примеры','rectal-cancer.html?tab252=report#report','рпк'],
   ['Молочная железа · пример описания размера','breast-staging.html#extent-report','мж'],
   ['Молочная железа · пример описания узлов','breast-staging.html#nodes-report','мж'],
-  ['Молочная железа · шаблон стадирования','breast-staging.html#staging-report','мж'],
-  ['SIFK · шаблоны','knee-sif.html#reports325','sonk'],
-  ['Хрящ · шаблоны','cartilage.html#reports326'],
-  ['Запястье · шаблоны заключения','wrist-clinical.html#report','тфхк tfcc'],
+  ['Молочная железа · примеры стадирования','breast-staging.html#staging-report','мж'],
+  ['SIFK · примеры','knee-sif.html#reports325','sonk'],
+  ['Хрящ · примеры','cartilage.html#reports326'],
+  ['Запястье · примеры заключения','wrist-clinical.html#report','тфхк tfcc'],
   ["Глиома после лечения · чек-лист и примеры", "glioma-followup.html?desk18=report#report", "контроль глиобластома", "brain"],
   ["Зрительный нерв · неврит", "optic-pathway.html?topic=optic-neuritis&desk18=report#report", "неврит", "orbits"],
   ["Мышцы · тиреоидная орбитопатия", "orbit-muscles.html?topic=ted&desk18=report#report", "эндокринная офтальмопатия", "orbits"],
@@ -881,8 +881,8 @@ const consoleRoutes=[
   ["После пластики ПКС · описание и заключение", "acl-postop.html?desk18=report#report", "трансплантат", "knee"],
   ["Перианальный свищ · описание и заключение", "perianal-cases.html?desk18=report#report", "свищ анальный", "male-pelvis female-pelvis"],
   ["Эндометриоз · чек-лист и примеры", "endometriosis.html?desk18=report#report", "эндометриоз", "female-pelvis"],
-  ["Ответ на лечение · шаблон", "breast-response.html?desk18=response-report#response-report", "нахт", "breast"],
-  ["Импланты · шаблон", "breast-implants.html?desk18=implant-report#implant-report", "силикон разрыв", "breast"]
+  ["Ответ на лечение · примеры", "breast-response.html?desk18=response-report#response-report", "нахт", "breast"],
+  ["Импланты · примеры", "breast-implants.html?desk18=implant-report#implant-report", "силикон разрыв", "breast"]
  ]]
 ];
 function consoleLinks(host,region,term){
@@ -911,7 +911,17 @@ function consoleLinks(host,region,term){
     if(!queries.some(words=>words.length&&index.some(s=>words.every(w=>s.includes(w)))))continue;
    }
    const a=document.createElement('a');a.textContent=label;a.href=origin(url);
-   a.onclick=()=>{try{sessionStorage.setItem(key,url)}catch{}};
+   a.onclick=async event=>{
+    try{sessionStorage.setItem(key,url)}catch{}
+    const page=url.split('.html')[0];
+    const initial={'orads-mri':'ov','prostate-recurrence':'rr','rectal-cancer':'rect','breast-staging':'extent',
+      'knee-sif':'sif','cartilage':'cart','wrist-clinical':'central','breast-response':'resp','breast-implants':'implant'}[page];
+    if(!initial||!label.includes(' · примеры')||event.ctrlKey||event.metaKey||event.shiftKey)return;
+    event.preventDefault();
+    const {openForms,pageExamples}=await import('./report-forms18.js');
+    const examples=pageExamples(page);
+    if(examples.length)openForms(examples,a,initial);else location.assign(a.href);
+   };
    if(saved===url){block.open=true;a.setAttribute('aria-current','location')}
    block.append(a);
   }

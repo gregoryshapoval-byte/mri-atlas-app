@@ -83,8 +83,9 @@ export async function guide(data,number,entries,describe,options={}){
   <div class="lgTip"><b>1,5 Т · PD FS, 3 мм</b><p>${info.tip}</p>Ловушка — ${c.trap}</div>
   ${info.extra}
   ${report?`<details><summary>${info.conclusion?'Описание и заключение':'Пример описания'}</summary><p>${info.report||report[1]}</p>${info.conclusion?'<p><b>Пример заключения.</b> '+info.conclusion+'</p><small>Учебная формулировка для соответствующей картины. Размеры уточните по своей серии.</small>':''}</details>`:''}
-  <div class="lgRow"><a id="lgOriginal" href="#case${number}-${c.id}">Исходная карточка</a><a href="#reports${number}">Шаблоны</a></div>
+  <div class="lgRow"><a id="lgOriginal" href="#case${number}-${c.id}">Исходная карточка</a><button type="button" id="lgExamples">Примеры раздела</button></div>
   <small><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7571514/">Chien и соавт. · МРТ колена</a> · ${info.source}</small>`;
+  q('#lgExamples').onclick=()=>document.getElementById('formLink18').click();
   q('#lgOriginal').onclick=()=>document.querySelector('#reset'+number).click();
   const focus=options.focus?options.focus(n,c,index):n<51?[info.medial ? .71 : .29,.53,1.9]:n<83?[n<60 ? .59 : .51,.58,2]:[number===323 ? .5 : info.medial ? .70 : .30,.58,1.95];
   clear=[photo(q('#lgNorm'),{file:normal.src,note:info.normal},focus,q('#lgNormFit')),photo(q('#lgCase'),f,[x,y,z],q('#lgCaseFit'))];

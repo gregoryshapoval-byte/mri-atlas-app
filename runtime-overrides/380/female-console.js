@@ -48,7 +48,7 @@ const initial=new URLSearchParams(globalThis.location?.search);
 let positioned=false;
 export function femalePanel(kind,c,anchor,after=anchor,extra={}){
  const id=kind+'-'+c.id,key=kind==='stage'?id.slice(0,8):kind;
- const [general,trap,fields]=guides[key];
+ const [general,trap]=guides[key];
  const diff=focus[id]||general;
  const peer=pairs.find(p=>p.includes(id))?.find(v=>v!==id)||normal[key];
  const sign=c.finding||c.signs||c.why||c.key||c.title, caution=c.trap||c.limit||trap;
@@ -135,13 +135,7 @@ export function femalePanel(kind,c,anchor,after=anchor,extra={}){
     else if(!appendCasePair(body,title,sample.description,sample.conclusion,c.id,sample.notice,sample.refs)){
      body.append(node('strong',title),node('p',sign));
     }
-    if(kind==='ov'||extra.limitation||kind==='cc'&&!c.panels?.length)return;
-    const more=node('details');
-    more.append(node('summary','Дополнительно · шаблон для заполнения'));
-    const area=node('textarea'),status=node('small');area.value=i===2?fields:'МР-признаки […]. Локализация […]. Степень уверенности и ограничения […].';
-    area.setAttribute('aria-label','Шаблон для заполнения');status.setAttribute('role','status');
-    more.append(area,button('Копировать шаблон',async()=>{try{await navigator.clipboard.writeText(area.value);status.textContent=' Скопировано'}catch{area.focus();area.select();status.textContent=' Текст выделен для копирования'}}),status)
-    body.append(more);
+
    }
   }
  }

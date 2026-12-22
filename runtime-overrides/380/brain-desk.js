@@ -27,38 +27,21 @@ const sets=[
 ];
 const node=(tag,text='')=>{const el=document.createElement(tag);el.textContent=text;return el};
 const action=(text,fn)=>{const b=node('button',text);b.type='button';b.onclick=fn;return b};
-function reading(root,entry,template,conclusion,index){
+function reading(root,entry,conclusion,index){
  const dialog=node('dialog');dialog.className='brainReading';
  const titles=[...root.querySelectorAll('.tumorCaseStudy > details > h4')];
  const heading=titles.find(h=>h.textContent.startsWith(conclusion?'Заключение':'Описание'));
  const lines=[];
  for(let el=heading?.nextElementSibling;el?.tagName==='P';el=el.nextElementSibling)lines.push(el.textContent);
- const specificTemplates={
- chiari:'Положение миндалин относительно линии Мак-Рея ___. Теснота перехода ___. Признаки сирингомиелии в зоне исследования ___.',
- 'csf-disorders':'Характер расширения желудочков ___. Предполагаемый уровень препятствия ___. Сопутствующие изменения ликворных пространств ___.',
- nvc310:'Взаимоотношение ___ нерва и ___ сосуда на стороне ___. Морфологические признаки компрессии ___.',
- 'glioma-followup':'В сравнении с МРТ от ___ динамика ___. В пользу опухолевого компонента ___. В пользу эффекта лечения ___. Степень уверенности ___.',
- 'vascular-malformations':'Тип и локализация сосудистой аномалии ___. Признаки недавнего кровоизлияния ___. Сопутствующие венозные аномалии ___.',
- stroke:'Характер поражения ___. Сторона, локализация, сосудистый бассейн ___. Ориентировочная давность ___. Осложнения ___.',
- 'small-vessel':'Изменения белого вещества ___. Перивентрикулярно ___ и в глубоких отделах ___ по Fazekas. Другие маркеры болезни мелких сосудов ___.',
- glioblastoma:'Объёмное образование ___ с признаками ___. Дифференциальный ряд ___. Масс-эффект и осложнения ___.'
- };
  const page=location.pathname.split('/').pop().replace('.html','');
  const study=linkedStudy(page,entry,index);
  if(study)lines.splice(0,lines.length,study.report[conclusion?1:0]);
- const blank=conclusion?specificTemplates[page]||'МР-картина ___. В сравнении с ___ динамика ___. Ограничения интерпретации ___.':template;
  dialog.append(action('Закрыть',()=>dialog.close()),node('h3',conclusion?'Заключение':'Описание'),node('strong',entry.title),
- node('h4',study?'Учебный пример по всей серии':heading?.textContent.includes('подписей')?'Из подписей к снимкам':lines.length?'Учебный пример':conclusion?'Ограничения заключения':'Из подписей к снимкам'),node('p',lines.join(' ')||(conclusion?['Отдельного заключения к этим кадрам нет.',entry.trap||entry.note].filter(Boolean).join(' '):entry.note||'Недостаточно данных.')),
- node('h4','Пустой шаблон'));
+ node('h4',study?'Учебный пример по всей серии':heading?.textContent.includes('подписей')?'Из подписей к снимкам':lines.length?'Учебный пример':conclusion?'Ограничения заключения':'Из подписей к снимкам'),node('p',lines.join(' ')||(conclusion?['Отдельного заключения к этим кадрам нет.',entry.trap||entry.note].filter(Boolean).join(' '):entry.note||'Недостаточно данных.')));
  if(study){
   const link=node('a','Открыть серию на этом кадре');link.href=study.url;link.style.color='#95e7db';
-  dialog.lastElementChild.before(link)
+  dialog.append(link)
  }
- const area=node('textarea');area.value=blank;area.readOnly=true;area.rows=5;
- dialog.append(area,action('Скопировать шаблон',async e=>{
- const b=e.currentTarget;
- try{await navigator.clipboard.writeText(blank);b.textContent='Шаблон скопирован'}catch{area.focus();area.select();b.textContent='Выделено для копирования'}
- }));
  dialog.onclose=()=>dialog.remove();document.body.append(dialog);dialog.showModal()
 }
 export function brainDesk(root,page,entry,index,shot,compare,cases,figure){
@@ -69,7 +52,7 @@ export function brainDesk(root,page,entry,index,shot,compare,cases,figure){
   const css=node('style',styles);document.head.append(css);
  }
  const panel=entry.panels[index],box=node('section');box.className='brainBrief';
- const [,diff,template]=sets.find(([keys])=>!keys||keys.split('|').includes(page));
+ const [,diff]=sets.find(([keys])=>!keys||keys.split('|').includes(page));
  const cue=entry.difference?[null,entry.difference,entry.trap]:cues[entry.id]||[];
  const specific=entry.id==='chiari-1'&&index===1?'Сопоставьте нижние полюса обеих миндалин на корональном срезе.':entry.id==='pseudo'&&index===0?'Дооперационная МРТ. Уточните дату завершения лучевой терапии.':cue[0];
  const sign=panel.note||entry.note||entry.title;
@@ -107,7 +90,7 @@ export function brainDesk(root,page,entry,index,shot,compare,cases,figure){
    jump(compare)
   }))
  }
- nav.append(action('Описание',()=>reading(root,entry,template,false,index)),action('Заключение',()=>reading(root,entry,template,true,index)));
+ nav.append(action('Описание',()=>reading(root,entry,false,index)),action('Заключение',()=>reading(root,entry,true,index)));
  box.append(nav);shot.before(box)
  if(page==='nvc310'||page==='chiari'){
   const normal=root.querySelector('.tumorShortcuts a[href*="returnCase"]');

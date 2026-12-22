@@ -91,7 +91,7 @@ const figs=[
 function photo(i){
  const [id,n,title,hint]=figs[i];return '<img src="spine6/'+n+'.jpg" alt="'+title+'"><p>'+hint+'</p><small>'+(n==='zones'?'Winegar и соавт. 2020 · рис. 19 · CC BY-NC-ND 4.0 · DOI 10.5114/pjr.2020.99887':'Kushchayev и соавт. 2018 · рис. '+n+' · CC BY 4.0 · DOI 10.1007/s13244-017-0584-z')+'</small>'
 }
-function copyBox(text){return '<details><summary>Шаблон описания</summary><textarea rows="5">'+text+'</textarea><button id="copy">Копировать</button></details>'}
+function copyBox(text){return '<details><summary>Формулировка по выбранным признакам</summary><textarea readonly rows="5">'+text+'</textarea><button id="copy">Копировать</button></details>'}
 function wire(target='textarea'){const b=$('#copy');if(b)b.onclick=async()=>{const t=$(target);t.select();try{await navigator.clipboard.writeText(t.value);b.textContent='Скопировано'}catch{b.textContent=document.execCommand('copy')?'Скопировано':'Выделено для копирования'}}}
 function cases(){
  let i=read('case',1);main.innerHTML='<nav><select id="kind" aria-label="Морфология">'+opts(figs.map((v,j)=>[j,v[2]]),i)+'</select><a href="#root">Корешок</a></nav><div id="body"></div>';

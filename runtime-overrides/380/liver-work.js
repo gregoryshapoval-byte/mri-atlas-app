@@ -94,7 +94,6 @@ function copy(label,text){
  }),status,field);
  return box;
 }
-const template='Сегмент __. Размеры __ мм. Контуры __. Т1/Т2 __. ДВИ и ИКД __. Контрастный препарат __. Артериальная фаза __. Портальная __. Поздние фазы __. Фон печени __. Динамика __. Заключение __.';
 function report(id){
  const box=el('section','','hepReport'),row=rows[id];
  for(const [index,name] of [[4,'Описание'],[5,'Заключение']]){
@@ -102,7 +101,6 @@ function report(id){
   p.prepend(el('b',name+' · учебный пример. '));
   box.append(p,copy('Скопировать '+name.toLowerCase(),p.textContent));
  }
- box.append(copy('Пустой шаблон',id==='cirrhosis'||id==='fat-sparing'?'Контур и объём печени __. Сигнал в фазе и противофазе __. Узлы __. Сосуды __. Селезёнка __. Асцит __. Заключение __.':template));
  return box;
 }
 function resize(frame,profile,full){
@@ -341,7 +339,6 @@ if(document.body.dataset.module==='diffuse-liver'){
     const p=el('p',kind+' · учебный пример. '+text);
     words.append(p,copy('Скопировать '+kind.toLowerCase(),p.textContent));
    }
-   words.append(copy('Пустой шаблон','Фон печени __. Методика __. Наблюдаемые признаки __. Измерения и единицы __. Сосуды __. Ограничения __. Заключение __.'));
    const related=link('Сопоставить · '+diffuseCases.find(f=>f.id===peer).label,diffuseURL(peer));
    related.className='hepRef';box.append(related,aside);
    box.append(btn('Формулировка · '+data.reports[d[4]][0],()=>{

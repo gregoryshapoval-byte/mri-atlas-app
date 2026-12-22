@@ -18,14 +18,7 @@ function button(label,action) {
   const b=document.createElement('button');
   b.type='button'; b.textContent=label; b.onclick=action; return b;
 }
-const templates={
-  edema:'В [кость, отдел, сторона] зона отёкоподобного сигнала [размеры, распределение]. На Т1 [сигнал]. Субхондральная пластинка [состояние]. Линия перелома [данные]. Прилежащие структуры [изменения].',
-  fractures:'В [кость, отдел, сторона] [локализация и направление линии, протяжённость]. Смещение [данные]. Суставная поверхность [состояние]. Костный мозг и мягкие ткани [изменения].',
-  subchondral:'В [локализация, сторона] субхондрально [сигнал и размеры]. Линия перелома [данные]. Сигнал между линией и суставной поверхностью [характер]. Контур поверхности [состояние]. Хрящ и смежные структуры [изменения].',
-  diffuse:'В [область] костный мозг [распределение, симметрия]. Сигнал на Т1 относительно [ориентир] [характер], на жидкостно-чувствительных сериях [характер]. Дополнительные серии [данные]. Очаговые изменения [данные].',
-  infection:'В [область, сторона] изменения костного мозга [Т1, Т2 с подавлением жира, протяжённость]. Кортикальный слой [состояние]. Мягкие ткани, жидкостные скопления и свищевые ходы [данные].',
-  focus:'В [кость, отдел, сторона] определяется [число и тип изменений] размерами [три размера] мм. Контуры [характер], сигнал на Т1 [характер], на Т2 с подавлением жира [характер]. Кортикальный слой [состояние]. Перифокальный отёк и мягкотканный компонент [данные].'
-};
+
 const cues={
   "normal/femur": "Зоны жировой конверсии|Возраст и симметрия|Неоднородность у детей",
   "normal/child-spine": "Т1 тел позвонков|Диск и мышцы с учётом возраста|Взрослые критерии у детей",
@@ -285,12 +278,10 @@ export function tools(page) {
   nav.append(star);
   for(const b of nav.children)b.style.cssText='padding:2px;min-width:0;font-size:clamp(11px,3.35vw,14px);overflow-wrap:anywhere';
   document.querySelector('h1').after(nav);
-  const template=page==='guide'?'В [область и сторона] выявлено [изменение, распределение и размеры]. Сигнал на Т1 [характер], на Т2 с подавлением жира [характер]. Отличительные признаки [данные]. Сопутствующие находки [данные].':templates[page]||(['red','patterns','normal','multiple'].includes(page)?templates.diffuse:templates.focus);
   for(const id of ['description','conclusion']){
     const el=byId(id);
     const box=document.createElement('div');
     box.className='context';
-    const draft=id==='description'?template:'МР-картина [изменения, сторона и локализация]. [Степень уверенности и дифференциальный ряд]. [Ограничения исследования и рекомендации по показаниям].';
     const out=document.createElement('textarea');
     out.readOnly=true;out.hidden=true;out.rows=5;out.style.width='100%';
     const status=document.createElement('div');status.setAttribute('role','status');
@@ -306,8 +297,7 @@ export function tools(page) {
     const label=id==='description'?'Описание':'Заключение';
     box.append('Учебный пример. Сверьте все данные с исследованием.',document.createElement('br'),
       button('Копировать пример',()=>copy('Учебный пример · '+label+'\n'+el.textContent)),
-      button('Пустой шаблон',()=>{out.hidden=!out.hidden;out.value=draft;status.textContent=''}),
-      button('Копировать шаблон',()=>copy(draft)),out,status);
+      out,status);
     el.after(box);
   }
   const practice=byId('practice');

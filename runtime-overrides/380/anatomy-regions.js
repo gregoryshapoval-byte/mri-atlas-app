@@ -1316,7 +1316,7 @@ export const regions=[
       },
       {
         "title": "Протокол и описание",
-        "description": "GE 1,5 Т, чек-лист и шаблоны",
+        "description": "GE 1,5 Т, чек-лист и примеры",
         "url": "wrist-clinical.html#report",
         "type": "КЛИНИЧЕСКИЙ МОДУЛЬ",
         "thumb": "menu-thumbs/wrist-mode-ligaments.webp",

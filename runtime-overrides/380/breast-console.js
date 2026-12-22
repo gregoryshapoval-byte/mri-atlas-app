@@ -161,22 +161,6 @@ function viewer(id,grid){
  paint();
  return target=>{const i=figures.indexOf(target);if(i>=0){index=i;full=false;paint()}};
 }
-const fields={
- implants:'Сторона __. Оболочка __. Капсула __. Силикон вне капсулы __. Жидкость __.',
- staging:'Сторона __. Локализация __. Размеры __ мм. Общая протяжённость __ мм. Сосок, кожа, грудная стенка __. Лимфоузлы __.',
- response:'Сторона __. Ложе __. Даты сравнения __. Размеры до и после __ мм. Остаточное усиление __. Лимфоузлы __.',
- postop:'Сторона __. Операция и сроки __. Ложе __. Размеры __ мм. Усиление __. Динамика __.',
- bpe:'Количество фиброгландулярной ткани __. Фоновое усиление __. Симметричность __.'
-};
-function template(node,page){
- const value=(fields[page]||'Сторона __. Локализация по часам __. От соска __ мм. Размеры __ мм. Морфология __. Распределение и характер усиления __. Динамика __.')+'\nЗаключение __.';
- const area=el('textarea'),status=el('span'),box=el('div','','atlasCopy');
- area.readOnly=true;area.hidden=true;area.value=value;area.setAttribute('aria-label','Пустой шаблон');
- box.append(action('Скопировать пустой шаблон',async()=>{
-  try{await navigator.clipboard.writeText(value);status.textContent='Скопировано'}
-  catch{area.hidden=false;area.focus();area.select()}
- }),status,area);node.append(box);
-}
 const viewers=new Map();
 for(const id of Object.keys(views)){
  const card=byId(id);if(!card)continue;
@@ -224,7 +208,7 @@ for(const id of Object.keys(views)){
   new ResizeObserver(()=>card.style.setProperty('--b-offset',nav.offsetHeight+6+'px')).observe(nav);
   const conclusion=[...report.querySelectorAll('p')].find(p=>p.textContent.trim().startsWith('Заключение'));
   if(conclusion&&!birads)nav.append(action('Заключение',()=>{revealReview(conclusion);conclusion.scrollIntoView({block:'center'})}));
-  if(!birads)template(report,c?.page);
+
  }
  if(!birads){
   const plate=card.querySelector('.case-scheme,.breast-case-scheme,[id$="-scheme"]');
@@ -232,7 +216,7 @@ for(const id of Object.keys(views)){
   if(plate)foldCase(card,plate,following(plate),id);
  }
 }
-if(byId('report-bpe'))template(byId('report-bpe'),'bpe');
+
 function restore(){
  const target=byId(location.hash.slice(1));if(!target)return;
  // Building the viewers changes the height above standalone reports.

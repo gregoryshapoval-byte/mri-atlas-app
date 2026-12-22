@@ -64,12 +64,69 @@ export async function showPageExample(page,entry){
   entry.removeAttribute('aria-busy');
  }
 }
-// Retain the original controls and bookmarks inside an optional section.
+// Keep legacy card IDs for saved links and provide completed examples.
 function groupWorksheets(page,entry){
+ // Old deep links still land on the same section. The action now opens the case library.
+ const exampleButton=()=>{
+  const b=document.createElement('button');
+  b.type='button';b.textContent='Примеры описаний и заключений';
+  b.setAttribute('aria-haspopup','dialog');
+  b.onclick=async()=>{
+   const {openForms,pageExamples}=await import('./report-forms18.js');
+   openForms(pageExamples(page),b);
+  };
+  return b;
+ };
+ if(['brain-infections','chiari','demyelination','pancreatic-cysts','dural-av-fistula','cervical-cancer','knee','stress-fractures'].includes(page)){
+  for(const label of document.querySelectorAll('summary')){
+   if(label.childElementCount===0)label.textContent=label.textContent.replace(/(?: и | · )(?:шаблоны?|заготовки)(?: описания)?$/i,'');
+  }
+ }
+ if(['adrenals','liver','pancreas','kidneys'].includes(page)){
+  for(const link of document.querySelectorAll('.liver-links a[href$="#report"]')){
+   const target=link.getAttribute('href').split('.html')[0];
+   if(!hasExamples(target))continue;
+   link.textContent=link.textContent.replace('Шаблоны описания','Примеры описания');
+   link.onclick=async event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey)return;
+    event.preventDefault();
+    const {openForms,pageExamples}=await import('./report-forms18.js');
+    openForms(pageExamples(target),link);
+   };
+  }
+ }
+ if(page==='prostate-recurrence'||page==='chiari'){
+  const section=document.getElementById('report');
+  if(section){
+   const b=exampleButton();
+   for(const node of [...section.children]){
+    if(page==='chiari'&&(!node.matches('details')||!node.textContent.includes('__')))continue;
+    node.hidden=true;
+   }
+   section.prepend(b);
+  }
+ }
+ if(page==='stress-fractures'){
+  const output=document.getElementById('reportText')?.closest('.card');
+  if(output){
+   output.hidden=true;
+   output.before(exampleButton());
+   for(const node of document.querySelectorAll('#report .hint,#reportCase'))node.hidden=true;
+  }
+ }
+ if(page==='shoulder-labrum'||page==='pilonidal-sinus'){
+  const old=page==='shoulder-labrum'?document.getElementById('report267'):document.getElementById('mode270')?.closest('details');
+  if(old){
+   const b=exampleButton();
+   if(old.id){b.id=old.id;old.removeAttribute('id')}
+   old.before(b);old.hidden=true;
+  }
+ }
+
  const cards=document.querySelector('#reportCards,#neck-report,body[data-clinical] #panel3');
  if(!cards||cards.querySelector('[data-worksheets22]'))return;
- const drafts=[...cards.children].filter(c=>c.matches('article,.card')&&c.querySelector('.reportText,.example')&&c.querySelector('button'));
- if(!drafts.length){
+ const entries=[...cards.children].filter(c=>c.matches('article,.card')&&c.querySelector('.reportText,.example')&&c.querySelector('button'));
+ if(!entries.length){
   // uterine-cancer.js loads its data asynchronously, sometimes after window.load.
   if(page==='cervical-cancer'&&cards.id==='reportCards'){
    const observer=new MutationObserver(()=>{
@@ -80,17 +137,17 @@ function groupWorksheets(page,entry){
   }
   return;
  }
- const more=document.createElement('details'),label=document.createElement('summary');
- more.dataset.worksheets22='1';label.textContent='Дополнительно · заготовки для заполнения';
- more.append(label,...drafts);
- const open=document.createElement('button');
- open.type='button';open.textContent='Примеры описаний и заключений';
+ const drafts=entries.filter(c=>/_{2,}|\[[^\]]+\]|… мм/.test(c.querySelector('.reportText,.example').textContent));
+ const more=document.createElement('div');
+ more.dataset.worksheets22='1';more.hidden=true;
+ more.append(...drafts);
+ const open=exampleButton();
  open.style.cssText=entry.style.cssText;
- open.onclick=()=>showPageExample(page,open);
+
  cards.prepend(open,more);
  const hint=cards.querySelector(':scope > p.hint')||cards.previousElementSibling;
- if(hint?.matches('p')&&/заготовки требуют заполнения|шаблоны требуют заполнения|заполните заготовку/i.test(hint.textContent))label.after(hint);
- if(location.hash&&drafts.some(c=>c.id&&'#'+c.id===location.hash))more.open=true;
+ if(hint?.matches('p')&&/заготовки требуют заполнения|шаблоны требуют заполнения|заполните заготовку/i.test(hint.textContent))more.append(hint);
+ if(location.hash&&drafts.some(c=>c.id&&'#'+c.id===location.hash))open.scrollIntoView({block:'center'});
 }
 export function installForms(page){
  if(!hasExamples(page)||document.getElementById('formLink18'))return;

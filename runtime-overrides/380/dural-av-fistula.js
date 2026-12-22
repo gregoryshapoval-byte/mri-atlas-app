@@ -97,8 +97,9 @@ function gallery() {
        for(const [name,value] of [['Признак',choices[index].note],['Отличие','Сопоставьте отёк с ходом расширенных вен.'],['Ловушка','По отёку нельзя установить тип венозного дренажа.']]){
         const line=element('div');line.append(element('b',name+' · '),value);brief.append(line)
        }
-       for(const [label,id] of [['Сравнить','neuro353-davf'],['Описание','report'],['Заключение','generate']]){
+       for(const [label,id] of [['Сравнить','neuro353-davf'],['Описание и заключение','report']]){
         const button=element('button',label);button.type='button';button.onclick=()=>{
+         if(id==='report'){reportButton.click();return}
          const target=document.getElementById(id);
          for(let el=target;el;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true;
          target.scrollIntoView({block:'start'})
@@ -125,11 +126,16 @@ function gallery() {
   menu.addEventListener('change', renderCase);
   renderCase();
 }
-function resetOutput(){$('#output').value='';$('#copyStatus').textContent=''}
-function setBranch(v){if(v!==branch)for(const id of ['site','vessels','tissue','complications'])$('#'+id).value='';branch=v;document.querySelectorAll('[data-branch]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.branch===v)));document.querySelectorAll('[data-content]').forEach(e=>e.hidden=e.dataset.content!==v);$('#pattern').replaceChildren();patterns[v].forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p[0];$('#pattern').append(o)});renderPattern();gallery();resetOutput()}
+const reportButton=element('button','Пример описания и заключения');
+reportButton.type='button';
+reportButton.onclick=async()=>{
+ const {openForms,pageExamples}=await import('./report-forms18.js');
+ openForms(pageExamples('dural-av-fistula'),reportButton,branch==='spine'?'sdavf':'davf');
+};
+$('#report').replaceChildren(reportButton);
+function setBranch(v){branch=v;document.querySelectorAll('[data-branch]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.branch===v)));document.querySelectorAll('[data-content]').forEach(e=>e.hidden=e.dataset.content!==v);$('#pattern').replaceChildren();patterns[v].forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p[0];$('#pattern').append(o)});renderPattern();gallery()}
 document.querySelectorAll('[data-branch]').forEach(b=>b.addEventListener('click',()=>setBranch(b.dataset.branch)));$('#showDsa').addEventListener('change',gallery);$('#pattern').addEventListener('change',renderPattern);
-$('#generate').addEventListener('click',()=>{const ids=['site','vessels','tissue','complications'],labels=['Локализация','Сосудистые изменения','Изменения ткани','Осложнения'],vs=ids.map(id=>$('#'+id).value.trim());if(!vs.some(Boolean)){$('#output').value='Заполните хотя бы одно поле. Заключение требует оценки снимков.';return}const lines=vs.map((v,i)=>labels[i]+': '+(v||'[не указано — требует оценки]')+'.');lines.push('\nВозможное заключение при подтверждении описанных сосудистых признаков врачом: '+(branch==='brain'?'МР-картина подозрительна на дуральную артериовенозную фистулу.':'МР-картина подозрительна на венозную миелопатию, возможно обусловленную спинальной дуральной артериовенозной фистулой.')+' Рекомендована профильная нейрососудистая оценка с решением вопроса о катетерной ангиографии для подтверждения и уточнения дренажа.');$('#output').value=lines.join('\n')});for(const id of ['site','vessels','tissue','complications'])$('#'+id).addEventListener('input',resetOutput);
-$('#copy').addEventListener('click',async()=>{if(!$('#output').value)return;try{await navigator.clipboard.writeText($('#output').value);$('#copyStatus').textContent='Скопировано'}catch{$('#output').focus();$('#output').select();$('#copyStatus').textContent='Текст выделен. Скопируйте вручную.'}});setBranch(branch);
+setBranch(branch);
 
 const comparison = document.getElementById('neuro353-davf');
 const comparisonFold = fold('Сравнить FLAIR, ИКД, КТА и ДСА', comparison);

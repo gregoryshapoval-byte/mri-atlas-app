@@ -81,19 +81,11 @@ const related6={
  'capitellar-ocd':'panner-disease','panner-disease':'capitellar-ocd','loose-body':'elbow-plica','traumatic-cartilage':'elbow-oa','synovitis-arthritis':'elbow-oa','synovial-chondromatosis':'loose-body','tenosynovial-giant-cell-tumor':'synovitis-arthritis'
 };
 function report6(host,id,item){
- const group=h('details'),draft=h('textarea'),template=item.report.includes('___')?item.report.replace(/\[[^\]]+\]/g,'___'):'Локализация ___, распространённость ___, состояние хряща ___, фрагменты ___, заключение ___.';
- group.append(h('summary','Описание и заключение'),h('h4','Учебный пример'),h('p',item.example||examples6[id]||item.report),h('h4','Шаблон'),h('p',template));
- draft.placeholder='Введите заключение без персональных данных';draft.setAttribute('aria-label','Редактируемое заключение');draft.rows=6;draft.autocomplete='off';draft.style.cssText='width:100%;box-sizing:border-box;font:inherit;padding:10px';
- const msg=h('p','','foot');
- function action(name,fn){const b=h('button',name);b.type='button';b.onclick=fn;group.append(b)}
- action('Вставить шаблон',()=>{if(!draft.value.trim())draft.value=template;else msg.textContent='Поле уже заполнено. Очистите его перед вставкой.'});
- group.append(draft,h('p','Дополнить по фактическим находкам'));
- for(const label of ['Выпот','Состояние хряща','Свободные тела','Синовиальная оболочка'])action('+ '+label,()=>{draft.value+=(draft.value?'\n':'')+label+' — ';draft.focus()});
- action('Копировать заключение',async()=>{
- if(!draft.value.trim()||draft.value.includes('_')||/[\[\]]/.test(draft.value)||/—\s*$/m.test(draft.value)){msg.textContent='Заполните пропуски и проверьте формулировку.';return}
- try{await navigator.clipboard.writeText(draft.value);msg.textContent='Скопировано'}catch{draft.focus();draft.select();msg.textContent='Текст выделен для ручного копирования.'}
- });
- group.append(msg,h('small','Черновик очищается при смене карточки.'));host.append(group);
+ const text=item.example||examples6[id]||item.report;
+ if(!text||/___|\[/.test(text))return;
+ const group=h('details');
+ group.append(h('summary','Описание и заключение'),h('h4','Учебный пример'),h('p',text));
+ host.append(group);
 }
 const examples6={
  'capitellar-ocd':'Фокальное остеохондральное поражение головочки плечевой кости 8 × 6 мм. Хрящ прослеживается непрерывно, смещения фрагмента нет. Убедительных МР-признаков нестабильности не выявлено.',
@@ -139,7 +131,7 @@ const toolsSlot = h('div');
 toolsSlot.dataset.reportToolsSlot = '';
 toolsMenu.append(h('summary', 'Поиск, избранное и конструктор'), toolsSlot);
 app.append(toolsMenu);
-const labels=['МР-примеры','Измерения','Протокол','Шаблоны','Анатомия','Источники'];const nav=h('nav',undefined,'tabs elbow-tabs');nav.setAttribute('role','tablist');const panels=[];
+const labels=['МР-примеры','Измерения','Протокол','Примеры','Анатомия','Источники'];const nav=h('nav',undefined,'tabs elbow-tabs');nav.setAttribute('role','tablist');const panels=[];
 for(let i=0;i<labels.length;i++){const b=h('button',labels[i]);b.id='tab'+i;b.dataset.tab=i;b.setAttribute('role','tab');b.setAttribute('aria-controls','panel'+i);b.setAttribute('aria-selected',i===0);b.tabIndex=i===0?0:-1;b.classList.toggle('active',i===0);nav.append(b);const panel=h('section',undefined,'panel');panel.id='panel'+i;panel.hidden=i!==0;panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',b.id);panels.push(panel)}app.append(nav,...panels);
 function selectTab(n,focus=false){[...nav.children].forEach((b,i)=>{b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1;b.classList.toggle('active',i===n);panels[i].hidden=i!==n});if(focus)nav.children[n].focus()}
 [...nav.children].forEach((b,i)=>{b.onclick=()=>selectTab(i);b.onkeydown=e=>{let n;if(e.key==='ArrowRight')n=(i+1)%6;if(e.key==='ArrowLeft')n=(i+5)%6;if(e.key==='Home')n=0;if(e.key==='End')n=5;if(n!==undefined){e.preventDefault();selectTab(n,true)}}});
@@ -639,9 +631,11 @@ terms.append(h('summary','Сокращения и обозначения'), h('p
 clinicalSummary.before(terms);
 clinicalSummary.insertBefore(h('p', m.lead), summarySlot);
 panels[1].innerHTML=m.classifications;panels[2].innerHTML=m.protocol;
-panels[3].append(h('p','Заготовки требуют заполнения, проверки и удаления неприменимых фраз. Пропуски не должны попадать в итоговый протокол.','note'));
-m.templates.forEach(([title,text])=>{const c=h('article',undefined,'card');c.append(h('h2',title),h('div',text,'example'));const b=h('button','Копировать','copy');b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch{}if(!ok){const a=h('textarea',undefined,'fallback');a.value=text;c.append(a);a.focus();a.select();try{ok=document.execCommand('copy')}catch{}if(ok)a.remove();else a.setAttribute('aria-label','Текст для ручного копирования')}document.querySelector('#copyStatus').textContent=ok?'Скопировано. Заполните и проверьте текст.':'Выделите текст и скопируйте вручную.'};c.append(b);panels[3].append(c)});
-const status=h('p','','status');status.id='copyStatus';status.setAttribute('role','status');panels[3].append(status);const checks=h('article',undefined,'card');checks.append(h('h2','Перед завершением'));m.checklist.forEach(t=>{const l=h('label',undefined,'check'),input=h('input');input.type='checkbox';l.append(input,document.createTextNode(t));checks.append(l)});panels[3].append(checks);
+const examplesButton=h('button','Примеры описаний и заключений');
+examplesButton.type='button';
+examplesButton.onclick=()=>document.getElementById('formLink18').click();
+panels[3].append(examplesButton);
+const checks=h('article',undefined,'card');checks.append(h('h2','Перед завершением'));m.checklist.forEach(t=>{const l=h('label',undefined,'check'),input=h('input');input.type='checkbox';l.append(input,document.createTextNode(t));checks.append(l)});panels[3].append(checks);
 panels[4].append(h('h2','Анатомия и связанные разделы'),h('p','Реальный МР-атлас и дополнительные справочники доступны по ссылкам.'));m.models.forEach(([title,url])=>{const a=h('a',title+' →','modelLink');a.href=url;panels[4].append(a)});
 panels[5].append(h('h2','Источники и границы'),h('p','Сухожилия, мышцы и сумки обновлены 19.12.2026. Независимая врачебная валидация не выполнена. Основной профиль — нативные структуры; послеоперационные изменения требуют соответствующего отдельного алгоритма. Исторические классификации и технические рекомендации датированы ниже.'));m.sources.forEach(s=>{const a=h('a',s.name+' ↗','sourceLink');a.href=s.url;a.target='_blank';a.rel='noopener';panels[5].append(a)});for (const [label, url] of [...traumaSources, ...nervesSynoviumSources, ['Синовиальная складка · обзор 2020','https://pmc.ncbi.nlm.nih.gov/articles/PMC7528666/'],['Локоть метателя · обзор 2021','https://pmc.ncbi.nlm.nih.gov/articles/PMC8137781/'],['Артроз локтя · обзор 2021','https://pmc.ncbi.nlm.nih.gov/articles/PMC8165431/'], ['МРТ компрессионных невропатий кисти и локтя · обзор 2025','https://pubmed.ncbi.nlm.nih.gov/40610163/'],['Передний межкостный синдром · фасцикулярные сужения выше локтя','https://pubmed.ncbi.nlm.nih.gov/31773766/']]) {
   const link = h('a', label + ' ↗', 'sourceLink');
