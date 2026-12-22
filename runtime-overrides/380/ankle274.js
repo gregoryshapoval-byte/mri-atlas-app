@@ -186,6 +186,12 @@ function init() {
   picker.id = 'ankle-case';picker.setAttribute('aria-label','Пример');
   const total=document.createTextNode('');caseLabel.append(total,picker);
   topics.forEach(({label}, index) => topic.add(new Option(label, index)));
+  // Keep the region navigator and expose every individual case in the other list.
+  for(const section of topics){
+    const group=document.createElement('optgroup');group.label=section.label;
+    for(const entry of section.cases)group.append(new Option(entry.title,entry.id));
+    picker.append(group);
+  }
   chooser.append(topicLabel, caseLabel);
   const nav = el('nav', null, 'a274-nav');
   nav.setAttribute('aria-label', 'Переходы по примеру');
@@ -209,9 +215,9 @@ function init() {
     const group = topics.findIndex(entry => entry.cases.includes(selected));
     const neighbors = topics[group].cases;
     topic.value = group;
-    picker.replaceChildren(...neighbors.map(entry => new Option(entry.title, entry.id)));
+
     picker.value = selected.id;
-    total.data='Пример · '+neighbors.length;
+    total.data='Пример · '+allCases.length;
     const {id, title, photo, panels, diagrams, conclusion} = selected;
     const heelCase=page==='heel-pain'&&id==='g10';
     const teaching=isBone&&id==='olt-iib';

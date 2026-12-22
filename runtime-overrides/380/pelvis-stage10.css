@@ -6,3 +6,9 @@
    Legacy .caseImageButton padding reduced the usable height by 22px. */
 .p10-stage > button{box-sizing:border-box;min-width:0;min-height:0;margin:0!important;padding:0!important;border:0!important}
 .p10-stage > button > .panelCrop{height:auto;max-height:none}
+
+.p10-stage{--p10-height:clamp(220px,55vw,400px);height:var(--p10-height)}
+@media(max-width:600px) and (orientation:portrait){
+ .p10-stage{--p10-height:min(65svh,104vw,470px)}
+ .p10-stage>button>img:not([style*="absolute"]){width:100%;height:100%;object-fit:contain}
+}

@@ -1,3 +1,4 @@
+import {routes426} from './routes426.js';
 // Lightweight routing table, verified against the example library by tests/examples-421.mjs.
 export const examplePages=new Set([
  'acl-postop','adenomyosis','adrenal-masses','adrenals','after-treatment',
@@ -201,11 +202,25 @@ export function installForms(page){
 
 if(typeof document!=='undefined'){
  const page=location.pathname.split('/').pop().replace(/\.html$/,'');
+ // Keep images and their captions together on narrow portrait screens.
+ if(/^(knee|acl-|pcl-|cruciate-|patell|menisc|collateral-|cartilage-|stress-fractures|shoulder-instability|endometrial-cancer|cervical-cancer|pelvic-prolapse|female-post-treatment)/.test(page)){
+  const style=document.createElement('style');
+  style.textContent=`@media(max-width:600px) and (orientation:portrait){
+   .knee-reference-pair,.compareImages269,.inst5-images{grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important}
+   .inst5 .inst5-pic,.compareImages269 .photo269 img{height:min(62svh,90vw,440px)!important}
+   .ec8-stage{--stage-height:min(62svh,96vw,460px)}
+  }`;
+  document.head.append(style);
+ }
  const load=()=>installForms(page);
  const ready=()=>requestAnimationFrame(()=>{
   installChoiceDesk(page);
+  installDirect426(page);
+  if(/^(epilepsy|neurofibromatosis|elbow-clinical|male-urethra|stress-fractures|testis-benign|presacral-masses|foot-stress|patella-atlas)$/.test(page)){
+   void import('./clinical-frames.js').then(m=>m.installPanels(document.querySelector('main')||document.body));
+  }
   // Some controllers defer mounting or folding the original pickers.
-  setTimeout(()=>installChoiceDesk(page),480);
+  setTimeout(()=>{installChoiceDesk(page);installDirect426(page)},480);
  });
  if(document.readyState==='complete')ready();
  else window.addEventListener('load',ready,{once:true});
@@ -247,6 +262,12 @@ function followExample(page,entry){
   const left=right&&!crowded(46,y);
   quick.style.left=left?'10px':'auto';quick.style.right=left?'auto':'10px';
   quick.style.bottom='calc('+(right&&!left?'64':'10')+'px + env(safe-area-inset-bottom))';
+  const bounds=quick.getBoundingClientRect();
+  const intersects=n=>{
+   const b=n.getBoundingClientRect();
+   return b.width&&b.height&&b.bottom>bounds.top&&b.top<bounds.bottom&&b.left<bounds.right&&b.right>bounds.left;
+  };
+  if([...document.querySelectorAll('svg.tfcc-frame,svg#viewer,figure img,[data-panel-frame],.neuro-view-image,.elbow-lateral-photo,.a274-frame')].some(intersects))quick.hidden=true;
  }
  function queue(){if(!pending){pending=true;requestAnimationFrame(update)}}
  for(const name of ['scroll','resize','pageshow','focusin','focusout','close','toggle','hashchange'])window.addEventListener(name,queue,true);
@@ -321,7 +342,7 @@ function installChoiceDesk(page){
  }
  if(one('.whiteMatterPatternMenu,.wPick')||page==='shoulder-instability')return;
  if(page==='elbow-clinical'){
-  source('#elbow-group','Отдел');source('#elbow-case','Вариант');
+  source('#elbow-case','Вариант');
   const tab=one('#tab3');
   if(tab?.textContent.trim()==='Примеры')tab.textContent='Разборы';
  }else if(shortList[page])source(shortList[page],'Варианты');
@@ -364,6 +385,21 @@ function installChoiceDesk(page){
  for(const spec of entries){
   const row=document.createElement('label'),title=document.createElement('span'),pick=document.createElement('select');
   pick.setAttribute('aria-label',spec.label);row.append(title,pick);root.append(row);
+  const catalog=one('#elbow-case');
+  if(spec.selector==='#elbow-case'&&catalog?.catalog426){
+   const all=catalog.catalog426;
+   title.textContent='Выбор · '+all.length;
+   let group;
+   for(const option of all){
+    if(group?.label!==option.label){
+     group=document.createElement('optgroup');group.label=option.label;pick.append(group);
+    }
+    group.append(new Option(option.title,option.key));
+   }
+   const syncCase=()=>{pick.value=catalog.value};
+   pick.onchange=()=>{catalog.pick426(pick.value);syncCase()};
+   refresh.push(syncCase);syncCase();continue;
+  }
   let items=[],key='';
   const update=()=>{
    const select=spec.selector&&one(spec.selector);
@@ -428,4 +464,41 @@ function installChoiceDesk(page){
   const node=selector?one(selector):one(cards)?.parentElement;
   if(node)observer.observe(node,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','disabled','selected']});
  }
+}
+
+function installDirect426(page){
+ if(window.self!==window.top||document.querySelector('atlas-direct'))return;
+ const routes=routes426[page];
+ if(!routes?.length)return;
+ const anchor=[...document.querySelectorAll('main h1,h1,#formLink18')].find(n=>n.getClientRects().length);
+ if(!anchor)return;
+ const host=document.createElement('atlas-direct'),root=host.attachShadow({mode:'open'});
+ host.style.cssText='display:block;grid-column:1/-1;width:100%;min-width:0;margin:5px 0';
+ const pick=document.createElement('select');
+ pick.style.cssText='width:100%;box-sizing:border-box;min-height:44px;background:#142b36;color:#9ce5d6;border:1px solid #47717c;border-radius:10px;font:600 15px system-ui;padding:5px';
+ const label=({'knee':'МР-примеры и типы Ramp','orads-mri':'Образования и примеры','female-pelvis-clinical':'Влагалище и вульва','prostate-cancer':'PI-RADS и МР-примеры','perianal-mri':'Свищи влагалища','testis-benign':'Находки мошонки'})[page]||'По находке';
+ pick.setAttribute('aria-label',label);
+ pick.add(new Option(label+' · '+routes.length,''));
+ for(const [text,href] of routes)pick.add(new Option(text,href));
+ pick.onchange=()=>{
+  const href=pick.value;pick.selectedIndex=0;
+  if(!href)return;
+  if(href.startsWith('!')||href.startsWith('@')){
+   const attr=href[0]==='!'?'data-feature':'data-cyst';
+   const target=document.querySelector('button['+attr+'="'+CSS.escape(href.slice(1))+'"]');
+   if(!target)return;
+   for(let p=target.parentElement;p;p=p.parentElement)if(p.matches('details'))p.open=true;
+   target.click();target.scrollIntoView({block:'center'});return;
+  }
+  const next=new URL(href,location.href);
+  if(next.hash&&next.pathname===location.pathname&&next.search===location.search){
+   const node=document.getElementById(next.hash.slice(1));
+   for(let n=node;n;n=n.parentElement)if(n.matches('details'))n.open=true;
+   node?.scrollIntoView({block:'start'});
+  }
+  location.assign(next.href);
+ };
+ root.append(pick);
+ if(page==='presacral-masses'&&document.querySelector('#presacralCases'))document.querySelector('#presacralCases').before(host);
+ else anchor.after(host);
 }

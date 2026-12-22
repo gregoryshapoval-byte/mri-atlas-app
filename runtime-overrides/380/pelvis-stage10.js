@@ -24,7 +24,7 @@ export function slideFigures(host,figures,start,changed){
  const buttons=add(wrap,'div',null,'p10-controls');
  const rows=figures.map((f,n)=>{const b=f.querySelector('button'),cap=f.querySelector('figcaption')?.textContent||'Кадр '+(n+1);const opt=button(String(n+1),()=>show(n));opt.setAttribute('aria-label',cap);buttons.append(opt);f.remove();return {b,cap,opt};});
  let i=0;
- function show(n,notify=true){i=boundedFrame(n,rows.length);const p=rows[i];stage.replaceChildren(p.b);caption.textContent=p.cap;count.textContent=(i+1)+' / '+rows.length;prev.disabled=i===0;next.disabled=i===rows.length-1;rows.forEach((r,j)=>r.opt.setAttribute('aria-pressed',String(i===j)));const crop=p.b.querySelector('.panelCrop');if(crop){const [w,h]=crop.style.aspectRatio.split('/').map(Number);crop.style.setProperty('--p10-width','min(100%, calc(clamp(220px, 55vw, 400px) * '+(w/h)+'))');}if(notify)changed(i);}
+ function show(n,notify=true){i=boundedFrame(n,rows.length);const p=rows[i];stage.replaceChildren(p.b);caption.textContent=p.cap;count.textContent=(i+1)+' / '+rows.length;prev.disabled=i===0;next.disabled=i===rows.length-1;rows.forEach((r,j)=>r.opt.setAttribute('aria-pressed',String(i===j)));const crop=p.b.querySelector('.panelCrop');if(crop){const [w,h]=crop.style.aspectRatio.split('/').map(Number);crop.style.setProperty('--p10-width','min(100%, calc(var(--p10-height, 220px) * '+(w/h)+'))');}if(notify)changed(i);}
  show(start,false);return {show,get frame(){return i}};
 }
 function schematic(host,family,kind,title){

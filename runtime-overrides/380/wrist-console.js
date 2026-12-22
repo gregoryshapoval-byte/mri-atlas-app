@@ -292,3 +292,29 @@ export function clinicalCase(item,cases,comparisons,hints,chooser,photos,jumps,f
  const anchor=figure.hidden?ui.links:figure;
  foldCase(photos,anchor,[ui.links,photos.parentElement.querySelector('.scan-hint'),...following(figure)],item.id);
 }
+
+// A supplied anatomical crop always wins over a plate-level default.
+if(typeof document!=='undefined'&&page!=='wrist-clinical.html'){
+ const view=$('#viewer'),picture=$('#image'),toggle=$('#full');
+ if(view&&picture&&toggle)import('./clinical-frames.js').then(({panels,panelPicker,enlarge})=>{
+  let bar;
+  const refresh=()=>{
+   bar?.remove();delete view.openPlate426;
+   const file=picture.getAttribute('href'),list=panels(file);
+   if(!list.length||!toggle.disabled)return;
+   const whole=view.getAttribute('viewBox');
+   if(whole!=='0 0 '+list[0].width+' '+list[0].height)return;
+   const img=new Image();img.src=file;img.alt=$('#title')?.textContent||'Снимок';
+   let index=0;
+   const apply=j=>{
+    index=j;const p=list[j];
+    view.setAttribute('viewBox',[p.x,p.y,p.w,p.h].join(' '));
+   };
+   bar=panelPicker(list,0,apply);view.before(bar);apply(0);
+   const memory=new Map();
+   view.openPlate426=()=>enlarge(img,list,index,j=>bar.choosePanel(j),memory);
+  };
+  new MutationObserver(refresh).observe(picture,{attributes:true,attributeFilter:['href']});
+  refresh();
+ });
+}

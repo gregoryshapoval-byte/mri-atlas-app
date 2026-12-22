@@ -2,6 +2,59 @@ import './webview421.js';
 import {frameZoom} from './frame-zoom421.js';
 // Source dimensions, individual [x,y,width,height] in source pixels and optional captions.
 const layouts={
+ "ac314/bomfim-oa-original.jpg":[723,917,[[0,0,362,284],[362,0,361,284],[0,284,362,303],[362,284,361,303],[152,587,397,330]]],
+ "ac315/white-fig1-original.jpg":[750,382,[[0,0,374,382],[374,0,376,382]],[]],
+ "ac317/white-fig2.jpg":[750,801,[[0,0,375,388],[375,0,375,388],[0,388,375,413],[375,388,375,413]],[]],
+ "ac317/white-fig3.jpg":[700,293,[[0,0,232,293],[232,0,235,293],[467,0,233,293]],[]],
+ "atlas422/p0.jpg":[497,1144,[[0,0,497,569],[0,569,497,575]],["Первая постконтрастная T1 FS","MIP субтракции"]],
+ "atlas422/p1.jpg":[497,1144,[[0,0,497,572],[0,572,497,572]],["Первая постконтрастная T1 FS","MIP субтракции"]],
+ "atlas422/p2.jpg":[497,1144,[[0,0,497,571],[0,571,497,573]],["Первая постконтрастная T1 FS","MIP субтракции"]],
+ "atlas422/p3.jpg":[497,1144,[[0,0,497,578],[0,578,497,566]],["Первая постконтрастная T1 FS","MIP субтракции"]],
+ "elbow-nerves-synovium/accessory-compression.jpg":[1463,1227,[[0,0,878,614],[0,614,878,613],[878,0,585,1227]]],
+ "elbow-nerves-synovium/pronator.jpg":[1949,888,[[0,0,484,888],[484,0,564,888],[1048,0,901,888]],[]],
+ "elbow-nerves-synovium/tgct.jpg":[756,503,[[0,0,242,252],[242,0,257,252],[499,0,257,252],[125,252,253,251],[378,252,257,251]]],
+ "elbow-review/med20.jpg":[685,371,[[0,0,247,186],[0,186,247,185],[247,0,219,371],[466,0,219,371]]],
+ "elbow-review/oa.jpg":[700,614,[[0,0,350,307],[350,0,350,307],[161,307,385,307]]],
+ "elbow-review/ucl14.jpg":[685,450,[[0,0,340,450],[340,0,345,450]],[]],
+ "elbow-review/valg6.jpg":[685,260,[[0,0,342,260],[342,0,343,260]],[]],
+ "elbow-tendons/olecranon-bursa.jpg":[1695,551,[[0,0,904,551],[904,0,791,551]],[]],
+ "elbow-trauma/anteromedial-coronoid.jpg":[1471,1102,[[0,0,736,1102],[736,0,735,1102]],[]],
+ "elbow-trauma/capitellar-ocd.jpg":[1501,874,[[0,0,750,874],[750,0,751,874]],[]],
+ "elbow-trauma/panner.jpg":[606,353,[[0,0,230,353],[230,0,376,353]],[]],
+ "epilepsy311/EPI4-8-113-g001.jpg":[709,383,[[0,0,354,383],[354,0,355,383]],[]],
+ "epilepsy311/JCIS-12-3-g006.jpg":[674,259,[[0,0,225,259],[225,0,224,259],[449,0,225,259]],[]],
+ "epilepsy311/JCIS-12-3-g022.jpg":[674,348,[[0,0,337,348],[337,0,337,348]],[]],
+ "epilepsy311/amjcaserep-25-e942715-g003.jpg":[780,552,[[0,0,260,276],[260,0,260,276],[520,0,260,276],[0,276,260,276],[260,276,260,276],[520,276,260,276]],[]],
+ "epilepsy311/fnana-09-00160-g0002.jpg":[708,612,[[0,0,254,138],[254,0,226,138],[480,0,228,138],[0,138,254,118],[254,138,226,118],[480,138,228,118],[0,256,254,119],[480,256,228,119],[0,375,254,119],[254,375,226,119],[480,375,228,119],[0,494,254,118],[254,494,226,118],[480,494,228,118]],[]],
+ "neurofibromatosis/plexiform-neurofibroma.jpg":[714,499,[[0,0,357,250],[357,0,357,250],[0,250,357,249],[357,250,357,249]],[]],
+ "neurofibromatosis/spinal-schwannoma.jpg":[726,481,[[0,0,410,481],[410,0,316,481]],[]],
+ "neurofibromatosis/typical-fasi.jpg":[1500,1245,[[0,0,500,622],[500,0,500,622],[1000,0,500,622],[0,622,500,623],[500,622,500,623],[1000,622,500,623]],[]],
+ "nvc310/saman-fig8-original.jpg":[3248,1187,[[0,0,1624,1187],[1624,0,1624,1187]],[]],
+ "shoulder381/latarjet-3-6.jpg":[709,174,[[0,0,176,174],[176,0,178,174],[354,0,180,174],[534,0,175,174]],[]],
+ "shoulder381/retear-muscles.jpg":[960,312,[[0,0,326,312],[326,0,365,312],[691,0,269,312]],[]],
+ "wrist-comparisons/borstel-fig13.jpg":[1668,555,[[0,0,554,555],[554,0,564,555],[1118,0,550,555]],["A · PD","B · PD FS","C · 3D PD FS"]],
+ "wrist-comparisons/borstel-fig14.jpg":[1844,612,[[0,0,614,612],[614,0,618,612],[1232,0,612,612]],["A","B","C"]],
+ "wrist-comparisons/carpal-cartilage.jpg":[1541,851,[[0,0,890,851],[890,0,651,851]],[]],
+ "wrist-comparisons/carpal-erosions.webp":[880,386,[[0,0,310,386],[310,0,298,386],[608,0,272,386]],[]],
+ "wrist-comparisons/de-quervain-septum.jpg":[800,600,[[0,0,400,282],[400,0,400,282],[0,282,400,318]],[]],
+ "wrist-comparisons/degenerative-impaction.webp":[822,271,[[0,0,274,271],[274,0,275,271],[549,0,273,271]],[]],
+ "wrist-comparisons/dorsal-ganglion.webp":[1200,448,[[0,0,312,448],[312,0,576,224],[312,224,576,224],[888,0,312,448]]],
+ "wrist-comparisons/ecu-pose.jpg":[946,1364,[[0,0,946,682],[0,682,946,682]],[]],
+ "wrist-comparisons/ecu-split.webp":[609,305,[[0,0,306,305],[306,0,303,305]],[]],
+ "wrist-comparisons/effusion-synovitis.webp":[1002,1114,[[0,0,1002,618],[0,618,1002,496]],[]],
+ "wrist-comparisons/hamate.webp":[1400,380,[[0,0,472,380],[472,0,494,380],[966,0,434,380]],[]],
+ "wrist-comparisons/lt-disruption.jpeg":[1996,1144,[[0,0,1018,1144],[1018,0,978,1144]],[]],
+ "wrist-comparisons/lunate-ganglia.webp":[1250,802,[[0,0,312,401],[312,0,313,401],[625,0,313,401],[938,0,312,401],[0,401,312,401],[312,401,313,401]],[]],
+ "wrist-comparisons/median-compression.jpg":[2683,2095,[[0,0,1342,1104],[1342,0,1341,1104],[0,1104,1342,991],[1342,1104,1341,991]],[]],
+ "wrist-comparisons/radiocarpal-synovitis.webp":[950,680,[[0,0,480,680],[480,0,470,680]],[]],
+ "wrist-comparisons/reghunath-fig6.jpg":[933,621,[[0,0,311,310],[311,0,311,310],[622,0,311,310],[0,310,311,311],[311,310,311,311],[622,310,311,311]],[]],
+ "wrist-comparisons/scaphoid-viability.webp":[1200,446,[[0,0,384,446],[384,0,408,446],[792,0,408,446]],[]],
+ "wrist-comparisons/thenar-denervation.webp":[1034,363,[[0,0,517,363],[517,0,517,363]],[]],
+ "wrist-comparisons/ulnar-denervation.webp":[517,673,[[0,0,517,336],[0,336,517,337]],[]],
+ "wrist-comparisons/volar-ganglion.jpeg":[651,323,[[0,0,324,323],[324,0,327,323]],[]],
+ "wrist-comparisons/volar-tilt-radiographs.jpeg":[852,385,[[0,0,358,385],[358,0,494,385]],[]],
+ "wrist-comparisons/wrist-slac.webp":[1200,539,[[0,0,300,270],[300,0,300,270],[600,0,300,270],[900,0,300,270],[0,270,300,269],[300,270,300,269],[600,270,300,269],[900,270,300,269]],[]],
+ "wrist-comparisons/wrist-snac.webp":[1200,393,[[0,0,392,393],[392,0,406,393],[798,0,402,393]],[]],
  "abd79/27.png":[685,280,[[0,0,342,280],[342,0,343,280]],["КТ · COR · тромб в верхней брыжеечной артерии","КТ · AX · проследите просвет артерии по стрелке"]],
  "abd79/49.png":[685,612,[[0,0,331,276],[331,0,354,276],[0,276,331,336],[331,276,354,172],[331,448,354,164]],["УЗИ · утрата слоистости стенки, наконечники стрелок","ЦДК · усиленный кровоток в стенке и прилежащей клетчатке","COR T2 · утолщение терминального отдела подвздошной кишки","AX T2 FS · длинная стрелка — отёк стенки, короткая — изменения клетчатки","AX DWI b600 · высокий сигнал стенки, стрелками отмечены лимфоузлы"]],
  "abd79/57.png":[685,235,[[0,0,337,235],[337,0,348,235]],["КТ · оранжевая стрелка указывает на тромб в верхней брыжеечной вене","КТ · стенка восходящей кишки утолщена, виден асцит"]],
@@ -209,8 +262,10 @@ function slot(){
  s.style.cssText='position:relative;min-width:0;display:block;width:100%;overflow:hidden;margin:auto;background:#03070a;cursor:zoom-in';
  return s;
 }
-function enlarge(img,list,index,commit,memory){
- const dlg=document.createElement('dialog'),pan=document.createElement('div'),frame=slot();
+export function enlarge(img,list,index,commit,memory,native){
+ const dlg=native||document.createElement('dialog'),pan=document.createElement('div'),frame=slot();
+ const restore=native&&[...native.childNodes],oldStyle=dlg.style.cssText;
+ if(native){native.replaceChildren(native.querySelector('h2'));native.querySelector('h2').textContent=img.alt;}
  dlg.style.cssText='background:#0b1821;padding:6px;width:98vw;max-width:98vw;max-height:96vh;max-height:96dvh;box-sizing:border-box;border:0;color:white';
  const pic=new Image();pic.src=img.src;pic.alt=img.alt;frame.append(pic);pan.append(frame);
  const controls=document.createElement('div'),close=document.createElement('button');
@@ -218,24 +273,35 @@ function enlarge(img,list,index,commit,memory){
  const camera=frameZoom(controls,pan,close,memory);
  function show(j){const p=list[j];frame.style.aspectRatio=p.w+'/'+p.h;placePanel(pic,p);camera.show(j,frame,pic,{point:p.focus,ratio:p.w/p.h,keepScale:true})}
  dlg.append(controls,pan,panelPicker(list,index,j=>{show(j);commit(j)}));document.body.append(dlg);
- dlg.onclose=()=>{camera.dispose();dlg.remove()};dlg.showModal();camera.start();show(index);
+ dlg.onclose=()=>{camera.dispose();if(native){native.replaceChildren(...restore);native.style.cssText=oldStyle;native.onclose=null}else dlg.remove()};dlg.showModal();camera.start();show(index);
 }
 // Only plain clinical illustrations in the selected viewers. Atlas slices,
 // existing cropped galleries and images with anatomical overlays stay untouched.
 export function installPanels(root){
  if(!root||root.dataset.frames421)return;
+ const style=document.createElement('style');
+ style.textContent=`[data-plate426]{width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;padding:0!important}
+ .panel421{grid-column:1/-1}
+ @media(max-width:600px){
+ .frames269:has(.photo269),.frames269:has(.photo269)>.pair{grid-template-columns:1fr!important}
+ .zoom305 img:not([style*="absolute"]){max-height:62svh!important}
+ }`;
+ document.head.append(style);
  root.dataset.frames421='1';
  const seen=new WeakMap(),selected=new Map();
  function mount(img){
   if(!root.contains(img)||!img.getAttribute('src')||img.closest('dialog,.panelCrop,.a274-frame,.film419,.g283crop,.nav-thumb,.panel421,[data-box]'))return;
+  if(img.closest('.neuro-view-crop,.shoulder-focused,.liver-crop,.crop,.bWindow,[data-panel-frame]')&&!seen.has(img))return;
   const file=img.src.split('/').slice(-2).join('/'),previous=seen.get(img);
   if(previous?.file===file)return;
   previous?.undo();
   const list=panels(file);if(!list.length)return;
+  if(img.closest('.thumb,.nav-thumb,svg,.atlas-thumb,.knee-reference-image,.tfcc-gallery'))return;
   const old=img.style.cssText,frame=slot(),outer=img.closest('button,a');
   const route=outer?.matches('a')&&!/\.(?:jpe?g|png|webp)$/i.test(outer.getAttribute('href')||'');
   const zoom=img.nextElementSibling?.matches('button[onclick^="zoom"]')?img.nextElementSibling:img.closest('[data-fig]')?.querySelector('.enlarge');
   frame.dataset.panelFrame='';
+  if(outer)outer.dataset.plate426='';
   const saved=history.state?.panel421;
   const remembered=saved?.file===file&&Number.isInteger(saved.index)&&list[saved.index]?saved.index:0;
   let index=selected.get(file)??remembered;
@@ -253,6 +319,7 @@ export function installPanels(root){
    // Keep the last selected panel only within this navigation entry.
    try{history.replaceState({...history.state,panel421:{file,index:j}},'')}catch{}
   });
+  if(outer)outer.openPlate426=()=>enlarge(img,list,index,j=>bar.choosePanel(j),memory);
   img.before(frame);frame.append(img);
   (outer||img.closest('[data-fig] .frame')||frame).after(bar);
   if(route){
@@ -265,7 +332,7 @@ export function installPanels(root){
    frame.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')open(e)};
   }
   seen.set(img,{file,undo(){
-   (outer||frame).removeEventListener('click',open,true);zoom?.removeEventListener('click',open,true);bar.remove();frame.replaceWith(img);img.style.cssText=old;seen.delete(img);
+   (outer||frame).removeEventListener('click',open,true);zoom?.removeEventListener('click',open,true);if(outer){delete outer.openPlate426;delete outer.dataset.plate426}bar.remove();frame.replaceWith(img);img.style.cssText=old;seen.delete(img);
   }});
   show(index);
  }

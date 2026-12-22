@@ -1,3 +1,4 @@
+import {lessons426,matching426,selection426} from './lessons426.js';
 import {appendDifferential} from './differential22.js';
 // Teaching examples and empty forms are deliberately separate. No patient data.
 export const forms = [
@@ -1466,6 +1467,10 @@ export function showPair(host,f){
  title.style.display='block';
  title.style.cssText='color:#f3f8fa;font-size:17px';
  pair.append(title);
+ if(f.distinction){
+  const cue=element('p',f.distinction);
+  cue.prepend(element('b','Отличительный признак · '));pair.append(cue);
+ }
  appendDifferential(pair,f.comparisonId??f.id,f.title);
  for(const [label,key] of [['Описание','description'],['Заключение','conclusion']]){
   const block=element('div'),heading=element('b',label),text=element('p',f[key]);
@@ -1561,7 +1566,7 @@ export function pageExamples(page){
  const ordered=page==='rectal-cancer'||page==='cuff-supraspinatus'?[...list,...known]:[...known,...list];
  const extra=related221[page];
  if(extra&&!ordered.some(r=>r.id===extra))ordered.push(...[...forms,...examples].filter(r=>r.id===extra));
- return ordered;
+ return ordered.concat(lessons426(page));
 }
 export function arcoExample(hash,query){
  const photo=hash.startsWith('#case275-')?hash.slice(9):query.get('case275');
@@ -1839,6 +1844,8 @@ export function showPageExample(page,entry,photoId){
   page==='spine-guide'?({abscess:'v22-65',disc:'disc'})[q.get('post21')]:
   knee?.id;
  const active=!photoId&&liveExample221(page,q,location.hash,rows);
+ const topicMatch=!photoId&&selection426(page,q,location.hash);
+ if(topicMatch&&(!active||active.unavailable&&!/нормальная анатомия|выбранного метода/i.test(active.unavailable)))return viewerDialog221(entry,rows,topicMatch);
  if(active)return viewerDialog221(entry,rows,active);
  // Pelvic viewers persist their last case even when a tool is opened directly.
  if(!['#real','#real338','#cases'].includes(location.hash)&&(q.has('guide419')||q.has('acute21'))){
@@ -2023,6 +2030,7 @@ export const hipIllustration22={
 };
 export function hipReport22(host,key,pathology,title){
  if(!host)return;
+ const lesson=location.pathname.endsWith('/hip-soft.html')&&matching426('hip-soft',key==='mak31'?'psoas':key);
  const pair=hipIllustration22[key];
  const linked=host.querySelector('[data-illustration]');
  if(!linked||!pair)return;
@@ -2035,6 +2043,13 @@ export function hipReport22(host,key,pathology,title){
  d.dataset.section='description';c.dataset.section='conclusion';
  if(pathology)appendDifferential(linked,'hip22-'+key);
  linked.append(label,element('b',pathology?'Описание':'Режим просмотра'),d,element('b',pathology?'Заключение':'Ограничение'),c);
+ if(pathology&&lesson){
+  const example=element('details');
+  example.dataset.separateExample=lesson.id;
+  example.append(element('summary','Другой пример · '+lesson.title),element('small',lesson.notice));
+  const body=element('div');
+  showPair(body,lesson);example.append(body);linked.append(example);
+ }
  if(!pathology)linked.append(button('Показать случай и заключение',()=>{
   const selected=document.getElementById(host.id==='report'?'case':'pat');
   selected.click();

@@ -1,3 +1,8 @@
+import {matching426} from './lessons426.js';
+function topic426(page,entry){
+ const condition=document.getElementById('condition306')?.value;
+ return matching426(page,entry.id)||matching426(page,entry.condition)||matching426(page,condition);
+}
 import {linkedStudy} from './brain-linked-studies.js';
 // Case and panel text stay with the native viewer. Never infer a negative finding from missing images.
 const cues={
@@ -54,7 +59,7 @@ function reading(root,entry,conclusion,index){
  for(let el=heading?.nextElementSibling;el?.tagName==='P';el=el.nextElementSibling)lines.push(el.textContent);
  const page=location.pathname.split('/').pop().replace('.html','');
  const study=linkedStudy(page,entry,index);
- const lesson=!study&&!root.querySelector('.tumorCaseStudy[data-viewer221]')&&bloodLesson(page,entry);
+ const lesson=!study&&!lines.length&&(bloodLesson(page,entry)||topic426(page,entry));
  if(lesson)lines.splice(0,lines.length,lesson[conclusion?'conclusion':'description']);
  if(study)lines.splice(0,lines.length,study.report[conclusion?1:0]);
  dialog.append(action('Закрыть',()=>dialog.close()),node('h3',conclusion?'Заключение':'Описание'),node('strong',entry.title),
@@ -78,8 +83,8 @@ export function brainDesk(root,page,entry,index,shot,compare,cases,figure){
   const linked=linkedStudy(page,entry,index);
   const study=[...root.querySelectorAll('.tumorCaseStudy')].find(n=>n.viewerReport221?.id===entry.id);
   if(linked)return {id:entry.id,sample:{title:entry.title,description:linked.report[0],conclusion:linked.report[1],notice:'Учебный пример по всей серии.'}};
-  if(study)return study.viewerReport221;
-  const sample=bloodLesson(page,entry);
+  if(study&&(study.viewerReport221?.sample||study.viewerReport221?.normal))return study.viewerReport221;
+  const sample=bloodLesson(page,entry)||topic426(page,entry);
   if(sample)return {id:entry.id,sample};
   return {id:entry.id,missing:true,title:entry.title,caption:panel.note||entry.note};
  };

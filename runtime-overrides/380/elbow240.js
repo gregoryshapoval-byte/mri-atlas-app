@@ -602,6 +602,14 @@ for (const [id, label, keys] of groups) {
   for (const key of keys) patternGroups.set(key, id);
 }
 
+// Snapshot the whole catalogue without cycling through cases on load.
+caseSelect.catalog426=groups.flatMap(([id,label,keys])=>keys.map(key=>({
+ id,label,key,title:comparisons[key]?.button??cases.get(key).label
+})));
+caseSelect.pick426=key=>{
+ if(!patternGroups.has(key))return;
+ showGroup(patternGroups.get(key),cases.get(key));rememberCase();
+};
 function showGroup(id, pattern = cases.get(groupCases.get(id)[0])) {
   groupSelect.value = id;
   caseSelect.replaceChildren(...groupCases.get(id).map(key =>

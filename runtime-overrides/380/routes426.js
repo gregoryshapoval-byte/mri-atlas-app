@@ -1,0 +1,306 @@
+// Existing, local, offline routes. Do not copy case content into a second viewer.
+export const routes426={
+ "prostate-cancer":[
+  ["PZ · авторский пример PI-RADS 1","prostate-cancer.html?case338=PZ-1#real338"],
+  ["PZ · авторский пример PI-RADS 2","prostate-cancer.html?case338=PZ-2#real338"],
+  ["PZ · авторский пример PI-RADS 3","prostate-cancer.html?case338=PZ-3#real338"],
+  ["PZ · авторский пример PI-RADS 4","prostate-cancer.html?case338=PZ-4#real338"],
+  ["PZ · авторский пример PI-RADS 5","prostate-cancer.html?case338=PZ-5#real338"],
+  ["TZ · авторский пример PI-RADS 1","prostate-cancer.html?case338=TZ-1#real338"],
+  ["TZ · авторский пример PI-RADS 2","prostate-cancer.html?case338=TZ-2#real338"],
+  ["TZ · авторский пример PI-RADS 3","prostate-cancer.html?case338=TZ-3#real338"],
+  ["TZ · авторский пример PI-RADS 4","prostate-cancer.html?case338=TZ-4#real338"],
+  ["TZ · авторский пример PI-RADS 5","prostate-cancer.html?case338=TZ-5#real338"],
+  ["Нормальная центральная зона · имитатор опухоли","prostate-cancer.html?case338=normal-8#real338"],
+  ["Передняя фибромускулярная строма · нормальный низкий сигнал","prostate-cancer.html?case338=normal-9#real338"],
+  ["Стромальный узел ДГПЖ","prostate-cancer.html?case338=bph#real338"],
+  ["Рак переходной зоны простаты","prostate-cancer.html?case338=tz-cancer#real338"],
+  ["Диффузный простатит","prostate-cancer.html?case338=diffuse-prostatitis#real338"],
+  ["Рак периферической зоны простаты","prostate-cancer.html?case338=pz-cancer#real338"],
+  ["Фокальный простатит — имитатор рака","prostate-cancer.html?case338=focal-prostatitis#real338"],
+  ["Простата — контакт с капсулой, подозрение на EPE","prostate-cancer.html?case338=epe-contact#real338"],
+  ["Простата — экстрапростатическая инвазия","prostate-cancer.html?case338=epe-definite#real338"],
+  ["Инвазия семенных пузырьков","prostate-cancer.html?case338=svi#real338"],
+  ["Кровоизлияние в семенные пузырьки","prostate-cancer.html?case338=svi-hemorrhage#real338"],
+  ["PI-RADS 2 клиновидное изменение DCE","prostate-cancer.html?case338=esur-pz2#real338"],
+  ["PI-RADS 3 DWI 3 DCE−","prostate-cancer.html?case338=esur-pz3#real338"],
+  ["PI-RADS 4 DWI 4 DCE+","prostate-cancer.html?case338=esur-pz4#real338"],
+  ["PI-RADS 3 → 4 по DCE+","prostate-cancer.html?case338=dce-upgrade#real338"]
+ ],
+ "prostate-recurrence":[
+  ["После ЛТ · PI-RR 5","prostate-recurrence.html?case338=pirr-3#real338"],
+  ["После ЛТ · PI-RR 5 и 4, два очага","prostate-recurrence.html?case338=pirr-4#real338"],
+  ["После РПЭ · PI-RR 5","prostate-recurrence.html?case338=pirr-5#real338"],
+  ["После РПЭ · PI-RR 4","prostate-recurrence.html?case338=pirr-6#real338"],
+  ["PI-RR 1 после РПЭ · опубликованный МР-пример","prostate-recurrence.html?case338=rp-low-1#real338"],
+  ["PI-RR 2 после РПЭ · опубликованный МР-пример","prostate-recurrence.html?case338=rp-low-2#real338"],
+  ["PI-RR 3 после РПЭ · опубликованный МР-пример","prostate-recurrence.html?case338=rp-low-3#real338"],
+  ["Ожидаемый рубец и остатки семенных пузырьков · простата после лечения","prostate-recurrence.html?case338=rp-scar#real338"],
+  ["Локальный рецидив у анастомоза · простата после лечения","prostate-recurrence.html?case338=rp-anastomosis#real338"],
+  ["Постлучевые изменения без очагового усиления · простата после лечения","prostate-recurrence.html?case338=rt-change#real338"],
+  ["Рубцовое сужение после РПЭ · простата после лечения","prostate-recurrence.html?case338=anastomotic-stenosis#real338"],
+  ["Лимфоцеле после лимфодиссекции · простата после лечения","prostate-recurrence.html?case338=lymphocele#real338"],
+  ["Гематома ложа · простата после лечения","prostate-recurrence.html?case338=hematoma#real338"],
+  ["Уринома / несостоятельность анастомоза · простата после лечения","prostate-recurrence.html?case338=urinoma#real338"],
+  ["Инфицированная коллекция / абсцесс · простата после лечения","prostate-recurrence.html?case338=abscess#real338"]
+ ],
+ "orads-mri":[
+  ["Эндометриома: кровь сохраняет яркость на T1 FS","orads-mri.html?ovcase=endo"],
+  ["Перитонеальная инклюзионная киста","orads-mri.html?ovcase=inclusion"],
+  ["Жир рядом с муцинозным компонентом","orads-mri.html?ovcase=collision"],
+  ["Муцинозные цистаденомы: многокамерность","orads-mri.html?ovcase=mucinous"],
+  ["Фибромы: тёмная ткань на T2","orads-mri.html?ovcase=fibroma"],
+  ["Метастатическое поражение яичников","orads-mri.html?ovcase=metastasis"],
+  ["Норма · яичник на T2 в трёх плоскостях","orads-mri.html?ovcase=normal-atlas"],
+  ["Гидросальпинкс · три плоскости T2","orads-mri.html?ovcase=hydrosalpinx"],
+  ["Гематосальпинкс при эндометриозе","orads-mri.html?ovcase=hematosalpinx"],
+  ["Пиосальпинкс · воспалительный имитатор","orads-mri.html?ovcase=pyosalpinx"],
+  ["Зрелая тератома · опубликованный O-RADS MRI 2","orads-mri.html?ovcase=dermoid-confirmed"],
+  ["Дисгерминома и геморрагическая киста · MRI 4 и 3","orads-mri.html?ovcase=dysgerminoma"],
+  ["Серозная карцинома высокой степени · MRI 5","orads-mri.html?ovcase=serous-highgrade"],
+  ["DCE без нативной фазы · ошибка MRI 0","orads-mri.html?ovcase=dce-incomplete"],
+  ["Незрелая тератома · жир и большая тканевая часть","orads-mri.html?ovcase=immature-teratoma"],
+  ["Светлоклеточная карцинома · промежуточная TIC","orads-mri.html?ovcase=clearcell-dce"],
+  ["Серозная пограничная опухоль · ловушка DCE","orads-mri.html?ovcase=borderline-dce"],
+  ["Простая киста","orads-mri.html?cat252=2&oradsCase252=simple"],
+  ["Параовариальная киста","orads-mri.html?cat252=2&oradsCase252=para"],
+  ["Перекрут и острые состояния","orads-mri.html#ov-urgent"]
+ ],
+ "female-pelvis-clinical":[
+  ["Норма · влагалище, уретра, клитор","female-pelvis-clinical.html?vagcase=normal#cysts"],
+  ["Абсцесс бартолиновой железы","female-pelvis-clinical.html?vagcase=abscess-bartholin#cysts"],
+  ["Абсцесс капюшона клитора","female-pelvis-clinical.html?vagcase=abscess-clitoris#cysts"],
+  ["Гемангиома вульвы","female-pelvis-clinical.html?vagcase=hemangioma#cysts"],
+  ["Глубокая ангиомиксома","female-pelvis-clinical.html?vagcase=angiomyxoma#cysts"],
+  ["Ангиомиофибробластома","female-pelvis-clinical.html?vagcase=angiomyofibroblastoma#cysts"],
+  ["Плоскоклеточный рак вульвы","female-pelvis-clinical.html?vagcase=vulva-scc#cysts"],
+  ["Рак вульвы · нижняя треть уретры","female-pelvis-clinical.html?vagcase=vulva-urethra#cysts"],
+  ["Рак вульвы · проксимальное распространение","female-pelvis-clinical.html?vagcase=vulva-upper#cysts"],
+  ["Рак вульвы · пахово-бедренные узлы","female-pelvis-clinical.html?vagcase=vulva-nodes#cysts"],
+  ["Меланома вульвы и влагалища","female-pelvis-clinical.html?vagcase=melanoma#cysts"],
+  ["Вторичная опухоль влагалища · рак шейки","female-pelvis-clinical.html?vagcase=secondary#cysts"],
+  ["Первичный рак влагалища","female-pelvis-clinical.html?vagcase=vaginal-scc#cysts"],
+  ["Опухоль уретры","female-pelvis-clinical.html?vagcase=urethral-cancer#cysts"],
+  ["Вагинит и реактивный отёк","female-pelvis-clinical.html?vagcase=vaginitis#cysts"],
+  ["Эндометриоз заднего свода","female-pelvis-clinical.html?vagcase=vaginal-endo#cysts"],
+  ["Рак влагалища · паравагинальная инвазия","female-pelvis-clinical.html?vagcase=vaginal-paravaginal#cysts"],
+  ["Рак влагалища · соседние органы","female-pelvis-clinical.html?vagcase=vaginal-rectum#cysts"],
+  ["Норма","@normal"],
+  ["Киста Гартнера\nВерхняя треть влагалища","@gartner"],
+  ["Мюллерова киста\nСтенка влагалища · УЗИ","@mullerian"],
+  ["Киста бартолиновой железы\nСбоку от входа во влагалище","@bartholin"],
+  ["Киста включения\nПодкожная клетчатка вульвы","@inclusion"],
+  ["Киста железы Скина\nУ наружного отверстия уретры","@skene"],
+  ["Дивертикул уретры\nВдоль уретры, часто седловидно","@diverticulum"],
+  ["Наботова киста\nСтрома шейки матки","@nabothian"],
+  ["Гидро- и гематокольпос\nРасширен просвет влагалища","@obstruction"]
+ ],
+ "testis-benign":[
+  ["Эпидермоидная киста яичка","testis-benign.html?testisCase=epidermoid#case305-epidermoid"],
+  ["Сперматоцеле и анатомия мошонки","testis-benign.html?testisCase=spermatocele#case305-spermatocele"],
+  ["Фиброзная псевдоопухоль оболочек яичка · случай 1","testis-benign.html?testisCase=fibrous28#case305-fibrous28"],
+  ["Фиброзная псевдоопухоль оболочек яичка · случай 2","testis-benign.html?testisCase=fibrous53#case305-fibrous53"],
+  ["Аденоматоидная опухоль придатка","testis-benign.html?testisCase=adenomatoid#case305-adenomatoid"],
+  ["Лейомиома стенки мошонки","testis-benign.html?testisCase=leiomyoma#case305-leiomyoma"],
+  ["Простая киста яичка","testis-benign.html?topic10=simple-cyst#stage10Topics"],
+  ["Тубулярная эктазия сети яичка","testis-benign.html?topic10=rete#stage10Topics"],
+  ["Липома / жировая масса канатика","testis-benign.html?topic10=lipoma#stage10Topics"],
+  ["Опухоль из клеток Лейдига","testis-benign.html?topic10=leydig#stage10Topics"],
+  ["Опухоль из надпочечниковых остатков","testis-benign.html?topic10=tart#stage10Topics"],
+  ["Сегментарный инфаркт","testis-benign.html?topic10=infarct#stage10Topics"],
+  ["Гематома","testis-benign.html?topic10=hematoma#stage10Topics"],
+  ["Солидная интратестикулярная опухоль / семинома","testis-benign.html?topic10=seminoma#stage10Topics"],
+  ["Неоднородная герминогенная опухоль","testis-benign.html?topic10=nonseminoma#stage10Topics"],
+  ["Подозрительная паратестикулярная солидная масса","testis-benign.html?topic10=sarcoma#stage10Topics"],
+  ["Эпидидимит / орхит и абсцесс","testis-benign.html?topic10=orchitis#stage10Topics"],
+  ["Острая боль / перекрут","testis-benign.html?topic10=torsion#stage10Topics"]
+ ],
+ "knee":[
+  ["Ramp I · менискокапсулярный разрыв","knee.html?meniscus266=ramp-type1"],
+  ["Ramp II · верхний периферический разрыв","knee.html?meniscus266=ramp-type2"],
+  ["Ramp IIIA · нижний периферический разрыв","knee.html?meniscus266=ramp-type3a"],
+  ["Ramp IIIB · менискотибиальное повреждение","knee.html?meniscus266=ramp-type3b"],
+  ["Ramp IVA · разрыв периферической ткани мениска","knee.html?meniscus266=ramp-type4a"],
+  ["Ramp IVB · полный разрыв заднего соединения","knee.html?meniscus266=ramp-type4b"],
+  ["Ramp V · двойной периферический разрыв","knee.html?meniscus266=ramp-type5"],
+  ["Ramp · до шва и через 4 месяца","knee.html?meniscus266=ramp-repair-followup"],
+  ["ZIP · периферический разрыв латерального мениска","knee.html?meniscus266=zip-lateral"],
+  ["Перевёрнутый и смещённый задний рог","knee.html?meniscus266=flipped-posterior-horn"],
+  ["Задний корень · три плоскости","knee.html?meniscus266=posterior-root-three-planes"]
+ ],
+ "sacroiliitis":[
+  ["Сначала найдите суставную часть КПС","sacroiliitis.html?focus252=anatomy&tab252=features"],
+  ["Отёк костного мозга / остеит","sacroiliitis.html?focus252=bme&tab252=features"],
+  ["Капсула, энтезисы и суставная щель","sacroiliitis.html?focus252=soft&tab252=features"],
+  ["Эрозия · дефект кортикальной пластинки","sacroiliitis.html?focus252=erosion&tab252=features"],
+  ["Жировая метаплазия и backfill","sacroiliitis.html?focus252=fat&tab252=features"],
+  ["Субхондральный склероз · неспецифичен","sacroiliitis.html?focus252=sclerosis&tab252=features"],
+  ["Анкилоз · костномозговой мост через сустав","sacroiliitis.html?focus252=ankylosis&tab252=features"],
+  ["Механические изменения · важна топография","sacroiliitis.html?focus252=mechanical&tab252=mimics"],
+  ["Osteitis condensans ilii","sacroiliitis.html?focus252=oci&tab252=mimics"],
+  ["Беременность и послеродовый период","sacroiliitis.html?focus252=postpartum&tab252=mimics"],
+  ["Дегенеративные изменения КПС","sacroiliitis.html?focus252=degeneration&tab252=mimics"],
+  ["Инфекционный сакроилиит · не пропустить","sacroiliitis.html?focus252=infection&tab252=mimics"],
+  ["Недостаточностный перелом крестца","sacroiliitis.html?focus252=fracture&tab252=mimics"],
+  ["Варианты строения и технические ловушки","sacroiliitis.html?focus252=variant&tab252=mimics"],
+  ["Картина поддерживает воспалительный сакроилиит","sacroiliitis.html?focus252=typical&tab252=assessment"],
+  ["Небольшой BME · не форсировать диагноз","sacroiliitis.html?focus252=nonspecific&tab252=assessment"],
+  ["Структурные изменения без текущего BME","sacroiliitis.html?focus252=inactive&tab252=assessment"]
+ ],
+ "salivary-glands":[
+  ["Плеоморфная аденома","salivary-glands.html?neckFeature252=pleomorphic"],
+  ["Опухоль Уортина","salivary-glands.html?neckFeature252=warthin"],
+  ["Подозрительная опухоль","salivary-glands.html?neckFeature252=malignant"],
+  ["Периневральное распространение","salivary-glands.html?neckFeature252=perineural"],
+  ["Подчелюстная железа / проток","salivary-glands.html?neckFeature252=submandibular"],
+  ["Сиалоаденит / диффузное поражение","salivary-glands.html?neckFeature252=inflammation"],
+  ["Ранула / дно рта","salivary-glands.html?neckFeature252=ranula"],
+  ["Внутриоколоушный лимфоузел","salivary-glands.html?neckFeature252=node"]
+ ],
+ "neck-nodes":[
+  ["Реактивный паттерн","neck-nodes.html?neckFeature252=reactive"],
+  ["Подозрительный солидный узел","neck-nodes.html?neckFeature252=suspicious"],
+  ["Кистозный / некротический узел у взрослого","neck-nodes.html?neckFeature252=cystic"],
+  ["Лимфопролиферативный паттерн","neck-nodes.html?neckFeature252=lymphoma"],
+  ["Нагноение / абсцесс","neck-nodes.html?neckFeature252=suppurative"],
+  ["Подозрение на iENE","neck-nodes.html?neckFeature252=iene"],
+  ["Сосуды и имитаторы","neck-nodes.html?neckFeature252=vessel"],
+  ["После лечения","neck-nodes.html?neckFeature252=post"]
+ ],
+ "neck-spaces":[
+  ["Парафарингеальное пространство","neck-spaces.html?neckFeature252=pps"],
+  ["Околоушное пространство","neck-spaces.html?neckFeature252=parotid"],
+  ["Жевательное пространство","neck-spaces.html?neckFeature252=masticator"],
+  ["Каротидное пространство","neck-spaces.html?neckFeature252=carotid"],
+  ["Ретрофарингеальное / превертебральное","neck-spaces.html?neckFeature252=retropharyngeal"],
+  ["Висцеральное пространство","neck-spaces.html?neckFeature252=visceral"],
+  ["Дно рта","neck-spaces.html?neckFeature252=floor"],
+  ["Гиперваскулярный / транспространственный очаг","neck-spaces.html?neckFeature252=vascular"]
+ ],
+ "soft-tissue-tumors":[
+  ["Липома: преимущественно однородный жир","soft-tissue-tumors.html?focus255=lipoma"],
+  ["ALT / высокодифференцированная липосаркома","soft-tissue-tumors.html?focus255=alt"],
+  ["Миксоидное образование ↔ киста","soft-tissue-tumors.html?focus255=myxoid"],
+  ["Опухоль оболочек периферического нерва","soft-tissue-tumors.html?focus255=pnst"],
+  ["Подозрение на злокачественную опухоль оболочек нерва","soft-tissue-tumors.html?focus255=mpnst"],
+  ["Сосудистая мальформация / сосудистый очаг","soft-tissue-tumors.html?focus255=vascular"],
+  ["Десмоидный фиброматоз","soft-tissue-tumors.html?focus255=desmoid"],
+  ["Теносиновиальная гигантоклеточная опухоль · TGCT","soft-tissue-tumors.html?focus255=tgct"],
+  ["Синовиальная саркома: околосуставной солидный очаг","soft-tissue-tumors.html?focus255=synovial-sarcoma"],
+  ["Гематома ↔ кровоизлияние в опухоль","soft-tissue-tumors.html?focus255=hematoma"],
+  ["Хроническая расширяющаяся гематома","soft-tissue-tumors.html?focus255=chronic-hematoma"],
+  ["Неопределённое солидное образование","soft-tissue-tumors.html?focus255=indeterminate"]
+ ],
+ "presacral-masses":[
+  ["1. Где центр образования?","presacral-masses.html?focus261=origin"],
+  ["Переднее крестцовое менингоцеле","presacral-masses.html?focus261=meningocele"],
+  ["Tailgut-киста","presacral-masses.html?focus261=tailgut"],
+  ["Эпидермоидная киста","presacral-masses.html?focus261=epidermoid"],
+  ["Дермоид / тератома","presacral-masses.html?focus261=dermoid"],
+  ["Дупликационная киста кишки","presacral-masses.html?focus261=duplication"],
+  ["Абсцесс / воспалительное скопление","presacral-masses.html?focus261=abscess"],
+  ["Нейрогенное образование","presacral-masses.html?focus261=neural"],
+  ["Образование из крестца","presacral-masses.html?focus261=sacral"],
+  ["Источник в прямой кишке","presacral-masses.html?focus261=rectal"],
+  ["Усиливающийся узел в кисте","presacral-masses.html?focus261=solid-nodule"],
+  ["Карта для профильного обсуждения","presacral-masses.html?focus261=planning"]
+ ],
+ "middle-ear-cholesteatoma":[
+  ["Грануляционная ткань после операции на среднем ухе","middle-ear-cholesteatoma.html#granulation"],
+  ["Трансплантат или холестеатома","middle-ear-cholesteatoma.html#graft"]
+ ],
+ "temporal-bone":[
+  ["Лабиринт после удаления шванномы","temporal-bone.html#labyrinth-postop"],
+  ["Очаг в верхушке пирамиды","temporal-bone.html#petrous-apex"],
+  ["Интралабиринтная шваннома и лабиринтит","temporal-bone.html#labyrinth-lesion"],
+  ["Высокий нативный T1-сигнал в лабиринте","temporal-bone.html#labyrinth-high-t1"]
+ ],
+ "temporal-bone-infection":[
+  ["Коалесцентный мастоидит","temporal-bone-infection.html#coalescent-mastoiditis"],
+  ["Петрозит · воспаление верхушки пирамиды","temporal-bone-infection.html#petrous-apicitis"],
+  ["Жидкость в сосцевидных ячейках","temporal-bone-infection.html#mastoid-effusion"]
+ ],
+ "endolymphatic-sac-tumor":[
+  ["Водопровод преддверия и задняя поверхность пирамиды","endolymphatic-sac-tumor.html#vestibular-aqueduct"]
+ ],
+ "endometriosis":[
+  ["Дугласово пространство","endometriosis.html?focus252=douglas&tab252=features"]
+ ],
+ "stress-fractures":[
+  ["SIF-ON · колено","knee-sif.html?case325=sif-on"],
+  ["После лучевой терапии","female-post-treatment.html?postCase=multiple-fractures"]
+ ],
+ "tunnel-neuropathies":[
+  ["Запирательный нерв","hip-soft.html#obt"]
+ ],
+ "perianal-mri":[
+  ["Ановагинальный свищ","perianal-cases.html?variant=anovaginal&pelvisOrigin=female#vaginal"],
+  ["Ректовагинальный свищ","perianal-cases.html?variant=rectovaginal&pelvisOrigin=female#vaginal"],
+  ["Пузырно-влагалищный свищ","perianal-cases.html?pelvisOrigin=female&fistCase=vesico#vaginal"],
+  ["Мочеточниково-влагалищный свищ","perianal-cases.html?pelvisOrigin=female&fistCase=ureter#vaginal"]
+ ],
+ "patella-atlas":[
+  ["Нестабильность · измерения","patella-atlas.html#pfMeasures"],
+  ["Форма надколенника","patella-atlas.html#wiberg"],
+  ["Двудольный надколенник","patella-atlas.html#saupe"]
+ ],
+ "spleen":[
+  ["Зебра","spleen.html#case-zebra"],
+  ["Добавочная долька","spleen.html#case-accessory"],
+  ["Гемангиома","spleen.html#case-hemangioma"],
+  ["SANT","spleen.html#case-sant"],
+  ["Лимфома","spleen.html#case-lymphoma"],
+  ["Инфаркт","spleen.html#case-infarct"],
+  ["Абсцесс","spleen.html#case-abscess"],
+  ["Микроабсцессы","spleen.html#case-microabscess"],
+  ["Динамика","spleen.html#case-embolization"]
+ ],
+ "adrenals":[
+  ["Аденома · все серии","adrenals.html#case-adrenal-adenoma"],
+  ["Макрожир","adrenals.html#case-adrenal-myelo"],
+  ["Феохромоцитома","adrenals.html#case-adrenal-pheo"],
+  ["Адренокортикальный рак","adrenals.html#case-adrenal-carcinoma"],
+  ["Геморрагический метастаз","adrenals.html#case-adrenal-metastasis"]
+ ],
+ "retroperitoneum":[
+  ["Фасция на МРТ","retroperitoneum.html#case-anatomy-mr"],
+  ["Затёк в таз","retroperitoneum.html#case-pelvic-spread"],
+  ["Уринома","retroperitoneum.html#case-urinoma"],
+  ["Фиброз на МРТ","retroperitoneum.html#case-fibrosis-mr"],
+  ["Лимфома","retroperitoneum.html#case-lymphoma"],
+  ["Липосаркома","retroperitoneum.html#case-dedifferentiated"],
+  ["АМЛ","retroperitoneum.html#case-aml"]
+ ],
+ "pancreas":[
+  ["PDAC","pancreas.html#case-pdac-head"],
+  ["Очаговый АИП","pancreas.html#case-aip-focal"]
+ ],
+ "kidneys":[
+  ["Bosniak I · простая киста","kidneys.html#case-renal-cyst"],
+  ["Bosniak II · тонкая перегородка (КТ)","kidneys.html#case-renal-septum"],
+  ["Bosniak III · утолщённая стенка","kidneys.html#case-renal-wall"],
+  ["Bosniak IV · пристеночный узел","kidneys.html#case-renal-nodule"],
+  ["Слабое усиление на субтракции","kidneys.html#case-renal-subtraction"],
+  ["Светлоклеточный ПКР","kidneys.html#case-renal-clearcell"],
+  ["Папиллярный ПКР","kidneys.html#case-renal-papillary"]
+ ],
+ "biliary-mrcp":[
+  ["Аденомиоматоз и другие изменения желчного пузыря","biliary-mrcp.html?guide419=gb420#gb420"],
+  ["Воротная обструкция","!bc-hilar"],
+  ["Синдром Мириззи: паттерн","!bc-mirizzi"],
+  ["После операции / утечка","!bc-leak"],
+  ["Воздух · поток · MIP","!bc-pitfall"]
+ ],
+ "disc-nerve":[
+  ["Где рецессус","!zones"],
+  ["0 · Нет контакта","!root0"],
+  ["1 · Контакт","!root1"],
+  ["2 · Смещение","!root2"],
+  ["3 · Компрессия","!root3"],
+  ["Как смотреть","!foramen"],
+  ["Lee 0","!lee0"],
+  ["Lee 1","!lee1"],
+  ["Lee 2","!lee2"],
+  ["Lee 3","!lee3"]
+ ]
+};

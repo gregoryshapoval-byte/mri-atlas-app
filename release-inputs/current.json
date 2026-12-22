@@ -1,6 +1,6 @@
 {
-  "version": "4.25",
-  "versionCode": 325,
+  "version": "4.26",
+  "versionCode": 326,
   "package": "ru.grigory.shoulderatlas.restored",
   "base": {
     "version": "3.80",
@@ -3851,7 +3851,9 @@
     "atlas422/sc004.jpg",
     "atlas422/sc007.jpg",
     "atlas422/sc010.jpg",
-    "atlas422/sc013.jpg"
+    "atlas422/sc013.jpg",
+    "lessons426.js",
+    "routes426.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

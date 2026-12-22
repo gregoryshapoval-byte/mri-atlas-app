@@ -300,7 +300,7 @@ function mount(stage){
   frame.cue=im.closest('.a274-frame')?frameCue(stage):frame.marks.length?'Область поиска на срезе нормы. Ход нерва показан условно.':frameCue(stage);
   return frame;
  };
- const single=button('На весь экран',()=>{const f=take();if(f)compare([f])});
+ const single=button('На весь экран',()=>{if(stage.openPlate426)return stage.openPlate426();const f=take();if(f)compare([f])});
  line.append(single);
  if(!stage.closest('#viewers')){
   let plate;

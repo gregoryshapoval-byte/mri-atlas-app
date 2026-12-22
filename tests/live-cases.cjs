@@ -10,7 +10,10 @@ const pages={
  'elbow-clinical':'#elbow-case','wrist-clinical':'#wrist-case',
  'breast-mri':'#choices button[data-case]','female-pelvis-clinical':'button[data-cyst]',
  'orads-mri':'#ovCaseSelect',
- 'brain-infections':'#condition306',stroke:'#condition306',demyelination:'#condition306',
+ ...Object.fromEntries([
+  'brain-infections','stroke','small-vessel','vascular-malformations','demyelination','brain-trauma',
+  'epilepsy','atrophy','diffuse-gliomas','brain-metastases','sellar','cns-lymphoma','csf-disorders','meningioma'
+ ].map(name=>[name,'#condition306'])),
 }
 ;(async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROME,args:['--disable-webgl','--no-sandbox']})

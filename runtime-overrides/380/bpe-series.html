@@ -18,3 +18,4 @@ const grade=Number(new URLSearchParams(location.search).get('grade'));render(nam
 </script>
 <dialog id="zoom"><button>Закрыть ×</button><img alt=""></dialog><script>
 const z=document.querySelector('#zoom');z.onclick=()=>z.close();document.addEventListener('click',e=>{if(e.target.tagName!=='IMG'||z.contains(e.target))return;let im=z.querySelector('img');im.src=e.target.src;im.alt=e.target.alt;z.showModal();z.scrollLeft=(z.scrollWidth-z.clientWidth)/2;z.scrollTop=0})</script></body></html>
+<script type="module">import {installPanels} from './clinical-frames.js';installPanels(document.getElementById('show'))</script>
