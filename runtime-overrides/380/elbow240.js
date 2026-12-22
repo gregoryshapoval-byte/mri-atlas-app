@@ -1,3 +1,19 @@
+import {lesson425} from './case-pairs423.js';
+import {bindViewer221} from './report-forms18.js';
+const tendonConclusions={
+ 'biceps-tend':'Тендинопатия дистального сухожилия двуглавой мышцы плеча.',
+ 'biceps-partial':'Частичный отрыв дистального сухожилия двуглавой мышцы плеча.',
+ 'biceps-full':'Полный отрыв дистального сухожилия бицепса с ретракцией.',
+ 'biceps-bursa':'Двуглаволучевой бурсит.',
+ 'triceps-partial':'Частичный разрыв сухожилия трицепса.',
+ 'triceps-full':'Полный отрыв сухожилия трицепса с ретракцией.',
+ olecranon:'Бурсит подкожной сумки локтевого отростка.',
+ lateral:'Тендинопатия общего сухожилия разгибателей.',
+ 'lateral-partial':'Частичный разрыв общего сухожилия разгибателей.',
+ medial:'Тендинопатия общего сухожилия сгибателей.',
+ 'medial-partial':'Частичный разрыв общего сухожилия сгибателей.',
+ brachialis:'Повреждение плечевой мышцы без видимого разрыва волокон.'
+};
 import {elbowTarget,landmarkURL,nerveField5} from './elbow-atlas.js';
 import {diagnostic} from './diagnostic-pairs.js';
 import {deck} from './visual-links.js';
@@ -538,6 +554,14 @@ function choose(pattern) {
   }
   title.textContent = comparison?.title ?? pattern.label;
   caseSelect.value = pattern.figure;
+  const id425=pattern.figure;
+  const sample425=lesson425('elbow',id425,title.textContent);
+  const reviewText=tendonReview[id425]?.[3];
+  const chosen=sample425||(reviewText&&tendonConclusions[id425]?{
+   title:title.textContent,description:reviewText.replace(/ (МР-признаки частичного разрыва|Частичный разрыв сухожилия трицепса)\.$/,''),
+   conclusion:tendonConclusions[id425],notice:'Учебный пример по выбранному варианту. Размеры условные.'
+  }:null);
+  bindViewer221(article,id425,chosen);
   updateAnatomyLink(pattern, comparison);
   foldCase(article,figure,[description,notes,related],pattern.figure);
 }

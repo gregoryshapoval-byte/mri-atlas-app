@@ -1,4 +1,4 @@
-import {worked423} from './case-pairs423.js';
+import {worked423,lesson425} from './case-pairs423.js';
 import {bindViewer221,appendCasePair} from './report-forms18.js';
 import {cases as atlasCases,leadingFrame as leadFrame} from './female-pelvis-navigator-data.js';
 import {diagnostic,material} from './diagnostic-pairs.js';
@@ -82,6 +82,9 @@ export function femalePanel(kind,c,anchor,after=anchor,extra={}){
  const root=node('div'),bar=node('nav'),body=node('div'),below=node('div');
  const normalView=id===normal[key]||kind==='ec'&&['normal-premenopause','normal-postmenopause'].includes(c.id);
  const sample=worked423(kind,c.id,{title,description:report,conclusion:extra.conclusion||c.conclusion||end});
+ if(['floor','post','myoma','anomaly'].includes(kind)&&lesson425(kind,c.id,title)){
+  sample.notice=(c.panels?.length?'':'Нет отдельного клинического снимка. ')+'Учебный пример по теме. Данные условные, без привязки к конкретной пациентке.';
+ }
  if(kind==='cc'&&!c.panels?.length)sample.notice='Учебная формулировка к схеме. Данных конкретной пациентки нет.';
  if(extra.limitation)sample.notice='По этой подборке категория O-RADS MRI не присваивается. '+extra.limitation;
  bindViewer221(root,c.id,sample,normalView);

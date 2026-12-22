@@ -1671,6 +1671,10 @@ const examples221=new Map([
 // The binding lives on the rendered card. Removing the card also removes its
 // context. Do not recover a previous diagnosis from storage or from a filename.
 const caseKeys221={
+ 'wrist-arthritis-atlas':{},'wrist-bone-atlas':{},'wrist-druj':{},'wrist-instability':{},
+ 'wrist-interosseous':{},'wrist-mass-atlas':{},'wrist-nerve-atlas':{'median-measure':'median','guyon-normal':'v22-119'},'wrist-tendon-atlas':{},
+ 'female-post-treatment':{},'pelvic-prolapse':{},'female-pelvis-clinical':{},'elbow-clinical':{'biceps-partial':'v22-117',lateral:'epic'},
+
  'spinal-cord':{},'spinal-infection':{},'brain-tumor-cases':{},'rcvs306':{},pacns306:{},moyamoya306:{},
  'vascular-mimics306':{},'vascular-malformations':{},'demyelination':{'ms-pv':'ms'},'small-vessel':{},
  'glioma-followup':{pseudo:'v22-29'},'brain-metastases':{},'brain-metastases-followup':{},
@@ -1714,10 +1718,45 @@ export function bindViewer221(host,id,sample,normal=false){
  host.viewerReport221={id,sample,normal};
 }
 function liveExample221(page,q,hash,rows){
+ // A deep link into a reference or a calculator must keep its own comparison.
+ if(page==='wrist-clinical'&&hash==='#check')return;
+ const pattern=document.getElementById?.('condition306');
+ if(pattern&&document.getElementById('case306')?.disabled&&document.querySelector('.whiteMatterPatternMenu')){
+  const id=page+'/'+pattern.value;
+  const title=pattern.selectedOptions[0]?.textContent.split(' · без снимков')[0];
+  const lessons={
+   'brain-infections/autoimmune':['В медиальных отделах обеих височных долей повышен сигнал на Т2-ВИ и FLAIR, гиппокампы умеренно увеличены.','Лимбический паттерн поражения. Возможен аутоиммунный энцефалит, необходимо исключить инфекционную этиологию.'],
+   'epilepsy/pmg':['В перисильвиевой области кора образует многочисленные мелкие извилины с неровной границей серого и белого вещества.','МР-признаки перисильвиевой полимикрогирии.'],
+   'epilepsy/schiz':['От поверхности полушария до бокового желудочка прослеживается щель, выстланная серым веществом.','Признаки шизэнцефалии.'],
+   'brain-trauma/hygroma':['По конвекситальной поверхности полушария серповидное скопление жидкости с сигналом, близким к ликвору, без явных продуктов крови.','В условиях травмы вероятна субдуральная гигрома.'],
+   'brain-trauma/vascular':['На МР-ангиограммах протяжённое сужение шейного отдела внутренней сонной артерии. На Т1-ВИ с подавлением жира серповидная гиперинтенсивная интрамуральная зона.','Подозрение на травматическую диссекцию внутренней сонной артерии.'],
+   'small-vessel/css':['На SWI прослеживается тонкая извилистая полоска низкого сигнала вдоль поверхности извилин лобной доли.','Фокальный кортикальный поверхностный сидероз.'],
+   'atrophy/ad':['Двустороннее уменьшение объёма гиппокампов, расширение височных рогов и теменных борозд.','Преимущественно медиально-височная и теменная атрофия. Паттерн возможен при болезни Альцгеймера, но неспецифичен.'],
+   'atrophy/ftld':['Асимметричная атрофия лобных и передних отделов височных долей с расширением прилежащих борозд.','Лобно-височный паттерн атрофии. Требуется сопоставление с клиническим фенотипом.'],
+   'atrophy/vascular':['В глубоком белом веществе сливные гиперинтенсивные изменения на FLAIR, множественные лакуны. Снижен объём медиальных отделов височных долей.','Сочетание признаков болезни мелких сосудов и медиально-височной атрофии. Их вклад в когнитивное снижение по МРТ не определяется.']
+  };
+  const pair=lessons[id];
+  if(pair)return {id:'scheme425-'+id,title,description:pair[0],conclusion:pair[1],notice:'Учебный пример по теме. Отдельного клинического снимка в текущей подборке нет.'};
+  return {unavailable:'Нет выбранной серии. Откройте клинический пример или измените фильтр.'};
+ }
+ const briefs=Array.from(document.querySelectorAll?.('.brainBrief')||[]).filter(n=>n.currentStudy425&&n.getClientRects().length);
+ if(briefs.length===1){
+  const brain=briefs[0].currentStudy425();
+  if(q.has('guide419')||q.get('tab252')==='features')return;
+  const keys={
+   'brain-infections':{'abscess-gd':'abs'},
+   'csf-disorders':{vertex:'vent',edema1:'v221-hydro',angle:'v221-angle'},
+   'small-vessel':{dwmh2:'wm',pvh2:'wm'}
+  };
+  const id=keys[page]?.[brain?.id]||caseKey221(page,brain?.id);
+  if(brain?.sample)return {...brain.sample,id:id||'brain425-'+brain.id};
+  if(id&&rows.some(r=>r.id===id))return rows.find(r=>r.id===id);
+  if(brain?.missing)return {unavailable:[brain.title,brain.caption,'Доступны только подписи к кадрам. Отдельного заключения к этой серии нет.'].filter(Boolean).join(' · ')};
+ }
  if(!Object.hasOwn(caseKeys221,page))return;
  // A classification or calculator can coexist with a previously opened gallery.
  const inGallery=['#real','#real338','#cases'].includes(hash);
- if(page!=='optic-pathway'&&!inGallery&&(q.has('guide419')||q.has('acute21')||hash==='#assessment'))return;
+ if(!['optic-pathway','elbow-clinical','female-post-treatment','pelvic-prolapse','female-pelvis-clinical'].includes(page)&&!page.startsWith('wrist-')&&!inGallery&&(q.has('guide419')||q.has('acute21')||hash==='#assessment'))return;
  if(q.has('focus252')&&q.get('tab252')==='features')return;
  const param=caseParams221[page];
  if(page==='perianal-cases'&&hash==='#report'){
@@ -1751,7 +1790,7 @@ function liveExample221(page,q,hash,rows){
  if(active.viewerReport221.empty)return {unavailable:'Для выбранного метода нет доступного снимка.'};
  const row=rows.find(r=>r.id===caseKey221(page,id));
  if(!normal&&complete221(sample?.description)&&complete221(sample?.conclusion)){
-  const key=row?.id||(id.startsWith?.('image-')&&sample.id)||'viewer221-'+page+'-'+id;
+  const key=row?.id||caseKey221(page,id)||(id.startsWith?.('image-')&&sample.id)||'viewer221-'+page+'-'+id;
   return {...sample,refs:[...new Set([...(sample.refs||[]),...(row?.refs||[])])],id:key,comparisonId:row?.id||sample.comparisonId||
     (page==='shoulder-stage9'&&id.startsWith('sugaya-')?'retear':
      page==='shoulder-instability'&&id==='hill'?'labrum':key),
@@ -1776,6 +1815,19 @@ function viewerDialog221(entry,rows,active){
 }
 export function showPageExample(page,entry,photoId){
  const rows=pageExamples(page),q=new URLSearchParams(location.search);
+ if(page==='breast-mri'){
+  const badge=document.getElementById?.('categoryBadge');
+  if(badge?.categoryRows425?.length&&!document.getElementById('birads').hidden){
+   const list=badge.categoryRows425;
+   const index=q.get('birads')===badge.dataset.value?Number(q.get('scheme')):0;
+   return openForms(list,entry,list[index]?.id);
+  }
+  const picked=document.getElementById?.('caseTitle')?.viewerReport221;
+  if(picked?.sample&&['patterns','report'].some(id=>document.getElementById(id)?.hidden===false)){
+   const active={...picked.sample,id:'breast425-'+picked.id};
+   return viewerDialog221(entry,rows,active);
+  }
+ }
  const knee=page==='knee-navigator'?kneeForm(location.hash.slice(6)):null;
  const key=page==='wrist-clinical'?({central:'central',fovea:'fovea','sl-tear':'sl'})[location.hash.slice(1)]:
   page==='cuff'?({full:'cuff',articular:'partial',bursal:'rc'})[q.get('cuffCase')]:

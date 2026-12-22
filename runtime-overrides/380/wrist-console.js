@@ -1,4 +1,4 @@
-import {worked423} from './case-pairs423.js';
+import {worked423,lesson425} from './case-pairs423.js';
 import {appendCasePair,bindViewer221} from './report-forms18.js';
 import {diagnostic} from './diagnostic-pairs.js';
 import {review as foldCase, following} from './clinical-review.js';
@@ -116,7 +116,14 @@ const short=s=>String(s||'').split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z])/)[0];
 function present(t,resolve,image){
  const {pick,summary,bar,brief,panel,links}=ui;
  const [description,end]=(t.report||'').split(/\s*(?:Заключение|Вывод)\s*[:.]\s*/i);
- if(!t.tfcc)bindViewer221(bar,t.id,worked423('wrist',t.id,{title:t.title,description,conclusion:t.end||end}),anatomy||t.referenceOnly||t.id==='normal');
+ if(!t.tfcc){
+  const common={'wrist-slac':'slac','wrist-snac':'snac'};
+  const lesson=lesson425(page.slice(0,-5),t.id,t.title)||
+   (kind==='clinical'&&common[t.id]?lesson425('wrist-cartilage-atlas',common[t.id],t.title):lesson425('wrist',t.id,t.title));
+  if(lesson&&t.referenceOnly)lesson.notice='Снимки показывают нормальную анатомию. Ниже отдельный учебный пример по теме.';
+  const sample=lesson||worked423('wrist',t.id,{title:t.title,description,conclusion:t.end||end});
+  bindViewer221(bar,t.id,sample,anatomy||(!lesson&&(t.referenceOnly||t.id==='normal')));
+ }
  const list=pairs[kind].split('|').map(x=>x.split(' ')).find(x=>x.includes(t.id));
  const peer=list&&resolve(list[(list.indexOf(t.id)+1)%list.length]);
  const axis=t.axis||axes[kind]||(peer?'Сопоставьте с темой «'+peer.title+'».':'Проверьте анатомические ориентиры.');
@@ -182,17 +189,15 @@ function present(t,resolve,image){
     panel.append(el('p','Открыт анатомический ориентир. Заключение по патологии не формируется.'));
    }else if(t.tfcc&&bar.viewerReport221?.sample?.byPhoto){
     const sample=bar.viewerReport221.sample;
-    appendCasePair(panel,sample.title,sample.description,sample.conclusion,bar.viewerReport221.id);
+    appendCasePair(panel,sample.title,sample.description,sample.conclusion,bar.viewerReport221.id,sample.notice);
    }else{
    if(t.tfcc){
     const current=$('#wrist-case-photos article:not([hidden]) h3');
     panel.append(el('small',current?'На выбранном кадре · '+current.textContent:'Нет снимка для выбранного метода.'));
    }
    if(desc)panel.append(el('small',context));
-   if(t.referenceOnly)panel.append(el('small','В подборке только норма. Пример относится к теме, а не к этому снимку.'));
-   const [description,end]=(t.report||'').split(/\s*(?:Заключение|Вывод)\s*[:.]\s*/i);
-   const worked=worked423('wrist',t.id,{description,conclusion:t.end||end});
-   if(!appendCasePair(panel,t.title,worked.description,worked.conclusion,t.id))panel.append(el('b',t.title),el('p',t.sign));
+   const worked=bar.viewerReport221?.sample||{};
+   if(!appendCasePair(panel,t.title,worked.description,worked.conclusion,t.id,worked.notice,worked.refs))panel.append(el('b',t.title),el('p',t.sign));
    if(!desc&&t.limit)panel.append(el('p',t.limit));
    }
   }

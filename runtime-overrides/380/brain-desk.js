@@ -27,6 +27,25 @@ const sets=[
 ];
 const node=(tag,text='')=>{const el=document.createElement(tag);el.textContent=text;return el};
 const action=(text,fn)=>{const b=node('button',text);b.type='button';b.onclick=fn;return b};
+// Stage descriptions are independent teaching examples, never a serial study.
+function bloodLesson(page,entry){
+ if(page!=='stroke')return;
+ const stages={
+  'blood-super':['Внутримозговой очаг изоинтенсивен на Т1-ВИ и гиперинтенсивен на Т2-ВИ, по периферии эффект магнитной восприимчивости.','Сигнальные характеристики могут соответствовать сверхострой гематоме.'],
+  'blood-acute':['В веществе мозга гематома с преимущественно изоинтенсивным сигналом на Т1-ВИ и низким сигналом на Т2-ВИ, с выраженным эффектом магнитной восприимчивости.','МР-картина острой внутримозговой гематомы.'],
+  'blood-early':['Содержимое гематомы гиперинтенсивно на Т1-ВИ и преимущественно гипоинтенсивно на Т2-ВИ.','Сигнальные характеристики гематомы соответствуют ранней подострой стадии.'],
+  'blood-late':['Содержимое гематомы гиперинтенсивно на Т1- и Т2-ВИ. По периферии низкосигнальный ободок.','Картина поздней подострой стадии внутримозговой гематомы.'],
+  'blood-chronic':['В веществе мозга полость с жидкостным сигналом и стойким гипоинтенсивным ободком на Т2*-ВИ.','Хронические постгеморрагические изменения с отложением гемосидерина.'],
+  'transformation':['В зоне ишемических изменений в сосудистом бассейне видны петехиальные включения с эффектом магнитной восприимчивости.','Геморрагическая трансформация ишемического инфаркта.']
+ };
+ const causes={
+  avm:['В зоне кровоизлияния клубок извитых сосудов с выпадением сигнала от быстрого кровотока.','Возможна артериовенозная мальформация. Для уточнения ангиоархитектоники требуется сосудистое исследование.'],
+  cav:['Очаг с неоднородным ядром из продуктов крови разной давности и гипоинтенсивным гемосидериновым ободком.','МР-картина характерна для кавернозной мальформации.'],
+  met:['Внутримозговой узел с геморрагическим компонентом и перифокальным вазогенным отёком.','При известном опухолевом процессе подозрение на геморрагический метастаз.']
+ };
+ const pair=entry.condition==='blood-other'?causes[entry.id.split('-')[0]]:stages[entry.condition];
+ if(pair)return {title:entry.title,description:pair[0],conclusion:pair[1],notice:'Учебный пример по теме. Срок кровоизлияния ориентировочный. Это не описание отдельного кадра.'};
+}
 function reading(root,entry,conclusion,index){
  const dialog=node('dialog');dialog.className='brainReading';
  const titles=[...root.querySelectorAll('.tumorCaseStudy > details > h4')];
@@ -35,9 +54,11 @@ function reading(root,entry,conclusion,index){
  for(let el=heading?.nextElementSibling;el?.tagName==='P';el=el.nextElementSibling)lines.push(el.textContent);
  const page=location.pathname.split('/').pop().replace('.html','');
  const study=linkedStudy(page,entry,index);
+ const lesson=!study&&!root.querySelector('.tumorCaseStudy[data-viewer221]')&&bloodLesson(page,entry);
+ if(lesson)lines.splice(0,lines.length,lesson[conclusion?'conclusion':'description']);
  if(study)lines.splice(0,lines.length,study.report[conclusion?1:0]);
  dialog.append(action('Закрыть',()=>dialog.close()),node('h3',conclusion?'Заключение':'Описание'),node('strong',entry.title),
- node('h4',study?'Учебный пример по всей серии':heading?.textContent.includes('подписей')?'Из подписей к снимкам':lines.length?'Учебный пример':conclusion?'Ограничения заключения':'Из подписей к снимкам'),node('p',lines.join(' ')||(conclusion?['Отдельного заключения к этим кадрам нет.',entry.trap||entry.note].filter(Boolean).join(' '):entry.note||'Недостаточно данных.')));
+ node('h4',lesson?lesson.notice:study?'Учебный пример по всей серии':heading?.textContent.includes('подписей')?'Из подписей к снимкам':lines.length?'Учебный пример':conclusion?'Ограничения заключения':'Из подписей к снимкам'),node('p',lines.join(' ')||(conclusion?['Отдельного заключения к этим кадрам нет.',entry.trap||entry.note].filter(Boolean).join(' '):entry.note||'Недостаточно данных.')));
  if(study){
   const link=node('a','Открыть серию на этом кадре');link.href=study.url;link.style.color='#95e7db';
   dialog.append(link)
@@ -52,6 +73,16 @@ export function brainDesk(root,page,entry,index,shot,compare,cases,figure){
   const css=node('style',styles);document.head.append(css);
  }
  const panel=entry.panels[index],box=node('section');box.className='brainBrief';
+ // Re-evaluate the exact native case on every frame change and dialog opening.
+ box.currentStudy425=()=>{
+  const linked=linkedStudy(page,entry,index);
+  const study=[...root.querySelectorAll('.tumorCaseStudy')].find(n=>n.viewerReport221?.id===entry.id);
+  if(linked)return {id:entry.id,sample:{title:entry.title,description:linked.report[0],conclusion:linked.report[1],notice:'Учебный пример по всей серии.'}};
+  if(study)return study.viewerReport221;
+  const sample=bloodLesson(page,entry);
+  if(sample)return {id:entry.id,sample};
+  return {id:entry.id,missing:true,title:entry.title,caption:panel.note||entry.note};
+ };
  const [,diff]=sets.find(([keys])=>!keys||keys.split('|').includes(page));
  const cue=entry.difference?[null,entry.difference,entry.trap]:cues[entry.id]||[];
  const specific=entry.id==='chiari-1'&&index===1?'Сопоставьте нижние полюса обеих миндалин на корональном срезе.':entry.id==='pseudo'&&index===0?'Дооперационная МРТ. Уточните дату завершения лучевой терапии.':cue[0];
