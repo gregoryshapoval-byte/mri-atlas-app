@@ -82,7 +82,8 @@ export function femalePanel(kind,c,anchor,after=anchor,extra={}){
  const root=node('div'),bar=node('nav'),body=node('div'),below=node('div');
  const normalView=id===normal[key]||kind==='ec'&&['normal-premenopause','normal-postmenopause'].includes(c.id);
  const sample=worked423(kind,c.id,{title,description:report,conclusion:extra.conclusion||c.conclusion||end});
- if(kind==='cc'&&!c.panels?.length)sample.notice='Учебная формулировка к схеме.';
+ if(kind==='cc'&&!c.panels?.length)sample.notice='Учебная формулировка к схеме. Данных конкретной пациентки нет.';
+ if(extra.limitation)sample.notice='По этой подборке категория O-RADS MRI не присваивается. '+extra.limitation;
  bindViewer221(root,c.id,sample,normalView);
  root.dataset.context423=kind;
  root.dataset.fc=id;root.className='fcStrip';below.className='fcBelow';
@@ -93,10 +94,11 @@ export function femalePanel(kind,c,anchor,after=anchor,extra={}){
   current=i;body.replaceChildren();root.classList.toggle('fcBrief',!i);
   [...bar.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
   if(!i){
+   if(extra.limitation)body.append(node('small','Неполная подборка · без категории O-RADS MRI'));
    const method=c.panels?.[0]?.modality;
    if(method&&method!=='МРТ')body.append(node('small','Первый кадр · '+method));
    if(!c.panels?.length&&kind!=='endo')body.append(node('small','Нет отдельного клинического снимка'));
-   for(const [name,value] of [['Признак',sign],['Отличие',c.check||c.comparison||diff],['Ловушка',caution]]){
+   for(const [name,value] of [['Признак',sign],['Отличие',c.check||c.comparison||diff],['Ловушка',extra.limitation||caution]]){
     const p=node('p',brief(value));p.prepend(node('b',name+' · '));body.append(p)
    }
   }else{
@@ -132,6 +134,7 @@ export function femalePanel(kind,c,anchor,after=anchor,extra={}){
     else if(!appendCasePair(body,title,sample.description,sample.conclusion,c.id,sample.notice,sample.refs)){
      body.append(node('strong',title),node('p',sign));
     }
+    if(extra.limitation||kind==='cc'&&!c.panels?.length)return;
     const more=node('details');
     more.append(node('summary','Дополнительно · шаблон для заполнения'));
     const area=node('textarea'),status=node('small');area.value=i===2?fields:'МР-признаки […]. Локализация […]. Степень уверенности и ограничения […].';

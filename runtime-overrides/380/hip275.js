@@ -87,6 +87,8 @@ dialog.addEventListener('keydown',e=>{
 for(const c of config.photos){const card=el('article',null,'a274-case');card.id='case275-'+c.id;card.append(el('h3',c.title),el('p',c.sequence,'a274-sequence'));if(c.criterion&&!c.stage)card.append(el('p','Критерий стадии: '+c.criterion,'a274-trap'));const source=sources275[c.source];for(const p of(c.panels.length?c.panels:[null])){const f=el('figure'),button=el('button',null,'a274-image');button.type='button';button.setAttribute('aria-label','Увеличить: '+c.title+(p?' · '+p.label:''));button.append(frame(c,p));button.onclick=()=>{if(!dialog.open)opener=button;display(button);dh.textContent=c.title+(p?' · '+p.label:'');desc.textContent=(p?p.sequence:c.sequence)+' · '+c.sign;openZoom(()=>frame(c,p));};f.append(button,el('figcaption',(p?p.label+' · '+p.sequence+' · ':'')+(source.short+' · рис. '+c.figure+' · '+source.license)));if(p?.sign)f.append(el('p',p.sign,'h275-panel-note'));card.append(f);
 if(c.stage&&c.criterion&&p===c.panels[0])card.append(el('p','Критерий стадии: '+c.criterion,'a274-trap'));
 }card.append(el('p',c.sign));
+if(c.id==='chen4')card.append(el('p','Панель D демонстрирует границу очага. Двойную линию проверяют на T2. На этом фрагменте она видна недостаточно отчётливо.','a274-trap'));
+if(c.id==='arco3b')card.append(el('p','Рентгенограмма другого пациента. Подстадия приведена по публикации. Для собственного случая нужна измеренная глубина депрессии.','a274-trap'));
 const linked=hipIllustration22[c.id];
 if(linked){
  const pair=el('details'),body=el('div');

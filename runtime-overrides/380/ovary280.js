@@ -54,10 +54,10 @@ const variantExamples = {
 const observedReports = {
   endo: 'МР-сигнал содержимого поддерживает эндометриому. Усиление внутренних включений по опубликованным кадрам оценить нельзя.',
   inclusion: 'Локулированная жидкость повторяет контуры перитонеального пространства. Картина соответствует перитонеальной инклюзионной кисте при подтверждении её анатомических отношений.',
-  collision: 'В композиции видны соседние жировой и крупный кистозный компоненты. Их усиление по этим кадрам оценить нельзя.',
-  mucinous: 'Двусторонние многокамерные кистозные образования с тонкими перегородками. Характер усиления внутренних компонентов требует сопоставления с нативной серией.',
-  fibroma: 'Двусторонние солидные образования с низким сигналом на Т2. Фиброзный состав вероятен. Диффузионно-взвешенные изображения в композиции отсутствуют.',
-  metastasis: 'Кистозно-солидное образование придатков на Т2. Характер усиления солидной ткани по приведённому кадру не оценивается.',
+  collision: 'Двухкамерное образование яичника. В меньшем компоненте высокий сигнал на T1 подавляется на T1 FS, что соответствует жиру. Крупный компонент кистозный. Оценить усиление ткани по этим сериям нельзя.',
+  mucinous: 'Оба яичника содержат многокамерные кистозные образования с тонкими перегородками. По данным авторов усиления содержимого нет. Для самостоятельного сопоставления не хватает нативной T1.',
+  fibroma: 'В правом яичнике кистозно-солидное образование, в левом — солидное. Солидная ткань с обеих сторон имеет низкий сигнал на T2, после контрастирования усиливается однородно, сопоставимо с миометрием.',
+  metastasis: 'На корональном T2 в правом яичнике определяется кистозно-солидное образование. Усиление солидного компонента по этой серии оценить нельзя.',
 };
 
 function action(label, callback) {
@@ -100,6 +100,14 @@ function zoom(src,title,caption,p=null) {
 $('#ovClose').onclick = () => dialog.close();
 dialog.addEventListener('click', event => {if (event.target===dialog) dialog.close();});
 
+// A020–A024. Comparison cases are different patients, never missing frames.
+const limits={
+ inclusion:['Яичник внутри скопления и соответствие жидкости контурам брюшины проверяют на соседних срезах. При доказанном внепридатковом происхождении шкала не применяется.','normal-atlas','Норма · найти яичник на T2'],
+ collision:['Сопоставьте A и B для подтверждения жира. Нужны нативная и постконтрастная T1 FS для оценки тканевого компонента.','dermoid-confirmed','Сравнить с тератомой'],
+ mucinous:['Панель D получена после введения контраста. Без нативной T1 и вычитания слабое усиление независимо не проверить.','borderline-dce','Сравнить с пограничной опухолью'],
+ fibroma:['Справа есть кистозная часть. Для оценки фиброзного паттерна всей солидной ткани нужна также DWI с высоким b. В подборке её нет.','dce-incomplete','Пример неполного исследования'],
+ metastasis:['На панели D доступна только T2. Для оценки солидной ткани нужны DWI, ИКД и серии до и после контрастирования. Известный первичный очаг сам по себе не доказывает метастаз.','serous-highgrade','Сравнить с первичной опухолью']
+};
 const gallerySelect = $('#ovCaseSelect');
 const filter = $('#ovFilter');
 let selectedCase = cases.has(params.get('ovcase')) ? params.get('ovcase') : ovarianCases[0].id;
@@ -135,6 +143,13 @@ function renderGallery() {
   group.append(h('summary','Снимки · '+entry.panels.length+' кадров'));
   const worked = h('section',null,'ovWorked');
   worked.append(h('h4','Описание по кадрам'),h('p',entry.report||observedReports[entry.id]),h('h4','Что проверить'),h('p',entry.trap));
+  const limit=limits[entry.id];
+  if(limit){
+    const [reason,other,label]=limit;
+    const comparison=h('a',label+' · другое наблюдение');
+    comparison.href='orads-mri.html?ovcase='+other+'&frame=0#real';
+    worked.append(h('h4','Границы оценки'),h('p',reason),comparison);
+  }
   const links = h('div',null,'ovActions');
   links.append(action('Описание',()=>{group.open=true; moveTo(worked);}));
   const relatedCriterion = entry.id!=='pyosalpinx' && criterionToGallery[criterion.value]===entry.id
@@ -182,7 +197,10 @@ function renderGallery() {
   if(source.url){const a=h('a','Публикация');a.href=source.url;attribution.append(' · ',a);}
   if(source.license){const a=h('a','CC BY 4.0');a.href=source.license;attribution.append(' · ',a);}
   group.append(attribution);
-  gallery.append(card);femalePanel('ov',entry,viewport,pager,{report:entry.report||observedReports[entry.id]});
+  gallery.append(card);femalePanel('ov',entry,viewport,pager,{
+    report:entry.report||observedReports[entry.id],
+    limitation:limit?.[0]
+  });
 }
 gallerySelect.onchange = () => {
   selectedCase = gallerySelect.value;selectedFrame=0;

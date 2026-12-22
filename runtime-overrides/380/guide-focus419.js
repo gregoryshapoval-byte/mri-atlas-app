@@ -38,7 +38,10 @@ if(requested && (await import('./guide-data419.js')).guideRows.some(([,url])=>
   if(node.matches('[role=tab],button[id^=tab-],button[id^=neck-tab-],button[id^=tab]')&&node.getAttribute('aria-selected')!=='true')node.click();
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(stopped||!node.isConnected)return;
-    node.style.scrollMarginTop='72px';node.scrollIntoView({block:'start',behavior:'instant'});
+    const q=new URLSearchParams(location.search);
+    const collapse=requested==='stages275'&&q.get('finding22')==='collapse'&&!q.has('case275');
+    const target=collapse?document.getElementById('case275-arco3b')||node:node;
+    target.style.scrollMarginTop='72px';target.scrollIntoView({block:'start',behavior:'instant'});
   }));
  }
  // Some viewers replace the URL and collapse their reference block during initial render.

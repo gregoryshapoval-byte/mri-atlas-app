@@ -72,3 +72,19 @@
   .rectal-console .rectal-tools > summary { min-height: 32px; }
   .rectal-console #realCase { margin-top: 6px; padding-block: 8px; }
 }
+
+/* A tab label must fit its own column, including inside the compact layout. */
+body.rectal-console nav.rectal-tabs button[data-tab] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  height: auto;
+  min-height: 44px;
+  min-width: 0;
+  padding-inline: 5px;
+}
+@media (max-width: 410px) {
+  body.rectal-console nav.rectal-tabs:has([data-tab]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

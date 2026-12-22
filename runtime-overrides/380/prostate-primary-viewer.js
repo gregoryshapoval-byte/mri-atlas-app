@@ -12,7 +12,9 @@ const params=new URLSearchParams(location.search);
 const storageKey='atlas-primary-prostate-stage4';
 let saved={};
 try{saved=JSON.parse(sessionStorage.getItem(storageKey)||'{}')||{}}catch{}
-let selected=items.find(c=>c.id===params.get('case338'))||items.find(c=>c.id===saved.caseId)||items[0];
+const zone=params.get('scoreZone')||(params.get('finding22')==='tz'?'TZ':null);
+const zoneExample=location.hash==='#assessment'&&zone==='TZ'?items.find(c=>c.id==='TZ-4'):null;
+let selected=items.find(c=>c.id===params.get('case338'))||zoneExample||items.find(c=>c.id===saved.caseId)||items[0];
 let index=selected.id===saved.caseId&&Number.isInteger(saved.frame)?Math.max(0,Math.min(selected.panels.length-1,saved.frame)):0;
 if(params.has("frame")&&/^\d+$/.test(params.get("frame")))index=Math.min(selected.panels.length-1,+params.get("frame"));
 function remember(){keepProstate(selected.id,index);try{sessionStorage.setItem(storageKey,JSON.stringify({caseId:selected.id,frame:index}))}catch{}}
@@ -116,6 +118,11 @@ function render(){
  renderFrame();
 }
 render();
+if(zoneExample&&!params.has('case338')){
+ const example=anchor('МР-пример TZ · T2, DWI и ИКД','prostate-cancer.html?case338=TZ-4&frame=0#real338');
+ example.style.cssText='display:block;padding:10px 0;white-space:normal';
+ document.querySelector('#assessment summary').after(example);
+}
 const calc=document.getElementById('calcExample');
 const back=button('↑ Вернуться к калькулятору',()=>{document.getElementById('tab-lesions').click();document.getElementById('assessment').open=true;document.getElementById('calcResult').scrollIntoView({block:'center'})});
 back.hidden=true;section.insertBefore(back,heading);

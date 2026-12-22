@@ -86,7 +86,8 @@ for(const [title,body]of data.reports){const card=document.createElement('articl
 {const tool=new URLSearchParams(location.search).get('tool');const target=tool==='quality'?['scanning','primaryQuality']:tool==='volume'?['report','primaryVolume']:null;if(target){activate(el('tab-'+target[0]));el(target[1]).open=true;requestAnimationFrame(()=>el(target[1]).scrollIntoView({block:'start'}));}}
 
 if(location.hash==='#assessment'){
- const selectedZone=new URLSearchParams(location.search).get('scoreZone');
+ const params=new URLSearchParams(location.search);
+ const selectedZone=params.get('scoreZone')||(params.get('finding22')==='tz'?'TZ':null);
  activate(el('tab-lesions'));
  if(selectedZone==='PZ'||selectedZone==='TZ'){
   el('calcZone').value=selectedZone;

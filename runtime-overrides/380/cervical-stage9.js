@@ -64,6 +64,29 @@ const worked={
  'cc-edema':['Смежно с опухолью шейки стенка мочевого пузыря отёчна, с буллёзными изменениями. Убедительного выступания опухолевого компонента сквозь слизистую на представленном кадре нет.','Буллёзный отёк не доказывает IVA; при сомнении требуется клиническая/эндоскопическая корреляция.'],
  'cc-vagina':['Нарушен низкосигнальный контур передней стенки влагалища, определяются участки опухолевой инфильтрации. Степень вовлечения по длине и параметрий уточнить по полному исследованию.','МР-признаки вовлечения влагалищной стенки. Полная FIGO и размерная подстадия по данным панелям не определяются.']
 };
+// These seven diagrams do not have a local patient series. The publication
+// and its figure number are kept distinct from the example wording.
+const comparisons23={
+ legh:[10,'Мелкие кисты в центре, более крупные по периферии. Сопоставьте с инфильтративным солидным компонентом при GAS.','cervical-cancer.html?ccdiff=gas#cc9-diff','Сравнить с GAS'],
+ cervicitis:[13,'На T2 оцените строму и ретенционные кисты. Изменения неспецифичны. Уточните дату биопсии.'],
+ polyp:[12,'Проследите ножку и место прикрепления к эндоцервиксу. Уточните, не исходит ли образование из полости матки.'],
+ myoma:[14,'На T2 определите эпицентр узла в строме шейки и его отношение к каналу.'],
+ endo:[18,'Сопоставьте T1 и T1 FS. В опубликованном примере геморрагическая киста исходит из левой стенки шейки.'],
+ iia:[22,'Отличайте деформацию свода от замещения стенки влагалища опухолью. Для IIA необходимо исключить инвазию параметрия.','cervical-cancer.html?ucase281=cc-vagina#real281','Вовлечение стенки влагалища'],
+ rectum:[27,'Оцените слои передней стенки прямой кишки. Контакт и утрата жировой прослойки не доказывают инвазию слизистой. Для IVA по этому признаку нужно морфологическое подтверждение.']
+};
+function diagramGuide(c){
+ if(!Object.hasOwn(comparisons23,c.id))return el("p","Учебная схема · без локальной МР-серии","ec-note");
+ const [fig,clue,other,label]=comparisons23[c.id];
+ const mimics=['legh','polyp'].includes(c.id);
+ const url=mimics?'https://pmc.ncbi.nlm.nih.gov/articles/PMC6389813/':'https://pmc.ncbi.nlm.nih.gov/articles/PMC8448214/';
+ const box=el('div',null,'ec-note');
+ box.dataset.comparison23=c.id;
+ box.append(el('strong','Учебная схема · без локальной МР-серии'),el('p',clue),
+  link('МРТ в публикации · рис. '+fig+' ↗',url));
+ if(other)box.append(el('br'),link(label+' · другой пример',other));
+ return box;
+}
 function mount(){
  const $=id=>document.getElementById(id),q=new URLSearchParams(location.search),cases=uterineCases.filter(c=>c.organ==='cervical'),select=$('cc9-select'),query=$('u281query'),filter=$('u281stage'),root=$('u281cases'),diff=$('cc9-diff-select'),diffRoot=$('cc9-diff-card'),dialog=$('u281zoom');
  document.querySelector('header>span').textContent='MRIAtlas · '+APP_VERSION;
@@ -93,8 +116,8 @@ function mount(){
  update(q.get('ucase281'),q.get('frame')||0);
  for(const c of differential)diff.append(opt(c.id,c.title));
  diff.value=differential.some(c=>c.id===q.get('ccdiff'))?q.get('ccdiff'):'normal';
- function renderDiff(start=0){const c=differential.find(c=>c.id===diff.value),refs=el('div',null,'ec8-controls');diffRoot.replaceChildren(el('h3',c.title));if(c.panels.length){diffRoot.append(frameViewer(c.panels,{start,zoom,original:c.original,onFrame:i=>refs.replaceChildren(...normalLinks(c.id,i,'diff'))}));if(c.id==='nabothian')diffRoot.append(el('p','Shroff и Bhargava 2021 · рис. 1 · CC BY-NC-ND 4.0 · без изменения композиции. A — КТ, B–E — МРТ.','ec-note'));}else{diffRoot.append(el('p','Отдельный подтверждённый локальный МР-пример отсутствует; ниже схема и критерии.','ec-note'));refs.replaceChildren(...normalLinks(c.id,0,'diff'));}
-  femalePanel('cc',c,diffRoot.children[1]);diffRoot.append(scheme(c.scheme),el('h4','На что смотреть'),el('p',c.finding),el('h4','Ловушки'),el('p',c.trap),refs);if(c.credit)diffRoot.append(el('p',c.credit,'ec-note'),link('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'));if(c.source)diffRoot.append(link('Источник и клинические примеры',c.source));if(c.link)diffRoot.append(link('Связанный модуль',c.link));diffRoot.append(editableReport(c.report));}
+ function renderDiff(start=0){const c=differential.find(c=>c.id===diff.value),refs=el('div',null,'ec8-controls');diffRoot.replaceChildren(el('h3',c.title));if(c.panels.length){diffRoot.append(frameViewer(c.panels,{start,zoom,original:c.original,onFrame:i=>refs.replaceChildren(...normalLinks(c.id,i,'diff'))}));if(c.id==='nabothian')diffRoot.append(el('p','Shroff и Bhargava 2021 · рис. 1 · CC BY-NC-ND 4.0 · без изменения композиции. A — КТ, B–E — МРТ.','ec-note'));}else{diffRoot.append(diagramGuide(c));refs.replaceChildren(...normalLinks(c.id,0,'diff'));}
+  femalePanel('cc',c,diffRoot.children[1]);diffRoot.append(scheme(c.scheme),el('h4','На что смотреть'),el('p',c.finding),el('h4','Ловушки'),el('p',c.trap),refs);if(c.credit)diffRoot.append(el('p',c.credit,'ec-note'),link('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'));if(c.source)diffRoot.append(link('Источник и клинические примеры',c.source));if(c.link)diffRoot.append(link('Связанный модуль',c.link));if(c.panels.length)diffRoot.append(editableReport(c.report));}
  function remember423(isDiff){
   const u=new URL(location.href);
   u.searchParams.delete(isDiff?'ucase281':'ccdiff');

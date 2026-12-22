@@ -93,3 +93,25 @@ function renderCase(){
 el('caseSearch').oninput=e=>{query=e.target.value.trim().toLowerCase();refresh()};
 for(const source of Object.values(sources)){const li=make('li');li.append(a(source.authors+'. '+source.title+'. DOI '+source.doi,source.url));el('caseSourceList').append(li)}
 refresh();setMalePelvisBreadcrumbs();if(params.get('pelvisOrigin')==='female')setFemalePelvisBreadcrumbs();
+
+// A case URL can arrive without #cases. Position the live viewer after the
+// generic deep-link handler has finished rebuilding the case picker.
+if(selectedByParam && !location.hash && !params.has('guide419') &&
+   (!params.has('tab252') || params.get('tab252')==='cases') &&
+   performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+ const controller=new AbortController();
+ const cancel=()=>controller.abort();
+ for(const event of ['pointerdown','wheel','touchstart','keydown','pagehide']){
+  addEventListener(event,cancel,{capture:true,passive:true,signal:controller.signal});
+ }
+ addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(controller.signal.aborted)return;
+  cancel();
+  if(selected!==selectedByParam||location.hash||document.querySelector('dialog[open]'))return;
+  const strip=root.querySelector('.pcStrip'),stage=root.querySelector('.rectal6-stage');
+  if(!strip?.offsetHeight||!stage?.offsetHeight)return;
+  const target=strip.offsetHeight>innerHeight*.6?stage:strip;
+  target.style.scrollMarginTop='64px';
+  target.scrollIntoView({block:'start',behavior:'instant'});
+ })),{once:true,signal:controller.signal});
+}
