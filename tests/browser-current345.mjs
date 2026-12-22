@@ -552,7 +552,9 @@ try{
   await ovScore.locator('[name=kinetics]').selectOption('noUterus');
   assert.equal(await ovResult.getAttribute('data-score'),'');
   await page.getByRole('button',{name:'Сравнить кривые 3–5'}).click();
-  assert.equal(await page.locator('#ov-borderline[open] svg').count(),3);
+  const dceCurves=page.locator('#ov-borderline[open] svg:visible');
+  await dceCurves.nth(2).waitFor({state:'visible',timeout:5000});
+  assert.equal(await dceCurves.count(),3);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
 
   await page.goto(origin+'/assets/prostate-cancer.html');
