@@ -58,7 +58,11 @@ function route(){
   $('filter').value='';filter();
   for(const d of $('modesList').querySelectorAll('details'))d.open=d.id===id;
  }
- requestAnimationFrame(()=>mode?$(id).scrollIntoView():window.scrollTo(0,0));
+ if(id==='errors'&&new URLSearchParams(location.search).get('reportBI')==='4'){
+  const conclusion=$('reports').lastElementChild;
+  conclusion.open=true;
+  requestAnimationFrame(()=>conclusion.scrollIntoView({block:'center',behavior:'instant'}));
+ }else requestAnimationFrame(()=>mode?$(id).scrollIntoView():window.scrollTo(0,0));
 }
 window.addEventListener('hashchange',route);
 window.addEventListener('load',route,{once:true});
@@ -249,6 +253,11 @@ lessons.forEach(([label],i)=>$('curveOptions').append(button(label,()=>showLesso
 showLesson(0);
 function showCase(){
  const c=clinical[$('caseChoice').selectedIndex];
+ const url=new URL(location.href);
+ if(url.searchParams.has('geCase')){
+  url.searchParams.set('geCase',c.pattern);
+  history.replaceState(history.state,'',url);
+ }
  const panels=c.panels.map(([name,file,x,y,z])=>[name,file,c.caption,x,y,z]);
  viewer('caseViewer',panels,c.source,0,schematic(c));
  compareCase(c);
@@ -261,6 +270,8 @@ function showCase(){
  }));
 }
 clinical.forEach((c,i)=>$('caseChoice').add(new Option(['Симметричный фон','Сосуд и ROI','Кисты','Фиброаденома','Инвазивная карцинома','Усиление без узла · NME','Аденоз'][i])));
+const requestedCase=clinical.findIndex(c=>c.pattern===new URLSearchParams(location.search).get('geCase'));
+if(requestedCase>=0)$('caseChoice').selectedIndex=requestedCase;
 $('caseChoice').onchange=showCase;
 $('geApply').onclick=()=>{
  const index=clinical.findIndex(c=>c.pattern===$('geApply').dataset.pattern);

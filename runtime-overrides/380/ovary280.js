@@ -1,3 +1,4 @@
+import {buildDesk,comparePanels,seriesName,shortName} from './adnexa-desk.js';
 import {femalePanel} from './female-console.js';
 import {appendOvarianScheme} from './female-case-schemes.js';
 import {ovarianCases as priorCases} from './ovary280-data.js';
@@ -16,6 +17,7 @@ const h = (tag, text, className) => {
 };
 const params = new URLSearchParams(location.search);
 const cases = new Map(ovarianCases.map(entry => [entry.id, entry]));
+const route=buildDesk(cases);
 const galleryToCriterion = {
   endo: ['2','endo'], collision: ['2','fat'], mucinous: ['3','multi'],
   fibroma: ['2','fibrous'], metastasis: ['5','solidHigh'],...Object.fromEntries(stage4Cases.filter(c=>c.criterion).map(c=>[c.id,c.criterion])),
@@ -43,6 +45,8 @@ const examples = {
   5: ['solidHigh','В образовании левого яичника определяется усиливающаяся солидная ткань с промежуточным сигналом на Т2. Кривая с плечом и плато, начальный наклон превышает наклон кривой наружного миометрия.','Образование левого яичника с высокорисковой кривой усиления солидной ткани. O-RADS MRI 5.'],
 };
 const variantExamples = {
+  simple:['simple','В правом яичнике однокамерная киста диаметром 45 мм с простым жидкостным содержимым, гладкой тонкой стенкой, без усиливающейся солидной ткани.','Простая киста правого яичника. O-RADS MRI 2.'],
+  para:['para','В левых придатках отдельно от яичника определяется тонкостенная киста с ровным внутренним контуром, без усиливающейся солидной ткани.','Параовариальная киста слева. O-RADS MRI 2.'],
   luteum: ['luteum','У пациентки до менопаузы в яичнике однокамерная киста 24 мм с геморрагическим содержимым без усиливающейся солидной ткани.','Типичная функциональная геморрагическая киста. O-RADS MRI 1.'],
   blood: ['blood','У пациентки до менопаузы в яичнике однокамерная геморрагическая киста 42 мм. На субтракциях стенка и внутренние включения не усиливаются.','Геморрагическая киста без усиления стенки. O-RADS MRI 2.'],
   bloodWall: ['bloodWall','У пациентки до менопаузы в яичнике однокамерная геморрагическая киста 42 мм. Гладкая стенка усиливается, усиливающейся солидной ткани нет.','Геморрагическая киста с усилением гладкой стенки. O-RADS MRI 3.'],
@@ -68,6 +72,7 @@ function action(label, callback) {
 }
 
 function moveTo(element) {
+  if(element.id==='acute21'||element.id==='ov-borderline')route(element.id);
   element.tabIndex = -1;
   element.focus({preventScroll:true});
   element.scrollIntoView({block:'start'});
@@ -80,6 +85,7 @@ function rememberView(hash, changes) {
     else url.searchParams.delete(key);
   }
   url.hash = hash;
+  route(hash);
   history.replaceState(history.state,'',url.href);
 }
 
@@ -109,38 +115,26 @@ const limits={
  metastasis:['На панели D доступна только T2. Для оценки солидной ткани нужны DWI, ИКД и серии до и после контрастирования. Известный первичный очаг сам по себе не доказывает метастаз.','serous-highgrade','Сравнить с первичной опухолью']
 };
 const gallerySelect = $('#ovCaseSelect');
-const filter = $('#ovFilter');
+gallerySelect.replaceChildren(...ovarianCases.map(c=>new Option(shortName(c.id),c.id)));
 let selectedCase = cases.has(params.get('ovcase')) ? params.get('ovcase') : ovarianCases[0].id;
-let selectedFrame=Math.max(0,Number(params.get('frame'))||0);
+let selectedFrame=Math.max(0,Math.trunc(Number(params.get('frame'))||0));
 
 function showCase(id, reveal = false, write = true) {
   selectedCase = id;selectedFrame=0;
-  filter.value = '';
   renderGallery();
   if (write) rememberView('real',{ovcase:id,frame:'0'});
   if (reveal) moveTo($('#real'));
 }
 
 function renderGallery() {
-  const query = filter.value.trim().toLocaleLowerCase('ru');
-  const matches = ovarianCases.filter(c => [c.title,c.key,c.trap,c.id==='endo'?'эндометриоидная киста шоколадная киста':''].join(' ').toLocaleLowerCase('ru').includes(query));
-  const entry = matches.find(c=>c.id===selectedCase) ?? matches[0];
-  gallerySelect.replaceChildren(...matches.map(c=>new Option(c.title,c.id)));
-  gallerySelect.disabled = !entry;
-  $('#ovCount').textContent = matches.length ? 'Примеров: '+matches.length : 'Ничего не найдено';
+  const entry = cases.get(selectedCase);
   const gallery = $('#ovCases');
   gallery.replaceChildren();
-  if (!entry) {
-    gallery.append(h('p','По этому запросу примеров нет.'));
-    return;
-  }
-  selectedCase = entry.id;
   gallerySelect.value = entry.id;
   const card = h('article',null,'ovCase');
   card.id = 'ov-'+entry.id;
-  const group = h('details');
-  group.open = true;
-  group.append(h('summary','Снимки · '+entry.panels.length+' кадров'));
+  const group = h('div',null,'adObservation');
+
   const worked = h('section',null,'ovWorked');
   worked.append(h('h4','Описание по кадрам'),h('p',entry.report||observedReports[entry.id]),h('h4','Что проверить'),h('p',entry.trap));
   const limit=limits[entry.id];
@@ -151,15 +145,16 @@ function renderGallery() {
     worked.append(h('h4','Границы оценки'),h('p',reason),comparison);
   }
   const links = h('div',null,'ovActions');
-  links.append(action('Описание',()=>{group.open=true; moveTo(worked);}));
+
   const relatedCriterion = entry.id!=='pyosalpinx' && criterionToGallery[criterion.value]===entry.id
     ? [category.value,criterion.value] : galleryToCriterion[entry.id];
   if (relatedCriterion && entry.id!=='pyosalpinx') links.append(action('Связанный критерий',()=>showGuide(...relatedCriterion,true)));
   if (entry.id==='inclusion') links.append(action('Проверить происхождение',()=>{
+    rememberView('score',{});
     const origin = $('#ov-origin');
     moveTo(origin.closest('.ovField').hidden ? $('#ov-context') : origin);
   }));
-  card.append(h('h3',entry.title),links,group);
+  card.append(group);
   // A fixed-height viewport avoids the screen moving with caption or aspect ratio.
   const figure=h('figure',null,'ovStableFigure'), viewport=h('div',null,'ovStableStage');
   const button=action(null,()=>{const p=entry.panels[selectedFrame];zoom(p.src,entry.title,p.caption,p);});
@@ -175,7 +170,7 @@ function renderGallery() {
     setPanelCrop(button,photo,{...p,crop:[x+a*w,y+b*h,w*c,h*d],aspect:p.aspect*c/d});
     focusButton.textContent='Весь кадр';
   }
-  const choiceButtons=entry.panels.map((p,i)=>action(p.label,()=>selectPanel(i)));choices.append(...choiceButtons);
+  const choiceButtons=entry.panels.map((p,i)=>action(seriesName(p)+' · '+p.label,()=>selectPanel(i)));choices.append(...choiceButtons);
   function selectPanel(index,write=true){
     selectedFrame=Math.max(0,Math.min(entry.panels.length-1,index));const p=entry.panels[selectedFrame];photo.src=p.src;photo.alt=p.caption;
     fullFrame=false;applyFocus(p);button.setAttribute('aria-label','Увеличить '+entry.title+', кадр '+p.label);
@@ -188,6 +183,7 @@ function renderGallery() {
     if(write)rememberView('real',{ovcase:entry.id,frame:String(selectedFrame)});
   }
   figure.append(viewport,pager,caption,choices,focusButton);group.append(figure);selectPanel(selectedFrame,false);
+  group.append(links);
   if(entry.scheme){const graphic=h('div',null,'ovGuideFigure');graphic.dataset.caseScheme=entry.id;graphic.innerHTML=caseDiagram(entry.criterion?.[1]||'tube',entry.title);group.append(h('h4','Учебная схема · не реконструкция пациента'),graphic);}
   else appendOvarianScheme(group,entry);
   group.append(normal,worked,h('p',entry.key,'ovKey'));
@@ -199,7 +195,8 @@ function renderGallery() {
   group.append(attribution);
   gallery.append(card);femalePanel('ov',entry,viewport,pager,{
     report:entry.report||observedReports[entry.id],
-    limitation:limit?.[0]
+    limitation:limit?.[0],
+    compare:host=>comparePanels(host,cases,entry,selectedFrame,zoom)
   });
 }
 gallerySelect.onchange = () => {
@@ -207,7 +204,6 @@ gallerySelect.onchange = () => {
   renderGallery();
   rememberView('real',{ovcase:selectedCase,frame:'0'});
 };
-filter.addEventListener('input',renderGallery);
 
 const category = $('#ovCategory');
 const criterion = $('#ovCriterion');
@@ -255,7 +251,7 @@ function renderGuide(pattern='') {
     h('p',exampleTitle),h('p',description),h('h4','Заключение'),h('p',conclusion));
   target.replaceChildren(text,scheme,actions);
   if (galleryCase) target.append(h('p','Категория в учебном примере предполагает полный протокол. По отдельным опубликованным кадрам оценка ограничена.','muted'));
-  target.append(worked);
+  if(exampleKind===id)target.append(worked);
 }
 
 function rememberCriterion() {
@@ -314,12 +310,10 @@ function update() {
   const actions = $('#ovResultActions');
   actions.replaceChildren();
   if(values.context==='acute')actions.append(action('Перекрут и другие причины острой боли',()=>{
-   const acute=$('#acute21');acute.open=true;moveTo(acute);
+   location.hash='acute21';
   }));
   if (solid && values.kinetics) actions.append(action('Сравнить кривые 3–5',()=>{
-    const curves = $('#ov-borderline');
-    curves.open = true;
-    moveTo(curves);
+    location.hash='ov-borderline';
   }));
   if (result.score===null) return;
   if (result.score>=2) box.append(h('p',categoryCases[result.score].risk+' · групповой показатель.'));
@@ -360,6 +354,17 @@ update();
 const oldScheme = $('#schemes');
 let target;
 const fragment = location.hash;
+function openSection(initial=false){
+ const hash=location.hash.slice(1);
+ const fallback=params.has('acute21')?'acute21':cases.has(params.get('ovcase'))?'real':
+  requestedCriterion?'schemes':requestedCategory?'ov-guide':'ov-home';
+ const dest=hash.startsWith('ov-sign-')||document.getElementById(hash)?hash:fallback;
+ const mode=route(dest);
+ if(mode==='menu'||(!initial&&mode==='case'))window.scrollTo({top:0,behavior:'instant'});
+ else if(!initial)document.getElementById(dest)?.scrollIntoView({block:'start',behavior:'instant'});
+}
+openSection(true);
+window.addEventListener('hashchange',()=>openSection());
 if (fragment==='#ov-borderline') {
   target = $('#ov-borderline');
   target.open = true;

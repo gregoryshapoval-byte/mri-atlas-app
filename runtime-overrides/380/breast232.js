@@ -4,7 +4,8 @@ function compareAt(id,key){
  h.parentNode.querySelector('.breastAtlasEntry')?.remove();
  entry(h.nextElementSibling?.matches('.bClinical')?h.nextElementSibling:h,key);
 }
-import {cases} from './breast-quick.js';
+import {cases,biCases} from './breast-quick.js';
+import {exampleLinks} from './breast-birads-gallery.js';
 import {categoryExamples} from './breast-birads-examples.js';
 import {data} from './breast-mri-data.js';
 import {classifyKinetics} from './breast232-math.js';
@@ -106,9 +107,10 @@ function categoryDiagram(key, title) {
 
 function renderCategoryExamples(category) {
  const root = $('#categoryExamples');
- root.replaceChildren(...categoryExamples[category].map(([title,key,signal,contrast,reason])=>{
+ root.replaceChildren(...categoryExamples[category].map(([title,key,signal,contrast,reason],index)=>{
   const card = document.createElement('section');
   card.className = 'biradsExample';
+  card.id='bi-scheme-'+index;card.style.scrollMarginTop='72px';
   const heading = document.createElement('h4');
   heading.textContent = title;
   const figure = document.createElement('figure');
@@ -126,8 +128,18 @@ function renderCategoryExamples(category) {
  }));
 }
 
-function selectCategory(c){$('#categoryBadge').textContent=c[0];$('#categoryBadge').dataset.value=c[0];$('#categoryTitle').textContent='BI-RADS '+c[0]+' · '+c[1];$('#categoryRisk').textContent=c[2];$('#categoryText').textContent=c[3];renderCategoryExamples(c[0]);for(const b of document.querySelectorAll('button[data-category]'))b.setAttribute('aria-pressed',String(b.dataset.category===c[0]))}
-for(const c of data.categories){const b=document.createElement('button');b.type='button';b.dataset.category=c[0];b.textContent=c[0];b.onclick=()=>selectCategory(c);$('#categoryChoices').append(b)}
+const realBI=document.createElement('div');
+$('#categoryChoices').after(realBI);
+function selectCategory(c){
+ const score=c[0],primary=biCases.find(item=>item.score===score[0]);
+ realBI.replaceChildren();
+ if(primary)exampleLinks(realBI,primary,score);
+ $('#categoryBadge').textContent=c[0];$('#categoryBadge').dataset.value=c[0];$('#categoryTitle').textContent='BI-RADS '+c[0]+' · '+c[1];$('#categoryRisk').textContent=c[2];$('#categoryText').textContent=c[3];renderCategoryExamples(c[0]);for(const b of document.querySelectorAll('button[data-category]'))b.setAttribute('aria-pressed',String(b.dataset.category===c[0]))}
+for(const c of data.categories){const b=document.createElement('button');b.type='button';b.dataset.category=c[0];b.textContent=c[0];b.onclick=()=>{
+ selectCategory(c);
+ const url=new URL(location.href);url.searchParams.delete('scheme');url.searchParams.set('birads',c[0]);url.hash='birads';
+ history.replaceState(history.state,'',url);
+ };$('#categoryChoices').append(b)}
 function selectImplant(c){clinicalLink(c.id,"implantTitle");compareAt('implantTitle','implant');selectedImplant=c;$('#implantTitle').textContent=c.label;for(const [id,key]of [['implantLook','look'],['implantKey','key'],['implantTrap','trap']])$('#'+id).textContent=c[key];$('#implantFigure').innerHTML=implant(c);for(const b of document.querySelectorAll('[data-implant]'))b.setAttribute('aria-pressed',String(b.dataset.implant===c.id))}
 for(const c of data.implants){const b=document.createElement('button');b.type='button';b.dataset.implant=c.id;b.textContent=c.label;b.onclick=()=>selectImplant(c);$('#implantChoices').append(b)}
 function cards(target,items,copy=false){for(const [title,text]of items){const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p');a.className='card';h.textContent=title;p.textContent=text;if(copy)p.className='reportText';a.append(h,p);if(copy){const b=document.createElement('button');b.type='button';b.textContent='Копировать';b.onclick=()=>copyText(text);a.append(b)}$(target).append(a)}}
@@ -142,7 +154,7 @@ function zoom(title,html){$('#zoomTitle').textContent=title;$('#zoomFigure').inn
 $('#patternFigure').onclick=()=>zoom(selected.label,pattern(selected));$('#implantFigure').onclick=()=>zoom(selectedImplant.label,implant(selectedImplant));$('#closeZoom').onclick=()=>$('#zoom').close();$('#zoom').addEventListener('click',e=>{if(e.target!==$('#zoom'))return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()});
 $('#clockFigure').innerHTML=clock();choices();select(selected);selectImplant(selectedImplant);selectCategory(data.categories[0]);kinetics();
 function openReferenceTab() {
- const id = location.hash.slice(1);
+ const id = location.hash.startsWith('#bi-scheme-')?'birads':location.hash.slice(1);
  if(id==='nmeExamples'){
   tab('patterns');
   select(data.patterns.find(c=>c.id==='rings'));
@@ -168,7 +180,19 @@ function openReferenceTab() {
  if(id==='birads'){
   const score=new URLSearchParams(location.search).get('birads');
   const row=data.categories.find(c=>c[0]===score);
-  if(row)selectCategory(row);
+  if(row){
+   selectCategory(row);
+   const item=new URLSearchParams(location.search).get('scheme');
+   if(item&&/^\d+$/.test(item)){
+    const card=$('#categoryExamples').children[Number(item)];
+    if(card){
+     const reveal=()=>requestAnimationFrame(()=>{
+      if(card.isConnected && !$('#birads').hidden)card.scrollIntoView({block:'start',behavior:'instant'});
+     });
+     if(document.readyState==='complete')reveal();else window.addEventListener('load',reveal,{once:true});
+    }
+   }
+  }
  }
 }
 entry($('#categoryTitle'),'risk');

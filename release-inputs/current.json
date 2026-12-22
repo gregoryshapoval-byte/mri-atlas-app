@@ -1428,6 +1428,8 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "adnexa-desk.js",
+    "breast-birads-gallery.js",
     "case-pairs423.js",
     "viewer-state22.js",
     "differential22.js",

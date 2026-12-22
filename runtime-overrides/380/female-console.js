@@ -104,6 +104,7 @@ export function femalePanel(kind,c,anchor,after=anchor,extra={}){
   }else{
    body.append(button('‹ К снимкам и признакам',()=>{show(0);jump()}));
    if(i===1){
+    if(extra.compare){extra.compare(body);return}
     body.append(node('p',sign),node('p',diff),node('p',caution));
     const box=node('div','Загрузка сравнения…');body.append(box);
     import('./female-pelvis-navigator-data.js').then(({cases,leadingFrame,normalLinks})=>{
@@ -134,7 +135,7 @@ export function femalePanel(kind,c,anchor,after=anchor,extra={}){
     else if(!appendCasePair(body,title,sample.description,sample.conclusion,c.id,sample.notice,sample.refs)){
      body.append(node('strong',title),node('p',sign));
     }
-    if(extra.limitation||kind==='cc'&&!c.panels?.length)return;
+    if(kind==='ov'||extra.limitation||kind==='cc'&&!c.panels?.length)return;
     const more=node('details');
     more.append(node('summary','Дополнительно · шаблон для заполнения'));
     const area=node('textarea'),status=node('small');area.value=i===2?fields:'МР-признаки […]. Локализация […]. Степень уверенности и ограничения […].';
@@ -167,7 +168,7 @@ export function femalePanel(kind,c,anchor,after=anchor,extra={}){
   foldCase(host,end,[below,...extra],id);
  });
  const param={adeno:'caseAdeno',myoma:'caseMyoma',ov:'ovcase',endo:'endocase',stage:'ucase281',cc:'ccdiff',ec:'ecdiff',vag:'vagcase',anomaly:'anomaly',floor:'floorCase',fist:'fistCase',post:'postCase'}[kind];
- if(!positioned&&initial.get(param)===c.id){
+ if(!extra.compare&&!positioned&&initial.get(param)===c.id){
   const align=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!positioned&&root.isConnected&&root.offsetHeight){positioned=true;jump()}}));
   if(document.readyState==='complete')align();else window.addEventListener('load',align,{once:true})
  }

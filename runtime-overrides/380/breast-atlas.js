@@ -1061,3 +1061,12 @@ if(location.pathname.endsWith('/breast-station.html')){
  const sync=()=>{start.nextElementSibling.style.display=getComputedStyle(start).display==='none'?'none':'block'};
  new MutationObserver(sync).observe(document.querySelector('main'),{subtree:true,attributes:true,attributeFilter:['hidden']});sync();
 }
+
+// Use stable filenames for direct access. The panel order changes as the atlas grows.
+export const atlasExamples=evidence.map(([file,keys,title],index)=>{
+ const key=keys.split(' ')[0];
+ return {file,title,topic:topics[key][0],open(){
+  openAtlas(key);
+  showImage(firstPanel+index,title);
+ }};
+});

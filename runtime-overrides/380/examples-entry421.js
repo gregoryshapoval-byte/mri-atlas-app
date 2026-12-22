@@ -127,6 +127,14 @@ export function installForms(page){
   }
  };
  followExample(page,entry);
+ const slot=document.getElementById('adRead');
+ if(slot){
+  delete entry.joinTasks;
+  entry.textContent='Пример';
+  entry.setAttribute('aria-label','Пример описания и заключения');
+  slot.append(entry);
+  return;
+ }
  const nav=main.querySelector('#atlasTasks');
  if(nav){entry.joinTasks(nav);return}
  const anchor=main.querySelector('h1');

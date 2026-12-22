@@ -46,7 +46,8 @@ try {
  for (const width of [320, 390, 768, 1280]) {
   await page.setViewportSize({width,height:800});
   await open('region.html?area=breast');
-  const menu = await page.locator('a[href^="breast-"]').evaluateAll(anchors=>anchors.map(a=>a.getAttribute('href')));
+  await page.locator('#cards a[href="breast-station.html#geLearn"]').first().waitFor({state:'attached'});
+  const menu = await page.locator('#cards a[href="breast-station.html#geLearn"], #cards a.brainRow[href^="breast-"]').evaluateAll(anchors=>anchors.map(a=>a.getAttribute('href').split('#')[0]));
   assert.equal(new Set(menu).size,10);
   assert.deepEqual(menu.slice(0,2),['breast-station.html','breast-real.html']);
   for (const name of ['mri','bpe',...Object.keys(cases)]) {
@@ -121,7 +122,7 @@ try {
   assert.equal(await page.evaluate(()=>location.hash),'#linear-inflammation');
   await open('breast-birads.html#follow-up');
   assert(!await page.locator('#follow-up .breast-report').isVisible());
-  await page.locator('#follow-up [data-choice="3"]').click();
+  await page.locator('#follow-up > nav a[href="#follow-up-report"]').click();
   assert(await page.locator('#follow-up .breast-report').isVisible());
   await open('breast-birads.html#biopsy');
   assert(!await page.locator('#biopsy-report').isVisible());
@@ -139,9 +140,10 @@ try {
   await page.locator('#tab-scan').click();
   assert.match(await page.locator('#scan').innerText(),/GE Signa Voyager 1,5 Т/);
   await open('breast-implants.html#implant-seroma');
-  assert(await page.locator('#implant-seroma .breast-report').isVisible());
+  await page.locator('#implant-seroma > nav a[href="#implant-seroma-report"]').click();
+  await page.locator('#implant-seroma .breast-report').waitFor({state:'visible'});
   assert(await page.locator('#implant-curve-result').innerText());
  }
  assert.deepEqual(errors,[]);
- console.log('Breast module menu, 9 pages, 33 case reports, image decoding, quiz and deep links passed at 320/390/768/1280 px');
+ console.log('Breast module menu, 9 pages, 33 case reports, image decoding, category links and deep links passed at 320/390/768/1280 px');
 } finally { await browser.close(); }

@@ -52,12 +52,20 @@ add('bpe',[
 ]);
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').trim();
 const clockLink={title:'Локализация по часам',url:'breast-mri.html#breastClock',kind:'Циферблат · правая и левая железа'};
+export const biCases=[
+ ['2','cysts','Простые кисты · учебная оценка'],
+ ['3','follow-up','Исходная оценка · диагностическая ловушка'],
+ ['4','biopsy','Неровный контур · 4A в публикации'],
+ ['5','cancer','Спикулированный узел']
+].map(([score,id,title])=>({score,id,title,url:'breast-birads.html#'+id}));
 export function breastHits(query){
  const q=norm(query);
  const study={title:'УЦ МЖ · Учебный центр GE',url:'breast-station.html#geLearn',kind:'Уроки'};
  const extra=q&&q.split(/\s+/).every(w=>'уц мж учебный центр обучение уроки ge volume viewer mr breast молочные железы roi карты msi pei ser субтракция практикум'.includes(w))?[study]:[];
  if(/циферблат|час(?:ы|ам|ах|ов)?(?:\s|$)|локализац/.test(q))extra.unshift(clockLink);
  if(/стадир|распростран|^tnm$|^ct$/.test(q))extra.push({title:'Рак МЖ · оценить местное распространение',url:'breast-staging.html#breastT',kind:'Стадирование'});
+ const bi=q.replace(/[ .–‑-]/g,'').match(/^(?:birads|бирадс)([2-5]?)$/);
+ if(bi)for(const c of biCases)if(!bi[1]||bi[1]===c.score)extra.push({title:'BI-RADS '+c.score+' · '+c.title,url:c.url,kind:'МР-пример'});
  return extra.concat(Object.values(cases).filter(c=>{
    const text=norm([c.title,c.sign,c.aliases,...c.tags].join(' '));
    return norm(query).split(/\s+/).every(w=>text.includes(w));

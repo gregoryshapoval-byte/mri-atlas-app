@@ -408,6 +408,7 @@ if(typeof document!=='undefined'&&typeof document.addEventListener==='function'&
 
 // Keep existing sections in place. Hidden introductions remain reachable by hash and by keyboard.
 function compact(){
+ if(document.querySelector('#ovDesk,#biMode'))return true;
  const page=location.pathname.split('/').pop().replace(/\.html$/,'');
  const pages=`breast-staging breast-mimics breast-postop breast-implants breast-response breast-bpe breast-birads
  liver-lesions prostate-cancer prostate-recurrence prostate-adt prostate-comparisons rectal-cancer rectal-post-treatment

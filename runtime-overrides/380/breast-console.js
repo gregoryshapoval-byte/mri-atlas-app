@@ -180,31 +180,30 @@ function template(node,page){
 const viewers=new Map();
 for(const id of Object.keys(views)){
  const card=byId(id);if(!card)continue;
- const c=cases[id],bpe=c?.page==='bpe',quiz=!!prompts[id];
+ const c=cases[id],bpe=c?.page==='bpe',birads=!!prompts[id];
  const grid=bpe?card.querySelector('.bpe-grid'):byId(id+'-images');
  if(!grid)continue;
  const nav=card.querySelector('.breast-card-jumps')||el('nav','','breast-card-jumps');
  card.classList.add('bCase');
  const report=byId(bpe?'report-bpe':id+'-report');
  if(bpe){grid.before(nav);nav.append(link('Снимки','#'+id),link('Описание','#report-bpe'))}
- else [...nav.children].forEach((a,i)=>a.textContent=['Снимки','Схема',quiz?'Ответ':'Описание'][i]);
+ else [...nav.children].forEach((a,i)=>a.textContent=['Снимки','Схема',birads?'Описание и заключение':'Описание'][i]);
  nav.before(brief(prompts[id]||[c.sign,c.diff,c.trap]));
  viewers.set(card,viewer(id,grid));
  const comparisonKey=topicFor(id);
- if(quiz)entry(card.querySelector('.case-answer summary'),comparisonKey);
+ if(birads)entry(card.querySelector('.case-answer summary'),comparisonKey);
  else if(comparisonKey)entry(nav,comparisonKey);
- if(!quiz&&c)diagnostic(card,{noPair:c.page==='staging',...fromGallery(comparisonFrames.breast[c.peer],c.diff,c.trap),caseId:id,sign:c.sign,peerSign:cases[c.peer]?.sign});
+ if(!birads&&c)diagnostic(card,{noPair:c.page==='staging',...fromGallery(comparisonFrames.breast[c.peer],c.diff,c.trap),caseId:id,sign:c.sign,peerSign:cases[c.peer]?.sign});
  const tools=grid.nextElementSibling;
- if(quiz){
+ if(birads){
   const scheme=byId(id+'-scheme');
   scheme.hidden=true;
   const show=()=>{scheme.hidden=false;breastDiagram(scheme)};
-  card.querySelectorAll('[data-choice]').forEach(button=>button.addEventListener('click',show));
   nav.children[1].addEventListener('click',show);
   nav.children[2].addEventListener('click',()=>{show();report.closest('details').open=true});
   card.querySelector('.case-answer').addEventListener('toggle',event=>{if(event.target.open)show()});
  }
- if(!quiz){
+ if(!birads){
   const peer=cases[c.peer],compare=el('div','','bCompare');
   compare.append(link((c.page==='staging'?'По теме · ':'С чем перепутать? · ')+peer.title,peer.url),el('small','Другой пример · '+peer.sign));
   if(id==='adenosis'||id==='fibroadenoma'||id==='invasive-mass'){
@@ -216,16 +215,18 @@ for(const id of Object.keys(views)){
   const review=card.querySelector(".case-review");
   if(review){review.id||=id+"-review";compare.append(link("Разбор","#"+review.id))}
   nav.append(action('Отличия',()=>{revealReview(compare);compare.scrollIntoView({block:'center'})}));
+  if(id==='segmental-dcis')compare.append(link('BI-RADS 4 · другие примеры','breast-birads.html#biopsy'));
+  if(id==='adenosis')compare.append(link('BI-RADS 5 · другие примеры','breast-birads.html#cancer'));
   const entry=catalog.find(e=>e.url===c.url);
   if(entry)compare.append(favoriteButton(entry));
  }
  if(!bpe){
   new ResizeObserver(()=>card.style.setProperty('--b-offset',nav.offsetHeight+6+'px')).observe(nav);
   const conclusion=[...report.querySelectorAll('p')].find(p=>p.textContent.trim().startsWith('Заключение'));
-  if(conclusion&&!quiz)nav.append(action('Заключение',()=>{revealReview(conclusion);conclusion.scrollIntoView({block:'center'})}));
-  template(report,c?.page);
+  if(conclusion&&!birads)nav.append(action('Заключение',()=>{revealReview(conclusion);conclusion.scrollIntoView({block:'center'})}));
+  if(!birads)template(report,c?.page);
  }
- if(!quiz){
+ if(!birads){
   const plate=card.querySelector('.case-scheme,.breast-case-scheme,[id$="-scheme"]');
   breastDiagram(plate);
   if(plate)foldCase(card,plate,following(plate),id);
@@ -234,13 +235,20 @@ for(const id of Object.keys(views)){
 if(byId('report-bpe'))template(byId('report-bpe'),'bpe');
 function restore(){
  const target=byId(location.hash.slice(1));if(!target)return;
+ // Building the viewers changes the height above standalone reports.
+ if(['category3-example','bpe-birads4','postop-birads4','report-bpe','postop-report'].includes(target.id)){
+  requestAnimationFrame(()=>{
+   if(location.hash==='#'+target.id)target.scrollIntoView({block:target.matches('blockquote')?'center':'start',behavior:'instant'});
+  });
+  return;
+ }
  const card=target.closest('.bCase');if(!card)return;
  revealReview(target);viewers.get(card)?.(target);
  const entry=catalog.find(e=>e.url===cases[card.id]?.url);
  if(entry)rememberCase(entry.id);
  if(target.id.endsWith('-scheme'))target.hidden=false;
  if(target.closest('.case-answer'))target.closest('.case-answer').open=true;
- target.scrollIntoView();
+ if(target===card&&byId('biMode'))byId('biMode').scrollIntoView({block:'start',behavior:'instant'});else target.scrollIntoView();
 }
 window.addEventListener('hashchange',restore);
 restore();
