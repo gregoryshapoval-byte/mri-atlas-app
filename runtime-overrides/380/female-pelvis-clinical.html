@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101b26">
-  <title>Женский таз · МР-разборы</title>
+  <title>Влагалище и вульва</title>
   <style>
     :root{color-scheme:dark;background:#101b26;color:#e5eef7;font-family:system-ui,sans-serif}
     body{margin:0}main,header{max-width:960px;margin:auto;padding:16px}
@@ -23,48 +23,99 @@
     .study article{scroll-margin-top:16px}
     .table{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:32rem}td,th{padding:.5em;text-align:left;vertical-align:top;border-bottom:1px solid #3d5a70}
     @media(max-width:600px){main,header{padding:12px}}
-  #vag10-select,#vag10-query,#vag10-group,#vag10-fields select{display:block;width:100%;min-width:0;box-sizing:border-box;background:#131e29;color:inherit;border:1px solid #456077;padding:.5rem;font:inherit;margin:.3rem 0 1rem;border-radius:6px}
     #vag10-original{width:min(94vw,900px);max-height:90vh;box-sizing:border-box;background:#101b26;color:inherit;border:1px solid #456077}#vag10-original img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain}
-    #vag10-draft,#vag10-notes{display:block;width:100%;box-sizing:border-box;color:inherit;background:#131e29;border:1px solid #456077;border-radius:6px;padding:.5rem;font:inherit}
-    #cyst-image{min-width:0} #cyst-image .ec8-image-box{aspect-ratio:var(--ratio)} #cyst-image .ec8-choices button{min-width:2.3rem;text-align:center} #cyst-image .ec8-caption{min-height:6.4em} details{margin:.6rem 0}
   </style><link rel="stylesheet" href="endometrial-cancer.css">
+<style>
+    main{max-width:780px;padding:0 12px 28px}
+    #cysts{margin:0;scroll-margin-top:0;padding:10px 0}
+    #cysts [hidden],#cysts[hidden]{display:none!important}
+    #cysts *{box-sizing:border-box;min-width:0}
+    #cysts h1{font-size:1.35rem;margin:0 0 6px}
+    #cysts h2,#cysts h3{overflow-wrap:anywhere;hyphens:auto;margin:0;font-size:1.08rem;line-height:1.25}
+    #cysts button,#cysts a,#cysts summary{touch-action:manipulation}
+    #cysts button,#cysts summary,main>details>summary{min-height:44px;cursor:pointer}
+    #cysts summary,main>details>summary{padding:12px 5px;color:#99e5d6;font-weight:600}
+    #cysts details,main>details{border-top:1px solid #334956;margin:0}
+    #vSearch,.vHead,#vTools,.vNormal{display:flex;align-items:center;gap:7px}
+    #vSearch{margin:10px 0}
+    #vSearch input{width:100%;height:44px;flex:1;background:#0d1822;border:1px solid #3c5868;color:inherit;padding:8px 12px;border-radius:10px;font:inherit}
+    #cysts button{background:#192e3c;color:#e3f2f6;border:1px solid #3b5765;border-radius:10px;font-weight:550}
+    #cysts button:is(:active,[aria-pressed=true],[aria-expanded=true]){background:#244e4d;border-color:#70cabc}
+    #vIndex p{margin:3px 0 10px;color:#a8becb;font-size:14px}
+    #vIndex .vList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0 12px}
+    #vIndex .vList button{padding:10px;display:flex;flex-direction:column;justify-content:center;gap:4px;line-height:1.23;font-size:15px;overflow-wrap:anywhere}
+    #vIndex .vList small{font-weight:400;color:#aec6d1;font-size:13px}
+    #vIndex #cyst-buttons button{border-left:3px solid #6cc9b5}
+    #vIndex #cyst-buttons small{color:#abdcd4}
+    #vIndex .vTopic{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#a6e3d6}
+    #vIndex .vTopic button,.vHead button{padding:6px 10px;color:#97e3d4;font-size:14px}
+    .vHead{margin-bottom:8px} .vHead button{flex:none}
+    #vTools{position:sticky;top:0;z-index:6;background:#101b26;padding:4px 0}
+    #vTools button{font-size:14px;line-height:1.15;padding:6px;flex:1;text-align:center}
+    #vTools #formLink18{flex:1.6;background:#22524e;color:#edfffb}
+    .vBrief{padding:9px 10px;border-radius:10px;background:#152938}
+    .vBrief p{margin:3px 0;font:14px/1.3 system-ui}
+    .vBrief b,#cysts .vNormal a{color:#90dfcf}
+    #cyst-image .ec8-stage{--stage-height:clamp(234px,36svh,410px)}
+    #cyst-image .ec8-image-box{aspect-ratio:var(--ratio)}
+    #cyst-image .ec8-controls{display:flex;gap:4px;justify-content:center}
+    #cyst-image .ec8-controls button{font-size:14px;min-width:38px;padding:5px 7px;text-align:center}
+    #cyst-image .ec8-choices{gap:4px}
+    #cyst-image .ec8-choices button{min-width:40px;padding:6px 9px;font-size:13px;text-align:center}
+    #cyst-image .ec8-caption{min-height:0;font-size:14px;line-height:1.4;margin:8px 0}
+    .vNormal{flex-wrap:wrap;margin:8px 0}
+    .vNormal a{padding:10px 5px;flex:1;text-align:center;font-size:14px;background:#192e3c;border-radius:8px;white-space:nowrap;text-decoration:none}
+    #vCompare{margin:8px 0;padding:10px;background:#142936;border-radius:12px}
+    #vCompare p{margin:7px 0}
+    @media(max-width:359px){#vIndex .vList button{font-size:14px;padding:8px}#cyst-image .ec8-controls button{font-size:13px;padding:4px}#vTools button,.vNormal a{font-size:13px}}
+    @media(min-width:650px){#vIndex #cyst-buttons{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  </style>
 </head>
 <body>
 <header><a href="region.html?area=female-pelvis">‹ Женский таз</a></header>
 <main>
-  <h1>Женский таз · МР-разборы</h1>
+  <section id="cysts">
+    <div id="vIndex">
+      <h1>Влагалище и вульва</h1>
+      <p>Парауретральная область и промежность</p>
+      <div id="vSearch">
+        <input id="vag10-query" type="search" aria-label="Поиск по диагнозу или локализации" placeholder="Диагноз или локализация" autocomplete="off">
+        <button type="button" id="vag10-reset" hidden>Сбросить</button>
+      </div>
+      <div class="vTopic"><h2>Кисты и похожие находки</h2><button type="button" data-cyst="normal">Норма</button></div>
+      <div id="cyst-buttons" class="vList" role="group" aria-label="Кисты и похожие находки"></div>
+      <div id="vGroups"></div>
+      <output id="vag10-count" aria-live="polite"></output>
+    </div>
+    <div id="vReader" hidden>
+      <div class="vHead"><button type="button" id="vBack">‹ Все темы</button><h2 id="cyst-name"></h2></div>
+      <div id="vTools">
+        <button type="button" id="vChoose">Норма</button>
+        <button type="button" id="vDiff" aria-controls="vCompare" aria-expanded="false">Отличия</button>
+        <button type="button" id="formLink18" aria-haspopup="dialog">Описание и заключение</button>
+      </div>
+      <div id="vCompare" hidden></div>
+      <div id="cyst-image"></div>
+    </div>
+  </section>
+  <details id="vag10-staging"><summary>Стадирование и протокол МРТ</summary><h3>Рак вульвы · FIGO 2021</h3><ul><li>I — ограничен вульвой; IA ≤2 см и глубина стромальной инвазии ≤1 мм (морфология), IB — больший размер или глубина.</li><li>II — нижняя треть уретры, влагалища или ануса при отрицательных узлах.</li><li>IIIA — верхние 2/3 уретры/влагалища, слизистая пузыря/прямой кишки либо регионарный метастатический депозит ≤5 мм. IIIB — депозит >5 мм; IIIC — экстракапсулярное распространение.</li><li>IVA — фиксация к тазовой кости или фиксированные/изъязвлённые регионарные узлы; IVB — отдалённые метастазы, включая тазовые узлы.</li></ul><p>ESUR 2021 использует FIGO 2009: в исторических схемах верхняя уретра/влагалище отмечались IVA. Не переносить старую стадию в FIGO 2021. Диаметр узла не равен размеру метастатического депозита.</p><p><a href="https://doi.org/10.1186/s13244-021-01075-6">ESUR 2021</a> · <a href="https://doi.org/10.1136/ijgc-2023-004486">ESGO 2023</a></p>
+<h3>Первичный рак влагалища · FIGO / TNM</h3><p>I — стенка влагалища; II — паравагинальная ткань без стенки таза; III — стенка таза; IVA — слизистая мочевого пузыря/прямой кишки или выход за пределы истинного таза; IVB — отдалённые метастазы. Верхние отделы: тазовые ЛУ, нижние: пахово-бедренные; пути перекрываются. Клиническая FIGO и МР-протяжённость документируются отдельно. Исключить первичную шейку, вульву и вторичный процесс.</p><p><a href="https://doi.org/10.1002/ijgo.70325">FIGO · обновление 2025</a></p>
+<h3>GE Signa Voyager 1,5 Т</h3><p>Обзор таза и паховых областей. HR T2 SAG и AX/COR по оси уретры или влагалища (толщина около 2–3 мм, малое FOV), T1 Dixon до контраста, DWI b800–1000 и ADC, T1 FS после контраста при сложном кистозном или солидном очаге. Для парауретральных образований при необходимости прицельная постмикционная серия, оценка шейки дивертикула в двух плоскостях. Если содержимое T1-яркое, оценить истинное усиление по сопоставимым до/после сериям или субтракции при наличии. Следить за неполным покрытием вульвы, газом, EPI-дисторсией; микроскопическую инвазию МРТ не исключает.</p></details>
+<dialog id="vag10-original"><button type="button" id="vag10-close">Закрыть</button><img id="vag10-original-image" alt=""><p id="vag10-original-caption"></p></dialog><details id="related"><summary>Другие разделы женского таза</summary>
   <nav aria-label="Разделы">
-    <a href="#cysts">Влагалище, вульва, уретра</a><a href="#vag10-map">Карта описания</a><a href="#adenomyosis">Аденомиоз</a>
+    <a href="#adenomyosis">Аденомиоз</a>
     <a href="#fibroids">Миомы</a><a href="#anomalies">Аномалии</a><a href="#prolapse">Пролапс</a>
     <a href="#cervix">Шейка после лечения</a><a href="#anatomy">Ориентиры эндометриоза</a>
   </nav>
-  <section id="cysts">
-    <h2>Влагалище, вульва и парауретральная область</h2>
-    <p>На сагиттальной и аксиальной T2 определите орган происхождения, уровень относительно промежностной мембраны и расстояние до меатуса. Затем проследите, есть ли шейка к просвету уретры. Сигнал содержимого помогает после локализации.</p>
-    <div class="card">
-      <label for="vag10-query">Поиск темы</label><input id="vag10-query" type="search" placeholder="Например: дивертикул, абсцесс"><label for="vag10-group">Группа</label><select id="vag10-group"><option value="">Все</option></select><label for="vag10-select">Клинический пример</label><select id="vag10-select"></select><button id="vag10-reset" type="button">Сбросить</button> <output id="vag10-count"></output><div id="cyst-buttons" class="chips" role="group" aria-label="Выбор образования"></div>
-      <h3 id="cyst-name" aria-live="polite"></h3>
-      <p id="cyst-where"></p><p id="cyst-check"></p>
-      <div id="cyst-image"></div>
-    </div>
-    <div class="table" tabindex="0" aria-label="Сравнение диагностических ориентиров">
-      <table><thead><tr><th scope="col">Образование</th><th scope="col">Типичное место</th><th scope="col">Что проверить</th></tr></thead><tbody id="cyst-table"></tbody></table>
-    </div>
-    <p>Если есть кровь, взвесь, утолщение стенки или диффузионные изменения, сопоставьте T1 FS, T2, ADC и усиление. В описании укажите сторону, размер, орган происхождения, сообщение с уретрой, влияние на просвет и наличие солидного компонента.</p>
-    <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12170129/">Опубликованный МР-атлас парауретральных и паравагинальных образований</a></p>
-  </section>
-  <section id="vag10-map" class="card"><h2>Карта МР-описания</h2><p>Черновик врача: незаполненные поля не означают норму. Для кист сначала определите эпицентр относительно промежностной мембраны и уретрального просвета.</p><div class="ec8-measure"><label>AP, мм<input type="number" min="0" step="0.1" id="vag10-ap"></label><label>Поперечный, мм<input type="number" min="0" step="0.1" id="vag10-tr"></label><label>Краниокаудальный, мм<input type="number" min="0" step="0.1" id="vag10-cc"></label></div><div id="vag10-fields" class="ec8-fields"></div><label>Дополнения: часы, шейка дивертикула, расстояние до меатуса, короткая ось и морфология узлов<textarea id="vag10-notes" rows="3"></textarea></label><label>Редактируемый черновик<textarea id="vag10-draft" rows="16"></textarea></label><button type="button" id="vag10-copy">Копировать</button><output id="vag10-status" aria-live="polite"></output></section>
-<section class="card" id="vag10-staging"><h2>Стадирование и протокол МРТ</h2><h3>Рак вульвы · FIGO 2021</h3><ul><li>I — ограничен вульвой; IA ≤2 см и глубина стромальной инвазии ≤1 мм (морфология), IB — больший размер или глубина.</li><li>II — нижняя треть уретры, влагалища или ануса при отрицательных узлах.</li><li>IIIA — верхние 2/3 уретры/влагалища, слизистая пузыря/прямой кишки либо регионарный метастатический депозит ≤5 мм. IIIB — депозит >5 мм; IIIC — экстракапсулярное распространение.</li><li>IVA — фиксация к тазовой кости или фиксированные/изъязвлённые регионарные узлы; IVB — отдалённые метастазы, включая тазовые узлы.</li></ul><p>ESUR 2021 использует FIGO 2009: в исторических схемах верхняя уретра/влагалище отмечались IVA. Не переносить старую стадию в FIGO 2021. Диаметр узла не равен размеру метастатического депозита.</p><p><a href="https://doi.org/10.1186/s13244-021-01075-6">ESUR 2021</a> · <a href="https://doi.org/10.1136/ijgc-2023-004486">ESGO 2023</a></p>
-<h3>Первичный рак влагалища · FIGO / TNM</h3><p>I — стенка влагалища; II — паравагинальная ткань без стенки таза; III — стенка таза; IVA — слизистая мочевого пузыря/прямой кишки или выход за пределы истинного таза; IVB — отдалённые метастазы. Верхние отделы: тазовые ЛУ, нижние: пахово-бедренные; пути перекрываются. Клиническая FIGO и МР-протяжённость документируются отдельно. Исключить первичную шейку, вульву и вторичный процесс.</p><p><a href="https://doi.org/10.1002/ijgo.70325">FIGO · обновление 2025</a></p>
-<h3>GE Signa Voyager 1,5 Т</h3><p>Обзор таза и паховых областей. HR T2 SAG и AX/COR по оси уретры или влагалища (толщина около 2–3 мм, малое FOV), T1 Dixon до контраста, DWI b800–1000 и ADC, T1 FS после контраста при сложном кистозном или солидном очаге. Для парауретральных образований при необходимости прицельная постмикционная серия, оценка шейки дивертикула в двух плоскостях. Если содержимое T1-яркое, оценить истинное усиление по сопоставимым до/после сериям или субтракции при наличии. Следить за неполным покрытием вульвы, газом, EPI-дисторсией; микроскопическую инвазию МРТ не исключает.</p></section>
-<dialog id="vag10-original"><button type="button" id="vag10-close">Закрыть</button><img id="vag10-original-image" alt=""><p id="vag10-original-caption"></p></dialog><div id="studies"></div>
-  <section id="anatomy">
-    <h2>Карта эндометриоза · нормальные ориентиры</h2>
+  </details>
+  <div id="studies"></div>
+  <details id="anatomy">
+    <summary>Карта эндометриоза · нормальные ориентиры</summary>
     <p>Открывайте срез с анатомическим ориентиром перед просмотром клинического примера. Точки торуса и ректовагинальной перегородки приблизительные.</p>
     <div id="anatomy-links" class="chips"></div>
     <p><a href="endometriosis.html?tab=cases">К клиническим случаям эндометриоза</a></p>
     <p><a href="https://doi.org/10.1007/s00330-025-11611-3">ESUR · протокол, лексикон и карта компартментов</a></p>
-  </section>
+  </details>
 </main>
 <script type="module" src="female-pelvis-clinical.js"></script>
 <script type="module" src="female-pelvis-navigator-return.js"></script><script type="module">

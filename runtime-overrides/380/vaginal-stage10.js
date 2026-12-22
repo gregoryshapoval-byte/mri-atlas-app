@@ -1,4 +1,6 @@
-import {femalePanel} from './female-console.js';
+import {bindViewer221,openForms} from './report-forms18.js';
+import {diagnostic,material} from './diagnostic-pairs.js';
+import {cases as atlasCases,leadingFrame} from './female-pelvis-navigator-data.js';
 import {dimensions,catalog} from './vaginal-stage10-data.js';
 import {cysts} from './female-pelvis-clinical-data.js';
 import {media} from './female-pelvis-clinical-media.js';
@@ -52,44 +54,176 @@ function scheme(t){
  s.append(el('figcaption','Условная топографическая схема · не МРТ. Цвет показывает область интереса, а не сегментированную границу.'));
  return s;
 }
-const comparisons={gartner:'skene',skene:'diverticulum',diverticulum:'skene',bartholin:'abscess-bartholin','abscess-bartholin':'bartholin',inclusion:'vulva-scc',mullerian:'gartner',normal:'vulva-scc','vulva-scc':'abscess-clitoris','vaginal-scc':'vaginal-paravaginal','vaginal-paravaginal':'vaginal-scc',angiomyxoma:'angiomyofibroblastoma',angiomyofibroblastoma:'angiomyxoma',melanoma:'vulva-scc',secondary:'vaginal-scc'};
+// The first line is the diagnosis, the second is the landmark to look for on T2.
+const locations={
+ gartner:['Киста Гартнера','Верхняя треть влагалища','Переднебоковая стенка выше промежностной мембраны.','Отделена от уретры.','Мюллерова киста может выглядеть так же.','гартнерова протока гарнера gartner'],
+ mullerian:['Мюллерова киста','Стенка влагалища · УЗИ','Киста в толще влагалищной стенки.','Проверьте границы с шейкой и уретрой.','Тип эпителия по изображению не определить.','мюллерова мюллеровская mullerian'],
+ bartholin:['Киста бартолиновой железы','Сбоку от входа во влагалище','Заднебоковое преддверие ниже промежностной мембраны.','Ближе к входу во влагалище, чем к меатусу.','Ищите воспаление стенки и усиливающийся узел.','бартолиновая бартолиновой бартолинит bartholin 4 8 часов'],
+ inclusion:['Киста включения','Подкожная клетчатка вульвы','Поверхностная киста вульвы.','Ищите связь с кожей или рубцом.','Кератин тоже может ограничивать диффузию.','эпидермоидная эпидермальная инклюзионная inclusion'],
+ skene:['Киста железы Скина','У наружного отверстия уретры','У меатуса, сбоку от дистальной уретры.','Проверьте связь с просветом на тонких T2.','Яркий сигнал на T1 возможен при белковом содержимом.','скина скена скине парауретральная skene'],
+ diverticulum:['Дивертикул уретры','Вдоль уретры, часто седловидно','Парауретральная полость, иногда с охватом уретры.','На тонких T2 ищите шейку в двух плоскостях.','Отсутствие видимой шейки не исключает дивертикул.','парауретральная уретральный седловидный дивертикул'],
+ nabothian:['Наботова киста','Строма шейки матки','Киста в строме шейки.','Проследите границу шейки и свода влагалища.','Глубокое многокистозное образование с солидной тканью требует отдельной оценки.','наботовы ретенционная эндоцервикса'],
+ obstruction:['Гидро- и гематокольпос','Расширен просвет влагалища','Содержимое растягивает просвет влагалища.','Проследите стенки до уровня препятствия.','При удвоении проверьте обе половины и почки.','гидрокольпос гематометрокольпос обструкция перегородка']
+};
+const comparisons={gartner:'mullerian',mullerian:'gartner',skene:'diverticulum',diverticulum:'skene',bartholin:'abscess-bartholin','abscess-bartholin':'bartholin',inclusion:'bartholin',nabothian:'gartner',obstruction:'gartner','vulva-scc':'abscess-clitoris','vaginal-scc':'vaginal-paravaginal','vaginal-paravaginal':'vaginal-scc',angiomyxoma:'angiomyofibroblastoma',angiomyofibroblastoma:'angiomyxoma',melanoma:'vulva-scc',secondary:'vaginal-scc'};
+const topic=id=>catalog.find(c=>c.id===id);
+const brief=c=>locations[c.id]?.slice(2,5)||[c.where,c.signs.split(/(?<=\.) /)[0],c.trap.split(/(?<=\.) /)[0]];
+function example(c,i){
+ const id=c.id;
+ let [description,conclusion]=c.report.split(/\s*Заключение:\s*/);
+ const set=(d,k)=>{description=d;conclusion=k};
+ switch(id){
+  case 'gartner':
+   set(['В передней стенке влагалища определяется округлая тонкостенная киста с высоким сигналом на T2.','В передней стенке влагалища определяются две смежные кисты.','В передневерхней стенке влагалища определяется многодольчатое кистозное образование.'][i],
+    i===1?'По локализации наиболее вероятны кисты Гартнерова протока.':'По локализации наиболее вероятна киста Гартнерова протока.');break;
+  case 'bartholin':
+   if(i===3)set('На МРТ в заднебоковом отделе преддверия ниже промежностной мембраны определяется киста без контрастного усиления. Отдельно виден дивертикул уретры.','Киста бартолиновой железы. Сопутствующий дивертикул уретры.');
+   break;
+  case 'mullerian':set('В правой переднебоковой стенке влагалища на УЗИ определяется отграниченное кистозное образование.','Киста стенки влагалища. В данном наблюдении мюллеров тип подтверждён гистологически.');break;
+  case 'diverticulum':
+   set(['По заднему контуру уретры определяется однокамерная жидкостная полость с уровнем содержимого.','Жидкостное образование U-образно охватывает уретру.','Кпереди от уретры определяется многокамерное жидкостное образование с перегородками.',
+    'Вдоль уретры определяется сложное кистозное образование, охватывающее уретру.','Многокамерное жидкостное образование охватывает уретру.','На постмикционной серии виден контрастный препарат в парауретральной полости.','Справа по заднебоковому контуру уретры определяется седловидное жидкостное образование.'][i],
+    ['Вероятен простой дивертикул уретры.','МР-картина седловидного дивертикула уретры.','МР-картина сложного многокамерного дивертикула уретры.','По данным публикации, рецидив дивертикула уретры.','МР-признаки сложного дивертикула уретры.','Дивертикул с сообщением с просветом уретры.','МР-признаки седловидного дивертикула уретры.'][i]);break;
+  case 'obstruction':set('Просвет влагалища расширен за счёт содержимого с высоким сигналом на T1 до уровня поперечной перегородки. В полости матки также определяется геморрагическое содержимое.','Гематометрокольпос на фоне обструкции влагалища.');break;
+  case 'abscess-bartholin':set('В области бартолиновой железы определяется жидкостная полость с установленным катетером.','Состояние после дренирования абсцесса бартолиновой железы.');break;
+  case 'vulva-upper':set('Опухоль вульвы распространяется на '+['проксимальный отдел уретры.','верхние отделы влагалища.','стенку прямой кишки.'][i],i===2?'Подозрение на инвазию прямой кишки. Вовлечение слизистой требует подтверждения.':'МР-признаки местно-распространённой опухоли вульвы.');break;
+  case 'vulva-scc':set(i<4?'В вульве определяется узловое образование с ограничением диффузии и контрастным усилением.':'В мягких тканях вульвы определяется локальное утолщение с контрастным усилением.','МР-признаки опухоли вульвы. Гистологический тип устанавливают морфологически.');break;
+  case 'vulva-nodes':
+   if(i<2)set('В левой паховой области определяется увеличенный неоднородный лимфоузел с высоким сигналом на DWI.','Паховый лимфоузел подозрителен на метастатическое поражение.');
+   else if(i===2)set('На постконтрастной T1 определяется изменение структуры левой наружной запирательной мышцы.','МР-признаки вовлечения левой наружной запирательной мышцы.');
+   else set('В области вульвы определяется участок высокого сигнала на DWI.','Участок соответствует первичному образованию вульвы по данным публикации. Статус лимфоузлов по этому кадру не оценивается.');break;
+  case 'vaginal-scc':set('Определяется локальное утолщение стенки влагалища с контрастным усилением. Прилежащая паравагинальная клетчатка сохранена.','МР-признаки опухоли влагалища без убедительного распространения за пределы стенки.');break;
+  case 'urethral-cancer':set('В стенке уретры определяется солидный узел с контрастным усилением.','Подозрение на опухоль уретры. Необходима морфологическая верификация.');break;
+ }
+ return {id:'vag-'+id,title:c.title,description,conclusion:conclusion[0].toUpperCase()+conclusion.slice(1),
+  notice:id==='mullerian'?'УЗИ · пример из публикации.':!c.panels.length?'Учебный пример без МР-снимка.':
+   'Учебный пример по теме. '+(id==='bartholin'&&i===3?'Описаны только МР-панели A–C.':c.panels[i].label)};
+}
+
 export function mountVaginal(){
- const $=id=>document.getElementById(id),root=$('cyst-image'),query=$('vag10-query'),group=$('vag10-group'),select=$('vag10-select'),dialog=$('vag10-original');
- const opt=(v,t)=>{const n=el('option',t);n.value=v;return n;};
- const zoom=(src,label)=>{$('vag10-original-image').src=src;$('vag10-original-image').alt=label;$('vag10-original-caption').textContent=label;dialog.showModal();};
+ const $=id=>document.getElementById(id),root=$('cyst-image'),query=$('vag10-query'),index=$('vIndex'),reader=$('vReader');
+ const dialog=$('vag10-original'),diff=$('vDiff'),compare=$('vCompare'),report=$('formLink18');
+ let active,frame=0;
+ const zoom=(src,label)=>{$('vag10-original-image').src=src;$('vag10-original-image').alt=label;$('vag10-original-caption').textContent=label;dialog.showModal()};
  $('vag10-close').onclick=()=>dialog.close();
- for(const g of new Set(catalog.map(t=>t.group)))group.append(opt(g,g));
- let selected='gartner';
- function render(id,start=0){
-  const c=catalog.find(x=>x.id===id);if(!c)return;
-  selected=c.id;
-  $('cyst-name').textContent=c.title;$('cyst-where').textContent=c.group;$('cyst-check').textContent='';
-  root.replaceChildren();
-  const refs=el('div',null,'ec8-controls');refs.append(...normalLinks(id,0));
-  if(c.panels.length)root.append(frameViewer(c.panels,{start,zoom,onFrame:i=>refs.replaceChildren(...normalLinks(id,i))}));
-  else root.append(el('p','Отдельный подтверждённый локальный МР-пример отсутствует. Ниже схема и клинические ориентиры.','ec-note'));
-  femalePanel('vag',c,root.firstElementChild);if(c.id==='mullerian')root.append(el('p','Локальный пример — УЗИ, не МРТ.','ec-note'));
-  root.append(scheme(c),el('h4','Локализация'),el('p',c.where),el('h4','МР-признаки и ориентиры'),el('p',c.signs),el('h4','Дифференциальная диагностика и ловушки'),el('p',c.trap),refs,link('Клинический источник',c.source),editableReport(c.report));
-  if(media[id]?.related)root.append(link(media[id].related.title,media[id].related.url));
-  const other=catalog.find(x=>x.id===comparisons[id]);
-  if(other?.panels.length){const box=el('details');box.append(el('summary','Сопоставить: '+other.title+' · отдельный пример'),frameViewer(other.panels,{zoom}),el('p',other.where),el('p',other.signs));root.append(box);}
-  for(const b of $('cyst-buttons').children)b.setAttribute('aria-pressed',String(b.dataset.cyst===id));
+ const urlFor=(id,i)=>{
+  const u=new URL(location.href);
+  u.hash='cysts';
+  for(const key of ['vagcase','frame'])u.searchParams.delete(key);
+  if(id){u.searchParams.set('vagcase',id);u.searchParams.set('frame',i)}
+  return u;
+ };
+ const top=()=>$('cysts').scrollIntoView({block:'start',behavior:'instant'});
+ const groups=[
+  ['Воспаление и абсцессы',catalog.filter(c=>c.group==='Воспаление')],
+  ['Эндометриоз и доброкачественные опухоли',catalog.filter(c=>c.group==='Доброкачественные опухоли')],
+  ['Злокачественные опухоли и лимфоузлы',catalog.filter(c=>c.group==='Онкология')]
+ ];
+ const normalize=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]+/g,' ').trim();
+ function addChoice(parent,c){
+  const [name,hint]=locations[c.id]||[c.title,c.panels.length?'Кадров · '+c.panels.length:'Без МР-снимка'];
+  const b=button('',()=>choose(c.id));b.dataset.cyst=c.id;
+  b.append(el('span',name),el('small',hint));parent.append(b);
  }
- function update(preferred=selected,start=0){
-  const term=query.value.trim().toLowerCase();
-  const list=catalog.filter(c=>(!group.value||group.value===c.group)&&(!term||[c.title,c.group,c.where,c.signs,c.trap].join(' ').toLowerCase().includes(term)));
-  select.replaceChildren(...list.map(c=>opt(c.id,c.title)));$('vag10-count').textContent='Тем: '+list.length+' / '+catalog.length;
-  if(list.some(c=>c.id===preferred))select.value=preferred;
-  if(list.length)render(select.value,start);else{$('cyst-name').textContent='Нет совпадений';$('cyst-where').textContent='';root.replaceChildren();for(const b of $('cyst-buttons').children)b.setAttribute('aria-pressed','false');}
+ for(const id of Object.keys(locations))addChoice($('cyst-buttons'),topic(id));
+ const normal=index.querySelector('[data-cyst=normal]');normal.onclick=()=>choose('normal');
+ for(const [name,list] of groups){
+  const block=el('details'),items=el('div',null,'vList');
+  block.append(el('summary',name+' · '+list.length),items);
+  for(const c of list)addChoice(items,c);
+  $('vGroups').append(block);
  }
- function show(id,start=0){query.value=group.value='';update(id,start);}
- query.oninput=group.onchange=()=>update();select.onchange=()=>render(select.value);
- $('vag10-reset').onclick=()=>show('gartner');
- const fields=['Эпицентр / сторона / треть влагалища','Промежностная мембрана','Связь с меатусом / шейка к уретре','Солидный компонент / стенка / перегородки','Сигнал T1/T2, DWI и ADC','Усиление','Клитор / наружные половые органы','Уретра — нижняя треть и верхние 2/3','Влагалище — нижняя треть и верхние 2/3','Паравагинальная клетчатка / леваторы','Слизистая пузыря','Анальный канал / слизистая прямой кишки','Пахово-бедренные узлы справа','Пахово-бедренные узлы слева','Тазовые узлы'];
- const controls=[];for(const field of fields){const l=el('label',field),s=el('select');for(const t of ['Не оценено','Без подозрительных изменений','Изменено / подозрительно','Неопределённо','Вне зоны сканирования'])s.append(opt(t,t));l.append(s);$('vag10-fields').append(l);controls.push([field,s]);s.onchange=assessment;}
- function assessment(){const size=['ap','tr','cc'].map(k=>$('vag10-'+k).value);const valid=size.every(v=>v!==''&&Number.isFinite(+v)&&+v>0);$('vag10-draft').value='МР-описание влагалища / вульвы / парауретральной области.\nРазмеры: '+(valid?size.join(' × ')+' мм':'не оценены / неопределённы')+'.\n'+controls.map(([k,s])=>k+': '+s.value).join('.\n')+'.\n'+$('vag10-notes').value+'\nЗаключение: эпицентр, местная распространённость, узлы и степень уверенности отдельно. Стадирование зависит от гистологии и клинического обследования.';}
- for(const k of ['ap','tr','cc','notes'])$('vag10-'+k).oninput=assessment;
- $('vag10-copy').onclick=async()=>{const a=$('vag10-draft');try{await navigator.clipboard.writeText(a.value);$('vag10-status').textContent='Скопировано';}catch{a.focus();a.select();$('vag10-status').textContent='Выделено для ручного копирования';}};assessment();
- const q=new URLSearchParams(location.search);const target=q.get('vagcase')||location.hash.slice(1);show(catalog.some(c=>c.id===target)?target:'gartner',q.get('frame')||0);
- return {show,selected:()=>selected};
+ const choices=[...index.querySelectorAll('[data-cyst]')];
+ function filter(){
+  const terms=normalize(query.value).split(' ').filter(Boolean);
+  let count=0;
+  for(const b of choices){
+   const c=topic(b.dataset.cyst);
+   const labels=locations[c.id]||[];
+   const text=normalize([c.id,c.title,c.group,c.where,labels[0],labels[1],labels[2],labels[5]].join(' '));
+   b.hidden=!terms.every(term=>text.includes(term));
+   if(!b.hidden)count++;
+  }
+  $('vag10-reset').hidden=!terms.length;
+  $('cyst-buttons').hidden=!$('cyst-buttons').querySelector('button:not([hidden])');
+  index.querySelector('h2').hidden=$('cyst-buttons').hidden;
+  for(const g of $('vGroups').children){
+   g.hidden=!g.querySelector('button:not([hidden])');
+   g.open=!!terms.length&&!g.hidden;
+  }
+  $('vag10-count').textContent=!terms.length?'':count?'Найдено тем · '+count:'Ничего не найдено. Попробуйте название структуры.';
+ }
+ query.oninput=filter;
+ $('vag10-reset').onclick=()=>{query.value='';filter();query.focus()};
+ function toggleDiff(open){
+  diff.setAttribute('aria-expanded',String(open));compare.hidden=!open;
+  diff.textContent=open?'Закрыть':'Отличия';
+  compare.replaceChildren();
+  if(!open)return;
+  const peer=topic(comparisons[active.id]||'normal');
+  compare.append(el('h3',active.title),el('p',brief(active)[0]),el('h3',peer.title+(peer.id==='mullerian'?' · УЗИ':'')),el('p',brief(peer)[0]));
+  if(peer.panels.length){
+   const viewer=frameViewer(peer.panels,{zoom});
+   compare.append(viewer);
+   diagnostic(viewer,{caseId:'vag-'+peer.id,nonMRI:peer.id==='mullerian',sign:brief(peer)[0],noPair:true});
+  }
+  compare.append(button('Открыть · '+peer.title,()=>choose(peer.id)));
+ }
+ diff.onclick=()=>{toggleDiff(compare.hidden);top()};
+ report.onclick=()=>{if(active&&active.id!=='normal')openForms([example(active,frame)],report)};
+ function render(c,start){
+  active=c;toggleDiff(false);root.replaceChildren();
+  index.hidden=!!c;reader.hidden=!c;
+  for(const b of choices)b.setAttribute('aria-pressed',String(!!c&&c.id===b.dataset.cyst));
+  if(!c)return;
+  const id=c.id,normalView=id==='normal';
+  $('cyst-name').textContent=c.title+(id==='mullerian'?' · УЗИ':'');
+  report.hidden=diff.hidden=normalView;
+  $('vChoose').textContent=normalView?(history.state?.prior?'‹ Вернуться к находке':'Кисты и патология'):'Норма';
+  const note=el('div',null,'vBrief'),refs=el('div',null,'vNormal');
+  note.dataset.fc='vag-'+id;
+  const [sign,axis,limit]=brief(c);
+  for(const [name,value] of [['Признак',sign],['Отличие',axis],['Ловушка',limit]]){
+   const row=el('p',value);row.prepend(el('b',name+' · '));note.append(row);
+  }
+  root.append(note);
+  function update(i){
+   frame=i;refs.replaceChildren(...normalLinks(id,i));
+   bindViewer221(note,id,normalView?null:example(c,i),normalView);
+   if(i!==+new URLSearchParams(location.search).get('frame'))history.replaceState(history.state,'',urlFor(id,i));
+  }
+  if(c.panels.length)root.append(frameViewer(c.panels,{start,zoom,onFrame:update}));
+  else{update(0);root.append(el('p','Отдельного МР-снимка нет. Ниже учебная схема и клинические ориентиры.','ec-note'))}
+  const peer='vag-'+(normalView?'gartner':comparisons[id]||'normal'),other=atlasCases.find(x=>x.id===peer);
+  diagnostic(root,{caseId:'vag-'+id,nonMRI:id==='mullerian',currentNormal:normalView,normal:peer==='vag-normal',title:other?.title,axis,sign,limit,peerSign:brief(topic(peer.slice(4)))[0],frame:material(atlasCases,peer,leadingFrame)});
+  root.append(refs,scheme(c));
+  const more=el('details');
+  more.append(el('summary','Полный разбор'),el('h3','Локализация'),el('p',c.where),el('h3','МР-признаки'),el('p',c.signs),el('h3','Ловушки'),el('p',c.trap),link('Клинический источник',c.source));
+  if(media[id]?.related)more.append(el('p'),link(media[id].related.title,media[id].related.url));
+  root.append(more);
+ }
+ function choose(id){
+  const c=topic(id);if(!c)return;
+  history.pushState({vaginal:true,fromMenu:!active,prior:active?.id},'',urlFor(id,0));
+  render(c,0);top();
+ }
+ function menu(){
+  query.value='';filter();
+  if(history.state?.vaginal&&history.state.fromMenu){history.back();return}
+  history.replaceState(null,'',urlFor(null));render(null);top();
+ }
+ $('vBack').onclick=menu;
+ $('vChoose').onclick=()=>{
+  if(active.id!=='normal')choose('normal');
+  else if(history.state?.prior)history.back();
+  else menu();
+ };
+ function restore(){
+  const q=new URLSearchParams(location.search),hash=location.hash.slice(1);
+  const c=topic(hash)||topic(q.get('vagcase'));
+  render(c,q.get('frame')||0);
+  if(c||hash==='cysts'||hash==='vag10-map')top();
+ }
+ window.addEventListener('popstate',restore);
+ restore();
 }

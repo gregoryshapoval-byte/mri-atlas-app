@@ -164,7 +164,9 @@ export function diagnosticBar(root,stage,take,compare,allowed){
   if(!root.querySelector('[data-diagnostic]')){
    const style=make('style',css);style.dataset.diagnostic='';root.append(style);
   }
-  bar.append(ref,field,more,error);root.append(bar);
+  if(offer.nonMRI)bar.append(ref,error);
+  else bar.append(ref,field,more,error);
+  root.append(bar);
  };
 }
 

@@ -27,6 +27,16 @@ with h['serve']() as url,h['sync_playwright']() as pw:
    print(width,id,top,y,visible)
    if not visible or y>=height:errors.append((id,top,y,visible))
    src=panel.evaluate("e=>e.nextElementSibling.querySelector('img').src")
+   if id=='vag-skene':
+    p.locator('#vDiff').click()
+    assert 'Дивертикул' in p.locator('#vCompare').inner_text()
+    p.locator('#vDiff').click()
+    p.locator('#formLink18').click()
+    assert 'Скина' in p.locator('dialog.f18[open] [data-section=conclusion]').inner_text()
+    assert not p.locator('textarea').count()
+    p.locator('dialog.f18[open] .fTop button').click()
+    assert panel.evaluate("e=>e.nextElementSibling.querySelector('img').src")==src
+    continue
    for i in [0,1,2]:
     panel.locator('nav button').nth(i+1).click()
     if not i:panel.locator('a').first.wait_for()

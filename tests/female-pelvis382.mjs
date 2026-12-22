@@ -164,6 +164,7 @@ try {
         [media[id].width,media[id].height],id);
     }
     for(const {id} of cysts){
+      await page.locator('#vBack').click();
       const button=page.locator('[data-cyst="'+id+'"]');
       await button.click();
       assert.equal(await button.getAttribute('aria-pressed'),'true',id);

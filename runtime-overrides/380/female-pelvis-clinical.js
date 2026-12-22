@@ -1,6 +1,7 @@
-import {cysts, tracks, landmarks, landmarkUrl} from './female-pelvis-clinical-data.js';
+import './frame-compare.js';
+import {tracks, landmarks, landmarkUrl} from './female-pelvis-clinical-data.js';
 import {media} from './female-pelvis-clinical-media.js';
-import {mountVaginal,catalog} from './vaginal-stage10.js';
+import {mountVaginal} from './vaginal-stage10.js';
 import {drawScheme} from './female-pelvis-clinical-schemes.js';
 
 const byId = id => document.getElementById(id);
@@ -35,21 +36,6 @@ function showMedia(container, id) {
   if (example.related) container.append(link(example.related.title, example.related.url));
 }
 
-let vaginal;
-function showCyst(id){vaginal?.show(id);}
-for(const row of cysts){
-  const button=create('button',row.title);
-  button.type='button';
-  button.dataset.cyst=row.id;
-  button.addEventListener('click',()=>showCyst(row.id));
-  byId('cyst-buttons').append(button);
-  const tr=create('tr');
-  const th=create('th',row.title);
-  th.scope='row';
-  tr.append(th,create('td',row.where),create('td',row.check));
-  byId('cyst-table').append(tr);
-}
-
 // Keep archived fragment links, direct the visible menu to the active galleries.
 const primary={
  adenomyosis:'adenomyosis.html?caseAdeno=diffuse',fibroids:'fibroids.html?caseMyoma=typical',
@@ -81,15 +67,13 @@ for(const [id,section] of Object.entries(tracks)){
 }
 
 for(const item of landmarks)byId('anatomy-links').append(link(item[0],landmarkUrl(item)));
-vaginal=mountVaginal();
-function openTarget(){
-  const id=location.hash.slice(1);
-  if(id&&archive.contains(byId(id)))archive.open=true;
-  const target=catalog.some(c=>c.id===id)?id:null;
-  if(target)showCyst(target);
-  if(target)byId('cysts').scrollIntoView();
-  else if(id)byId(id)?.scrollIntoView();
+mountVaginal();
+function revealArchive(){
+ const target=byId(location.hash.slice(1));
+ if(!target)return;
+ if(archive.contains(target))archive.open=true;
+ if(target.matches('details'))target.open=true;
+ if(archive.contains(target)||target.matches('details'))target.scrollIntoView();
 }
-window.addEventListener('hashchange',openTarget);
-if(location.hash){const id=location.hash.slice(1);
-  if(id&&archive.contains(byId(id)))archive.open=true;if(catalog.some(c=>c.id===id))byId('cysts').scrollIntoView();else byId(id)?.scrollIntoView();}
+window.addEventListener('hashchange',revealArchive);
+revealArchive();
