@@ -1,3 +1,4 @@
+import {projectPoint} from './brain-screen-labels.js';
 import './webview421.js';
 import {setupPosition} from './anatomy-position.js';
 import {zoneSeries,resolveSeriesFrame,flowPosition} from './viewer-series-flow.js';
@@ -121,6 +122,14 @@ class Viewer{
  focusAnatomyPoint(){
   const f=this.series.frames[this.index],point=footView?footView.footPoint(this.ann.slice(f),this.focusedStructure):this.ann?.slice(f)?.points.find(p=>p.structure===this.focusedStructure),w=this.stage.clientWidth,h=this.stage.clientHeight;
   if(!point){this.reset();return;}
+  if(wrist&&w&&h){
+   // Use the same orientation as the marker, including fingers-up series.
+   this.zoom=Math.min(5,fitZoom(this)*1.65);
+   this.x=this.y=0;
+   const {sx,sy}=projectPoint(point,f,this,w,h);
+   this.x=w/2-sx;this.y=h/2-sy;
+   this.transform();return;
+  }
   if(w&&h){const k=Math.min(w/700,h/760),zoom=Math.min(5,fitZoom(this)*1.65);this.zoom=zoom;this.x=-(point.x-f.width/2)*400*k/f.width*zoom;this.y=-(point.y-f.height/2)*400*k/f.width*zoom;this.transform();}
  }
  reset(keepDisplay=false){this.focusedStructure=null;if(this.gestures)this.gestures.lastTap=0;this.applyDefaultView();footView?.fitFoot(this,fittedView);if(!keepDisplay)applyDisplay(this,{bright:100,ct:100});this.transform();this.syncFitBaseline?.()}
