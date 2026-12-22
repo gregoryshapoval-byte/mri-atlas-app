@@ -16,6 +16,17 @@ else if(document.referrer && new URL(document.referrer).origin===location.origin
 }
 document.title=info.title+' · MRI Atlas';
 $('heading').textContent=info.title;
+if(window.self===window.top){
+ const peers=Object.entries(topics).filter(([,item])=>item.area===info.area);
+ if(peers.length>1){
+  const pick=document.createElement('select');
+  pick.id='focusTopics';pick.setAttribute('aria-label','Выбор сравнения');
+  pick.style.cssText='display:block;width:100%;min-width:0;max-width:100%;height:44px;background:#163142;color:#e5f7fb;border:1px solid #49867e;border-radius:9px;font:15px system-ui;margin:6px 0';
+  for(const [key,item] of peers)pick.add(new Option(item.title,key,false,key===topic));
+  pick.onchange=()=>{const url=new URL(location.href);url.searchParams.set('topic',pick.value);url.searchParams.delete('shot');url.searchParams.delete('panel421');url.hash='';location.assign(url)};
+  $('heading').after(pick);
+ }
+}
 for(const [id,value] of [['hint',info.clue],['trap',info.trap],['write',info.write]])$(id).textContent=value;
 function addLink(host,label,url){
  const a=document.createElement('a');a.textContent=label;a.href=url;host.append(a);

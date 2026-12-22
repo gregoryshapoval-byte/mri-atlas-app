@@ -165,6 +165,15 @@ export function mountWhiteMatterPatternMenu(controls,pattern,conditions,hasScans
  return ()=>{
   const c=items.find(x=>x.id===pattern.value)??items[0];icon.src=iconFor(c.id);
   heading.textContent=c.title;
+  const count=conditions.filter(x=>x.id!=='all').length;
+  if(count>1){
+   const badge=summary.querySelector('b')||e('b','Выбор · '+count);
+   badge.style.cssText='white-space:nowrap;color:#90e3d3;font:600 13px system-ui;flex:none';
+   heading.style.minWidth='0';
+   summary.style.gridTemplateColumns='36px auto minmax(0,1fr) 16px';
+   summary.insertBefore(badge,heading);
+   summary.setAttribute('aria-label','Выбор патологии ('+count+'). '+c.title);
+  }
   for(const [id,choice]of buttons)choice.setAttribute('aria-pressed',String(id===pattern.value));
  };
 }

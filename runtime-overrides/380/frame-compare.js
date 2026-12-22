@@ -421,14 +421,14 @@ function compact(){
  const intro=[];
  for(let n=target;n&&n!==document.body;n=n.parentElement){
   for(let prev=n.previousElementSibling;prev;prev=prev.previousElementSibling){
-   if(prev.matches('#formLink18,#atlasTasks,header,script,style,dialog,h1,summary,main,.clinicalKeys,#clinicalKeys,#clinicalBrief,.clinicalBrief,.review13,atlas-ab,.caseChoices,#caseChoices,.liver-case-filters,.pcOptions,.pcStrip,.fcStrip,.bBrief,.hepBrief,.bTools,.bViewer,.pcOld,[data-compact13],.tabs,.sectionTabs,.rectal-tabs,.atlasTools251,.ovNav,.eyebrow,.pcBar,.fcBar')||
+   if(prev.matches('atlas-choice-desk,#formLink18,#atlasTasks,header,script,style,dialog,h1,summary,main,.clinicalKeys,#clinicalKeys,#clinicalBrief,.clinicalBrief,.review13,atlas-ab,.caseChoices,#caseChoices,.liver-case-filters,.pcOptions,.pcStrip,.fcStrip,.bBrief,.hepBrief,.bTools,.bViewer,.pcOld,[data-compact13],.tabs,.sectionTabs,.rectal-tabs,.atlasTools251,.ovNav,.eyebrow,.pcBar,.fcBar')||
     prev.querySelector('h1,atlas-ab')||!prev.offsetHeight)continue;
    if(prev.matches('#perianalFollowupChoice,label[for=perianalFollowupChoice]'))continue;
    if(prev.matches('select,label')&&prev.parentElement.querySelector(':scope > select:only-of-type')&&!prev.parentElement.querySelector('input'))continue;
    intro.push(prev);
   }
  }
- if(page==='rectal-cancer')intro.push(...document.querySelectorAll('.rectal-heading > :not(h1,#atlasTasks,#formLink18,#clinicalKeys,#clinicalBrief)'));
+ if(page==='rectal-cancer')intro.push(...document.querySelectorAll('.rectal-heading > :not(h1,atlas-choice-desk,#atlasTasks,#formLink18,#clinicalKeys,#clinicalBrief)'));
  if(!intro.length)return true;
  const first=intro[intro.length-1],toggle=button('',()=>set(toggle.getAttribute('aria-expanded')==='false'));
  toggle.className='intro14';
@@ -437,7 +437,7 @@ function compact(){
  function set(open){
   for(const n of intro)n.toggleAttribute('data-intro14',!open);
   toggle.setAttribute('aria-expanded',String(open));
-  toggle.textContent=open?'Свернуть выбор и справку ↑':page==='orads-mri'?'Расчёт O-RADS и справка ↓':'Выбор и справка ↓';
+  toggle.textContent=open?'Свернуть выбор и справку ↑':page==='orads-mri'?'Расчёт O-RADS и справка ↓':document.querySelector('atlas-choice-desk')?'Фильтры и справка ↓':'Выбор и справка ↓';
  }
  const reveal=n=>{if(n&&intro.some(el=>el.contains(n)))set(true)};
  const params=new URLSearchParams(location.search);

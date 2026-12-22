@@ -4,30 +4,16 @@ const id=name=>document.getElementById(name);
 const make=(tag,label='')=>{const el=document.createElement(tag);el.textContent=label;return el};
 const action=(label,fn)=>{const b=make('button',label);b.type='button';b.onclick=fn;return b};
 const css=`
-.atlasCaseKeys,.atlasCopy{display:flex;gap:4px;flex-wrap:wrap;margin:5px 0}
+.atlasCaseKeys{display:flex;gap:4px;flex-wrap:wrap;margin:5px 0}
 .atlasCaseKeys{position:sticky;top:0;z-index:11;background:#101b25;padding:4px 0}
-.atlasCaseKeys button,.atlasCopy button{border:1px solid #33586a;border-radius:10px;min-height:44px;min-width:0;padding:4px;background:#182d3b;color:#a6e6db;cursor:pointer;font:600 clamp(11px,3.2vw,14px)/1.25 system-ui;overflow-wrap:anywhere;white-space:normal}
+.atlasCaseKeys button{border:1px solid #33586a;border-radius:10px;min-height:44px;min-width:0;padding:4px;background:#182d3b;color:#a6e6db;cursor:pointer;font:600 clamp(11px,3.2vw,14px)/1.25 system-ui;overflow-wrap:anywhere;white-space:normal}
 .atlasCaseKeys button{flex:1}
-.atlasCopy button{font-size:13px;padding:5px 9px}
-.atlasCopy textarea{width:100%;height:100px;box-sizing:border-box}
 .atlasCaseBrief{font:14px/1.35 system-ui;color:#e5edf5;background:#122c31;border-left:3px solid #82ddcd;padding:8px 10px;border-radius:9px;margin:6px 0;max-height:23svh;overflow:auto;overflow-wrap:anywhere}
 .atlasCaseBrief b{color:#87ead6}
 .atlasCaseBrief div+div{margin-top:5px}
 .atlasCaseBrief div:last-child b{color:#ffdaaa}
 @media(max-height:460px){.atlasCaseKeys{position:static}}
 `;
-function copyControls(node,label){
- const box=make('div'),status=make('span'),fallback=make('textarea');box.className='atlasCopy';
- status.setAttribute('role','status');fallback.hidden=true;fallback.readOnly=true;fallback.setAttribute('aria-label','Скопировать вручную');
- box.append(action('Скопировать пример',async()=>{
-   const value=node.innerText.trim();if(!value)return;
-   const text='Учебный пример · '+label+'\n'+value;
-   try{await navigator.clipboard.writeText(text);status.textContent='Скопировано'}
-   catch{fallback.hidden=false;fallback.value=text;fallback.focus();fallback.select();status.textContent='Скопируйте выделенный текст.'}
- }),status,fallback);
- node.after(box);
- new MutationObserver(()=>{status.textContent='';fallback.hidden=true;fallback.value=''}).observe(node,{subtree:true,characterData:true,childList:true});
-}
 function jump(node,bar){
  if(!node)return;
  for(let p=node;p;p=p.parentElement){
@@ -46,14 +32,6 @@ function init(){
  if(reports.length||id('report-bpe')){
    void import("./breast-console.js");
    document.head.append(make('style',css));
-   for(const node of main.querySelectorAll("#report-bpe blockquote"))copyControls(node,"Фоновое усиление");
-   for(const node of reports){
-     // Keep case answers and their controls inside the existing reveal/quiz gate.
-     for(const p of node.querySelectorAll('p')){
-       const name=p.querySelector('strong,b')?.textContent||'';
-       if(/^(Описание|Заключение)/.test(name))copyControls(p,name.replace(/[.:]$/,''));
-     }
-   }
    return;
  }
  const orb=id('signs')&&id('diff')&&id('conclusion');
@@ -89,7 +67,5 @@ function init(){
  if(report)bar.append(action('Описание',()=>jump(report,bar)));
  if(conclusion)bar.append(action('Вывод',()=>jump(conclusion,bar)));
  else if(id('limit'))bar.append(action('1,5 Т',()=>jump(id('limit'),bar)));
- if(!post&&report)copyControls(report,'Описание');
- if(conclusion)copyControls(conclusion,'Заключение');
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();

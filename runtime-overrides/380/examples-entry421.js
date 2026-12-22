@@ -202,6 +202,13 @@ export function installForms(page){
 if(typeof document!=='undefined'){
  const page=location.pathname.split('/').pop().replace(/\.html$/,'');
  const load=()=>installForms(page);
+ const ready=()=>requestAnimationFrame(()=>{
+  installChoiceDesk(page);
+  // Some controllers defer mounting or folding the original pickers.
+  setTimeout(()=>installChoiceDesk(page),480);
+ });
+ if(document.readyState==='complete')ready();
+ else window.addEventListener('load',ready,{once:true});
  if(hasExamples(page)){
   // Some viewers move the original heading into a collapsed reference during startup.
   if(document.readyState!=='complete')window.addEventListener('load',load,{once:true});
@@ -245,4 +252,180 @@ function followExample(page,entry){
  for(const name of ['scroll','resize','pageshow','focusin','focusout','close','toggle','hashchange'])window.addEventListener(name,queue,true);
  new ResizeObserver(queue).observe(document.body);
  queue();
+}
+
+// Entry points only. Clinical content and selection state belong to the page.
+function installChoiceDesk(page){
+ const one=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+ const visible=n=>n&&n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden';
+ const near=n=>visible(n)&&n.getBoundingClientRect().top+scrollY<550;
+ if(window.self!==window.top||one('atlas-choice-desk'))return;
+ const entry=one('#formLink18');
+ // Only remove a second call to the identical page library, never the active case report.
+ const twin=one('#clinicalKeys [data-page-sample]');
+ if(near(entry)&&near(twin)){
+  const bar=twin.parentElement;
+  twin.remove();
+  bar.style.gridTemplateColumns='repeat('+bar.childElementCount+',minmax(0,1fr))';
+ }
+ const heading=all('main h1,body>h1').find(visible);
+ const shortList={
+  'mullerian-anomalies':'select[aria-label="Клинический случай"]',
+  'pelvic-prolapse':'select[aria-label="Клинический пример"]',
+  'female-post-treatment':'select[aria-label="Клинический пример"]',
+  'prostate-recurrence':'select[aria-label="Клинический пример после лечения"]',
+  'testis-benign':'#real305 select.p10-select',
+  'presacral-masses':'#presacralCaseSelect',
+  'acl-postop':'select[aria-label="Выбор примера"]',
+  'knee-arthritis':'select[aria-label="Выбор примера"]',
+  'rectal-post-treatment':one('#postScenarioSelect')?.options.length?'#postScenarioSelect':'#caseSelect',
+  'sacroiliitis':'#navigator252Pattern','biliary-mrcp':'#variant420',
+  'adrenals':'#adrenals-pattern'
+ };
+ const sections={
+  'breast-mri':'#choices button[data-case]',
+  'tunnel-neuropathies':'#choices button[data-case]',
+  'stress-fractures':'#choices button[data-case]',
+  'diffuse-liver':'button[data-feature]',
+  'pancreatic-solid':'button[data-feature]',
+  'disc-nerve':'button[data-feature]',
+  'renal-bosniak':'button[data-feature]',
+  'cervical-cancer':'button[data-feature]',
+  'knee':'button[data-feature]',
+  'schizas':'button[data-type]'
+ };
+ const entries=[];
+ function source(selector,label){
+  const n=one(selector);
+  if(!n||!n.options?.length||n.closest('dialog,.wPick'))return;
+  if((near(n)||page==='knee-bursae')&&!n.matches('#ls4-case,#elbow-group,#elbow-case')){
+   // Leave the native list in place, including the original accessible name.
+   n.style.minHeight='44px';
+   n.style.maxWidth='100%';
+   n.style.minWidth='0';
+   n.style.borderColor='#4b9d92';
+   n.dataset.choiceCount=n.options.length;
+   n.title=label+' · '+n.options.length;
+   if(!n.dataset.choiceBadge&&!n.closest('nav,label,.caseChoices,.wPick')&&!n.parentElement.matches('.steps')&&['block','flow-root'].includes(getComputedStyle(n.parentElement).display)){
+    n.dataset.choiceBadge='1';
+    const badge=document.createElement('span');
+    badge.style.cssText='display:block;font:600 12px/1.35 system-ui;color:#91ddce;margin:0 0 2px;white-space:nowrap;grid-column:1/-1';
+    badge.setAttribute('aria-hidden','true');
+    const count=()=>{badge.textContent=label+' · '+n.options.length};
+    count();n.before(badge);
+    new MutationObserver(count).observe(n,{childList:true});
+   }
+   return;
+  }
+  entries.push({selector,label});
+ }
+ if(one('.whiteMatterPatternMenu,.wPick')||page==='shoulder-instability')return;
+ if(page==='elbow-clinical'){
+  source('#elbow-group','Отдел');source('#elbow-case','Вариант');
+  const tab=one('#tab3');
+  if(tab?.textContent.trim()==='Примеры')tab.textContent='Разборы';
+ }else if(shortList[page])source(shortList[page],'Варианты');
+ else if(one('#neckScenario'))source('#neckScenario','Паттерн');
+ else if(one('#condition306'))source('#condition306','Находки');
+ else if(one('#caseSelect'))source('#caseSelect','МР-примеры');
+ else if(one('#categoryPicker .u9pick'))source('#categoryPicker .u9pick','Варианты');
+ else if(one('#ls4-case,#myomaCase,#adenoCase,#ec-case-select')){
+  source('#ls4-case,#myomaCase,#adenoCase,#ec-case-select','Примеры');
+ }else if(one('#topic,#ankle-topic,#pick,#focusTopics,#pfType')){
+  source('#topic,#ankle-topic,#pick,#focusTopics','Варианты');
+  if(page==='patella-atlas')source('#pfType','Варианты');
+ }else if(/^(cruciate-ligaments|collateral-ligaments|cartilage|knee-sif|knee-bursae|knee-nerves|knee-tissues)$/.test(page)){
+  source('select','Примеры');
+ }
+ let cards=sections[page];
+ if(/^breast-(implants|postop|mimics|response|staging)$/.test(page))cards='article.card299[id]';
+ if(/^hip-/.test(page)&&one('#photos275'))cards='#photos275 article.a274-case[id]';
+ if(cards&&all(cards).length>1)entries.push({cards,label:'Находки'});
+ if(!entries.length||!heading)return;
+ const host=document.createElement('atlas-choice-desk');
+ host.style.cssText='display:grid;grid-column:1/-1;width:100%;max-width:100%;min-width:0;gap:4px;margin:5px 0;box-sizing:border-box';
+ // Local styles keep page-specific rules and indexed legacy form handlers off the shortcuts.
+ const root=host.attachShadow({mode:'open'});
+ const css=document.createElement('style');
+ css.textContent='label{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;padding:0 6px 0 10px;color:#99e3d3;background:#132d39;border:1px solid #43887f;border-radius:10px;font:600 13px system-ui} select{color-scheme:dark;min-width:0;width:100%;height:44px;background:#132d39;color:#fff;border:none;font:500 15px system-ui;text-overflow:ellipsis}label:focus-within{outline:2px solid #94edde}';
+ root.append(css);
+ heading.after(host);
+ const fold=one('.intro14');
+ if(fold?.textContent==='Выбор и справка ↓')fold.textContent='Фильтры и справка ↓';
+ const refresh=[];
+ function expose(n){
+  if(n.closest('#navigator[hidden]')&&page==='adrenals')location.hash='navigator';
+  if(n.closest('[data-intro14]'))one('.intro14[aria-expanded=false]')?.click();
+  for(let a=n.parentElement;a;a=a.parentElement){
+   if(a.matches('details'))a.open=true;
+   if(a.id&&a.hidden)one('button[aria-controls="'+CSS.escape(a.id)+'"],button[data-tab="'+CSS.escape(a.id)+'"]')?.click();
+  }
+ }
+ for(const spec of entries){
+  const row=document.createElement('label'),title=document.createElement('span'),pick=document.createElement('select');
+  pick.setAttribute('aria-label',spec.label);row.append(title,pick);root.append(row);
+  let items=[],key='';
+  const update=()=>{
+   const select=spec.selector&&one(spec.selector);
+   items=select?[...select.options]:spec.cards?all(spec.cards):[];
+   const titles=items.map(n=>page==='schizas'?n.getAttribute('aria-label'):(n.querySelector('h2,h3,strong')||n).textContent.trim().replace(/\s+/g,' '));
+   const stamp=JSON.stringify(titles);
+   if(stamp!==key){
+    key=stamp;
+    pick.replaceChildren();
+    if(!select)pick.add(new Option('Выбрать находку',''));
+    titles.forEach((text,i)=>pick.add(new Option(text,String(i))));
+    title.textContent=spec.label+' · '+items.filter(n=>!n.disabled&&!/^— (Не выбрано|Выберите)/.test(n.textContent)).length;
+   }
+   items.forEach((item,i)=>{pick.options[i+(select?0:1)].disabled=!!item.disabled});
+   pick.disabled=!items.length||!!select?.disabled;
+   if(select)pick.selectedIndex=select.selectedIndex;
+   else {
+    const marked=n=>n&&(n.getAttribute('aria-pressed')==='true'||(n.id&&location.hash==='#'+n.id));
+    const current=marked(items[pick.selectedIndex-1])?pick.selectedIndex-1:items.findIndex(marked);
+    if(current>=0||page!=='schizas')pick.selectedIndex=current+1;
+   }
+  };
+  refresh.push(update);update();
+  if(spec.cards)document.addEventListener('click',event=>{
+   const index=items.indexOf(event.target.closest?.(spec.cards));
+   if(index>=0)pick.selectedIndex=index+1;
+  },true);
+  pick.onchange=()=>{
+   if(!pick.value)return;
+   const item=items[Number(pick.value)];
+   if(!item?.isConnected){update();return}
+   const select=spec.selector&&one(spec.selector);
+   let target=select||item;
+   expose(target);
+   if(select){
+    select.selectedIndex=item.index;
+    select.dispatchEvent(new Event('change',{bubbles:true}));
+   }else if(item.matches('button'))item.click();
+   else{
+    if(item.hidden)one('[data-filter275="all"]')?.click();
+    location.hash=item.id;
+   }
+   refresh.forEach(fn=>fn());
+   requestAnimationFrame(()=>{
+    if(!target.isConnected||!visible(target))return;
+    if(page==='elbow-clinical'&&spec.selector==='#elbow-group')return;
+    const rect=target.getBoundingClientRect();
+    if(rect.top<70||rect.top>innerHeight*.55){
+     target.style.scrollMarginTop='94px';target.scrollIntoView({block:'start'});
+    }
+   });
+  };
+ }
+ let pending=false;
+ const sync=()=>{
+  if(pending)return;
+  pending=true;requestAnimationFrame(()=>{pending=false;refresh.forEach(fn=>fn())});
+ };
+ for(const name of ['change','click','hashchange','pageshow','popstate'])window.addEventListener(name,sync,true);
+ const observer=new MutationObserver(sync);
+ for(const {selector,cards} of entries){
+  const node=selector?one(selector):one(cards)?.parentElement;
+  if(node)observer.observe(node,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','disabled','selected']});
+ }
 }

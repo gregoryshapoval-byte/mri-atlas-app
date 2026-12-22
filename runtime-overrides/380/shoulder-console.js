@@ -195,7 +195,8 @@ export function shoulderConsole(kind,c,cases,frame,extra={}){
  bar.dataset.case=c.id;
  const empty=!c.frames.length;
  const method=extra.method||frame?.method||'';
- summary.textContent=(kind==='cuff'?$('#cs3-groups [aria-pressed=true]')?.textContent+' · ':'')+c.title;
+ const total=pick.querySelectorAll('#choices button,#cs3-cases button,.inst5-nav button').length;
+ summary.textContent=(total>1?'Выбор · '+total+' — ':'Выбрать · ')+(kind==='cuff'?$('#cs3-groups [aria-pressed=true]')?.textContent+' · ':'')+c.title;
  bar.hidden=brief.hidden=false;panel.hidden=true;
  const candidate=pairings[kind].split('|').map(g=>g.split(' ')).find(ids=>ids.includes(c.id))||[];
  const normalId=candidate.find(id=>id!==c.id&&/(^|-)normal(-|$)/.test(id));

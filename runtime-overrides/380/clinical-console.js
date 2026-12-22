@@ -255,7 +255,8 @@ export function installClinicalKeys(){
  if(viewer||firstPanel)jump(viewer?'Снимки':'Разбор',()=>viewer||firstPanel);
  jump('Отличия',()=>details||brief);
  if(hasExamples(page)){
-  bar.append(control('Пример',e=>showPageExample(page,e.currentTarget)));
+  const sample=control('Пример',e=>showPageExample(page,e.currentTarget));
+  sample.dataset.pageSample='';bar.append(sample);
  }else if(protocol)jump('Описание',()=>protocol);
  bar.style.gridTemplateColumns='repeat('+bar.childElementCount+',minmax(0,1fr))';
  updateElbow?.();
@@ -280,7 +281,8 @@ function nativeKeys(page,main,title){
  bar.setAttribute('aria-label','У консоли');
  document.head.append(make('style',css));
  for(const [name,path] of Object.entries(links)){
-  if(name==='Описание'&&hasExamples(page)){bar.append(control('Пример',e=>showPageExample(page,e.currentTarget)));continue}
+  if(name==='Описание'&&hasExamples(page)){const sample=control('Пример',e=>showPageExample(page,e.currentTarget));
+  sample.dataset.pageSample='';bar.append(sample);continue}
   const button=control(name,()=>{
    const dest=path.split('|').map(s=>main.querySelector(s)).find(n=>n&&(!n.closest('[hidden]')||n.matches('[role=tabpanel]')));
    if(!dest)return;

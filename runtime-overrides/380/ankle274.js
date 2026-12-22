@@ -180,11 +180,11 @@ function init() {
   const topicLabel = el('label');
   const topic = el('select');
   topic.id = 'ankle-topic';topic.setAttribute('aria-label','Раздел');
-  topicLabel.append(topic);
+  topicLabel.append('Раздел · '+topics.length,topic);
   const caseLabel = el('label');
   const picker = el('select');
   picker.id = 'ankle-case';picker.setAttribute('aria-label','Пример');
-  caseLabel.append(picker);
+  const total=document.createTextNode('');caseLabel.append(total,picker);
   topics.forEach(({label}, index) => topic.add(new Option(label, index)));
   chooser.append(topicLabel, caseLabel);
   const nav = el('nav', null, 'a274-nav');
@@ -211,6 +211,7 @@ function init() {
     topic.value = group;
     picker.replaceChildren(...neighbors.map(entry => new Option(entry.title, entry.id)));
     picker.value = selected.id;
+    total.data='Пример · '+neighbors.length;
     const {id, title, photo, panels, diagrams, conclusion} = selected;
     const heelCase=page==='heel-pain'&&id==='g10';
     const teaching=isBone&&id==='olt-iib';

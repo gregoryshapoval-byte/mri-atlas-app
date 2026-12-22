@@ -276,7 +276,7 @@ function applyRoute(initial = false) {
   const destination = reportById.has(reportId) ? 'ec-reports' :
     compareId ? 'ec-comparisons' :
     stageCode ? 'ec-stages' :
-    initial && casesById.has(parameters.get('ucase281')) && !hash ? 'real281' : hash;
+    initial && casesById.has(initialParams.get('ucase281')) && !hash ? 'real281' : hash;
   if (destination) requestAnimationFrame(() => byId(destination)?.scrollIntoView({block:'start'}));
 }
 

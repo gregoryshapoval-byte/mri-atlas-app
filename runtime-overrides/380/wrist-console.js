@@ -128,7 +128,14 @@ function present(t,resolve,image){
  diagnostic(document,{caseId:t.id,noPair:t.referenceOnly,currentNormal:/(^|-)normal(-|$)/.test(t.id),sign:t.sign,peerSign:ref?.normal?'Анатомический ориентир нормы':peer?.sign,title:ref?.normal?'Анатомический ориентир · норма':peer?.title,
   frame:ref,axis,limit:t.limit||t.trap});
  const context=t.tfcc?'Укажите локализацию дефекта, его глубину и состояние обоих локтевых прикреплений.':axis;
- summary.textContent=t.title;pick.open=false;bar.dataset.case=t.id;panel.hidden=true;brief.hidden=false;brief.replaceChildren();
+ const choices=pick.querySelector('#topic,#wrist-case');
+ const count=choices?.options.length;
+ summary.textContent=(count?'Выбор · '+count+' — ':'Выбор · ')+t.title;
+ if(!pick.dataset.ready){
+  pick.open=!location.hash&&!location.search;
+  pick.dataset.ready='1';
+ }else if(document.activeElement!==pick.querySelector('#group,#wrist-group'))pick.open=false;
+ bar.dataset.case=t.id;panel.hidden=true;brief.hidden=false;brief.replaceChildren();
  if(t.referenceOnly)brief.append(el('small','В подборке только снимки нормы'));
  for(const [label,value] of [['Признак',t.sign],['Отличие',axis],['Ловушка',t.trap]]){
   const line=el('p');line.append(el('b',label+' · '),short(value));brief.append(line)
