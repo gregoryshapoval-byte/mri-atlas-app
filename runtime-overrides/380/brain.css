@@ -155,3 +155,14 @@ body.atlasViewer{height:100dvh;overflow:hidden;background:#000}body.atlasViewer>
 .atlasViewer .stage .failed:not([hidden]){display:grid;place-items:center;inset:0;z-index:20;background:#09151f;color:#ffd2ae;cursor:pointer;pointer-events:auto;font:600 16px/1.5 system-ui}
 .atlasViewer .stage .failed[hidden]{display:none}
 .atlasViewer .stage[data-raster-error]>*:not(.failed){visibility:hidden!important}
+
+.anatomyDrawer .compactGroup .groupOpen{min-height:58px!important;font-size:16px!important;line-height:1.25;white-space:normal;overflow-wrap:anywhere;gap:8px}
+.anatomyDrawer .compactGroup .groupOpen :is(svg,img){width:36px!important;height:36px!important;flex:0 0 36px!important}
+.faceTools{display:flex;flex:none;gap:3px;padding:3px;background:#10202a}
+.faceTools button,.faceMR{flex:1 1 auto;padding:5px 3px;min-height:38px;font:600 12px/1.15 system-ui;color:#b5eee6;text-decoration:none}
+.faceTools button[aria-pressed=true]{background:#65dccc;color:#09262c}
+.faceTools button:nth-child(3)[aria-pressed=true]{background:#ffd082}
+body[data-module="ct-face"] .labelModes button{white-space:normal;min-width:0;min-height:38px;font-size:12px;padding:3px}
+body[data-module="ct-face"] .compare :is(.faceTools,.labelModes) button{min-height:30px;font-size:11px;padding:2px}
+body[data-module="ct-face"] .compare .faceTools{padding:1px}
+body[data-module="ct-face"] .faceMR{flex:none;display:inline-flex;align-items:center}

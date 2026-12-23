@@ -111,7 +111,7 @@ function cards(ready){
   const a=document.createElement('a');
   const included=embeddedFace&&m.id==='face';
   const available=ready||included;
-  a.href=available?'ct6.html?area='+m.id:'#transfer';
+  a.href=included&&!local?'ct-face.html':available?'ct6.html?area='+m.id:'#transfer';
   if(local&&available)a.onclick=e=>{e.preventDefault();openStudy(m).catch(showError)};
   if(requested===m)a.className='current';
   a.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="'+icons[i]+'"/></svg><span>'+m.title+'<small>'+m.hint+(included?' · Встроено · 210 срезов':'')+'</small></span>';
@@ -447,6 +447,8 @@ async function openStudy(module){
  document.title=m.title+' · КТ · MRIAtlas';
  $('plane').replaceChildren(...m.series.map(([name],i)=>new Option(name,i)));
  drawWindows();resetZoom();
+ const params=new URLSearchParams(location.search),n=Number(params.get('n'));
+ if(dense&&Number.isInteger(n)&&n>=1&&n<=210){st.series=n<=121?0:1;positions[st.series]=n-(st.series?122:1);w=Number(params.get('w')==='1');drawWindows()}
  const first=st.series??0;go(first,positions[first]);
 }
 if(local)$('back').onclick=e=>{e.preventDefault();$('viewer').hidden=true;$('library').hidden=false;document.title='КТ · Нормальная анатомия'};

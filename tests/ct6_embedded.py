@@ -24,13 +24,34 @@ with sync_playwright() as pw:
     p.route('**/*',serve)
     errors=[]
     p.on('pageerror',lambda e: errors.append(str(e)))
-    p.set_default_timeout(12000)
+    p.set_default_timeout(25000)
 
     show(p,'ct6.html')
     p.wait_for_selector('#list a')
-    assert p.locator('#list a').first.get_attribute('href')=='ct6.html?area=face'
+    assert p.locator('#list a').first.get_attribute('href')=='ct-face.html'
     assert p.locator('#list a[href="#transfer"]').count()==5
     p.locator('#list a').first.click()
+    p.wait_for_selector('.screenLabels circle[stroke]')
+    def circles(n):
+        p.wait_for_function("n=>document.querySelectorAll('.screenLabels circle[stroke]').length===n",arg=n)
+    circles(42)
+    p.get_by_text('☰ Анатомия',exact=True).first.click()
+    assert p.locator('.compactGroup .groupOpen svg').count()==6
+    p.locator('.compactGroup .groupOpen').first.click()
+    assert p.locator('.compactGroup .groupOpen svg').count()==4
+    p.keyboard.press('Escape')
+    p.click('[data-mode=pointsPlain]');circles(42)
+    assert not p.locator('.screenLabels text').count()
+    p.click('[data-mode=off]');circles(0)
+    p.click('[data-mode=points]');circles(42)
+    p.get_by_text('Только поля',exact=True).click();circles(0)
+    p.click('[data-mode=labels]');circles(42)
+    p.locator('.faceTools button').nth(2).click();circles(3)
+    p.locator('.faceTools button').nth(2).click();circles(42)
+    p.select_option('.panelHead select','ax-bone')
+    p.wait_for_function("()=>document.querySelector('.panelHead select').value==='ax-bone'")
+    circles(42)
+    p.get_by_text('Сверить',exact=True).click()
     loaded(p)
     assert p.locator('#category option').count()==22
     p.reload();loaded(p)

@@ -9,9 +9,13 @@ setupViewerPage();
 const $=s=>document.querySelector(s), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const moduleName=document.body.dataset.module;
 const ctTarget={'knee-mri':'knee','face-neck-mri':'face','shoulder-mri':'shoulder','elbow-mri':'elbow'}[moduleName];
+if(moduleName==='ct-face'){
+ const b=document.createElement('a');b.href='face-neck-mri.html';b.textContent='МРТ';b.className='faceMR';
+ document.querySelector('.viewerTop .viewerSets')?.prepend(b);
+}
 if(ctTarget){
  const b=document.createElement('a');
- b.href='ct6.html?area='+ctTarget;b.textContent='КТ';
+ b.href=ctTarget==='face'?'ct-face.html':'ct6.html?area='+ctTarget;b.textContent='КТ';
  b.style.cssText='display:inline-flex;align-items:center;padding:5px 8px;min-height:32px;font-size:12px;color:#83dfcf;border:1px solid #375c62;border-radius:9px;text-decoration:none';
  document.querySelector('.viewerTop .viewerSets')?.prepend(b);
 }
@@ -103,7 +107,9 @@ class Viewer{
   const q=s=>this.el.querySelector(s);this.img=q('img');this.stage=q('.stage');this.range=q('.slice');this.select=q('select');
   for(const s of data.series.filter(s=>s.group===group)){const o=document.createElement('option');o.value=s.id;o.textContent=s.title;this.select.append(o)}this.select.value=series.id;
   this.select.onchange=()=>{
+   const old=this.series;
    this.series=data.series.find(s=>s.id===this.select.value);
+   if(moduleName==='ct-face'&&old.sourceSeries===this.series.sourceSeries){this.render();updateViewerPair();save();return}
    this.index=clamp(pelvicAtlas?initialIndex(this.series):this.index,0,this.series.frames.length-1);
    if(pelvicAtlas&&this.ann)this.ann.selected=null;
    this.reset();this.render();updateViewerPair();save();
@@ -172,6 +178,12 @@ function pairedSequence(first,second){
  return first!==second && first?.sourceSeries===second?.sourceSeries;
 }
 function updateViewerPair(){
+ if(moduleName==='ct-face'){
+  const [a,b]=panels,link=$('#link');
+  link.disabled=!b||a.series.sourceSeries!==b.series.sourceSeries;
+  if(link.disabled)link.checked=false;
+  return;
+ }
  if(!femalePelvis&&!wrist)return;
  const status=$('#pairStatus'), link=$('#link');
  const [first,second]=panels.map(p=>p.series);
@@ -190,7 +202,7 @@ function updateViewerPair(){
 let elbowModule;
 function build(restore,opening=false){
  const ss=data.series.filter(s=>s.group===group),count=$('#compare').checked?2:1;for(const p of panels){p.ann.frameLoader.version++;p.sizeObserver?.disconnect();p.setFullscreen(false)}panels=[];$('#viewers').replaceChildren();$('#viewers').classList.toggle('compare',count===2);
- for(let i=0;i<count;i++){const series=ss.find(s=>s.id===restore?.ids?.[i])||(i===0&&ss.find(s=>s.id===document.body.dataset.defaultSeries))||((femalePelvis||wrist)&&i===1&&ss.find(s=>pairedSequence(panels[0].series,s)))||((pelvicAtlas||wrist)&&i===1&&ss.find(s=>s!==panels[0].series))||ss[i]||ss[0];const p=new Viewer(series,restore?.indices?.[i]??initialIndex(series));panels.push(p);if(pelvicAtlas&&!Object.hasOwn(pelvisPositions,series.id))pelvisPositions[series.id]=p.index;$('#viewers').append(p.el);p.ann=new AnnotationLayer(p,annotationData);p.reset();
+ for(let i=0;i<count;i++){const series=ss.find(s=>s.id===restore?.ids?.[i])||(i===0&&ss.find(s=>s.id===document.body.dataset.defaultSeries))||((femalePelvis||wrist||moduleName==='ct-face')&&i===1&&ss.find(s=>pairedSequence(panels[0].series,s)))||((pelvicAtlas||wrist)&&i===1&&ss.find(s=>s!==panels[0].series))||ss[i]||ss[0];const p=new Viewer(series,restore?.indices?.[i]??(i===1&&moduleName==='ct-face'?panels[0].index:initialIndex(series)));panels.push(p);if(pelvicAtlas&&!Object.hasOwn(pelvisPositions,series.id))pelvisPositions[series.id]=p.index;$('#viewers').append(p.el);p.ann=new AnnotationLayer(p,annotationData);annotationData.faceUI?.attach(p);p.reset();
  if(group==='multiplanar')annotationData.bursaMenu?.attach(p,i===0&&opening&&location.hash===annotationData.bursaMenu.hash);
  if(elbowModule&&group==='multiplanar'){
   try{elbowModule.attachElbow(p,ss,new URLSearchParams(location.search),i===0&&opening)}catch(error){console.error('Elbow landmarks',error)}
@@ -204,6 +216,7 @@ function build(restore,opening=false){
   button.hidden=id==='contrast'||!data.series.some(s=>s.group===kind);
  }
  if($('#linkLabel'))$('#linkLabel').hidden=count!==2;
+ if(moduleName==='ct-face'&&count===2&&!restore?.ids?.[1])$('#link').checked=true;
  updateViewerPair();
  malePelvisProfileController?.refresh();
  nodalLayer?.render();
@@ -216,6 +229,7 @@ for(const [id,kind] of [['vascular','vascular'],['multi','multiplanar'],['contra
 $('#compare').onchange=()=>position.rebuild(build);
 if($('#link'))$('#link').onchange=()=>{updateViewerPair();if($('#link').checked&&panels[0])panels[0].move(panels[0].index)};$('#reset').onclick=()=>panels.forEach(p=>p.reset());
 async function readViewerJSON(suffix){
+ if(moduleName==='ct-face')return (await import('./ct-face.js')).loadFace(suffix);
  const response=await fetch(moduleName+suffix);
  if(!response.ok)throw Error(suffix);
  return response.json();

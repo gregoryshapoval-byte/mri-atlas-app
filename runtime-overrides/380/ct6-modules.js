@@ -31,7 +31,7 @@ export const modules=[
   series:[['Аксиальная',130,78],['Корональная',80,40],['Сагиттальная',91,35],['3D · вращение',30,0,'3D'],['Рентгенография',4,0,'RX']]}
 ];
 export const catalogCT=modules.map(m=>{
- const url='ct6.html?area='+m.id;
+ const url=m.id==='face'?'ct-face.html':'ct6.html?area='+m.id;
  return {url,id:url,title:(m.mr&&m.id!=='face'?'КТ-артрография · ':'КТ · ')+m.title,area:m.areaName,
   kind:'Анатомический атлас',aliases:m.aliases,text:'Нормальная анатомия КТ '+m.hint};
 });

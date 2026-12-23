@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10171f">
+  <title>КТ лицевого черепа · нормальная анатомия · MRI Atlas</title>
+  <link rel="stylesheet" href="brain.css">
+  <link rel="stylesheet" href="ui-theme.css">
+  <link rel="stylesheet" href="search252.css">
+</head>
+<body data-module="ct-face" data-modality="CT" data-default-series="ax" data-default-index="71" data-frame-links data-view-revision="face-r3" data-annotation-description="210 срезов · разметка R3">
+<header><a href="region.html?area=face-neck">‹ Лицо и шея</a><span>MRI Atlas</span></header>
+<main>
+  <div class="intro">
+    <h1>КТ лицевого черепа · нормальная анатомия</h1>
+    <p id="summary">Открываем серии…</p>
+  </div>
+  <nav aria-label="Набор изображений">
+    <button type="button" id="multi">Аксиальная и корональная серии</button>
+    <button type="button" id="vascular" hidden>3D</button>
+    <button type="button" id="contrast" hidden>Контраст</button>
+  </nav>
+  <div class="toolbar">
+    <label><input id="compare" type="checkbox"> Два окна</label>
+    <label id="linkLabel" hidden><input id="link" type="checkbox"> Синхр.</label>
+    <button id="reset" type="button">Сброс вида</button>
+  </div>
+  <div id="viewers"></div>
+  <p class="hint">210 срезов в двух окнах. Маска общая для среза. Фильтры разделов управляют точками и подписями. «Спорные» заменяет основные метки на требующие проверки. «Сверить» открывает сопоставление с МРТ.</p>
+  <details><summary>Источник и разметка</summary>IMAIOS e-Anatomy · Antoine Micheau, Denis Hoa. Координаты R3 перенесены со снимков экрана. Часть ориентиров восстановлена по соседним срезам.</details>
+  <p id="error" role="alert" hidden></p>
+</main>
+<script type="module" src="source-mri-viewer.js"></script>
+<script type="module" src="personal252.js"></script>
+</body>
+</html>

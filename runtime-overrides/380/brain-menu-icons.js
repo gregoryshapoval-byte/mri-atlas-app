@@ -2,6 +2,13 @@
 // navigation symbols, not anatomic segmentations or diagnostic diagrams.
 const NS='http://www.w3.org/2000/svg';
 const glyphs={
+ ear:['#E4B66C',['M6 15C3 1 27 1 25 14Q24 18 20 21C18 27 10 31 9 23','M11 13C10 6 22 7 20 14L15 20Q11 20 14 15']],
+ jaw:['#8CCADB',['M5 6L8 21Q16 30 24 21L27 6L22 11L20 18Q16 22 12 18L10 11Z']],
+ tooth:['#A3DCEC',['M16 7C7 1 3 10 7 16L10 26Q13 30 14 20Q16 16 18 20Q19 30 22 26L25 16C29 8 24 2 16 7Z']],
+ tongue:['#E394AF',['M4 13Q16 3 28 13Q16 24 4 13Z','M10 15V21C10 29 22 29 22 21V15M16 15V21']],
+ throat:['#DCA070',['M6 7Q16 10 26 7L23 18L16 22L9 18Z','M11 21V27M21 21V27M11 25H21']],
+ cervical:['#CA9AED',['M6 5Q15 8 22 4L24 23L28 27M11 7Q17 15 9 26M15 10L20 23']],
+ lymph:['#8FCA82',['M9 10a4 4 0 1 0 0-.1M18 20a4 4 0 1 0 0-.1M13 14L18 17M21 16L24 7M10 14L7 25']],
  overview:['#347C6C',['M7 16a9 9 0 1 1 18 0c0 6-4 10-9 10S7 22 7 16Z','M16 6v20M8 16h16','M11 12h2m6 8h2']],
  hemispheres:['#7053BA',['M15 7c-3-4-7-1-7 2-4 0-5 4-3 7-2 4 1 8 5 8 2 3 5 1 5-2Z','M17 7c3-4 7-1 7 2 4 0 5 4 3 7 2 4-1 8-5 8-2 3-5 1-5-2Z','M9 10c4 0 4 4 2 6m-5 2c3-2 7 0 7 4m10-12c-4 0-4 4-2 6m5 2c-3-2-7 0-7 4']],
  frontal:['#928B2D',['M4 17C4 9 10 5 18 7c7 1 10 6 10 11-2 5-6 7-12 7H9L4 17Z','M5 16 14 9l3 6-3 9','M8 16l4-2m-3 5 4-2']],
@@ -73,7 +80,7 @@ const filterMap={
  6100:'skullcap',6101:'soft',6102:'parotid',6103:'space',6104:'neck'
 };
 export function brainMenuIconSpec(key){
- const kind=typeof key==='string'?rootMap[key]:filterMap[key]??(key>=4901&&key<=4918?'nerves':key>=5500&&key<=5511?'meninges':null);
+ const kind=typeof key==='string'?(rootMap[key]??(Object.hasOwn(glyphs,key)?key:null)):filterMap[key]??(key>=4901&&key<=4918?'nerves':key>=5500&&key<=5511?'meninges':null);
  if(!kind)return null;
  const [color,paths]=glyphs[kind];return {kind,color,paths};
 }

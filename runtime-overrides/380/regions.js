@@ -19,6 +19,7 @@ import {femalePelvisGroups,withFemalePelvisOrigin,femalePelvisIcons,femalePelvis
 import {malePelvisGroups,withMalePelvisOrigin,malePelvisIcons,malePelvisSectionIcons} from './male-pelvis-navigation.js';
 import {shoulderGroups, shoulderIcons, shoulderSectionIcons} from './shoulder-menu.js';
 import {regions} from './anatomy-regions.js';
+import {makeBrainMenuIcon} from './brain-menu-icons.js';
 import {modules as ctModules} from './ct6-modules.js';
 import {matches} from './navigation238.js';
 const requestedArea=new URLSearchParams(location.search).get('area'),area=requestedArea==='brachial-plexus'?'shoulder':requestedArea,r=regions.find(r=>r.id===area);
@@ -581,6 +582,10 @@ if(r){
   brand.replaceWith(heading);
   const css=document.createElement('style');
   css.textContent=`
+  #cards details .brainRow{min-height:74px!important;padding:10px 12px!important;grid-template-columns:42px minmax(0,1fr) 14px!important}
+  #cards details .brainRowTitle{font-size:17px!important;line-height:1.24!important}
+  #cards details .brainRowDescription{font-size:14px!important;line-height:1.32!important}
+  #cards details .brainRow>img,#cards details .brainRow>svg{width:40px!important;height:40px!important}
   #cards [data-repeat21]{display:none!important}
   .pelvisSwitch21{display:flex;gap:6px;grid-column:1/-1}
   .pelvisSwitch21 a{display:grid;place-items:center;min-height:44px;flex:1;background:#16323d;border:1px solid #32665f;color:#a6eee0;font:600 14px system-ui;text-decoration:none;border-radius:10px}
@@ -1069,9 +1074,12 @@ function render(){
  const term=search.value.toLowerCase().trim();
  if(ct&&(!term||[ct.title,...ct.aliases].some(t=>t.toLowerCase().includes(term)))){
   const a=document.createElement('a');
-  a.href='ct6.html?area='+ct.id;
+  a.href=ct.id==='face'?'ct-face.html':'ct6.html?area='+ct.id;
   a.textContent=ct.id==='face'?'КТ · лицевой череп, орбиты и пазухи  ›':'КТ-артрография · '+ct.title+'  ›';
   a.style.cssText='display:block;background:#162c35;color:#86e3d5;border:1px solid #32515c;border-radius:10px;padding:10px;margin:6px 0;font:600 14px system-ui;text-decoration:none;grid-column:1/-1';
+  a.prepend(makeBrainMenuIcon(ct.id==='face'?'bones':'base'));
+  Object.assign(a.style,{display:'flex',gap:'12px',alignItems:'center',fontSize:'17px',minHeight:'64px'});
+  a.firstChild.style.cssText='width:40px;height:40px;flex:none';
   host.prepend(a); empty.hidden=true;
  }
 }
