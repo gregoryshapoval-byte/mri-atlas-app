@@ -36,6 +36,7 @@ with sync_playwright() as pw:
     p.wait_for_selector('a[href="ct6.html"]')
     snap(p,'ctHome')
     p.locator('a[href="ct6.html"]').first.click()
+    p.wait_for_function("()=>typeof document.getElementById('file')?.onchange==='function'")
     p.locator('#file').set_input_files({'name':'test.zip','mimeType':'application/zip','buffer':b'broken'})
     p.wait_for_function("()=>document.getElementById('message').textContent.includes('не совпадает')")
     with p.expect_file_chooser() as picker:
@@ -91,7 +92,12 @@ with sync_playwright() as pw:
             if(why)flagged++;else main++;
           }
         }
-        if(main!==7088||flagged!==815||groups.size!==20)throw Error('Incorrect layer');
+        const updated=face.revision===2;
+        if(updated){
+          const recovered=face.frames.flat().filter(a=>a[6]==='track');
+          if(recovered.length!==246||recovered.filter(a=>!a[5]).length!==179)throw Error('Incorrect recovery counts');
+        }
+        if(main!==(updated?7554:7088)||flagged!==(updated?548:815)||groups.size!==20)throw Error('Incorrect layer');
         totals[0][3]=main+flagged;
       }
       return totals;
@@ -101,7 +107,16 @@ with sync_playwright() as pw:
     if data[0][3]>26:
         show(p,'ct6.html?area=face')
         loaded(p)
-        assert p.locator('#category option').count()==21
+        revised=data[0][3]==8102
+        assert p.locator('#category option').count()==(22 if revised else 21)
+        if revised:
+            for count in (179,67):
+                p.locator('#category').select_option(value='-2')
+                loaded(p)
+                assert str(count) in p.locator('#category option:checked').inner_text()
+                assert 'По соседним срезам' in p.locator('#caption').text_content()
+                p.locator('#reviewLayer').click()
+                loaded(p)
         p.locator('#category').select_option(label='Нервы и узлы')
         loaded(p)
         p.reload()

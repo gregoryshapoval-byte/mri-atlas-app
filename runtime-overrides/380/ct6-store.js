@@ -1,7 +1,8 @@
 import {modules,sourceIndex} from './ct6-modules.js';
 // Optional private annotations belong to the same pinned image series.
-const layer={id:'facePoints',file:'face-points',title:'Метки лица',size:687108,sha:'86b6c6b7a975108fefee5980952486910a8b4114cdc5d4bb91108eba47b2b167'};
-const invalid=()=>new Error('Выберите MRIAtlas-CT6-Face.zip или MRIAtlas-CT6.zip без распаковки. Состав или версия пакета не совпадает.');
+const legacyLayer={id:'facePoints',file:'face-points',title:'Метки лица',size:687108,sha:'86b6c6b7a975108fefee5980952486910a8b4114cdc5d4bb91108eba47b2b167'};
+const layer={...legacyLayer,size:692739,sha:'91c972e374d53273ba5b59214d52acac4c403630b6326b33217e4f874def577c'};
+const invalid=()=>new Error('Выберите MRIAtlas-CT6-Face-R2.zip, MRIAtlas-CT6-Face.zip или MRIAtlas-CT6.zip без распаковки. Состав или версия пакета не совпадает.');
 const bytes=async(blob,start,length)=>new DataView(await blob.slice(start,start+length).arrayBuffer());
 const str=new TextDecoder();
 const hex=data=>Array.from(new Uint8Array(data),v=>v.toString(16).padStart(2,'0')).join('');
@@ -9,8 +10,9 @@ const hex=data=>Array.from(new Uint8Array(data),v=>v.toString(16).padStart(2,'0'
 // No database, credentials, executable assets or network access are needed.
 export async function inspect(file,progress=()=>{}){
  const originalSize=modules.reduce((sum,m)=>sum+m.size,0)+22+modules.reduce((n,m)=>n+76+2*(m.file.length+4),0);
- const parts=file.size===originalSize?modules:[...modules,layer];
- if(parts!==modules&&file.size!==originalSize+layer.size+76+2*'face-points.json'.length)throw invalid();
+ const extra=file.size===originalSize+legacyLayer.size+76+2*'face-points.json'.length?legacyLayer:layer;
+ const parts=file.size===originalSize?modules:[...modules,extra];
+ if(parts!==modules&&file.size!==originalSize+extra.size+76+2*'face-points.json'.length)throw invalid();
  const found=new Map();
  let pos=0;
  for(let i=0;i<parts.length;i++){
@@ -18,7 +20,7 @@ export async function inspect(file,progress=()=>{}){
   const n=h.getUint16(26,true),len=h.getUint32(18,true);
   if(h.getUint32(0,true)!==0x04034b50||h.getUint16(6,true)||h.getUint16(8,true)||h.getUint16(28,true)||n>64||len!==h.getUint32(22,true))throw invalid();
   const name=str.decode(new Uint8Array(h.buffer,30,n));
-  const m=parts.find(m=>m.file+(m===layer?'.json':'.zip')===name);
+  const m=parts.find(m=>m.file+(m===extra?'.json':'.zip')===name);
   if(!m||m.size!==len||found.has(m.id))throw invalid();
   pos+=30+n;
   const blob=file.slice(pos,pos+len);

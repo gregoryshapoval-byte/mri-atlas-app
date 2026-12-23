@@ -16,14 +16,20 @@ const icons=[
 let db,pending=requested;
 let faceLayer=null,category=-1,review=false,focusName='',dense=false;
 const allFace=()=>faceLayer.frames.flatMap((group,k)=>group.map(a=>[k,a]));
-const matches=a=>!!a[5]===review&&(category<0||a[3]===category)&&(!focusName||a[2]===focusName);
+const pointHint=a=>[a[6]==='track'?'По соседним срезам':'',a[7]==='region'?'Ориентир области':'',a[5]].filter(Boolean).join(' · ');
+const matches=a=>!!a[5]===review&&(category===-2?a[6]==='track':category===-1||a[3]===category)&&(!focusName||a[2]===focusName);
 const globalFrame=()=>series===0?f:121+f;
 function faceRows(){
- return faceLayer.frames.map((group,k)=>[k<121?0:1,k<121?k:k-121,group.filter(matches).map(a=>[(a[0]+.5)/5.6,(a[1]+.5)/5.12,a[2],a[4],a[5]])]);
+ return faceLayer.frames.map((group,k)=>[k<121?0:1,k<121?k:k-121,group.filter(matches).map(a=>[(a[0]+.5)/5.6,(a[1]+.5)/5.12,a[2],a[4],pointHint(a)])]);
 }
 function fillCategories(){
  const used=new Set(allFace().filter(([,a])=>!!a[5]===review).map(([,a])=>a[3]));
  $('category').replaceChildren(new Option('Все разделы','-1'));
+ const count=allFace().filter(([,a])=>!!a[5]===review&&a[6]==='track').length;
+ if(count){
+  $('category').add(new Option('Восстановленные · '+count,'-2'));
+  used.add(-2);
+ }
  faceLayer.groups.forEach((g,i)=>{if(used.has(i))$('category').add(new Option(g,i))});
  if(!used.has(category))category=-1;
  $('category').value=category;
@@ -66,7 +72,8 @@ function faceResults(q,list,norm){
    const head=document.createElement('b');
    head.textContent='На этом срезе · '+shown.length;
    list.append(head);
-   shown.forEach(([,,name,g,,reason],index)=>{
+   shown.forEach((a,index)=>{
+    const [,,name,g]=a,reason=pointHint(a);
     const el=document.createElement('button');el.textContent=name;
     const hint=document.createElement('small');hint.textContent=faceLayer.groups[g]+(reason?' · '+reason:'');el.append(hint);
     el.onclick=()=>{selected=index;dots=true;resetZoom();renderPoints();save();$('drawer').close()};
@@ -76,18 +83,18 @@ function faceResults(q,list,norm){
   const divider=document.createElement('b');divider.textContent='По всей серии';list.append(divider);
  }
  for(const [k,a] of allFace()){
-  if(!!a[5]!==review)continue;
+  if(!!a[5]!==review||(category===-2&&a[6]!=='track'))continue;
   const title=faceLayer.groups[a[3]];
   if(!q.every(t=>norm(a[2]+' '+title).includes(t)))continue;
   if(!hits.has(a[2]))hits.set(a[2],{title,positions:new Set()});
   hits.get(a[2]).positions.add(k);
  }
- $('scope').textContent=(review?'Спорные метки':'Все разделы')+' · '+hits.size+' названий';
+ $('scope').textContent=(category===-2?'Восстановленные':review?'Спорные метки':'Все разделы')+' · '+hits.size+' названий';
  for(const [name,{title,positions}] of [...hits].sort(([a],[b])=>a.localeCompare(b,'ru'))){
   const button=document.createElement('button');button.textContent=name;
   const hint=document.createElement('small');hint.textContent=title+' · срезов '+positions.size;button.append(hint);
   button.onclick=()=>{
-   focusName=name;category=-1;fillCategories();rows=faceRows();dots=true;
+   focusName=name;if(category!==-2)category=-1;fillCategories();rows=faceRows();dots=true;
    const near=[...positions].reduce((a,b)=>Math.abs(a-globalFrame())<=Math.abs(b-globalFrame())?a:b);
    $('drawer').close();visitFace(near);
   };
@@ -129,7 +136,7 @@ async function ready(){
  $('instruction').hidden=$('install').hidden=$('progress').hidden=true;
  $('remove').hidden=false;
  $('message').textContent='';
- $('heading').textContent='6 разделов на устройстве'+(faceLayer?' · Лицо, 210 срезов с метками':' · Базовые ориентиры');
+ $('heading').textContent='6 разделов на устройстве'+(faceLayer?' · Лицо, 210 срезов с метками'+(faceLayer.revision===2?' · R2':''):' · Базовые ориентиры');
  if(pending){
   if(local||requested===pending)await openStudy(pending);
   else location.replace('ct6.html?area='+pending.id);
@@ -357,7 +364,7 @@ async function openStudy(module){
  rows=dense?faceRows():points[m.id];
  let st={};
  try{st=JSON.parse(localStorage.getItem('ct6.'+m.id))||{}}catch{}
- if(dense&&Number.isInteger(st.category)&&st.category>=0){category=st.category;fillCategories();rows=faceRows()}
+ if(dense&&Number.isInteger(st.category)&&(st.category>=0||st.category===-2)){category=st.category;fillCategories();rows=faceRows()}
  positions=m.series.map((s,i)=>clamp(st.positions?.[i]??s[2],s[1]));
  w=st.w??(m.windows&&m.mr&&!dense?1:0);mask=!!st.mask;dots=st.dots!==false;
  mrData=null;mrSeries=st.mrSeries;mrIndex=st.mrIndex;
