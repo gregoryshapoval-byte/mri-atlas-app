@@ -9,6 +9,17 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/build.gradle
+            /app/src/main/java/
+            /build-apk.sh
+            /release-inputs/
+            /runtime-overrides/380/
+            /tools/
+            /tests/
+            /review/release-current.md
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -16,23 +27,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Restore pinned runtime and check current search
-        run: |
-          python3 tools/prepare_runtime.py
-          node tests/current345.mjs
-          python3 tests/runtime-integrity345.py
-          python3 tools/verify_current.py
-      - name: Check direct links and browser layout
-        run: |
-          npm install --prefix build/test-deps --no-audit --no-fund linkedom@0.18.12 playwright@1.56.1
-          export ATLAS_DOM="$PWD/build/test-deps/node_modules/linkedom/esm/index.js"
-          node tests/dom-smart345.mjs smart2024
-          node tests/dom-smart345.mjs smart-rifil
-          node tests/dom-smart345.mjs smart-hope
-          build/test-deps/node_modules/.bin/playwright install --with-deps chromium
-          PLAYWRIGHT_IMPORT="$PWD/build/test-deps/node_modules/playwright/index.mjs" node tests/browser-current345.mjs
-      - name: Build and verify unsigned current APK
-        run: UNSIGNED_ONLY=1 bash build-apk.sh --prepared
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.npm/_cacache
+            ~/.cache/pip
+          key: atlas-ubuntu24-playwright-1.56.1-python-1.56.0-v1
+      - name: Verify runtime and test Chromium in parallel with unsigned build
+        run: bash tools/current_ci.sh unsigned
       - name: Record verification result
         if: always()
         uses: actions/upload-artifact@v4

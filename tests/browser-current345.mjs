@@ -1,15 +1,40 @@
-import {scenarios22} from './standard22-browser.mjs';
+import {routeCases,scenarios22} from './standard22-browser.mjs';
 import {technicalBrowser} from './technical-browser.mjs';
 import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 const {chromium}=await import(process.env.PLAYWRIGHT_IMPORT);const repo=path.dirname(path.dirname(fileURLToPath(import.meta.url))),root=path.join(repo,'build/runtime-assets');
 const origin='https://appassets.androidplatform.net',mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
+// The prepared tree is immutable during this run. Reuse shared scripts and styles
+// across contexts, keeping large image buffers out of the cache.
+const shared=new Map();
+let cachedBytes=0;
+function serveOffline(context,errors){
+ return context.route('**/*',async route=>{
+  const u=new URL(route.request().url());
+  if(u.origin!==origin)return route.abort();
+  const file=path.resolve(root,'.'+decodeURIComponent(u.pathname).replace(/^\/assets/,''));
+  let body=shared.get(file);
+  const ext=path.extname(file);
+  if(!body){
+   if(!file.startsWith(root+path.sep)||!fs.existsSync(file)){
+    errors.push('Missing '+u.pathname);
+    return route.fulfill({status:404,body:''});
+   }
+   body=fs.readFileSync(file);
+   if(['.js','.css','.html','.json'].includes(ext)&&cachedBytes+body.length<=48*1024*1024){
+    shared.set(file,body);
+    cachedBytes+=body.length;
+   }
+  }
+  return route.fulfill({status:200,contentType:mime[ext]||'application/octet-stream',body});
+ });
+}
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH}),results=[];
 try{
  const viewports=[{width:360,height:800},{width:393,height:852},{width:852,height:393},{width:1280,height:800}];
  async function checkViewport(viewport){
   const started=Date.now();
   const context=await browser.newContext({viewport}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await context.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin!==origin)return route.abort();const f=path.resolve(root,'.'+decodeURIComponent(u.pathname).replace(/^\/assets/,''));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)){errors.push('Missing '+u.pathname);return route.fulfill({status:404,body:''});}await route.fulfill({status:200,contentType:mime[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)});});
+  await serveOffline(context,errors);
   await page.goto(origin+'/assets/endometrial-cancer.html?ucase281=ec-4');
   const expand = async selector => {
    const collapsed=page.locator(selector+'[aria-expanded=false]:visible');
@@ -617,8 +642,13 @@ try{
   const allWristMethods=async()=>{const selector=page.locator('#wrist-case-photos > select:visible');if(await selector.count())await selector.selectOption('all');};
   const checkWristViewport=async()=>{
    assert.equal(await visibleWrist.count(),1);
-   const frame=await visibleWrist.boundingBox();assert(frame.x>=0&&frame.x+frame.width<=wristViewport.width+1);
    const toggle=page.locator('.tfcc-gallery-bar button:last-child');
+   // In landscape a real click scrolls the last 7 px of the button into view.
+   // Compare the exact frame before/after zoom from the same scroll position.
+   // The chooser folds and related links mount on the next animation frame.
+   await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
+   await toggle.scrollIntoViewIfNeeded();
+   const frame=await visibleWrist.boundingBox();assert(frame.x>=0&&frame.x+frame.width<=wristViewport.width+1);
    if(await toggle.isEnabled()){
     const before=await visibleWrist.getAttribute('viewBox');
     await toggle.click();assert.notEqual(await visibleWrist.getAttribute('viewBox'),before);
@@ -944,18 +974,27 @@ try{
   assert.deepEqual(errors,[]);results.push({viewport,searchAndDeepLinks:true,nvcComparison:true,diffusionComparison:true,updatedModules:true,noOverflow:true});await context.close();
   console.log('PASS viewport',viewport.width,Math.round((Date.now()-started)/1000),'s');
  }
- async function checkRoutes(){
+ const cases=routeCases();
+ const midpoint=Math.ceil(cases.length/2);
+ let checked=0;
+ async function checkRoutes(batch,checkReturns){
   const context=await browser.newContext({viewport:viewports[0]}),errors=[];
-  await context.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin!==origin)return route.abort();const f=path.resolve(root,'.'+decodeURIComponent(u.pathname).replace(/^\/assets/,''));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)){errors.push('Missing '+u.pathname);return route.fulfill({status:404,body:''});}await route.fulfill({status:200,contentType:mime[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)});});
-  errors.push(...await scenarios22(context,origin+'/assets/'));
+  await serveOffline(context,errors);
+  errors.push(...await scenarios22(context,origin+'/assets/',batch,checkReturns));
+  checked+=batch.length;
   assert.deepEqual(errors,[]);
   await context.close();
  }
- // Isolate the 173 search routes. They previously ran twice in the 360px context.
- const queue=[checkRoutes,...viewports.map(v=>()=>checkViewport(v))];
+ // Two independent search sessions, four screen sizes, at most three active contexts.
+ const queue=[()=>checkRoutes(cases.slice(0,midpoint),true),
+  ...viewports.map(v=>()=>checkViewport(v)),()=>checkRoutes(cases.slice(midpoint),false)];
  async function worker(){while(queue.length)await queue.shift()()}
- await Promise.all([worker(),worker(),worker()]);
+ const settled=await Promise.allSettled([worker(),worker(),worker()]);
+ const failures=settled.filter(r=>r.status==='rejected').map(r=>r.reason);
+ if(failures.length)throw new AggregateError(failures,'Browser regression');
+ assert.equal(checked,173);
+ console.log('PASS',checked,'search routes and returns');
  results.sort((a,b)=>a.viewport.width-b.viewport.width);
  assert.equal(results.length,viewports.length);
- fs.writeFileSync(path.join(repo,'build/browser-current345.json'),JSON.stringify({pass:true,results},null,2));console.log('PASS current browser navigation, clinical comparisons and updates at four viewport sizes.');
+ fs.writeFileSync(path.join(repo,'build/browser-current345.json'),JSON.stringify({pass:true,routes:checked,results},null,2));console.log('PASS current browser navigation, clinical comparisons and updates at four viewport sizes.');
 }finally{await browser.close();}

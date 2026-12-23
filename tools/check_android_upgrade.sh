@@ -12,25 +12,23 @@ emulator="$sdk/emulator/emulator"
 buildtools="$sdk/build-tools/35.0.0"
 package=ru.grigory.shoulderatlas.restored
 mkdir -p build/upgrade-check
-gh release download atlas-4.13 --pattern 'MRIAtlas-4.13.apk' --dir build/upgrade-check
+# Start the slow downloads and packaging while the disposable emulator boots.
+# Only CI passes --build. The two-argument form still tests an existing APK.
 previous=build/upgrade-check/MRIAtlas-4.13.apk
-# The published 4.13 binary must match the release artifact.
-printf "%s  %s\n" 2e72e5d41058ded11b30d1578e660e7adf60544b30740a72ce9ddd3179016a13 "$previous" | sha256sum -c -
-# Compare the actual files, not just the version manifest.
-for file in "$previous" "$candidate"; do
-  "$buildtools/apksigner" verify --verbose --print-certs --min-sdk-version 23 "$file" > "build/upgrade-check/$(basename "$file").signature.txt"
-  "$buildtools/aapt" dump badging "$file" > "build/upgrade-check/$(basename "$file").badging.txt"
-done
-oldCert=$(grep 'Signer #1 certificate SHA-256 digest:' "build/upgrade-check/$(basename "$previous").signature.txt" | awk '{print $NF}')
-newCert=$(grep 'Signer #1 certificate SHA-256 digest:' "build/upgrade-check/$(basename "$candidate").signature.txt" | awk '{print $NF}')
-test "$oldCert" = "$newCert"
-test "$expected" -gt 313
-for scheme in 'Verified using v1 scheme (JAR signing): true' 'Verified using v2 scheme (APK Signature Scheme v2): true' 'Verified using v3 scheme (APK Signature Scheme v3): false'; do
-  grep -F "$scheme" "build/upgrade-check/$(basename "$candidate").signature.txt"
-done
-test "$newCert" = cb7d43e1eb8ff4c1eee663e918b5413b70fb9d6f8221790075f83c7e153624fe
-grep -F "package: name='$package' versionCode='313'" "build/upgrade-check/$(basename "$previous").badging.txt"
-grep -F "package: name='$package' versionCode='$expected'" "build/upgrade-check/$(basename "$candidate").badging.txt"
+prepare_previous() {
+  gh release download atlas-4.13 --pattern 'MRIAtlas-4.13.apk' --dir build/upgrade-check
+  printf "%s  %s\n" 2e72e5d41058ded11b30d1578e660e7adf60544b30740a72ce9ddd3179016a13 "$previous" | sha256sum -c -
+}
+prepare_candidate() {
+  python3 tools/restore_signing_key.py
+  APKSIGNER_JAR="$buildtools/lib/apksigner.jar" bash build-apk.sh --prepared
+}
+prepare_previous &
+previous_pid=$!
+if [[ ${3:-} == --build ]]; then
+  prepare_candidate &
+  candidate_pid=$!
+fi
 # The only device modified is this fresh CI emulator. Do not touch any user device.
 "$sdkmanager" --list > build/upgrade-check/sdk-list.txt
 image='system-images;android-36;google_apis;x86_64'
@@ -79,6 +77,23 @@ if [ "$booted" != 1 ]; then
   cat build/upgrade-check/status.txt >> "$GITHUB_STEP_SUMMARY"
   exit 78
 fi
+wait "$previous_pid"
+if [[ -n ${candidate_pid:-} ]]; then wait "$candidate_pid"; fi
+# Compare the actual files, not just the version manifest.
+for file in "$previous" "$candidate"; do
+  "$buildtools/apksigner" verify --verbose --print-certs --min-sdk-version 23 "$file" > "build/upgrade-check/$(basename "$file").signature.txt"
+  "$buildtools/aapt" dump badging "$file" > "build/upgrade-check/$(basename "$file").badging.txt"
+done
+oldCert=$(grep 'Signer #1 certificate SHA-256 digest:' "build/upgrade-check/$(basename "$previous").signature.txt" | awk '{print $NF}')
+newCert=$(grep 'Signer #1 certificate SHA-256 digest:' "build/upgrade-check/$(basename "$candidate").signature.txt" | awk '{print $NF}')
+test "$oldCert" = "$newCert"
+test "$expected" -gt 313
+for scheme in 'Verified using v1 scheme (JAR signing): true' 'Verified using v2 scheme (APK Signature Scheme v2): true' 'Verified using v3 scheme (APK Signature Scheme v3): false'; do
+  grep -F "$scheme" "build/upgrade-check/$(basename "$candidate").signature.txt"
+done
+test "$newCert" = cb7d43e1eb8ff4c1eee663e918b5413b70fb9d6f8221790075f83c7e153624fe
+grep -F "package: name='$package' versionCode='313'" "build/upgrade-check/$(basename "$previous").badging.txt"
+grep -F "package: name='$package' versionCode='$expected'" "build/upgrade-check/$(basename "$candidate").badging.txt"
 "$adb" shell df -h /data
 "$buildtools/zipalign" -c -P 16 4 "$candidate"
 "$adb" install --no-streaming "$candidate" | tee build/upgrade-check/clean.txt

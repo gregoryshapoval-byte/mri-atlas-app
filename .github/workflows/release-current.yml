@@ -15,6 +15,17 @@ jobs:
       GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/build.gradle
+            /app/src/main/java/
+            /build-apk.sh
+            /release-inputs/
+            /runtime-overrides/380/
+            /tools/
+            /tests/
+            /review/release-current.md
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -29,62 +40,10 @@ jobs:
             ~/.npm/_cacache
             ~/.cache/pip
           key: atlas-ubuntu24-playwright-1.56.1-python-1.56.0-v1
-      - name: Prepare verified current runtime
+      - name: Validate release, sign once and test Android in parallel with Chromium
         run: |
-          python3 tools/prepare_runtime.py
-          node tests/current345.mjs
-          node tests/brain-console-stage1.mjs
-          node tests/brain-tumor-console-stage2.mjs
-          node tests/brain-followup-stage3.mjs
-          node tests/brain-navigator-start.mjs
-          node tests/brain-nav-anatomy.mjs
-          node tests/brain-nav-features.mjs
-          node tests/brain-nav-compare.mjs
-          node tests/brain-nav-final-audit.mjs
-          node tests/navigator-regression.mjs
-          python3 tests/runtime-integrity345.py
-          python3 tools/verify_current.py
           echo "ATLAS_VERSION=$(python3 tools/release_metadata.py --version)" >> "$GITHUB_ENV"
-      - name: Check direct links and browser layout
-        run: |
-          npm install --prefix build/test-deps --no-audit --no-fund linkedom@0.18.12 playwright@1.56.1
-          export ATLAS_DOM="$PWD/build/test-deps/node_modules/linkedom/esm/index.js"
-          node tests/dom-smart345.mjs smart2024
-          node tests/dom-smart345.mjs smart-rifil
-          node tests/dom-smart345.mjs smart-hope
-          build/test-deps/node_modules/.bin/playwright install --with-deps chromium
-          export PLAYWRIGHT_IMPORT="$PWD/build/test-deps/node_modules/playwright/index.mjs"
-          result=0
-          node tests/browser-current345.mjs &
-          browser_pid=$!
-          NODE_PATH="$PWD/build/test-deps/node_modules" node tests/prostate-psad.cjs || result=1
-          python3 -m http.server 8765 --bind 127.0.0.1 --directory build/runtime-assets > build/brain-browser-server.log 2>&1 &
-          atlas_server=$!
-          trap 'kill "$atlas_server" 2>/dev/null || true' EXIT
-          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/region.html >/dev/null && break; sleep 1; done
-          for test in tests/browser-brain-console-stage1.mjs tests/browser-brain-tumor-console-stage2.mjs tests/browser-brain-followup-stage3.mjs; do
-            node "$test" || result=1
-          done
-          python3 -m pip install playwright==1.56.0
-          CHROMIUM_PATH="$(which google-chrome)" python3 tests/station-guide.py || result=1
-          wait "$browser_pid" || result=1
-          exit "$result"
-      - name: Restore previous key and sign preserved native payload
-        run: |
-          python3 tools/restore_signing_key.py
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;35.0.0'
-          APKSIGNER_JAR="$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" bash build-apk.sh --prepared
-      - name: Install signed update from 4.13 on Android emulator
-        timeout-minutes: 15
-        run: |
-          set +e
-          bash tools/check_android_upgrade.sh "build/MRIAtlas-${ATLAS_VERSION}.apk" "$(python3 -c 'import json; print(json.load(open("release-inputs/current.json"))["versionCode"])')"
-          result=$?
-          set -e
-          if [ "$result" != 0 ]; then
-            echo '::error::Upgrade from 4.13 has not passed; do not publish.'
-            exit "$result"
-          fi
+          bash tools/current_ci.sh release
           printf '\n### Android update verification\n\n' >> review/release-current.md
           cat build/upgrade-check/status.txt >> review/release-current.md
       - name: Publish only the signed APK and verify download

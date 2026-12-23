@@ -2,14 +2,17 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
 // Use the same offline origin, request interception and Chromium as the main suite.
-export async function scenarios22(context,base){
+export function routeCases(){
  const cases=readFileSync(new URL('./standard22-scenarios.tsv',import.meta.url),'utf8').trim().split('\n').map(line=>line.split('\t'));
  assert.equal(cases.length,100);
  const extra=readFileSync(new URL('./standard221-reports.tsv',import.meta.url),'utf8').trim().split('\n').map(line=>line.split('\t'));
  assert.equal(extra.length,43);
  const viewers=readFileSync(new URL('./standard221-viewers.tsv',import.meta.url),'utf8').trim().split('\n').map(line=>line.split('\t'));
  assert.equal(viewers.length,30);
- cases.push(...extra,...viewers);
+ return [...cases,...extra,...viewers];
+}
+
+export async function scenarios22(context,base,cases=routeCases(),checkReturns=true){
  const failures=[];
  const index=await context.newPage();
  index.setDefaultTimeout(5000);
@@ -96,6 +99,8 @@ export async function scenarios22(context,base){
    failures.push(failure);console.error('SCENARIO',failure);
   }finally{await page?.close()}
  }
+ await index.close();
+ if(!checkReturns)return failures;
  // Reload from links, including the return URLs created inside the anatomical viewers.
  const browserPage=await context.newPage();
  browserPage.setDefaultTimeout(6000);
@@ -133,7 +138,6 @@ export async function scenarios22(context,base){
   }
  }catch(e){failures.push('return '+browserPage.url()+' '+e.message.slice(0,600))}
  finally{await browserPage.close()}
- await index.close();
- console.log('MRIAtlas 2.2.1 Chromium, 173 routes, errors:',failures.length);
+
  return failures;
 }
