@@ -1013,7 +1013,8 @@ function reconcileRoutes(){
    visited.add(a);
    const dest=a.getAttribute('href');
    if(!dest||dest.startsWith('#'))continue;
-   a.toggleAttribute('data-repeat21',targets.has(dest)&&!a.closest('.atlasQuick'));
+   const ctAnatomy=area==='temporal-bone'&&dest==='temporal-bone-ct.html'&&a.closest('.brainChildren');
+   a.toggleAttribute('data-repeat21',!ctAnatomy&&targets.has(dest)&&!a.closest('.atlasQuick'));
    targets.add(dest);
   }
  }

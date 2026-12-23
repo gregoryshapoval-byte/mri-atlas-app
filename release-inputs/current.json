@@ -1,6 +1,6 @@
 {
-  "version": "4.30",
-  "versionCode": 330,
+  "version": "4.32",
+  "versionCode": 332,
   "package": "ru.grigory.shoulderatlas.restored",
   "base": {
     "version": "3.80",
@@ -3883,7 +3883,8 @@
     "ct6-store.js",
     "ct6.css",
     "ct6.html",
-    "ct6.js"
+    "ct6.js",
+    "ct-face-private.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

@@ -4,6 +4,12 @@ from pathlib import Path
 from runtime_current import ROOT, CONFIG, ASSETS, OVERRIDES, base_apk, manifest, asset_name, validate_assets
 
 def prepare(base=None):
+    if 'ct-face-private.js' in CONFIG.get('additions',[]):
+        folder=ROOT/'release-inputs/face432'
+        payload=b''.join((folder/f'part{i:02d}').read_bytes() for i in range(39))
+        if hashlib.sha256(payload).hexdigest()!='bf1ed9c0bf47d62a1c4706fee11e8a1558c5f22943dbf2e022e89b8bd2f8658d':
+            raise ValueError('Invalid embedded CT face payload')
+        (OVERRIDES/'ct-face-private.js').write_bytes(payload)
     apk = base_apk(base)
     baseline = manifest(apk)['assets']
     actual_overrides = {p.relative_to(OVERRIDES).as_posix() for p in OVERRIDES.rglob('*') if p.is_file()}

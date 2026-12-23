@@ -3,7 +3,7 @@ import {points} from './ct6-marks.js';
 import {database,run,install,indexModule} from './ct6-store.js';
 const $=id=>document.getElementById(id);
 const local=location.protocol==='file:'||document.body.hasAttribute('data-independent');
-const embeddedFace=false;
+const embeddedFace=true;
 const requested=modules.find(m=>m.id===new URLSearchParams(location.search).get('area'));
 const clamp=(v,n)=>Math.max(0,Math.min(v,n-1));
 const icons=[

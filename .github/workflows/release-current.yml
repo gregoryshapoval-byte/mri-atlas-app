@@ -1,6 +1,9 @@
 name: Publish current signed MRIAtlas
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['release-inputs/face432/part00']
 permissions:
   contents: write
 concurrency:
