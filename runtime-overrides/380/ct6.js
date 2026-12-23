@@ -3,6 +3,7 @@ import {points} from './ct6-marks.js';
 import {database,run,install,indexModule} from './ct6-store.js';
 const $=id=>document.getElementById(id);
 const local=location.protocol==='file:'||document.body.hasAttribute('data-independent');
+const embeddedFace=false;
 const requested=modules.find(m=>m.id===new URLSearchParams(location.search).get('area'));
 const clamp=(v,n)=>Math.max(0,Math.min(v,n-1));
 const icons=[
@@ -108,11 +109,13 @@ function cards(ready){
  $('list').replaceChildren();
  modules.forEach((m,i)=>{
   const a=document.createElement('a');
-  a.href=ready?'ct6.html?area='+m.id:'#transfer';
-  if(local&&ready)a.onclick=e=>{e.preventDefault();openStudy(m).catch(showError)};
+  const included=embeddedFace&&m.id==='face';
+  const available=ready||included;
+  a.href=available?'ct6.html?area='+m.id:'#transfer';
+  if(local&&available)a.onclick=e=>{e.preventDefault();openStudy(m).catch(showError)};
   if(requested===m)a.className='current';
-  a.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="'+icons[i]+'"/></svg><span>'+m.title+'<small>'+m.hint+'</small></span>';
-  if(!ready)a.onclick=e=>{e.preventDefault();if(!$('install').disabled){pending=m;$('file').click()}};
+  a.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="'+icons[i]+'"/></svg><span>'+m.title+'<small>'+m.hint+(included?' · Встроено · 210 срезов':'')+'</small></span>';
+  if(!available)a.onclick=e=>{e.preventDefault();if(!$('install').disabled){pending=m;$('file').click()}};
   $('list').append(a);
  });
 }
@@ -125,18 +128,24 @@ async function home(){
  $('home').hidden=local;
  $('builtin').hidden=local;
  cards(false);
+ if(embeddedFace){
+  $('heading').textContent='КТ лица встроена в приложение';
+  $('instruction').textContent='Лицо доступно без импорта. Остальные пять разделов можно подключить из ZIP.';
+  $('install').textContent='Подключить остальные разделы';
+  if(requested?.id==='face'){await openStudy(requested);return}
+ }
  db=await database();
  if(await run(db,s=>s.get('revision'))==='ct6-v1')await ready();
  else if(requested)$('heading').textContent=requested.title+' · подключить пакет';
 }
 async function ready(){
- faceLayer=await run(db,s=>s.get('facePoints'));
+ if(!embeddedFace)faceLayer=await run(db,s=>s.get('facePoints'));
  $('upgrade').hidden=false;cards(true);
  $('transfer').className='ready';
  $('instruction').hidden=$('install').hidden=$('progress').hidden=true;
  $('remove').hidden=false;
  $('message').textContent='';
- $('heading').textContent='6 разделов на устройстве'+(faceLayer?' · Лицо, 210 срезов с метками'+(faceLayer.revision?' · R'+faceLayer.revision:''):' · Базовые ориентиры');
+ $('heading').textContent=embeddedFace?'Лицо встроено · 5 разделов подключены':'6 разделов на устройстве'+(faceLayer?' · Лицо, 210 срезов с метками'+(faceLayer.revision?' · R'+faceLayer.revision:''):' · Базовые ориентиры');
  if(pending){
   if(local||requested===pending)await openStudy(pending);
   else location.replace('ct6.html?area='+pending.id);
@@ -158,7 +167,7 @@ $('file').onchange=async e=>{
  finally{e.target.value='';$('upgrade').disabled=false}
 };
 $('remove').onclick=async()=>{
- if(!confirm('Удалить все 6 разделов КТ с устройства? Исходный ZIP останется в загрузках.'))return;
+ if(!confirm(embeddedFace?'Удалить импортированный пакет? Встроенная КТ лица останется доступна.':'Удалить все 6 разделов КТ с устройства? Исходный ZIP останется в загрузках.'))return;
  try{await run(db,s=>s.clear(),true);location.reload()}catch(err){showError(err)}
 };
 let m,getImage,series,f,w,selected=0,dots=true,mask=false,zoom=1,x=0,y=0;
@@ -415,7 +424,11 @@ gestures($('canvas'),false);gestures($('mrStage'),true);
 async function openStudy(module){
  m=module;
  $('photo').style.visibility='hidden';
- getImage=await indexModule(m,await run(db,s=>s.get(m.id)));
+ if(embeddedFace&&m.id==='face'){
+  const study=await import('./ct-face-private.js');
+  faceLayer=study.labels;
+  getImage=await indexModule(m,study.media);
+ }else getImage=await indexModule(m,await run(db,s=>s.get(m.id)));
  dense=m.id==='face'&&!!faceLayer;
  category=-1;focusName='';review=false;
  $('faceTools').hidden=$('scope').hidden=!dense;
