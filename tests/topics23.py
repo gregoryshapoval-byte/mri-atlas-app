@@ -1,6 +1,6 @@
 """CHROMIUM=/path/to/chromium python tests/topics23.py after prepare_runtime.py."""
 import os
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 from pathlib import Path
 from urllib.parse import unquote,urlsplit
 root=Path(__file__).resolve().parents[1]/'build/runtime-assets'
@@ -93,7 +93,7 @@ def verify(p):
  show('index.html','#areaSearch')
  for term in ['рамп 3б','RAMP IIIB','RAMP тип 3b','рамп тип 3б']:
   p.locator('#areaSearch').fill(term)
-  p.wait_for_timeout(80)
+  p.locator('.searchCard252 a[href*="ramp-type3b"]').first.wait_for()
   href=p.locator('.searchCard252 a').first.get_attribute('href')
   print(term,href,flush=True)
   assert 'ramp-type3b' in href
@@ -113,19 +113,32 @@ def groups_test(p):
     if page in seen or page in ['knee-navigator.html','region.html','knee.html'] or '-mri.html?series' in url:continue
     seen.add(page)
     p.goto(base+url)
-    p.wait_for_timeout(240)
-    el=p.locator('#related23:visible')
-    if not el.count() or el.first.inner_text()!='По теме':continue
-    if p.locator('dialog[open]').count():continue
-    el.first.evaluate('b=>b.click()')
-    count=p.locator('dialog[open] section a').count()
-    if not count:continue
-    print(area,count,url,flush=True)
-    href=p.locator('dialog[open] section a').first.get_attribute('href')
-    assert (root/urlsplit(href).path).exists(),href
-    p.locator('dialog[open] section a').first.evaluate('a=>a.click()')
-    p.wait_for_timeout(300)
-    assert urlsplit(p.url).path.endswith('.html') and p.url.startswith(base)
+    # The optional module is dynamically imported, sometimes after window.load.
+    try:
+     p.wait_for_function("document.documentElement.dataset.related23==='1' || !!document.querySelector('dialog[open]')",timeout=1800)
+    except PlaywrightTimeout:
+     continue
+    # Related links mount on the next animation frame. A route change can
+    # replace the button between a locator count and a second lookup.
+    opened=p.evaluate("""async()=>{
+      await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())));
+      const b=document.querySelector('#related23');
+      if(!b || !b.checkVisibility({visibilityProperty:true}) ||
+         b.innerText!=='По теме' || document.querySelector('dialog[open]'))return false;
+      b.click();
+      return true;
+    }""")
+    if not opened:continue
+    links_in_sheet=p.locator('dialog[open][aria-label="По теме"] section a')
+    link=links_in_sheet.first
+    link.wait_for(state='visible')
+    print(area,links_in_sheet.count(),url,flush=True)
+    href=link.get_attribute('href')
+    assert (root/urlsplit(href).path).is_file(),href
+    before=p.url
+    link.click()
+    p.wait_for_url(lambda target:target!=before and target.startswith(base) and
+                   urlsplit(target).path.endswith('.html'),wait_until='domcontentloaded')
     break
    else:continue
    break
