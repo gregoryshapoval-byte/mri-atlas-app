@@ -41,7 +41,7 @@ export async function scenarios22(context,base,cases=routeCases(),checkReturns=t
     continue;
    }
    if(id==='normal:7450'){
-    await page.locator('[data-structure="7450"]').first().waitFor({state:'attached'});
+    await page.locator('[data-structure="7450"]').first().waitFor({state:'attached',timeout:20000});
     assert.equal(await page.locator('dialog.f18[open]').count(),0);
     continue;
    }

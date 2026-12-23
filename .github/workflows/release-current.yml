@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['runtime-overrides/380/ct-face.html']
+    paths: ['release-inputs/publish-433']
 permissions:
   contents: write
 concurrency:
