@@ -107,7 +107,7 @@ with sync_playwright() as pw:
     if data[0][3]>26:
         show(p,'ct6.html?area=face')
         loaded(p)
-        r3=data[0][3]==8094
+        r3=(root/"ct-face-private.js").exists() or data[0][3]==8094
         revised=r3 or data[0][3]==8102
         if r3:
             p.locator('#plane').select_option(index=0)
@@ -209,7 +209,7 @@ with sync_playwright() as pw:
     show(p,'ct6.html')
     p.on('dialog',lambda dialog:dialog.accept())
     p.locator('#remove').click()
-    p.wait_for_function("()=>document.querySelector('#list a')?.getAttribute('href')==='#transfer'")
+    p.wait_for_function("()=>document.querySelectorAll('#list a[href=\"#transfer\"]').length>=5 && document.querySelector('#remove').hidden")
     assert not errors,errors
     print('Navigation, global search and deletion OK')
     browser.close()

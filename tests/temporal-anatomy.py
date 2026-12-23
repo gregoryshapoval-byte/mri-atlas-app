@@ -28,7 +28,7 @@ with sync_playwright() as pw:
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.set_default_timeout(6200)
-    for m, n, expected in [('ct',105,2196),('fiesta',55,34),('t1',94,233),('ciss',266,461)]:
+    for m, n, expected in [('ct',105,2196),('fiesta',55,37),('t1',94,233),('ciss',266,461)]:
         frames = [f for s in read(m,'data')['series'] for f in s['frames']]
         labels = read(m,'labels')['slices']
         assert len(frames)==len(labels)==n
@@ -44,6 +44,7 @@ with sync_playwright() as pw:
             assert {int(k) for k,t in labels.items() if any(q['structure']==7132 for q in t['points'])}=={16,17,18,73,74,75,76,77}
             assert all(q.get('approximate') for q in points if q['structure'] in (739001,739002,739003))
         if m=='fiesta':
+            assert {k for k,t in labels.items() if any(q['structure']==920000 for q in t['points'])}=={f'ax-{j}' for j in range(45,53)}
             for j in (16,17,18):
                 q = {p['structure']:p for p in labels[f'obl-{j}']['points']}
                 assert len(q)==4 and all(pt['approximate'] for pt in q.values())
