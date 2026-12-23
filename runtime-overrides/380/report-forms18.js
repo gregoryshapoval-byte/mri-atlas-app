@@ -1,5 +1,5 @@
 import {lessons426,matching426,selection426} from './lessons426.js';
-import {appendDifferential} from './differential22.js';
+import {appendDifferential,differentialFor} from './differential22.js';
 // Teaching examples and empty forms are deliberately separate. No patient data.
 export const forms = [
   {
@@ -1469,7 +1469,17 @@ export function showPair(host,f){
  pair.append(title);
  if(f.distinction){
   const cue=element('p',f.distinction);
-  cue.prepend(element('b','Отличительный признак · '));pair.append(cue);
+  // A teaching topic may have its own distinction without a separate published differential.
+  // Never reuse a comparison from the preceding example in the selector.
+  if(f.id.startsWith('topic426-')&&!differentialFor(f.id,f.title)){
+   const detail=element('details');
+   detail.dataset.differential=f.id;
+   const summary=element('summary','Отличительный признак');
+   summary.style.cssText='color:#a6e9db;cursor:pointer;padding:12px 0';
+   detail.append(summary,cue);detail.open=true;pair.append(detail);
+  }else{
+   cue.prepend(element('b','Отличительный признак · '));pair.append(cue);
+  }
  }
  appendDifferential(pair,f.comparisonId??f.id,f.title);
  for(const [label,key] of [['Описание','description'],['Заключение','conclusion']]){

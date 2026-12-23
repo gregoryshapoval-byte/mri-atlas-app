@@ -1,3 +1,5 @@
+if(typeof window!=='undefined'&&window===window.top&&!/\/(?:region|index|knee|knee-navigator)\.html$/.test(location.pathname))
+ import('./related23.js').then(m=>m.installRelated());
 import {appendAbdominalDiagram} from './abdominal-case-diagrams.js';
 
 export function initOrganMenu({prefix, sections, galleries, comparisons, patterns, sources, references}) {

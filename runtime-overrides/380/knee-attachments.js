@@ -67,14 +67,17 @@ const defects=[
  ['M177 162L181 141','Нижняя линия выходит к плато. Верхняя поверхность сохранена.'],
  ['M183 162L185 140M203 176L219 163','Нижний дефект и перерыв менискотибиального прикрепления.'],
  ['M178 113L181 161','Линия соединяет обе суставные поверхности.'],
- ['M163 123L166 161M186 109L191 161','Два периферических дефекта.']
+ ['M163 123L166 161M186 109L191 161','Два периферических дефекта.'],
+ ['M190 105Q207 112 209 128','Повреждение верхнего менискокапсулярного прикрепления.'],
+ ['M191 104Q208 121 208 151','Зона менискокапсулярного дефекта. Тип не уточняется.'],
+ ['', '']
 ];
 export function attachmentCard(id,review){
  const start=Number(id==='zip-lateral');
  const box=element('div',null,'ka-atlas');
  const choice=element('select');
  defects.forEach((_,i)=>choice.add(new Option(String(i))));
- choice.selectedIndex=({'ramp-type2':1,'ramp-type3a':2,'ramp-type3b':3,'ramp-type4a':4,'ramp-type5':5})[id]??0;
+ choice.selectedIndex=variants.find(v=>v[0]===id)?.[2]??0;
  atlas(box,start,choice,review);
  return box;
 }
@@ -124,7 +127,8 @@ function atlas(host,start,choice,review){
  host.append(title,picker,orientation,mode,view,keyText,hint,element('small','Нажмите на название, чтобы выделить структуру и открыть пояснение.'),rows,note,sources);
  function setMode(i){
   mode.hidden=Number(picker.value)!==start;
-  const show=i===1&&!mode.hidden;
+  const show=i===1&&!mode.hidden&&choice.value!=='8';
+  if(choice.value==='8')mode.hidden=true;
   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
   const [path,description]=start?['M189 117Q181 137 190 162','Условный продольный разрыв на поперечном сечении рога у прикрепления Врисберга. Глубина условна.']:defects[choice.selectedIndex];
   const overlay=view.querySelector('.ka-defect');
@@ -194,31 +198,23 @@ function atlas(host,start,choice,review){
  }
 }
 // Path, title, source, visual discriminator, centre and zoom. Each pair keeps its original arrows.
-const ramp=[
- [null,'Дефект у капсулы','Taneja · 13A','Стрелка указывает на разрыв соединения с капсулой. Видна жидкостная щель позади рога.',.53,.47,1.18],
- ['fig5-b','Верхняя поверхность','Taneja · 5B','Линия доходит до бедренной поверхности. Проследите её в ткани мениска, отдельно от заворота.',.69,.55,2.1],
- ['fig7-a','Нижняя поверхность','Taneja · 7A','Ищите нижний выход линии под стрелкой. Верхний контур может сохраняться. Проверьте нижнее прикрепление отдельно.',.70,.57,2.25],
- ['fig9-a','Нижнее прикрепление','Taneja · 9A','Прямая стрелка указывает на нижний дефект, изогнутая — на повреждённое менискотибиальное прикрепление.',.65,.55,1.75],
- ['fig11-a','Через всю толщину','Taneja · 11A','Вертикальная линия пересекает периферию рога от верхней поверхности до нижней.',.67,.55,2.18],
- ['fig15-b','Две линии','Taneja · 15B','Тонкие стрелки отмечают две периферические линии. Проверьте каждую на соседних срезах.',.66,.57,2.15]
-];
-const zip=[
- ['zip-sag-a','A · Щель у связки Врисберга','Vanhoenacker · 14A','Чёрная стрелка указывает на жидкостную щель у прикрепления связки Врисберга.',.645,.56,3.15],
- ['zip-sag-b','B · Соседний срез','Vanhoenacker · 14B','На соседнем срезе того же колена линия продолжается в заднем роге.',.708,.55,3.05]
-];
-function compare(root,start,examples){
+
+import {variants,attachmentId,attachmentURL} from './topic-routes23.js';
+import {cases} from './meniscus266-data.js';
+import {clinicalMeniscus,meniscus} from './knee-profiles.js';
+import {frameNotes} from './meniscus-revision.js';
+import {kneeFrameReport} from './knee-examples421.js';
+
+function compare(root,start){
  if(!root)return;
  const pair=root.querySelector('.knee-ramp-pair');
  pair.classList.add('ka-pair');
- const choice=element('select',null,'ka-example');
- choice.setAttribute('aria-label','Пример повреждения');
- examples.forEach((e,i)=>choice.add(new Option(e[1],i)));
- pair.before(choice);
+ const rows=variants.filter(([id])=>attachmentId(id)===root.id);
  const query=new URLSearchParams(location.search);
- if(query.get('attachment')===String(start)&&examples[query.get('example')])choice.value=query.get('example');
+ const choice=element('select');
+ for(let i=0;i<9;i++)choice.add(new Option(String(i),i));
  const [normal,tear]=pair.querySelectorAll('figure');
  const norm=normal.querySelector('figcaption'), cap=tear.querySelector('figcaption');
- const src=tear.querySelector('img').getAttribute('src');
  norm.textContent=start?'Прямая стрелка — короткая псевдощель. Наконечник — связка Врисберга, изогнутая стрелка — задний рог.':'Прямая стрелка — верхнее прикрепление, изогнутая — нижнее. Звёздочка — капсула. Контур рога ровный.';
  const credit=element('p',null,'ka-credit');pair.after(credit);
  function panel(fig,title){
@@ -240,41 +236,131 @@ function compare(root,start,examples){
   return (sequence,settings)=>{seq.textContent=sequence;profile=settings;full=false;fit()};
  }
  panel(normal,'Норма')(start?'PD':'PD FS',start?[.64,.48,1.24]:[.67,.52,1.12]);
- const set=panel(tear,'Разрыв'),pic=tear.querySelector('img');
- const extra=element('button','Аксиальный срез','ka-axial');
- extra.type='button';credit.after(extra);
- const companion='knee-zip/zip-ax-c.webp';
- const axial=root.querySelector('.knee-ramp-extra').parentElement;
- function update(){
-  const [file,name,source,text,x,y,z]=examples[choice.value];
-  pic.src=!file?src:file.startsWith('zip')?'knee-zip/'+file+'.webp':'meniscus335/'+file+'.jpg';
-  pic.alt=name+' · '+source;pic.parentElement.setAttribute('aria-label',start?'Увеличить ZIP-повреждение':'Увеличить · '+name);
-  cap.textContent=text;
-  set('T2 FS',[x,y,z]);
-  credit.textContent='Сагиттально · '+source+' · разные исследования. Поле не указано. Сравнивайте контур и ход линии, а не яркость.';
-  axial.hidden=!start&&Boolean(file);
-  const related=start?companion:['meniscus335/fig13-b.jpg',null,null,'meniscus335/fig9-b.jpg','meniscus335/fig11-b.jpg',null][choice.selectedIndex];
-  extra.hidden=!related;
-  extra.onclick=()=>{
-   if(!related)return;
-   extra.dispatchEvent(new CustomEvent('knee-zoom-origin',{bubbles:true}));
-   const dialog=document.querySelector('#zoom266');
-   const image=dialog.querySelector('#zoomImage266');
-   image.src=related;image.alt='Аксиальный срез · '+name;
-   dialog.querySelector('#zoomTitle266').textContent=image.alt;
-   dialog.querySelector('#zoomText266').textContent=(start?'Проследите периферическую щель вдоль заднего рога латерального мениска.':'Проследите задний край медиального мениска вдоль капсулы.')+' '+source.split(' · ')[0]+' · то же исследование.';
-   dialog.querySelector('#position266').textContent='';
-   dialog.querySelector('#scale266').value=100;image.style.width='100%';
-   dialog.querySelector('#prev266').disabled=dialog.querySelector('#next266').disabled=true;
-   dialog.showModal();dialog.querySelector('.zoomscroll266').scrollTo(0,0);
-  };
+ tear.style.order='-1';
+ const set=panel(tear,'Пример'),pic=tear.querySelector('img');
+
+ const more=element('details',null,'ka-more23');
+ more.append(element('summary','Полный разбор · 1,5 Т и анатомия'));
+ for(const node of [...root.children]){
+  if(node.matches('summary,.knee-ramp-pair,.ka-credit'))continue;
+  if(node.matches('.knee-ramp-reports')||node.querySelector('.knee-ramp-extra'))node.remove();
+  else more.append(node);
  }
- choice.onchange=update;update();
+ const tabs=element('div',null,'ka-tabs23'),title=element('strong',null,'ka-title23');
+ const description=element('div',null,'ka-text23'),controls=element('div',null,'ka-ctrl23');
+ const back=element('button','‹'),next=element('button','›'),pos=element('span'),report=element('button','Описание и заключение','ka-axial');
+ back.setAttribute('aria-label','Предыдущий кадр');next.setAttribute('aria-label','Следующий кадр');
+ controls.append(back,pos,next);
  const box=element('section',null,'ka-atlas');
- const field=root.querySelector('.ka-field');
- field.before(box);atlas(box,start,choice);
- const brief=element('p',start?'1,5 Т · Проследите линию за местом слияния со связкой Врисберга.':'1,5 Т · Ищите разрыв контура. Изолированная жидкость в завороте неспецифична.','ka-brief');
- box.before(brief);
+ pair.before(tabs,title);tear.append(controls);pair.after(report,description,box,credit,more);
+ title.setAttribute('aria-live','polite');pos.setAttribute('aria-live','polite');
+ root.querySelector('summary').textContent=start?'ZIP · латеральный мениск':'RAMP · типы по Greif';
+ let c,selected,index;
+ const buttons=rows.map(row=>{
+  const b=element('button',row[1]);b.type='button';b.dataset.variant=row[0];
+  b.onclick=()=>select(row,null,true);tabs.append(b);return b;
+ });
+ const saved=()=>{try{return JSON.parse(sessionStorage.getItem('attachment23:'+start))}catch{return null}};
+ function select(row,frame,write){
+  selected=row;
+  const [id,label,example,diff]=row;
+  const original=cases.find(t=>t.id===(id==='zip-taneja'?'zip-lateral':id));
+  c=id==='zip-taneja'?original:clinicalMeniscus(original);
+  index=frame!=null&&Number.isInteger(+frame)&&c.frames[+frame]?+frame:id==='ramp-type5'||id==='ramp-repair-followup'?1:0;
+  choice.value=example;
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(rows[i]===row)));
+  title.textContent=start?label+' · '+(id==='zip-taneja'?'Taneja':'Vanhoenacker'):id==='ramp'?'Обзор · заднее прикрепление':c.title;
+  description.replaceChildren();
+  for(const [key,text] of [['Признак',c.sign],['Отличие',diff],['Ловушка',c.trap]]){
+   const line=element('p',text);line.prepend(element('b',key+' · '));description.append(line);
+  }
+  choice.dispatchEvent(new Event('change'));
+  paint(write);
+ }
+ function paint(write){
+  const [id,,,diff]=selected,f=c.frames[index],file=f.path||'meniscus266/'+f.file;
+  pic.src=file;pic.alt=title.textContent+' · '+f.label;
+  pic.parentElement.setAttribute('aria-label','Увеличить · '+pic.alt);
+  cap.textContent=f.note||frameNotes[f.file]||f.label;
+  set((index+1)+' / '+c.frames.length,meniscus[f.file.replace(/\.jpg$/,'')]);
+  pos.textContent=f.label;back.disabled=index===0;next.disabled=index===c.frames.length-1;
+  credit.textContent=(c.credit||c.source)+' · '+c.original+' · Норма и пример из разных исследований.';
+  const source=element('a','Исходная иллюстрация');source.href=c.originalPath||'meniscus266/'+c.original;
+  credit.append(' ',source);
+  const post=id==='ramp-repair-followup';
+  const pairData=id==='zip-taneja'?{
+   id:'zip18-'+index,description:'На границе заднего рога латерального мениска и менискобедренной связки Врисберга прослеживается линейный дефект на сагиттальных и аксиальных изображениях.',
+   conclusion:'МР-признаки периферического разрыва заднего рога латерального мениска типа ZIP.'
+  }:kneeFrameReport(post?'post-ramp':'meniscus-'+id,{...f,file});
+  root.report23={...pairData,comparisonId:start?'v221-zip':post?'post-ramp':'ramp',title:pic.alt,distinction:diff};
+  root.dataset.current23=id;
+  if(write){
+   history.replaceState(history.state,'',attachmentURL(id,index));
+   try{sessionStorage.setItem('attachment23:'+start,JSON.stringify([id,index]))}catch{}
+  }
+ }
+ report.onclick=async()=>{const {openForms}=await import('./report-forms18.js');openForms([root.report23],report,root.report23.id)};
+ const dialog=document.querySelector('#zoom266'),zoom=id=>dialog.querySelector('#'+id+'266');
+ function syncZoom(){
+  zoom('zoomTitle').textContent=pic.alt;zoom('zoomImage').src=pic.src;zoom('zoomImage').alt=pic.alt;
+  zoom('zoomText').textContent=cap.textContent;zoom('position').textContent=(index+1)+' / '+c.frames.length;
+  zoom('prev').disabled=back.disabled;zoom('next').disabled=next.disabled;
+  zoom('scale').value=100;zoom('zoomImage').style.width='100%';dialog.querySelector('.zoomscroll266').scrollTo(0,0);
+ }
+ function step(d){
+  if(!c.frames[index+d])return;
+  index+=d;paint(true);
+  if(dialog.open&&dialog.dataset.owner23===root.id)syncZoom();
+ }
+ back.onclick=()=>step(-1);next.onclick=()=>step(1);
+ pic.parentElement.onclick=()=>{
+  pic.parentElement.dispatchEvent(new CustomEvent('knee-zoom-origin',{bubbles:true}));
+  dialog.dataset.owner23=root.id;syncZoom();dialog.showModal();zoom('close').focus();
+ };
+ dialog.addEventListener('close',()=>delete dialog.dataset.owner23);
+ for(const dir of ['prev','next'])zoom(dir).addEventListener('click',e=>{
+  if(dialog.dataset.owner23!==root.id)return;
+  e.stopImmediatePropagation();step(dir==='prev'?-1:1);
+ },true);
+ for(const stage of [pic.parentElement,dialog.querySelector('.zoomscroll266')]){
+  let x,y;
+  stage.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+  stage.addEventListener('touchend',e=>{
+   if(stage!==pic.parentElement&&(dialog.dataset.owner23!==root.id||Number(zoom('scale').value)>100))return;
+   const t=e.changedTouches[0],dx=t.clientX-x;
+   if(Math.abs(dx)>55&&Math.abs(t.clientY-y)<32)step(dx<0?1:-1);
+  },{passive:true});
+ }
+ const key=location.hash.startsWith('#case266-')?location.hash.slice(9):query.get('meniscus266');
+ const previous=saved();
+ const legacy=query.get('attachment')===String(start)&&query.has('example');
+ const legend=element('a','3D · прикрепления');
+ if(!start){
+  legend.href='knee-model.html?tear=ramp';
+  legend.style.cssText='display:block;text-align:center;padding:12px';
+  box.before(legend);
+  more.querySelector('a[href*="knee-model"]')?.parentElement.remove();
+ }
+ const row=rows.find(([id])=>id===key)||(legacy&&rows.find(v=>v[2]===+query.get('example')))||rows.find(([id])=>id===previous?.[0])||rows[0];
+ select(row,query.get('frame')??(!legacy&&row[0]===previous?.[0]?previous[1]:null),false);
+ atlas(box,start,choice);
+ if(!legacy||!query.has('plate'))choice.dispatchEvent(new Event('change'));
+ root.addEventListener('toggle',()=>{
+  if(!root.open)return;
+  // Buttons above the viewer must act on this case, not on the old gallery.
+  const toolbar=document.querySelector('#clinicalKeys');
+  if(toolbar&&!toolbar.dataset.attach23){
+   toolbar.dataset.attach23='1';
+   toolbar.addEventListener('click',e=>{
+    const active=document.querySelector('.knee-ramp[open][data-current23]');
+    if(!active)return;
+    const label=e.target.closest('button')?.textContent.trim();
+    const dest=label==='Снимки'?active:label==='Отличия'?active.querySelector('.ka-text23'):null;
+    if(dest){e.stopImmediatePropagation();dest.style.scrollMarginTop='68px';dest.scrollIntoView({block:'start'})}
+   },true);
+  }
+  for(const other of document.querySelectorAll('.knee-ramp[open]'))if(other!==root)other.open=false;
+ });
 }
-compare(document.getElementById('rampClassification335'),0,ramp);
-compare(document.getElementById('zipKnee'),1,zip);
+compare(document.getElementById('rampClassification335'),0);
+compare(document.getElementById('zipKnee'),1);

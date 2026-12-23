@@ -1,6 +1,6 @@
 {
-  "version": "4.29",
-  "versionCode": 329,
+  "version": "4.30",
+  "versionCode": 330,
   "package": "ru.grigory.shoulderatlas.restored",
   "base": {
     "version": "3.80",
@@ -1445,6 +1445,9 @@
     "search252-catalog.js"
   ],
   "additions": [
+    "topic-routes23.js",
+    "related23.js",
+    "groups23.js",
     "adnexa-desk.js",
     "breast-birads-gallery.js",
     "case-pairs423.js",

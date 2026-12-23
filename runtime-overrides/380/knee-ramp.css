@@ -75,3 +75,23 @@
 .ka-axial{display:block;width:100%;margin:6px auto;max-width:520px}
 .ka-finding{color:#ffb5a8}
 .ka-brief{color:#90e2d5;font-size:14px;line-height:1.45;margin:10px auto;max-width:520px}
+
+.ka-tabs23,.ka-ctrl23,.ka-title23,.ka-text23,.ka-more23{max-width:520px;margin:6px auto}
+.ka-tabs23,.ka-ctrl23{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#zipKnee .ka-tabs23{grid-template-columns:1fr 1fr}
+.ka-tabs23 button,.ka-ctrl23 button{min-width:0;padding:4px 1px;min-height:44px;background:#193143;border:1px solid #365364;border-radius:9px;color:#dcebf7;font:600 14px system-ui}
+.ka-tabs23 [data-variant=ramp]{grid-column:span 3}
+.ka-tabs23 [data-variant=ramp-repair-followup]{grid-column:span 4}
+.ka-tabs23 button[aria-pressed=true]{background:#194740;border-color:#76d9c4;color:#aff8de}
+.ka-ctrl23{grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;font-size:14px}
+.ka-ctrl23 button{font-size:23px}
+.ka-ctrl23 button:disabled{opacity:.4}
+.ka-title23{display:block;color:#9ce7d7;font-size:15px}
+.ka-text23 b{color:#91decf}
+.ka-text23 p{margin:6px 0}
+.ka-more23 summary{cursor:pointer;padding:12px 0}
+.ka-atlas [hidden]{display:none}
+
+.ka-pair .ka-ctrl23{padding:0 6px}
+.ka-pair .ka-ctrl23 button{min-height:44px}
+.ka-pair figure:nth-of-type(2) .image266{height:clamp(190px,32dvh,330px)}

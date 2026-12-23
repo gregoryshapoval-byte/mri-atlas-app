@@ -8,12 +8,18 @@ export function getItems(kind){return read(kind).map(id=>byId.get(id));}export f
 export function toggleFavorite(id){if(!byId.has(id))return;const list=read('favorites');write('favorites',list.includes(id)?list.filter(x=>x!==id):[id,...list]);}export function clearRecent(){try{sessionStorage.removeItem('atlas-work-five-v1')}catch{}write('recent',[]);}
 // A viewer changes the frame and presentation parameters without changing the case.
 const positions='atlas-frame-v1:';
-const caseKeys=['case274','case306','case338','urinaryCase','caseMyoma','caseAdeno','ovcase','labrum267','cuffCase','case','topic','postCase','case252','case270','testisCase','presacralCase','vagcase','floorCase'];
+const caseKeys=['meniscus266','case323','case324','case325','case326','case274','case306','case338','urinaryCase','caseMyoma','caseAdeno','ovcase','labrum267','cuffCase','case','topic','postCase','case252','case270','testisCase','presacralCase','vagcase','floorCase'];
 const local=catalog.filter(e=>e.url.split(/[?#]/)[0]===location.pathname.split('/').pop())
  .map(entry=>({entry,target:new URL(entry.url,location.href)}));
 function current() {
   const url = new URL(location.href);
   const filename = url.pathname.split('/').pop();
+  const number={'cruciate-ligaments.html':323,'collateral-ligaments.html':324,'knee-sif.html':325,'cartilage.html':326}[filename];
+  if(number&&url.searchParams.has('guide')){
+   const id=url.searchParams.get('guide');
+   const match=local.find(({target})=>target.searchParams.get('case'+number)===id);
+   if(match)return match.entry;
+  }
   const normalizedQuery = candidate => {
     const params = new URLSearchParams(candidate.searchParams);
     params.delete('pelvisOrigin');
@@ -72,7 +78,7 @@ export function syncCase(){
   for(const b of document.querySelectorAll('[data-current-case]'))b.replaceWith(caseButton(entry));
  }
  const params=new URLSearchParams(location.search);
- if(!caseKeys.some(k=>params.has(k)&&new URL(entry.url,location.href).searchParams.get(k)===params.get(k)))return;
+ if(!params.has('guide')&&!caseKeys.some(k=>params.has(k)&&new URL(entry.url,location.href).searchParams.get(k)===params.get(k)))return;
  const saved={};
  for(const k of ['frame','panel306','cuffFrame']){
   if(/^\d{1,4}$/.test(params.get(k)))saved[k]=Number(params.get(k));

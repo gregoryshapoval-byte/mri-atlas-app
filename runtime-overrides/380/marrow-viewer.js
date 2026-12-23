@@ -1,3 +1,5 @@
+if(typeof window!=='undefined'&&window===window.top&&!/\/(?:region|index|knee|knee-navigator)\.html$/.test(location.pathname))
+ import('./related23.js').then(m=>m.installRelated());
 import {tools,essentials} from './bone-tools.js';
 import {regions} from './anatomy-regions.js';
 

@@ -56,7 +56,11 @@ export async function showPageExample(page,entry){
  try{
   const library=await import('./report-forms18.js');
   if(entry.isConnected&&location.href===url&&!document.querySelector('dialog.f18[open]')){
-   library.showPageExample(page,entry);
+   const active=document.querySelector('.knee-ramp[open][data-current23]');
+   const params=new URLSearchParams(location.search);
+   const report=active?.report23||(params.has('guide')||location.hash==='#ligGuide'?document.querySelector('#ligGuide')?.report23:null);
+   if(report)library.openForms([report],entry,report.id);
+   else library.showPageExample(page,entry);
   }
  }catch(error){
   console.error('Example library unavailable',error);

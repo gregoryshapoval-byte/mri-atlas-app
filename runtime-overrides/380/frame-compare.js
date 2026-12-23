@@ -1,3 +1,5 @@
+if(typeof window!=='undefined'&&window===window.top&&!/\/(?:region|index|knee|knee-navigator)\.html$/.test(location.pathname))
+ import('./related23.js').then(m=>m.installRelated());
 import './webview421.js';
 import {diagnosticBar,brainReference,frameCue} from './diagnostic-pairs.js';
 import {matchPlates,focusView} from './visual-links.js';
@@ -271,7 +273,7 @@ function compare(frames=pair,axis=''){
  dlg.showModal();draw();
 }
 const stages=[
- '.kPhoto','.image266','.zip-normal-frame','#kpNorm','#kpCase','.knee-reference-image','.k273-panel','.photo269','.tb-case > a','.figureButton','.screen > .crop',
+ '.lgPhoto','.kPhoto','.image266','.zip-normal-frame','#kpNorm','#kpCase','.knee-reference-image','.k273-panel','.photo269','.tb-case > a','.figureButton','.screen > .crop',
  '#cs3-picture','.ls4-frame','.imagebox>button','.shoulder-focused:not(.imagebox button *):not(.inst5-pic *)','.caseImageButton:not(.p10-stage *)','.inst5-pic','.nerveWindow svg','.photo279','#cards .photo',
  '.wrist-photo-button','svg#viewer','svg#reference','#viewers .stage','#screen','#second','.b282image',
  '.bViewer','.bWindow:not(.bViewer .bWindow)','.g283image','.liver-frame:not(.liver-tile *)','.elbow-lateral-photo','.a274-image','.primary4-viewport','.rectal6-stage',
@@ -300,7 +302,7 @@ function mount(stage){
   frame.cue=im.closest('.a274-frame')?frameCue(stage):frame.marks.length?'Область поиска на срезе нормы. Ход нерва показан условно.':frameCue(stage);
   return frame;
  };
- const single=button('На весь экран',()=>{if(stage.openPlate426)return stage.openPlate426();const f=take();if(f)compare([f])});
+ const single=button('На весь экран',()=>{if(stage.closest('.ka-pair'))return stage.click();if(stage.openPlate426)return stage.openPlate426();const f=take();if(f)compare([f])});
  line.append(single);
  if(!stage.closest('#viewers')){
   let plate;

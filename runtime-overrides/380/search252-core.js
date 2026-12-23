@@ -1,3 +1,4 @@
+import {topicKey,variants,attachmentURL} from './topic-routes23.js';
 export function normalize(value) {
   return String(value || '').toLowerCase().replace(/ё/g, 'е')
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -405,6 +406,13 @@ for(let n=1;n<=5;n++){
   }
 }
 addShortcut('male-pelvis','prostate-recurrence.html?case338=pirr-3&frame=5#real338','PI-RR 5 · после ЛТ','PI-RR 5');
+for(const [id,roman] of variants.slice(0,7)){
+ const n=id.slice(9),labels=[];
+ for(const prefix of ['ramp','рамп'])for(const code of [roman,n,n.replace('a','а').replace('b','б')])
+  labels.push(prefix+' '+code,prefix+' тип '+code,prefix+' '+code+' тип');
+ addShortcut('knee',attachmentURL(id),'RAMP '+roman,...labels);
+}
+addShortcut('knee',attachmentURL('ramp-repair-followup',1),'RAMP · после шва','рамп после шва','ramp после шва');
 export function directCases(query,region){
   const key=shortcutKey(query);
   let rows=directIndex.get(key)||[];
@@ -421,7 +429,7 @@ export function directCases(query,region){
   const seen=new Set();
   return rows.filter(r=>!region||r.area===region||r.area==='pelvis'&&['male-pelvis','female-pelvis'].includes(region)
     ||region==='pelvis'&&r.area.endsWith('-pelvis')).filter(r=>{
-    const url=r.url.replace(/[?&]guide419=[^#]+/,'');
+    const url=topicKey(r.url);
     if(seen.has(url))return false;
     seen.add(url);return true;
   });

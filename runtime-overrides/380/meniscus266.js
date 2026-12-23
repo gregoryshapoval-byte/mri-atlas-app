@@ -1,3 +1,4 @@
+import {attachmentURL} from './topic-routes23.js';
 import {cases as sourceCases} from './meniscus266-data.js';
 import {frameNotes,caseLinks,selectCases} from './meniscus-revision.js';
 // PD FS first; preserve all original cases, labels and stable identifiers.
@@ -8,11 +9,11 @@ const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textCo
 let visible=cases,frames=[],index=0,lastFocus;
 document.addEventListener('knee-zoom-origin',event=>{lastFocus=event.target});
 const params = new URLSearchParams(location.search);
-const target = params.get('meniscus266') ?? location.hash.replace(/^#case266-/, '');
+const target = location.hash.startsWith('#case266-') ? location.hash.slice(9) : params.get('meniscus266') ?? '';
 const rampReference = $('#rampClassification335');
 const zipReference = $('#zipKnee');
-const archivedRampCase = cases.find(c => c.id === target && c.ramp335);
-const galleryCases = cases.filter(c => !c.ramp335 || c === archivedRampCase);
+const archivedRampCase = attachmentURL(target) && target!=='zip-lateral';
+const galleryCases = cases.filter(c => !c.ramp335);
 const state={group:'all',sequence:'all',query:''};
 let selectedCase = target;
 const chooserLabel = make('label', 'Клинический пример', 'knee-case-choice');
@@ -113,10 +114,16 @@ function addGuide(section,c){
 }
 
 function showCase() {
- preview(selectedCase);
- for (const c of galleryCases) document.getElementById('case266-'+c.id).hidden = c.id !== selectedCase;
+ const linked=attachmentURL(selectedCase);
+ preview(linked?null:selectedCase);
+ for (const c of galleryCases) document.getElementById('case266-'+c.id).hidden = !!linked || c.id !== selectedCase;
+ let a=document.getElementById('attachmentJump23');
+ if(!a){a=make('a');a.id='attachmentJump23';chooserLabel.after(a)}
+ a.hidden=!linked;
+ if(linked){a.href=linked;a.textContent=selectedCase==='ramp'?'RAMP · все типы и контроль после шва →':'ZIP · оба случая →'}
 }
 chooser.onchange = () => {
+ if(attachmentURL(chooser.value)){location.assign(attachmentURL(chooser.value));return}
  selectedCase = chooser.value;
  showCase();
  const url = new URL(location.href);
@@ -145,13 +152,6 @@ for(const c of galleryCases){
    target?.scrollIntoView({block:'start'});if(target){target.tabIndex=-1;target.focus({preventScroll:true});}
   };actions.append(b);
  }
- if(c.id==='zip-lateral') {const link=make('a','Норма и варианты ZIP →');link.href='#zipKnee';actions.append(link);}
- if(c.ramp335||c.id==='ramp'){
-  const n={'ramp-type2':1,'ramp-type3a':2,'ramp-type3b':3,'ramp-type4a':4,'ramp-type4b':0,'ramp-type5':5}[c.id];
-  const pair=make('a',n===undefined?'Норма и примеры RAMP →':'Сравнить с нормой →');
-  pair.href='knee.html?attachment=0&example='+(n??0)+'#rampClassification335';
-  actions.append(pair);
-  const link=make('a','Ramp на 3D-модели →');link.href='knee-model.html?tear=ramp';actions.append(link);}
  section.append(grid,signs,actions,source);addGuide(section,c);gallery.append(section);
 }
 function openRamp() {
@@ -182,7 +182,7 @@ function filter() {
 for (const b of document.querySelectorAll('[data-filter266]')) {
  b.onclick = () => {
   state.group = b.dataset.filter266;
-  if (state.group === 'ramp') openRamp();
+  if (state.group === 'ramp'){location.assign(attachmentURL('ramp'));return}
   filter();
  };
 }
@@ -216,10 +216,12 @@ for (const button of document.querySelectorAll('[data-ramp-zoom], [data-meniscus
 const originals=$('#originals266');for(const c of galleryCases){const p=make('p'),a=make('a',c.title+(c.id==='zip-lateral'?' · публикация':' · оригинальный рисунок'));a.href=c.originalPath||'meniscus266/'+c.original;p.append(a);originals.append(p);}
 if (archivedRampCase || target === 'ramp') state.group = 'ramp';
 filter();
-if (location.hash === '#rampClassification335' || target === 'ramp' || target === 'ramp-15t') openRamp();
-else if (location.hash === '#zipKnee') { zipReference.open = true; zipReference.scrollIntoView({block:'start'}); }
+if (location.hash === '#rampClassification335' || archivedRampCase || target === 'ramp-15t' || params.get('attachment')==='0') openRamp();
+else if (location.hash === '#zipKnee' || target==='zip-lateral' || params.get('attachment')==='1') { zipReference.open = true; zipReference.scrollIntoView({block:'start'}); }
 else if (target) document.getElementById('case266-'+target)?.scrollIntoView({block:'start'});
 window.addEventListener('hashchange', () => {
+ const k=location.hash.slice(9);
+ if(location.hash.startsWith('#case266-')&&attachmentURL(k)){location.replace(attachmentURL(k));return}
  if (location.hash === '#rampClassification335') openRamp();
  else if (location.hash === '#zipKnee') { zipReference.open = true; zipReference.scrollIntoView({block:'start'}); }
  else {

@@ -1,3 +1,5 @@
+import {navTarget} from './topic-routes23.js';
+import * as profiles23 from './knee-profiles.js';
 import {appendDifferential} from './differential22.js';
 import {kneeExamples,kneeFrameReport} from './knee-examples421.js';
 import {bindViewer221,kneeForm,openForms,showPair} from './report-forms18.js';
@@ -66,6 +68,17 @@ export function installReader(library){
   previousFocus?.focus?.({preventScroll:true});
  };
  function open(c){
+  const incoming=location.hash==='#case='+c.id;
+  const frame=incoming?(new URLSearchParams(location.search).get('quickFrame')??new URLSearchParams(location.search).get('frame')):null;
+  let dest=navTarget(c.id,frame);
+  if(c.id==='meniscus-ramp'&&(!frame||frame==='0'))dest='knee.html?guide419=rampClassification335#rampClassification335';
+  const target={cruciate:'cruciate-ligaments',collateral:'collateral-ligaments',cartilage:'cartilage',subchondral:'knee-sif'}[c.zone];
+  if(target&&profiles23[c.zone].some(([key])=>key===c.key))
+   dest=target+'.html?guide='+c.key+'&frame='+(Number(frame)||0)+'#ligGuide';
+  if(dest){
+   if(incoming)location.replace(dest);else location.assign(dest);
+   return;
+  }
   dispose();current=c;
   const title=node('h2',c.title);title.id='kTitle';title.dataset.id=c.id;
   const head=node('div');head.className='kHead';

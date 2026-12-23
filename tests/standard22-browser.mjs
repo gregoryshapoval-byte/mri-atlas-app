@@ -62,9 +62,14 @@ export async function scenarios22(context,base){
     pair=page.locator('#report [data-illustration]');
    }else if(link.startsWith('knee-navigator.html#case=')){
     key=link.split('#case=')[1];
+    if(/^cruciate-|^subchondral-|^cartilage-|^collateral-/.test(key)){
+     await page.locator('#ligGuide .lgReport23').click();
+     pair=page.locator('dialog.f18[open] .casePair421');
+    }else{
     const reader=page.locator('#kReader[open]');
     await reader.locator('.kTabs').getByRole('button',{name:'Описание',exact:true}).click();
     pair=reader.locator('.kBody .casePair421:visible');
+    }
    }else{
     if(link.startsWith('breast-mri.html?guide419=texture419')){
      await page.locator('#textureExample22').click();
