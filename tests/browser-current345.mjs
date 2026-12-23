@@ -986,15 +986,22 @@ try{
   await context.close();
  }
  // Two independent search sessions, four screen sizes, at most three active contexts.
- const queue=[()=>checkRoutes(cases.slice(0,midpoint),true),
-  ...viewports.map(v=>()=>checkViewport(v)),()=>checkRoutes(cases.slice(midpoint),false)];
+ const shard=process.env.ATLAS_BROWSER_SHARD||'all';
+ assert.ok(['all','a','b'].includes(shard));
+ assert.equal(cases.length,173);
+ assert.equal(viewports.length,4);
+ const first=cases.slice(0,midpoint),second=cases.slice(midpoint);
+ const sizes=viewports.filter((_,i)=>shard==='all'||(i%2===0)===(shard==='a'));
+ const queue=sizes.map(v=>()=>checkViewport(v));
+ if(shard!=='b')queue.unshift(()=>checkRoutes(first,true));
+ if(shard!=='a')queue.push(()=>checkRoutes(second,false));
  async function worker(){while(queue.length)await queue.shift()()}
  const settled=await Promise.allSettled([worker(),worker(),worker()]);
  const failures=settled.filter(r=>r.status==='rejected').map(r=>r.reason);
  if(failures.length)throw new AggregateError(failures,'Browser regression');
- assert.equal(checked,173);
+ assert.equal(checked,shard==='all'?173:shard==='a'?first.length:second.length);
  console.log('PASS',checked,'search routes and returns');
  results.sort((a,b)=>a.viewport.width-b.viewport.width);
- assert.equal(results.length,viewports.length);
- fs.writeFileSync(path.join(repo,'build/browser-current345.json'),JSON.stringify({pass:true,routes:checked,results},null,2));console.log('PASS current browser navigation, clinical comparisons and updates at four viewport sizes.');
+ assert.equal(results.length,sizes.length);
+ fs.writeFileSync(path.join(repo,'build/browser-current345.json'),JSON.stringify({pass:true,shard,routes:checked,results},null,2));console.log('PASS browser',shard,'widths',results.map(r=>r.viewport.width));
 }finally{await browser.close();}

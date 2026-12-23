@@ -3,14 +3,60 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['release-inputs/publish-433']
+    paths: ['release-inputs/benchmark-433', 'release-inputs/publish-*']
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: atlas-release-signing
   cancel-in-progress: false
 jobs:
-  release-current:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [web-a, web-b]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/build.gradle
+            /app/src/main/java/
+            /build-apk.sh
+            /release-inputs/
+            /runtime-overrides/380/
+            /tools/
+            /tests/
+            /review/release-current.md
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.npm/_cacache
+            ~/.cache/pip
+          key: atlas-ubuntu24-playwright-1.56.1-python-1.56.0-v1
+      - name: Run browser and integrity tests
+        run: bash tools/current_ci.sh "${{ matrix.lane }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checks-${{ matrix.lane }}
+          path: |
+            build/browser-current345.json
+            build/*.log
+          retention-days: 7
+  android:
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+      checksum: ${{ steps.package.outputs.checksum }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -36,20 +82,60 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cache/ms-playwright
-            ~/.npm/_cacache
-            ~/.cache/pip
-          key: atlas-ubuntu24-playwright-1.56.1-python-1.56.0-v1
-      - name: Validate release, sign once and test Android in parallel with Chromium
+      - name: Sign once and verify clean installation and upgrade
+        id: package
         run: |
-          echo "ATLAS_VERSION=$(python3 tools/release_metadata.py --version)" >> "$GITHUB_ENV"
-          bash tools/current_ci.sh release
+          version=$(python3 tools/release_metadata.py --version)
+          bash tools/current_ci.sh android
+          apk="build/MRIAtlas-$version.apk"
+          unzip -tq "$apk"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "checksum=$(sha256sum "$apk" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           printf '\n### Android update verification\n\n' >> review/release-current.md
           cat build/upgrade-check/status.txt >> review/release-current.md
-      - name: Publish only the signed APK and verify download
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-apk-${{ github.run_id }}
+          path: |
+            build/MRIAtlas-${{ steps.package.outputs.version }}.apk
+            review/release-current.md
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+          overwrite: true
+      - name: Record checks separately from the release
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: signed-current-verification
+          path: |
+            build/current-verification.json
+            build/upgrade-check/*.txt
+            build/upgrade-check/*.log
+          if-no-files-found: ignore
+          retention-days: 7
+  release-current:
+    needs: [browser, android]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ATLAS_VERSION: ${{ needs.android.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-apk-${{ github.run_id }}
+      - name: Match the candidate to the APK tested by Android
+        env:
+          CHECKSUM: ${{ needs.android.outputs.checksum }}
+        run: |
+          cd build
+          printf '%s  %s\n' "$CHECKSUM" "MRIAtlas-$ATLAS_VERSION.apk" | tee release-sha256.txt | sha256sum -c -
+      - if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, '[publish-apk]')
+        name: Publish only the signed APK and verify download
         run: |
           tag="atlas-${ATLAS_VERSION}"
           if gh release view "$tag" >/dev/null 2>&1; then
@@ -62,7 +148,6 @@ jobs:
             release_args=(--latest)
           fi
           file="MRIAtlas-${ATLAS_VERSION}"
-          (cd build && unzip -tq "$file.apk" && sha256sum "$file.apk" | tee release-sha256.txt)
           printf '\n### SHA-256\n\n' >> review/release-current.md
           sed 's/^/    /' build/release-sha256.txt >> review/release-current.md
           gh release create "$tag" "build/$file.apk" --target "$GITHUB_SHA" --title "MRIAtlas ${ATLAS_VERSION}" --notes-file review/release-current.md "${release_args[@]}"
@@ -71,15 +156,3 @@ jobs:
           cmp "build/MRIAtlas-${ATLAS_VERSION}.apk" "build/download-verification/MRIAtlas-${ATLAS_VERSION}.apk"
           (cd build/download-verification && sha256sum -c ../release-sha256.txt)
           echo "Published and downloaded APK match: ${tag}" >> "$GITHUB_STEP_SUMMARY"
-      - name: Record checks separately from the release
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: signed-current-verification
-          path: |
-            build/current-verification.json
-            build/browser-current345.json
-            build/upgrade-check/*.txt
-            build/upgrade-check/*.log
-          if-no-files-found: ignore
-          retention-days: 7

@@ -96,7 +96,10 @@ grep -F "package: name='$package' versionCode='313'" "build/upgrade-check/$(base
 grep -F "package: name='$package' versionCode='$expected'" "build/upgrade-check/$(basename "$candidate").badging.txt"
 "$adb" shell df -h /data
 "$buildtools/zipalign" -c -P 16 4 "$candidate"
-"$adb" install --no-streaming "$candidate" | tee build/upgrade-check/clean.txt
+# Reuse the same staged APK for the clean install and the in-place update.
+remote=/data/local/tmp/mriatlas-candidate.apk
+"$adb" push -Z "$candidate" "$remote"
+"$adb" shell pm install "$remote" | tee build/upgrade-check/clean.txt
 grep -q '^Success' build/upgrade-check/clean.txt
 "$adb" shell dumpsys package "$package" > build/upgrade-check/clean-package.txt
 grep -E "versionCode=$expected([[:space:]]|$)" build/upgrade-check/clean-package.txt
@@ -105,7 +108,7 @@ grep -E "versionCode=$expected([[:space:]]|$)" build/upgrade-check/clean-package
 grep -q '^Success' build/upgrade-check/install-4.13.txt
 "$adb" shell dumpsys package "$package" > build/upgrade-check/package-4.13.txt
 grep -m1 'versionCode=313' build/upgrade-check/package-4.13.txt
-"$adb" install -r "$candidate" | tee build/upgrade-check/update.txt
+"$adb" shell pm install -r "$remote" | tee build/upgrade-check/update.txt
 grep -q '^Success' build/upgrade-check/update.txt
 "$adb" shell dumpsys package "$package" > build/upgrade-check/package.txt
 grep -E "versionCode=$expected([[:space:]]|$)" build/upgrade-check/package.txt

@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mode=${1:-check}
-case "$mode" in check|unsigned|release) ;; *) exit 2 ;; esac
+case "$mode" in check|unsigned|release|android|web-a|web-b) ;; *) exit 2 ;; esac
 mkdir -p build
 export NODE_PATH="$PWD/build/test-deps/node_modules"
 export ATLAS_DOM="$NODE_PATH/linkedom/esm/index.js"
@@ -44,7 +44,7 @@ finish_tasks() {
 dependencies() {
   npm install --prefix build/test-deps --no-audit --no-fund linkedom@0.18.12 playwright@1.56.1
   build/test-deps/node_modules/.bin/playwright install --only-shell chromium
-  if [[ "$mode" == release ]]; then
+  if [[ "$mode" == release || "$mode" == web-a ]]; then
     python3 -m pip install playwright==1.56.0
   fi
 }
@@ -79,10 +79,32 @@ clinical() {
 }
 if [[ "$mode" != check ]]; then
   start_task runtime python3 tools/prepare_runtime.py
-  start_task dependencies dependencies
-  start_task sdk android_tools
+  if [[ "$mode" != android ]]; then start_task dependencies dependencies; fi
+  if [[ "$mode" != web-* ]]; then start_task sdk android_tools; fi
   finish_tasks
 fi
+# CI runs all three lanes against the same commit. Local release remains complete.
+case "$mode" in
+  android)
+    version=$(python3 tools/release_metadata.py --version)
+    code=$(python3 tools/release_metadata.py --code)
+    start_task upgrade timeout 900 bash tools/check_android_upgrade.sh "build/MRIAtlas-$version.apk" "$code" --build
+    finish_tasks
+    exit 0 ;;
+  web-a|web-b)
+    start_task browser env ATLAS_BROWSER_SHARD="${mode#web-}" node tests/browser-current345.mjs
+    if [[ "$mode" == web-a ]]; then
+      start_task navigation navigation
+      start_task clinical clinical
+      start_task links links
+    else
+      start_task search node tests/current345.mjs
+      start_task integrity python3 tests/runtime-integrity345.py
+      start_task verify python3 tools/verify_current.py
+    fi
+    finish_tasks
+    exit 0 ;;
+esac
 start_task search node tests/current345.mjs
 start_task integrity python3 tests/runtime-integrity345.py
 start_task verify python3 tools/verify_current.py
