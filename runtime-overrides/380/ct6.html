@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10171f">
+<title>КТ · Нормальная анатомия</title><link rel="stylesheet" href="ct6.css">
+</head><body>
+<main id="library">
+<header><a class="pill" href="index.html" id="home">‹ Все области</a><span>MRI<b>Atlas</b></span></header>
+<h1>КТ · Нормальная анатомия</h1>
+<section id="transfer">
+ <h2 id="heading">Подключить 6 разделов</h2>
+ <p id="instruction">Выберите MRIAtlas-CT6.zip без распаковки. Файл сохранится на этом устройстве. После импорта интернет не нужен.</p>
+ <input hidden type="file" id="file" accept=".zip,application/zip,application/x-zip-compressed">
+ <button id="install" class="primary">Выбрать ZIP · 76 МБ</button>
+ <progress hidden max="7" id="progress"></progress><p role="status" id="message"></p>
+</section>
+<nav id="list" aria-label="Разделы КТ"></nav>
+<section id="builtin" hidden>
+<h2>КТ в приложении</h2>
+<a href="head-ct.html">Голова</a><a href="temporal-bone-ct.html">Височная кость</a>
+<a href="abdomen-ct.html">Живот</a><a href="abdomen-pelvis-ct.html">Живот и таз</a>
+</section>
+<details id="about"><summary>Источники и пределы разметки</summary>
+<p>Изображения и цветные слои из личного архива e-Anatomy, © Antoine Micheau и Denis Hoa, IMAIOS, www.imaios.com. Для личного просмотра.</p>
+<p>Точки MRIAtlas установлены на отдельных ключевых срезах. Полная база подписей e-Anatomy не подключена. На лице цветные поля односторонние. Слои сердца с неподтверждённой привязкой отключены.</p>
+<p>Серии содержат готовые изображения и окна без данных HU. Исследования КТ и МРТ разных людей прокручиваются независимо. Положение срезов не синхронизировано. Учебные примеры могут содержать индивидуальные изменения.</p>
+</details>
+<button id="remove" hidden>Удалить пакет с устройства</button>
+</main>
+<main id="viewer" hidden>
+<header><a class="pill" href="ct6.html" id="back">‹ КТ</a><strong id="name"></strong><button id="compare">+ МРТ</button><button id="help" aria-label="Как пользоваться">?</button></header>
+<div class="tools"><select id="plane" aria-label="Серия КТ"></select><button id="marks">Ориентиры</button><button id="zoom" aria-label="Масштаб КТ">100%</button></div>
+<div class="tools" id="windows"></div>
+<div id="pair">
+ <section class="pane">
+  <div id="canvas" class="canvas" aria-label="Срез КТ"><div id="photo"><img alt="" id="slice" draggable="false"><img alt="" id="overlay" draggable="false" hidden><div id="dots"></div></div><span id="error" role="alert" hidden></span></div>
+  <div class="tools" id="legend"><button id="points" aria-label="Переключить точки">Точки</button><button id="caption"></button><button id="jump" aria-label="Следующий срез с ориентирами">◆ ›</button></div>
+  <div class="tools scroll"><button id="prev" aria-label="Предыдущий кадр">‹</button><input id="frame" type="range" min="0" aria-label="Кадр КТ"><output id="count"></output><button id="next" aria-label="Следующий кадр">›</button></div>
+ </section>
+ <section class="pane" id="mr" hidden>
+  <div class="tools"><a id="openMR">МРТ ↗</a><select id="mrPlane" aria-label="Серия МРТ"></select><button id="closeMR" aria-label="Закрыть МРТ">×</button></div>
+  <div class="canvas" id="mrStage"><img id="mrImage" alt="МРТ" draggable="false"></div>
+  <div class="tools scroll"><button id="mrPrev" aria-label="Предыдущий срез МРТ">‹</button><input id="mrFrame" type="range" min="0" aria-label="Кадр МРТ"><output id="mrCount"></output><button id="mrNext" aria-label="Следующий срез МРТ">›</button></div>
+ </section>
+</div>
+</main>
+<dialog id="drawer"><header><strong>Ориентиры на КТ</strong><button id="close" aria-label="Закрыть">×</button></header>
+<input type="search" id="query" placeholder="Найти структуру" aria-label="Найти структуру">
+<div id="results"></div></dialog>
+<dialog id="guide"><header><strong>Просмотр КТ</strong><button id="dismiss" aria-label="Закрыть подсказку">×</button></header>
+<p>Листайте одним пальцем. Для увеличения разведите два пальца или дважды коснитесь снимка. При увеличении перемещайте изображение одним пальцем.</p>
+<p>Точки есть на ключевых срезах. Коснитесь кольца для названия. Кнопка ◆ › откроет следующий размеченный срез. Через «Ориентиры» можно найти структуру во всех сериях.</p>
+<p>Окна КТ сохраняют текущий срез. КТ и МРТ получены у разных людей, их нужно листать независимо.</p>
+<p>Изображения и цветные слои © IMAIOS e-Anatomy. Учебные метки MRIAtlas.</p></dialog>
+<script type="module" src="ct6.js"></script>
+</body></html>

@@ -19,6 +19,7 @@ import {femalePelvisGroups,withFemalePelvisOrigin,femalePelvisIcons,femalePelvis
 import {malePelvisGroups,withMalePelvisOrigin,malePelvisIcons,malePelvisSectionIcons} from './male-pelvis-navigation.js';
 import {shoulderGroups, shoulderIcons, shoulderSectionIcons} from './shoulder-menu.js';
 import {regions} from './anatomy-regions.js';
+import {modules as ctModules} from './ct6-modules.js';
 import {matches} from './navigation238.js';
 const requestedArea=new URLSearchParams(location.search).get('area'),area=requestedArea==='brachial-plexus'?'shoulder':requestedArea,r=regions.find(r=>r.id===area);
 const host=document.querySelector('#cards'),search=document.querySelector('#moduleSearch'),count=document.querySelector('#sectionCount'),empty=document.querySelector('#noModules');
@@ -1063,6 +1064,15 @@ function render(){
  directSearch?.();
  reconcileRoutes();
  decorate19();
+ const ct=ctModules.find(m=>m.area===area||(area==='face-neck'&&m.id==='face'));
+ const term=search.value.toLowerCase().trim();
+ if(ct&&(!term||[ct.title,...ct.aliases].some(t=>t.toLowerCase().includes(term)))){
+  const a=document.createElement('a');
+  a.href='ct6.html?area='+ct.id;
+  a.textContent=ct.id==='face'?'КТ · лицевой череп, орбиты и пазухи  ›':'КТ-артрография · '+ct.title+'  ›';
+  a.style.cssText='display:block;background:#162c35;color:#86e3d5;border:1px solid #32515c;border-radius:10px;padding:10px;margin:6px 0;font:600 14px system-ui;text-decoration:none;grid-column:1/-1';
+  host.prepend(a); empty.hidden=true;
+ }
 }
 function renderArea(){
  host.replaceChildren();

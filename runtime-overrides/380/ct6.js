@@ -1,0 +1,268 @@
+import {modules} from './ct6-modules.js';
+import {points} from './ct6-marks.js';
+import {database,run,install,indexModule} from './ct6-store.js';
+const $=id=>document.getElementById(id);
+const local=location.protocol==='file:'||document.body.hasAttribute('data-independent');
+const requested=modules.find(m=>m.id===new URLSearchParams(location.search).get('area'));
+const clamp=(v,n)=>Math.max(0,Math.min(v,n-1));
+const icons=[
+ 'M11 28v-4C6 22 4 17 4 11 4 1 28 1 28 11c0 6-2 11-7 13v4z M8 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M18 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M16 17l-2 3h4z',
+ 'M16 3v9m-6 5 6-5 6 5M13 13C13 2 7 6 4 17S4 29 10 26q4-1 3-9m6-4C19 2 25 6 28 17s0 12-6 9q-4-1-3-9',
+ 'M16 12c-1-9-10-6-10 2 0 9 10 14 17 14 4-6 6-17-2-19l2-5h-5zM10 18l7-3 4 8M9 10 8 4h4l2 5',
+ 'M3 9q9-8 22-4l4 4-4 3C18 8 14 8 9 13M9 29l1-9C3 9 22 7 22 17q0 5-6 6l-1 6M25 14q-2 6 3 12',
+ 'M11 3v6C3 16 13 19 16 15 24 19 27 12 21 9V3M11 29v-6c-8-7 2-6 5-4 4-2 15-3 5 4v6M26 11v5',
+ 'M9 3v10c-6 7 2 14 9 10l10 5 2-5-11-6Q16 13 16 3M14 15a3 3 0 1 0 1 6M3 15v7l14 7'
+];
+let db,pending=requested;
+function cards(ready){
+ $('list').replaceChildren();
+ modules.forEach((m,i)=>{
+  const a=document.createElement('a');
+  a.href=ready?'ct6.html?area='+m.id:'#transfer';
+  if(local&&ready)a.onclick=e=>{e.preventDefault();openStudy(m).catch(showError)};
+  if(requested===m)a.className='current';
+  a.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="'+icons[i]+'"/></svg><span>'+m.title+'<small>'+m.hint+'</small></span>';
+  if(!ready)a.onclick=e=>{e.preventDefault();if(!$('install').disabled){pending=m;$('file').click()}};
+  $('list').append(a);
+ });
+}
+function showError(e){
+ $('message').textContent=e.name==='QuotaExceededError'?'Недостаточно места для пакета. Освободите место и повторите импорт.':e.message||'Не удалось прочитать файл.';
+ $('install').disabled=false;
+ $('progress').hidden=true;
+}
+async function home(){
+ $('home').hidden=local;
+ $('builtin').hidden=local;
+ cards(false);
+ db=await database();
+ if(await run(db,s=>s.get('revision'))==='ct6-v1')await ready();
+ else if(requested)$('heading').textContent=requested.title+' · подключить пакет';
+}
+async function ready(){
+ cards(true);
+ $('transfer').className='ready';
+ $('instruction').hidden=$('install').hidden=$('progress').hidden=true;
+ $('remove').hidden=false;
+ $('message').textContent='';
+ $('heading').textContent='6 разделов на устройстве · 76 МБ';
+ if(pending){
+  if(local||requested===pending)await openStudy(pending);
+  else location.replace('ct6.html?area='+pending.id);
+ }
+}
+$('install').onclick=()=>{pending=requested;$('file').click()};
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ $('install').disabled=true;
+ $('progress').hidden=false;
+ try{
+  await install(db,file,(n,title)=>{
+   $('progress').value=n;
+   $('message').textContent=n===6?title:'Проверка '+(n+1)+' / 6 · '+title;
+  });
+  await ready();
+ }catch(err){showError(err)}
+ finally{e.target.value=''}
+};
+$('remove').onclick=async()=>{
+ if(!confirm('Удалить все 6 разделов КТ с устройства? Исходный ZIP останется в загрузках.'))return;
+ try{await run(db,s=>s.clear(),true);location.reload()}catch(err){showError(err)}
+};
+let m,getImage,series,f,w,selected=0,dots=true,mask=false,zoom=1,x=0,y=0;
+let rev=0,urls=[],rows=[],positions=[],mrData,mrIndex,mrSeries;
+const save=()=>{
+ try{localStorage.setItem('ct6.'+m.id,JSON.stringify({series,positions,w,mask,dots,mrIndex,mrSeries}))}catch{}
+};
+const current=()=>m.series[series];
+function go(s,j){
+ if(s!==series){series=s;resetZoom()}
+ f=clamp(j,current()[1]);positions[s]=f;selected=0;
+ $('plane').value=s;$('frame').max=current()[1]-1;$('frame').value=f;
+ $('prev').disabled=f===0;$('next').disabled=f===current()[1]-1;
+ $('count').textContent=(f+1)+' / '+current()[1];
+ const extra=current()[3];
+ $('windows').hidden=!!extra||!m.windows;
+ $('legend').hidden=!!extra;
+ $('name').textContent=(extra==='RX'?'Рентген · ':extra?'3D · ':'')+m.title;
+ renderPoints();drawImage();save();
+}
+function resetZoom(){zoom=1;x=y=0;transform()}
+function transform(){
+ const area=$('canvas'),el=$('photo');
+ const maxX=Math.max(0,(el.offsetWidth*zoom-area.clientWidth)/2);
+ const maxY=Math.max(0,(el.offsetHeight*zoom-area.clientHeight)/2);
+ x=Math.max(-maxX,Math.min(x,maxX));y=Math.max(-maxY,Math.min(y,maxY));
+ el.style.transform='translate('+x+'px,'+y+'px) scale('+zoom+')';
+ el.style.setProperty('--inv',1/zoom);$('zoom').textContent=Math.round(zoom*100)+'%';
+}
+function fit(){
+ const a=$('canvas'),p=$('photo'),im=$('slice');
+ if(!im.naturalWidth)return;
+ const scale=Math.min(a.clientWidth/im.naturalWidth,a.clientHeight/im.naturalHeight);
+ p.style.width=im.naturalWidth*scale+'px';p.style.height=im.naturalHeight*scale+'px';transform();
+}
+new ResizeObserver(fit).observe($('canvas'));
+async function drawImage(){
+ const n=++rev;
+ const [jpg,png]=getImage(series,f,w);
+ const next=[jpg,...(mask&&png?[png]:[])].map(v=>URL.createObjectURL(v));
+ const discard=()=>next.forEach(u=>URL.revokeObjectURL(u));
+ // Keep the previous frame visible while decoding, without stale markers.
+ $('dots').style.visibility='hidden';
+ $('photo').removeAttribute('data-frame');
+ $('error').hidden=true;
+ try{
+  await Promise.all(next.map(url=>{const im=new Image();im.src=url;return im.decode()}));
+  if(n!==rev){discard();return}
+  $('slice').src=next[0];
+  $('overlay').hidden=next.length<2;
+  if(next[1])$('overlay').src=next[1];else $('overlay').removeAttribute('src');
+  await Promise.all([$('slice').decode(),...(next[1]?[$('overlay').decode()]:[])]);
+  if(n!==rev){discard();return}
+  fit();$('photo').style.visibility='visible';$('dots').style.visibility='visible';
+  $('photo').dataset.frame=series+'-'+f+'-'+w+'-'+mask;
+  urls.forEach(u=>URL.revokeObjectURL(u));urls=next;
+ }catch{
+  discard();
+  if(n===rev){$('photo').style.visibility='hidden';$('error').textContent='Кадр недоступен. Повторите импорт пакета.';$('error').hidden=false}
+ }
+}
+function drawWindows(){
+ $('windows').replaceChildren();
+ (m.windows||[]).forEach((name,i)=>{
+  const b=document.createElement('button');b.textContent=name;
+  b.setAttribute('aria-pressed',w===i);
+  b.onclick=()=>{w=i;drawWindows();drawImage();save()};$('windows').append(b);
+ });
+ if(m.mask!==undefined){
+  const b=document.createElement('button');b.textContent=m.id==='face'?'Области':'Сегменты';
+  b.setAttribute('aria-pressed',mask);
+  b.onclick=()=>{mask=!mask;drawWindows();drawImage();save()};$('windows').append(b);
+ }
+}
+function renderPoints(){
+ const item=rows.find(([s,j])=>s===series&&j===f);
+ const group=item?.[2]||[];
+ $('dots').replaceChildren();$('dots').hidden=!dots;
+ $('points').setAttribute('aria-pressed',dots);
+ $('caption').disabled=!group.length||!dots;
+ $('caption').textContent=!dots?'Метки скрыты':!group.length?'К срезу с метками →':group[selected][2]+(group.length>1?' · '+(selected+1)+'/'+group.length:'');
+ group.forEach(([u,v,label],i)=>{
+  const b=document.createElement('button');b.style.left=u+'%';b.style.top=v+'%';
+  b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',selected===i);
+  b.onclick=()=>{selected=i;renderPoints()};$('dots').append(b);
+ });
+}
+function results(){
+ const norm=t=>t.toLowerCase().replaceAll('ё','е');
+ const q=norm($('query').value).trim().split(/\s+/);
+ const list=$('results');list.replaceChildren();
+ for(const [s,j,group]of rows)group.forEach(([,,name],i)=>{
+  const label=m.series[s][0]+' · '+(j+1)+' / '+m.series[s][1];
+  if(!q.every(t=>norm(name+' '+label).includes(t)))return;
+  const b=document.createElement('button');b.textContent=name;
+  const hint=document.createElement('small');hint.textContent=label;b.append(hint);
+  b.onclick=()=>{dots=true;resetZoom();go(s,j);selected=i;renderPoints();$('drawer').close()};
+  list.append(b);
+ });
+ if(!list.children.length)list.textContent='Такой метки в этом разделе нет.';
+ list.scrollTop=0;
+}
+$('jump').onclick=()=>{
+ const [s,j]=rows.find(([s,j])=>s===series&&j>f)||rows.find(([s])=>s===series)||rows[0];
+ dots=true;resetZoom();go(s,j);
+};
+$('caption').onclick=()=>{selected=(selected+1)%$('dots').children.length;renderPoints()};
+$('points').onclick=()=>{dots=!dots;renderPoints();save()};
+$('marks').onclick=()=>{$('query').value='';results();$('drawer').showModal();$('close').focus()};
+$('query').oninput=results;
+$('close').onclick=()=>$('drawer').close();
+$('help').onclick=()=>$('guide').showModal();
+$('dismiss').onclick=()=>$('guide').close();
+$('prev').onclick=()=>go(series,f-1);$('next').onclick=()=>go(series,f+1);
+$('frame').oninput=e=>go(series,+e.target.value);
+$('plane').onchange=e=>{const i=+e.target.value;go(i,positions[i])};
+$('zoom').onclick=()=>{if(zoom>=3)resetZoom();else{zoom=Math.floor(zoom)+1;transform()}};
+function mrMove(j){
+ const s=mrData[mrSeries];mrIndex=clamp(j,s.frames.length);
+ const entry=s.frames[mrIndex];
+ $('mrImage').src=entry.src;
+ $('mrCount').textContent=(mrIndex+1)+' / '+s.frames.length;
+ $('mrFrame').max=s.frames.length-1;$('mrFrame').value=mrIndex;
+ $('mrPrev').disabled=!mrIndex;$('mrNext').disabled=mrIndex===s.frames.length-1;
+ $('openMR').href=m.mr+'?series='+encodeURIComponent(s.id)+'&frame='+(entry.sourceFrame??mrIndex+1);
+ save();
+}
+function compare(on){
+ $('mr').hidden=!on;$('compare').textContent=on?'Только КТ':'+ МРТ';
+ $('compare').setAttribute('aria-pressed',on);
+}
+$('closeMR').onclick=()=>compare(false);
+$('compare').onclick=async()=>{
+ if(!$('mr').hidden){compare(false);return}
+ try{
+  if(!mrData){
+   const data=await (await fetch(m.mr.replace('.html','-data.json'))).json();
+   mrData=data.series.filter(s=>s.group!=='vascular'&&s.frames.length);
+   $('mrPlane').replaceChildren(...mrData.map((s,i)=>new Option(s.title,i)));
+   if(!mrData[mrSeries])mrSeries=0;
+   $('mrPlane').value=mrSeries;
+  }
+  const start=m.id==='face'&&mrSeries===0?7:Math.floor(mrData[mrSeries].frames.length/2);
+  mrMove(mrIndex??start);compare(true);
+ }catch{location.href=m.mr}
+};
+$('mrPlane').onchange=e=>{mrSeries=+e.target.value;mrMove(Math.floor(mrData[mrSeries].frames.length/2))};
+$('mrPrev').onclick=()=>mrMove(mrIndex-1);$('mrNext').onclick=()=>mrMove(mrIndex+1);
+$('mrFrame').oninput=e=>mrMove(+e.target.value);
+function gestures(el,mri){
+ const touches=new Map();
+ let origin,start,scale,dist,dx,dy,previous=0;
+ const space=()=>{const [a,b]=touches.values();return Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))};
+ const step=j=>mri?mrMove(j):go(series,j);
+ el.onpointerdown=e=>{
+  if(e.target.closest('button'))return;
+  el.setPointerCapture(e.pointerId);touches.set(e.pointerId,e);
+  origin=e;start=mri?mrIndex:f;dx=x;dy=y;
+  if(touches.size===2){dist=space();scale=zoom;previous=0}
+ };
+ el.onpointermove=e=>{
+  if(!touches.has(e.pointerId))return;touches.set(e.pointerId,e);
+  if(touches.size>1){if(!mri){zoom=Math.max(1,Math.min(5,scale*space()/dist));transform()}return}
+  if(!origin)return;
+  const a=e.x-origin.x,b=e.y-origin.y;
+  if(zoom>1&&!mri){x=dx+a;y=dy+b;transform();return}
+  const j=start+Math.round((Math.abs(a)>Math.abs(b)?-a:-b)/10);
+  if(j!==(mri?mrIndex:f))step(j);
+ };
+ el.onpointerup=el.onpointercancel=e=>{
+  if(!touches.delete(e.pointerId))return;
+  if(!mri&&origin&&!touches.size&&Math.hypot(e.x-origin.x,e.y-origin.y)<5&&e.type==='pointerup'){
+   if(performance.now()-previous<300&&previous){if(zoom>1)resetZoom();else{zoom=2;transform()}previous=0}
+   else previous=performance.now();
+  }
+  origin=null;
+ };
+ el.onwheel=e=>{e.preventDefault();step((mri?mrIndex:f)+Math.sign(e.deltaY))};
+}
+gestures($('canvas'),false);gestures($('mrStage'),true);
+async function openStudy(module){
+ m=module;
+ $('photo').style.visibility='hidden';
+ getImage=await indexModule(m,await run(db,s=>s.get(m.id)));
+ rows=points[m.id];
+ let st={};
+ try{st=JSON.parse(localStorage.getItem('ct6.'+m.id))||{}}catch{}
+ positions=m.series.map((s,i)=>clamp(st.positions?.[i]??s[2],s[1]));
+ w=st.w??(m.windows&&m.mr?1:0);mask=!!st.mask;dots=st.dots!==false;
+ mrData=null;mrSeries=st.mrSeries;mrIndex=st.mrIndex;
+ $('library').hidden=true;$('viewer').hidden=false;
+ $('compare').hidden=!m.mr||local;compare(false);
+ document.title=m.title+' · КТ · MRIAtlas';
+ $('plane').replaceChildren(...m.series.map(([name],i)=>new Option(name,i)));
+ drawWindows();resetZoom();
+ const first=st.series??0;go(first,positions[first]);
+}
+if(local)$('back').onclick=e=>{e.preventDefault();$('viewer').hidden=true;$('library').hidden=false;document.title='КТ · Нормальная анатомия'};
+home().catch(showError);

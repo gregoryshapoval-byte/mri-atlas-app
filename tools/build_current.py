@@ -1,10 +1,11 @@
-"""Build an asset-only update; preserve verified executable/resources byte-for-byte."""
+"""Build registered assets and WebView activity, preserving other base resources."""
 import argparse, hashlib, os, struct, subprocess, zipfile
 from pathlib import Path
 from runtime_current import ROOT, CONFIG, ASSETS, base_apk, is_signature, validate_assets
 from prepare_runtime import prepare
 from apk_manifest import patch
 from verify_current import verify
+from atlas_activity import compile_activity
 
 def pack(source, target):
     entries = {}
@@ -27,6 +28,8 @@ def pack(source, target):
         data = (ASSETS / name[7:]).read_bytes() if name.startswith('assets/') else source.read(old)
         if name == 'AndroidManifest.xml':
             data = patch(data, CONFIG)
+        if name == 'classes.dex' and CONFIG.get('activity_source_sha256'):
+            data = compile_activity()
         entry = zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0))
         entry.create_system = 0
         entry.external_attr = 0x20

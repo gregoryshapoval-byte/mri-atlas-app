@@ -15,6 +15,19 @@ import java.util.Collections;
 public class MainActivity extends Activity {
  private static final String HOST="appassets.androidplatform.net";
  private WebView web;
+ private static final int CT_FILE=429;
+ private ValueCallback<Uri[]> ctPicker;
+ private void finishPicker(Uri uri){
+  ValueCallback<Uri[]> pending=ctPicker;
+  ctPicker=null;
+  if(pending!=null)pending.onReceiveValue(uri==null?null:new Uri[]{uri});
+ }
+ @Override protected void onActivityResult(int requestCode,int resultCode,Intent data){
+  super.onActivityResult(requestCode,resultCode,data);
+  if(requestCode!=CT_FILE)return;
+  Uri uri=resultCode==RESULT_OK&&data!=null?data.getData():null;
+  finishPicker(uri!=null&&"content".equals(uri.getScheme())?uri:null);
+ }
  @Override public void onCreate(Bundle state){
   super.onCreate(state);
   FrameLayout frame=new FrameLayout(this);frame.setBackgroundColor(Color.rgb(16,23,31));
@@ -22,11 +35,25 @@ public class MainActivity extends Activity {
   web=new WebView(this);web.setBackgroundColor(Color.rgb(16,23,31));frame.addView(web,new FrameLayout.LayoutParams(-1,-1));setContentView(frame);
   WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setSupportMultipleWindows(false);s.setMediaPlaybackRequiresUserGesture(true);
   web.addJavascriptInterface(new Object(){@JavascriptInterface public void setImmersive(boolean enabled){runOnUiThread(()->{if(Build.VERSION.SDK_INT>=30){android.view.WindowInsetsController c=getWindow().getInsetsController();if(c!=null){c.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);if(enabled)c.hide(WindowInsets.Type.systemBars());else c.show(WindowInsets.Type.systemBars());}}else{getWindow().getDecorView().setSystemUiVisibility(enabled?5894:0);}});}},"AtlasNative");
-  web.setWebChromeClient(new WebChromeClient());
+  web.setWebChromeClient(new WebChromeClient(){
+   @Override public boolean onShowFileChooser(WebView view,ValueCallback<Uri[]> callback,FileChooserParams params){
+    String url=view.getUrl();
+    if(url==null||!url.split("[?#]",2)[0].equals("https://"+HOST+"/assets/ct6.html"))return false;
+    if(ctPicker!=null){callback.onReceiveValue(null);return true;}
+    ctPicker=callback;
+    Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);
+    i.addCategory(Intent.CATEGORY_OPENABLE);
+    i.setType("*/*");
+    i.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"application/zip","application/x-zip-compressed","application/octet-stream"});
+    try{startActivityForResult(i,CT_FILE);}
+    catch(android.content.ActivityNotFoundException e){finishPicker(null);}
+    return true;
+   }
+  });
   web.setWebViewClient(new WebViewClient(){
    @Override public void onPageFinished(WebView view,String url){
     super.onPageFinished(view,url);
-    if(url!=null&&url.startsWith("https://"+HOST+"/assets/")){
+    if(url!=null&&url.startsWith("https://"+HOST+"/assets/")&&!url.startsWith("https://"+HOST+"/assets/ct6.html")){
      view.evaluateJavascript("if(location.origin==='https://"+HOST+"' && !document.getElementById('atlasSourceStyle')){import('/assets/atlas-references.js')}",null);
     }
    }

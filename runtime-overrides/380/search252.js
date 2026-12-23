@@ -1,5 +1,7 @@
 import {findingDestination,addFindingCue,matchFindings,installFindingPicker,noCombination} from './finding-search.js';
-import {catalog} from './search252-catalog.js';
+import {catalog as publishedCatalog} from './search252-catalog.js';
+import {catalogCT} from './ct6-modules.js';
+const catalog=publishedCatalog.concat(catalogCT);
 import {regions} from "./anatomy-regions.js";
 import {searchAreas,scopesFor,prepare, search, normalize, queryPrompt, routesForQuery, directCases, isBonePage} from './search252-core.js';
 import {getItems, resumeURL, favoriteButton, clearRecent, storageAvailable} from './personal252.js';
@@ -114,7 +116,7 @@ export function loadFullSearch(){
         start=performance.now();
       }
     }
-    entries=next;
+    entries=next.concat(prepare(catalogCT));
     byId=new Map(next.map(row=>[row.id,row]));
     full=true;
     // Reread live filters. A user can clear the field or switch region during indexing.

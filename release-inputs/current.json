@@ -1,6 +1,6 @@
 {
-  "version": "4.28",
-  "versionCode": 328,
+  "version": "4.29",
+  "versionCode": 329,
   "package": "ru.grigory.shoulderatlas.restored",
   "base": {
     "version": "3.80",
@@ -3874,7 +3874,13 @@
     "routes426.js",
     "temporal-bone-ciss/ax-043-mask.png",
     "temporal-bone-ciss/sag-046-mask.png",
-    "temporal-ct-ui.js"
+    "temporal-ct-ui.js",
+    "ct6-marks.js",
+    "ct6-modules.js",
+    "ct6-store.js",
+    "ct6.css",
+    "ct6.html",
+    "ct6.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
@@ -3883,5 +3889,6 @@
     "v3": false,
     "v4": false,
     "verify_min_sdk": 23
-  }
+  },
+  "activity_source_sha256": "d544bff241448e1153c422170353f01073a7539a4efd33eda1996738ce83b3fe"
 }

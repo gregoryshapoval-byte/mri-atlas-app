@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-# Do not run historical materializers/generators over the current snapshot.
+# The new WebView activity is compiled with platform 35 instead of reusing the 3.80 DEX.
+sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+if [[ -n "$sdk" && ! -f "$sdk/platforms/android-35/android.jar" && -x "$sdk/cmdline-tools/latest/bin/sdkmanager" && -n "${GITHUB_ACTIONS:-}" ]]; then
+  "$sdk/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35"
+fi
 if [ "${UNSIGNED_ONLY:-0}" = "1" ]; then
   exec python3 tools/build_current.py --unsigned "$@"
 fi

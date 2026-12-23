@@ -8,6 +8,13 @@ import {AnnotationLayer} from './brain-labels.js';
 setupViewerPage();
 const $=s=>document.querySelector(s), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const moduleName=document.body.dataset.module;
+const ctTarget={'knee-mri':'knee','face-neck-mri':'face','shoulder-mri':'shoulder','elbow-mri':'elbow'}[moduleName];
+if(ctTarget){
+ const b=document.createElement('a');
+ b.href='ct6.html?area='+ctTarget;b.textContent='КТ';
+ b.style.cssText='display:inline-flex;align-items:center;padding:5px 8px;min-height:32px;font-size:12px;color:#83dfcf;border:1px solid #375c62;border-radius:9px;text-decoration:none';
+ document.querySelector('.viewerTop .viewerSets')?.prepend(b);
+}
 let footView;
 let data,annotationData,group=['contrast','vascular'].includes(new URLSearchParams(location.search).get('set'))?new URLSearchParams(location.search).get('set'):'multiplanar',panels=[];
 let viewSaveTimer, nodalLayer, malePelvisProfileController;

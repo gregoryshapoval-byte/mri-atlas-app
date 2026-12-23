@@ -8,3 +8,9 @@ document.addEventListener('click',e=>{if(!extra.contains(e.target)&&!button.cont
 
 import {mountGuide} from './guide-panel419.js';
 mountGuide(document.getElementById('areas'));
+const ct=document.createElement('a');
+ct.textContent='КТ';
+ct.setAttribute('aria-label','КТ · нормальная анатомия');
+ct.href='ct6.html';
+ct.style.cssText='display:grid;place-items:center;min-width:42px;height:48px;color:#76e3d3;background:#162c35;border:1px solid #35605e;border-radius:11px;font-weight:700;text-decoration:none';
+button.before(ct);

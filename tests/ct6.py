@@ -1,0 +1,144 @@
+"""Run after prepare_runtime, passing a private MRIAtlas-CT6.zip as argv[1].
+No source media are copied into assets or test fixtures.
+"""
+from pathlib import Path
+import os, sys, tempfile
+from urllib.parse import urlsplit,unquote
+from playwright.sync_api import sync_playwright
+base='https://appassets.androidplatform.net/assets/'
+root=Path(__file__).resolve().parents[1]/'build/runtime-assets'
+package=Path(sys.argv[1]).resolve()
+assert package.is_file()
+def serve(route):
+    u=route.request.url
+    if not u.startswith(base):
+        return route.abort()
+    f=(root/unquote(urlsplit(u).path.removeprefix('/assets/'))).resolve()
+    if not f.is_relative_to(root) or not f.is_file():
+        return route.fulfill(status=404,body='')
+    return route.fulfill(path=f)
+def show(p,path):
+    p.goto(base+path)
+def loaded(p):
+    p.wait_for_function("""()=>document.querySelector('#photo').hasAttribute('data-frame')
+    && document.querySelector('#slice').naturalWidth>0""")
+def snap(p,key):
+    if os.getenv('CT6_CAPTURE'):
+        p.screenshot(path=os.path.join(os.environ['CT6_CAPTURE'],key+'.png'))
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
+    p=browser.new_page(viewport={'width':360,'height':800},has_touch=True)
+    p.route('**/*',serve)
+    errors=[]
+    p.on('pageerror',lambda e: errors.append(str(e)))
+    p.set_default_timeout(12000)
+    show(p,'index.html')
+    p.wait_for_selector('a[href="ct6.html"]')
+    snap(p,'ctHome')
+    p.locator('a[href="ct6.html"]').first.click()
+    p.locator('#file').set_input_files({'name':'test.zip','mimeType':'application/zip','buffer':b'broken'})
+    p.wait_for_function("()=>document.getElementById('message').textContent.includes('не совпадает')")
+    with p.expect_file_chooser() as picker:
+        p.locator('#install').click()
+    picker.value.set_files(package)
+    p.wait_for_selector('#remove')
+    p.reload()
+    p.wait_for_selector('#remove')
+    snap(p,'ctModules')
+    print('Import and reload OK',flush=True)
+    data=p.evaluate("""async()=>{
+      const {database,run,indexModule}=await import('./ct6-store.js');
+      const {modules,sourceIndex}=await import('./ct6-modules.js');
+      const {points}=await import('./ct6-marks.js');
+      const db=await database(),totals=[];
+      for(const m of modules){
+        let n=0,marks=0;
+        const images=await indexModule(m,await run(db,s=>s.get(m.id)));
+        const visited=new Set(),masks=new Set();
+        for(const [series,frame,arr] of points[m.id]){
+          if(!m.series[series]||frame>=m.series[series][1]||arr.some(([x,y,name])=>x<=0||x>=100||y<=0||y>=100||!name))throw Error(m.id);
+          marks+=arr.length;
+        }
+        for(const [s,desc] of m.series.entries()){
+          for(let j=0;j<desc[1];j++){
+            for(let w=0;w<(m.windows&&!desc[3]?2:1);w++){
+              const {jpeg,mask}=sourceIndex(m,s,j,w);
+              const [pic,color]=images(s,j,w);
+              if(visited.has(jpeg))throw Error('repeated source index');
+              visited.add(jpeg);
+              const image=await createImageBitmap(pic);
+              if(image.width<250||image.height<250)throw Error('thumbnail');
+              if(color&&!masks.has(mask)){
+                const layer=await createImageBitmap(color);
+                if(layer.width!==image.width||layer.height!==image.height)throw Error('mask size');
+                masks.add(mask);layer.close();
+              }
+              image.close();n++;
+            }
+          }
+        }
+        totals.push([m.id,n,masks.size,marks]);
+      }
+      return totals;
+    }""")
+    print(data,flush=True)
+    assert [row[1:3] for row in data]==[[420,210],[174,87],[259,0],[1462,0],[330,0],[636,0]]
+    for id,_,_,_ in data:
+        show(p,'ct6.html?area='+id)
+        loaded(p)
+        assert p.locator('#dots button').count()>0
+        p.locator('#marks').click()
+        p.locator('#results button').last.click()
+        loaded(p)
+        assert p.locator('#dots button[aria-pressed=true]').count()==1
+        for index in range(p.locator('#plane option').count()):
+            p.locator('#plane').select_option(index=index)
+            loaded(p)
+            if p.locator('#windows').is_visible():
+                for button in p.locator('#windows button').all():
+                    old=p.locator('#frame').input_value()
+                    button.click()
+                    loaded(p)
+                    assert old==p.locator('#frame').input_value()
+            p.locator('#frame').evaluate('e=>{e.value=e.max;e.oninput({target:e})}')
+            loaded(p)
+            assert p.locator('#next').is_disabled()
+            p.locator('#prev').click()
+            loaded(p)
+        p.locator('#plane').select_option(index=0)
+        p.locator('#jump').click()
+        loaded(p)
+        old=p.locator('#frame').input_value()
+        p.reload()
+        loaded(p)
+        assert p.locator('#frame').input_value()==old
+        if id in ['face','shoulder','elbow','knee']:
+            p.locator('#compare').click()
+            p.wait_for_function("()=>document.querySelector('#mrImage')?.naturalWidth>0")
+            p.locator('#mrNext').click()
+            assert p.locator('#frame').input_value()==old
+            snap(p,'compare-'+id)
+            p.locator('#closeMR').click()
+        for w,h in [(320,720),(852,393),(360,800)]:
+            p.set_viewport_size(dict(width=w,height=h))
+            p.wait_for_timeout(70)
+            assert p.evaluate("document.documentElement.scrollWidth<=innerWidth && document.querySelector('#canvas').clientHeight>100"),(id,w)
+        print(id,'controls OK',flush=True)
+    for area,id in [('knee','knee'),('shoulder','shoulder'),('elbow','elbow'),('orbits','face'),('face-neck','face')]:
+        show(p,'region.html?area='+area)
+        p.locator('a[href="ct6.html?area='+id+'"]').first.click()
+        loaded(p)
+        show(p,('face-neck' if id=='face' else id)+'-mri.html')
+        p.locator('.viewerSets a[href="ct6.html?area='+id+'"]').wait_for()
+        snap(p,'ctmri-'+id)
+    show(p,'index.html')
+    for id,q in [('chest','КТ грудной клетки'),('face','КТ орбит'),('heart','КТ сердца'),('shoulder','КТ плеча'),('elbow','КТ локтя'),('knee','КТ колена')]:
+        p.locator('#areaSearch').fill(q)
+        p.locator('#searchList252 a[href*="ct6.html?area='+id+'"]').first.wait_for()
+    show(p,'ct6.html')
+    p.on('dialog',lambda dialog:dialog.accept())
+    p.locator('#remove').click()
+    p.wait_for_function("()=>document.querySelector('#list a')?.getAttribute('href')==='#transfer'")
+    assert not errors,errors
+    print('Navigation, global search and deletion OK')
+    browser.close()

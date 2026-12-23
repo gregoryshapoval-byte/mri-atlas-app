@@ -3,6 +3,7 @@ import argparse, hashlib, json, os, struct, subprocess, zipfile
 from pathlib import Path
 from runtime_current import ROOT,CONFIG,ASSETS,base_apk, is_signature, manifest,validate_assets,sha
 from apk_manifest import patch,info
+from atlas_activity import compile_activity
 
 def verify(apk=None, signer=None, base=None):
     base=base_apk(base)
@@ -20,8 +21,15 @@ def verify(apk=None, signer=None, base=None):
                 if z.read('assets/'+name)!=(ASSETS/name).read_bytes():raise ValueError('APK asset differs: '+name)
             extra={n for n in z.namelist() if not n.endswith('/') and not n.startswith('assets/') and not is_signature(n)}-set(baseline['native'])
             if extra:raise ValueError('Unexpected native files: '+repr(sorted(extra)))
+            if CONFIG.get('activity_source_sha256') and 'classes.dex' not in baseline['native']:
+                raise ValueError('No base activity to replace')
             for name,row in baseline['native'].items():
                 if name=='AndroidManifest.xml':continue
+                if name=='classes.dex' and CONFIG.get('activity_source_sha256'):
+                    expected=compile_activity()
+                    if z.read(name)!=expected:raise ValueError('APK activity differs from registered Java source')
+                    report['verified_activity_sha256']=hashlib.sha256(expected).hexdigest()
+                    continue
                 if hashlib.sha256(z.read(name)).hexdigest()!=row['sha256']:raise ValueError('Native payload changed: '+name)
             values=info(z.read('AndroidManifest.xml'))
             if values!={'package':CONFIG['package'],'versionName':CONFIG['version'],'versionCode':CONFIG['versionCode']}:raise ValueError('APK version mismatch')
@@ -30,7 +38,7 @@ def verify(apk=None, signer=None, base=None):
                     if entry.compress_type==zipfile.ZIP_STORED:
                         f.seek(entry.header_offset+26);n,e=struct.unpack('<HH',f.read(4))
                         if (entry.header_offset+30+n+e)%4:raise ValueError('Unaligned stored entry: '+entry.filename)
-        report.update({'version':CONFIG['version'],'versionCode':CONFIG['versionCode'],'package':CONFIG['package'],'bytes':apk.stat().st_size,'sha256':sha(apk),'native_payload_preserved':True,'stored_entries_aligned':True})
+        report.update({'version':CONFIG['version'],'versionCode':CONFIG['versionCode'],'package':CONFIG['package'],'bytes':apk.stat().st_size,'sha256':sha(apk),'native_payload_preserved':not bool(CONFIG.get('activity_source_sha256')),'other_native_resources_preserved':True,'stored_entries_aligned':True})
         if signer:
             result=subprocess.check_output(['java','-jar',str(signer),'verify','--verbose','--print-certs','--min-sdk-version',str(CONFIG['signing']['verify_min_sdk']),str(apk)],text=True)
             enabled = [version for version in ('v1', 'v2', 'v3') if CONFIG['signing'][version]]
