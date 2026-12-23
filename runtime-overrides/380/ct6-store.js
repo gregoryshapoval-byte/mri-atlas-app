@@ -1,20 +1,24 @@
 import {modules,sourceIndex} from './ct6-modules.js';
-const invalid=()=>new Error('Выберите исходный MRIAtlas-CT6.zip без распаковки. Состав или версия пакета не совпадает.');
+// Optional private annotations belong to the same pinned image series.
+const layer={id:'facePoints',file:'face-points',title:'Метки лица',size:687108,sha:'86b6c6b7a975108fefee5980952486910a8b4114cdc5d4bb91108eba47b2b167'};
+const invalid=()=>new Error('Выберите MRIAtlas-CT6-Face.zip или MRIAtlas-CT6.zip без распаковки. Состав или версия пакета не совпадает.');
 const bytes=async(blob,start,length)=>new DataView(await blob.slice(start,start+length).arrayBuffer());
 const str=new TextDecoder();
 const hex=data=>Array.from(new Uint8Array(data),v=>v.toString(16).padStart(2,'0')).join('');
-// Read only the six named stored files, never write user-controlled paths.
+// Read only the named stored files, never write user-controlled paths.
 // No database, credentials, executable assets or network access are needed.
 export async function inspect(file,progress=()=>{}){
- if(file.size!==modules.reduce((sum,m)=>sum+m.size,0)+22+modules.reduce((n,m)=>n+76+2*(m.file.length+4),0))throw invalid();
+ const originalSize=modules.reduce((sum,m)=>sum+m.size,0)+22+modules.reduce((n,m)=>n+76+2*(m.file.length+4),0);
+ const parts=file.size===originalSize?modules:[...modules,layer];
+ if(parts!==modules&&file.size!==originalSize+layer.size+76+2*'face-points.json'.length)throw invalid();
  const found=new Map();
  let pos=0;
- for(let i=0;i<modules.length;i++){
+ for(let i=0;i<parts.length;i++){
   const h=await bytes(file,pos,128);
   const n=h.getUint16(26,true),len=h.getUint32(18,true);
   if(h.getUint32(0,true)!==0x04034b50||h.getUint16(6,true)||h.getUint16(8,true)||h.getUint16(28,true)||n>64||len!==h.getUint32(22,true))throw invalid();
   const name=str.decode(new Uint8Array(h.buffer,30,n));
-  const m=modules.find(m=>m.file+'.zip'===name);
+  const m=parts.find(m=>m.file+(m===layer?'.json':'.zip')===name);
   if(!m||m.size!==len||found.has(m.id))throw invalid();
   pos+=30+n;
   const blob=file.slice(pos,pos+len);
@@ -24,7 +28,12 @@ export async function inspect(file,progress=()=>{}){
   pos+=len;
  }
  const end=await bytes(file,file.size-22,22);
- if(end.getUint32(0,true)!==0x06054b50||end.getUint32(16,true)!==pos||end.getUint16(10,true)!==modules.length)throw invalid();
+ if(end.getUint32(0,true)!==0x06054b50||end.getUint32(16,true)!==pos||end.getUint16(10,true)!==parts.length)throw invalid();
+ if(found.has(layer.id)){
+  const value=JSON.parse(await found.get(layer.id).text());
+  if(value.format!==1||value.frames.length!==210)throw invalid();
+  found.set(layer.id,value);
+ }
  return found;
 }
 // Inner module hashes pin both the order and dimensions of all images.

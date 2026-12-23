@@ -14,6 +14,89 @@ const icons=[
  'M9 3v10c-6 7 2 14 9 10l10 5 2-5-11-6Q16 13 16 3M14 15a3 3 0 1 0 1 6M3 15v7l14 7'
 ];
 let db,pending=requested;
+let faceLayer=null,category=-1,review=false,focusName='',dense=false;
+const allFace=()=>faceLayer.frames.flatMap((group,k)=>group.map(a=>[k,a]));
+const matches=a=>!!a[5]===review&&(category<0||a[3]===category)&&(!focusName||a[2]===focusName);
+const globalFrame=()=>series===0?f:121+f;
+function faceRows(){
+ return faceLayer.frames.map((group,k)=>[k<121?0:1,k<121?k:k-121,group.filter(matches).map(a=>[(a[0]+.5)/5.6,(a[1]+.5)/5.12,a[2],a[4],a[5]])]);
+}
+function fillCategories(){
+ const used=new Set(allFace().filter(([,a])=>!!a[5]===review).map(([,a])=>a[3]));
+ $('category').replaceChildren(new Option('Все разделы','-1'));
+ faceLayer.groups.forEach((g,i)=>{if(used.has(i))$('category').add(new Option(g,i))});
+ if(!used.has(category))category=-1;
+ $('category').value=category;
+ $('reviewLayer').setAttribute('aria-pressed',review);
+}
+function visitFace(k){
+ const next=k<121?0:1;
+ if(next!==series||zoom<=1)resetZoom();
+ go(next,k<121?k:k-121);
+ if(zoom>1)centerPoint();
+}
+function centerPoint(){
+ const point=rows[globalFrame()][2][selected];if(!point)return;
+ x=(.5-point[0]/100)*$('photo').offsetWidth*zoom;
+ y=(.5-point[1]/100)*$('photo').offsetHeight*zoom;transform();
+}
+function moveMatch(step=0){
+ const k=globalFrame(), choices=rows.map((r,j)=>r[2].length?j:-1).filter(j=>j>=0);
+ if(!choices.length)return;
+ if(step<0)choices.reverse();
+ const target=step===0?choices.reduce((a,b)=>Math.abs(a-k)<=Math.abs(b-k)?a:b):choices.find(j=>(j-k)*step>0)??choices[0];
+ visitFace(target);
+}
+function applyFilter(){
+ rows=faceRows();dots=true;selected=0;
+ if(!rows[globalFrame()][2].length)moveMatch();
+ else {resetZoom();renderPoints();save()}
+}
+$('category').onchange=e=>{category=+e.target.value;focusName='';applyFilter()};
+$('reviewLayer').onclick=()=>{review=!review;focusName='';category=-1;fillCategories();applyFilter()};
+$('focusPrev').onclick=()=>moveMatch(-1);
+$('focusNext').onclick=()=>moveMatch(1);
+$('clearFocus').onclick=()=>{focusName='';applyFilter()};
+function faceResults(q,list,norm){
+ const hits=new Map();
+ const atSlice=!q[0];
+ if(atSlice){
+  const shown=faceLayer.frames[globalFrame()].filter(matches);
+  if(shown.length){
+   const head=document.createElement('b');
+   head.textContent='На этом срезе · '+shown.length;
+   list.append(head);
+   shown.forEach(([,,name,g,,reason],index)=>{
+    const el=document.createElement('button');el.textContent=name;
+    const hint=document.createElement('small');hint.textContent=faceLayer.groups[g]+(reason?' · '+reason:'');el.append(hint);
+    el.onclick=()=>{selected=index;dots=true;resetZoom();renderPoints();save();$('drawer').close()};
+    list.append(el);
+   });
+  }
+  const divider=document.createElement('b');divider.textContent='По всей серии';list.append(divider);
+ }
+ for(const [k,a] of allFace()){
+  if(!!a[5]!==review)continue;
+  const title=faceLayer.groups[a[3]];
+  if(!q.every(t=>norm(a[2]+' '+title).includes(t)))continue;
+  if(!hits.has(a[2]))hits.set(a[2],{title,positions:new Set()});
+  hits.get(a[2]).positions.add(k);
+ }
+ $('scope').textContent=(review?'Спорные метки':'Все разделы')+' · '+hits.size+' названий';
+ for(const [name,{title,positions}] of [...hits].sort(([a],[b])=>a.localeCompare(b,'ru'))){
+  const button=document.createElement('button');button.textContent=name;
+  const hint=document.createElement('small');hint.textContent=title+' · срезов '+positions.size;button.append(hint);
+  button.onclick=()=>{
+   focusName=name;category=-1;fillCategories();rows=faceRows();dots=true;
+   const near=[...positions].reduce((a,b)=>Math.abs(a-globalFrame())<=Math.abs(b-globalFrame())?a:b);
+   $('drawer').close();visitFace(near);
+  };
+  list.append(button);
+ }
+ if(!hits.size)list.textContent='Совпадений нет.';
+ list.scrollTop=0;
+}
+
 function cards(ready){
  $('list').replaceChildren();
  modules.forEach((m,i)=>{
@@ -40,21 +123,23 @@ async function home(){
  else if(requested)$('heading').textContent=requested.title+' · подключить пакет';
 }
 async function ready(){
- cards(true);
+ faceLayer=await run(db,s=>s.get('facePoints'));
+ $('upgrade').hidden=false;cards(true);
  $('transfer').className='ready';
  $('instruction').hidden=$('install').hidden=$('progress').hidden=true;
  $('remove').hidden=false;
  $('message').textContent='';
- $('heading').textContent='6 разделов на устройстве · 76 МБ';
+ $('heading').textContent='6 разделов на устройстве'+(faceLayer?' · Лицо, 210 срезов с метками':' · Базовые ориентиры');
  if(pending){
   if(local||requested===pending)await openStudy(pending);
   else location.replace('ct6.html?area='+pending.id);
  }
 }
 $('install').onclick=()=>{pending=requested;$('file').click()};
+$('upgrade').onclick=()=>{pending=null;$('file').click()};
 $('file').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
- $('install').disabled=true;
+ $('install').disabled=$('upgrade').disabled=true;
  $('progress').hidden=false;
  try{
   await install(db,file,(n,title)=>{
@@ -63,7 +148,7 @@ $('file').onchange=async e=>{
   });
   await ready();
  }catch(err){showError(err)}
- finally{e.target.value=''}
+ finally{e.target.value='';$('upgrade').disabled=false}
 };
 $('remove').onclick=async()=>{
  if(!confirm('Удалить все 6 разделов КТ с устройства? Исходный ZIP останется в загрузках.'))return;
@@ -72,7 +157,7 @@ $('remove').onclick=async()=>{
 let m,getImage,series,f,w,selected=0,dots=true,mask=false,zoom=1,x=0,y=0;
 let rev=0,urls=[],rows=[],positions=[],mrData,mrIndex,mrSeries;
 const save=()=>{
- try{localStorage.setItem('ct6.'+m.id,JSON.stringify({series,positions,w,mask,dots,mrIndex,mrSeries}))}catch{}
+ try{localStorage.setItem('ct6.'+m.id,JSON.stringify({series,positions,w,mask,dots,mrIndex,mrSeries,category:dense&&!review?category:-1}))}catch{}
 };
 const current=()=>m.series[series];
 function go(s,j){
@@ -144,20 +229,31 @@ function drawWindows(){
 function renderPoints(){
  const item=rows.find(([s,j])=>s===series&&j===f);
  const group=item?.[2]||[];
+ $('focusRow').hidden=!dense||!focusName;
+ if(dense){
+  $('focusText').textContent=focusName;
+  $('points').textContent=dots?'Точки · '+group.length:'Точки';
+  $('jump').disabled=!rows.some(row=>row[2].length);
+ }
  $('dots').replaceChildren();$('dots').hidden=!dots;
  $('points').setAttribute('aria-pressed',dots);
  $('caption').disabled=!group.length||!dots;
  $('caption').textContent=!dots?'Метки скрыты':!group.length?'К срезу с метками →':group[selected][2]+(group.length>1?' · '+(selected+1)+'/'+group.length:'');
- group.forEach(([u,v,label],i)=>{
+ if(dense&&!group.length)$('caption').textContent='Нет на срезе · далее ◆';
+ if(dense&&dots&&group[selected]?.[4]){
+  const hint=document.createElement('small');hint.textContent=group[selected][4];$('caption').append(hint);
+ }
+ group.forEach(([u,v,label,tint],i)=>{
   const b=document.createElement('button');b.style.left=u+'%';b.style.top=v+'%';
-  b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',selected===i);
+  if(tint)b.style.setProperty('--tint',tint);b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',selected===i);
   b.onclick=()=>{selected=i;renderPoints()};$('dots').append(b);
  });
 }
 function results(){
- const norm=t=>t.toLowerCase().replaceAll('ё','е');
+ const norm=t=>t.toLowerCase().replaceAll('ё','е').replaceAll('с','c');
  const q=norm($('query').value).trim().split(/\s+/);
  const list=$('results');list.replaceChildren();
+ if(dense)return faceResults(q,list,norm);
  for(const [s,j,group]of rows)group.forEach(([,,name],i)=>{
   const label=m.series[s][0]+' · '+(j+1)+' / '+m.series[s][1];
   if(!q.every(t=>norm(name+' '+label).includes(t)))return;
@@ -170,10 +266,11 @@ function results(){
  list.scrollTop=0;
 }
 $('jump').onclick=()=>{
+ if(dense){dots=true;moveMatch(1);return}
  const [s,j]=rows.find(([s,j])=>s===series&&j>f)||rows.find(([s])=>s===series)||rows[0];
  dots=true;resetZoom();go(s,j);
 };
-$('caption').onclick=()=>{selected=(selected+1)%$('dots').children.length;renderPoints()};
+$('caption').onclick=()=>{selected=(selected+1)%$('dots').children.length;renderPoints();if(dense&&zoom>1)centerPoint()};
 $('points').onclick=()=>{dots=!dots;renderPoints();save()};
 $('marks').onclick=()=>{$('query').value='';results();$('drawer').showModal();$('close').focus()};
 $('query').oninput=results;
@@ -183,7 +280,7 @@ $('dismiss').onclick=()=>$('guide').close();
 $('prev').onclick=()=>go(series,f-1);$('next').onclick=()=>go(series,f+1);
 $('frame').oninput=e=>go(series,+e.target.value);
 $('plane').onchange=e=>{const i=+e.target.value;go(i,positions[i])};
-$('zoom').onclick=()=>{if(zoom>=3)resetZoom();else{zoom=Math.floor(zoom)+1;transform()}};
+$('zoom').onclick=()=>{if(zoom>=3)resetZoom();else{zoom=Math.floor(zoom)+1;transform();if(dense&&dots)centerPoint()}};
 function mrMove(j){
  const s=mrData[mrSeries];mrIndex=clamp(j,s.frames.length);
  const entry=s.frames[mrIndex];
@@ -251,11 +348,18 @@ async function openStudy(module){
  m=module;
  $('photo').style.visibility='hidden';
  getImage=await indexModule(m,await run(db,s=>s.get(m.id)));
- rows=points[m.id];
+ dense=m.id==='face'&&!!faceLayer;
+ category=-1;focusName='';review=false;
+ $('faceTools').hidden=$('scope').hidden=!dense;
+ $('viewer').classList.toggle('dense',dense);
+ $('points').textContent='Точки';$('jump').disabled=false;
+ if(dense)fillCategories();
+ rows=dense?faceRows():points[m.id];
  let st={};
  try{st=JSON.parse(localStorage.getItem('ct6.'+m.id))||{}}catch{}
+ if(dense&&Number.isInteger(st.category)&&st.category>=0){category=st.category;fillCategories();rows=faceRows()}
  positions=m.series.map((s,i)=>clamp(st.positions?.[i]??s[2],s[1]));
- w=st.w??(m.windows&&m.mr?1:0);mask=!!st.mask;dots=st.dots!==false;
+ w=st.w??(m.windows&&m.mr&&!dense?1:0);mask=!!st.mask;dots=st.dots!==false;
  mrData=null;mrSeries=st.mrSeries;mrIndex=st.mrIndex;
  $('library').hidden=true;$('viewer').hidden=false;
  $('compare').hidden=!m.mr||local;compare(false);

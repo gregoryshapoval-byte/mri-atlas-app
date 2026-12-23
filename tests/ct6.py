@@ -79,10 +79,50 @@ with sync_playwright() as pw:
         }
         totals.push([m.id,n,masks.size,marks]);
       }
+      const face=await run(db,s=>s.get('facePoints'));
+      if(face){
+        const groups=new Set(),review=new Set();
+        let main=0,flagged=0;
+        for(const row of face.frames){
+          if(!row.some(a=>!a[5]))throw Error('Empty frame');
+          for(const [x,y,t,g,color,why] of row){
+            if(!(x>=0&&x<560&&y>=0&&y<512&&t&&face.groups[g]&&/^#[a-f0-9]{6}$/i.test(color)))throw Error('Bad point');
+            (why?review:groups).add(g);
+            if(why)flagged++;else main++;
+          }
+        }
+        if(main!==7088||flagged!==815||groups.size!==20)throw Error('Incorrect layer');
+        totals[0][3]=main+flagged;
+      }
       return totals;
     }""")
     print(data,flush=True)
     assert [row[1:3] for row in data]==[[420,210],[174,87],[259,0],[1462,0],[330,0],[636,0]]
+    if data[0][3]>26:
+        show(p,'ct6.html?area=face')
+        loaded(p)
+        assert p.locator('#category option').count()==21
+        p.locator('#category').select_option(label='Нервы и узлы')
+        loaded(p)
+        p.reload()
+        loaded(p)
+        assert p.locator('#category option:checked').inner_text()=='Нервы и узлы'
+        p.locator('#marks').click()
+        p.locator('#query').fill('языкоглоточный')
+        p.locator('#results button').first.click()
+        loaded(p)
+        was=p.locator('#photo').get_attribute('data-frame')
+        p.locator('#focusNext').click()
+        loaded(p)
+        assert p.locator('#photo').get_attribute('data-frame')!=was
+        assert 'Языкоглоточный' in p.locator('#caption').text_content()
+        p.locator('#clearFocus').click()
+        p.locator('#reviewLayer').click()
+        loaded(p)
+        assert p.locator('#caption small').count()==1
+        p.locator('#reviewLayer').click()
+        loaded(p)
+        print('Face annotations, review, filtering and lookup OK',flush=True)
     for id,_,_,_ in data:
         show(p,'ct6.html?area='+id)
         loaded(p)

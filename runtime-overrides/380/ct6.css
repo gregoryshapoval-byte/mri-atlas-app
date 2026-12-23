@@ -64,3 +64,24 @@ dialog::backdrop{background:#000a}#drawer[open]{display:flex;flex-direction:colu
 #builtin{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}
 #builtin h2{grid-column:span 2;font-size:14px}
 #builtin a{background:var(--panel);border-radius:8px;padding:10px;font-size:13px;font-weight:600}
+
+#upgrade{margin-top:12px}
+#category,#focusText{flex:1;min-width:0;width:0;text-overflow:ellipsis}
+#focusText{font-size:12px;color:var(--teal)}
+#faceTools{background:#12232d}
+#reviewLayer[aria-pressed=true]{background:#ffd082}
+#viewer.dense #dots button{width:19px;height:19px;min-height:19px;min-width:19px;padding:0}
+#viewer.dense #dots button:before{inset:5px;border:1px solid #03131b;background:var(--tint);box-shadow:0 0 0 1px #fff5}
+#viewer.dense #dots button[aria-pressed=true]:before{inset:3px;border:2px solid #fff;box-shadow:0 0 0 2px #091a21}
+#viewer.dense #caption{font-size:12px;max-height:62px;overflow:auto}
+#viewer.dense #legend{min-height:44px}
+#viewer.dense #caption small{color:#ffd590;font-size:11px}
+@media(max-height:500px){
+ #viewer.dense{grid-template-rows:auto auto 1fr}
+ #viewer.dense #windows,#viewer.dense #faceTools{grid-column:span 1}
+ #viewer.dense #legend{min-height:30px}
+ #viewer.dense #caption{max-height:38px}
+ #viewer.dense #focusRow{padding-block:0}
+}
+
+#results>b{display:block;padding:10px 6px;background:#10212c;position:sticky;top:0}
