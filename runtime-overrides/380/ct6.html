@@ -9,7 +9,7 @@
 <h1>КТ · Нормальная анатомия</h1>
 <section id="transfer">
  <h2 id="heading">Подключить 6 разделов</h2>
- <p id="instruction">Выберите MRIAtlas-CT6-Face-R2.zip, MRIAtlas-CT6-Face.zip или MRIAtlas-CT6.zip без распаковки. Файл сохранится на этом устройстве. После импорта интернет не нужен.</p>
+ <p id="instruction">Выберите MRIAtlas-CT6-Face-R3.zip или один из предыдущих пакетов CT6 без распаковки. Файл сохранится на этом устройстве. После импорта интернет не нужен.</p>
  <input hidden type="file" id="file" accept=".zip,application/zip,application/x-zip-compressed">
  <button id="install" class="primary">Выбрать ZIP</button>
  <progress hidden max="7" id="progress"></progress><p role="status" id="message"></p>
@@ -39,7 +39,7 @@
  <section class="pane">
   <div id="canvas" class="canvas" aria-label="Срез КТ"><div id="photo"><img alt="" id="slice" draggable="false"><img alt="" id="overlay" draggable="false" hidden><div id="dots"></div></div><span id="error" role="alert" hidden></span></div>
   <div id="focusRow" class="tools" hidden><button id="focusPrev" aria-label="Предыдущий срез со структурой">‹</button><span id="focusText"></span><button id="focusNext" aria-label="Следующий срез со структурой">›</button><button id="clearFocus" aria-label="Снять выбор">×</button></div>
-  <div class="tools" id="legend"><button id="points" aria-label="Переключить точки">Точки</button><button id="caption"></button><button id="jump" aria-label="Следующий срез с ориентирами">◆ ›</button></div>
+  <div class="tools" id="legend"><button id="points" aria-label="Переключить точки">Точки</button><button id="caption"></button><button id="checkPoint" hidden>Сверить</button><button id="jump" aria-label="Следующий срез с ориентирами">◆ ›</button></div>
   <div class="tools scroll"><button id="prev" aria-label="Предыдущий кадр">‹</button><input id="frame" type="range" min="0" aria-label="Кадр КТ"><output id="count"></output><button id="next" aria-label="Следующий кадр">›</button></div>
  </section>
  <section class="pane" id="mr" hidden>
@@ -54,8 +54,13 @@
 <small id="scope" hidden></small><div id="results"></div></dialog>
 <dialog id="guide"><header><strong>Просмотр КТ</strong><button id="dismiss" aria-label="Закрыть подсказку">×</button></header>
 <p>Листайте одним пальцем. Для увеличения разведите два пальца или дважды коснитесь снимка. При увеличении перемещайте изображение одним пальцем.</p>
-<p>Выберите раздел над снимком. «Ориентиры» показывают список точек на срезе и поиск по обеим плоскостям. Выберите название в поиске, чтобы проследить структуру. Стрелки у названия листают её срезы. «Проверка» показывает только спорные точки. В R2 фильтр «Восстановленные» доступен отдельно в обоих режимах. У этих точек маркер виден на снимке, а название подобрано по соседним срезам. «Ориентир области» обозначает целую группу структур. Подписи могут быть неточны. Коснитесь кольца для названия. Кнопка ◆ › откроет следующий размеченный срез. Через «Ориентиры» можно найти структуру во всех сериях.</p>
+<p>Выберите раздел над снимком. «Ориентиры» показывают список точек на срезе и поиск по обеим плоскостям. Выберите название в поиске, чтобы проследить структуру. Стрелки у названия листают её срезы. «Проверка» показывает только спорные точки. Начиная с R2 фильтр «Восстановленные» доступен отдельно в обоих режимах. У этих точек маркер виден на снимке, а название подобрано по соседним срезам. «Ориентир области» обозначает целую группу структур. «Сверить» показывает исходную точку и расчётное место во второй плоскости. Стрелки листают соседние срезы. «Проекция хода» обозначает предполагаемую трассу, «Ориентир по локализации» — анатомическую зону. Подписи могут быть неточны. Коснитесь кольца для названия. Кнопка ◆ › откроет следующий размеченный срез. Через «Ориентиры» можно найти структуру во всех сериях.</p>
 <p>Окна КТ сохраняют текущий срез. КТ и МРТ получены у разных людей, их нужно листать независимо.</p>
 <p>Изображения и цветные слои © IMAIOS e-Anatomy. Учебные метки MRIAtlas.</p></dialog>
+<dialog id="refCheck" aria-labelledby="refName">
+<div class="tools"><strong id="refName"></strong><button id="refClose" aria-label="Закрыть сверку">×</button></div>
+<small id="refHint"></small>
+<div class="tools"><button id="refWindow"></button><button id="refZoom"></button><button id="refReset">К точке</button></div>
+<div class="refPanes"><section id="ref0"><div class="tools"><button data-step="-1" aria-label="Предыдущий срез">‹</button><output></output><button data-step="1" aria-label="Следующий срез">›</button></div><div class="refStage"><div class="refFocus"><img alt="КТ без наложений"></div></div><small></small></section><section id="ref1"><div class="tools"><button data-step="-1" aria-label="Предыдущий срез">‹</button><output></output><button data-step="1" aria-label="Следующий срез">›</button></div><div class="refStage"><div class="refFocus"><img alt="КТ без наложений"></div></div><small></small></section></div><small id="refNote"></small></dialog>
 <script type="module" src="ct6.js"></script>
 </body></html>

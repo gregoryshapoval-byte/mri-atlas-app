@@ -92,12 +92,12 @@ with sync_playwright() as pw:
             if(why)flagged++;else main++;
           }
         }
-        const updated=face.revision===2;
+        const r3=face.revision===3,updated=face.revision===2||r3;
         if(updated){
           const recovered=face.frames.flat().filter(a=>a[6]==='track');
-          if(recovered.length!==246||recovered.filter(a=>!a[5]).length!==179)throw Error('Incorrect recovery counts');
+          if(recovered.length!==246||recovered.filter(a=>!a[5]).length!==(r3?151:179))throw Error('Incorrect recovery counts');
         }
-        if(main!==(updated?7554:7088)||flagged!==(updated?548:815)||groups.size!==20)throw Error('Incorrect layer');
+        if(main!==(r3?7509:updated?7554:7088)||flagged!==(r3?585:updated?548:815)||groups.size!==20)throw Error('Incorrect layer');
         totals[0][3]=main+flagged;
       }
       return totals;
@@ -107,10 +107,26 @@ with sync_playwright() as pw:
     if data[0][3]>26:
         show(p,'ct6.html?area=face')
         loaded(p)
-        revised=data[0][3]==8102
+        r3=data[0][3]==8094
+        revised=r3 or data[0][3]==8102
+        if r3:
+            p.locator('#plane').select_option(index=0)
+            p.locator('#frame').evaluate('e=>{e.value=71;e.oninput({target:e})}')
+            loaded(p)
+            p.locator('#dots button[aria-label="Медиальная крыловидная мышца"]').evaluate('e=>e.click()')
+            p.click('#checkPoint')
+            p.wait_for_function("()=>[...document.querySelectorAll('#refCheck img')].every(i=>i.naturalWidth===560)")
+            assert '№72' in p.inner_text('#ref0 output')
+            p.click('#ref0 [data-step="1"]')
+            assert '№73' in p.inner_text('#ref0 output')
+            p.click('#refWindow')
+            p.click('#refReset')
+            assert '№72' in p.inner_text('#ref0 output')
+            p.click('#refClose')
+            assert p.input_value('#frame')=='71'
         assert p.locator('#category option').count()==(22 if revised else 21)
         if revised:
-            for count in (179,67):
+            for count in ((151,95) if r3 else (179,67)):
                 p.locator('#category').select_option(value='-2')
                 loaded(p)
                 assert str(count) in p.locator('#category option:checked').inner_text()

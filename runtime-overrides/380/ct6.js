@@ -16,7 +16,7 @@ const icons=[
 let db,pending=requested;
 let faceLayer=null,category=-1,review=false,focusName='',dense=false;
 const allFace=()=>faceLayer.frames.flatMap((group,k)=>group.map(a=>[k,a]));
-const pointHint=a=>[a[6]==='track'?'По соседним срезам':'',a[7]==='region'?'Ориентир области':'',a[5]].filter(Boolean).join(' · ');
+const pointHint=a=>[a[6]==='track'?'По соседним срезам':'',({region:'Ориентир области',zone:'Ориентир по локализации',course:'Проекция хода',hypothesis:'Предположение'})[a[7]]||'',a[5]].filter(Boolean).join(' · ');
 const matches=a=>!!a[5]===review&&(category===-2?a[6]==='track':category===-1||a[3]===category)&&(!focusName||a[2]===focusName);
 const globalFrame=()=>series===0?f:121+f;
 function faceRows(){
@@ -136,7 +136,7 @@ async function ready(){
  $('instruction').hidden=$('install').hidden=$('progress').hidden=true;
  $('remove').hidden=false;
  $('message').textContent='';
- $('heading').textContent='6 разделов на устройстве'+(faceLayer?' · Лицо, 210 срезов с метками'+(faceLayer.revision===2?' · R2':''):' · Базовые ориентиры');
+ $('heading').textContent='6 разделов на устройстве'+(faceLayer?' · Лицо, 210 срезов с метками'+(faceLayer.revision?' · R'+faceLayer.revision:''):' · Базовые ориентиры');
  if(pending){
   if(local||requested===pending)await openStudy(pending);
   else location.replace('ct6.html?area='+pending.id);
@@ -233,6 +233,66 @@ function drawWindows(){
   b.onclick=()=>{mask=!mask;drawWindows();drawImage();save()};$('windows').append(b);
  }
 }
+// Estimated intersection fitted to this pair of CT reconstructions only.
+// Never creates a label in the second series or changes the current position.
+function intersection(n,x,y){
+ const j=n<=121?Math.round(177+(y-282.69)/4.7864):Math.round(72+(y-286.23)/3.08557);
+ const u=n<=121?(x-280)*.7822+285.974:(x-285.974)/.7822+280;
+ const v=n<=121?286.23+(n-72)*3.08557:282.69+(n-177)*4.7864;
+ return (n<=121?j>=122&&j<=210:j>=1&&j<=121)&&u>=0&&u<560&&v>=0&&v<512?[j,u,v]:null;
+}
+let refViews=[],refOffsets=[],refWindow=0,refZoom=1;
+function renderRef(i){
+ const [n,u,v]=refViews[i],j=n+refOffsets[i];
+ const s=j>121?1:0,ix=s?j-122:j-1;
+ const [jpg]=getImage(s,ix,refWindow);
+ const pane=$('ref'+i),img=pane.querySelector('img');
+ const blob=URL.createObjectURL(jpg);
+ if(img.src.startsWith('blob:'))URL.revokeObjectURL(img.src);
+ img.src=blob;
+ const focus=pane.querySelector('.refFocus');
+ focus.style.width=100*refZoom+'%';
+ focus.style.left=(50-(u+.5)/5.6*refZoom)+'%';
+ focus.style.top=(50-(v+.5)/5.12*refZoom)+'%';
+ pane.querySelector('output').textContent=(s?'Корон. ':'Акс. ')+(ix+1)+' / '+m.series[s][1]+' · №'+j;
+ pane.querySelector('[data-step="-1"]').disabled=ix===0;
+ pane.querySelector('[data-step="1"]').disabled=ix===m.series[s][1]-1;
+ pane.querySelector('small').textContent=refOffsets[i]?'Соседний срез · сдвиг '+refOffsets[i]:i?'Расчётная проекция':'Исходная метка';
+}
+function refreshRef(){
+ $('refWindow').textContent=refWindow?'Кость':'Мягкие ткани';
+ $('refZoom').textContent=refZoom+'×';
+ refViews.forEach((v,i)=>{if(v)renderRef(i)});
+}
+$('refWindow').onclick=()=>{refWindow=1-refWindow;refreshRef()};
+$('refZoom').onclick=()=>{refZoom=refZoom===3?1:refZoom+1;refreshRef()};
+$('refReset').onclick=()=>{refOffsets=[0,0];refreshRef()};
+$('refClose').onclick=()=>$('refCheck').close();
+$('refCheck').onclose=()=>{
+ for(const img of $('refCheck').querySelectorAll('img')){
+  if(img.src.startsWith('blob:'))URL.revokeObjectURL(img.src);
+  img.removeAttribute('src');
+ }
+};
+$('checkPoint').onclick=()=>{
+ const a=faceLayer.frames[globalFrame()].filter(matches)[selected];
+ if(!a)return;
+ const n=globalFrame()+1;
+ refViews=[[n,a[0],a[1]],intersection(n,a[0],a[1])];
+ refOffsets=[0,0];refWindow=w;refZoom=2;
+ $('refName').textContent=a[2];
+ $('refHint').textContent=pointHint(a);
+ $('ref1').hidden=!refViews[1];
+ $('refNote').textContent=refViews[1]?'Пунктир показывает примерное положение во второй плоскости. При листании кольца остаются на месте.':'Эта точка вне охвата второй серии. Можно проверить соседние срезы.';
+ for(const i of [0,1]){
+  const pane=$('ref'+i);
+  for(const btn of pane.querySelectorAll('[data-step]')){
+   btn.onclick=()=>{refOffsets[i]+=Number(btn.dataset.step);renderRef(i)};
+  }
+ }
+ refreshRef();$('refCheck').showModal();$('refCheck').scrollTop=0;
+};
+
 function renderPoints(){
  const item=rows.find(([s,j])=>s===series&&j===f);
  const group=item?.[2]||[];
@@ -244,6 +304,7 @@ function renderPoints(){
  }
  $('dots').replaceChildren();$('dots').hidden=!dots;
  $('points').setAttribute('aria-pressed',dots);
+ $('checkPoint').hidden=!dense||!group.length||!dots;
  $('caption').disabled=!group.length||!dots;
  $('caption').textContent=!dots?'Метки скрыты':!group.length?'К срезу с метками →':group[selected][2]+(group.length>1?' · '+(selected+1)+'/'+group.length:'');
  if(dense&&!group.length)$('caption').textContent='Нет на срезе · далее ◆';

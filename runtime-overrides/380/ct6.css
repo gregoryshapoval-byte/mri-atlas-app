@@ -85,3 +85,20 @@ dialog::backdrop{background:#000a}#drawer[open]{display:flex;flex-direction:colu
 }
 
 #results>b{display:block;padding:10px 6px;background:#10212c;position:sticky;top:0}
+
+#checkPoint{font-size:12px;padding-inline:5px}
+#refCheck{width:min(96vw,960px);max-height:96dvh;overflow:auto;padding:10px}
+#refCheck .tools{padding:4px 0;justify-content:space-between}
+#refCheck .tools button{min-width:36px;font-size:13px;padding:5px 9px}
+#refCheck output{font-size:12px}
+#refName{font-size:15px}
+#refHint{color:#ffd590}
+.refPanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:8px}
+.refPanes section{text-align:center;min-width:0}
+.refStage{position:relative;overflow:hidden;background:#000;aspect-ratio:560/512;width:100%;margin:auto}
+.refFocus{position:absolute;aspect-ratio:560/512}
+.refFocus img{display:block;width:100%;height:100%}
+.refStage:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border:2px solid #ffdc61;border-radius:50%;box-shadow:0 0 0 1px #0007}
+#ref1 .refStage:after{border:2px dashed #69ffee;width:28px;height:28px}
+#refNote{padding:8px 0;line-height:1.35}
+@media(max-width:599px){.refStage{max-width:31dvh}#refCheck .tools button{min-height:32px}}

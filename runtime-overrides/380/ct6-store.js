@@ -2,7 +2,8 @@ import {modules,sourceIndex} from './ct6-modules.js';
 // Optional private annotations belong to the same pinned image series.
 const legacyLayer={id:'facePoints',file:'face-points',title:'Метки лица',size:687108,sha:'86b6c6b7a975108fefee5980952486910a8b4114cdc5d4bb91108eba47b2b167'};
 const layer={...legacyLayer,size:692739,sha:'91c972e374d53273ba5b59214d52acac4c403630b6326b33217e4f874def577c'};
-const invalid=()=>new Error('Выберите MRIAtlas-CT6-Face-R2.zip, MRIAtlas-CT6-Face.zip или MRIAtlas-CT6.zip без распаковки. Состав или версия пакета не совпадает.');
+const revisedLayer={...legacyLayer,size:725870,sha:'22c330088b68e59419f121c1b2daf8dc91272672ec5641b4ae1cadcf43f692ff'};
+const invalid=()=>new Error('Выберите MRIAtlas-CT6-Face-R3.zip или один из предыдущих пакетов CT6 без распаковки. Состав или версия пакета не совпадает.');
 const bytes=async(blob,start,length)=>new DataView(await blob.slice(start,start+length).arrayBuffer());
 const str=new TextDecoder();
 const hex=data=>Array.from(new Uint8Array(data),v=>v.toString(16).padStart(2,'0')).join('');
@@ -10,9 +11,9 @@ const hex=data=>Array.from(new Uint8Array(data),v=>v.toString(16).padStart(2,'0'
 // No database, credentials, executable assets or network access are needed.
 export async function inspect(file,progress=()=>{}){
  const originalSize=modules.reduce((sum,m)=>sum+m.size,0)+22+modules.reduce((n,m)=>n+76+2*(m.file.length+4),0);
- const extra=file.size===originalSize+legacyLayer.size+76+2*'face-points.json'.length?legacyLayer:layer;
- const parts=file.size===originalSize?modules:[...modules,extra];
- if(parts!==modules&&file.size!==originalSize+extra.size+76+2*'face-points.json'.length)throw invalid();
+ const extra=[legacyLayer,layer,revisedLayer].find(m=>file.size===originalSize+m.size+76+2*'face-points.json'.length);
+ if(file.size!==originalSize&&!extra)throw invalid();
+ const parts=extra?[...modules,extra]:modules;
  const found=new Map();
  let pos=0;
  for(let i=0;i<parts.length;i++){
