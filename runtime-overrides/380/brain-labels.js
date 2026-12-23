@@ -156,6 +156,7 @@ export class AnnotationLayer{
    this.selected=null;
    if(pixel)this.fieldSelection=hit.metadata[hit.labels[pixel[1]*hit.frame.width+pixel[0]]];
    this.drawOverlay();});
+  data.temporalUI?.setup(this);
   setupBlocks(this);this.render();
  }
  setupModes(){
@@ -859,7 +860,8 @@ export class AnnotationLayer{
    a={...a,regions,points:a.points.filter(p=>keep(p)&&!covered.has(p.structure))};
   }
   const pts=(a?.points||[]).filter(p=>{if(p.nerveTrajectory&&this.names)return false;if(p.structure===6340&&active.has(4917)&&p.filter!==4917)return false;if([6811,6813].includes(p.structure)&&active.has(4901)&&p.filter!==4901)return false;if(p.structure===6342&&active.has(4918)&&p.filter!==4918)return false;if((!active.has(p.filter) && !(active.has(1012)&&this.data.whiteMatterIds&&p.filter>=6886&&p.filter<=6899) && !(p.filter===1004 && this.data.arterialFields && active.has(p.structure))) || this.hiddenStructures.has(p.structure))return false;if(compare&&p.filter>=4600&&p.filter<4800&&!this.active().has(p.filter))return false;if(!boneDetailVisible(p,f,active)||!orbitMarkerVisible(p,f,active,a?.points??[],this.hiddenStructures)||!sinonasalPointVisible(p,active,f)||!sellarPointVisible(p,active,f)||!softTissueDetailVisible(p.filter,p.x,p.y,f,active))return false;if(skullSpaceGroupFor(p.filter)&&!skullDetailVisible(p.filter,active,f,p.x,p.y))return false;if(compare&&p.structure!==this.selected&&!fieldPointVisible(p,f,fieldFilters,active))return false;if(p.filter===1011 && (p.atlasLabel?!this.masks:atlasLabels.has(p.structure)))return false;const key=p.structure+'|'+p.x+'|'+p.y;if(seen.has(key))return false;seen.add(key);return true}).map(p=>paintPoint(p.filter===1004 && this.data.arterialFields
-   ? {...p,name:arterialPointName(p,f)} : p,this.filters())),visible=distinctReviewPoints(visiblePoints(pts,f,v,w,h),this.selected);
+   ? {...p,name:arterialPointName(p,f)} : p,this.filters())),allVisible=distinctReviewPoints(visiblePoints(pts,f,v,w,h),this.selected),
+   visible=this.data.temporalUI?.shown(this,allVisible)??allVisible;
   visible.push(...drawRegions(this.overlay,(a?.regions||[]).filter(r=>(r.lineMarker?this.markers:(this.names||this.data.masksInPoints)&&this.masks)&&this.active().has(r.filter)&&!this.hiddenStructures.has(r.structure)),f,v,w,h,this.selected));
   if(this.lastFrame!==f.annotation){this.lastFrame=f.annotation;this.labelPage=0;this.fieldSelection=null}
   const pending=this.pendingPosition;
@@ -908,6 +910,7 @@ export class AnnotationLayer{
    for(const link of this.data.structureLinks?.[selected.structure]||[]){
     const a=document.createElement('a');a.href=link.url;a.textContent=link.title;a.style.display='block';this.popupText.append(a);
    }
+   this.data.temporalUI?.related(this,selected,visible);
    this.popup.style.borderColor=selected.color}
   this.info.textContent=this.names?`В области: ${visible.filter(p=>!p.region).length} точек${visible.some(p=>p.region)?" · "+visible.filter(p=>p.region).length+" лент":""} · ${layout.total} структур`:'';
  }

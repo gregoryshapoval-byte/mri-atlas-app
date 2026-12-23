@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10171f">
+  <title>МРТ височной кости · 3D FIESTA · MRI Atlas</title>
+  <link rel="stylesheet" href="brain.css">
+  <link rel="stylesheet" href="ui-theme.css">
+  <link rel="stylesheet" href="search252.css">
+</head>
+<body data-module="temporal-bone-fiesta" data-modality="MRI" data-default-series="ax" data-default-index="14" data-frame-links data-annotation-description="анатомические ориентиры">
+<header><a href="region.html?area=temporal-bone">‹ Височная кость</a><span>MRI Atlas</span></header>
+<main>
+  <div class="intro">
+    <h1>МРТ височной кости · 3D FIESTA</h1>
+    <p id="summary">Открываем серии…</p>
+  </div>
+  <nav aria-label="Набор изображений">
+    <button type="button" id="multi">МР-серии</button>
+    <button type="button" id="vascular" hidden>3D</button>
+    <button type="button" id="contrast" hidden>Контраст</button>
+  </nav>
+  <div class="toolbar">
+    <label><input id="compare" type="checkbox"> Два окна</label>
+    <label id="linkLabel" hidden><input id="link" type="checkbox"> Связать кадры одной серии</label>
+    <button id="reset" type="button">Сброс вида</button>
+  </div>
+  <div id="viewers"></div>
+  <p class="hint">Листайте срезы движением вверх или вниз. Для увеличения и перемещения используйте два пальца. В меню «Анатомия» можно найти подписанную структуру и перейти к кадру с меткой.</p>
+  <details id="fiesta-source">
+    <summary>Серия, ориентиры и источник</summary>
+    <p>GE 3D FIESTA Hi Res, 1,5 Т. Показано левое ухо, противоположное правосторонней вестибулярной шванноме в этом исследовании. Сторону опухоли проверили по маске из открытого набора.</p>
+    <p>28 последовательных аксиальных кадров и 27 кососагиттальных реконструкций из того же объёма. Исходное разрешение в плоскости 0,39 × 0,39 мм, толщина среза 0,8 мм, шаг сохранённых срезов 0,4 мм. Реконструкции рассчитаны интерполяцией.</p>
+    <ul>
+      <li><a href="temporal-bone-fiesta.html?series=ax&amp;frame=47">Аксиальная · улитка и преддверие</a></li>
+      <li><a href="temporal-bone-fiesta.html?series=ax&amp;frame=52">Аксиальная · ВСП и латеральный полукружный канал</a></li>
+      <li><a href="temporal-bone-fiesta.html?series=obl&amp;frame=17">Кососагиттальная · поперёк ВСП</a></li>
+    </ul>
+    <p>На кососагиттальных кадрах 16–18 пунктиром показаны четыре квадранта ВСП. Слева на изображении передние отделы, справа задние. Метки указывают ожидаемое положение нервов. Отдельные верхние пучки не всегда разделяются. Для сравнения есть <a href="facial-nerve-temporal.html#iac-mri-anatomy">опубликованный кадр с четырьмя нервами</a>, <a href="temporal-bone-t1.html">T1 из атласа мозга</a> и <a href="temporal-bone-ct.html?series=cor&amp;frame=78">КТ на уровне ВСП</a>.</p>
+    <p>Метки улитки, преддверия и латерального канала проверены по <a href="temporal-bone-ciss.html">CISS-шаблон IE‑Map</a> и по соседним срезам FIESTA.</p>
+    <p>Kujawa, A., Dorent, R., Wijethilake, N., Connor, S., Thomson, S., Ivory, M., Bradford, R., Kitchen, N., Bisdas, S., Ourselin, S., Vercauteren, T., Shapey, J. (2023). Segmentation of Vestibular Schwannoma from Magnetic Resonance Imaging: An Annotated Multi-Center Routine Clinical Dataset (Version 2) [dataset]. The Cancer Imaging Archive. <a href="https://doi.org/10.7937/hrzh-2n82">DOI 10.7937/hrzh-2n82</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Случай VS-MC-RC-099. Кадрирование, выбор окна, реконструкции и метки добавлены MRIAtlas.</p>
+  </details>
+  <p id="error" role="alert" hidden></p>
+</main>
+<script type="module" src="source-mri-viewer.js"></script>
+<script type="module" src="personal252.js"></script>
+</body>
+</html>

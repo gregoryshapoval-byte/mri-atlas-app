@@ -8,6 +8,8 @@ const ear = {
   cochlea: ['Улитка', '<path d="M183 89c25 -26 57 -3 44 16 -9 13 -30 7 -28 -4 1 -6 11 -7 15 -3"/>', 222, 78],
   vestibule: ['Преддверие', '<ellipse cx="161" cy="106" rx="15" ry="13"/>', 163, 119],
   canal: ['Полукружные каналы', '<path d="M151 100c-24 -4 -23 -32 -8 -39 13 -6 27 14 20 33m-16 -2c-16 -14 6 -41 18 -39 18 3 18 27 3 44m-21 -6c-19 8 -27 -12 -12 -18 15 -6 29 0 27 23"/>', 149, 57],
+  superior: ['Верхний (передний) полукружный канал', '<path d="M135 87C128 54 154 33 170 58Q184 75 168 96"/>', 155, 48],
+  cochlearAqueduct: ['Водопровод улитки · от базального завитка к задней черепной ямке', '<path d="M189 105Q197 126 222 136L265 152M252 144L265 152L250 152"/>', 236, 142],
   aqueduct: ['Водопровод преддверия', '<path d="M156 116q-3 18 -22 29l-7 9"/>', 126, 145],
   sac: ['Задняя поверхность пирамиды / эндолимфатический мешок', '<path d="M120 149q-9 20 12 22 17 -9 14 -29 -17 2 -26 7z"/>', 127, 168],
   apex: ['Верхушка пирамиды', '<path d="M236 100l37 -14 31 15 -32 31 -33 -10z"/>', 278, 108],
@@ -15,7 +17,14 @@ const ear = {
   geniculate: ['Коленчатый узел', '<path d="M207 62l-16 -8 -19 10"/><circle cx="191" cy="54" r="7"/>', 200, 49],
   iac: ['Внутренний слуховой проход', '<path d="M191 57q23 -12 58 -7l17 15 -20 10q-31 -6 -60 3z"/>', 244, 56],
   abscess: ['Прилежащий абсцесс или внутричерепное распространение', '<path d="M108 36q14 -17 29 -5 17 12 3 22 -22 15 -32 -17z"/>', 131, 29],
-  erosion: ['Участок костной эрозии либо внутрикостных спикул', '<path stroke-dasharray="4 5" d="M82 60q21 -11 37 -3"/>', 93, 56],
+};
+// The marks indicate a region in the diagram, not a measured extent of bone loss.
+const boneFindings = {
+  mastoid: ['Эрозия перегородок и кортикального слоя', '<path stroke-dasharray="4 3" d="M47 140l2 18 18 -13 9 10"/>', 44, 153],
+  apex: ['Эрозия верхушки пирамиды', '<path stroke-dasharray="4 3" d="M258 125l15 6 31 -30"/>', 292, 120],
+  geniculate: ['Перестройка кости в коленчатой ямке', '<circle stroke-dasharray="4 3" cx="191" cy="54" r="13"/>', 173, 55],
+  vii: ['Эрозия стенок лицевого канала', '<path stroke-dasharray="4 3" d="M161 72l-28 13 -9 5"/>', 147, 80],
+  sac: ['Ретролабиринтная костная деструкция', '<path stroke-dasharray="4 3" d="M116 154q9 -17 29 -15l4 14"/>', 148, 143],
 };
 const cpa = {
   stem: ['Ствол мозга', '<path d="M38 44c40 -27 72 -18 86 25s-7 89 -43 97c-12 3 -29 -1 -43 -8z"/>', 64, 87],
@@ -58,7 +67,8 @@ function layout(code) {
   }
   const [regions, state] = code.split('-');
   const keys = regions === 'labyrinth' ? ['cochlea','vestibule','canal'] : regions.split('+');
-  return {shapes:ear, context:earContext, title:'Топография височной кости', keys, state};
+  const shapes = keys.includes('erosion') ? {...ear, erosion:boneFindings[keys[0]]} : ear;
+  return {shapes, context:earContext, title:'Топография височной кости', keys, state};
 }
 
 function draw(target) {

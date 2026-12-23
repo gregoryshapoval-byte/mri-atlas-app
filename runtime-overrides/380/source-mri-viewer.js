@@ -218,6 +218,7 @@ try{
   readViewerJSON('-data.json').then(async manifest=>{await applySeriesFit(manifest,moduleName);if(femalePelvis)for(const s of manifest.series)delete s.fitBounds;return manifest}),
   readViewerJSON('-labels.json')
  ]);
+ if(moduleName==='temporal-bone-ct')annotationData.temporalUI=await import('./temporal-ct-ui.js');
  if(pelvicAtlas||nodalOverview){
   const {preparePelvicNodes}=await import('./pelvic-nodes.js');
   nodalLayer=preparePelvicNodes(moduleName,()=>panels,data.series,(seriesId,sourceFrame)=>{

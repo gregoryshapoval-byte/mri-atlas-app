@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10171f">
+  <title>КТ височной кости · нормальная анатомия · MRI Atlas</title>
+  <link rel="stylesheet" href="brain.css">
+  <link rel="stylesheet" href="ui-theme.css">
+  <link rel="stylesheet" href="search252.css">
+<style>
+.tbPresets{display:flex;flex-shrink:0;gap:3px;padding:2px 4px;background:#10202a}
+.tbPresets button{min-width:0;flex:1 1 auto;padding:4px 3px;min-height:32px;font:600 11px/1.1 system-ui;white-space:nowrap}
+.tbPresets button[aria-pressed=true]{background:#65dccc;color:#09262c}
+body[data-module="temporal-bone-ct"] .tbPresets+.labelPager[hidden]{display:none!important}
+.tbRelated{margin-top:5px;font-size:12px;color:#b8d5dc}
+.pointPopup .tbRelated button{display:block;float:none;text-align:left;color:#80e7d8;white-space:normal;padding:5px 0}
+@media(max-height:500px){.tbPresets button{min-height:26px}}
+</style>
+</head>
+<body data-module="temporal-bone-ct" data-modality="CT" data-default-series="ax" data-default-index="21" data-view-revision="rocher-v2" data-annotation-description="анатомические ориентиры и проекции нервов">
+<header><a href="region.html?area=temporal-bone">‹ Височная кость</a><span>MRI Atlas</span></header>
+<main>
+  <div class="intro">
+    <h1>КТ височной кости · нормальная анатомия</h1>
+    <p id="summary">Открываем серии…</p>
+  </div>
+  <nav aria-label="Набор изображений">
+    <button type="button" id="multi">Аксиальная и корональная серии</button>
+    <button type="button" id="vascular" hidden>3D</button>
+    <button type="button" id="contrast" hidden>Контраст</button>
+  </nav>
+  <div class="toolbar">
+    <label><input id="compare" type="checkbox"> Два окна</label>
+    <label id="linkLabel" hidden><input id="link" type="checkbox"> Связать кадры одной серии</label>
+    <button id="reset" type="button">Сброс вида</button>
+  </div>
+  <div id="viewers"></div>
+  <p class="hint">Листайте срезы движением вверх или вниз. Для увеличения и перемещения используйте два пальца. В меню «Анатомия» можно найти подписанную структуру и перейти к кадру с меткой.</p>
+  <details id="ct-source">
+    <summary>Серии, ориентиры и источник</summary>
+    <p>57 аксиальных и 48 корональных КТ-срезов из архива IMAIOS e-Anatomy. В «Обзоре» показано до семи ориентиров. Кнопки «VII», «Лабиринт» и «Среднее ухо» выбирают группу, при необходимости переходя к ближайшему срезу. «Все» открывает полную разметку. Нажмите на точку, чтобы увидеть соседние структуры.</p>
+    <p>F1 идёт от дна ВСП до коленчатой ямки, F2 — от первого до второго колена, F3 — до шилососцевидного отверстия. КТ показывает костный канал. Пунктиром обозначены предполагаемый ход нервов и другие ориентиры с ограниченной видимостью. Внутриканальный отрезок VII виден в отдельном разборе <a href="facial-nerve-temporal.html#iac-mri-anatomy">четырёх нервов на МРТ ВСП</a>.</p>
+    <p><a href="https://doi.org/10.37019/e-anatomy/167">Antoine Micheau, Denis Hoa · IMAIOS e-Anatomy</a></p>
+  <p>Сопоставить <a href="temporal-bone-t1.html">обзорную T1</a>, <a href="temporal-bone-fiesta.html">прицельную 3D FIESTA</a> и <a href="temporal-bone-ciss.html">CISS-шаблон IE‑Map</a>.</p></details>
+  <div class="quickLinks">
+    <a href="facial-nerve-temporal.html">Лицевой нерв · клиника</a>
+    <a href="endolymphatic-sac-tumor.html">Очаг позади лабиринта</a>
+    <a href="temporal-bone.html">Внутреннее ухо и верхушка пирамиды</a>
+    <a href="middle-ear-cholesteatoma.html">Среднее ухо после операции по поводу холестеатомы</a>
+  </div>
+  <p id="error" role="alert" hidden></p>
+</main>
+<script type="module" src="source-mri-viewer.js"></script>
+<script type="module" src="personal252.js"></script>
+</body>
+</html>

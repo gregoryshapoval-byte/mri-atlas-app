@@ -1,6 +1,6 @@
 {
-  "version": "4.27",
-  "versionCode": 327,
+  "version": "4.28",
+  "versionCode": 328,
   "package": "ru.grigory.shoulderatlas.restored",
   "base": {
     "version": "3.80",
@@ -1420,7 +1420,24 @@
     "osteonecrosis.html",
     "patellofemoral.html",
     "stress269.js",
-    "stress269-data.js"
+    "stress269-data.js",
+    "endolymphatic-sac-tumor.html",
+    "temporal-bone-ciss/ax-080-mask.png",
+    "temporal-bone-ciss/ax-082-mask.png",
+    "temporal-bone-ciss/ax-089-mask.png",
+    "temporal-bone-ciss/cor-088-mask.png",
+    "temporal-bone-ciss/cor-097-mask.png",
+    "temporal-bone-ciss/cor-098-mask.png",
+    "temporal-bone-ciss/cor-119-mask.png",
+    "temporal-bone-ciss/cor-121-mask.png",
+    "temporal-bone-ciss/sag-073-mask.png",
+    "temporal-bone-ciss-labels.json",
+    "temporal-bone-ciss.html",
+    "temporal-bone-ct-labels.json",
+    "temporal-bone-ct.html",
+    "temporal-bone-fiesta-labels.json",
+    "temporal-bone-fiesta.html",
+    "temporal-bone-t1-labels.json"
   ],
   "generated": [
     "app-version-data.js",
@@ -3854,7 +3871,10 @@
     "atlas422/sc013.jpg",
     "case-ui427.js",
     "lessons426.js",
-    "routes426.js"
+    "routes426.js",
+    "temporal-bone-ciss/ax-043-mask.png",
+    "temporal-bone-ciss/sag-046-mask.png",
+    "temporal-ct-ui.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {
