@@ -22,7 +22,7 @@ const pointHint=a=>[a[6]==='track'?'По соседним срезам':'',({reg
 const matches=a=>!!a[5]===review&&(category===-2?a[6]==='track':category===-1||a[3]===category)&&(!focusName||a[2]===focusName);
 const globalFrame=()=>series===0?f:121+f;
 function faceRows(){
- return faceLayer.frames.map((group,k)=>[k<121?0:1,k<121?k:k-121,group.filter(matches).map(a=>[(a[0]+.5)/5.6,(a[1]+.5)/5.12,a[2],ctColor(a[2],a[3]),pointHint(a)])]);
+ return faceLayer.frames.map((group,k)=>[k<121?0:1,k<121?k:k-121,group.filter(matches).map(a=>[(a[0]+.5)/5.6,(a[1]+.5)/5.12,a[2],ctColor(a[2],a[3]),pointHint(a),!!(a[5]||a[7]||a[6]==='track')])]);
 }
 function fillCategories(){
  const used=new Set(allFace().filter(([,a])=>!!a[5]===review).map(([,a])=>a[3]));
@@ -315,15 +315,16 @@ function renderPoints(){
  $('dots').replaceChildren();$('dots').hidden=!dots;
  $('points').setAttribute('aria-pressed',dots);
  $('checkPoint').hidden=!dense||!group.length||!dots;
+ $('caption').style.color=dots&&group[selected]?(group[selected][3]||ctColor(group[selected][2])):'';
  $('caption').disabled=!group.length||!dots;
- $('caption').textContent=!dots?'Метки скрыты':!group.length?'К срезу с метками →':group[selected][2]+(group.length>1?' · '+(selected+1)+'/'+group.length:'');
+ $('caption').textContent=!dots?'Метки скрыты':!group.length?'К срезу с метками →':(group[selected][5]?'≈ ':'')+group[selected][2]+(group.length>1?' · '+(selected+1)+'/'+group.length:'');
  if(dense&&!group.length)$('caption').textContent='Нет на срезе · далее ◆';
  if(dense&&dots&&group[selected]?.[4]){
   const hint=document.createElement('small');hint.textContent=group[selected][4];$('caption').append(hint);
  }
- group.forEach(([u,v,label,tint],i)=>{
+ group.forEach(([u,v,label,tint,,approximate],i)=>{
   const b=document.createElement('button');b.style.left=u+'%';b.style.top=v+'%';
-  b.style.setProperty('--tint',tint||ctColor(label));b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',selected===i);
+  b.style.setProperty('--tint',tint||ctColor(label));b.classList.toggle('approximate',!!approximate);b.setAttribute('aria-label',(approximate?'≈ ':'')+label);b.setAttribute('aria-pressed',selected===i);
   b.onclick=()=>{selected=i;renderPoints()};$('dots').append(b);
  });
 }

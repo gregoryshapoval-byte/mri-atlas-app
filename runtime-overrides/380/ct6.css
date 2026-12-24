@@ -102,3 +102,9 @@ dialog::backdrop{background:#000a}#drawer[open]{display:flex;flex-direction:colu
 #ref1 .refStage:after{border:2px dashed #69ffee;width:28px;height:28px}
 #refNote{padding:8px 0;line-height:1.35}
 @media(max-width:599px){.refStage{max-width:31dvh}#refCheck .tools button{min-height:32px}}
+
+#viewer #dots button,#viewer.dense #dots button{width:22px;height:22px;min-width:22px;min-height:22px}
+#viewer #dots button:before,#viewer.dense #dots button:before,#viewer.dense #dots button[aria-pressed=true]:before{inset:7px;background:var(--tint);border:1px solid #08121c;box-shadow:none}
+#viewer #dots button.approximate:before,#viewer.dense #dots button.approximate:before,#viewer.dense #dots button.approximate[aria-pressed=true]:before{inset:5px;border:2px dashed var(--tint);background:transparent}
+#viewer #dots button[aria-pressed=true]:after{content:'';position:absolute;inset:3px;border-radius:50%;border:1.5px solid white;box-shadow:0 0 0 1px #071014}
+#viewer #caption,#viewer.dense #caption{font-size:14px;line-height:1.3}

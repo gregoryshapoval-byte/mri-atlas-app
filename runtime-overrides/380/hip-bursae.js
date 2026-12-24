@@ -1,11 +1,10 @@
+import {categories as atlasColors} from './atlas-point-colors.js';
 import {bursaPaths} from './hip-bursa-paths.js';
 import {createBursaMenu} from './hip-bursa-menu.js';
 // Reuse the original atlas coordinates for potential spaces around the hip.
 const bursaFilter = 1167;
 const trochantericFilter = 14703;
-// Preserve the original three trochanteric colours across sequences and planes.
-const palette=['#D2A6FF','#72A9FF','#FF8FB6','#79D6EB','#B0A3FF','#FFC47C',
- '#8CE1AC','#FFD87C','#76DBCA','#65E0D3','#FFB17C','#EDA6EF'];
+
 
 const bursae = {
   2414: {
@@ -58,7 +57,7 @@ function asBursa(point) {
   const bursa = bursae[point.structure];
   if (!bursa || ![bursaFilter,trochantericFilter].includes(point.filter)) return point;
   return {...point, filter:bursaFilter, name:bursa.name, shortName:'≈ '+bursa.name,
-    category:'organs', approximate:true, localization:'expected-topography'};
+    category:'bursae', approximate:true, localization:'expected-topography'};
 }
 
 export function addHipBursae(data) {
@@ -85,7 +84,7 @@ export function addHipBursae(data) {
   data.searchAliases ??= {};
   for (const [id, bursa] of Object.entries(bursae)) {
     if (bursa.aliases) data.searchAliases[id] = bursa.aliases;
-    bursa.color=palette[id-2414];
+    bursa.color=atlasColors.bursae.color;
     const note=bursa.note||data.structureNotes[id]?.split(' Пунктир')[0]||'';
     data.structureNotes[id]=(note+' ≈ Ориентир, не контур жидкости.').trim();
   }
@@ -142,7 +141,7 @@ export function addHipBursae(data) {
       for(const p of base){
         if(!nerves.has(p.structure))continue;
         const radius=p.structure===7449?13:9;
-        slice.regions.push({...p,name:'Проекция · '+p.name,color:'#FFCD72',preserveColor:true,approximate:true,
+        slice.regions.push({...p,name:'Проекция · '+p.name,color:atlasColors.nerves.color,preserveColor:true,approximate:true,
           closed:true,width:1,lineMarker:true,labelAnchor:false,vertices:Array.from({length:16},(_,i)=>{
            const t=i*Math.PI/8;return [p.x+radius*Math.cos(t),p.y+radius*Math.sin(t)]
           })});

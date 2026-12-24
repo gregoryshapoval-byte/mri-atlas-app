@@ -1,3 +1,4 @@
+import {paintPoint} from './atlas-point-colors.js';
 import {SliceGestures} from './brain-gestures.js';
 import {meniscalLandmarks} from './knee-meniscal-anatomy.js';
 
@@ -70,12 +71,15 @@ export function renderSliceLegend(layer, key, points, labels, crop, dotClass, ap
     const li = document.createElement('li');
     const visible = !!point;
     li.classList.toggle('knee-slice-inactive', !visible);
+    const {color}=paintPoint({...point,name},[]);
+    if(visible)li.style.color=color;
     const tentative = point?.approximate || meniscalLandmarks.some(item => item.id === Number(id) && item.expected);
     li.textContent = (tentative ? '≈ ' : '') + name;
     key.append(li);
     if (!visible) continue;
     const dot = document.createElement('span');
-    dot.className = dotClass + (point.approximate ? ' ' + approximateClass : '');
+    dot.style.cssText='color:'+color+';background:#07141c;border:2px '+(tentative?'dashed':'solid')+' '+color+';border-radius:50%';
+    dot.className = dotClass + (tentative ? ' ' + approximateClass : '');
     dot.textContent = String(index + 1);
     dot.title = li.textContent;
     dot.style.left = ((point.x - left) / width * 100) + '%';

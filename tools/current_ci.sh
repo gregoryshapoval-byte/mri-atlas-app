@@ -98,6 +98,7 @@ case "$mode" in
       start_task clinical clinical
       start_task links links
     else
+      start_task anatomy_colors node tests/atlas-point-colors.mjs
       start_task search node tests/current345.mjs
       start_task integrity python3 tests/runtime-integrity345.py
       start_task verify python3 tools/verify_current.py
@@ -105,6 +106,7 @@ case "$mode" in
     finish_tasks
     exit 0 ;;
 esac
+start_task anatomy_colors node tests/atlas-point-colors.mjs
 start_task search node tests/current345.mjs
 start_task integrity python3 tests/runtime-integrity345.py
 start_task verify python3 tools/verify_current.py

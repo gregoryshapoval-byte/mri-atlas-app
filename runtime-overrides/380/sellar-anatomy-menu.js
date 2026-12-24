@@ -1,10 +1,10 @@
-import {categories as atlasColors} from './anatomy-colors.js';
+import {categories as atlasColors} from './atlas-point-colors.js';
 // 3D T1 sellar landmarks in the native 481x636 acquisitions.
 // Local teaching fields, not a volumetric segmentation or dedicated pituitary MRI.
 import {projectPoint} from './brain-screen-labels.js';
 import {skullLateral} from './skull-base-spaces.js';
 export const sellarGroups=[
- [6000,'Гипофиз и ножка',atlasColors.organs.color,[6010,6011,6012,6013]],
+ [6000,'Гипофиз и ножка',atlasColors.glands.color,[6010,6011,6012,6013]],
  [6001,'Турецкое седло и границы',atlasColors.bones.color,[4115,5721,4310,5722,5507,4303]],
  [6002,'Супраселлярная область и зрительный путь',atlasColors.organs.color,[4302,6030,4917,4902,4918]],
  [6003,'Кавернозные синусы и сосудисто-нервные ориентиры',atlasColors.veins.color,[4114,6041,6042,6043,4903,4904,4914,4915,4906,4111]]
@@ -13,9 +13,9 @@ export const sellarRoots=sellarGroups.map(g=>g[0]);
 export const sellarGroupFor=id=>sellarGroups.find(g=>g[0]===id);
 const groupOf=id=>sellarGroups.find(g=>g[3].includes(id));
 export const sellarDefinitions=[
- [6010,'Гипофиз',atlasColors.organs.color,3829,'pituitary|hypophysis|гипофиз','Локальный учебный контур внутри видимой железы. Не измерение размеров и не полная сегментация.'],
- [6011,'Аденогипофиз (передняя доля)',atlasColors.organs.color,0,'adenohypophysis|anterior pituitary|передняя доля гипофиза','Локальные ориентиры в передней части железы. Переход к задней доле вариабелен; точная граница на обзорной T1 не подтверждена.'],
- [6012,'Нейрогипофиз (задняя доля)',atlasColors.organs.color,3834,'neurohypophysis|posterior pituitary|задняя доля гипофиза|bright spot','На срединных сагиттальных кадрах выделено небольшое поле яркого сигнала; в других плоскостях — точки. Яркий сигнал не равен всему нейрогипофизу.'],
+ [6010,'Гипофиз',atlasColors.glands.color,3829,'pituitary|hypophysis|гипофиз','Локальный учебный контур внутри видимой железы. Не измерение размеров и не полная сегментация.'],
+ [6011,'Аденогипофиз (передняя доля)',atlasColors.glands.color,0,'adenohypophysis|anterior pituitary|передняя доля гипофиза','Локальные ориентиры в передней части железы. Переход к задней доле вариабелен; точная граница на обзорной T1 не подтверждена.'],
+ [6012,'Нейрогипофиз (задняя доля)',atlasColors.glands.color,3834,'neurohypophysis|posterior pituitary|задняя доля гипофиза|bright spot','На срединных сагиттальных кадрах выделено небольшое поле яркого сигнала; в других плоскостях — точки. Яркий сигнал не равен всему нейрогипофизу.'],
  [6013,'Воронка (ножка гипофиза)',atlasColors.organs.color,3835,'infundibulum|pituitary stalk|ножка гипофиза|воронка','Положение воронки по исходным меткам и видимому ходу; тонкие границы на общей T1 не сегментированы.'],
  [6030,'Хиазмальная (супраселлярная) цистерна',atlasColors.csf.color,5644,'suprasellar cistern|chiasmatic cistern|цистерна перекреста|цистерна хиазмы','Переиспользуется исходная локальная маска цистерны перекреста. Не весь объём ликвора супраселлярной области.'],
  [6041,'ВСА C4 · кавернозный отдел',atlasColors.arteries.color,4291,'cavernous ICA|кавернозная внутренняя сонная артерия|C4','Исходные сосудистые точки и отдельно проверенные контралатеральные ориентиры. Не ангиографическая сегментация просвета.'],

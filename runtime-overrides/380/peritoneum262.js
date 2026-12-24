@@ -1,3 +1,4 @@
+import {categories} from './atlas-point-colors.js';
 import {masks,abdomenAnchor} from './space-masks22.js';
 import {spaces,levels as original,sources} from './peritoneum262-data.js';
 import {scheme} from './peritoneum262-schemes.js';
@@ -54,8 +55,13 @@ $('#filter').oninput=e=>{let count=0;const q=normal(e.target.value.trim());for(c
 const renderSources=()=>$('#sourceList').innerHTML=Object.entries(sources).map(([k,[name,url]])=>`<li id="source-${k}"><a href="${url}" target="_blank" rel="noopener">${safe(name)}</a></li>`).join('');
 
 
-const palette=['#54e6ff','#ffbf53','#a9fb79','#ff89b9','#dcaaff','#62ffd0','#ff9970','#fff37e']
-const color=id=>palette[spaces.findIndex(s=>s.id===id)%palette.length]
+function color(id){
+ const item=byId.get(id);
+ if(id==='levator')return categories.muscles.color;
+ if(item?.kind==='fascia'||/фасция|перегородка/i.test(item?.name||''))return categories.fascia.color;
+ if(item?.kind==='peritoneum')return categories.organs.color;
+ return categories.spaces.color;
+}
 const volume=new Image()
 volume.src='abd-mr1.webp'
 const loaded=volume.decode().then(()=>true,()=>false)
@@ -144,7 +150,7 @@ function mountMR(article,n,sex){
   anchor.removeAttribute('d')
   poly.style.display='none'
   canvas.width=w;canvas.height=h
-  title.style.color=tint;title.textContent=(tissue?'':'Зона поиска · ')+byId.get(id).name
+  title.style.color=tint;title.textContent=(tissue?'':'≈ Зона поиска · ')+byId.get(id).name
   for(const [i,b] of planes.entries()){
    b.textContent=['Акс','Саг','Кор'][i]+(abd&&i?' · MPR':'')
    b.setAttribute('aria-pressed',i===a)

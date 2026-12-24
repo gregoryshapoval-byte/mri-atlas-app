@@ -1,11 +1,11 @@
-import {categories as atlasColors} from './anatomy-colors.js';
+import {categories as atlasColors} from './atlas-point-colors.js';
 // MRI-based orbit teaching atlas. Coordinates refer to the original 481x636
 // brain3dmri images, not the independent CT/face-neck acquisitions.
 import {projectPoint} from './brain-screen-labels.js';
 import {skullLateral} from './skull-base-spaces.js';
 export const orbitalGroups=[
  [5800,'Глазное яблоко',atlasColors.organs.color,[5810,5811,5812,5813,5814,5815]],
- [5801,'Клетчатка и мышечный конус',atlasColors.organs.color,[5820,5821,5822,5823]],
+ [5801,'Клетчатка и мышечный конус',atlasColors.spaces.color,[5820,5821,5822,5823]],
  [5802,'Глазодвигательные мышцы',atlasColors.muscles.color,[5014,5015,5016,5017,5018,5019,5020]],
  [5803,'Нервы и верхушка орбиты',atlasColors.nerves.color,[4902,4917,4903,4904,4906,4914,4305,4314,4315]],
  [5804,'Слёзный аппарат',atlasColors.organs.color,[5830,5831,5832]],
@@ -21,11 +21,11 @@ export const orbitalDefinitions=[
  [5813,'Передняя камера глаза',atlasColors.organs.color,7757,'anterior chamber','Условный ориентир между роговицей и радужкой; размеры камеры на обзорной T1 не измерять.'],
  [5814,'Склера',atlasColors.organs.color,7618,'sclera','Ориентир наружной оболочки; не отдельный слой сетчатки или сосудистой оболочки.'],
  [5815,'Роговица',atlasColors.organs.color,7628,'cornea','Точка на переднем контуре яблока; тонкая роговица на обзорной T1 отдельно не сегментируется.'],
- [5820,'Орбитальная жировая клетчатка',atlasColors.organs.color,7775,'orbital fat|жировое тело глазницы','Локальные участки высокого T1-сигнала; не маска всей орбиты.'],
- [5821,'Интракональная клетчатка',atlasColors.organs.color,0,'intraconal fat|внутрикональная','Участки жира внутри мышечного конуса, не включать зрительный нерв и сосуды.'],
- [5822,'Экстракональная клетчатка',atlasColors.organs.color,0,'extraconal fat|внекональная','Участки между мышечным конусом и стенками орбиты; тонкие границы приблизительны.'],
- [5823,'Мышечный конус',atlasColors.organs.color,0,'muscle cone|конус прямых мышц','Пунктирный топографический контур по четырём прямым мышцам на контрольных COR; не заполненная ткань.'],
- [5830,'Слёзная железа',atlasColors.organs.color,7828,'lacrimal gland|слезная железа','Верхнелатеральная область орбиты. На обзорной T1 только приблизительный ориентир, без сегментации железы.'],
+ [5820,'Орбитальная жировая клетчатка',atlasColors.spaces.color,7775,'orbital fat|жировое тело глазницы','Локальные участки высокого T1-сигнала; не маска всей орбиты.'],
+ [5821,'Интракональная клетчатка',atlasColors.spaces.color,0,'intraconal fat|внутрикональная','Участки жира внутри мышечного конуса, не включать зрительный нерв и сосуды.'],
+ [5822,'Экстракональная клетчатка',atlasColors.spaces.color,0,'extraconal fat|внекональная','Участки между мышечным конусом и стенками орбиты; тонкие границы приблизительны.'],
+ [5823,'Мышечный конус',atlasColors.muscles.color,0,'muscle cone|конус прямых мышц','Пунктирный топографический контур по четырём прямым мышцам на контрольных COR; не заполненная ткань.'],
+ [5830,'Слёзная железа',atlasColors.glands.color,7828,'lacrimal gland|слезная железа','Верхнелатеральная область орбиты. На обзорной T1 только приблизительный ориентир, без сегментации железы.'],
  [5831,'Слёзный мешок',atlasColors.organs.color,7839,'lacrimal sac|слезный мешок','Переднемедиальная орбита, область слёзной ямки. Точка, не граница просвета.'],
  [5832,'Носослёзный проток',atlasColors.organs.color,7841,'nasolacrimal duct|носослезный канал','Ориентир ниже слёзного мешка в костном канале; просвет на общей T1 не подтверждён.'],
  [5840,'Верхняя стенка орбиты',atlasColors.bones.color,9706,'roof of orbit|крыша орбиты','Костная граница между орбитой и передней черепной ямкой; точка.'],
@@ -142,7 +142,7 @@ export function withOrbits(data){
    if([5821,5822].includes(id))f.orbitFatDetails.push(track.side);
    if(rx>0&&ry>0&&x-rx>=0&&x+rx<f.width&&y-ry>=0&&y+ry<f.height)fields.push({filter:id,color,side:track.side,shape:'ellipse',x,y,rx,ry});
   }
-  if(series.id==='cor'&&coneContours[index])for(const [i,polygon] of coneContours[index].entries())fields.push({filter:5823,color:atlasColors.organs.color,side:i?'L':'R',shape:'cone',polygon});
+  if(series.id==='cor'&&coneContours[index])for(const [i,polygon] of coneContours[index].entries())fields.push({filter:5823,color:atlasColors.muscles.color,side:i?'L':'R',shape:'cone',polygon});
   if(fields.length)orbitalFields[f.annotation]=fields;
   if(points.length!==old.points.length)slices[f.annotation]={...old,points};
  }

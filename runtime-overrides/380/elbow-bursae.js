@@ -1,13 +1,14 @@
+import {categories as atlasColors} from './atlas-point-colors.js';
 import {bursaPaths} from './elbow-bursa-paths.js';
 import {createBursaMenu} from './hip-bursa-menu.js';
 
 const filter=1198;
 const bursae={
- 2387:{name:'Подкожная сумка локтевого отростка',short:'Под кожей',color:'#ff91bd',aliases:'локтевая подкожная olecranon'},
- 2388:{name:'Внутрисухожильная сумка трицепса',short:'В толще сухожилия',color:'#ffc465',aliases:'локтевая внутрисухожильная трехглавая'},
- 2389:{name:'Подсухожильная сумка трицепса',short:'Под сухожил.',color:'#70e9df',aliases:'подсухожильная сумка трехглавой мышцы плеча'},
- 2390:{name:'Двуглаволучевая сумка',short:'Двуглаво- лучевая',color:'#86c8ff',aliases:'бицепс бицепиторадиальная bicipitoradial'},
- 2391:{name:'Межкостная локтевая сумка',short:'Межкостная',color:'#d2a4ff',aliases:'межкостная сумка локтя'}
+ 2387:{name:'Подкожная сумка локтевого отростка',short:'Под кожей',color:atlasColors.bursae.color,aliases:'локтевая подкожная olecranon'},
+ 2388:{name:'Внутрисухожильная сумка трицепса',short:'В толще сухожилия',color:atlasColors.bursae.color,aliases:'локтевая внутрисухожильная трехглавая'},
+ 2389:{name:'Подсухожильная сумка трицепса',short:'Под сухожил.',color:atlasColors.bursae.color,aliases:'подсухожильная сумка трехглавой мышцы плеча'},
+ 2390:{name:'Двуглаволучевая сумка',short:'Двуглаво- лучевая',color:atlasColors.bursae.color,aliases:'бицепс бицепиторадиальная bicipitoradial'},
+ 2391:{name:'Межкостная локтевая сумка',short:'Межкостная',color:atlasColors.bursae.color,aliases:'межкостная сумка локтя'}
 };
 const menu=[
  [1198,'hipBursa','Сумки локтя'],[1194,'ligament'],[14621,'medialElbow','Медиальный комплекс'],[14622,'lateralElbow','Латеральный комплекс'],
@@ -73,7 +74,7 @@ export function addElbowBursae(data){
    for(const p of data.slices[f.annotation]?.points||[]){
     const b=bursae[p.structure],vertices=bursaPaths[s.id]?.[f.annotation+'/'+p.structure];
     if(p.filter!==filter||!b||!vertices||vertices[1][0]!==p.x||vertices[1][1]!==p.y)continue;
-    Object.assign(p,{name:b.name,shortName:'≈ '+b.short,color:b.color,preserveColor:true,approximate:true,category:'organs'});
+    Object.assign(p,{name:b.name,shortName:'≈ '+b.short,color:b.color,preserveColor:true,approximate:true,category:'bursae'});
     const slice=frames[f.annotation]??={points:[]};
     slice.regions??=[];
     if(!slice.regions.some(r=>r.structure===p.structure))

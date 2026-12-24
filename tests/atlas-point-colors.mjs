@@ -33,4 +33,26 @@ for(const series of ['ct','t1','ciss','fiesta']){
  }
 }
 for(const [n,k] of [['Левый желудочек','organs'],['Дуга аорты','arteries'],['Акромион','bones'],['Верхняя полая вена','veins']])assert.equal(ctColor(n),categories[k].color);
+const {marker,normalizeRegion,extraCategories}=await asset('atlas-point-colors.js');
+assert.equal(Object.keys(extraCategories).length,8);
+for(const [name,key] of [
+ ['Шейный лимфоузел','lymph'],['Парафарингеальное пространство','spaces'],
+ ['Передняя почечная фасция','fascia'],['Слёзная железа','glands'],
+ ['Лобная пазуха','air'],['Клык','teeth'],['Двуглаволучевая сумка','bursae'],
+ ['Неидентифицированная сосудистая метка','unknown']
+]){
+ const p={name,category:'organs',preserveColor:true,color:'#123456'};
+ assert.equal(paintPoint(p,[]).color,categories[key].color,name);
+ assert.equal(normalizeRegion(p).color,categories[key].color,name);
+}
+for(const [g,name,key] of [[6,'Альвеолярный отросток','bones'],[6,'Резец центральный','teeth'],
+ [2,'Верхняя прямая мышца','muscles'],[18,'Яремный ствол','lymph'],[19,'Заглоточное пространство','spaces'],
+ [20,'Неидентифицированная сосудистая метка','unknown'],[3,'Нижняя носовая раковина','bones']])
+ assert.equal(faceCategory(g,name),key);
+for(const approximate of [true,false]){
+ const list=marker((tag,a)=>a,{sx:4,sy:6,color:'#FFE56B',approximate},true);
+ assert.equal(list.at(-1).fill,approximate?'none':'#FFE56B');
+ assert.equal(list.at(-2).stroke,'#fff');
+ assert.ok(list.every(c=>c.cx===4&&c.cy===6));
+}
 console.log({count,temporal,groups:groups.size});

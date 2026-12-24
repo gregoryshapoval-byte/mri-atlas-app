@@ -22,7 +22,7 @@ import {drawTraining} from './perianal-training.js';
 import {drawPerianalOrientation} from './perianal-orientation.js';
 import {annotationSlice,drawRegions} from './anatomy-regions-layer.js';
 import {shoulderGuide} from './shoulder-anatomy.js';
-import {paintPoint} from './atlas-point-colors.js';
+import {paintPoint,marker,normalizeRegion,extraCategories} from './atlas-point-colors.js';
 import {categories} from './anatomy-colors.js';
 import {setupBlocks,syncBlocks,catalogMenu,catalogSearch,wristGroupTarget,wristStructureButton} from './wrist-catalog.js';
 import {wristLabels} from './wrist-viewer.js';
@@ -172,7 +172,10 @@ export class AnnotationLayer{
   const close=document.createElement('button');close.textContent='✕';close.setAttribute('aria-label','Закрыть описание');close.onclick=()=>{this.selected=null;this.fieldSelection=null;this.drawOverlay()};this.popupText=document.createElement('div');this.popup.append(close,this.popupText);this.v.stage.append(this.popup);
   const legend=document.querySelector('.colorLegend');
   if(legend&&!legend.children.length){
-   const keys=this.data.infoCategories ?? Object.keys(categories);
+   const keys=new Set([...(this.data.infoCategories??Object.keys(categories)),...Object.keys(extraCategories)]);
+   const guide=document.createElement('p');
+   guide.textContent='● Исходная метка · ≈ Ориентировочная локализация · Белый ободок — выбор';
+   legend.append(guide);
    for(const key of keys){
     const category=categories[key];
     const row=document.createElement('p'),dot=document.createElement('span');
@@ -865,7 +868,7 @@ export class AnnotationLayer{
   const pts=(a?.points||[]).filter(p=>{if(p.nerveTrajectory&&this.names)return false;if(p.structure===6340&&active.has(4917)&&p.filter!==4917)return false;if([6811,6813].includes(p.structure)&&active.has(4901)&&p.filter!==4901)return false;if(p.structure===6342&&active.has(4918)&&p.filter!==4918)return false;if((!active.has(p.filter) && !(active.has(1012)&&this.data.whiteMatterIds&&p.filter>=6886&&p.filter<=6899) && !(p.filter===1004 && this.data.arterialFields && active.has(p.structure))) || this.hiddenStructures.has(p.structure))return false;if(compare&&p.filter>=4600&&p.filter<4800&&!this.active().has(p.filter))return false;if(!boneDetailVisible(p,f,active)||!orbitMarkerVisible(p,f,active,a?.points??[],this.hiddenStructures)||!sinonasalPointVisible(p,active,f)||!sellarPointVisible(p,active,f)||!softTissueDetailVisible(p.filter,p.x,p.y,f,active))return false;if(skullSpaceGroupFor(p.filter)&&!skullDetailVisible(p.filter,active,f,p.x,p.y))return false;if(compare&&p.structure!==this.selected&&!fieldPointVisible(p,f,fieldFilters,active))return false;if(p.filter===1011 && (p.atlasLabel?!this.masks:atlasLabels.has(p.structure)))return false;const key=p.structure+'|'+p.x+'|'+p.y;if(seen.has(key))return false;seen.add(key);return true}).map(p=>paintPoint(p.filter===1004 && this.data.arterialFields
    ? {...p,name:arterialPointName(p,f)} : p,this.filters())),allVisible=distinctReviewPoints(visiblePoints(pts,f,v,w,h),this.selected),
    visible=this.data.temporalUI?.shown(this,allVisible)??allVisible;
-  visible.push(...drawRegions(this.overlay,(a?.regions||[]).filter(r=>(r.lineMarker?this.markers:(this.names||this.data.masksInPoints)&&this.masks)&&this.active().has(r.filter)&&!this.hiddenStructures.has(r.structure)),f,v,w,h,this.selected));
+  visible.push(...drawRegions(this.overlay,(a?.regions||[]).filter(r=>(r.lineMarker?this.markers:(this.names||this.data.masksInPoints)&&this.masks)&&this.active().has(r.filter)&&!this.hiddenStructures.has(r.structure)).map(normalizeRegion),f,v,w,h,this.selected));
   if(this.lastFrame!==f.annotation){this.lastFrame=f.annotation;this.labelPage=0;this.fieldSelection=null}
   const pending=this.pendingPosition;
   if(pending&&this.displayedSeries?.id===pending.series&&this.displayedIndex===pending.index){
@@ -882,23 +885,25 @@ export class AnnotationLayer{
   }
   const labelHeight=elbowBursae&&visible.length>2&&visible.some(p=>p.structure===this.selected)
    ?Math.floor(h*.72)-6:h;
-  const layout=screenLayout(wristLabels(this,visible),w,labelHeight,this.labelPage,this.selected,t=>this.textMeasure.measureText(t).width);this.labelPage=layout.page;this.totalPages=layout.pages;
+  const captions=wristLabels(this,visible).map(p=>p.approximate&&!/^≈/.test(p.name)?{...p,name:'≈ '+p.name}:p);
+  const layout=screenLayout(captions,w,labelHeight,this.labelPage,this.selected,t=>this.textMeasure.measureText(t).width);this.labelPage=layout.page;this.totalPages=layout.pages;
   const labelWidth=layout.labelWidth,font=12;
   if(this.names)for(const p of layout.labels.filter(p=>!p.requiresFilter)){const g=svgEl('g',{'data-structure':p.structure,tabindex:0,role:'button','aria-label':p.name});const tx=p.side?w-8:8,edge=p.side?w-labelWidth-8:labelWidth+8;
    g.append(svgEl('polyline',{points:`${p.sx},${p.sy} ${edge},${p.ly}`,fill:'none',stroke:p.color,'stroke-width':p.structure===this.selected?2:1,opacity:.85,'stroke-dasharray':p.approximate?'4 3':'none'}));
    const lines=p.lines,bh=p.bh,top=p.ly-bh/2;
    this.textMeasure??=document.createElement('canvas').getContext('2d');this.textMeasure.font=font+'px sans-serif';const textWidth=Math.max(...lines.map(line=>this.textMeasure.measureText(line).width));
-   g.append(svgEl('rect',{class:'labelBackdrop',x:p.side?tx-textWidth-3:tx-3,y:top+2,width:textWidth+6,height:lines.length*15+4,rx:3,fill:'#06110d','fill-opacity':.32,'pointer-events':'none'}));
+   g.append(svgEl('rect',{class:'labelBackdrop',x:p.side?tx-textWidth-3:tx-3,y:top+2,width:textWidth+6,height:lines.length*15+4,rx:3,fill:'#07141c','fill-opacity':p.structure===this.selected?.94:.76,stroke:p.structure===this.selected?'#fff':'none','pointer-events':'none'}));
    const text=svgEl('text',{x:tx,y:top+15,fill:p.color,'text-anchor':p.side?'end':'start','font-size':font,'font-family':'sans-serif',stroke:'#000','stroke-width':.7,'stroke-linejoin':'round','paint-order':'stroke'});
    lines.forEach((line,i)=>{const t=svgEl('tspan',{x:tx,dy:i?15:0});t.textContent=line;text.append(t)});g.append(text);g.onkeydown=e=>{if(e.key==='Enter'){this.selected=p.structure;this.drawOverlay()}};this.overlay.append(g);
   }
-  const numberPositions=numberPlacements(visible.filter(p=>this.data.numberedStructures?.[p.structure]),w,h);if(this.markers)for(const p of visible.filter(p=>!p.region)){const g=svgEl('g',{'data-structure':p.structure,'aria-label':p.fullName||p.name});const number=this.data.numberedStructures?.[p.structure];if(number){const pos=numberPositions.get(p.structure);g.classList.add('segmentNumber');g.append(svgEl('line',{x1:p.sx,y1:p.sy,x2:pos.x,y2:pos.y,stroke:p.color,'stroke-width':1}),svgEl('circle',{cx:p.sx,cy:p.sy,r:2,fill:p.color}));g.append(svgEl('rect',{x:pos.x-(number.length>3?29:23),y:pos.y-11,width:number.length>3?58:46,height:22,rx:5,fill:'#071014','fill-opacity':.72,stroke:p.color,'stroke-width':1}));const text=svgEl('text',{x:pos.x,y:pos.y+5,'text-anchor':'middle','font-size':14,'font-weight':700,'font-family':'sans-serif',fill:'#F4F7FA'});text.textContent=(p.approximate?'≈':'')+number;g.append(text);this.overlay.append(g);continue}g.append(svgEl('circle',{cx:p.sx,cy:p.sy,r:9,fill:'transparent'}),svgEl('circle',{cx:p.sx,cy:p.sy,r:(p.nerveLandmark||p.headMuscle)&&!this.names?(p.structure===this.selected?5:3.2):(p.approximate?6:(p.structure===this.selected?5:3.5)),fill:p.approximate?'none':p.color,stroke:p.approximate?p.color:'#304039','stroke-width':p.approximate?((p.nerveLandmark||p.headMuscle)&&!this.names?1.2:2):1,'stroke-dasharray':p.approximate?'3 2':'none'}));this.overlay.append(g)}
+  const numberPositions=numberPlacements(visible.filter(p=>this.data.numberedStructures?.[p.structure]),w,h);if(this.markers)for(const p of visible.filter(p=>!p.region)){const g=svgEl('g',{'data-structure':p.structure,'aria-label':p.fullName||p.name});const number=this.data.numberedStructures?.[p.structure];if(number){const pos=numberPositions.get(p.structure);g.classList.add('segmentNumber');g.append(svgEl('line',{x1:p.sx,y1:p.sy,x2:pos.x,y2:pos.y,stroke:p.color,'stroke-width':1}),...marker(svgEl,p,p.structure===this.selected));g.append(svgEl('rect',{x:pos.x-(number.length>3?29:23),y:pos.y-11,width:number.length>3?58:46,height:22,rx:5,fill:'#071014','fill-opacity':.72,stroke:p.color,'stroke-width':1}));const text=svgEl('text',{x:pos.x,y:pos.y+5,'text-anchor':'middle','font-size':14,'font-weight':700,'font-family':'sans-serif',fill:p.color});text.textContent=(p.approximate?'≈':'')+number;g.append(text);this.overlay.append(g);continue}g.append(...marker(svgEl,p,p.structure===this.selected));this.overlay.append(g)}
   this.labelPager.hidden=!this.names||(layout.pages<=1&&!layout.labels.some(p=>p.requiresFilter));this.labelPager.textContent=layout.labels.some(p=>p.requiresFilter)?'Плотная разметка · выберите группы в «Анатомии»':`Подписи ${layout.page+1}/${layout.pages} · ещё ›`;
   const selected=this.fieldSelection || visible.find(p=>p.structure===this.selected);
   this.popup.hidden=!selected;
   if(selected){
    const title=document.createElement('strong');
-   title.textContent=selected.fullName||selected.name;
+   title.textContent=(selected.approximate?'≈ ':'')+(selected.fullName||selected.name).replace(/^≈\s*/,'');
+   title.style.color=selected.color||'';
    this.popupText.replaceChildren(title);
    const detail=selected.segmentNote||this.data.structureNotes?.[selected.structure];
    const origin=selected.approximate?'≈ Учебный ориентир ожидаемого хода или прикрепления.':'Исходная метка атласа.';

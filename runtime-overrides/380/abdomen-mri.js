@@ -1,3 +1,4 @@
+import {categories,paintPoint} from './atlas-point-colors.js';
 import {linkedSpace} from './space-masks22.js'
 const $=id=>document.getElementById(id)
 // Native superior-first indices, CT sourceFrame and T2 landmarks.
@@ -27,15 +28,18 @@ $('level').add(new Option('Выбрать ориентир…',''))
 const clamp=(v,a,b)=>Math.max(a,Math.min(v,b))
 let space=restore?.linked!==false&&query.has('slice')&&!query.has('level')&&/^\d+$/.test(query.get('slice'))
  ?linkedSpace(query.get('space262'),Number(query.get('slice'))):null
-function target(X,Y,color,number){
+function target(X,Y,color,number,approximate=false){
  if(X<0||Y<0||X>=256||Y>=256)return false
  ctx.save()
  ctx.beginPath()
- ctx.arc(X,Y,3.8,0,Math.PI*2)
+ ctx.arc(X,Y,approximate?4.5:3.5,0,Math.PI*2)
+ if(approximate)ctx.setLineDash([4,2])
+ else {ctx.fillStyle=color;ctx.fill()}
  ctx.strokeStyle='#07111d';ctx.lineWidth=1.8;ctx.stroke()
- ctx.strokeStyle=color;ctx.lineWidth=.95;ctx.stroke()
+ ctx.strokeStyle=color;ctx.lineWidth=approximate?1.8:.95
+ if(approximate)ctx.stroke()
  if(number){
-  const y=Y+(Y<20||(color==='#8fe7ee'&&Y<236)?14:-14)
+  const y=Y+(Y<20||(approximate&&Y<236)?14:-14)
   ctx.beginPath();ctx.moveTo(X,Y+Math.sign(y-Y)*4);ctx.lineTo(X,y);ctx.stroke()
   ctx.fillStyle=color;ctx.beginPath();ctx.arc(X,y,5.6,0,Math.PI*2);ctx.fill()
   ctx.fillStyle='#101820';ctx.font='bold 9px sans-serif';ctx.textAlign='center';ctx.fillText(number,X,y+3)
@@ -72,15 +76,17 @@ function draw(){
  if(z>1)ctx.drawImage(canvas,x-r,y-r,2*r,2*r,0,0,256,256)
  const atSpace=s&&show&&space&&i===Number(query.get('slice'))
  if(atSpace){
-  const seen=target((space.x-x)*z+128,(space.y-y)*z+128,'#61f6ff')
+  const seen=target((space.x-x)*z+128,(space.y-y)*z+128,categories.spaces.color,null,true)
   msg=(seen?'Зона поиска · ':'Ориентир за краем кадра · ')+space.caption
  }else if(s&&show&&exact){
   msg=near[4].map(([a,b,label],j)=>{
    const X=(a-x)*z+128,Y=(b-y)*z+128
-   if(target(X,Y,label.startsWith('Зона')?'#8fe7ee':'#ffda78',j+1))return (j+1)+' · '+label
+   const approx=/^(Зона|Область)/.test(label)
+   const color=/надпочечника|железы/.test(label)?categories.glands.color:paintPoint({name:label},[]).color
+   if(target(X,Y,color,j+1,approx))return (approx?'≈ ':'')+(j+1)+' · '+label
   }).filter(Boolean).join('   ')||'Метки за краем кадра. Уменьшите масштаб.'
  }
- if(s&&show&&exact&&near===levels[2]&&!atSpace)msg+=' · Голубые метки — ориентировочные зоны, контуры желез на этой серии не прослеживаются уверенно.'
+ if(s&&show&&exact&&near===levels[2]&&!atSpace)msg+=' · Пунктирные кольца — ориентировочные зоны, контуры желез на этой серии не прослеживаются уверенно.'
  $('txt').textContent=msg||(show?'На этом срезе нет разметки. Выберите ориентир выше.':'Метки скрыты')
  const state={s,i,x,y,z,show,linked:!!space}
  sessionStorage.setItem(key,JSON.stringify(state))
