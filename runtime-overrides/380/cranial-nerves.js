@@ -1,9 +1,10 @@
+import {categories as atlasColors} from './anatomy-colors.js';
 // T1 cranial nerve atlas. The original labels are landmarks, not segmentations.
 // No nerve is extrapolated into unmarked slices or an absent sagittal hemisphere.
 import {projectPoint} from './brain-screen-labels.js';
 import {sellarDetailVisible} from './sellar-anatomy-menu.js';
 
-export const nerveColor = '#FFE34B';
+export const nerveColor = atlasColors.nerves.color;
 export const nerveDefinitions = [
  [7022,4901,'I','Обонятельный нерв','Обонятельная луковица и тракт у основания лобной доли; отдельные обонятельные нити на этой T1 не разрешены.'],
  [7024,4902,'II','Зрительный нерв','Внутричерепный, каналикулярный и видимый внутриорбитальный отделы. Контур траектории не является точной сегментацией оболочек.'],

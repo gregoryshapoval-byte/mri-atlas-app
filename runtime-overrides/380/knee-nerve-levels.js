@@ -1,9 +1,10 @@
+import {categories as atlasColors} from './anatomy-colors.js';
 // Source pixels in the paired 652 series. Only the coloured search fields
 // are approximate. The centres below reproduce the original atlas points.
 export const tracks={
- 7450:['#60E4D1','Общий малоберцовый нерв',0],
- 7461:['#FFAC62','Большеберцовый нерв',2],
- 7424:['#D9A5FF','Подкожный нерв',8]
+ 7450:[atlasColors.nerves.color,'Общий малоберцовый нерв',0],
+ 7461:[atlasColors.nerves.color,'Большеберцовый нерв',2],
+ 7424:[atlasColors.nerves.color,'Подкожный нерв',8]
 };
 const rows={
  26:[[121,364],[193,360],[350,347]],

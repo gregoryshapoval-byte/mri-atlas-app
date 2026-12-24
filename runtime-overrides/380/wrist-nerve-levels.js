@@ -1,3 +1,4 @@
+import {categories as atlasColors} from './anatomy-colors.js';
 // Source pixels. The coloured fields are teaching regions, not segmentations.
 // Yellow rings use the atlas points for the nerve in cross section.
 export const levels={
@@ -12,11 +13,11 @@ export const levels={
      ['surface',9296,425,231,'398,229 416,215 439,213 449,226 434,242 413,245']]
 };
 export const sites={
- median:['#50E0CE','Запястный канал','Срединный нерв под удерживателем сгибателей','carpal-tunnel'],
- trunk:['#FFAB63','Канал Гийона · зона 1','Общий ствол локтевого нерва у гороховидной кости','guyon-zone1'],
- deep:['#C2A0FF','Зона 2 · глубокая ветвь','Глубокая ветвь у крючка крючковидной кости','guyon-zone2'],
- surface:['#FF90B6','Зона 3 · поверхностная ветвь','Поверхностная ветвь рядом с локтевой артерией','guyon-zone3'],
- radial:['#81C7FF','Лучевой край','Область поиска поверхностной ветви лучевого нерва у I канала разгибателей','radial-superficial']
+ median:[atlasColors.nerves.color,'Запястный канал','Срединный нерв под удерживателем сгибателей','carpal-tunnel'],
+ trunk:[atlasColors.nerves.color,'Канал Гийона · зона 1','Общий ствол локтевого нерва у гороховидной кости','guyon-zone1'],
+ deep:[atlasColors.nerves.color,'Зона 2 · глубокая ветвь','Глубокая ветвь у крючка крючковидной кости','guyon-zone2'],
+ surface:[atlasColors.nerves.color,'Зона 3 · поверхностная ветвь','Поверхностная ветвь рядом с локтевой артерией','guyon-zone3'],
+ radial:[atlasColors.nerves.color,'Лучевой край','Область поиска поверхностной ветви лучевого нерва у I канала разгибателей','radial-superficial']
 };
 export function addNerveLevels(data){
  const filter=1266;

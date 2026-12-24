@@ -1,3 +1,4 @@
+import {categories as atlasColors} from './anatomy-colors.js';
 import {softTissueDetailVisible} from './head-soft-tissue-menu.js';
 import {headMuscleQC} from './head-muscle-qc.js';
 import {projectPoint} from './brain-screen-labels.js';
@@ -22,7 +23,7 @@ export const muscleGroups=[
  {id:5004,name:'Краниовертебральная область и верхняя шея'},
  {id:5005,name:'Мышцы языка (видимая часть)'}
 ];
-export const muscleColor='#CF9BFF';
+export const muscleColor=atlasColors.muscles.color;
 const definition=(id,group,name,short,note,tracks)=>({id,group,name,short,note,tracks});
 export const headMuscles=[
  definition(5010,5000,'Височная мышца','Височная','Височная ямка снаружи от костей свода, ниже проходит глубже скуловой дуги к венечному отростку.',[

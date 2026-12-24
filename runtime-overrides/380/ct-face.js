@@ -1,3 +1,4 @@
+import {faceCategory} from './atlas-point-colors.js';
 import {media,labels} from './ct-face-private.js';
 import {modules} from './ct6-modules.js';
 import {indexModule} from './ct6-store.js';
@@ -28,11 +29,11 @@ async function prepare(){
  labels.frames.forEach((rows,i)=>{
   const key='face'+(i+1);
   slices[key]={points:[],masks:[]};review[key]={points:[],masks:[]};
-  for(const [x,y,name,g,color,reason,source,tag] of rows){
+  for(const [x,y,name,g,,reason,source,tag] of rows){
    const identity=g+'|'+name;
    if(!structures.has(identity))structures.set(identity,100000+structures.size);
    const note=reason?'Требует проверки. '+reason:source==='track'?'Восстановлено по соседним срезам.':'Перенесено со снимка экрана.';
-   (reason?review:slices)[key].points.push({x:x+.5,y:y+.5,name,id:++id,filter:filters[g].id,structure:structures.get(identity),color,preserveColor:true,approximate:!!(reason||tag||source==='track'),segmentNote:filters[g].name+' · '+note+(tag?' Ориентировочная локализация.':'')});
+   (reason?review:slices)[key].points.push({x:x+.5,y:y+.5,name,id:++id,filter:filters[g].id,structure:structures.get(identity),category:faceCategory(g,name),approximate:!!(reason||tag||source==='track'),segmentNote:filters[g].name+' · '+note+(tag?' Ориентировочная локализация.':'')});
   }
  });
  for(const w of [0,1])module.series.forEach(([plane,count],s)=>{
