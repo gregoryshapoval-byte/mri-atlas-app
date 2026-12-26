@@ -1,4 +1,5 @@
 import {regionalGuide,addWork} from './regional-guide.js';
+const tileBreaks=new Map([['Стадирование',5],['Надколенник',5],['Кольцевидное',6],['Надпочечник',5]]);
 // MRIAtlas 1.7. Only configuration supplied by the area module provides navigation targets.
 const pinIcon=['#ffd184','M14 3l7 7-3 1-4 5v4L4 10h4l5-4ZM9 15l-6 6'];
 const groupIcon=['#8ce0d4','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'];
@@ -237,7 +238,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
  activePanels.get(host)?.destroy();
  if(!area||!groups.size)return;
  const capacity=Math.min(12,groups.size);
- const sizes=[6,9,12].filter(n=>n<=capacity);
+ const sizes=[...new Set([defaultSize,6,9,12])].filter(n=>Number.isInteger(n)&&n>0&&n<=capacity).sort((a,b)=>a-b);
  if(!sizes.length)sizes.push(capacity);
  const initial=sizes.includes(defaultSize)?defaultSize:sizes[sizes.length-1];
  const storageKey='atlas.'+area+'.findings.v1';
@@ -326,7 +327,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
    }
    body.append(row);
   });
-  body.append(btn('Вернуть стандартные '+initial+' кнопок',()=>{prefs=defaults();forget();save();dlg.close()}));
+  body.append(btn('Вернуть стандартные кнопки ('+initial+')',()=>{prefs=defaults();forget();save();dlg.close()}));
   if(focus!=null)body.querySelectorAll('.qName')[focus]?.scrollIntoView({block:'center'});
  }
 
@@ -532,11 +533,15 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
   fold.textContent=(prefs.closed?'▸ ':'▾ ')+heading;
   fold.setAttribute('aria-expanded',String(!prefs.closed));
   all.hidden=!prefs.closed&&[...groups.keys()].every(k=>prefs.order.slice(0,prefs.size).includes(k));
-  grid.hidden=prefs.closed;grid.replaceChildren();
+  grid.hidden=prefs.closed;grid.classList.toggle('fourTiles',prefs.size===4);grid.replaceChildren();
   prefs.order.slice(0,prefs.size).forEach((key,i)=>{
    const g=info(key),direct=!g.branch&&g.links?.length===1?g.links[0]:null,tile=el(g.url||direct?'a':'button');
    if(direct){tile.href=direct.url;tile.title=direct.title}else if(g.url){tile.href=g.url;tile.title=g.caption}else tile.type='button';
-   tile.append(icon(g.url?pinIcon:g.icon),el('span',g.title));
+   const label=el('span',g.title);
+   // Provide a break point in WebViews without Russian hyphenation dictionaries.
+   const split=tileBreaks.get(g.title);
+   if(split)label.replaceChildren(g.title.slice(0,split),el('wbr'),g.title.slice(split));
+   tile.append(icon(g.url?pinIcon:g.icon),label);
    let timer,x,y,held=false;
    function stop(){clearTimeout(timer)}
    tile.onpointerdown=e=>{

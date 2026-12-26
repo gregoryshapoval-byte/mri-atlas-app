@@ -270,5 +270,16 @@ window.addEventListener('pageshow', event => {
 });
 window.addEventListener('popstate', restoreSearch);
 window.addEventListener('atlas-personal-change', render);
+// The regional search hands the query to this tab once. Keep it out of URLs.
+if(location.hash==='#atlasSearch'){
+  let saved;
+  try{
+    const transfer=sessionStorage.getItem('atlas.expandSearch');
+    sessionStorage.removeItem('atlas.expandSearch');
+    if(transfer)saved=JSON.parse(transfer);
+  }catch{}
+  const query=typeof saved?.query==='string'&&Math.abs(Date.now()-saved.time)<30000?saved.query:'';
+  history.replaceState({...history.state,atlasSearch:{query,view:'all',area:'',category:'all',scroll:0}},'',location.pathname+location.search);
+}
 restoreSearch();
 requestAnimationFrame(()=>setTimeout(prepareTitles,0));

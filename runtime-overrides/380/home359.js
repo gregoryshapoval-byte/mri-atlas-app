@@ -8,6 +8,14 @@ document.addEventListener('click',e=>{if(!extra.contains(e.target)&&!button.cont
 
 import {mountGuide} from './guide-panel419.js';
 mountGuide(document.getElementById('areas'));
+const guide=document.getElementById('openGuide419');
+const picker=document.querySelector('.findingPicker21');
+if(guide&&picker){
+ const row=document.createElement('div');row.className='homeActions';
+ picker.before(row);row.append(picker,guide);
+ picker.querySelector('summary').textContent='По признакам';
+ guide.textContent='Шкалы и схемы';
+}
 const ct=document.createElement('a');
 ct.textContent='КТ';
 ct.setAttribute('aria-label','КТ · нормальная анатомия');

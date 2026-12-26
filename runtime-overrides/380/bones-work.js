@@ -2,7 +2,7 @@ import {readList} from './bone-tools.js';
 import {catalog} from './search252-catalog.js';
 
 const sections={
-  signs:['Не знаю, что это','Подбор по МР-признакам','guideMarrow'],
+  signs:['Сигнал и локализация','Подбор по МР-признакам','guideMarrow'],
   lesion:['Случайный очаг','Границы, матрикс, кортикальный слой','mimicsMarrow','description mimics cartilage cysts'],
   swelling:['Отёк костного мозга','Травма, перегрузка, воспаление','edemaMarrow','edema fractures infection patterns subchondral'],
   plate:['Субхондральные изменения','Хрящ, перелом, остеонекроз','subchondralMarrow','subchondral patterns'],
@@ -170,14 +170,17 @@ export function work(host,brainRow,icon,render){
    const personal=row(btn('★ Избранное',()=>go('stars')),btn('Недавние здесь',()=>go('recent')));
    personal.classList.add('areaShortcuts');
    personal.setAttribute('aria-label','Быстрый доступ в области');
-   root.append(personal);
+   const tasks=el('div','','boneTasks');tasks.id='boneTasks';
+   root.append(tasks);
    root.append(row(link('Позвонок · очаг и перелом','spine-guide.html#marrow'),link('Протокол','bone-protocol.html'),link('Сравнения','bone-guide.html'),link('Галерея','bone-lesions.html?from=bones#b282photos')));
    for(const [key,[title,description,id]] of Object.entries(sections)){
      const a=brainRow('a',{title,description,thumb:icon(id),url:key==='ssr'?'bone-ssr.html':undefined});
      if(key!=='ssr'){a.href='#'+key;a.onclick=e=>{e.preventDefault();go(key)}}
      a.dataset.task=key;
-     root.append(a);
+     if(key==='catalog'||key==='ssr')root.append(a);
+     else tasks.append(a);
    }
+   root.append(personal);
 
    return true;
  }

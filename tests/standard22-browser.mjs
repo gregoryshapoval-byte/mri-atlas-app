@@ -150,36 +150,97 @@ export async function scenarios22(context,base,cases=routeCases(),checkReturns=t
  try{await consoleEntryChecks(browserPage,base)}
  catch(e){failures.push('case entry '+browserPage.url()+' '+e.message.slice(0,600))}
  try{
-  for(const area of ['female-pelvis','breast','knee','foot']){
+  const areas={
+   brain:'brain.html',orbits:'orbits-anatomy.html','temporal-bone':'temporal-bone-fiesta.html',
+   spine:'spine-mri.html','face-neck':'face-neck-mri.html',shoulder:'shoulder-mri.html',
+   elbow:'elbow-mri.html',wrist:'wrist-mri.html',knee:'knee-mri.html',hip:'hip-mri.html',
+   'male-pelvis':'male-pelvis-mri.html','female-pelvis':'female-pelvis-mri.html',
+   abdomen:'abdomen-mri.html',breast:'breast-bpe.html',foot:'foot-mri.html',bones:'bone-marrow.html',
+   'upper-limb':'upper-limb-mri.html','lower-limb':'lower-limb-mri.html'
+  };
+  // The return checks above leave several regional searches active in this tab.
+  await browserPage.goto(base+'index.html');
+  await browserPage.evaluate(ids=>{
+   for(const id of ids){
+    sessionStorage.removeItem('mriatlas-'+id+'-menu-v1');
+    sessionStorage.removeItem('areaQuick:'+id);
+    localStorage.removeItem('atlas.'+id+'.findings.v1');
+   }
+   sessionStorage.removeItem('boneWork');
+  },Object.keys(areas));
+  await browserPage.locator('#areaSearch').fill('');
+  await browserPage.locator('.areaGrid .areaCard').last().waitFor();
+  assert.equal(await browserPage.locator('.areaGrid .areaCard').count(),Object.keys(areas).length);
+  for(const width of [320,360,390,430]){
+   await browserPage.setViewportSize({width,height:704});
+   await browserPage.evaluate(()=>{
+    window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});
+    const bottom=[...document.querySelectorAll('.areaCard')].at(-1).getBoundingClientRect().bottom;
+    const dock=document.querySelector('.homeDock359').getBoundingClientRect().top;
+    if(bottom>dock+1||document.documentElement.scrollWidth>innerWidth+1)throw Error('Home grid clipped');
+   });
+  }
+  for(const [area,target] of Object.entries(areas)){
    await browserPage.goto(base+'region.html?area='+area);
-   for(const width of [320,360,390,430]){
-    await browserPage.setViewportSize({width,height:760});
-    await browserPage.evaluate(pilotContract);
+   await browserPage.locator('.qGrid,.boneTasks').first().waitFor();
+   for(const width of [320,360,390,430,820]){
+    await browserPage.setViewportSize({width,height:width===820?390:760});
+    await browserPage.evaluate(screenContract,target);
    }
   }
+  await browserPage.goto(base+'region.html?area=knee');
+  await browserPage.locator('#moduleSearch').fill('NME');
+  await browserPage.locator('.lookupActions a').click();
+  await browserPage.locator('.searchCard252>a').first().waitFor();
+  assert.equal(await browserPage.locator('#areaSearch').inputValue(),'NME');
+  assert(!browserPage.url().includes('NME'));
+  await browserPage.goBack();
+  await browserPage.locator('.lookupActions a').waitFor();
+  assert.equal(await browserPage.locator('#moduleSearch').inputValue(),'NME');
+  await browserPage.locator('.lookupActions button').click();
+  await browserPage.locator('.qGrid').waitFor();
   for(const url of ['endometriosis.html?tab=location','orads-mri.html?cat252=4#ov-guide']){
    await browserPage.goto(base+url);
    await browserPage.locator(url.startsWith('endo')?'.endoMapCard [data-endo-example]':'#ovGuideContent[data-criterion]').first().waitFor({state:'attached'});
-   await browserPage.evaluate(pilotContract);
+   await browserPage.evaluate(screenContract);
   }
- }catch(e){failures.push('pilot '+browserPage.url()+' '+e.message.slice(0,600))}
+ }catch(e){failures.push('screen '+browserPage.url()+' '+e.message.slice(0,600))}
  finally{await browserPage.close()}
  return failures;
 }
 
 // Executed in the page, against actual controls, in the return-navigation shard.
-async function pilotContract(){
+async function screenContract(target){
  const q=selector=>document.querySelector(selector);
  const all=selector=>[...document.querySelectorAll(selector)];
  const check=(value,message)=>{if(!value)throw Error(location.href+' '+message)};
  const params=new URLSearchParams(location.search);
  if(location.pathname.endsWith('/region.html')){
-  const targets={'female-pelvis':'female-pelvis-mri.html',breast:'breast-bpe.html',knee:'knee-mri.html',foot:'foot-mri.html'};
   const area=params.get('area');
-  check(q('.guidePair419 a')?.pathname.endsWith('/'+targets[area]),'wrong anatomy target');
+  const ct=['brain','orbits','face-neck','shoulder','elbow','knee','abdomen'].includes(area);
+  check(q('.guidePair419 a')?.pathname.endsWith('/'+target),'wrong anatomy target');
+  check(!!q('.guidePair419 a.methodCT')===ct,'CT availability');
   const buttons=all('.guidePair419 > *, .areaGuide419 a');
-  check(buttons.length===(area==='breast'?7:6),'missing or duplicate shortcut');
+  check(buttons.length===6+Number(area==='breast')+Number(ct),'missing or duplicate shortcut');
   check(buttons.every(b=>b.offsetWidth&&b.getBoundingClientRect().bottom<=innerHeight),'first screen');
+  const rows=['#moduleSearch','.guidePair419','.areaGuide419','.findingActions','.qGrid,.boneTasks'];
+  const rects=rows.map(s=>q(s).getBoundingClientRect());
+  const wide=innerWidth>=650&&innerHeight<=480;
+  check(rects.every((r,i)=>{
+   if(!r.height)return false;
+   if(wide&&i===1)return r.left>=rects[0].right-1;
+   return !i||r.top>=rects[i-1].bottom-1;
+  }),'order or overlap');
+  const first=q('.qGrid>*,.boneTasks>*');
+  check(first&&first.getBoundingClientRect().bottom<=innerHeight+1,'first finding offscreen');
+  if(area==='bones')check(all('.boneTasks [data-task]').length===6,'bone tasks');
+  else{
+   check(all('.qGrid>*').length>=4,'findings');
+   check(q('#cards>.areaShortcuts')?.getBoundingClientRect().top>=rects.at(-1).bottom-1,'utilities before grid');
+  }
+  if(area.endsWith('-limb'))check(all('.jointLinks a').length===3,'direct joints');
+  if(area==='abdomen'||area.endsWith('-pelvis'))check(q('.layerLinks [href*="layers=spaces"]'),'spaces');
+  if(area==='female-pelvis')check(q('.layerLinks [href*="layers=esur"]'),'compartments');
   check(document.documentElement.scrollWidth<=document.documentElement.clientWidth+1,'horizontal scroll');
   return;
  }

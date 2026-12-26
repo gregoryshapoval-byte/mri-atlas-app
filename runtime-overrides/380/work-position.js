@@ -40,7 +40,7 @@ function remember(){
 function historyButton(parent){
  const host=create('atlas-recent'),root=host.attachShadow({mode:'open'});
  const btn=create('button'),dlg=create('dialog'),head=create('div'),list=create('div'),exit=create('button','Закрыть');
- const regional=location.pathname.endsWith('/region.html')&&['brain','orbits','shoulder','wrist','foot','knee','breast','female-pelvis','male-pelvis'].includes(new URLSearchParams(location.search).get('area'));
+ const regional=location.pathname.endsWith('/region.html');
  btn.type=exit.type='button';btn.title=regional?'Последние случаи во всех областях':'Последние патологии';btn.setAttribute('aria-label',btn.title);
  btn.innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5v5h5M3 10a9 9 0 1 1 2 8M12 7v5l3 2"/></svg>';
  dlg.setAttribute('aria-label',btn.title);head.append(create('strong',btn.title),exit);dlg.append(head,list);

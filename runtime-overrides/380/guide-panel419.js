@@ -100,6 +100,8 @@ export function mountGuide(before,area=''){
  dialog.innerHTML='<header><div>Схемы и классификации<button type="button" aria-label="Закрыть">✕</button></div><input type="search" aria-label="Поиск схемы" placeholder="Киста почки, FIGO, ПИРАДС 4…"><select aria-label="Анатомическая область"></select></header><section></section>';
  document.body.append(dialog);
  const field=dialog.querySelector('header input'),scope=dialog.querySelector('select'),list=dialog.querySelector('section');
+ // Start with the current limb. A separate scope keeps adjacent joints available.
+ if(area==='upper-limb'||area==='lower-limb')scope.add(new Option('Только '+names.get(area).toLowerCase(),area));
  const jump=document.createElement('select');
  if(plan?.groups.length>1){
   jump.className='findingJump21';jump.setAttribute('aria-label','Перейти к находке');
@@ -115,9 +117,9 @@ export function mountGuide(before,area=''){
    target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
   };
  }
- if(area)scope.add(new Option('В разделе · '+names.get(area),'here'));
+ if(area)scope.add(new Option(area.endsWith('-limb')?'Включая суставы и кости':'В разделе · '+names.get(area),'here'));
  scope.add(new Option('Все области',''));
- for(const [id,name] of names)if(guideRows.some(r=>r[0]===id))scope.add(new Option(name,id));
+ for(const [id,name] of names)if(!(id===area&&area.endsWith('-limb'))&&guideRows.some(r=>r[0]===id))scope.add(new Option(name,id));
  function render(showRecent=true){
   const query=normalize(field.value);
   const variants=clinicalQueries(query).map(x=>normalize(x).split(' '));
@@ -164,7 +166,7 @@ export function mountGuide(before,area=''){
  field.oninput=scope.onchange=render;
  function openGuide(mode,recent=true,top=0){
   findings=!!(mode&&plan);
-  const title=findings?'Что вижу?':'Схемы и классификации';
+  const title=findings?'Быстрые разборы':'Схемы и классификации';
   dialog.toggleAttribute('data-find',findings);
   dialog.setAttribute('aria-label',title);
   dialog.querySelector('header div').firstChild.nodeValue=title;

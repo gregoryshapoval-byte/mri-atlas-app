@@ -671,7 +671,6 @@ const regionalRoutes={
  'elbow':[],
  'hip':[],
  'abdomen':[
-  ["Норма на МРТ","abdomen-mri.html"],
   ["Очаг печени","liver.html"],
   ["Протоки","biliary-mrcp.html","pancreas.html"],
   ["Очаг в ПЖ","pancreas.html"],
@@ -681,6 +680,7 @@ const regionalRoutes={
   ["За брюшиной","retroperitoneum.html","adrenals.html","kidneys.html"],
   ["Брюшина","peritoneum-spaces.html","bowel79.html#implants79","retroperitoneum.html"],
   ["Кишечник","bowel79.html#crohn79","bowel79.html#vessels79"],
+  ["Норма на МРТ","abdomen-mri.html"],
   ["Норма на КТ","abdomen-ct.html"]
  ],
  'upper-limb':[
@@ -755,7 +755,7 @@ function regionalFindings(region){
  if(joints){
   const links=joints.map(id=>regions.find(r=>r.id===id)).filter(Boolean)
    .map(r=>({title:r.name,url:'region.html?area='+r.id}));
-  shortcuts.unshift({key:'joints',title:'Суставы',links,icon:[colors[5],quickPaths[7]]});
+  shortcuts.push({key:'joints',title:'Суставы',links,icon:[colors[5],quickPaths[7]]});
  }
  return shortcuts;
 }
@@ -972,7 +972,7 @@ function reconcileRoutes(){
  if(query){
   // The short label on a pinned classification can differ from its catalogue title.
   const norm=value=>value.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]/g,'');
-  const pin=[...document.querySelectorAll('.areaGuide419 a')].find(a=>norm(a.textContent)===norm(query));
+  const pin=[...document.querySelectorAll('.areaGuide419 a')].find(a=>norm(a.textContent)===norm(query)||a.dataset.shortLabel&&norm(a.dataset.shortLabel)===norm(query));
   if(pin){
    empty.hidden=true;
    const dest=pin.getAttribute('href');
@@ -1030,7 +1030,10 @@ function render(){
   if(area==='spine')search.placeholder='Уровень, грыжа, стеноз, миелопатия…';
   if(area==='hip')search.placeholder='Губа, отёк, вертел, сумка…';
   if(area==='elbow')search.placeholder='Бицепс, вывих, онемение, хрящ…';
-  mountQuickAccess(host,{area,groups:regionalFindings(r)});
+  // The limb screens already have separate anatomy and joint links.
+  // Existing orders and sizes still win over the new four-tissue default.
+  const limb=area==='upper-limb'||area==='lower-limb';
+  mountQuickAccess(host,{area,groups:regionalFindings(r),defaultSize:limb?4:undefined});
  }
  consoleLinks(host,r,search.value.trim());
  if(!search.value.trim()&&!compact419[area]){
@@ -1053,6 +1056,7 @@ function render(){
  const term=search.value.toLowerCase().trim();
  if(ct&&(!term||[ct.title,...ct.aliases].some(t=>t.toLowerCase().includes(term)))){
   const a=document.createElement('a');
+  a.dataset.ctEntry='';
   a.href=ct.id==='face'?'ct-face.html':'ct6.html?area='+ct.id;
   a.textContent=ct.id==='face'?'КТ · лицевой череп, орбиты и пазухи  ›':'КТ-артрография · '+ct.title+'  ›';
   a.style.cssText='display:block;background:#162c35;color:#86e3d5;border:1px solid #32515c;border-radius:10px;padding:10px;margin:6px 0;font:600 14px system-ui;text-decoration:none;grid-column:1/-1';
