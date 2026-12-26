@@ -163,7 +163,7 @@ export function addWork(host,area,group){
 }
 
 // A full navigation would discard the in-memory draft. Only local atlas pages
-// can be opened here. The Android Back handler looks for .qHead .qBack first.
+// can be opened here. The cancel handler unwinds only this panel, including on Android.
 function protectDraft(event){
  const link=event.target.closest('a[href]');
  const dialog=link?.closest('dialog#guide419[open],dialog.qSheet[open]');

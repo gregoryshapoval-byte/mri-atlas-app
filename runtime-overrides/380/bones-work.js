@@ -1,5 +1,5 @@
 import {readList} from './bone-tools.js';
-import {catalog} from './search252-catalog.js';
+import {catalog} from './bone-index.js';
 
 const sections={
   signs:['Сигнал и локализация','Подбор по МР-признакам','guideMarrow'],

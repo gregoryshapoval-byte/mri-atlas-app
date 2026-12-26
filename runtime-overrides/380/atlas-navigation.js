@@ -7,7 +7,26 @@ const names={
  abdomen:'Брюшная полость',breast:'Молочные железы',foot:'Голеностоп и стопа',bones:'Кости и костный мозг',
  'upper-limb':'Верхняя конечность','lower-limb':'Нижняя конечность'
 };
+// Android asks once. A dialog's cancel handler owns its internal steps
+// (comparison, zoom or draft). Only an unhandled request reaches WebView history.
+function consumeAtlasBack(){
+ const dialog=document.activeElement?.closest?.('dialog[open]')||
+  document.querySelector('dialog.atlasCitation[open]')||
+  [...document.querySelectorAll('dialog[open]')].pop();
+ if(dialog){
+  for(const frame of dialog.querySelectorAll('iframe')){
+   if(!frame.getClientRects().length||!frame.contentDocument)continue;
+   if(frame.contentWindow.consumeAtlasBack?.())return true;
+  }
+  const cancel=new Event('cancel',{cancelable:true});
+  if(dialog.dispatchEvent(cancel)&&dialog.open)dialog.close();
+  return true;
+ }
+ if(window.exitAtlasFullscreen?.())return true;
+ return !document.dispatchEvent(new Event('atlas-back',{cancelable:true}));
+}
 function install(){
+ window.consumeAtlasBack=consumeAtlasBack;
  const here=new URL(location.href),page=here.pathname.split('/').pop(),params=here.searchParams;
  // Embedded viewers share sessionStorage. Each frame owns its next navigation.
  let key='atlas-entry-433';
@@ -41,6 +60,10 @@ function install(){
  }
  function sync(){
   if(menu||home)return;
+  // Direct CT entry can show either the viewer or the package installation page.
+  if(page==='ct6.html'&&ctx.from==='region.html'&&known(area)&&here.protocol!=='file:'&&!document.body.hasAttribute('data-independent')){
+   for(const a of document.querySelectorAll('a#back,a#home'))setBack(a,'region.html?area='+area,'‹ '+names[area]);
+  }
   // Only a breadcrumb can change owners. Relative links to other topics stay intact.
   for(const a of document.querySelectorAll('a[href*="region.html?area="],a[href="index.html"]')){
    const u=new URL(a.href);
@@ -80,7 +103,7 @@ function install(){
   const resume=source&&(
     (ctx.panel&&(/^[‹←]/.test(a.textContent.trim())||a.classList.contains('viewerBack'))&&
      (to==='index.html'||to==='region.html'&&url.searchParams.get('area')===area))||/^[‹←]?\s*(Вернуться к|К исходному|К случаю|Назад к)/i.test(a.textContent.trim())||
-    (to==='region.html'&&ctx.filtered&&url.searchParams.get('area')===area));
+    (to==='region.html'&&url.searchParams.get('area')===area&&(ctx.filtered||/^[‹←]/.test(a.textContent.trim())||a.classList.contains('viewerBack'))));
   if(history.length>1&&(a.dataset.atlasResults||backToLayer||resume)){
    e.preventDefault();history.back();return;
   }

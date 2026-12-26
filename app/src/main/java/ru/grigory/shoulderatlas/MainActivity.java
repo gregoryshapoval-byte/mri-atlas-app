@@ -73,7 +73,11 @@ public class MainActivity extends Activity {
   web.loadUrl("https://"+HOST+"/assets/index.html");
  }
  private WebResourceResponse blocked(){return new WebResourceResponse("text/plain","UTF-8",403,"Forbidden",Collections.emptyMap(),new ByteArrayInputStream(new byte[0]));}
- @Override public void onBackPressed(){web.evaluateJavascript("(()=>{const d=document.querySelector('dialog.atlasCitation[open]')||document.querySelector('dialog[open]');if(d){const b=d.querySelector('.qHead .qBack');if(b)b.click();else d.close();return true;}if(window.exitAtlasFullscreen&&window.exitAtlasFullscreen())return true;return false;})()",value->{if(!"true".equals(value)){if(web.canGoBack())web.goBack();else finish();}});}
+ @Override public void onBackPressed(){
+  // During page startup the navigation module may not have installed its handler yet.
+  web.evaluateJavascript("(()=>{if(typeof window.consumeAtlasBack==='function')return window.consumeAtlasBack();const d=document.querySelector('dialog[open]');if(d){d.close();return true;}return !!window.exitAtlasFullscreen?.();})()",
+   value->{if(!"true".equals(value)){if(web.canGoBack())web.goBack();else finish();}});
+ }
  @Override protected void onPause(){web.onPause();web.pauseTimers();super.onPause();}
  @Override protected void onResume(){super.onResume();if(web!=null){web.onResume();web.resumeTimers();}}
  @Override protected void onDestroy(){if(web!=null){web.stopLoading();web.destroy();}super.onDestroy();}

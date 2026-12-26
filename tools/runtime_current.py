@@ -76,7 +76,9 @@ def validate_assets(root=ASSETS, base=None):
         if sha(files[name]) != row['sha256']:
             if name not in allowed: raise ValueError('Unexpected change to preserved asset: ' + name)
             changed.append(name)
-    for name in set(CONFIG['overrides']) | additions:
+    # Generated files are checked against the generator by verify_current.py.
+    # Their presence is still mandatory in the exact inventory above.
+    for name in set(CONFIG['overrides']) | (additions - set(CONFIG['generated'])):
         if files[name].read_bytes() != (OVERRIDES / name).read_bytes():
             raise ValueError('Source override differs from prepared runtime: ' + name)
     return {'assets': len(files), 'changed_assets': sorted(changed), 'added_assets': sorted(additions), 'preserved_assets': len(expected)-len(changed)}

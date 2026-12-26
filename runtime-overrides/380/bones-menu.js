@@ -1,6 +1,6 @@
 import {keywords,words,searchPriority} from './bones-work.js';
 // Reuse the published topics and their deep links. No duplicate clinical data.
-import {catalog} from './search252-catalog.js';
+import {catalog} from './bone-index.js';
 
 const shaft = '<path d="M17 16a6 6 0 1 1 7-9 6 6 0 1 1 7 9v16a6 6 0 1 1-7 9 6 6 0 1 1-7-9Z"/>';
 const marrow = '<path d="M22 16v16m5-16v16"/>';

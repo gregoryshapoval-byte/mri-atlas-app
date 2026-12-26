@@ -13,7 +13,8 @@ def prepare(base=None):
     apk = base_apk(base)
     baseline = manifest(apk)['assets']
     actual_overrides = {p.relative_to(OVERRIDES).as_posix() for p in OVERRIDES.rglob('*') if p.is_file()}
-    registered = set(CONFIG['overrides']) | set(CONFIG.get('additions', []))
+    # Generated additions are created after all hand-maintained inputs have been staged.
+    registered = set(CONFIG['overrides']) | (set(CONFIG.get('additions', [])) - set(CONFIG['generated']))
     misplaced = set(CONFIG['overrides']) - set(baseline)
     overlap = set(CONFIG['overrides']) & set(CONFIG.get('additions', []))
     if misplaced or overlap:

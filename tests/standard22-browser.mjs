@@ -250,6 +250,13 @@ async function screenContract(target){
  const params=new URLSearchParams(location.search);
  if(location.pathname.endsWith('/region.html')){
   const area=params.get('area');
+  const scripts=performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname.split('/').pop());
+  const profile=area.endsWith('-pelvis')?'pelvis':area==='orbits'?'orbit':area;
+  for(const name of scripts){
+   check(!['search252-catalog.js','search252-routes.js','search252-data.js','groups23.js'].includes(name),'eager '+name);
+   if(name.endsWith('-quick.js'))check(name===profile+'-quick.js','foreign profile '+name);
+   if(name.endsWith('-pelvis-navigation.js'))check(name===area+'-navigation.js','wrong pelvis');
+  }
   const ct=['brain','orbits','face-neck','shoulder','elbow','knee','abdomen'].includes(area);
   check(q('.guidePair419 a')?.pathname.endsWith('/'+target),'wrong anatomy target');
   check(!!q('.guidePair419 a.methodCT')===ct,'CT availability');

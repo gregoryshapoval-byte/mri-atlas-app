@@ -1,6 +1,6 @@
 // Preserve every published destination; apply explicit, reviewable additions.
 // Never run historical recursive data flattening over the recovered runtime.
-import fs from 'node:fs';import path from 'node:path';import {execFileSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
+import fs from 'node:fs';import path from 'node:path';import {execFileSync} from 'node:child_process';import {fileURLToPath,pathToFileURL} from 'node:url';
 const repo=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const option=(key,fallback)=>process.argv.includes(key)?process.argv[process.argv.indexOf(key)+1]:fallback;
 const root=path.resolve(option('--root',path.join(repo,'build/runtime-assets'))),base=option('--base',process.env.ATLAS_BASE_APK);
@@ -46,11 +46,58 @@ const metadata=list.map(({text,...row})=>row);
 const {isDeepStrictEqual}=await import('node:util');
 if(!isDeepStrictEqual(metadata,combinedCatalog)||list.some(row=>typeof row.text!=='string'))
  throw Error('Search and catalogue metadata diverged');
-const compact=combinedCatalog.map(({id,...row})=>id===row.url?row:{id,...row});
-const catalog='export const catalog='+JSON.stringify(compact)+'.map(row=>{row.id??=row.url;return row});\n';
+// Keep stable ids, titles and scopes available to offline favourites. Aliases, tags
+// and full search text stay off the initial load path of clinical documents.
+const pages=[],kinds=[],areas=[],extra={};
+function code(values,value){
+ if(value===undefined)return -1;
+ if(!values.includes(value))values.push(value);
+ return values.indexOf(value);
+}
+const rows=combinedCatalog.map(({id,url,title,area,kind,...detail},i)=>{
+ if(Object.keys(detail).length)extra[i]=detail;
+ const page=url.split(/[?#]/)[0];
+ const row=[code(pages,page),url.slice(page.length),title,code(areas,area),code(kinds,kind)];
+ if(id!==url)row.push(id);
+ return row;
+});
+const json=JSON.stringify;
+const directory=`const pages=${json(pages)},areas=${json(areas)},kinds=${json(kinds)};
+export const catalog=${json(rows)}.map(([page,tail,title,a,k,id])=>{
+ const url=pages[page]+tail;
+ const entry={id:id??url,url,title};
+ if(a!==-1)entry.area=areas[a];
+ if(k!==-1)entry.kind=kinds[k];
+ return entry;
+});
+`;
+const catalog=`import {catalog as routes} from './search252-routes.js';
+const extra=${json(extra)};
+export const catalog=routes.map((r,i)=>({...r,...extra[i]}));
+`;
+// The bone task selector uses only its own modules, including their search aliases.
+const boneRows=combinedCatalog.filter(e=>e.url.startsWith('bone-'));
+const bones='export const catalog='+json(boneRows)+';\n';
+const moduleAt=name=>import(pathToFileURL(path.join(root,name)).href);
+const {groups}=await moduleAt('groups23.js'),{routeKey}=await moduleAt('related-key.js');
+const availability=Object.create(null);
+for(const [area,,items] of groups){
+ const keys=new Set(items.map(([,url])=>routeKey(url,'https://local.invalid/assets/')));
+ if(keys.size<2)continue;
+ const flag=area==='male-pelvis'?2:area==='female-pelvis'?4:1;
+ for(const key of keys){
+  const page=key.split(/[?#]/)[0],suffix=key.slice(page.length);
+  const scope=availability[page]??=Object.create(null);
+  scope[suffix]=(scope[suffix]||0)|flag;
+ }
+}
+const related='export const availability='+json(availability)+';\n';
 const data="import {catalog} from './search252-catalog.js';\nexport const searchEntries="+
  JSON.stringify(list.map(row=>row.text))+".map((text,i)=>({...catalog[i],text}));\n";
-for(const [name,text] of [['search252-data.js',data],['search252-catalog.js',catalog]]){
+for(const [name,text] of [
+ ['search252-routes.js',directory],['search252-data.js',data],['search252-catalog.js',catalog],
+ ['bone-index.js',bones],['related-index23.js',related]
+]){
  const file=path.join(root,name);
  if(process.argv.includes('--check')){if(fs.readFileSync(file,'utf8')!==text)throw Error('Stale search index '+name);}
  else fs.writeFileSync(file,text);

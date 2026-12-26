@@ -1,7 +1,7 @@
 import {gallery as comparisonFrames} from './comparison-frames.js';
 import {diagnostic,fromGallery} from './diagnostic-pairs.js';
 import {review as foldCase, following, revealReview} from './clinical-review.js';
-import {catalog} from './search252-catalog.js';
+import {catalog} from './bone-index.js';
 // Store only atlas links. Never persist free text or patient data.
 export function readList(key) {
   try {

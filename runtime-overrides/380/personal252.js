@@ -1,5 +1,5 @@
 import './frame-compare.js';
-import {catalog} from './search252-catalog.js';
+import {catalog} from './search252-routes.js';
 import {searchAreas} from './search-areas421.js';
 const byId=new Map(catalog.map(e=>[e.id,e])),keys={favorites:'atlas-favorites-v1',recent:'atlas-recent-v1'},memory={favorites:[],recent:[]};let persistent=true;
 function read(kind){if(!persistent)return memory[kind];try{const v=JSON.parse(localStorage.getItem(keys[kind])||'[]');memory[kind]=Array.isArray(v)?[...new Set(v.filter(x=>typeof x==='string'&&byId.has(x)))]:[];}catch{persistent=false;}return memory[kind];}

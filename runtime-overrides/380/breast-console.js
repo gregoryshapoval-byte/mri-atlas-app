@@ -3,7 +3,7 @@ import {gallery as comparisonFrames} from './comparison-frames.js';
 import {diagnostic,fromGallery} from './diagnostic-pairs.js';
 import {review as foldCase, following, revealReview} from './clinical-review.js';
 import {cases} from './breast-quick.js';
-import {catalog} from './search252-catalog.js';
+import {catalog} from './search252-routes.js';
 import {favoriteButton,rememberCase} from './personal252.js';
 
 import {switcher} from './visual-links.js';

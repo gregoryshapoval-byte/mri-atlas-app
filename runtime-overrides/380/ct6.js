@@ -383,6 +383,11 @@ function compare(on){
  $('compare').setAttribute('aria-pressed',on);
 }
 $('closeMR').onclick=()=>compare(false);
+document.addEventListener('atlas-back',event=>{
+ if($('viewer').hidden||$('mr').hidden)return;
+ event.preventDefault();
+ compare(false);
+});
 $('compare').onclick=async()=>{
  if(!$('mr').hidden){compare(false);return}
  try{

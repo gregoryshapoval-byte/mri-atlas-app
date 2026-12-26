@@ -1,5 +1,5 @@
 if(typeof window!=='undefined'&&window===window.top&&!/\/(?:region|index|knee|knee-navigator)\.html$/.test(location.pathname))
- import('./related23.js').then(m=>m.installRelated());
+ import('./related-entry23.js').then(m=>m.installRelated());
 import './webview421.js';
 import {diagnosticBar,brainReference,frameCue} from './diagnostic-pairs.js';
 import {matchPlates,focusView} from './visual-links.js';

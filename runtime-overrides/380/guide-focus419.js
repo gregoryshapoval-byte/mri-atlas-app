@@ -1,5 +1,5 @@
 if(typeof window!=='undefined'&&window===window.top&&!/\/(?:region|index|knee|knee-navigator)\.html$/.test(location.pathname))
- import('./related23.js').then(m=>m.installRelated());
+ import('./related-entry23.js').then(m=>m.installRelated());
 // Reveal only explicit catalogue destinations, after the module has rendered.
 const requested=new URL(performance.getEntriesByType('navigation')[0]?.name||location.href).searchParams.get('guide419');
 if(requested && (await import('./guide-data419.js')).guideRows.some(([,url])=>

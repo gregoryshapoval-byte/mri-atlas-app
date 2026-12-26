@@ -22,3 +22,5 @@ document.addEventListener('click', event => {
   if (event.target.closest('a[href]')) save();
 });
 window.addEventListener('scroll', save, {passive:true});
+
+window.addEventListener('atlas-region-ready',restore,{once:true});

@@ -136,3 +136,4 @@ console.log('PASS current search: published destinations preserved, exact primar
 }
 
 await import('./technical-search.mjs');
+await import('./stage2-loading.mjs');

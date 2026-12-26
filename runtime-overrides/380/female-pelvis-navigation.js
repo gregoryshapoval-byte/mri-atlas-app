@@ -1,4 +1,4 @@
-import {malePelvisIcons} from './male-pelvis-navigation.js';
+import {malePelvisIcons} from './pelvic-icons.js';
 export const femalePelvisNodesUrl='female-pelvis-mri.html?nodes=all&series=629-contraste_&frame=9';
 export const femalePelvisGroups=[
  {direct:true,icon:'navigator',urls:['female-pelvis-navigator.html']},

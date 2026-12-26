@@ -621,9 +621,14 @@ export function mountGuide(before,area=''){
   dialog.scrollTop=0;
  }
  function save(value){history.replaceState({...history.state,guide419:value},'',location.href)}
- dialog.querySelector('button').onclick=()=>dialog.close();
+ // close fires asynchronously. Clear the saved position before a quick reload
+ // can reopen a dismissed guide. A nested reference intercepts cancel in capture.
+ function dismiss(){if(history.state?.guide419)save(null)}
+ dialog.querySelector('button').onclick=()=>{dismiss();dialog.close()};
+ dialog.addEventListener('cancel',e=>{if(!e.defaultPrevented)dismiss()});
  dialog.onclose=()=>{
-  save(null);
+  if(dialog.open)return;
+  dismiss();
   const target=findings&&trigger.getClientRects().length?trigger:findings?document.querySelector('.findingPicker21>summary'):button;
   target?.focus({preventScroll:true});
  };
@@ -658,7 +663,7 @@ export function mountGuide(before,area=''){
    const old=JSON.parse(localStorage.getItem('recentGuide419')||'[]');
    localStorage.setItem('recentGuide419',JSON.stringify([item,...old.filter(x=>(x?.url||x)!==url)].slice(0,3)));
   }catch{}});
- window.addEventListener('pageshow',async()=>{
+ async function resumeGuide(){
   const state=history.state?.guide419;
   if(!Array.isArray(state)||dialog.open)return;
   [field.value,scope.value]=state;
@@ -678,5 +683,7 @@ export function mountGuide(before,area=''){
    photo?.querySelectorAll('.row419:first-child button')[frame]?.click();
    photo?.restoreView?.(viewState);dialog.scrollTop=state[2];
   }
- });
+ }
+ window.addEventListener('pageshow',resumeGuide);
+ if(document.readyState==='complete')queueMicrotask(resumeGuide);
 }
