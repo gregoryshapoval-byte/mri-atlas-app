@@ -1,3 +1,4 @@
+import {frameText} from './clinical-case.js';
 // Independent teaching scenarios. Measurements do not refer to the displayed image.
 export const kneeExamples={
  "meniscus-horizontal":["В теле и заднем роге медиального мениска горизонтальная щель длиной 14 мм выходит на нижнюю суставную поверхность. Смещённых фрагментов нет.", "Горизонтальный разрыв тела и заднего рога медиального мениска."],
@@ -248,5 +249,5 @@ export function kneeFrameReport(id,f){
  const j=frames.findIndex(([file,box,label])=>file===f.file&&label===(f.label??null)&&JSON.stringify(box)===JSON.stringify(f.box??null));
  if(j<0)return null;
  const [description,conclusion]=pairs[frames[j][3]];
- return {id:'image-'+id+'-'+j,comparisonId:id,title:f.label||'Иллюстрация',description,conclusion};
+ return frameText({id:'image-'+id+'-'+j,comparisonId:id,title:f.label||'Иллюстрация',description,conclusion},f,j);
 }

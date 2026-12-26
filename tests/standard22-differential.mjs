@@ -22,6 +22,7 @@ class Element {
  closest(){return null}
  focus(){}
 }
+globalThis.location=new URL("https://local/region.html");
 globalThis.document={createElement:t=>new Element(t)};
 globalThis.Option=class {};
 const seen=new Set(),sources=new Set();
@@ -75,6 +76,8 @@ for(const [id,[frames]] of Object.entries(illustrated)){
  for(const [file,box,label] of frames){
   const r=kneeFrameReport(id,{file,box,label});
   assert.equal(r.comparisonId,id);
+  assert.equal(r.sourceKind,'frame');assert.equal(r.frameFile,file);
+  assert.deepEqual(r.frameBox,box);assert.equal(r.frameLabel,label);
   showPair(root,r);verify(root,r);kneeFrames++;
  }
 }

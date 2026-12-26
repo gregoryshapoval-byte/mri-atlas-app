@@ -1,3 +1,4 @@
+import {workId} from './clinical-case.js';
 import {regionalGuide,addWork} from './regional-guide.js';
 const tileBreaks=new Map([['Стадирование',5],['Надколенник',5],['Кольцевидное',6],['Надпочечник',5]]);
 // MRIAtlas 1.7. Only configuration supplied by the area module provides navigation targets.
@@ -250,9 +251,12 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
   const {key,title,head=title,normal=[],items=[]}=group;
   if(!key||!title||groups.has(key))continue;
   const rows=[...normal.map(row=>({...row,normal:true})),...items].filter(r=>r?.title&&r.url&&r.file);
-  if(!rows.length&&!group.links?.length)continue;
   const topics=group.topics||(routes?.[key]&&findingTopics(group,routes[key]));
-  const branch=branches.find(b=>key===(b.key||b.title)||key.endsWith('|'+(b.key||b.title)));
+  const branch=branches.find(b=>{
+   const tile=b.tile||b.key||b.title;
+   return key===tile||key.endsWith('|'+tile);
+  });
+  if(!rows.length&&!group.links?.length&&!branch)continue;
   groups.set(key,{...group,head,rows,topics,branch});
   for(const row of rows)if(!photos.has(row.url))photos.set(row.url,row);
  }
@@ -371,7 +375,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
  function knownTarget(state){
   const group=groups.get(state?.key);
   return !!(group&&state.url&&(
-   (group.branch&&state.reader?.id===area+'/'+(group.branch.key||group.branch.title))||group.branch?.links.some(a=>a.url===state.url)||group.action?.url===state.url||group.scheme?.url===state.url||group.links?.some(a=>a.url===state.url)||group.topics?.some(t=>t.links?.some(a=>a.url===state.url))||group.rows.some(row=>row.url===state.url)));
+   (group.branch&&state.reader?.id===workId(area,group.branch))||group.branch?.links.some(a=>a.url===state.url)||group.action?.url===state.url||group.scheme?.url===state.url||group.links?.some(a=>a.url===state.url)||group.topics?.some(t=>t.links?.some(a=>a.url===state.url))||group.rows.some(row=>row.url===state.url)));
  }
  function restore(){
   let state=history.state?.[positionKey];
@@ -478,6 +482,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
     if(a&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey)remember(key,a.getAttribute('href'),null,fromAll,true);
    });
    body.append(box);
+   if(!group.links?.length&&!group.rows.length&&!group.topics)box.open=true;
    for(const {title,url} of group.branch.links){
     const a=el('a',title,'qTool');a.href=url;
     if(url===last){box.open=true;a.classList.add('qLast')}
@@ -485,10 +490,10 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
     box.append(a);
    }
   }
-  if(group.links?.length){
+  if(group.links?.length||(!group.rows.length&&!group.topics&&group.branch)){
    dlg.classList.add('qGuide');
-   if(!prompt&&group.links.length>1)body.append(el('div','Что нужно уточнить?','qPrompt'));
-   group.links.forEach(jump);dlg.scrollTop=top;return;
+   if(!prompt&&group.links?.length>1)body.append(el('div','Что нужно уточнить?','qPrompt'));
+   group.links?.forEach(jump);dlg.scrollTop=top;return;
   }
   if(group.topics&&!section){
    const modes=['normal','diff'].filter(mode=>choicesFor(key,mode).length);
@@ -570,6 +575,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
  function draw(){
   fold.textContent=(prefs.closed?'▸ ':'▾ ')+heading;
   fold.setAttribute('aria-expanded',String(!prefs.closed));
+  all.textContent='Все находки · '+groups.size;
   all.hidden=!prefs.closed&&[...groups.keys()].every(k=>prefs.order.slice(0,prefs.size).includes(k));
   grid.hidden=prefs.closed;grid.classList.toggle('fourTiles',prefs.size===4);grid.replaceChildren();
   prefs.order.slice(0,prefs.size).forEach((key,i)=>{

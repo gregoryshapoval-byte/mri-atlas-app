@@ -1,13 +1,13 @@
 import {referenceIds as ids,documents,showReference as render} from '../runtime-overrides/380/atlas-references.js';
-import {regionalGuide,addWork} from '../runtime-overrides/380/regional-guide.js';
+import {mountQuickAccess as mount} from '../runtime-overrides/380/quick-access.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=n=>readFileSync(new URL('../runtime-overrides/380/'+n,import.meta.url),'utf8');
 class Element {
 remove(){} dispatchEvent(){}
- constructor(tag){this.tag=tag;this.children=[];this.style={setProperty(){}};this.dataset={};this.classList={add(){},remove(){}}}
+ constructor(tag){this.tag=tag;this.children=[];this.style={setProperty(){}};this.dataset={};this.classList={add(){},remove(){},toggle(){}}}
  setAttribute(){} addEventListener(){} scrollIntoView(){}
- append(...ns){this.children.push(...ns)}
+ append(...ns){for(const n of ns)if(n instanceof Element)n.parentNode=this;this.children.push(...ns)}
  prepend(n){this.children.unshift(n)}
  replaceChildren(...ns){this.children=ns}
  after(n){this.append(n)}
@@ -36,7 +36,7 @@ for(const [area,expression] of Object.entries({
 }
 let single=0,visible=0;
 let history={state:{},replaceState(s){this.state=s}};
-const mount=Function('document','localStorage','sessionStorage','history','location','regionalGuide','addWork',strip('quick-access.js')+'\nreturn mountQuickAccess')(document,storage,storage,history,{hash:''},regionalGuide,addWork);
+Object.assign(globalThis,{localStorage:storage,sessionStorage:storage,history,location:{hash:''}});
 let total=0,bad=0,topics=0,ret=0,issues=[];
 for(let [area,groups] of Object.entries(data)){
  const menu=new Element('main');

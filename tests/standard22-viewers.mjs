@@ -15,7 +15,7 @@ const near=(a,b)=>assert(Math.abs(a-b)<1e-6,a+' vs '+b);
 const noop=()=>{};
 class El extends EventTarget{
  constructor(tag){
-  super();this.tag=tag;this.children=[];this.style={};this.dataset={};this.attributes={};
+  super();this.tag=tag;this.children=[];this.style={};this.dataset={};this.classList={add(){},toggle(){},remove(){}};this.attributes={};
   this.clientWidth=320;this.clientHeight=280;this.scrollTop=this.scrollLeft=0;
   if(tag==='img'){this.naturalWidth=800;this.naturalHeight=700;this.complete=true}
  }
@@ -32,7 +32,8 @@ class El extends EventTarget{
  close(){this.open=false;this.onclose?.()}
 }
 const compare={},link={},store=new Map();
-globalThis.document={createElement:t=>new El(t),getElementById:()=>null,head:new El('head'),
+globalThis.CSS={supports:()=>true};
+globalThis.document={addEventListener:noop,createElement:t=>new El(t),getElementById:()=>null,head:new El('head'),
  querySelector:s=>s==='#link'?link:compare};
 globalThis.window=new EventTarget();
 globalThis.location=new URL('https://example.org/region.html');
@@ -106,14 +107,14 @@ for(const [key,g] of Object.entries(media)){
   photos++;box.chooseFrame(i);
   const first=box.snapshotView().part;
   const list=panels(f.file);
-  const picker=box.children[2].children[0];
+  const picker=box.children.find(el=>el.children[0]?.choosePanel)?.children[0];
   for(let n=0;n<(list.length||1);n++){
    if(!picker&&n!==first)continue;
-   box.children[2].children[0]?.choosePanel(n);
+   box.children.find(el=>el.children[0]?.choosePanel)?.children[0]?.choosePanel(n);
    const current=box.snapshotView();
    assert.equal(current.part,n);assert.equal(current.file,f.file);
    assert(validView(current,true),JSON.stringify(current));
-   const strip=box.children[3];
+   const strip=box.children.find(el=>el.children.some(b=>b.dataset?.mag));
    const button=z=>strip.children.find(b=>b.dataset.mag===String(z));
    button(3).onclick();
    assert.equal(box.snapshotView().zoom,3);
@@ -149,7 +150,8 @@ for(const file of readdirSync(root).filter(p=>p.endsWith('.html'))){
  if(!/src="(brain|source-mri-viewer)\.js"/.test(html))continue;
  pages++;assert(html.includes('brain.css'));
  const name=html.match(/data-module="([^"]+)"/)?.[1]||'brain';
- for(const series of json(name+'-data.json').series){
+ const dataset=name==='ct-face'?await (await import('../build/runtime-assets/ct-face.js')).loadFace('-data.json'):json(name+'-data.json');
+ for(const series of dataset.series){
   seriesCount++;
   series.fitBounds=bounds[name]?.[series.id];
   const p={stage:new El('stage'),series,rotation:0,flipX:1,flipY:1,index:0,transform:noop};
@@ -168,7 +170,7 @@ for(const file of readdirSync(root).filter(p=>p.endsWith('.html'))){
   Object.assign(p,fittedView(p));p.syncFitBaseline();p.stage.ro.run();near(relativePose(p).ratio,1);
  }
 }
-assert.equal(pages,25);
+assert.equal(pages,26);
 function panel(id){
  const elements=new Map();
  const q=k=>{if(!elements.has(k))elements.set(k,new El(k));return elements.get(k)};

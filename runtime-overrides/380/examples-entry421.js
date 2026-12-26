@@ -265,7 +265,7 @@ function followExample(page,entry){
   // This also runs in embedded readers and after a delayed toolbar mount.
   const twin=document.querySelector('#clinicalKeys [data-page-sample]');
   if(twin&&entry.isConnected&&!entry.hidden&&entry.getClientRects().length&&
-     getComputedStyle(entry).visibility!=='hidden'&&twin.getClientRects().length){
+     getComputedStyle(entry).visibility!=='hidden'){
    const bar=twin.parentElement;
    twin.remove();
    bar.style.gridTemplateColumns='repeat('+bar.childElementCount+',minmax(0,1fr))';

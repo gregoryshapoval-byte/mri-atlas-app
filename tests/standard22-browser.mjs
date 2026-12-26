@@ -191,6 +191,10 @@ export async function scenarios22(context,base,cases=routeCases(),checkReturns=t
    await browserPage.locator('#openGuide419').click();
    await browserPage.evaluate(guideContract,area);
    await browserPage.locator('#guide419 header button[aria-label="Закрыть"]').first().click();
+   await browserPage.locator('.findingPicker21>summary').click();
+   await browserPage.locator('[data-case-index]').click();
+   await browserPage.evaluate(caseIndexContract,area);
+   await browserPage.locator('#guide419 header button[aria-label="Закрыть"]').first().click();
   }
   await browserPage.goto(base+'region.html?area=knee');
   await browserPage.locator('#moduleSearch').fill('NME');
@@ -216,6 +220,16 @@ export async function scenarios22(context,base,cases=routeCases(),checkReturns=t
 }
 
 // Executed in the page, against actual controls, in the return-navigation shard.
+async function caseIndexContract(area){
+ const {media}=await import(new URL('console-media.js',location.href).href);
+ const belongs=id=>id.startsWith(area+'/')||(area.endsWith('-pelvis')&&id.startsWith('pelvis/'));
+ const expected=Object.keys(media).filter(belongs).sort();
+ const list=document.querySelector('#guide419[open] section');
+ const actual=[...list.querySelectorAll('.regionalWork')].map(e=>e.dataset.workId).sort();
+ if(!expected.length||JSON.stringify(actual)!==JSON.stringify(expected))throw Error(area+' missing or duplicate cases '+actual);
+ if(document.documentElement.scrollWidth>innerWidth+1||list.scrollWidth>list.clientWidth+1)throw Error(area+' case index overflow');
+}
+
 async function screenContract(target){
  const q=selector=>document.querySelector(selector);
  const all=selector=>[...document.querySelectorAll(selector)];
@@ -227,7 +241,7 @@ async function screenContract(target){
   check(q('.guidePair419 a')?.pathname.endsWith('/'+target),'wrong anatomy target');
   check(!!q('.guidePair419 a.methodCT')===ct,'CT availability');
   const buttons=all('.guidePair419 > *, .areaGuide419 a');
-  check(buttons.length===6+Number(area==='breast')+Number(ct),'missing or duplicate shortcut');
+  check(buttons.length===5+Number(area==='breast')+Number(ct),'missing or duplicate shortcut');
   check(buttons.every(b=>b.offsetWidth&&b.getBoundingClientRect().bottom<=innerHeight),'first screen');
   const rows=['#moduleSearch','.guidePair419','.areaGuide419','.findingActions','.qGrid,.boneTasks'];
   const rects=rows.map(s=>q(s).getBoundingClientRect());
@@ -242,7 +256,16 @@ async function screenContract(target){
   if(area==='bones')check(all('.boneTasks [data-task]').length===6,'bone tasks');
   else{
    check(all('.qGrid>*').length>=4,'findings');
-   check(q('#cards>.areaShortcuts')?.getBoundingClientRect().top>=rects.at(-1).bottom-1,'utilities before grid');
+   check(q('#cards>.personalBar')?.getBoundingClientRect().top>=rects.at(-1).bottom-1,'utilities before grid');
+   check(q('.personalMenu .areaShortcuts button')&&q('.personalMenu .areaShortcuts button:last-child').textContent==='Настроить','personal settings');
+   check(all('.findingActions > button[aria-controls]').length===1,'fold control');
+  }
+  check(all('.findingActions .findingPicker21').length===1,'single picker');
+  check(all('.findingPicker21 [data-case-index]').length===1,'case index');
+  check(!q('[data-case-index]').checkVisibility(),'case index outside picker');
+  check(all('.personalMenu').length===1,'personal menu');
+  if(area==='female-pelvis'){
+   check(all('a[href^="female-pelvis-navigator.html"]').filter(n=>!n.hasAttribute('data-repeat21')&&!n.href.includes('school=')).length===1,'duplicate female navigator');
   }
   if(area.endsWith('-limb'))check(all('.jointLinks a').length===3,'direct joints');
   if(area==='abdomen'||area.endsWith('-pelvis'))check(q('.layerLinks [href*="layers=spaces"]'),'spaces');

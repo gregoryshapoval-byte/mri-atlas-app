@@ -6,7 +6,7 @@ import {mountWork,initialPanel,linkedReport,focusFrame,renderFocusReport} from '
 import {frames,topics} from '../runtime-overrides/380/focus21-data.js';
 import {hipPages} from '../build/runtime-assets/hip275-data.js';
 import {hipIllustration22,hipReport22} from '../runtime-overrides/380/report-forms18.js';
-import {kneeFrameReport} from '../runtime-overrides/380/knee-examples421.js';
+import {kneeExamples,kneeFrameReport} from '../runtime-overrides/380/knee-examples421.js';
 const runtime=new URL('../build/runtime-assets/',import.meta.url);
 const exists=file=>assert(existsSync(new URL(file,runtime)),file);
 const check=r=>{
@@ -15,7 +15,7 @@ const check=r=>{
 };
 // Minimal DOM for exercising the real click callbacks. No layout or image decoding.
 class Element {
- constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.style={};this.attrs={}}
+ constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.classList={add(){},toggle(){},remove(){}};this.style={};this.attrs={}}
  append(...args){this.children.push(...args)}
  replaceChildren(...args){this.children=[...args]}
  setAttribute(k,v){this.attrs[k]=String(v)}
@@ -25,6 +25,7 @@ class Element {
  querySelector(key){return this.all().find(n=>n.tag===key||key==='[data-illustration]'&&n.data)}
  all(){return [this,...this.children.flatMap(n=>n instanceof Element?n.all():[])]}
 }
+globalThis.CSS={supports:()=>true};
 globalThis.document={createElement:t=>new Element(t),getElementById:()=>null,head:new Element('head')};
 globalThis.ResizeObserver=class{observe(){}};
 globalThis.location=new URL('https://example.org/region.html');
@@ -34,6 +35,7 @@ function verify(host,f,j){
  const list=host.all();
  const pair=list.find(n=>n.className==='casePair421');
  assert.equal(pair.dataset.example,row.id);
+ assert.equal(pair.dataset.sourceKind,"frame");assert.equal(pair.dataset.frameFile,f.file);assert.equal(Number(pair.dataset.framePanel),j);
  assert.equal(list.find(n=>n.tag==='img').src,f.file);
  for(const key of ['description','conclusion'])assert.equal(list.find(n=>n.dataset.section===key).children[1].textContent,row[key]);
  assert.equal(list.filter(n=>n.className==='casePair421').length,1);
@@ -51,7 +53,7 @@ for(const [key,g] of Object.entries(media)){
   viewer.children[0].children[i].onclick();
   assert.equal(+viewer.dataset.part,initial);
   for(let j=0;j<(list.length||1);j++){
-   const picker=viewer.children[2].children[0];
+   const picker=viewer.children.find(el=>el.children[0]?.choosePanel)?.children[0];
    if(picker)picker.choosePanel(j);
    else if(j!==initial){assert.equal(linkedReport(f,j),null);continue}
    assert.equal(+viewer.dataset.part,j);
@@ -105,4 +107,16 @@ for(const [zone,name] of Object.entries({cruciate:'cruciate323',collateral:'coll
  }
 }
 assert.equal(gallery,128);
+// One source image occurs in two contexts. Neither inherits a teaching scenario's measurements.
+const cyst={file:'knee272/chien-fig39.jpeg',label:'Аксиальная PD FS'};
+const related=kneeFrameReport('spaces-0',cyst),selected=kneeFrameReport('inflammation-2',cyst);
+assert.equal(selected.sourceKind,'frame');
+assert.equal(selected.frameFile,cyst.file);
+assert.equal(selected.frameLabel,cyst.label);
+assert.notEqual(selected.id,related.id);
+assert.notEqual(selected.description,related.description);
+assert.doesNotMatch(selected.conclusion,/разрыв/i);
+assert.match(kneeExamples['inflammation-2'][1],/разрыв/i);
+for(const diff of [{box:[0,0,50,50]},{label:'Корональная PD FS'}])
+ assert.equal(kneeFrameReport('inflammation-2',{...cyst,...diff}),null);
 console.log({photos,states,focus,hip,gallery});

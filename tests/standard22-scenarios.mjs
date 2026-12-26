@@ -279,6 +279,7 @@ Element.prototype.addEventListener=function(name,cb){this['on'+name]=cb};
 Element.prototype.before=function(){};
 Element.prototype.attachShadow=function(){return new Element('shadow')};
 document.getElementById=get;
+document.addEventListener=()=>{};
 document.createTextNode=t=>t;
 globalThis.history={state:{origin:'search'},replaceState(state,title,href){this.state=state;globalThis.location=new URL(href,location)}};
 globalThis.location=new URL('https://local/optic-pathway.html?topic=optic-neuritis&frame=2&guide419=diff&desk18=diff#diff');

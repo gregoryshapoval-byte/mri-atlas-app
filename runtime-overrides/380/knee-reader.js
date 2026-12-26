@@ -186,6 +186,7 @@ export function installReader(library){
     const form=kneeForm(c.id);
     const i=index.get(c.id)??0,f=c.frames[i],row=kneeFrameReport(c.id,f);
     const example=node('details');
+    example.dataset.sourceKind='teaching';
     example.append(node('summary','Учебный пример · сторона и размеры условны'),
       node('b','Описание'),node('p',c.report||form?.description||c.sign),
       node('b','Заключение'),node('p',c.conclusion||form?.conclusion||c.title));

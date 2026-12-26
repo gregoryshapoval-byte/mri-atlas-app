@@ -1,3 +1,4 @@
+import {frameText,workId} from './clinical-case.js';
 import {clippedView,zoomButtons} from './viewer-state22.js';
 import {panels,panelPicker,placePanel} from './clinical-frames.js';
 import {media} from './console-media.js';
@@ -385,8 +386,8 @@ export function linkedReport(f,index=initialPanel(f)){
  if(!r)return null;
  const multi=list.length>1&&!locked(f)&&!f.report22.panels;
  const label=[list.length?'Панель '+(index+1)+' из '+list.length:'',r.label||panel?.note].filter(Boolean).join(' · ');
- return {id:['frame22',f.file,f.tile??'',index].join(':'),title:f.title,description:r.description,
-  conclusion:r.conclusion,label,panel,scope:multi?'По иллюстрации в целом':'К выбранной иллюстрации'};
+ return frameText({id:['frame22',f.file,f.tile??'',index].join(':'),title:f.title,description:r.description,
+  conclusion:r.conclusion,label,panel,scope:multi?'По иллюстрации в целом':'К выбранной иллюстрации'},f,index);
 }
 function thumbnail(f,panel){
  const pane=node('div'),img=node('img');
@@ -447,7 +448,7 @@ export function firstFinding(frames){
  return i<0?0:i;
 }
 export function mountWork(host,area,group,mode){
- const key=area+'/'+(group.key||(area==='bones'?'':group.title)||'');
+ const key=workId(area,group);
  const data=media[key];
  if(!data)return;
  style();

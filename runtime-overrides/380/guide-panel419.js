@@ -505,18 +505,22 @@ export function mountGuide(before,area=''){
  button.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="2"/><circle cx="17.5" cy="6.5" r="3.5"/><path d="M3 15h18M3 20h13"/></svg>Схемы и классификации<span>›</span>';
  button.setAttribute('aria-haspopup','dialog');before.before(button);
  const plan=regionalGuide(area);
+ // Shared pelvic topics retain their own case ids, including on return from a viewer.
+ if(plan&&['female-pelvis','male-pelvis'].includes(area)){
+  plan.groups.push(...regionalGuide('pelvis').groups.map(g=>({...g,owner:'pelvis'})));
+ }
  let findings=false,trigger=button;
  if(plan){
   const pair=document.createElement('div'),bar=document.createElement('nav');
   pair.className='guidePair419';bar.className='areaGuide419';
   bar.setAttribute('aria-label','Частые схемы и классификации');
-  const find=document.createElement('button');find.type='button';find.textContent='Что вижу?';
+  const find=document.createElement('button');find.type='button';find.dataset.caseIndex='';find.textContent='Все разборы';
   find.setAttribute('aria-haspopup','dialog');
   button.before(pair,bar);pair.append(button,find);
   find.onclick=()=>openGuide(true);
-  for(const {title,url,detail} of plan.pins){
+  for(const {title,url,detail,routeId} of plan.pins){
    const a=document.createElement('a');a.textContent=title;a.href=url;a.title=detail;
-   a.setAttribute('aria-label',detail);bar.append(a);
+   a.dataset.routeId=routeId;a.setAttribute('aria-label',detail);bar.append(a);
   }
   trigger=find;
  }
@@ -576,7 +580,7 @@ export function mountGuide(before,area=''){
    for(const {url,title} of rows){
     if(seen.has(target(url)))continue;
     seen.add(target(url));
-    if(!head){const h=document.createElement('h3');h.textContent=label;list.append(h);if(branch)addWork(list,area,branch);head=true}
+    if(!head){const h=document.createElement('h3');h.textContent=label;list.append(h);if(branch)addWork(list,branch.owner||area,branch);head=true}
     appendGuideLink(list,url,title,!findings);
    }
   }
@@ -618,7 +622,11 @@ export function mountGuide(before,area=''){
  }
  function save(value){history.replaceState({...history.state,guide419:value},'',location.href)}
  dialog.querySelector('button').onclick=()=>dialog.close();
- dialog.onclose=()=>{save(null);(findings?trigger:button).focus({preventScroll:true})};
+ dialog.onclose=()=>{
+  save(null);
+  const target=findings&&trigger.getClientRects().length?trigger:findings?document.querySelector('.findingPicker21>summary'):button;
+  target?.focus({preventScroll:true});
+ };
  field.oninput=()=>render(false);
  task.onchange=organ.onchange=()=>render(false);
  scope.onchange=()=>{task.value=organ.value='';render()};

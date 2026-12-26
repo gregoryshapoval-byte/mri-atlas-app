@@ -4,6 +4,13 @@ import {hasExamples,showPageExample} from './examples-entry421.js';
 
 const byId=id=>document.getElementById(id);
 const make=(tag,label)=>{const e=document.createElement(tag);if(label)e.textContent=label;return e};
+function addSample(bar,page){
+ const entry=byId('formLink18');
+ if(entry?.getClientRects().length&&getComputedStyle(entry).visibility!=='hidden')return;
+ const sample=control('Описание и заключение',e=>showPageExample(page,e.currentTarget));
+ sample.dataset.pageSample='';
+ bar.append(sample);
+}
 function control(title,action){
  const button=make('button',title);button.type='button';button.onclick=action;return button;
 }
@@ -266,8 +273,7 @@ export function installClinicalKeys(){
  if(viewer||firstPanel)jump(viewer?'Снимки':'Разбор',()=>viewer||firstPanel);
  jump('Отличия',()=>details||brief);
  if(hasExamples(page)){
-  const sample=control('Описание и заключение',e=>showPageExample(page,e.currentTarget));
-  sample.dataset.pageSample='';bar.append(sample);
+  addSample(bar,page);
  }else if(protocol)jump('Описание',()=>protocol);
  bar.style.gridTemplateColumns='repeat('+bar.childElementCount+',minmax(0,1fr))';
  updateElbow?.();
@@ -292,8 +298,7 @@ function nativeKeys(page,main,title){
  bar.setAttribute('aria-label','У консоли');
  document.head.append(make('style',css));
  for(const [name,path] of Object.entries(links)){
-  if(name==='Описание'&&hasExamples(page)){const sample=control('Описание и заключение',e=>showPageExample(page,e.currentTarget));
-  sample.dataset.pageSample='';bar.append(sample);continue}
+  if(name==='Описание'&&hasExamples(page)){addSample(bar,page);continue}
   const button=control(name,()=>{
    const candidates=path.split('|').flatMap(s=>[...main.querySelectorAll(s)]);
    const dest=candidates.find(n=>n.getClientRects().length&&!n.closest('[hidden]'))||

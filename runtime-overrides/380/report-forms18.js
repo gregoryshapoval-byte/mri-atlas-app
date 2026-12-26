@@ -1462,6 +1462,11 @@ export function showPair(host,f){
  host.replaceChildren();
  const pair=element('div');
  pair.className='casePair421';pair.dataset.example=f.id;
+ pair.dataset.sourceKind=f.sourceKind||'example';
+ if(f.sourceKind==='frame'){
+  pair.dataset.frameFile=f.frameFile;
+  pair.dataset.framePanel=String(f.framePanel);
+ }
  pair.style.cssText='display:block;text-align:left;overflow-wrap:anywhere;white-space:normal;font:16px/1.45 system-ui;color:#edf4f8';
  const title=element('b',f.title);
  title.style.display='block';
@@ -1576,7 +1581,13 @@ export function pageExamples(page){
  const ordered=page==='rectal-cancer'||page==='cuff-supraspinatus'?[...list,...known]:[...known,...list];
  const extra=related221[page];
  if(extra&&!ordered.some(r=>r.id===extra))ordered.push(...[...forms,...examples].filter(r=>r.id===extra));
- return ordered.concat(lessons426(page));
+ // Keep distinct teaching cases with identical headings distinguishable in the selector.
+ const headings=new Set(ordered.map(r=>r.title));
+ return ordered.concat(lessons426(page).map(row=>{
+  const title=headings.has(row.title)?row.title+' · учебный вариант':row.title;
+  headings.add(title);
+  return {...row,title,sourceKind:'teaching'};
+ }));
 }
 export function arcoExample(hash,query){
  const photo=hash.startsWith('#case275-')?hash.slice(9):query.get('case275');

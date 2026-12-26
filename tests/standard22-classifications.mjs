@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {documents,referenceIds,referenceSet,guideReferences} from '../runtime-overrides/380/atlas-references.js';
-import {guideRows} from '../runtime-overrides/380/guide-data419.js';
+import {regionalGuide} from '../runtime-overrides/380/regional-guide.js';
+import {regionNavigation} from '../runtime-overrides/380/clinical-start.js';
+import {workId} from '../runtime-overrides/380/clinical-case.js';
+import {media} from '../runtime-overrides/380/console-media.js';
+import {guideRows,guideLink} from '../runtime-overrides/380/guide-data419.js';
 import {appendGuideLink} from '../runtime-overrides/380/guide-panel419.js';
 import {forms} from '../runtime-overrides/380/report-forms18.js';
 import {examples,exampleReferences} from '../runtime-overrides/380/casebook421.js';
@@ -15,6 +19,26 @@ import {mrfAssessment,t3Substage} from '../runtime-overrides/380/rectal-cancer-d
 import {responsePlan,restagingNode,restagingMRF,restagingEMVI} from '../runtime-overrides/380/rectal-post-stage7-rules.js';
 import {classifyFistula} from '../runtime-overrides/380/perianal-stage8-rules.js';
 const read=n=>readFileSync(new URL('../runtime-overrides/380/'+n,import.meta.url),'utf8');
+
+// Keep case identities independent of the visible caption and of the menu order.
+const expectedCases=[],destinations=new Set(guideRows.map(row=>row[1]));
+assert.equal(destinations.size,256);
+assert.equal(Object.keys(regionNavigation).length,18);
+for(const area of [...Object.keys(regionNavigation),'pelvis']){
+ const {groups,pins}=regionalGuide(area);
+ const ids=pins.map(pin=>pin.routeId);
+ for(const id of Object.keys(regionNavigation[area]?.labels??{}))assert(ids.includes(id),id);
+ for(const group of groups){
+  assert.equal(typeof group.key,'string');
+  expectedCases.push(workId(area,{...group,title:'Renamed'}));
+ }
+ for(const item of [...pins,...groups.flatMap(g=>g.links)]){
+  assert(destinations.has(item.url),item.url);
+  assert.equal(guideLink(['Renamed',item.routeId]).url,item.url);
+ }
+}
+assert.equal(expectedCases.length,46);
+assert.deepEqual(expectedCases.sort(),Object.keys(media).sort());
 
 for(const [line,page,expected] of [
  ['ARCO IIIA','osteonecrosis',['arco']],['ARCO 1994','osteonecrosis',[]],

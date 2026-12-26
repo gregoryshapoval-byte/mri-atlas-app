@@ -192,6 +192,11 @@ export function work(host,brainRow,icon,render){
    return true;
  }
  root.append(el('div',prompts[mode],'lead'),link('Не пропустить · перелом, деструкция, мягкотканная масса','bone-spread.html#solid'));
+ if(mode==='signal'){
+  const index=btn('МР-снимки и пример заключения',()=>document.querySelector('[data-case-index]')?.click());
+  index.dataset.boneReview='signal';
+  root.append(row(index));
+ }
  const related={
   signs:[['Сравнить паттерны','patterns'],['Нормальный сигнал','normal']],
   lesion:[['Похоже на норму','mimics'],['Жидкостный сигнал','cysts'],['Хрящевой матрикс','cartilage']],

@@ -1,4 +1,5 @@
-import {clinicalStart} from './clinical-start.js';
+import {regionalGuide} from './regional-guide.js';
+import {clinicalStart,regionNavigation,reconcileMenu} from './clinical-start.js';
 import {findingDestination,addFindingCue,matchFindings,installFindingPicker,noCombination} from './finding-search.js';
 import './atlas-references.js';
 import {clinicalQueries} from './search252-core.js';
@@ -741,7 +742,7 @@ const tileLabels={
 };
 function regionalFindings(region){
  if(region.id==='elbow')return elbowFindings;
- const joints={'upper-limb':['shoulder','elbow','wrist'],'lower-limb':['hip','knee','foot']}[region.id];
+ const {joints,extra}=regionNavigation[region.id]||{};
  const items=new Map([...region.items,...(region.id==='spine'?spineTopics:[])].map(item=>[item.url,item]));
  const colors=['#8de1cc','#92befa','#f7cb92','#e9acd6','#9edcdb','#f5b69d'];
  if(region.id==='hip')return hipFindings.map((g,i)=>({...g,icon:[colors[i%colors.length],quickPaths[i]]}));
@@ -753,9 +754,14 @@ function regionalFindings(region){
   })
  })).filter(g=>g.links.length);
  if(joints){
-  const links=joints.map(id=>regions.find(r=>r.id===id)).filter(Boolean)
+  const links=joints.map(([,id])=>regions.find(r=>r.id===id)).filter(Boolean)
    .map(r=>({title:r.name,url:'region.html?area='+r.id}));
   shortcuts.push({key:'joints',title:'Суставы',links,icon:[colors[5],quickPaths[7]]});
+ }
+ // Add dedicated clinical branches without changing existing persisted slot keys.
+ if(extra){
+  const [key,title]=extra,branch=regionalGuide(region.id).groups.find(g=>g.key===key);
+  shortcuts.push({key,title,head:branch.title,icon:[colors[4],quickPaths[4]]});
  }
  return shortcuts;
 }
@@ -987,27 +993,9 @@ function reconcileRoutes(){
   }
   return;
  }
- const targets=new Set(),visited=new Set();
- const priority=['.areaGuide419 a','#cards .atlasQuick a:not([hidden])','#cards .kQuick a',
-  '#cards>a.brainRow','#cards .consoleRoutes a','#cards .brainChildren a',
-  '#cards .kQuick+details a.brainRow','#cards .work [data-task=ssr]'];
- for(const selector of priority){
-  for(const a of document.querySelectorAll(selector)){
-   if(visited.has(a)||a.closest('.qGrid[hidden]'))continue;
-   visited.add(a);
-   const dest=a.getAttribute('href');
-   if(!dest||dest.startsWith('#'))continue;
-   const ctAnatomy=area==='temporal-bone'&&dest==='temporal-bone-ct.html'&&a.closest('.brainChildren');
-   a.toggleAttribute('data-repeat21',!ctAnatomy&&targets.has(dest)&&!a.closest('.atlasQuick'));
-   targets.add(dest);
-  }
- }
- for(const group of host.querySelectorAll('details')){
-  if(!group.closest('.consoleRoutes')&&!group.querySelector(':scope > .brainChildren'))continue;
-  group.toggleAttribute('data-repeat21',!group.querySelector('a:not([data-repeat21]),button'));
- }
+ reconcileMenu(area,host);
 }
-host.addEventListener('gridchange',reconcileRoutes);
+host.addEventListener('gridchange',e=>{if(e.target.isConnected)reconcileRoutes()});
 function render(){
  const combination=matchFindings(search.value,area);
  if(combination.explicit||combination.rows.length){
@@ -1050,14 +1038,13 @@ function render(){
   }
  }
  directSearch?.();
- reconcileRoutes();
  decorate19();
  const ct=ctModules.find(m=>m.area===area||(area==='face-neck'&&m.id==='face'));
  const term=search.value.toLowerCase().trim();
- if(ct&&(!term||[ct.title,...ct.aliases].some(t=>t.toLowerCase().includes(term)))){
+ if(ct&&((!term&&!regionNavigation[area]?.ct)||(term&&[ct.title,...ct.aliases].some(t=>t.toLowerCase().includes(term))))){
   const a=document.createElement('a');
   a.dataset.ctEntry='';
-  a.href=ct.id==='face'?'ct-face.html':'ct6.html?area='+ct.id;
+  a.href=regionNavigation[area]?.ct||(ct.id==='face'?'ct-face.html':'ct6.html?area='+ct.id);
   a.textContent=ct.id==='face'?'КТ · лицевой череп, орбиты и пазухи  ›':'КТ-артрография · '+ct.title+'  ›';
   a.style.cssText='display:block;background:#162c35;color:#86e3d5;border:1px solid #32515c;border-radius:10px;padding:10px;margin:6px 0;font:600 14px system-ui;text-decoration:none;grid-column:1/-1';
   a.prepend(makeBrainMenuIcon(ct.id==='face'?'bones':'base'));
@@ -1066,6 +1053,7 @@ function render(){
   host.prepend(a); empty.hidden=true;
  }
  updateStart?.();
+ reconcileRoutes();
 }
 function renderArea(){
  host.replaceChildren();
