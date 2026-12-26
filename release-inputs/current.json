@@ -3893,7 +3893,8 @@
     "anatomy-layers.js",
     "esur-zones.js",
     "space-geometry.js",
-    "atlas-navigation.js"
+    "atlas-navigation.js",
+    "clinical-start.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

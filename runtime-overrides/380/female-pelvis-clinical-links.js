@@ -7,7 +7,7 @@ const sections = {
   'mullerian-anomalies.html':['anomalies','Сравнить аномалии на МРТ'],
   'pelvic-prolapse.html':['prolapse','Открыть примеры динамической МРТ'],
   'cervical-cancer.html':['cervix','МРТ после химиолучевой терапии'],
-  'endometriosis.html':['anatomy','Карта эндометриоза · нормальная анатомия'],
+  'endometriosis.html':['anatomy','Анатомические ориентиры'],
   'bladder-urethra.html':['cysts','Влагалище, вульва и парауретральная область'],
 };
 const entry=sections[route];
@@ -20,6 +20,16 @@ if(entry){
   container.className='femalePelvisRelated';
   container.append(anchor);
   if(route==='cervical-cancer.html'){const old=document.createElement('a');old.href='female-pelvis-clinical.html#cervix';old.textContent='Прежняя галерея после ХЛТ';container.append(' · ',old);}
+  if(route==='endometriosis.html'){
+    const zone=new URLSearchParams(location.search).get('zone');
+    const chosen=/^[amp][rlc]$/.test(zone||'')?'&zone='+zone:'';
+    const layer=document.createElement('a');
+    layer.dataset.esurEntry='';
+    layer.href='female-pelvis-mri.html?layers=esur&series=629-contraste_&frame=10'+chosen;
+    layer.textContent='Компартменты ESUR на МРТ';
+    anchor.textContent='Анатомические ориентиры';
+    container.prepend(layer,' · ');
+  }
   const first=main.querySelector('h1');
   if(first)first.after(container);
   else main.prepend(container);

@@ -129,7 +129,14 @@ export function clippedView(view,{fixed=false,changed=()=>{},memory=new Map()}={
   if(img.complete){if(img.naturalWidth)draw();else if(img.src)failed()}
  }
  view.addEventListener('scroll',remember,{passive:true});
- const observer=typeof ResizeObserver==='function'?new ResizeObserver(draw):null;
+ // A clipped image can add a scrollbar, changing its own viewport during layout.
+ // Recalculate outside the current observer delivery to avoid feedback loops.
+ let pending;
+ function resized(){
+  if(!fixed||typeof requestAnimationFrame!=='function'){draw();return}
+  if(pending===undefined)pending=requestAnimationFrame(()=>{pending=undefined;draw()});
+ }
+ const observer=typeof ResizeObserver==='function'?new ResizeObserver(resized):null;
  observer?.observe(view);
  // In landscape the height cap may change while the element is shorter than that cap.
  const resize=()=>draw();

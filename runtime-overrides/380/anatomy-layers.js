@@ -1,7 +1,7 @@
 import {categories} from './atlas-point-colors.js';
 import {masks} from './space-masks22.js';
 import {catalog,group,axisFor,shapes,anchor} from './space-geometry.js';
-import {zones,caseURL} from './esur-zones.js';
+import {zones,caseURL,zoneExamples} from './esur-zones.js';
 const params=new URLSearchParams(location.search);
 const modes={spaces:'Пространства',fascia:'Фасции',peritoneum:'Брюшина',ligaments:'Связки и брыжейки',esur:'ESUR 2025'};
 const color=s=>s.kind==='esur'?({a:'#50d5ff',m:'#e2a8ff',p:'#ffb668'})[s.id[0]]:
@@ -144,9 +144,11 @@ export function attachLayers(sex,before,redraw,seek){
    detail.append(el('p','Примеры по структуре. Сторона поражения в примере может отличаться. Паховый канал относится к внетазовым локализациям.'));
    const [{cases},{esurCases}]=await Promise.all([import('./endometriosis-cases-data.js'),import('./endo-stage5-data.js')]);
    if(rev!==generation)return;
-   for(const id of zone[3].split(' ')){
-    const c=[...cases,...esurCases].find(x=>x.id===id);if(!c)continue;
-    const a=el('a',c.title+' →');
+   const names=Object.fromEntries([...cases,...esurCases].map(c=>[c.id,c.title]));
+   for(const {id,label,other} of zoneExamples(zone,names)){
+    if(!names[id])continue;
+    const a=el('a',label+' →');
+    if(other)a.style.borderColor='#bf9963';
     a.href=items.some(i=>i.id===selected)?caseURL(id,selected,series,frame):caseURL(id,selected,'629-contraste_',10);
     detail.append(a);
    }

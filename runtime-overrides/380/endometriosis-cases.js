@@ -1,4 +1,4 @@
-import {zones,normalURL} from './esur-zones.js';
+import {zones,normalURL,caseSide} from './esur-zones.js';
 import {femalePanel} from './female-console.js';
 import {data} from './endometriosis-data.js';
 
@@ -55,8 +55,14 @@ function renderCase(){const c=selected,root=el('realCase');root.replaceChildren(
  const back=make('div',null,'endoNorm f12-links');
  const q=new URLSearchParams(location.search),origin=q.get('zone');
  const links=zones.filter(z=>z[3].split(' ').includes(c.id));
+ const {prefix,other}=caseSide(origin,c.id);
+ if(prefix){
+  const side=make('strong',prefix);side.dataset.lesionSide='';
+  side.style.cssText='display:block;padding:6px 0;color:'+(other?'#ffd18d':'#9ae6d5');
+  stage.before(side);
+ }
  for(const [id,title] of links.sort((a,b)=>Number(b[0]===origin)-Number(a[0]===origin))){
-  const a=make('a','Норма · '+title);
+  const a=make('a',(id===origin?'Исходная зона · ':'Норма · ')+title);
   const from=id===origin&&q.get('endocase')===c.id&&/^63[01]-contraste_$|^629-contraste_$/.test(q.get('normalSeries'))&&/^[1-9]\d?$/.test(q.get('normalFrame'));
   a.href=from?normalURL(id,q.get('normalSeries'),q.get('normalFrame')):normalURL(id);
   back.append(a);

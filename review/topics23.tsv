@@ -10,12 +10,12 @@ wrist	278	81	24	239
 knee	419	139	57	285
 hip	73	46	14	97
 male-pelvis	197	116	60	247
-female-pelvis	486	139	78	509
-abdomen	207	56	18	109
+female-pelvis	488	139	78	509
+abdomen	207	56	18	108
 breast	161	104	46	196
 foot	159	100	16	108
 bones	179	24	19	169
 upper-limb	22	13	3	10
 lower-limb	61	16	7	50
-pelvis	419	40	23	273
+pelvis	399	33	17	259
 shared	232	12	0	0

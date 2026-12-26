@@ -53,11 +53,14 @@ body.adnexa { --mint:#93e5d4; --line:#324957; --dim:#b3c9d5; background:#101a23;
 .adnexa h1 a{color:inherit}
 .adnexa h1 a::before{content:'‹ ';color:var(--mint)}
 .adnexa:has(#ov-home:not([hidden])) h1 a::before{content:none}
-.adnexa :is([data-ad-off],#atlasTasks,#clinicalKeys,#clinicalBrief,#reading19,[data-diagnostic-navigator-slot],#real>h2,#real>label,.adObservation .fcBelow),
-.adnexa #ovDesk [hidden],.adnexa:has(#ov-home:not([hidden])) .ovNav,
-.adnexa[data-ad-mode=menu] :is(#formLink18,main>.atlasCite),
+/* Keep case visibility independent of :has() support in older WebViews. */
+.adnexa [data-ad-off],.adnexa #atlasTasks,.adnexa #clinicalKeys,.adnexa #clinicalBrief,
+.adnexa #reading19,.adnexa [data-diagnostic-navigator-slot],.adnexa #real>h2,.adnexa #real>label,
+.adnexa .adObservation .fcBelow,.adnexa #ovDesk [hidden],
+.adnexa[data-ad-mode=menu] #formLink18,.adnexa[data-ad-mode=menu] main>.atlasCite,
 .adnexa[data-ad-mode=torsion] #score>:not(#acute21),
 .adnexa[data-ad-mode=score] #acute21 {display:none!important}
+.adnexa:has(#ov-home:not([hidden])) .ovNav{display:none!important}
 .adnexa .ovNav{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:0 0 10px}
 .adnexa .ovNav a,.adLinks a,.adAlert,.adMore{display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;min-height:44px;background:#1a3040;border:1px solid var(--line);border-radius:11px;color:#c6e7ea;line-height:1.2;font-size:14px;box-sizing:border-box}
 .adnexa .ovNav a{padding:3px 1px;font-size:clamp(13px,3.55vw,16px)}

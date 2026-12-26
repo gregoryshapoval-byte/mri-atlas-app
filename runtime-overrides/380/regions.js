@@ -1,3 +1,4 @@
+import {clinicalStart} from './clinical-start.js';
 import {findingDestination,addFindingCue,matchFindings,installFindingPicker,noCombination} from './finding-search.js';
 import './atlas-references.js';
 import {clinicalQueries} from './search252-core.js';
@@ -612,6 +613,7 @@ if(r&&area!=='pelvis')mountGuide(document.querySelector('#moduleSearch').closest
 if(r&&area!=='pelvis')installFindingPicker(search,host.previousElementSibling,area);
 const directSearch=r&&!bones&&area!=='pelvis'?regionalSearch(r,groupedItems,search,host):null;
 // Keep links bound to the catalogue, including the original return parameters.
+const updateStart=clinicalStart(area,search,host);
 const quickPaths=[
  "M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0",
  "M4 3q14 6 8 18M20 3l-8 9M6 17l6-5",
@@ -1019,6 +1021,7 @@ function render(){
     host.append(row);
    }
   }else directSearch?.();
+  updateStart?.();
   return;
  }
  renderArea();
@@ -1058,6 +1061,7 @@ function render(){
   a.firstChild.style.cssText='width:40px;height:40px;flex:none';
   host.prepend(a); empty.hidden=true;
  }
+ updateStart?.();
 }
 function renderArea(){
  host.replaceChildren();

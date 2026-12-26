@@ -78,3 +78,27 @@ export function territory(axis,k){
  }
  return out;
 }
+
+// Side of the illustrated lesion from the case caption/finding, never inferred
+// from the map, another lesion in the series or the display orientation.
+const focusSide={
+ 'esur-round':'r','esur-inguinal':'both','esur-arc':'both','esur-usl-cor':'both',
+ 'esur-usl-blood':'r',usl:'r',ureter:'l',nerve:'l','nerve-obturator':'r',
+ 'nerve-femoral':'r','nerve-ihp':'r','nerve-roots':'r','nerve-sciatic':'r',
+ 'nerve-gluteal':'r','nerve-pudendal':'l'
+};
+export function caseSide(zone,id){
+ const side=focusSide[id],wanted=zones.some(z=>z[0]===zone)&&zone[1];
+ const lateral=wanted==='r'||wanted==='l';
+ const other=!!(lateral&&side&&side!=='both'&&wanted!==side);
+ const label=({r:'Справа',l:'Слева',both:'С обеих сторон'})[side]||'';
+ const prefix=other?'Другая сторона · '+label.toLowerCase():label;
+ return {prefix,other,rank:!lateral||side===wanted?0:side==='both'?1:other?3:2};
+}
+export function zoneExamples(zone,names){
+ return zone[3].split(' ').filter(Boolean).map(id=>{
+  const {prefix,other,rank}=caseSide(zone[0],id);
+  const title=names[id]||id;
+  return {id,other,rank,label:prefix?prefix+' — '+title:title};
+ }).sort((a,b)=>a.rank-b.rank);
+}

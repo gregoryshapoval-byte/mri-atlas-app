@@ -142,7 +142,74 @@ export async function scenarios22(context,base,cases=routeCases(),checkReturns=t
    assert.equal(await browserPage.locator('#real338 .post5-pair img').count(),2);
   }
  }catch(e){failures.push('return '+browserPage.url()+' '+e.message.slice(0,600))}
- finally{await browserPage.close()}
 
+ try{
+  for(const area of ['female-pelvis','breast','knee','foot']){
+   await browserPage.goto(base+'region.html?area='+area);
+   for(const width of [320,360,390,430]){
+    await browserPage.setViewportSize({width,height:760});
+    await browserPage.evaluate(pilotContract);
+   }
+  }
+  for(const url of ['endometriosis.html?tab=location','orads-mri.html?cat252=4#ov-guide']){
+   await browserPage.goto(base+url);
+   await browserPage.locator(url.startsWith('endo')?'.endoMapCard [data-endo-example]':'#ovGuideContent[data-criterion]').first().waitFor({state:'attached'});
+   await browserPage.evaluate(pilotContract);
+  }
+ }catch(e){failures.push('pilot '+browserPage.url()+' '+e.message.slice(0,600))}
+ finally{await browserPage.close()}
  return failures;
+}
+
+// Executed in the page, against actual controls, in the return-navigation shard.
+async function pilotContract(){
+ const q=selector=>document.querySelector(selector);
+ const all=selector=>[...document.querySelectorAll(selector)];
+ const check=(value,message)=>{if(!value)throw Error(location.href+' '+message)};
+ const params=new URLSearchParams(location.search);
+ if(location.pathname.endsWith('/region.html')){
+  const targets={'female-pelvis':'female-pelvis-mri.html',breast:'breast-bpe.html',knee:'knee-mri.html',foot:'foot-mri.html'};
+  const area=params.get('area');
+  check(q('.guidePair419 a')?.pathname.endsWith('/'+targets[area]),'wrong anatomy target');
+  const buttons=all('.guidePair419 > *, .areaGuide419 a');
+  check(buttons.length===(area==='breast'?7:6),'missing or duplicate shortcut');
+  check(buttons.every(b=>b.offsetWidth&&b.getBoundingClientRect().bottom<=innerHeight),'first screen');
+  check(document.documentElement.scrollWidth<=document.documentElement.clientWidth+1,'horizontal scroll');
+  return;
+ }
+ if(location.pathname.endsWith('/endometriosis.html')){
+  const rows=all('.endoMap button').slice(0,9);
+  check(rows.length===9,'ESUR map');
+  for(const [i,zone] of ['ar','ac','al','mr','mc','ml','pr','pc','pl'].entries()){
+   rows[i].click();
+   const dest=new URL(q('[data-esur-entry]').href);
+   check(dest.searchParams.get('zone')===zone&&dest.searchParams.get('layers')==='esur','map '+zone);
+   const examples=all('.endoMapCard [data-endo-example]');
+   check(examples.length>0&&!examples[0].textContent.startsWith('Другая сторона'),'order '+zone);
+   if(zone==='al')check(examples.some(e=>e.dataset.endoExample==='esur-round'&&e.textContent.startsWith('Другая сторона')),'contralateral example');
+  }
+  return;
+ }
+ const pick=(el,value)=>{el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}))};
+ const cat=q('#ovCategory'),criterion=q('#ovCriterion');
+ let total=0;
+ for(const {value:score} of [...cat.options]){
+  pick(cat,score);
+  for(const {value:id} of [...criterion.options]){
+   pick(criterion,id);total++;
+   check(q('#categoryChoices [aria-pressed=true]')?.dataset.category===score,'scheme '+id);
+   check(q('#ovGuideContent').dataset.criterion===id,'criteria '+id);
+   const link=q('[data-ov-example]'),note=q('[data-ov-missing]');
+   check(!q('.ovImage')?.getClientRects().length,'unrelated image '+id);
+   check(link?!note:note?.dataset.ovMissing===id,'missing state '+id);
+   if(link){
+    link.click();
+    check(new URL(location.href).searchParams.get('ovcase')===link.dataset.ovExample,'case '+id);
+    const back=all('#real button').find(b=>b.textContent==='Связанный критерий');
+    check(back,'return '+id);back.click();
+    check(cat.value===score&&criterion.value===id,'criterion lost '+id);
+   }
+  }
+ }
+ check(total===22,'O-RADS MRI coverage');
 }

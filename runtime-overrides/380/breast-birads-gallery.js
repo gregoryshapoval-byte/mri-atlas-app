@@ -115,9 +115,10 @@ export function exampleLinks(host,primary,category){
  if(category){
   if(category==='4B'||category==='4C'){
    more.textContent='Все примеры BI-RADS 4';
-   host.append(more,button);return;
+   const note=make('small','Отдельного МР-примера '+category+' нет.');
+   note.style.gridColumn='1/-1';host.append(note,more,button);return;
   }
-  const first=make('a',primary.score==='3'?'МРТ · ловушка':primary.score==='4'?'МРТ · 4A':'МРТ · '+primary.score);
+  const first=make('a','МР-пример · '+(primary.score==='3'?'3 · ловушка':primary.score==='4'?'4A':primary.score));
   first.href=primary.url;
   host.append(first);
  }

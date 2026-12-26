@@ -136,10 +136,10 @@ export function addWork(host,area,group){
   }catch(e){console.error(e);bar.append('Не удалось открыть раздел')}
   finally{pending=false}
  }
- for(const [key,text] of [['photos','МР-снимки'],['report','Описание']]){
+ for(const [key,text] of [['photos','МР-снимки'],['report','Описание и заключение']]){
   const b=document.createElement('button');b.type='button';b.textContent=text;b.dataset.mode=key;
   b.setAttribute('aria-expanded','false');
-  b.style.cssText='flex:1;min-height:44px;background:#173444;color:#a8e7dd;border:1px solid #396274;border-radius:10px;font:600 15px system-ui;margin:0';
+  b.style.cssText='min-width:0;white-space:normal;overflow-wrap:anywhere;flex:1;min-height:44px;background:#173444;color:#a8e7dd;border:1px solid #396274;border-radius:10px;font:600 15px system-ui;margin:0';
   b.onclick=()=>open(key);bar.append(b);
  }
  if(workspaces.get(id)?.holder.querySelector('[data-draft]'))bar.querySelector('[data-mode=report]').textContent='Черновик';

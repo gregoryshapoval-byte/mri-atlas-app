@@ -80,6 +80,9 @@ function moveTo(element) {
 
 function rememberView(hash, changes) {
   const url = new URL(location.href);
+  if(hash==='ov-guide'||hash==='schemes'){
+    url.searchParams.delete('ovcase');url.searchParams.delete('frame');
+  }
   for (const [key,value] of Object.entries(changes)) {
     if (value) url.searchParams.set(key,value);
     else url.searchParams.delete(key);
@@ -229,12 +232,23 @@ function renderGuide(pattern='') {
   const target = $('#ovGuideContent');
   const text = h('div',null,'ovCriterionText');
   const scheme = h('div',null,'ovGuideFigure');
+  target.dataset.criterion=id;
+  if($('#categoryChoices [aria-pressed=true]')?.dataset.category!==score)
+    $('#categoryChoices [data-category="'+score+'"]')?.click();
   scheme.innerHTML = caseDiagram(id,title);
   text.append(h('h3',title),h('p',when),h('p',comment),h('p',row.risk,'muted'));
   const actions = h('div',null,'ovActions');
   const multiEndo = id==='multi' && pattern==='endoMulti';
   const galleryCase = !multiEndo && criterionToGallery[id];
-  if (galleryCase) actions.append(action('Связанный МР-пример',()=>showCase(galleryCase,true)));
+  if(galleryCase){
+    const open=action('Связанный МР-пример',()=>showCase(galleryCase,true));
+    open.dataset.ovExample=galleryCase;actions.append(open);
+  }else{
+    const note=h('p','Для этого критерия нет отдельного МР-примера. Ниже показана схема.');
+    note.dataset.ovMissing=id;
+    note.style.cssText='padding:9px 11px;background:#1a303d;color:#cee4ef;border-radius:9px';
+    text.append(note);
+  }
   actions.append(action('Все схемы категории',()=>{
     const schemes = $('#schemes');
     schemes.open = true;
@@ -247,16 +261,23 @@ function renderGuide(pattern='') {
     variantExamples[id] ?? examples[score];
   const exampleTitle = row.cases.find(([key])=>key===exampleKind)[1];
   const worked = h('details',null,'ovWorked');
-  worked.append(h('summary','Учебный пример описания и заключения'),
+  worked.append(h('summary','Описание и заключение · учебный пример'),
     h('p',exampleTitle),h('p',description),h('h4','Заключение'),h('p',conclusion));
   target.replaceChildren(text,scheme,actions);
   if (galleryCase) target.append(h('p','Категория в учебном примере предполагает полный протокол. По отдельным опубликованным кадрам оценка ограничена.','muted'));
   if(exampleKind===id)target.append(worked);
+  else if(!galleryCase)target.append(h('p','Отдельного примера описания и заключения для этого варианта пока нет.','muted'));
 }
 
 function rememberCriterion() {
   rememberView('ov-guide',{cat252:category.value,oradsCase252:criterion.value});
 }
+$('#categoryChoices').addEventListener('click',event=>{
+  const score=event.target.closest('button[data-category]')?.dataset.category;
+  if(!score||score===category.value)return;
+  showGuide(score);
+  rememberView('schemes',{cat252:score,oradsCase252:criterion.value});
+});
 category.onchange = () => {showGuide(category.value); rememberCriterion();};
 criterion.onchange = () => {renderGuide(); rememberCriterion();};
 
@@ -323,6 +344,8 @@ function update() {
     values.pattern==='endoMulti' ? 'multi' :
     (values.pattern==='solid' ? kineticCriteria[values.kinetics] : morphologyCriteria[values.pattern]);
   actions.append(action('Критерии категории '+result.score,()=>showGuide(result.score,kind,true,values.pattern)));
+  if(kind&&(values.pattern==='endoMulti'||!criterionToGallery[kind]))
+    box.append(h('p','Для этого варианта нет отдельного МР-примера. Откройте критерии категории.','muted'));
   if (values.pattern!=='endoMulti' && criterionToGallery[kind]) actions.append(action('Связанный МР-пример',()=>{
     showGuide(result.score,kind);
     rememberView('ov-guide',{cat252:String(result.score),oradsCase252:criterion.value});
