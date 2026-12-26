@@ -46,7 +46,7 @@ const views = new Set(viewButtons.map(button => button.dataset.searchView));
 const areas = [...new Set(catalog.flatMap(scopesFor))].sort((a, b) => a.localeCompare(b, 'ru'));
 const area = document.createElement('select');
 area.id = 'searchArea252';
-area.append(new Option('Весь атлас', ''), ...areas.map(name => new Option(name, name)));
+area.append(new Option('Весь атлас', ''), ...areas.map(name => new Option(name==='Малый таз'?'Женский и мужской таз':name, name)));
 const areaLabel = document.createElement('label');
 areaLabel.htmlFor = area.id;
 areaLabel.textContent = 'Область';
@@ -83,7 +83,9 @@ function searchCard(entry, query) {
   title.textContent = entry.title;
   const type = document.createElement('p');
   type.className = 'searchMeta252';
-  type.textContent = entry.kind + (entry.area ? ' · ' + entry.area : '');
+  const section=entry.area==='Малый таз'?(/^(female-|orads-|fibroids|adenomyosis|endometri|cervical-|mullerian-)/.test(entry.url)?'Женский таз':
+   /^(male-|prostate-|testis-)/.test(entry.url)?'Мужской таз':'Женский и мужской таз'):entry.area;
+  type.textContent=entry.kind+(section?' · '+section:'');
   link.append(title, type);
   addFindingCue(link,entry.cue);
   if (query && entry.text) {

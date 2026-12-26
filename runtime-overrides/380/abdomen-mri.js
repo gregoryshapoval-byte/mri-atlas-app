@@ -1,3 +1,4 @@
+import './atlas-navigation.js';
 import {categories,paintPoint} from './atlas-point-colors.js';
 import {masks} from './space-masks22.js';
 import {attachLayers} from './anatomy-layers.js';
@@ -19,7 +20,7 @@ let {s=1,i=12,z=1,x=128,y=128,show=true}=JSON.parse(sessionStorage.getItem(key)|
 const query=new URLSearchParams(location.search)
 const route=Number(query.get('level'))
 const requested=route===6?2:route>=2?route+1:route
-const restore=performance.getEntriesByType('navigation')[0]?.type==='back_forward'&&history.state?.abdMR79
+const restore=['back_forward','reload'].includes(performance.getEntriesByType('navigation')[0]?.type)&&history.state?.abdMR79
 if(restore)({s,i,x,y,z,show}=restore)
 else if(query.has('level')&&levels[requested]){s=1;i=levels[requested][2];z=1;x=y=128;show=true}
 else if(query.has('slice')&&/^\d+$/.test(query.get('slice'))){s=1;i=+query.get('slice');x=y=128;z=1;show=true}
@@ -93,7 +94,7 @@ function draw(){
  }
  if(s&&show&&exact&&near===levels[2])msg+=' · Пунктирные кольца — ориентировочные зоны, контуры желез на этой серии не прослеживаются уверенно.'
  $('txt').textContent=msg||(show?'Нет точечных ориентиров на срезе.':'')
- const state={s,i,x,y,z,show,linked:layered}
+ const state={s,i,x,y,z,show,linked:layered,layers:layers.snapshot()}
  sessionStorage.setItem(key,JSON.stringify(state))
  clearTimeout(persistTimer)
  persistTimer=setTimeout(()=>history.replaceState({...history.state,abdMR79:state},''),100)
@@ -110,7 +111,7 @@ $('zoom').onclick=()=>{z=z===1?2:z===2?3:1;draw()}
 $('pos').oninput=e=>{i=+e.target.value;draw()}
 $('prev').onclick=()=>{i--;draw()};$('next').onclick=()=>{i++;draw()}
 document.addEventListener('click',e=>{
- if(e.target.closest('a'))history.replaceState({...history.state,abdMR79:{s,i,x,y,z,show,linked:layered}},'')
+ if(e.target.closest('a'))history.replaceState({...history.state,abdMR79:{s,i,x,y,z,show,linked:layered,layers:layers.snapshot()}},'')
 },true)
 let drag
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,x,y,i]}
@@ -119,4 +120,5 @@ canvas.onpointermove=e=>{if(!drag)return
  if(z===1)i=drag[4]+Math.round(dy/13)
  else{x=drag[2]+dx*k;y=drag[3]+dy*k}draw()}
 canvas.onlostpointercapture=()=>drag=null
+if(restore?.layers)layers.restore(restore.layers);
 draw()

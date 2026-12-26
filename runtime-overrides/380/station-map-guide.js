@@ -1,3 +1,4 @@
+import './atlas-navigation.js';
 // Explanatory examples, independent of the simulator's ROI and acquisition.
 const breast = [
  ['MSI','Куда поставить ROI в неоднородном узле?','Где сигнал растёт быстрее всего',

@@ -92,7 +92,7 @@ export function attachLayers(sex,before,redraw,seek){
   selected='';
   visible=!!active.size;refresh();update();
  }));
- check('Подписи',true,on=>{labels=on;update()});
+ const labelsBox=check('Подписи',true,on=>{labels=on;update()});
  const pick=el('select');pick.setAttribute('aria-label','Структура или компартмент');
  pick.add(new Option('Все структуры включённых слоёв',''));
  for(const id of ids)pick.add(new Option(titleFor(id),id));
@@ -166,6 +166,14 @@ export function attachLayers(sex,before,redraw,seek){
  eye.textContent=visible?'Скрыть':'Показать';eye.setAttribute('aria-pressed',String(visible));
  if(active.has('esur'))open.textContent='ESUR · слои';
  return {
+  snapshot(){return {active:[...active],selected,labels,visible}},
+  restore(state){
+   if(!Array.isArray(state?.active)||!state.active.every(k=>available.includes(k)))return;
+   active.clear();for(const k of state.active)active.add(k);
+   selected=validZone(state.selected)||ids.includes(state.selected)?state.selected:'';
+   labelsBox.checked=labels=!!state.labels;
+   visible=!!state.visible;update();
+  },
   get serial(){return serial},
   get focus(){return visible?selected:''},
   locate(x,y){

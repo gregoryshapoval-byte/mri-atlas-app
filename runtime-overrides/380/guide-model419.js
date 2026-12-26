@@ -1,3 +1,4 @@
+import './atlas-navigation.js';
 // Each model supplies an offline 2D route. Avoid initializing a broken scene.
 export async function startModel(modulePath,url,title,image){
  const host=document.getElementById('viewport');

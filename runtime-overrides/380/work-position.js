@@ -81,7 +81,7 @@ function positionKey(url){
 }
 function save(){
  remember();
- if(!first('atlas-ab')||one('#viewers'))return;
+ if(!first('atlas-ab,.pcStrip,.fcStrip,#kReader[open],.shBar,.wBar')||one('#viewers'))return;
  const entry=reference();if(!entry)return;
  const ids=[...groupPicks,...casePicks,'#frame','#wrist-case-photos select'];
  const choices=ids.filter(s=>value(s)!==null).map(s=>[s,value(s)]);
@@ -89,6 +89,7 @@ function save(){
  const shot=first('#photos274>figure')?.id;
  const data={choices,full,shot,collapsed:all('[data-choice15]').map(group=>one(casePicks.join(','),group)?.id).filter(Boolean),scroll:scrollY,body:one('#kReader[open] .kBody')?.scrollTop,
   expanded:all('.review13').map(n=>n.getAttribute('aria-expanded')==='true'),kReview:one('.kReview')?.open};
+ try{history.replaceState({...history.state,atlasCase:{url:current(),data}},'')}catch{}
  write(positionKey(entry.url),data);
  if(entry.url!==current()&&!one('#kReader[open]'))write(positionKey(current()),data);
 }
@@ -140,7 +141,8 @@ function fold(el){
 export function installWork(){
  const dest=current(),back=read(returnKey),kind=performance.getEntriesByType('navigation')[0]?.type;
  const fromAtlas=/\/(brain|[\w-]+-mri|[\w-]+-ct)\.html/.test(document.referrer);
- const saved=(back===dest||fromAtlas||kind==='back_forward'||kind==='reload')?read(positionKey(dest)):null;
+ const record=history.state?.atlasCase;
+ const saved=['back_forward','reload'].includes(kind)&&record?.url===dest?record.data:(back===dest||fromAtlas||kind==='back_forward'||kind==='reload')?read(positionKey(dest)):null;
  if(back)write(returnKey,null);
  document.head.append(create('style',`
  [data-choice15]{display:none!important}
@@ -163,7 +165,7 @@ export function installWork(){
    const holder=create('span');holder.style.cssText='float:right;margin-inline-start:4px';
    title.before(holder);historyButton(holder);
   }
-  if(!loaded&&first('atlas-ab')&&!one('#viewers')){
+  if(!loaded&&first('atlas-ab,.pcStrip,.fcStrip,#kReader[open],.shBar,.wBar')&&!one('#viewers')){
    loaded=true;
    requestAnimationFrame(()=>{if(saved)restore(saved,dest);remember()});
   }
@@ -187,6 +189,7 @@ export function installWork(){
    check();remember();
   });
  },true);
+ document.addEventListener('click',e=>{if(e.target.closest?.('a[href]'))save()},true);
  window.addEventListener('pagehide',save);
  window.addEventListener('pageshow',check);
  window.addEventListener('hashchange',()=>requestAnimationFrame(()=>{check();remember()}));

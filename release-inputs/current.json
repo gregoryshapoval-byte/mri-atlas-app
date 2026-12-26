@@ -1437,7 +1437,9 @@
     "temporal-bone-ct.html",
     "temporal-bone-fiesta-labels.json",
     "temporal-bone-fiesta.html",
-    "temporal-bone-t1-labels.json"
+    "temporal-bone-t1-labels.json",
+    "brain-module-layout.js",
+    "neuro-glossary299.html"
   ],
   "generated": [
     "app-version-data.js",
@@ -3890,7 +3892,8 @@
     "ct-face-private.js",
     "anatomy-layers.js",
     "esur-zones.js",
-    "space-geometry.js"
+    "space-geometry.js",
+    "atlas-navigation.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

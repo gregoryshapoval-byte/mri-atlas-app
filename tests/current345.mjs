@@ -101,4 +101,38 @@ for(const e of catalog){assert.equal(typeof e.id,'string');assert(e.id);assert(!
 for(const id of ['smart2024','smart-rifil','smart-hope'])assert(fs.readFileSync(path.join(root,'perianal-cases.html'),'utf8').includes('id="'+id+'"'));
 console.log('PASS current search: published destinations preserved, exact primary routes/aliases, filters, empty states and existing clinical queries.');
 
+// Console shortcuts must keep their scope and open real atlas pages.
+{
+ const {routesForQuery}=await import(pathToFileURL(path.join(root,'search252-core.js')));
+ const targets=(q,scope='')=>routesForQuery(q,scope).map(({url})=>{
+  const [file]=url.split(/[?#]/);
+  assert(fs.existsSync(path.join(root,file)),q+' → '+url);
+  return url;
+ });
+ const [female,male]=targets('фасции таза');
+ assert.match(female,/^female-pelvis-mri\.html\?layers=spaces&/);
+ assert.match(male,/^male-pelvis-mri\.html\?layers=spaces&/);
+ for(const [scope,dest] of [['male',male],['female',female]]){
+  assert.deepEqual(targets('пространства малого таза',scope+'-pelvis'),[dest]);
+  assert.match(targets('мезоректум',scope+'-pelvis')[0],/space262=mesorectum/);
+ }
+ assert.equal(targets('мезоректальная фасция').filter(x=>x.includes('space262=mrf')).length,2);
+ assert(targets('MRF').some(x=>x.startsWith('rectal-cancer.html')));
+ assert.deepEqual(targets('фасции таза','knee'),[]);
+ assert.deepEqual(targets('компартменты','male-pelvis'),[]);
+ assert.match(targets('компартменты','female-pelvis')[0],/female-pelvis-mri\.html\?layers=esur/);
+ assert.match(targets('фасция Герота')[0],/abdomen-mri\.html\?layers=spaces&space262=renal-fascia/);
+ for(const [term,alias,dest] of [
+  ['пульпозное ядро','nucleus pulposus','spine-mri.html'],
+  ['наружный мениск','латеральный мениск','knee-mri.html'],
+  ['бурсы локтя','сумки локтя','elbow-mri.html'],
+  ['бурсы ТБС','сумки ТБС','hip-mri.html'],
+  ['невринома','контрастирование шванномы','vestibular.html'],
+  ['анатомия голеностопа','голеностоп норма','foot-mri.html']
+ ]){
+  assert.deepEqual(targets(term),targets(alias),term);
+  assert.equal(targets(term)[0]?.split(/[?#]/)[0],dest,term);
+ }
+}
+
 await import('./technical-search.mjs');

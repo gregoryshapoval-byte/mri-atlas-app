@@ -1,3 +1,4 @@
+import './atlas-navigation.js';
 // One compact work area per organ. The existing organ menu owns case dialogs.
 const organ=location.pathname.split('/').pop().split('.')[0]
 const root=document.createElement('div')

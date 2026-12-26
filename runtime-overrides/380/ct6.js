@@ -1,3 +1,4 @@
+import './atlas-navigation.js';
 import {ctColor} from './atlas-point-colors.js';
 import {modules} from './ct6-modules.js';
 import {points} from './ct6-marks.js';
@@ -177,6 +178,13 @@ const save=()=>{
  try{localStorage.setItem('ct6.'+m.id,JSON.stringify({series,positions,w,mask,dots,mrIndex,mrSeries,category:dense&&!review?category:-1}))}catch{}
 };
 const current=()=>m.series[series];
+function saveVisit(){
+ if(!m||$('viewer').hidden||!current())return;
+ const view={id:m.id,series,positions,w,mask,dots,mrIndex,mrSeries,category,zoom,x,y};
+ try{history.replaceState({...history.state,ctVisit:view},'')}catch{}
+}
+window.addEventListener('pagehide',saveVisit);
+document.addEventListener('click',e=>{if(e.target.closest?.('a[href]'))saveVisit()},true);
 function go(s,j){
  if(s!==series){series=s;resetZoom()}
  f=clamp(j,current()[1]);positions[s]=f;selected=0;
@@ -440,6 +448,9 @@ async function openStudy(module){
  rows=dense?faceRows():points[m.id];
  let st={};
  try{st=JSON.parse(localStorage.getItem('ct6.'+m.id))||{}}catch{}
+ const visit=history.state?.ctVisit;
+ const returning=visit?.id===m.id&&['back_forward','reload'].includes(performance.getEntriesByType('navigation')[0]?.type);
+ if(returning)st=visit;
  if(dense&&Number.isInteger(st.category)&&(st.category>=0||st.category===-2)){category=st.category;fillCategories();rows=faceRows()}
  positions=m.series.map((s,i)=>clamp(st.positions?.[i]??s[2],s[1]));
  w=st.w??(m.windows&&m.mr&&!dense?1:0);mask=!!st.mask;dots=st.dots!==false;
@@ -450,8 +461,11 @@ async function openStudy(module){
  $('plane').replaceChildren(...m.series.map(([name],i)=>new Option(name,i)));
  drawWindows();resetZoom();
  const params=new URLSearchParams(location.search),n=Number(params.get('n'));
- if(dense&&Number.isInteger(n)&&n>=1&&n<=210){st.series=n<=121?0:1;positions[st.series]=n-(st.series?122:1);w=Number(params.get('w')==='1');drawWindows()}
+ if(!returning&&dense&&Number.isInteger(n)&&n>=1&&n<=210){st.series=n<=121?0:1;positions[st.series]=n-(st.series?122:1);w=Number(params.get('w')==='1');drawWindows()}
  const first=st.series??0;go(first,positions[first]);
+ if(returning&&[st.zoom,st.x,st.y].every(Number.isFinite)&&st.zoom>=1&&st.zoom<=5){
+  zoom=st.zoom;x=st.x;y=st.y;
+ }
 }
 if(local)$('back').onclick=e=>{e.preventDefault();$('viewer').hidden=true;$('library').hidden=false;document.title='КТ · Нормальная анатомия'};
 home().catch(showError);

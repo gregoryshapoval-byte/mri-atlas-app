@@ -89,7 +89,80 @@ const routes19=[
  ['wrist','Кисть и запястье','wrist-clinical.html','ТФХК · повреждения и имитаторы',
   ['триангулярный фиброхрящ','треугольный фиброхрящ','повреждение триангулярного фиброхряща','разрыв триангулярного фиброхряща']],
 ].map(([id,area,url,title,keys])=>[id,area,url,title,keys.map(searchText)]);
+// Reviewed anatomy destinations are shared by the home search and each regional menu.
+// Match complete short queries only. A diagnostic qualifier must not be discarded.
+const normalRoutes=[];
+function anatomy(id,area,url,title,aliases,kind='Анатомический атлас'){
+ normalRoutes.push({id,area,url,title,kind,keys:aliases.split('|').map(normalize)});
+}
+for(const [id,area,url,words] of [
+ ['brain','Головной мозг','brain.html?set=multiplanar','головного мозга|мозга|гм'],
+ ['orbits','Орбиты','orbits-anatomy.html','орбит|орбиты'],
+ ['temporal-bone','Височная кость','temporal-bone-t1.html','височной кости|височных костей'],
+ ['face-neck','Лицо и шея','face-neck-mri.html','шеи|лица и шеи'],
+ ['spine','Позвоночник','spine-mri.html','позвоночника|поясничного отдела'],
+ ['shoulder','Плечо','shoulder-mri.html','плеча|плечевого сустава'],
+ ['elbow','Локтевой сустав','elbow-mri.html','локтя|локтевого сустава'],
+ ['wrist','Кисть и запястье','wrist-mri.html','запястья|лучезапястного сустава|лзс'],
+ ['wrist','Кисть и запястье','hand-mri.html','кисти'],
+ ['hip','Тазобедренный сустав','hip-mri.html','тбс|тазобедренного сустава'],
+ ['knee','Коленный сустав','knee-mri.html','колена|коленного сустава'],
+ ['foot','Голеностоп и стопа','foot-mri.html','голеностопа|голеностопного сустава|стопы'],
+ ['abdomen','Брюшная полость','abdomen-mri.html','живота|брюшной полости'],
+ ['female-pelvis','Женский таз','female-pelvis-mri.html','женского таза|таза|малого таза'],
+ ['male-pelvis','Мужской таз','male-pelvis-mri.html','мужского таза|таза|малого таза'],
+ ['upper-limb','Верхняя конечность','upper-limb-mri.html','верхней конечности'],
+ ['lower-limb','Нижняя конечность','lower-limb-mri.html','нижней конечности'],
+ ['bones','Кости и костный мозг','bone-normal.html','костного мозга']
+]){
+ const keys=words.split('|').flatMap(w=>['анатомия '+w,'мр анатомия '+w,'нормальная анатомия '+w,'мрт '+w+' норма','анатомия мрт '+w]);
+ keys.push(area+' норма','норма '+area,'анатомия '+area);
+ if(id==='foot')keys.push('голеностоп норма','мрт голеностоп норма','норма голеностоп');
+ anatomy(id,area,url,area+' · нормальная анатомия',keys.join('|'));
+}
+anatomy('spine','Позвоночник','spine-mri.html?series=625-contraste_t2&frame=8&structure=1545','Студенистое (пульпозное) ядро · T2','пульпозное ядро|студенистое ядро|пульпозное ядро диска|ядро межпозвонкового диска|nucleus pulposus');
+anatomy('knee','Коленный сустав','knee-mri.html?series=653-contraste_dp&frame=55&structure=1703','Латеральный мениск · PD-SPIR','латеральный мениск|наружный мениск|анатомия латерального мениска');
+anatomy('knee','Коленный сустав','knee-mri.html?series=653-contraste_dp&frame=74&structure=1708','Медиальный мениск · PD-SPIR','медиальный мениск|внутренний мениск|анатомия медиального мениска');
+const elbowBags='сумки локтя|сумки локтевого сустава|бурсы локтя|бурсы локтевого сустава|локтевые сумки';
+anatomy('elbow','Локтевой сустав','elbow-mri.html?series=642-contraste_dpfs&frame=24&structure=2387','Подкожная сумка локтевого отростка',elbowBags+'|сумка локтевого отростка|локтевая сумка');
+anatomy('elbow','Локтевой сустав','elbow-mri.html?series=642-contraste_dpfs&frame=47&structure=2390','Двуглаволучевая сумка',elbowBags+'|двуглаволучевая сумка|бицепиторадиальная сумка');
+const hipBags='сумки тбс|бурсы тбс|сумки тазобедренного сустава|бурсы тазобедренного сустава|сумки бедра';
+anatomy('hip','Тазобедренный сустав','hip-mri.html?series=632-contraste_dpfs&frame=27&structure=2416','Вертельные сумки средней ягодичной мышцы',hipBags+'|вертельные сумки|вертельная сумка');
+anatomy('hip','Тазобедренный сустав','hip-mri.html?series=632-contraste_dpfs&frame=23&structure=2423','Подвздошно-гребенчатая сумка',hipBags+'|подвздошно гребенчатая сумка|подвздошно гребешковая сумка');
+for(const [sex,area,series,frame] of [['female','Женский таз',629,10],['male','Мужской таз',312,12]]){
+ const add=(name,word,aliases)=>anatomy(sex+'-pelvis',area,sex+'-pelvis-mri.html?layers=spaces&series='+series+'-contraste_&frame='+frame+(word?'&space262='+word:''),area+' · '+name,aliases);
+ add('фасции и пространства','','фасции таза|пространства таза|фасции малого таза|пространства малого таза|тазовые фасции|фасции и пространства таза|фасции и пространства малого таза|фасции '+(sex==='female'?'женского':'мужского')+' таза');
+ add('мезоректум','mesorectum','мезоректум|мезоректальная клетчатка');
+ add('мезоректальная фасция','mrf','анатомия мезоректальной фасции|фасция мезоректума');
+}
+const female=(url,title,keys,kind)=>anatomy('female-pelvis','Женский таз',url,title,keys,kind);
+female('female-pelvis-mri.html?layers=esur&series=629-contraste_&frame=10','Компартменты на МРТ · ESUR','компартменты|компартменты таза|компартменты малого таза|компартменты эндометриоза|компартменты esur|карта эндометриоза|компартменты женского таза|эндометриоз компартменты');
+female('female-pelvis-clinical.html?vagcase=gartner&frame=0#cysts','Киста гартнерова хода','киста гартнерова хода|киста гартнера|гартнера|гартнерова киста|киста гарнера|гартнеров ход|киста гартнеровского хода','Клинический пример');
+female('endometriosis.html?tab=cases&endocase=nerve-roots','Эндометриоз · корешки S3–S4','сплетение s3 s4|крестцовое сплетение s3 s4|эндометриоз s3 s4','Клинический пример');
+anatomy('pelvis','Малый таз','perianal-cases.html#stage8Classification','Свищи · Parks, St James и Garg','свищ st james|свищи st james|st james|st james свищ|свищ ст джеймс|классификация st james','Классификация');
+const schwannoma='невринома|шваннома|контрастирование невриномы|контрастирование шванномы|невринома с контрастом';
+anatomy('temporal-bone','Височная кость','vestibular.html#real300','Вестибулярная шваннома · МР-примеры Koos',schwannoma+'|невринома слухового нерва','Клинический пример');
+anatomy('orbits','Орбиты','orbit-tumors.html?topic=schwannoma','Шваннома орбиты',schwannoma+'|невринома орбиты','Клинический пример');
+anatomy('abdomen','Брюшная полость','abdomen-mri.html?layers=spaces&slice=16','Фасции и пространства живота','фасции живота|пространства живота|фасции брюшной полости|забрюшинные пространства|фасции и пространства живота');
+anatomy('abdomen','Брюшная полость','abdomen-mri.html?layers=spaces&space262=renal-fascia&slice=16','Почечная фасция','фасции почек|почечная фасция|почечные фасции|фасция герота');
+anatomy('abdomen','Брюшная полость','abdomen-mri.html?layers=spaces&space262=lesser&slice=12','Сальниковая сумка','сальниковая сумка|bursa omentalis');
+function anatomyMatches(value,scope){
+ const q=normalize(value);
+ return normalRoutes.filter(r=>r.keys.includes(q)&&(!scope||scope===r.area||scope===r.id||
+  (['Малый таз','pelvis'].includes(scope)&&r.id.endsWith('-pelvis'))||
+  (r.id==='pelvis'&&['male-pelvis','female-pelvis'].includes(scope))||
+  (r.url==='vestibular.html#real300'&&['brain','Головной мозг'].includes(scope))))
+ .map(({title,kind,area,url})=>({title,kind,area,url,normalOnly:true}));
+}
 export function routesForQuery(value,scope=''){
+ const curated=anatomyMatches(value,scope);
+ if(curated.length)return curated;
+ // MRF also has staging and case routes. Retain them alongside the two normal series.
+ const fascia=searchText(value)===searchText('MRF')?anatomyMatches('фасция мезоректума',scope):[];
+ if(fascia.length){
+  const cases=directCases(value,scope).map(hit=>({...hit,area:'Малый таз'}));
+  return [...cases,...fascia];
+ }
  const male=scope==='male-pelvis';
  if(['male-pelvis','female-pelvis'].includes(scope))scope='pelvis';
  const key=searchText(value);

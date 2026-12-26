@@ -8,7 +8,7 @@ function snapshot(p){
  const a=p.ann;
  const field=a.fieldSelection&&Object.keys(a.fieldHits?.metadata||{}).find(k=>a.fieldHits.metadata[k]===a.fieldSelection);
  return {series:p.series.id,index:p.index,pose:pick(p,pose),
-  relative:relativePose(p),display:saveDisplay(p),
+  layers:p.tissueLayer?.snapshot(),relative:relativePose(p),display:saveDisplay(p),
   wristLandmark:a.wristLandmark,wristAllLabels:a.wristAllLabels,bursaeOnly:a.bursaeOnly,
   flags:pick(a,flags),selected:a.selected,field,page:a.labelPage,
   groups:[...a.enabled].map(([k,v])=>[k,[...v]]),hidden:[...a.hiddenStructures],choices:[...a.maskChoices]};
@@ -45,6 +45,7 @@ function restore(p,v){
   a.data.bursaMenu.isolate(a,v.bursaeOnly);
   if(v.bursaeOnly&&v.selected>=2387&&v.selected<=2391)a.enterBursa?.(v.selected);
  }
+ p.tissueLayer?.restore(v.layers);
  a.selected=v.selected;
  a.pendingPosition={series:v.series,index:v.index,field:v.field,page:v.page};
  a.filtersUI();a.syncSwitches();p.syncFitBaseline?.();p.transform();a.render();
@@ -54,17 +55,23 @@ export function setupPosition(key,getPanels,getGroup){
  const path='atlas-position-1:'+key;
  const entry=performance.getEntriesByType('navigation')[0]?.type;
  let state,secondary;
+ const url=location.pathname+location.search;
  try{
-  const record=JSON.parse(sessionStorage.getItem(path));
-  if(record?.url===location.pathname+location.search&&
-    (!location.search||['reload','back_forward'].includes(entry)))state=record;
+  const returning=['reload','back_forward'].includes(entry);
+  const record=returning&&history.state?.atlasPose||JSON.parse(sessionStorage.getItem(path));
+  if(record?.url===url&&(!location.search||returning))state=record;
  }catch{}
- window.addEventListener('pagehide',()=>{
+ function save(){
   const panels=getPanels();
   if(!panels.length||!panels.every(p=>p.ann&&p.stage.clientWidth&&p.stage.clientHeight))return;
-  try{sessionStorage.setItem(path,JSON.stringify({url:location.pathname+location.search,
-   group:getGroup(),linked:document.querySelector('#link')?.checked,panels:panels.map(snapshot)}))}catch{}
- });
+  const record={url,group:getGroup(),linked:document.querySelector('#link')?.checked,panels:panels.map(snapshot)};
+  // Multiple visits to the same module may have different windows, landmarks and zoom.
+  try{history.replaceState({...history.state,atlasPose:record},'')}catch{}
+  try{sessionStorage.setItem(path,JSON.stringify(record))}catch{}
+ }
+ window.addEventListener('pagehide',save);
+ document.addEventListener('click',e=>{if(e.target.closest?.('a[href]'))save()},true);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
  return {
   initial(data,defaults){
    if(!Array.isArray(state?.panels)||![1,2].includes(state.panels.length)||

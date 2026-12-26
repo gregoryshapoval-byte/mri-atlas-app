@@ -1,3 +1,4 @@
+import './atlas-navigation.js';
 // Older Android WebViews lack these two ES2022 methods. Leave native implementations intact.
 if(typeof Object.hasOwn!=='function'){
  Object.defineProperty(Object,'hasOwn',{configurable:true,writable:true,

@@ -1,3 +1,4 @@
+import './atlas-navigation.js';
 // On return to the navigator, persist the exact frame reached within the selected topic.
 const params=new URLSearchParams(location.search),entry=params.get('navEntry'),key='wristNavigator14-v1';
 function remember(){
