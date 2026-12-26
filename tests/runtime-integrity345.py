@@ -11,6 +11,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from runtime_current import CONFIG, manifest, validate_assets, asset_name, Exclusions
 from apk_manifest import info
+from image_aliases import INDEX, image_aliases, index_bytes, verify_archive
 import build_current
 
 
@@ -69,12 +70,61 @@ class Integrity(unittest.TestCase):
                 policy.check_links('view.html', link)
         policy.check_links('view.html', b'old.json new-old.js')
 
+    def test_share_only_reviewed_identical_images(self):
+        with tempfile.TemporaryDirectory() as directory:
+            files = {}
+            for name in ('one.jpg', 'two.jpg', 'three.jpg', 'four.png', 'page.html'):
+                files[name] = Path(directory) / name
+                files[name].write_bytes(b'original')
+            digest = hashlib.sha256(b'original').hexdigest()
+            group = {digest: ['one.jpg', 'two.jpg']}
+            self.assertEqual(image_aliases(files, group), {'two.jpg': 'one.jpg'})
+            self.assertEqual(image_aliases(files, {}), {})
+            for invalid in (['one.jpg'], ['one.jpg', 'one.jpg'], ['one.jpg', 'missing.jpg'],
+                            ['one.jpg', 'four.png'], ['one.jpg', 'page.html'], ['one.jpg', '../two.jpg']):
+                with self.assertRaises(ValueError):
+                    image_aliases(files, {digest: invalid})
+            with self.assertRaises(ValueError):
+                image_aliases(files, {**group, 'other': ['two.jpg', 'three.jpg']})
+            with self.assertRaises(ValueError):
+                image_aliases({**files, INDEX: None}, group)
+            files['two.jpg'].write_bytes(b'edited')
+            with self.assertRaisesRegex(ValueError, 'Copy changed'):
+                image_aliases(files, group)
+            files['one.jpg'].write_bytes(b'edited')
+            with self.assertRaisesRegex(ValueError, 'Original changed'):
+                image_aliases(files, group)
+
+    def test_reject_stale_index_and_substitution(self):
+        aliases = {'two.jpg': 'one.jpg'}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ('one.jpg', 'two.jpg', 'three.jpg'):
+                (root / name).write_bytes(b'identical' if name != 'three.jpg' else b'other')
+            def check(mapping, data, extra=False):
+                buffer = io.BytesIO()
+                with zipfile.ZipFile(buffer, 'w') as archive:
+                    archive.writestr('assets/' + INDEX, index_bytes(mapping))
+                    archive.writestr('assets/one.jpg', data)
+                    archive.writestr('assets/three.jpg', b'other')
+                    if extra:
+                        archive.writestr('assets/two.jpg', data)
+                with zipfile.ZipFile(buffer) as archive:
+                    verify_archive(archive, root, {'one.jpg', 'two.jpg', 'three.jpg'}, aliases)
+            check(aliases, b'identical')
+            with self.assertRaisesRegex(ValueError, 'Wrong image index'):
+                check({'two.jpg': 'three.jpg'}, b'identical')
+            with self.assertRaisesRegex(ValueError, 'asset differs'):
+                check(aliases, b'other')
+            with self.assertRaisesRegex(ValueError, 'inventory'):
+                check(aliases, b'identical', True)
+
     def test_pack_excludes_only_listed_entries(self):
         original, output = io.BytesIO(), io.BytesIO()
         with zipfile.ZipFile(original, 'w', compression=zipfile.ZIP_DEFLATED) as z:
             for n in ('copy.jpg', 'stable.jpg', 'edited.jpg'):
                 z.writestr('assets/' + n, b'previous')
-        report = dict(excluded_assets=['copy.jpg'], changed_assets=['edited.jpg'])
+        report = dict(image_aliases={}, excluded_assets=['copy.jpg'], changed_assets=['edited.jpg'])
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'stable.jpg').write_bytes(b'previous')

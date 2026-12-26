@@ -6,6 +6,7 @@ from prepare_runtime import prepare
 from apk_manifest import patch
 from verify_current import verify
 from atlas_activity import compile_activity
+from image_aliases import INDEX, index_bytes
 
 def reuse_image(source, target, old, entry):
     # zipfile lacks a raw-copy API. Only reuse a plain Deflate stream from a
@@ -36,7 +37,10 @@ def reuse_image(source, target, old, entry):
 
 
 def pack(source, target, report):
-    excluded = set(report['excluded_assets'])
+    aliases = report['image_aliases']
+    if aliases and not CONFIG.get('activity_source_sha256'):
+        raise ValueError('Shared images require the registered WebView activity')
+    excluded = set(report['excluded_assets']) | aliases.keys()
     changed = set(report['changed_assets'])
     entries = {}
     for item in source.infolist():
@@ -47,11 +51,15 @@ def pack(source, target, report):
             raise ValueError('Duplicate entry: ' + name)
         entries[name] = item
     for addition in CONFIG.get('additions', []):
+        if addition in aliases:
+            continue
         name = 'assets/' + addition
         if name in entries:
             raise ValueError('Duplicate addition: ' + name)
         entries[name] = None
     # Fresh ZIP metadata, Android core files first, stable asset order.
+    if aliases:
+        entries['assets/' + INDEX] = None
     order = {'AndroidManifest.xml': 0, 'resources.arsc': 1, 'classes.dex': 2}
     for name in sorted(entries, key=lambda n: (order.get(n, 3), n)):
         old = entries[name]
@@ -61,7 +69,10 @@ def pack(source, target, report):
         if (old and name.startswith('assets/') and name.endswith(('.jpg', '.jpeg', '.png', '.webp', '.gif'))
                 and name[7:] not in changed and reuse_image(source, target, old, entry)):
             continue
-        data = (ASSETS / name[7:]).read_bytes() if name.startswith('assets/') else source.read(old)
+        if name == 'assets/' + INDEX:
+            data = index_bytes(aliases)
+        else:
+            data = (ASSETS / name[7:]).read_bytes() if name.startswith('assets/') else source.read(old)
         if name == 'AndroidManifest.xml':
             data = patch(data, CONFIG)
         if name == 'classes.dex' and CONFIG.get('activity_source_sha256'):

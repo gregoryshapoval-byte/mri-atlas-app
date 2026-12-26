@@ -50,6 +50,7 @@ public class MainActivity extends Activity {
     return true;
    }
   });
+  final ImageAssets assets=new ImageAssets(getAssets()::open);
   web.setWebViewClient(new WebViewClient(){
    @Override public void onPageFinished(WebView view,String url){
     super.onPageFinished(view,url);
@@ -62,7 +63,7 @@ public class MainActivity extends Activity {
     if(!"https".equals(u.getScheme())||!HOST.equals(u.getHost()))return blocked();
     String path=u.getPath();if(path==null||!path.startsWith("/assets/")||path.contains("..")||path.contains("\\"))return blocked();
     String file=path.substring(8);String mime=file.endsWith(".js")?"text/javascript":file.endsWith(".css")?"text/css":file.endsWith(".html")?"text/html":file.endsWith(".png")?"image/png":file.endsWith(".jpg")?"image/jpeg":file.endsWith(".webp")?"image/webp":file.endsWith(".svg")?"image/svg+xml":file.endsWith(".json")?"application/json":"text/plain";
-    try{return new WebResourceResponse(mime,"UTF-8",200,"OK",Collections.singletonMap("Cache-Control","no-cache"),getAssets().open(file));}catch(IOException e){return new WebResourceResponse("text/plain","UTF-8",404,"Not Found",Collections.emptyMap(),new ByteArrayInputStream(new byte[0]));}
+    try{return new WebResourceResponse(mime,"UTF-8",200,"OK",Collections.singletonMap("Cache-Control","no-cache"),assets.open(file));}catch(IOException e){return new WebResourceResponse("text/plain","UTF-8",404,"Not Found",Collections.emptyMap(),new ByteArrayInputStream(new byte[0]));}
    }
    @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
     Uri u=r.getUrl();if("https".equals(u.getScheme())&&HOST.equals(u.getHost()))return false;

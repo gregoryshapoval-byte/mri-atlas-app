@@ -3957,5 +3957,6 @@
     "v4": false,
     "verify_min_sdk": 23
   },
-  "activity_source_sha256": "efed0cf9fcd66d0fe70d5d41fcae2d4d9a59059e540ebd0cce95d5177cb62200"
+  "activity_source_sha256": "ca22211bcc37a124dc8981512cbf78a9dfd999c3418ebd559511a9c3682e1262",
+  "image_assets_source_sha256": "1fccb59993ebdc847c00799742f82247269f1ae85c12997979eeee5d17ea850d"
 }

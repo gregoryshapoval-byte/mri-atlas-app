@@ -3,6 +3,7 @@ from pathlib import Path, PurePosixPath
 import hashlib, json, os, shutil, tempfile, urllib.request, zipfile
 from functools import lru_cache
 from runtime_exclusions import Exclusions
+from image_aliases import image_aliases
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / 'release-inputs/current.json').read_text())
 ASSETS = ROOT / 'build/runtime-assets'
@@ -94,18 +95,23 @@ def validate_assets(root=ASSETS, base=None, *, extracted=None):
     if set(files) != expected_names:
         raise ValueError('Runtime file set differs from the pinned APK: missing=%r added=%r' % (sorted(expected_names-set(files)), sorted(set(files)-expected_names)))
     changed = []
+    images = {}
+    aliases = image_aliases(files)
     with zipfile.ZipFile(apk) as archive:
         rules.check_fragments(archive)
         for name, f in files.items():
             raw = f.read_bytes()
             rules.check_links(name, raw)
-            if name in expected and hashlib.sha256(raw).hexdigest() != expected[name]['sha256']:
+            digest = hashlib.sha256(raw).hexdigest()
+            if name not in aliases and f.suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp', '.svg', '.gif'}:
+                images.setdefault(digest, []).append(name)
+            if name in expected and digest != expected[name]['sha256']:
                 if name not in overrides and name not in generated and name not in rules.rewrites:
                     raise ValueError('Unexpected change to preserved asset: ' + name)
                 changed.append(name)
             # Verify transformed inputs independently, using the original bytes.
             if name in generated:
-                if name == FACE and hashlib.sha256(raw).hexdigest() != FACE_DIGEST:
+                if name == FACE and digest != FACE_DIGEST:
                     raise ValueError('Invalid embedded CT face payload')
                 continue  # Other generated files are checked by release_metadata and generate_search252.
             if name in overrides or name in additions:
@@ -116,7 +122,14 @@ def validate_assets(root=ASSETS, base=None, *, extracted=None):
                 continue
             if raw != rules.rewrite(name, original):
                 raise ValueError('Source differs from prepared runtime: ' + name)
-    return {'assets': len(files), 'changed_assets': sorted(changed), 'added_assets': sorted(additions),
+    # Report new candidates for review. Only the explicit registry changes the archive.
+    duplicates = sorted(sorted(group) for group in images.values() if len(group) > 1)
+    return {'packaged_images': sum(map(len, images.values())), 'unique_images': len(images),
+            'remaining_image_groups': duplicates, 'shared_image_copies': len(aliases),
+            'image_aliases': aliases, 'shared_image_groups': len(set(aliases.values())),
+            'shared_image_bytes': sum(files[k].stat().st_size for k in aliases),
+            'packaged_assets': len(files) - len(aliases) + int(bool(aliases)),
+            'assets': len(files), 'changed_assets': sorted(changed), 'added_assets': sorted(additions),
             'preserved_assets': len(expected)-len(changed)-len(rules.names),
             'excluded_assets': sorted(rules.names), 'excluded_base_bytes': rules.bytes,
             'redirected_files': sorted(rules.rewrites)}

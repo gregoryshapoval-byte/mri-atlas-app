@@ -3,7 +3,8 @@ import argparse, hashlib, json, os, struct, subprocess, zipfile
 from pathlib import Path
 from runtime_current import ROOT,CONFIG,ASSETS,base_apk, is_signature, manifest,validate_assets,sha
 from apk_manifest import patch,info
-from atlas_activity import compile_activity
+from atlas_activity import compile_activity, check_image_paths
+from image_aliases import verify_archive
 
 def verify(apk=None, signer=None, base=None):
     base=base_apk(base)
@@ -15,10 +16,8 @@ def verify(apk=None, signer=None, base=None):
         with zipfile.ZipFile(apk) as z:
             if z.testzip() is not None:raise ValueError('Corrupt APK')
             if len(z.namelist())!=len(set(z.namelist())):raise ValueError('Duplicate ZIP entries')
-            assets={n[7:] for n in z.namelist() if n.startswith('assets/') and not n.endswith('/')}
-            if assets != (set(baseline['assets']) - set(report['excluded_assets'])) | set(CONFIG['additions']):raise ValueError('APK lost or added an asset')
-            for name in assets:
-                if z.read('assets/'+name)!=(ASSETS/name).read_bytes():raise ValueError('APK asset differs: '+name)
+            logical = (set(baseline['assets']) - set(report['excluded_assets'])) | set(CONFIG['additions'])
+            verify_archive(z, ASSETS, logical, report['image_aliases'])
             extra={n for n in z.namelist() if not n.endswith('/') and not n.startswith('assets/') and not is_signature(n)}-set(baseline['native'])
             if extra:raise ValueError('Unexpected native files: '+repr(sorted(extra)))
             if CONFIG.get('activity_source_sha256') and 'classes.dex' not in baseline['native']:
@@ -39,6 +38,8 @@ def verify(apk=None, signer=None, base=None):
                         f.seek(entry.header_offset+26);n,e=struct.unpack('<HH',f.read(4))
                         if (entry.header_offset+30+n+e)%4:raise ValueError('Unaligned stored entry: '+entry.filename)
         report.update({'version':CONFIG['version'],'versionCode':CONFIG['versionCode'],'package':CONFIG['package'],'bytes':apk.stat().st_size,'sha256':sha(apk),'native_payload_preserved':not bool(CONFIG.get('activity_source_sha256')),'other_native_resources_preserved':True,'stored_entries_aligned':True})
+        if report['image_aliases']:
+            check_image_paths(apk)
         if signer:
             result=subprocess.check_output(['java','-jar',str(signer),'verify','--verbose','--print-certs','--min-sdk-version',str(CONFIG['signing']['verify_min_sdk']),str(apk)],text=True)
             enabled = [version for version in ('v1', 'v2', 'v3') if CONFIG['signing'][version]]

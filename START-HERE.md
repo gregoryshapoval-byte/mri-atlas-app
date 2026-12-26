@@ -1,6 +1,6 @@
 # MRIAtlas 4.33 · код 333 · 26.12.2026
 
-Рабочая версия ветки main после [этапа 3 очистки](docs/cleanup-stage3.md). Отдельный выпуск по этому изменению не запускался. Номер версии задаёт [app/build.gradle](app/build.gradle). Текущий состав и порядок проверки приведены в [CURRENT-SNAPSHOT.md](CURRENT-SNAPSHOT.md).
+Рабочая версия ветки main после [этапа 3 очистки](docs/cleanup-stage3.md) и [проверки 707 копий изображений](docs/cleanup-media.md). Отдельный выпуск по этому изменению не запускался. Номер версии задаёт [app/build.gradle](app/build.gradle). Текущий состав и порядок проверки приведены в [CURRENT-SNAPSHOT.md](CURRENT-SNAPSHOT.md).
 
 - Основа — закреплённый APK 3.80. Текущие замены и дополнения хранятся в `runtime-overrides/380/` и регистрируются в `release-inputs/current.json`.
 - Исключения из базы, контрольные суммы и перенаправления точных копий — в [exclusions.json](release-inputs/exclusions.json). Не редактировать сгенерированный каталог или файлы в `build/runtime-assets/`.
