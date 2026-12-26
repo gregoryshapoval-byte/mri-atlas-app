@@ -1,13 +1,12 @@
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync, existsSync} from 'node:fs';
-import {masks,abdomenAnchor,linkedSpace} from '../runtime-overrides/380/space-masks22.js';
+import {execFileSync} from 'node:child_process';
 import {addJointAnatomy} from '../build/runtime-assets/joint-anatomy.js';
 import {installNerves} from '../build/runtime-assets/knee-nerve-levels.js';
 import {installFields} from '../build/runtime-assets/ankle-fields.js';
 import {addElbowBursae} from '../build/runtime-assets/elbow-bursae.js';
 import {addHipBursae} from '../build/runtime-assets/hip-bursae.js';
 import {annotationSlice,regionGeometry} from '../build/runtime-assets/anatomy-regions-layer.js';
-import {spaces} from '../build/runtime-assets/peritoneum262-data.js';
 
 const root='build/runtime-assets/', overrides='runtime-overrides/380/';
 const json=name=>JSON.parse(readFileSync(root+name,'utf8'));
@@ -17,43 +16,10 @@ for(const name of ['space-masks22','peritoneum262','abdomen-mri','joint-anatomy'
  assert.ok([...manifest.additions,...manifest.overrides].includes(file));
  assert.equal(readFileSync(root+file,'utf8'),readFileSync(overrides+file,'utf8'),file);
 }
-const stats={atlases:0,frames:0,sourcePoints:0,excluded:0,masks:0,additionalPoints:0,regions:0,corrected:0,spaces:0};
+const stats={atlases:0,frames:0,sourcePoints:0,excluded:0,masks:0,additionalPoints:0,regions:0,corrected:0};
 const within=([x,y],w,h)=>Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<w&&y>=0&&y<h;
-const orient=([x,y],[u,v],[p,q])=>(u-x)*(q-y)-(v-y)*(p-x);
-function polygon(points,w,h,key){
- assert.ok(points.length>=3&&points.every(p=>within(p,w,h)),key);
- const edges=points.map((a,i)=>[a,points[(i+1)%points.length]]);
- assert.ok(Math.abs(edges.reduce((s,[a,b])=>s+orient([0,0],a,b),0))>0,key);
- for(const [a,b] of edges)for(const [c,d] of edges)
-  assert.ok(orient(a,b,c)*orient(a,b,d)>=0||orient(c,d,a)*orient(c,d,b)>=0,key);
- return ([x,y])=>edges.filter(([[u,v],[a,b]])=>(v>y)!==(b>y)&&x<u+(a-u)*(y-v)/(b-v)).length%2===1;
-}
-for(const [group,entries] of Object.entries(masks)){
- const abd=group==='abd',female=group==='female';
- const series=!abd&&json(group+'-pelvis-mri-data.json').series;
- for(const [id,row] of Object.entries(entries)){
-  assert.ok(spaces.some(s=>s.id===id),id);
-  for(let a=0;a<3;a++){
-   const [k,path]=row[a],key=[group,id,a].join('/');
-   const inside=polygon(path.split(' ').map(p=>p.split(',').map(Number)),abd?256:200,abd?192:200,key);
-   if(abd){
-    assert.ok(Number.isInteger(k)&&k>=0&&k<(a?256:36));
-    assert.ok(inside(abdomenAnchor(row,a)),key);
-    const link=linkedSpace(id,row[0][0]);
-    assert.deepEqual([link.x,link.y],[row[1][0]+.5,row[2][0]+.5]);
-    assert.equal(linkedSpace(id,row[0][0]+1),null);
-   }else{
-    const num=(female?629:312)+a,frame=female?k:k+[0,65,145][a];
-    const src=series.find(s=>s.id===num+'-contraste_').frames.find(f=>f.sourceFrame===frame)?.src;
-    const name=female?num+'-contraste_-'+String(k).padStart(4,'0'):['ax','sag','cor'][a]+'-'+String(k).padStart(3,'0');
-    assert.equal(src,group+'-pelvis-mri-images/'+name+'.jpg',key);
-   }
-   stats.spaces++;
-  }
- }
-}
-assert.equal(stats.spaces,183);
-assert.equal(linkedSpace('__proto__',0),null);
+// The native T2 and pelvic layers are tested against the current slice geometry.
+execFileSync(process.execPath,['tests/anatomy-layers.mjs'],{stdio:'inherit'});
 globalThis.fetch=async name=>({ok:true,json:async()=>json(name)});
 const joints=['knee','hip','shoulder','foot','elbow','wrist'].map(n=>n+'-mri');
 for(const file of readdirSync(root).filter(n=>n.endsWith('-labels.json')&&!n.includes('-ct-'))){
@@ -173,45 +139,3 @@ assert.equal(stats.excluded,14);
 assert.ok(stats.atlases>=21);
 console.log(stats);
 assert.equal(stats.regions,1276+308+118); // additional per-image ribbons for hip and elbow
-
-// Exercise the real event handlers with a recording 2D context. No browser
-// layout or Android pixel rendering is implied by these assertions.
-const noop=()=>{},arcs=[],ui={};
-const ctx=new Proxy({
- getImageData:()=>({data:new Uint8ClampedArray(4)}),
- arc:(x,y,r)=>arcs.push([x,y,r]),
- setTransform:()=>{arcs.length=0}
-},{get:(target,key)=>target[key]??noop});
-const element=()=>({append:noop,add:noop,setAttribute:noop,getContext:()=>ctx});
-globalThis.document={getElementById:id=>ui[id]??=element(),createElement:element,addEventListener:noop};
-globalThis.Option=class {};
-globalThis.Image=class {async decode(){}};
-globalThis.history={replaceState:noop};
-globalThis.sessionStorage={getItem:()=>null,setItem:noop};
-for(const [id,row] of Object.entries(masks.abd)){
- globalThis.location={search:'?slice='+row[0][0]+'&space262='+id};
- await import('../build/runtime-assets/abdomen-mri.js?space='+id);
- const centre=[row[1][0]+.5,row[2][0]+.5,3.8];
- assert.deepEqual(arcs,[centre],id);
- ui.mask.onclick();assert.equal(arcs.length,0);
- ui.mask.onclick();assert.deepEqual(arcs,[centre]);
- ui.next.onclick();assert.ok(!ui.txt.textContent.includes(row[3]));
- ui.prev.onclick();assert.deepEqual(arcs,[centre]);
- ui.t1.onclick();assert.equal(arcs.length,0);
- ui.t2.onclick();assert.deepEqual(arcs,[centre],id);
-}
-let n=0;
-for(const [i,[t1,t2]] of [[0,5],[4,9],[6,10],[8,12],[11,15],[14,18],[20,21]].entries()){
- ui.level.onchange({target:{value:String(i)}});
- const expected=arcs.slice();
- const marks=expected.filter(p=>p[2]===3.8),numbers=expected.filter(p=>p[2]===5.6);
- assert.equal(marks.length,numbers.length);
- for(const [x,y] of numbers)for(const [u,v] of marks)assert.ok(Math.hypot(x-u,y-v)>9.4);
- n+=marks.length;
- assert.equal(ui.pos.value,t2);
- ui.t1.onclick();assert.equal(ui.pos.value,t1);
- ui.t2.onclick();assert.equal(ui.pos.value,t2);
- assert.deepEqual(arcs,expected);
-}
-assert.equal(n,25);
-console.log('23 abdominal targets, seven T1/T2 pairs and 25 markers OK');

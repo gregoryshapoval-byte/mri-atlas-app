@@ -126,7 +126,6 @@
     "shoulder-postop.html",
     "prostate-cancer.html",
     "prostate-cancer.js",
-    "prostate-real338.js",
     "prostate-recurrence.html",
     "source-mri-viewer.js",
     "male-pelvis-mri.html",
@@ -139,7 +138,6 @@
     "endometriosis-cases.js",
     "ovary280.js",
     "ovary280-data.js",
-    "uterine281.js",
     "endometrial-cancer.html",
     "brain-labels.js",
     "field-interaction.js",
@@ -1486,7 +1484,8 @@
     "search252-catalog.js",
     "search252-routes.js",
     "related-index23.js",
-    "bone-index.js"
+    "bone-index.js",
+    "ct-face-private.js"
   ],
   "additions": [
     "topic-routes23.js",

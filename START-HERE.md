@@ -1,4 +1,15 @@
-# MRIAtlas 4.30 · код 330 · стандарт 2.3 · 23.12.2026
+# MRIAtlas 4.33 · код 333 · 26.12.2026
+
+Рабочая версия ветки main после [этапа 3 очистки](docs/cleanup-stage3.md). Отдельный выпуск по этому изменению не запускался. Номер версии задаёт [app/build.gradle](app/build.gradle). Текущий состав и порядок проверки приведены в [CURRENT-SNAPSHOT.md](CURRENT-SNAPSHOT.md).
+
+- Основа — закреплённый APK 3.80. Текущие замены и дополнения хранятся в `runtime-overrides/380/` и регистрируются в `release-inputs/current.json`.
+- Исключения из базы, контрольные суммы и перенаправления точных копий — в [exclusions.json](release-inputs/exclusions.json). Не редактировать сгенерированный каталог или файлы в `build/runtime-assets/`.
+- Для подготовки запустить `python3 tools/prepare_runtime.py`, затем `python3 tools/verify_current.py`. В рабочем составе 20 942 ресурса. Проверка актуальных масок — `node tests/standard22-overlays.mjs`.
+- [Сохранение и выпуск](GITHUB-UPLOAD.md) · [КТ лица и предыдущие изменения](CONTINUE.md) · [Правила проекта](AGENTS.md).
+
+## История обновлений
+
+### MRIAtlas 4.30 · код 330 · стандарт 2.3 · 23.12.2026
 
 Выпущен [atlas-4.30](https://github.com/gregoryshapoval-byte/mri-atlas-app/releases/tag/atlas-4.30), коммит e8d9ad5. [Actions 51388184223](https://github.com/gregoryshapoval-byte/mri-atlas-app/actions/runs/51388184223) завершён за 5 мин 59 с. Проверены 173 маршрута, 4 размера окна, чистая установка и обновление с 4.13 на Android API 36, совпадение скачанного APK. На телефоне не проверено. После выпуска изменён только дополнительный тест tests/topics23.py и эта запись. Локально пройдены 19 переходов «По теме», 25 кадров RAMP и ZIP, 124 кадра четырёх профилей колена и tests/temporal-anatomy.py. Повторный выпуск 4.30 не нужен.
 

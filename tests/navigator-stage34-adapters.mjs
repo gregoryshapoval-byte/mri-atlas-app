@@ -24,7 +24,7 @@ function fixture(ids,pathname,search=''){
  const map=new Map(),body=new E('main'),head=new E('head');
  for(const id of ids){const n=new E('div'),w=new E('section');w.append(n);body.append(w);map.set(id,n);}
  const get=id=>map.get(id)||null;
- globalThis.document={head,createElement:t=>new E(t),createElementNS:(_ns,t)=>new E(t),getElementById:get,querySelector:()=>null};
+ globalThis.document=Object.assign(new E('document'),{head,createElement:t=>new E(t),createElementNS:(_ns,t)=>new E(t),getElementById:get,querySelector:()=>null});
  globalThis.Option=class extends E{constructor(text,value){super('option');this.textContent=text;this.value=value}};
  globalThis.location={pathname,search,href:'https://local.test'+pathname+search,hash:''};
  let url='';globalThis.history={replaceState:(_a,_b,u)=>{url=String(u)}};

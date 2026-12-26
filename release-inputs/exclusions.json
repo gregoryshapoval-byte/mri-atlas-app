@@ -1,0 +1,302 @@
+[
+  {
+    "path": ".abdomen-pelvis-ct-labels.json.j0hxTW",
+    "sha256": "d51f6a1236cae20c75d0158fa11c49f25884b39dcb6bd41cf5feb9e95ee15cc1",
+    "reason": "partial-copy",
+    "keep": "abdomen-pelvis-ct-labels.json"
+  },
+  {
+    "path": "endometriosis-cases/.figure-01.png.oHYV6d",
+    "sha256": "aea723053ecc21654c406bc002b7f8114159ef87553d19859d09d3fd4b0aa921",
+    "reason": "partial-copy",
+    "keep": "endometriosis-cases/figure-01.png"
+  },
+  {
+    "path": "oncology247/.pediatric-007b.webp.8E18dW",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reason": "partial-copy",
+    "keep": "oncology247/pediatric-007b.webp"
+  },
+  {
+    "path": "oncology247/.pediatric-010.webp.m6E2P2",
+    "sha256": "7948ff32982322dadd4767eb695c16461a10e73fe7867e667ccf4948c8517d5f",
+    "reason": "partial-copy",
+    "keep": "oncology247/pediatric-010.webp"
+  },
+  {
+    "path": "perianal-cases/.maps-24.png.sAvt9Y",
+    "sha256": "9353abb44a09ddc4443e59acfa2eeda718345ffd3db93a3eb7ed3aa4573f0858",
+    "reason": "partial-copy",
+    "keep": "perianal-cases/maps-24.png"
+  },
+  {
+    "path": "perianal-cases/.maps-26.png.8hGcGk",
+    "sha256": "ec3df9b47e1a20d296f4c72686343dc998b25731b5a8677cbea08274cb2b412c",
+    "reason": "partial-copy",
+    "keep": "perianal-cases/maps-26.png"
+  },
+  {
+    "path": "liver-cases.js",
+    "sha256": "fca08ac7cb5853b42de92d2f76dddad6613c700c9eab743e7dd265782cb001da",
+    "reason": "retired-script",
+    "note": "Переходы к случаям печени обслуживают liver-work и liver-lesions."
+  },
+  {
+    "path": "peritoneum262-schemes.js",
+    "sha256": "33801ebe333ee1399f66949e287f71b98ee6dd279461aa112cb33a86178b9a45",
+    "reason": "retired-script",
+    "note": "Актуальны посрезовые слои и peritoneum262."
+  },
+  {
+    "path": "elbow-mri.js",
+    "sha256": "a7873f9f860aa56b09a21dea99d02a9be26d7f52e98a946918b1c54b4f6ff95b",
+    "reason": "retired-script",
+    "note": "elbow-mri.html напрямую подключает source-mri-viewer."
+  },
+  {
+    "path": "neuro-glossary299-data.js",
+    "sha256": "f75d6e9839c66e69d4103b91fdb6b0390fde3b89ae399c30300728fb4f29e00d",
+    "reason": "retired-script",
+    "note": "Действующие страницы подключают neuro-glossary299."
+  },
+  {
+    "path": "virads339.js",
+    "sha256": "758dc4b1b0ce89939ade80ee58be65a2b7cb6974611cd8eb146c734d0a9151cd",
+    "reason": "retired-script",
+    "note": "Раздел VI-RADS использует urinary-stage9."
+  },
+  {
+    "path": "report251-catalog.js",
+    "sha256": "51bc7a9cdf35de0b52f2ba26c10c26462e3f38894ac3aa0b512d0d2f9b517ae6",
+    "reason": "retired-script",
+    "note": "Текущие разборы и примеры не обращаются к каталогу редактора."
+  },
+  {
+    "path": "uterine281.js",
+    "sha256": "6a9a75c8edc639e7c9990bfa1277d2ccfa602e4f52de04018d03c229f19de093",
+    "reason": "retired-script",
+    "note": "Разделы матки используют актуальные модули стадирования и примеров.",
+    "retired_override_sha256": "cbbbe96b01796f198b1c7bf87678fa27a6fdc0ca8c40c34936ef1c0459da4389"
+  },
+  {
+    "path": "neuro291.js",
+    "sha256": "44f73d23f362dca784fba87653e9e78e4587488d1ed16bb2aedafd50c0703593",
+    "reason": "retired-script",
+    "note": "Старые карточки real291 не подключают этот обработчик."
+  },
+  {
+    "path": "prostate-real338.js",
+    "sha256": "df7f7b87e7c6805145f6cb5a6c97f36a7d164e8e4a4c0aa9019e20dc929b7644",
+    "reason": "retired-script",
+    "note": "Используются prostate-primary-viewer и prostate-post-viewer.",
+    "retired_override_sha256": "1ff8e8c2d83e8e25eaef7c21fd8e7916a6cb8ff8814abef2c0c4a5aeb18e154d"
+  },
+  {
+    "path": "neuro306-oncology327.js",
+    "sha256": "3e4a222f91be2837f34a13eb5b2d43701ba0a7bd4be86e9b31353cd2c8893fb0",
+    "reason": "retired-script",
+    "note": "brain-oncology247 открывает nav327."
+  },
+  {
+    "path": "orads-engine.js",
+    "sha256": "f1a9b86ee9ad69fab2e8c85a86dd05862aa8b33fa904d2cbabc87193694e1ed9",
+    "reason": "retired-script",
+    "note": "Оценка придатков доступна через orads-mri и ovary280."
+  },
+  {
+    "path": "cuff279-data.js",
+    "sha256": "fcff7d5b60ac4ffe9b2174bdd167f8fb2064681e568f678ef78ed90fa9fdc418",
+    "reason": "retired-script",
+    "note": "Страницы манжеты используют действующие галереи."
+  },
+  {
+    "path": "wrist-mri.js",
+    "sha256": "a7873f9f860aa56b09a21dea99d02a9be26d7f52e98a946918b1c54b4f6ff95b",
+    "reason": "retired-script",
+    "note": "wrist-mri.html напрямую подключает source-mri-viewer."
+  },
+  {
+    "path": "breast-birads-quiz.js",
+    "sha256": "253b2ae85a2b6d69fa1f7eeeed51970a5c773995a21a858f5f05c2e181a38d67",
+    "reason": "retired-script",
+    "note": "Галерея BI-RADS работает без отключённой викторины."
+  },
+  {
+    "path": "anatomy-reference.js",
+    "sha256": "f7c1ce0cf5ffac3b7e62a1a8d4f9abe42d63ad1744e98fd5916818bb2393d57b",
+    "reason": "retired-script",
+    "note": "Старый адаптер не вызывается просмотрщиками и MainActivity."
+  },
+  {
+    "path": "neuro300/pitnet-1-original.jpg",
+    "sha256": "23d1e9762aba39a3c4e681d4143200a22c51f28322019945ff1739055ee76d17",
+    "reason": "identical-image",
+    "keep": "neuro300/pitnet-0-original.jpg",
+    "references": {
+      "brain-tumor-cases.html": 1,
+      "neuro300/CASES.json": 1,
+      "neuro302/GALLERY.json": 1,
+      "neuro306-data.js": 2,
+      "sellar.html": 1
+    }
+  },
+  {
+    "path": "neuro300/pitnet-2-original.jpg",
+    "sha256": "23d1e9762aba39a3c4e681d4143200a22c51f28322019945ff1739055ee76d17",
+    "reason": "identical-image",
+    "keep": "neuro300/pitnet-0-original.jpg",
+    "references": {
+      "brain-tumor-cases.html": 1,
+      "neuro300/CASES.json": 1,
+      "neuro302/GALLERY.json": 1,
+      "neuro306-data.js": 2,
+      "sellar.html": 1
+    }
+  },
+  {
+    "path": "neuro300/pitnet-3-original.jpg",
+    "sha256": "23d1e9762aba39a3c4e681d4143200a22c51f28322019945ff1739055ee76d17",
+    "reason": "identical-image",
+    "keep": "neuro300/pitnet-0-original.jpg",
+    "references": {
+      "brain-tumor-cases.html": 1,
+      "neuro300/CASES.json": 1,
+      "neuro302/GALLERY.json": 1,
+      "neuro306-data.js": 2,
+      "sellar.html": 1
+    }
+  },
+  {
+    "path": "neuro-expansion/import-stem-glioma-3.jpg",
+    "sha256": "14a93684a26855abf70aae9318dbd3730edf4308833e5cbc69d2d3e1edef7c1e",
+    "reason": "identical-image",
+    "keep": "neuro306-panels/pediatric-006b-1.jpg",
+    "references": {
+      "nav327-examples.js": 1,
+      "neuro306-data.js": 1
+    }
+  },
+  {
+    "path": "neuro-expansion/import-stem-glioma-1.jpg",
+    "sha256": "6b93f5a40e3813300da958674a1b61ea32e55a5521f106fe8e23eeafe9a0ea0d",
+    "reason": "identical-image",
+    "keep": "neuro306-panels/pediatric-006a-1.jpg",
+    "references": {
+      "nav327-examples.js": 1,
+      "neuro306-data.js": 1
+    }
+  },
+  {
+    "path": "neuro-expansion/import-stem-glioma-0.jpg",
+    "sha256": "f49fa8e03aa8eb003dea4168a393183f1099a5492fb0cca763bff8ec9b892079",
+    "reason": "identical-image",
+    "keep": "neuro306-panels/pediatric-006a-0.jpg",
+    "references": {
+      "nav327-examples.js": 1,
+      "neuro306-data.js": 1
+    }
+  },
+  {
+    "path": "neuro-expansion/import-stem-glioma-2.jpg",
+    "sha256": "375060173db4461a094aabcc5cdbbcf618277be161f3ecdbb4c142d141d720c0",
+    "reason": "identical-image",
+    "keep": "neuro306-panels/pediatric-006b-0.jpg",
+    "references": {
+      "nav327-examples.js": 1,
+      "neuro306-data.js": 1
+    }
+  },
+  {
+    "path": "recovery305/knosp3b-original.jpg",
+    "sha256": "8d3b175a4c038242bd3b10ff35ac7c38353a3fd36fe5984a26d25cb6fffae6e8",
+    "reason": "identical-image",
+    "keep": "recovery305/knosp3a-original.jpg",
+    "references": {
+      "brain-tumor-cases.html": 1,
+      "neuro306-data.js": 2,
+      "recovery305/CASES.json": 1,
+      "sellar.html": 1
+    }
+  },
+  {
+    "path": "recovery305/knosp4-original.jpg",
+    "sha256": "8d3b175a4c038242bd3b10ff35ac7c38353a3fd36fe5984a26d25cb6fffae6e8",
+    "reason": "identical-image",
+    "keep": "recovery305/knosp3a-original.jpg",
+    "references": {
+      "brain-tumor-cases.html": 1,
+      "neuro306-data.js": 2,
+      "recovery305/CASES.json": 1,
+      "sellar.html": 1
+    }
+  },
+  {
+    "path": "bone282/extraosseous-original.jpg",
+    "sha256": "5bacd279fded9dbbc3d2be24a98ddc01e8f0d975fcf98232d32b93867075260c",
+    "reason": "identical-image",
+    "keep": "bone282/edema-original.jpg",
+    "references": {
+      "bone282-data.js": 1
+    },
+    "inventory": "bone282/provenance.json"
+  },
+  {
+    "path": "bone282/fat-entrapment-original.jpg",
+    "sha256": "5bacd279fded9dbbc3d2be24a98ddc01e8f0d975fcf98232d32b93867075260c",
+    "reason": "identical-image",
+    "keep": "bone282/edema-original.jpg",
+    "references": {
+      "bone282-data.js": 1
+    },
+    "inventory": "bone282/provenance.json"
+  },
+  {
+    "path": "bone282/lobules-original.jpg",
+    "sha256": "5bacd279fded9dbbc3d2be24a98ddc01e8f0d975fcf98232d32b93867075260c",
+    "reason": "identical-image",
+    "keep": "bone282/edema-original.jpg",
+    "references": {
+      "bone282-data.js": 1
+    },
+    "inventory": "bone282/provenance.json"
+  },
+  {
+    "path": "shoulder-review/patte-original.webp",
+    "sha256": "5e587b043d2e803601c193effd251199c2fba6837136681c561e63868cd7de58",
+    "reason": "identical-image",
+    "keep": "shoulder-inflammation/effusion-original.webp",
+    "references": {
+      "cuff.html": 1
+    }
+  },
+  {
+    "path": "bone282/atypical-thoracic-original.jpg",
+    "sha256": "1864c47631168d6554c8505ea01da28dbf684caf918cd71252ff1efbf144c062",
+    "reason": "identical-image",
+    "keep": "bone282/atypical-lumbar-original.jpg",
+    "references": {
+      "bone282-data.js": 1
+    },
+    "inventory": "bone282/provenance.json"
+  },
+  {
+    "path": "bone282/act-original.jpg",
+    "sha256": "f8610f9b9dbb5253d395349e72533e6ba37f6913c67c1aa8344365f95d18335d",
+    "reason": "identical-image",
+    "keep": "bone282/enchondroma-original.jpg",
+    "references": {
+      "bone282-data.js": 1
+    },
+    "inventory": "bone282/provenance.json"
+  },
+  {
+    "path": "uterine281/cc-edema-original.jpg",
+    "sha256": "e3c41e51e14f17e797853eed519399cf16b90c06985e8391bd55224ab90aecc5",
+    "reason": "identical-image",
+    "keep": "uterine281/cc-bladder-original.jpg",
+    "references": {
+      "uterine281-data.js": 1
+    },
+    "inventory": "uterine281/provenance.json"
+  }
+]

@@ -1,6 +1,6 @@
 # Сохранение изменений и выпуск MRIAtlas
 
-В main сохраняются зарегистрированные правки в runtime-overrides/380/, release-inputs/current.json, release-inputs/search-routes.json и инструменты проверки. Опись рассчитывается из закреплённого APK 3.80. build/runtime-assets — производный результат; старое app/src/main/assets не обновлять историческими генераторами. Не загружать повторно неизменённые снимки. APK — только в Releases. Архивы базы и ключа сохранять. Версия — app/build.gradle, проверяемая против current.json. Оба current workflows запускаются вручную. Подробности — START-HERE.md.
+В main сохраняются зарегистрированные правки в runtime-overrides/380/, release-inputs/current.json, release-inputs/search-routes.json, release-inputs/exclusions.json и инструменты проверки. Опись рассчитывается из закреплённого APK 3.80. build/runtime-assets — производный результат; старое app/src/main/assets не обновлять историческими генераторами. Не загружать повторно неизменённые снимки. APK — только в Releases. Архивы базы и ключа сохранять. Версия — app/build.gradle, проверяемая против current.json. Оба current workflows запускаются вручную. Подробности — START-HERE.md.
 
 Текущее подтверждённое состояние: START-HERE.md. Версию брать из app/build.gradle, а не из старого описания сборки.
 

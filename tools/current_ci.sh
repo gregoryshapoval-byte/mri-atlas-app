@@ -54,6 +54,10 @@ android_tools() {
     "$sdk/cmdline-tools/latest/bin/sdkmanager" 'build-tools;35.0.0' 'platforms;android-35'
   fi
 }
+geometry() {
+  node tests/standard22-overlays.mjs
+  node tests/bones-inventory.mjs
+}
 navigation() {
   for test in brain-console-stage1 brain-tumor-console-stage2 brain-followup-stage3 brain-navigator-start brain-nav-anatomy brain-nav-features brain-nav-compare brain-nav-final-audit navigator-regression; do
     node "tests/$test.mjs"
@@ -99,6 +103,7 @@ case "$mode" in
       start_task links links
     else
       start_task anatomy_colors node tests/atlas-point-colors.mjs
+      start_task geometry geometry
       start_task search node tests/current345.mjs
       start_task integrity python3 tests/runtime-integrity345.py
       start_task verify python3 tools/verify_current.py
@@ -107,6 +112,7 @@ case "$mode" in
     exit 0 ;;
 esac
 start_task anatomy_colors node tests/atlas-point-colors.mjs
+start_task geometry geometry
 start_task search node tests/current345.mjs
 start_task integrity python3 tests/runtime-integrity345.py
 start_task verify python3 tools/verify_current.py

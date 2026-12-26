@@ -57,3 +57,6 @@ app/src/main/assets/abdomen-pelvis-ct-source/
 
 # Local visual review output, excluded from source history.
 review/endometriosis-2.41/
+
+# Derived by legacy preparations from the registered face432 inputs.
+/runtime-overrides/380/ct-face-private.js

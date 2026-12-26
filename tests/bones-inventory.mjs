@@ -64,7 +64,10 @@ for (const item of boneCases) {
   });
   log('| '+[id, group, short(original), list.join('<br>'), '['+source+' · '+figure+'](https://doi.org/'+doi+') · '+license].join(' | ')+' |');
 }
-assert(ids.size >= 31 && panels.size >= 72 && originals.size >= 29);
+// Five duplicate source paths used to inflate the count of originals from 24 to 29.
+assert(ids.size >= 31 && panels.size >= 72);
+assert(new Set([...originals].map(hash)).size >= 24);
+assert(new Set([...panels].map(hash)).size >= 72);
 const used = new Set([...originals, ...panels]);
 const distinct = files => new Set([...files].map(hash)).size;
 log('');

@@ -66,5 +66,58 @@ export async function technicalBrowser(page, base) {
     assert(await page.locator('.comparison-scroll').evaluateAll(nodes=>nodes.every(n=>n.getBoundingClientRect().right<=innerWidth)));
   }
   await page.setViewportSize(before);
+  await abdominalLayers(page,base);
   console.log('PASS 13 filtered search journeys, back navigation and 4 wrist widths');
+}
+
+// Exercise the native T2 layers in Chromium. The retired canvas mock expected
+// a single circle and a synthetic three-plane intersection on every slice.
+export async function abdominalLayers(page,base){
+  await page.goto(base+'abdomen-mri.html?layers=spaces&space262=right-subphrenic');
+  await page.locator('.layerStrip').waitFor();
+  const totals=await page.evaluate(async()=>{
+    const {masks}=await import(new URL('space-masks22.js',location.href).href);
+    const {catalog}=await import(new URL('space-geometry.js',location.href).href);
+    const q=s=>document.querySelector(s),pos=()=>Number(q('#pos').value);
+    const check=(ok,id)=>{if(!ok)throw Error('Abdominal layers '+id)};
+    const legend=()=>q('.layerLegend').textContent;
+    const frame=()=>q('#view').toDataURL();
+    const eye=q('.layerStrip > button:last-of-type');
+    for(const [id,[anchor]] of Object.entries(masks.abd)){
+      q('.layerStrip button').click();
+      const select=q('.layerDialog select');select.value=id;select.dispatchEvent(new Event('change'));
+      q('.layerDialog .layerJump').click();
+      check(pos()===anchor[0]&&legend().includes(catalog.get(id).name),id);
+      const marked=frame();
+      eye.click();check(frame()!==marked,id+' hide');
+      eye.click();check(frame()===marked,id+' restore');
+      q('#next').click();q('#prev').click();check(frame()===marked,id+' return');
+      q('#t1').click();check(legend()==='Разметка на T2',id+' T1');
+      q('#t2').click();
+    }
+    eye.click();
+    let marks=0;
+    for(const [i,[t1,t2]] of [[0,5],[4,9],[6,10],[8,12],[11,15],[14,18],[20,21]].entries()){
+      const level=q('#level');
+      const ctx=q('#view').getContext('2d'),arc=ctx.arc,points=[],numbers=[];
+      ctx.arc=function(x,y,r,...args){
+        if(r===3.5||r===4.5)points.push([x,y,r]);
+        if(r===5.6)numbers.push([x,y,r]);
+        return arc.call(this,x,y,r,...args);
+      };
+      try{level.value=String(i);level.dispatchEvent(new Event('change'))}finally{ctx.arc=arc}
+      const original=frame();
+      check(pos()===t2,'level '+i);
+      check(numbers.length===points.length&&numbers.length>0,'point labels '+i);
+      for(const [x,y,r] of numbers)for(const [u,v,d] of points)
+        check(Math.hypot(x-u,y-v)>r+d,'overlapping point label '+i);
+      marks+=points.length;
+      q('#mask').click();check(frame()!==original,'hide points '+i);
+      q('#mask').click();check(frame()===original,'show points '+i);
+      q('#t1').click();check(pos()===t1,'level T1 '+i);
+      q('#t2').click();check(pos()===t2&&frame()===original,'level T2 '+i);
+    }
+    return [Object.keys(masks.abd).length,marks];
+  });
+  assert.deepEqual(totals,[23,25]);
 }

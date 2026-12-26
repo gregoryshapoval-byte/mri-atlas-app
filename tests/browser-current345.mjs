@@ -568,7 +568,7 @@ try{
   await page.getByRole('button',{name:'Критерии категории 4'}).click();
   assert.equal(await page.locator('#ovCriterion').inputValue(),'solidIntermediate');
   const ovGuide = page.locator('#ov-guide');
-  await ovGuide.getByText('Учебный пример описания и заключения',{exact:true}).click();
+  await ovGuide.locator('.ovWorked > summary').click();
   assert.match(await ovGuide.locator('.ovWorked').innerText(),/O-RADS MRI 4/);
   await ovGuide.getByRole('button',{name:'Связанный МР-пример'}).click();
   await page.locator('#ov-clearcell-dce .ovStableStage img').first().evaluate(image=>image.decode());

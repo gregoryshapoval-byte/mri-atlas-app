@@ -2,10 +2,13 @@
 from pathlib import Path, PurePosixPath
 import hashlib, json, os, shutil, tempfile, urllib.request, zipfile
 from functools import lru_cache
+from runtime_exclusions import Exclusions
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / 'release-inputs/current.json').read_text())
 ASSETS = ROOT / 'build/runtime-assets'
 OVERRIDES = ROOT / CONFIG['override_directory']
+FACE = 'ct-face-private.js'
+FACE_DIGEST = 'bf1ed9c0bf47d62a1c4706fee11e8a1558c5f22943dbf2e022e89b8bd2f8658d'
 
 def is_signature(name):
     return name.startswith('META-INF/') and name.count('/') == 1 and (
@@ -17,6 +20,15 @@ def sha(path):
     with open(path, 'rb') as f:
         for part in iter(lambda: f.read(1024 * 1024), b''): h.update(part)
     return h.hexdigest()
+
+def file_id(path):
+    stat = path.stat()
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
+
+@lru_cache(maxsize=1)
+def _base_digest(path, identity):
+    # Reuse only within this process and only for the same unchanged input file.
+    return sha(path)
 
 def base_apk(supplied=None):
     path = Path(supplied or os.environ.get('ATLAS_BASE_APK', ROOT / 'build/cache' / f"MRIAtlas-{CONFIG['base']['version']}.apk")).resolve()
@@ -31,12 +43,11 @@ def base_apk(supplied=None):
             temporary.replace(path)
         finally:
             temporary.unlink(missing_ok=True)
-    if path.stat().st_size != CONFIG['base']['bytes'] or sha(path) != CONFIG['base']['sha256']:
+    if path.stat().st_size != CONFIG['base']['bytes'] or _base_digest(path, file_id(path)) != CONFIG['base']['sha256']:
         raise ValueError(f"Wrong base APK: expected published {CONFIG['base']['version']}; existing file was not overwritten")
     return path
 
-@lru_cache(maxsize=1)
-def inventory(apk):
+def inventory(apk, staging=None):
     assets, native = {}, {}
     with zipfile.ZipFile(apk) as archive:
         if len(archive.namelist()) != len(set(archive.namelist())):
@@ -47,41 +58,68 @@ def inventory(apk):
             data = archive.read(entry)
             row = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
             if entry.filename.startswith('assets/'):
-                assets[asset_name(entry.filename[7:])] = row
+                name = asset_name(entry.filename[7:])
+                assets[name] = row
+                if staging is not None:
+                    out = staging / name
+                    out.parent.mkdir(parents=True, exist_ok=True)
+                    out.write_bytes(data)
             else:
                 native[entry.filename] = row
     return {'assets': assets, 'native': native}
 
+@lru_cache(maxsize=1)
+def _manifest(path, identity):
+    return inventory(path)
+
 def manifest(base=None):
-    return inventory(base_apk(base))
+    path = base_apk(base)
+    return _manifest(path, file_id(path))
 
 def asset_name(name):
     p = PurePosixPath(name)
-    if not p.parts or p.as_posix() != name or p.is_absolute() or '..' in p.parts or '\\' in name: raise ValueError('Unsafe asset path')
+    if not p.parts or '\\' in name or p.as_posix() != name or p.is_absolute() or '..' in p.parts: raise ValueError('Unsafe asset path')
     return name
 
-def validate_assets(root=ASSETS, base=None):
-    root = Path(root)
-    expected = manifest(base)['assets']
-    additions = set(CONFIG.get('additions', []))
+def validate_assets(root=ASSETS, base=None, *, extracted=None):
+    root, apk = Path(root), base_apk(base)
+    expected = (extracted if extracted is not None else manifest(apk))['assets']
+    rules = Exclusions(expected, CONFIG)
+    additions = set(CONFIG['additions'])
     if additions & set(expected):
         raise ValueError('Added assets already exist in the base')
-    expected_names = set(expected) | additions
-    allowed = set(CONFIG['overrides'] + CONFIG['generated'])
+    expected_names = (set(expected) - rules.names) | additions
+    overrides, generated = set(CONFIG['overrides']), set(CONFIG['generated'])
     files = {p.relative_to(root).as_posix(): p for p in root.rglob('*') if p.is_file()}
     if set(files) != expected_names:
         raise ValueError('Runtime file set differs from the pinned APK: missing=%r added=%r' % (sorted(expected_names-set(files)), sorted(set(files)-expected_names)))
     changed = []
-    for name, row in expected.items():
-        if sha(files[name]) != row['sha256']:
-            if name not in allowed: raise ValueError('Unexpected change to preserved asset: ' + name)
-            changed.append(name)
-    # Generated files are checked against the generator by verify_current.py.
-    # Their presence is still mandatory in the exact inventory above.
-    for name in set(CONFIG['overrides']) | (additions - set(CONFIG['generated'])):
-        if files[name].read_bytes() != (OVERRIDES / name).read_bytes():
-            raise ValueError('Source override differs from prepared runtime: ' + name)
-    return {'assets': len(files), 'changed_assets': sorted(changed), 'added_assets': sorted(additions), 'preserved_assets': len(expected)-len(changed)}
+    with zipfile.ZipFile(apk) as archive:
+        rules.check_fragments(archive)
+        for name, f in files.items():
+            raw = f.read_bytes()
+            rules.check_links(name, raw)
+            if name in expected and hashlib.sha256(raw).hexdigest() != expected[name]['sha256']:
+                if name not in overrides and name not in generated and name not in rules.rewrites:
+                    raise ValueError('Unexpected change to preserved asset: ' + name)
+                changed.append(name)
+            # Verify transformed inputs independently, using the original bytes.
+            if name in generated:
+                if name == FACE and hashlib.sha256(raw).hexdigest() != FACE_DIGEST:
+                    raise ValueError('Invalid embedded CT face payload')
+                continue  # Other generated files are checked by release_metadata and generate_search252.
+            if name in overrides or name in additions:
+                original = (OVERRIDES / name).read_bytes()
+            elif name in rules.rewrites:
+                original = archive.read('assets/' + name)
+            else:
+                continue
+            if raw != rules.rewrite(name, original):
+                raise ValueError('Source differs from prepared runtime: ' + name)
+    return {'assets': len(files), 'changed_assets': sorted(changed), 'added_assets': sorted(additions),
+            'preserved_assets': len(expected)-len(changed)-len(rules.names),
+            'excluded_assets': sorted(rules.names), 'excluded_base_bytes': rules.bytes,
+            'redirected_files': sorted(rules.rewrites)}
 
 if __name__ == '__main__':
     import argparse
