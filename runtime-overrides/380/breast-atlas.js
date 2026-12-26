@@ -913,7 +913,7 @@ const reading={
 const related={mass:'inside',inside:'mass',nodes:'levels',levels:'nodes',texture:'distribution',distribution:'texture',background:'distribution',duct:'surface',surface:'duct',bed:'response',response:'bed',risk:'mass',extent:'levels',ge:'inside'};
 const css=`
 *{box-sizing:border-box}
-dialog{color:#edf4fa;background:#0c1722;border:1px solid #39576d;border-radius:18px;width:min(880px,98vw);max-width:98vw;padding:0;max-height:94dvh;font:15px/1.45 system-ui;overscroll-behavior:contain}
+dialog{color:#edf4fa;background:#0c1722;border:1px solid #39576d;border-radius:18px;width:880px;max-width:calc(100% - 8px);padding:0;max-height:94vh;max-height:94dvh;font:15px/1.45 system-ui;overscroll-behavior:contain}
 dialog::backdrop{background:#000b}
 header{position:sticky;top:0;z-index:2;background:#122738;padding:8px;display:flex;gap:6px}
 button,select,a{color:#94ebdf;font:inherit}

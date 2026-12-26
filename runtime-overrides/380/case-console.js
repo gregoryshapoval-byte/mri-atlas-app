@@ -41,6 +41,16 @@ function init(){
  if(!orb&&!wrist&&!labrum&&!post)return;
  const bar=make('nav');bar.className='atlasCaseKeys';bar.id='caseKeys';bar.setAttribute('aria-label','Действия для выбранного случая');
  document.head.append(make('style',css));title.after(bar);
+ // pelvis-console hides the generic bar while the dedicated case strip is active.
+ // Old WebViews ignore CSS :has(). Restore the generic actions on the other tabs.
+ const cases=id('cases');
+ if(post&&cases&&!CSS.supports('selector(:has(*))')){
+  const sync=()=>{bar.style.display=!cases.hidden&&document.body.classList.contains('pcMode')?'none':''};
+  const observer=new MutationObserver(sync);
+  observer.observe(cases,{attributes:true,attributeFilter:['hidden']});
+  observer.observe(document.body,{attributes:true,attributeFilter:['class']});
+  sync();
+ }
  const report=id('ls4-report')||id('report')||main.querySelector('blockquote');
  const conclusion=id('ls4-conclusion')||id('conclusion');
  const rows=orb?[['Признак',id('signs')],['Отличия и ловушки',id('diff')],['На 1,5 Т',id('limit')]]:

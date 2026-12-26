@@ -1,5 +1,7 @@
 #ligGuide{max-width:620px;margin:12px auto 28px;line-height:1.42;overflow-wrap:anywhere}
-#ligGuide :is(select,iframe,svg){display:block;width:100%;min-width:0}
+#ligGuide>label{display:block;min-width:0}
+#ligGuide select,#ligGuide iframe,#ligGuide svg{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%}
+#ligGuide select{min-height:44px;text-overflow:ellipsis}
 #ligGuide iframe{height:clamp(170px,54vw,295px);border:none;border-radius:12px;background:#dcedea}
 #ligGuide .lgRow{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 0;font-size:14px}
 #ligGuide button{padding:5px 10px;font-size:14px}

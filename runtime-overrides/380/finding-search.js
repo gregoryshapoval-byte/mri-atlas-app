@@ -432,6 +432,16 @@ function matchCatalogue(raw,region=''){
  return {explicit:explicit||!!prompt,signs,rows,prompt,region:scope||region};
 }
 
+export function findingComparison(rows){
+ if(rows.length!==2)return '';
+ const paths=new Set(rows.map(r=>r.url));
+ if(paths.has('knee-navigator.html#case=cruciate-acl-partial')&&paths.has('knee-navigator.html#case=cruciate-acl-complete'))
+  return 'ПКС · сравните два варианта разрыва';
+ if(paths.has('ankle-tendons.html?case274=achilles-partial')&&paths.has('ankle-tendons.html?case274=g10'))
+  return 'Ахиллово сухожилие · сравните два варианта разрыва';
+ return '';
+}
+
 export function addFindingCue(link,cue){
  if(!cue)return;
  const note=document.createElement('span');

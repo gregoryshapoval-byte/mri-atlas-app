@@ -50,11 +50,10 @@ body.hasClinicalKeys:has(.a274) #clinicalKeys button{padding-inline:1px;font-siz
 main:has(.a274)>h1{font-size:1rem;margin:4px 0;line-height:1.2}
 main:has(.a274) #clinicalBrief summary{font-size:.87rem;line-height:1.28}
 .a274-case #photos274 figure:first-child{margin-top:0}
-body.hasClinicalKeys:has(.a274) #clinicalKeys{grid-template-columns:1fr 1.16fr 1.3fr .87fr 1.07fr!important;gap:3px}
+body.hasClinicalKeys:has(.a274) #clinicalKeys{grid-template-columns:1fr 1fr 1.75fr;gap:3px}
 body.hasClinicalKeys:has(.a274) #clinicalKeys button{padding-inline:0!important;letter-spacing:-.15px}
 #photos274>figure>.ankleFocus{display:block;width:100%;margin-top:4px;font-size:13px;padding:6px;min-height:40px}
-body.hasClinicalKeys:has(.a274) #clinicalKeys{grid-template-columns:1fr 1.14fr 1.27fr 1.54fr 1fr!important}
-body.hasClinicalKeys:has(.a274) #clinicalKeys button{font-size:clamp(10px,3vw,14px)}
+body.hasClinicalKeys:has(.a274) #clinicalKeys button{font-size:clamp(12px,3.2vw,14px)}
 /* Native selects inherit a short control height on some Android builds. */
 main .a274-chooser select{box-sizing:border-box;min-height:44px}
 main .a274-chooser select{

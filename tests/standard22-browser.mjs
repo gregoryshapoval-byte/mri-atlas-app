@@ -127,7 +127,11 @@ export async function scenarios22(context,base,cases=routeCases(),checkReturns=t
    await follow(browserPage.locator('#shot-'+i+' a[href*="knee-mri.html"]').first());
    await follow(browserPage.locator('#knee-atlas-back'));
    await browserPage.locator('#shot-'+i+':visible').waitFor();
-   await browserPage.locator('#report274').click();
+   const action=browserPage.locator('#clinicalKeys #formLink18');
+   await action.waitFor();
+   assert.equal(await browserPage.locator('#report274:visible').count(),0);
+   assert.equal(await action.textContent(),'Описание и заключение');
+   await action.click();
    const dlg=browserPage.locator('dialog.f18[open]');
    const text=await dlg.innerText();
    if(i===1)assert.match(text,/не формируется/);
@@ -143,6 +147,8 @@ export async function scenarios22(context,base,cases=routeCases(),checkReturns=t
   }
  }catch(e){failures.push('return '+browserPage.url()+' '+e.message.slice(0,600))}
 
+ try{await consoleEntryChecks(browserPage,base)}
+ catch(e){failures.push('case entry '+browserPage.url()+' '+e.message.slice(0,600))}
  try{
   for(const area of ['female-pelvis','breast','knee','foot']){
    await browserPage.goto(base+'region.html?area='+area);
@@ -212,4 +218,85 @@ async function pilotContract(){
   }
  }
  check(total===22,'O-RADS MRI coverage');
+}
+
+// The drawer and the case reader are both used while dictating. Selecting a
+// reference must remain possible, but it must not replace the first finding.
+async function consoleEntryChecks(page,base){
+ await page.setViewportSize({width:360,height:740});
+ await page.goto(base+'region.html?area=breast');
+ await page.locator('.qGrid').waitFor();
+ await page.evaluate(async()=>{
+  const {media}=await import(new URL('console-media.js',location.href).href);
+  const {firstFinding,linkedReport,mountWork,initialPanel}=await import(new URL('console-work.js',location.href).href);
+  const check=(v,key)=>{if(!v)throw Error('Case preview '+key)};
+  for(const [key,data] of Object.entries(media)){
+   const index=firstFinding(data.frames),item=data.frames[index];
+   check(item&&linkedReport(item),key);
+   if(data.frames.some(f=>!['Норма','Фон'].includes(f.tab)))check(!['Норма','Фон'].includes(item.tab),key);
+   const [area,...group]=key.split('/'),host=document.createElement('div');
+   const select=mountWork(host,area,{key:group.join('/')},'report');
+   check(!!select,key);
+   const report=host.querySelector('[data-linked-file]');
+   check(report?.dataset.linkedFile===item.file&&Number(report.dataset.linkedPanel)===initialPanel(item),key);
+  }
+ });
+ for(const [label,file] of [['Узел','fibroadenoma-dce.webp'],['Усиление без узла','segmental-dcis-post.webp']]){
+  const tile=page.locator('.qGrid button').filter({hasText:label}).first();
+  await tile.click();
+  const sheet=page.locator('dialog.qSheet[open]'),photo=sheet.locator('[data-mode=photos]'),text=sheet.locator('[data-mode=report]');
+  await photo.click();
+  const image=sheet.locator('.viewport419 img');
+  await image.waitFor();
+  const src=await image.getAttribute('src');
+  assert(src.endsWith(file),label+' starts at '+src);
+  await text.click();
+  assert.equal(await sheet.locator('[data-linked-file]').getAttribute('data-linked-file'),src);
+  await photo.click();
+  await sheet.locator('.work419 .row419').first().getByRole('button',{name:'Фон',exact:true}).click();
+  assert.match(await image.getAttribute('src'),/breast-bpe\//);
+  await text.click();
+  assert.equal(await sheet.locator('[data-linked-file]').getAttribute('data-linked-file'),await image.getAttribute('src'));
+  await sheet.locator('button[aria-label="Закрыть"]').first().click();
+ }
+ for(const [area,terms,fragments] of [
+  ['knee','ПКС + Нарушение непрерывности',['cruciate-acl-partial','cruciate-acl-complete']],
+  ['foot','Ахиллово сухожилие + Дефект волокон',['achilles-partial','case274=g10']]
+ ]){
+  await page.goto(base+'index.html');
+  await page.locator('#areaSearch').fill(terms);
+  const globalChoices=page.locator('.tearChoices .searchCard252>a');
+  await globalChoices.first().waitFor();
+  const destinations=await globalChoices.evaluateAll(links=>links.map(a=>a.getAttribute('href')));
+  assert.equal(destinations.length,2);
+  assert(fragments.every(id=>destinations.some(h=>h.includes(id))),terms);
+  await page.goto(base+'region.html?area='+area);
+  await page.locator('#moduleSearch').fill(terms);
+  const links=page.locator('.areaMatches a[data-tear-choice]');
+  await links.first().waitFor();
+  const hrefs=await links.evaluateAll(els=>els.map(e=>e.getAttribute('href')));
+  assert.equal(hrefs.length,2);
+  assert(fragments.every(id=>hrefs.some(h=>h.includes(id))),terms);
+  assert.equal(await links.locator('.findingCue421').count(),2);
+ }
+ await page.goto(base+'rectal-post-treatment.html');
+ await page.locator('#cases .pcBar').first().waitFor();
+ assert.equal(await page.locator('#caseKeys:visible').count(),0);
+ await page.locator('#cases .pcBar').getByText('Описание и заключение',{exact:true}).first().click();
+ await page.locator('#cases .pcBody .casePair421').first().waitFor();
+ await page.goto(base+'adenomyosis.html');
+ await page.locator('#formLink18').waitFor();
+ await page.waitForFunction(()=>!document.querySelector('#clinicalKeys [data-page-sample]'));
+ assert.equal(await page.locator('[data-quick-report]:visible').count(),0);
+ await page.setViewportSize({width:320,height:640});
+ for(const url of ['cruciate-ligaments.html?guide=acl-complete&frame=0#ligGuide','presacral-masses.html','soft-tissue-tumors.html']){
+  await page.goto(base+url);
+  if(url.startsWith('cruciate'))await page.locator('#ligGuide select').waitFor();
+  const excess=await page.evaluate(async()=>{
+   for(const node of document.querySelectorAll('details.caseOriginal,details.essence260-detail'))node.open=true;
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   return document.documentElement.scrollWidth-document.documentElement.clientWidth;
+  });
+  assert(excess<=2,url+' horizontal scroll '+excess);
+ }
 }

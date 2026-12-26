@@ -163,6 +163,7 @@ export function installForms(page){
  entry.onclick=()=>showPageExample(page,entry);
  entry.id='formLink18';entry.setAttribute('aria-haspopup','dialog');
  entry.style.cssText='display:block;cursor:pointer;grid-column:1/-1;min-height:44px;max-width:100%;padding:6px 10px;white-space:normal;color:#a5e8dc;background:#17323f;border:1px solid #39616c;border-radius:10px;font:600 14px system-ui;margin:4px 0';
+ entry.style.pointerEvents='auto';
  groupWorksheets(page,entry);
  if(page==='perianal-mri'){
   for(const [id,initial] of [['parksDiagrams','fist'],['jamesDiagrams','absf']]){
@@ -180,12 +181,13 @@ export function installForms(page){
   }
  }
  entry.joinTasks=nav=>{
-  entry.textContent='Пример';
-  entry.setAttribute('aria-label','Пример описания и заключения');
-  entry.style.cssText='cursor:pointer;min-height:44px';
+  entry.textContent='Описание и заключение';
+  entry.setAttribute('aria-label','Описание и заключение');
+  entry.style.cssText='cursor:pointer;min-height:44px;min-width:0;white-space:normal;flex-basis:120px';
   nav.append(entry);
   if(nav.childElementCount===5){
-   nav.style.display='grid';nav.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';
+   nav.style.display='grid';nav.style.gridTemplateColumns='repeat(2,minmax(0,1fr)) minmax(0,1.55fr)';
+   entry.style.gridColumn='span 2';
    for(const b of nav.children){b.style.fontSize='clamp(11px,3vw,13px)';b.style.paddingInline='1px'}
   }
  };
@@ -193,8 +195,8 @@ export function installForms(page){
  const slot=document.getElementById('adRead');
  if(slot){
   delete entry.joinTasks;
-  entry.textContent='Пример';
-  entry.setAttribute('aria-label','Пример описания и заключения');
+  entry.textContent='Описание и заключение';
+  entry.setAttribute('aria-label','Описание и заключение');
   slot.append(entry);
   return;
  }
@@ -242,42 +244,72 @@ if(typeof document!=='undefined'){
 function followExample(page,entry){
  const quick=document.createElement('button');
  quick.type='button';quick.dataset.quickReport='';quick.hidden=true;
- quick.textContent='Пример';
- quick.setAttribute('aria-label','Пример описания и заключения');
+ quick.textContent='Описание и заключение';
+ quick.setAttribute('aria-label','Описание и заключение');
  quick.setAttribute('aria-haspopup','dialog');
- quick.style.cssText='position:fixed;z-index:17;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;min-width:44px;min-height:44px;padding:6px 10px;border:1px solid #609e98;border-radius:12px;background:#153b40;color:#bef5ed;font:600 14px system-ui;cursor:pointer;box-shadow:0 2px 6px #0005';
- quick.onclick=()=>showPageExample(page,quick);
+ quick.style.cssText='position:fixed;z-index:17;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:124px;max-width:45vw;box-sizing:border-box;white-space:normal;min-height:44px;padding:5px 6px;border:1px solid #609e98;border-radius:12px;background:#153b40;color:#bef5ed;font:600 14px system-ui;cursor:pointer;box-shadow:0 2px 6px #0005';
+ quick.onclick=()=>{
+  const current=document.getElementById('report274');
+  if(current)current.click();else showPageExample(page,quick);
+ };
  document.body.append(quick);
  const visible=n=>{
   const r=n.getBoundingClientRect();
   return r.width&&r.height&&r.top>=0&&r.bottom<=innerHeight&&n.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
  };
- let pending=false;
+ const caseActions='.brainBrief nav>button,nav[aria-label="Быстрый переход"]>button,.wBar>button,.shBar>button,.pcBar>button,.fcStrip nav>button,#orbitBar>button,#caseKeys>button,.breast-card-jumps>a';
+ let pending=false,local;
  function update(){
   pending=false;
-  const hide=entry.hidden||!!document.getElementById('flat419')||!entry.isConnected||document.querySelector('dialog[open],.fullscreenViewer')||
+  // Keep the native case controls. Only data-page-sample opens this same library.
+  // This also runs in embedded readers and after a delayed toolbar mount.
+  const twin=document.querySelector('#clinicalKeys [data-page-sample]');
+  if(twin&&entry.isConnected&&!entry.hidden&&entry.getClientRects().length&&
+     getComputedStyle(entry).visibility!=='hidden'&&twin.getClientRects().length){
+   const bar=twin.parentElement;
+   twin.remove();
+   bar.style.gridTemplateColumns='repeat('+bar.childElementCount+',minmax(0,1fr))';
+  }
+  // The reader can have its own inline case report, distinct from the section library.
+  if(local===undefined||local&&(!local.isConnected||!local.getClientRects().length)){
+   local=[...document.querySelectorAll(caseActions)].find(n=>n!==entry&&
+    n.textContent.trim()==='Описание и заключение'&&n.getClientRects().length)||null;
+  }
+  const label=local?'Примеры раздела':'Описание и заключение';
+  if(entry.textContent!==label&&!entry.hasAttribute('aria-busy')&&['Примеры раздела','Описание и заключение'].includes(entry.textContent)){
+   entry.textContent=label;
+   entry.setAttribute('aria-label',label);
+  }
+  const hide=entry.hidden||(local&&visible(local))||!!document.getElementById('flat419')||!entry.isConnected||document.querySelector('dialog[open],.fullscreenViewer')||
    document.activeElement?.matches('input,textarea,[contenteditable=true]')||
-   visible(entry)||[...document.querySelectorAll('#clinicalKeys button')].some(n=>n.textContent==='Пример'&&visible(n));
+   visible(entry)||(twin?.isConnected&&visible(twin));
   if(hide){quick.hidden=true;return}
   // Avoid pinning the shortcut over a frame or another control at the screen edge.
   quick.hidden=false;
-  const y=innerHeight-34;
-  const crowded=(x,y)=>document.elementsFromPoint(x,y).some(n=>n!==quick&&n.matches('button,a,input,select,img,canvas,video,summary,svg'));
   const aboveReturn=!!document.getElementById('reading19');
-  const right=crowded(innerWidth-46,y)||aboveReturn;
-  const left=right&&!crowded(46,y);
-  quick.style.left=left?'10px':'auto';quick.style.right=left?'auto':'10px';
-  quick.style.bottom='calc('+(right&&!left?'64':'10')+'px + env(safe-area-inset-bottom))';
-  const bounds=quick.getBoundingClientRect();
-  const intersects=n=>{
-   const b=n.getBoundingClientRect();
-   return b.width&&b.height&&b.bottom>bounds.top&&b.top<bounds.bottom&&b.left<bounds.right&&b.right>bounds.left;
-  };
-  if([...document.querySelectorAll('svg.tfcc-frame,svg#viewer,figure img,[data-panel-frame],.neuro-view-image,.elbow-lateral-photo,.a274-frame')].some(intersects))quick.hidden=true;
+  for(const [left,bottom] of [[false,10],[true,10],[false,64],[true,64]]){
+   if(aboveReturn&&!left&&bottom===10)continue;
+   quick.style.left=left?'10px':'auto';quick.style.right=left?'auto':'10px';
+   quick.style.bottom='calc('+bottom+'px + env(safe-area-inset-bottom))';
+   const b=quick.getBoundingClientRect();
+   const blocked=[b.left+3,b.left+b.width/2,b.right-3].some(x=>
+    [b.top+3,b.bottom-3].some(y=>document.elementsFromPoint(x,y).some(n=>
+     n!==quick&&n.closest('button,a,input,select,textarea,img,canvas,video,summary,svg,[data-panel-frame],.a274-frame'))));
+   if(blocked)continue;
+   // A narrow crop or a marker might lie between hit-test points.
+   const onImage=[...document.querySelectorAll('svg.tfcc-frame,svg#viewer,figure img,[data-panel-frame],.neuro-view-image,.elbow-lateral-photo,.a274-frame')].some(n=>{
+    const r=n.getBoundingClientRect();
+    return r.width&&r.height&&r.bottom>b.top&&r.top<b.bottom&&r.left<b.right&&r.right>b.left;
+   });
+   if(!onImage)return;
+  }
+  quick.hidden=true;
  }
  function queue(){if(!pending){pending=true;requestAnimationFrame(update)}}
  for(const name of ['scroll','resize','pageshow','focusin','focusout','close','toggle','hashchange'])window.addEventListener(name,queue,true);
- new ResizeObserver(queue).observe(document.body);
+ const refresh=()=>{local=undefined;queue()};
+ for(const name of ['change','load'])window.addEventListener(name,refresh);
+ new ResizeObserver(refresh).observe(document.body);
  queue();
 }
 
@@ -288,13 +320,6 @@ function installChoiceDesk(page){
  const near=n=>visible(n)&&n.getBoundingClientRect().top+scrollY<550;
  if(window.self!==window.top||one('atlas-choice-desk'))return;
  const entry=one('#formLink18');
- // Only remove a second call to the identical page library, never the active case report.
- const twin=one('#clinicalKeys [data-page-sample]');
- if(near(entry)&&near(twin)){
-  const bar=twin.parentElement;
-  twin.remove();
-  bar.style.gridTemplateColumns='repeat('+bar.childElementCount+',minmax(0,1fr))';
- }
  const heading=all('main h1,body>h1').find(visible);
  const shortList={
   'mullerian-anomalies':'select[aria-label="Клинический случай"]',

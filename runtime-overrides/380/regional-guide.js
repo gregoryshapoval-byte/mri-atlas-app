@@ -105,7 +105,6 @@ export function addWork(host,area,group){
  let mode='',pending=false;
  wrapper.restorePhoto=()=>open('photos');
  async function open(next){
-  if(pending)return;
   mode=mode===next?'':next;
   jump.hidden=!mode;
   const head=wrapper.closest('dialog')?.querySelector('header,.qHead');
@@ -116,11 +115,19 @@ export function addWork(host,area,group){
   }
   let item=workspaces.get(id);
   if(!mode){if(item?.holder.parentElement===wrapper)item.holder.hidden=true;return}
+  // A second tap can switch mode (or close the block) during the first import.
+  // Read the latest mode after import, then mount at most one viewer per group.
+  if(pending)return;
   pending=true;
+  wrapper.setAttribute('aria-busy','true');
   try{
+   let mountWork;
    if(!item){
-    const {mountWork}=await import('./console-work.js');
-    if(!wrapper.isConnected)return;
+    ({mountWork}=await import('./console-work.js'));
+    if(!wrapper.isConnected||!mode)return;
+    item=workspaces.get(id);
+   }
+   if(!item){
     const holder=document.createElement('div');wrapper.append(holder);
     const select=mountWork(holder,area,group,mode);
     if(!select)throw Error(id);
@@ -134,7 +141,7 @@ export function addWork(host,area,group){
     if(y<0||y>innerHeight*.28)dialog.scrollTop+=y;
    }
   }catch(e){console.error(e);bar.append('Не удалось открыть раздел')}
-  finally{pending=false}
+  finally{pending=false;wrapper.removeAttribute('aria-busy')}
  }
  for(const [key,text] of [['photos','МР-снимки'],['report','Описание и заключение']]){
   const b=document.createElement('button');b.type='button';b.textContent=text;b.dataset.mode=key;

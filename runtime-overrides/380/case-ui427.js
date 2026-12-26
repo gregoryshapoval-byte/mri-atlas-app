@@ -51,11 +51,10 @@ export function modernize(page,openExample){
  // On small screens the case action belongs inside the sticky toolbar.
  const bar=one('#clinicalKeys'),entry=one('#formLink18');
  if(bar&&entry&&entry.parentElement!==bar&&/^(ankle-|talar-olt|heel-pain)/.test(page)){
-  const sample=[...bar.children].find(b=>b.textContent==='Пример');
+  const sample=bar.querySelector('[data-ankle-report]');
   if(sample){
-   entry.style.cssText='min-height:44px;min-width:0';entry.textContent='Пример';
-   entry.setAttribute('aria-label','Пример описания и заключения');
-   entry.onclick=()=>{const current=one('#report274');if(current)current.click();else openExample(page,entry)};
+   entry.style.cssText='min-height:44px;min-width:0;white-space:normal';
+   entry.onclick=sample.onclick;
    sample.replaceWith(entry);
   }
  }

@@ -501,8 +501,7 @@ function init() {
         const b=el('button',label);b.type='button';b.id=key;b.onclick=()=>run(b);tools.append(b);
       };
       action('report274','Описание и заключение',b=>openForms([currentReport],document.activeElement?.closest('#clinicalKeys button')||b));
-      // This mixed series alternates normal anatomy and pathology.
-      if(page==='ankle-impingement'&&id==='common')tools.lastChild.style.display='inline-flex';
+      // Mixed series also use the single sticky action, bound to currentReport on every frame.
       action('criteria274',track?'Что проверить':'Измерения',b=>openForms([currentReport],b,null,true));
       if(form.id==='foot-olt'){
         const stages=el('div',null,'ankStages');

@@ -241,20 +241,22 @@ export function installClinicalKeys(){
  if(['ankle-ligaments','ankle-tendons','talar-olt','ankle-impingement','heel-pain'].includes(page)){
    jump('Снимки',()=>byId('photos274')||byId('scheme274'));
    jump('Отличия',()=>byId('ligReview')||details||brief);
-   jump('Описание и заключение',()=>byId('notes274'));
-   bar.append(control('Пример',()=>{
-     const current=byId('report274');
+   const reportButton=control('Описание и заключение',event=>{
+     const current=byId('report274'),notes=byId('notes274');
      if(current)current.click();
-     else showPageExample(page,bar.lastChild)
-   }));
-   bar.style.gridTemplateColumns='1fr 1fr 1.65fr 1fr';
+     else if(notes)goTo(notes,bar);
+     else showPageExample(page,event.currentTarget);
+   });
+   reportButton.dataset.ankleReport='';
+   bar.append(reportButton);
+   bar.style.gridTemplateColumns='1fr 1fr 1.75fr';
    return;
  }
  const firstPanel=target(tabs[0])||get(['topics271','features','patterns','primary','criteria']);
  if(viewer||firstPanel)jump(viewer?'Снимки':'Разбор',()=>viewer||firstPanel);
  jump('Отличия',()=>details||brief);
  if(hasExamples(page)){
-  const sample=control('Пример',e=>showPageExample(page,e.currentTarget));
+  const sample=control('Описание и заключение',e=>showPageExample(page,e.currentTarget));
   sample.dataset.pageSample='';bar.append(sample);
  }else if(protocol)jump('Описание',()=>protocol);
  bar.style.gridTemplateColumns='repeat('+bar.childElementCount+',minmax(0,1fr))';
@@ -280,7 +282,7 @@ function nativeKeys(page,main,title){
  bar.setAttribute('aria-label','У консоли');
  document.head.append(make('style',css));
  for(const [name,path] of Object.entries(links)){
-  if(name==='Описание'&&hasExamples(page)){const sample=control('Пример',e=>showPageExample(page,e.currentTarget));
+  if(name==='Описание'&&hasExamples(page)){const sample=control('Описание и заключение',e=>showPageExample(page,e.currentTarget));
   sample.dataset.pageSample='';bar.append(sample);continue}
   const button=control(name,()=>{
    const dest=path.split('|').map(s=>main.querySelector(s)).find(n=>n&&(!n.closest('[hidden]')||n.matches('[role=tabpanel]')));

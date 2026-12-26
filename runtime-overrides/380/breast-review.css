@@ -100,3 +100,4 @@ main .bCase .bWindow img{display:block;width:100%;height:100%;object-fit:contain
 body:has(#tab-patterns) .tabs{top:56px;flex-wrap:nowrap}
 #caseTitle,#patternFigure,#patterns,#nmeExamples{scroll-margin-top:130px}
 #patternFigure:has(+ #nmeExamples)~.hint{display:none}
+main>h1{overflow-wrap:anywhere;word-break:break-word}

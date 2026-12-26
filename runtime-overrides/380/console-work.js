@@ -419,6 +419,12 @@ export function renderFocusReport(host,key,file,shot,part){
  host.replaceChildren(box);
  renderReport(box,key,focusFrame(key,file,shot),part);
 }
+// A finding starts on its example. Reference frames stay in place for comparison
+// and previously selected frame indices keep their meaning.
+export function firstFinding(frames){
+ const i=frames.findIndex(f=>!f.referenceOnly);
+ return i<0?0:i;
+}
 export function mountWork(host,area,group,mode){
  const key=area+'/'+(group.key||(area==='bones'?'':group.title)||'');
  const data=media[key];
@@ -436,12 +442,15 @@ export function mountWork(host,area,group,mode){
  }
  data.frames.forEach((f,i)=>buttons.append(action(f.tab,()=>{
   if(redraw&&Number(photos.dataset.frame)!==i)photos.chooseFrame(i);
-  else photos.dataset.frame=i;
+  else if(!redraw){
+   photos.dataset.frame=i;
+   photos.dataset.part=initialPanel(f);
+  }
   update(i);
  })));
  function select(next){
   photos.hidden=next!=='photos';form.hidden=!photos.hidden;
-  const i=Number(photos.dataset.frame??0);
+  const i=Number(photos.dataset.frame??firstFinding(data.frames));
   if(!photos.hidden){
    if(!redraw)redraw=viewer(photos,data.frames,i);else redraw();
   }else update(i);

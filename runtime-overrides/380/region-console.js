@@ -1,4 +1,4 @@
-import {findingDestination,addFindingCue,matchFindings,noCombination} from './finding-search.js';
+import {findingDestination,findingComparison,addFindingCue,matchFindings,noCombination} from './finding-search.js';
 import {ankleHits} from './ankle-menu.js';
 import {breastHits} from './breast-quick.js';
 import {brainHits} from './brain-quick.js';
@@ -29,6 +29,8 @@ body.menuPage .sectionLine{margin:8px 0}
 #cards .sectionCard h3{display:block;font-size:15px;line-height:1.25;margin:3px 0;overflow:visible}
 #cards .sectionCard p{display:block;overflow:visible;line-height:1.28}
 .areaMatches:empty{display:none}
+.areaMatches a[data-tear-choice]{flex:1 1 140px;min-width:0;padding:10px;font-weight:650}
+.areaMatches strong{width:100%;color:#9fe0d6;overflow-wrap:anywhere;font-size:15px}
 .areaShortcuts,.areaMatches{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .areaShortcuts button,.areaMatches button,.areaMatches a{font:inherit;font-size:14px;min-height:44px;background:#172a38;color:#99e5d7;border:1px solid #335262;border-radius:12px;padding:8px 11px;text-align:left;cursor:pointer;text-decoration:none}
 .areaShortcuts button[aria-pressed=true]{color:#10232d;background:#8ce4d6}
@@ -77,10 +79,13 @@ export function regionalSearch(region,items,input,host){
      const combination=matchFindings(input.value,region.id);
      if(combination.explicit||combination.rows.length){
        document.getElementById('noModules').hidden=true;
-       list.append(text('small',combination.rows.length?'Темы для сопоставления':(combination.prompt||noCombination)));
+       const compare=findingComparison(combination.rows);
+       list.append(text(compare?'strong':'small',compare||(combination.rows.length?'Темы для сопоставления':(combination.prompt||noCombination))));
        for(const item of combination.rows){
          const a=text('a',item.title);a.href=href(findingDestination(item,item.signs||combination.signs));
-         a.append(text('small',item.kind));addFindingCue(a,item.cue);list.append(a);
+         if(!compare)a.append(text('small',item.kind));
+         else a.dataset.tearChoice='';
+         addFindingCue(a,item.cue);list.append(a);
        }
        return;
      }

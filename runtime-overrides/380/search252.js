@@ -1,4 +1,4 @@
-import {findingDestination,addFindingCue,matchFindings,installFindingPicker,noCombination} from './finding-search.js';
+import {findingDestination,findingComparison,addFindingCue,matchFindings,installFindingPicker,noCombination} from './finding-search.js';
 import {catalog as publishedCatalog} from './search252-catalog.js';
 import {catalogCT} from './ct6-modules.js';
 const catalog=publishedCatalog.concat(catalogCT);
@@ -166,7 +166,7 @@ function render() {
   }
   if(bySigns){
     found=combined.map(h=>({...byDestination.get(h.url),...h,findingURL:findingDestination(h,h.signs||combination.signs),area:regionNames.get(h.area),text:''}));
-    prompt=found.length?'Темы для сопоставления':'';
+    prompt=findingComparison(combined)||(found.length?'Темы для сопоставления':'');
   }
   const showResults = Boolean(query) || view !== 'all';
   root.hidden = !showResults;
@@ -187,6 +187,7 @@ function render() {
   if(query&&!bySigns&&!titlesReady&&!found.length)status.textContent='Ищу в атласе…';
   root.setAttribute('aria-busy',String(!!query&&!bySigns&&(!titlesReady||!full&&!failed)));
   list.replaceChildren(...found.slice(0, limit).map(entry => searchCard(entry, query)));
+  list.classList.toggle('tearChoices',Boolean(bySigns&&findingComparison(combined)));
   if(prompt){
     const label=document.createElement('h3');
     label.textContent=prompt;
