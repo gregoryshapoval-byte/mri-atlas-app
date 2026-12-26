@@ -124,3 +124,13 @@ body[data-module="liver-lesions"] .liver-console-links{gap:4px}
  .liver-menu main>section>.liver-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .liver-menu main>section>.liver-grid:has(>.hepCard:only-child){grid-template-columns:1fr}
 }
+.liver-menu .liver-tile small,.liver-menu .liver-pair>*{min-width:0;overflow-wrap:anywhere}
+.liver-menu .hepSides{display:none}
+@media(max-width:600px){
+ .liver-menu .liver-comparison .liver-pair{grid-template-columns:minmax(0,1fr)}
+ .liver-menu .hepSides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0}
+ .liver-menu .hepSides button{min-width:0;min-height:44px;overflow-wrap:anywhere;white-space:normal;
+  background:#16323d;color:#dceffc;border:1px solid #406071;border-radius:10px;padding:7px 5px;font:600 14px/1.22 system-ui,Arial,sans-serif}
+ .liver-menu .hepSides button[aria-pressed=true]{background:#a4e8d9;color:#102332}
+ .liver-menu .hepSides+.liver-pair>div:not(.hepSelected){display:none}
+}

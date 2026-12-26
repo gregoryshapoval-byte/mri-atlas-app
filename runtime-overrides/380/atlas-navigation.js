@@ -9,7 +9,14 @@ const names={
 };
 function install(){
  const here=new URL(location.href),page=here.pathname.split('/').pop(),params=here.searchParams;
- const key='atlas-entry-433',menu=page==='region.html',home=page==='index.html';
+ // Embedded viewers share sessionStorage. Each frame owns its next navigation.
+ let key='atlas-entry-433';
+ const slot=window.frameElement;
+ if(slot?.dataset){
+  if(!slot.dataset.entryScope)slot.dataset.entryScope=Date.now().toString(36)+Math.random().toString(36).slice(2);
+  key+=':'+slot.dataset.entryScope;
+ }
+ const menu=page==='region.html',home=page==='index.html';
  const local=u=>u.origin===here.origin&&u.protocol===here.protocol&&new URL('.',u).href===new URL('.',here).href;
  const known=id=>Object.prototype.hasOwnProperty.call(names,id);
  const type=performance.getEntriesByType('navigation')[0]?.type;
@@ -49,6 +56,8 @@ function install(){
    if(ctx.search){
     setBack(a,'index.html#globalSearch252','‹ К результатам');
     a.dataset.atlasResults='1';
+   }else if(ctx.panel&&ctx.from==='index.html'){
+    setBack(a,'index.html','‹ К справочнику');
    }else{
     const id=known(area)?area:dest==='pelvis'?defaultPelvis:'';
     if(id)setBack(a,'region.html?area='+id,'‹ '+names[id]);
@@ -68,12 +77,15 @@ function install(){
   const source=ctx.from===to;
   const backToLayer=source&&to==='female-pelvis-mri.html'&&params.has('normalSeries')&&
    ['series','frame','zone'].every(k=>url.searchParams.get(k)===params.get(k==='zone'?k:k==='series'?'normalSeries':'normalFrame'));
-  const resume=source&&(/^[‹←]?\s*(Вернуться к|К исходному|К случаю|Назад к)/i.test(a.textContent.trim())||
+  const resume=source&&(
+    (ctx.panel&&(/^[‹←]/.test(a.textContent.trim())||a.classList.contains('viewerBack'))&&
+     (to==='index.html'||to==='region.html'&&url.searchParams.get('area')===area))||/^[‹←]?\s*(Вернуться к|К исходному|К случаю|Назад к)/i.test(a.textContent.trim())||
     (to==='region.html'&&ctx.filtered&&url.searchParams.get('area')===area));
   if(history.length>1&&(a.dataset.atlasResults||backToLayer||resume)){
    e.preventDefault();history.back();return;
   }
   const next={from:page,to,time:Date.now(),area:known(area)?area:'',
+   panel:(menu||home)&&!!a.closest('dialog.qSheet,dialog#guide419'),
    search:home&&!!a.closest('.searchCard252'),filtered:menu&&!!document.getElementById('moduleSearch')?.value};
   try{sessionStorage.setItem(key,JSON.stringify(next))}catch{}
  },true);

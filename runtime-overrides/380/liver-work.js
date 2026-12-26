@@ -253,6 +253,22 @@ function menuWork(galleries,comparisons){
  }
  for(const [key,,,sides] of comparisons){
   const pair=by(key).querySelector('.liver-pair');
+  const controls=el('div','','hepSides');
+  controls.setAttribute('role','group');controls.setAttribute('aria-label','Переключить пример');
+  const items=Array.from(pair.children);
+  function choose(index){
+   items.forEach((side,i)=>{
+    side.classList.toggle('hepSelected',index===i);
+    controls.children[i].setAttribute('aria-pressed',String(index===i));
+   });
+  }
+  items.forEach((side,i)=>{
+   const label=side.querySelector('h3').textContent.trim();
+   controls.append(btn(label,()=>{choose(i);save('comparison:'+key,i)}));
+  });
+  const selected=read('comparison:'+key,0);
+  choose(Number.isInteger(selected)&&items[selected]?selected:0);
+  pair.before(controls);
   sides.forEach(([item,...indices],j)=>{
    const url=new URL(item.details,location.href),id=url.searchParams.get('case252')||url.hash.slice(6);
    const side=pair.children[j];

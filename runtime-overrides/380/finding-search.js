@@ -468,6 +468,11 @@ export function installFindingPicker(input,before,region='',resetFilters=()=>{})
  .findingPicker21 button[aria-pressed=true],.findingPicker21 .submit21{background:#96e1d3;color:#0b252a;font-weight:600}
  .findingPicker21 button:disabled{opacity:.52}
  .findingPicker21 .choices21{display:flex;flex-wrap:wrap;gap:5px}
+ .findingPicker21 .choices21 button{font-family:system-ui,Arial,sans-serif;overflow-wrap:anywhere;white-space:normal}
+ .findingPicker21 .choices21 button[aria-pressed=true]::after{content:'×';margin-left:7px}
+ .findingPicker21 .nextSign{flex-basis:100%;font:600 14px/1.2 system-ui,Arial,sans-serif;color:#9be7da;margin:4px 0}
+ .findingPicker21 .submit21{flex:1}
+ .findingPicker21 .choices21 .submit21:disabled{opacity:.68}
  .findingPicker21 p{margin:0;color:#bed3dd;font:14px/1.4 system-ui}
  `);
  document.head.append(style);
@@ -494,9 +499,15 @@ export function installFindingPicker(input,before,region='',resetFilters=()=>{})
   const needle=filter.hidden?'':key(filter.value);
   choices.replaceChildren();
   choices.scrollTop=0;
+  let next=false;
   for(const name of options){
    if(needle&&!selected.includes(name)&&![name,...aliases[name]||[]].some(term=>key(term).includes(needle)))continue;
+   if(!next&&selected.length&&!selected.includes(name)){
+    const prompt=make('span',selected.length===1?'Что ещё видно?':'Можно уточнить');
+    prompt.className='nextSign';choices.append(prompt);next=true;
+   }
    const b=make('button',name);b.type='button';
+   if(selected.includes(name))b.setAttribute('aria-label','Убрать признак · '+name);
    b.setAttribute('aria-pressed',String(selected.includes(name)));
    b.onclick=()=>{
     filter.value='';
@@ -505,13 +516,17 @@ export function installFindingPicker(input,before,region='',resetFilters=()=>{})
    };
    choices.append(b);
   }
-  if(needle&&choices.childElementCount===selected.length)choices.append(make('p','Других совпадений нет. Измените фильтр.'));
+  if(needle&&!next)choices.append(make('p','Других совпадений нет. Измените фильтр.'));
   const ready=rows.filter(r=>!missingFor(r[1],selected).length);
   const count=new Set(ready.map(r=>r[1])).size;
+  const compare=findingComparison(ready.map(row=>({url:row[1]})));
   apply.disabled=selected.length<2||!count;
   line.textContent=!area?'Или введите в поиске «высокий DWI + низкий ИКД».':!selected.length?'Выберите минимум два признака.':selected.length===1?'Добавьте ещё один признак.':'Выбрано признаков · '+selected.length;
   if(selected.length>=2&&!count&&rows.length)line.textContent=clarification(rows.map(r=>missingFor(r[1],selected)));
-  apply.textContent=apply.disabled?'Показать темы':'Показать темы · '+count;
+  if(selected.length===1)line.textContent='Выбран один признак. Ниже только совместимые уточнения.';
+  if(!apply.disabled&&compare)line.textContent=compare;
+  if(!apply.disabled&&!compare&&count===1)line.textContent=ready[0][2];
+  apply.textContent=apply.disabled?'Показать темы':compare?'Сравнить варианты':count===1?'Показать тему':'Показать темы · '+count;
  }
  select.onchange=()=>{selected=[];filter.value='';draw()};
  clear.onclick=()=>{selected=[];filter.value='';draw()};

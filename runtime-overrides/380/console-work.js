@@ -30,6 +30,16 @@ function style(){
  .work419 .film419 img{display:block;width:100%;height:auto;max-height:none;max-width:none;margin:0;border:0;border-radius:0}
  .work419 i{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);border:2px solid #69ffce;border-radius:50%;box-shadow:0 0 2px 1px #132338}
  .work419 summary{cursor:pointer;min-height:44px;padding:12px 4px;color:#a1ffeb}
+ .work419,.work419 button,.workTabs6 button{font-family:system-ui,Arial,sans-serif!important}
+ .work419 .row419{gap:5px}
+ .work419 .row419:not(.imageTools) button{padding:7px 5px;font-size:14px;flex:1 1 auto}
+ .work419 .imageTools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,74px),1fr))}
+ .work419 .imageTools button{padding:5px 2px!important}
+ .work419 .caseName{display:block;color:#a8ebdf;margin:6px 0;font:600 15px/1.25 system-ui,Arial,sans-serif}
+ .work419 a.caseLink{box-sizing:border-box;min-height:44px;border:1px solid #33586a;border-radius:10px;display:flex;align-items:center;margin-top:6px;font-weight:600;line-height:1.2}
+ .work419 a.caseLink[hidden]{display:none}
+ .work419 .caseNote{font-size:15px;line-height:1.3;color:#d4e5ef}
+ .work419 .row419 button{white-space:normal;overflow-wrap:anywhere}
  .work419 button:disabled{opacity:.5}
  .work419 [hidden]{display:none!important}
  .work419 a{color:#97e6dd;display:block;padding:10px}
@@ -42,7 +52,9 @@ function viewer(box,frames,start){
  const title=node('strong'),caption=node('small'),tools=node('div','','row419'),link=node('a','Открыть в атласе');
  const bar=node('div');
  view.append(film);
- box.append(buttons,view,bar,tools,title,caption,link);
+ title.className='caseName';caption.className='caseNote';caption.setAttribute('aria-live','polite');
+ tools.classList.add('imageTools');link.className='caseLink';
+ box.append(buttons,title,view,caption,bar,tools,link);
  const camera=clippedView(view,{fixed:true,changed:z=>{box.dataset.zoom=z;press(z)}});
  function expand(){
   if(fullscreen){fullscreen.close();return}
@@ -51,18 +63,18 @@ function viewer(box,frames,start){
   dlg.style.cssText='max-width:100vw;width:100vw;max-height:100vh;max-height:100dvh;margin:auto;padding:6px;border:0;box-sizing:border-box';
   dlg.setAttribute('aria-label',title.textContent);
   const old=view.style.height;
-  view.style.height='78vh';
-  view.style.height='min(78dvh,100dvh - 100px)';
+  view.style.height='65vh';
+  view.style.height='max(170px, min(70dvh, 100dvh - 178px))';
   const restore=()=>{
    view.style.height=old;
-   box.append(view,bar,tools,title,caption,link);
+   box.append(title,view,caption,bar,tools,link);
    dlg.remove();fullscreen=null;
    expandButton.textContent='Развернуть';
    camera.draw();expandButton.focus({preventScroll:true});
   };
   dlg.onclose=restore;
   expandButton.textContent='Свернуть';
-  dlg.append(view,tools,bar,title,caption);
+  dlg.append(title,view,caption,tools,bar);
   box.append(dlg);dlg.showModal();camera.draw();
   expandButton.focus({preventScroll:true});
  }
@@ -84,6 +96,7 @@ function viewer(box,frames,start){
   }
   [...buttons.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
   title.textContent=f.title;
+  if(fullscreen)fullscreen.setAttribute('aria-label',f.title);
   caption.textContent=f.report22?.panels?.[index]?.label||panel?.note||f.caption||'Учебный кадр';
   link.textContent=f.url?.startsWith('focus21.html')?'Снимок, схема и источник':'Открыть в атласе';
   if(f.file==='optic-cases/neuritis.png'&&index<3)link.textContent='К соответствующему корональному срезу';
@@ -93,6 +106,9 @@ function viewer(box,frames,start){
    dest.searchParams.set('panel421',String(index+1));link.href=dest.href;
   }
   const img=node('img');img.alt=f.title;img.draggable=false;
+  img.addEventListener('error',()=>{
+   if(img.parentNode===film)caption.textContent='Не удалось загрузить снимок · '+f.title;
+  });
   if(f.flipY)img.style.transform='scaleY(-1)';
   if(panel)placePanel(img,panel);
   else if(f.tile!=null){
@@ -120,7 +136,8 @@ function viewer(box,frames,start){
  }
  box.restoreView=state=>{
   const f=frames[current];
-  if(!state||state.file!==f.file||state.tile!==f.tile||!linkedReport(f,state.part))return;
+  if(!state||state.file!==f.file||state.tile!==f.tile||!Number.isInteger(state.part)||state.part<0||
+    state.part>=Math.max(1,panels(f.file).length)||locked(f)&&state.part!==initialPanel(f))return;
   if(typeof state.marker==='boolean')marks.set(current+':'+state.part,state.marker);
   show(current,state.part);camera.restore(state);
  };
@@ -377,10 +394,14 @@ function thumbnail(f,panel){
  img.alt=f.title;img.style.cssText='display:block;width:100%;height:auto;max-width:none;margin:0';
  if(panel){
   pane.style.aspectRatio=panel.w+'/'+panel.h;
+  if(!CSS.supports('aspect-ratio:1')){
+   const spacer=node('div');spacer.style.paddingTop=100*panel.h/panel.w+'%';pane.append(spacer);
+  }
   pane.style.maxWidth=Math.min(290,200*panel.w/panel.h)+'px';
   placePanel(img,panel);
  }else if(f.tile!=null){
   pane.style.aspectRatio='1';pane.style.maxWidth='200px';
+  if(!CSS.supports('aspect-ratio:1'))pane.style.height='200px';
   img.onload=()=>{
    img.style.width=100*img.naturalWidth/256+'%';
    img.style.transform='translate('+(-100*(f.tile%6)*256/img.naturalWidth)+'%,'+(-100*Math.floor(f.tile/6)*256/img.naturalHeight)+'%)';
@@ -407,7 +428,7 @@ function renderReport(box,key,f,part){
  more.ontoggle=()=>{
   if(more.open&&!body.childElementCount)displayExamples(body,reportGroups[key].map(id=>byId.get(id)));
  };
- box.append(more);
+ if(reportGroups[key]?.length)box.append(more);
 }
 export function focusFrame(key,file,shot){
  const matches=f=>f.file===file&&new URLSearchParams(f.url?.split('?')[1]).get('shot')===shot;
@@ -453,7 +474,10 @@ export function mountWork(host,area,group,mode){
   const i=Number(photos.dataset.frame??firstFinding(data.frames));
   if(!photos.hidden){
    if(!redraw)redraw=viewer(photos,data.frames,i);else redraw();
-  }else update(i);
+  }else{
+   if(!redraw){photos.dataset.frame=i;photos.dataset.part=initialPanel(data.frames[i])}
+   update(i);
+  }
  }
  select(mode);return select;
 }

@@ -133,7 +133,7 @@ export function clippedView(view,{fixed=false,changed=()=>{},memory=new Map()}={
  // Recalculate outside the current observer delivery to avoid feedback loops.
  let pending;
  function resized(){
-  if(!fixed||typeof requestAnimationFrame!=='function'){draw();return}
+  if(typeof requestAnimationFrame!=='function'){draw();return}
   if(pending===undefined)pending=requestAnimationFrame(()=>{pending=undefined;draw()});
  }
  const observer=typeof ResizeObserver==='function'?new ResizeObserver(resized):null;
@@ -142,7 +142,9 @@ export function clippedView(view,{fixed=false,changed=()=>{},memory=new Map()}={
  const resize=()=>draw();
  function start(){if(!fixed)window.addEventListener('resize',resize)}
  function stop(){if(!fixed)window.removeEventListener('resize',resize)}
- function dispose(){detach();stop();observer?.disconnect();view.removeEventListener('scroll',remember)}
+ function dispose(){
+  if(pending!==undefined&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(pending);
+  pending=undefined;detach();stop();observer?.disconnect();view.removeEventListener('scroll',remember)}
  return {show,draw,setZoom,snapshot,restore,detach,start,stop,dispose};
 }
 

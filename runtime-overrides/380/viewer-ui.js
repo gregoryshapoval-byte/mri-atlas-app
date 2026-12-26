@@ -4,6 +4,42 @@ export function setupViewerPage(){
  const main=document.querySelector('main'),bar=document.createElement('div');bar.className='viewerTop';
  const back=document.querySelector('header>a');if(back){back.className='viewerBack';bar.append(back)}
  const nav=document.querySelector('main>nav');if(nav){nav.className='viewerSets';for(const [id,title]of [['multi',document.body.dataset.modality==='CT'?'КТ':'МРТ'],['contrast','Контрасты'],['vascular','3D']]){const b=nav.querySelector('#'+id);if(b){b.setAttribute('aria-label',b.textContent);b.title=b.textContent;b.textContent=title}}bar.append(nav)}
+ const skin=document.createElement('style');
+ skin.textContent=`
+ /* Explicit offsets also anchor the bitmap and label surfaces in older WebViews. */
+ .atlasViewer .stage .anatomyScene,.atlasViewer .stage .screenLabels{top:0;left:0;right:0;bottom:0}
+ .atlasViewer .viewerTop .viewerBack,.atlasViewer .viewerTop .viewerSets button,.atlasViewer .viewerTop .infoButton,
+ .atlasViewer .panelHead select,.atlasViewer .panelHead button,.atlasViewer .viewerTools label{min-height:44px;box-sizing:border-box}
+ .atlasViewer .viewerTop .viewerBack,.atlasViewer .viewerTools label:not([hidden]){display:inline-flex;align-items:center}
+ .atlasViewer .viewerTop .viewerBack{overflow:hidden;white-space:normal;line-height:1.13;overflow-wrap:anywhere}
+ .atlasViewer .viewerTop .viewerSets .temporalMethod{width:auto;min-width:78px;max-width:29vw;height:44px;
+ font:600 14px system-ui,Arial,sans-serif;color:#a6f1e4;background:#153e41;border:1px solid #47726f;border-radius:9px;padding:4px}
+ .atlasViewer .viewerSets.hasMethods #multi{display:none}
+ .atlasViewer .panelHead .fullFrame22{font-size:12px}
+ .atlasViewer .panel .slice{min-height:44px;min-width:0}
+ .atlasViewer .panel .pageCount{white-space:nowrap}
+ .atlasViewer .panel .prev,.atlasViewer .panel .next{min-height:44px;min-width:38px;box-sizing:border-box}
+ .atlasViewer .panelHead,.atlasViewer .viewerTop{font-family:system-ui,Arial,sans-serif}
+ @media(max-height:500px){
+  .atlasViewer .panelHead button,.atlasViewer .panelHead select,.atlasViewer .viewerTools label,.atlasViewer .viewerTop .viewerBack,
+  .atlasViewer .viewerTop .viewerSets button,.atlasViewer .viewerTop .infoButton,.atlasViewer .viewerTop .viewerSets .temporalMethod{min-height:34px;height:34px}
+ }
+ `;
+ document.head.append(skin);
+ // The temporal-bone datasets are independent studies. Keep their own
+ // series positions, never reinterpret a slice number in another study.
+ const methods={'temporal-bone-ct':'КТ','temporal-bone-t1':'3D T1','temporal-bone-fiesta':'FIESTA','temporal-bone-ciss':'CISS'};
+ const module=document.body.dataset.module;
+ if(nav&&Object.hasOwn(methods,module)){
+  const pick=document.createElement('select');
+  pick.className='temporalMethod';pick.setAttribute('aria-label','Височная кость · метод и последовательность');
+  for(const [id,label] of Object.entries(methods))pick.add(new Option(label,id));
+  pick.value=module;nav.classList.add('hasMethods');nav.prepend(pick);
+  pick.onchange=()=>{
+   const next=pick.value;pick.value=module;
+   if(next!==module&&Object.hasOwn(methods,next))location.assign(next+'.html');
+  };
+ }
  const toolbar=document.querySelector('main>.toolbar');if(toolbar){toolbar.classList.add('viewerTools');bar.append(toolbar)}
  const info=document.createElement('dialog');info.className='viewerInfo';info.innerHTML='<div class="drawerHead"><h2>Информация</h2><button aria-label="Закрыть">✕</button></div><div class="infoContent"><p>Один палец — быстрое листание срезов. Два пальца — масштаб и перемещение. Двойное касание — увеличение или возврат к исходному масштабу.</p><p>Подписи: названия у краёв экрана. Только точки: коснитесь точки для названия и пояснения. Без меток: чистое изображение. При большом числе подписей используйте «ещё» или фильтры в меню «Анатомия».</p><p>Сплошная линия и заполненная точка — исходная метка. Пунктир и контурная точка — ориентировочная. Исходные метки также могут требовать проверки специалистом.</p><div class="colorLegend"></div></div>';
  const content=info.querySelector('.infoContent');for(const el of [...main.querySelectorAll(':scope>.hint,:scope>details')])content.append(el);
@@ -54,12 +90,20 @@ export function watchViewerSize(viewer){
   baseline=fittedView(viewer,width,height);
  };
  viewer.syncFitBaseline();
- const observer=new ResizeObserver(()=>{
+ let pending=false;
+ function reflow(){
+  pending=false;
+  if(viewer.stage.isConnected===false)return;
   const w=viewer.stage.clientWidth,h=viewer.stage.clientHeight;
   if(!w||!h||(w===width&&h===height))return;
   const pose=relativePose(viewer,width,height,baseline);
   if(!placePose(viewer,pose))fitViewer(viewer);
   viewer.syncFitBaseline();viewer.transform();
+ }
+ const observer=new ResizeObserver(()=>{
+  if(pending)return;
+  if(typeof requestAnimationFrame!=='function'){reflow();return}
+  pending=true;requestAnimationFrame(reflow);
  });
  observer.observe(viewer.stage);viewer.sizeObserver=observer;
 }
@@ -94,6 +138,9 @@ export function setupAtlasControls(v){
   v.transform();v.syncFitBaseline?.();
  };
  q('.panelHead').append(full);
+ const label=(css,name)=>q(css)?.setAttribute('aria-label',name);
+ label('.prev','Предыдущий срез');label('.next','Следующий срез');
+ label('.slice','Срез в выбранной серии');
  const failed=q('.failed');
  failed.setAttribute('role','button');failed.tabIndex=0;
  failed.textContent='Кадр не загрузился · Повторить';

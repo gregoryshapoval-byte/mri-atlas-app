@@ -104,6 +104,20 @@ export function addWork(host,area,group){
  };
  let mode='',pending=false;
  wrapper.restorePhoto=()=>open('photos');
+ wrapper.captureWork=()=>{
+  const photos=wrapper.querySelector('[data-frame]');
+  if(!mode||!photos)return;
+  return {id,mode,frame:Number(photos.dataset.frame),view:photos.snapshotView?.()};
+ };
+ wrapper.resumeWork=async state=>{
+  if(!state||state.id!==id||!Number.isInteger(state.frame)||!['photos','report'].includes(state.mode))return;
+  if(mode!=='photos')await open('photos');
+  const photos=wrapper.querySelector('[data-frame]');
+  if(!photos||!photos.firstElementChild?.children[state.frame])return;
+  photos.chooseFrame(state.frame);
+  photos.restoreView?.(state.view);
+  if(state.mode==='report')await open('report');
+ };
  async function open(next){
   mode=mode===next?'':next;
   jump.hidden=!mode;
@@ -151,6 +165,7 @@ export function addWork(host,area,group){
  }
  if(workspaces.get(id)?.holder.querySelector('[data-draft]'))bar.querySelector('[data-mode=report]').textContent='Черновик';
  bar.append(jump);
+ return wrapper;
 }
 
 // A full navigation would discard the in-memory draft. Only local atlas pages

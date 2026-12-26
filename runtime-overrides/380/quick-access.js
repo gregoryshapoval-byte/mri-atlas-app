@@ -90,16 +90,37 @@ function styles(){
  .qSheet .qBody>button{justify-content:flex-start;gap:10px;padding:9px;text-align:left}
  .qSheet .qModes20{display:flex;flex-wrap:wrap;gap:5px}.qSheet .qModes20 button.qCompareButton{flex:1 1 124px;min-height:44px;min-width:0;padding:7px;white-space:normal;overflow-wrap:anywhere;display:grid;gap:2px;color:#a1eddd;border:1px solid #417973;background:#153b40;line-height:1.3}
  .qSheet .qCompareButton small{font-weight:400;color:#deeff5;margin:0}
- .qSheet .qCompare18{display:grid;gap:7px;min-width:0}
- .qSheet .qCompare18 .qRow{flex-wrap:wrap;gap:6px}
- .qSheet .qCompare18 .qRow a{flex-direction:column;align-items:flex-start;gap:3px;overflow-wrap:anywhere;min-height:44px}
- .qSheet .qCompare18 .qRow a>small{color:#92e5d8}
- .qSheet .qCompare18 .qRow button:first-child{padding:0;position:relative;border:2px solid transparent}
- .qSheet .qCompare18 .qRow button[aria-pressed=true]{border-color:#85e6ce}
- .qSheet .qCompare18 .qRow button:first-child::after{content:'＋';position:absolute;bottom:0;right:0;background:#0d1e2bcb;border-radius:4px;padding:2px;color:white}
- .qSheet .qCompare18 .qPhoto{display:block;width:clamp(74px,25vw,122px)}
- .qSheet .qCompare18 .atlasCite{flex-basis:100%}
- .qSheet .qZoom18 .qPhoto{width:min(100%,52vh);margin:0 auto 5px}
+ .qSheet .qCompare18,.qSheet .caseDisplay{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;min-width:0}
+ .qSheet .qCompare18 .caseSwitch{display:flex;gap:5px;flex-wrap:wrap}
+ dialog.qSheet.qGuide{width:min(100%,640px);max-width:100%;font-family:system-ui,Arial,sans-serif}
+ .qSheet .caseSwitch button{flex:1 1 120px;font:600 14px/1.2 system-ui,Arial,sans-serif;min-height:44px;padding:7px 4px;overflow-wrap:anywhere;white-space:normal}
+ .qSheet .caseSwitch button[aria-pressed=true]{border-color:#9ceedf;background:#a4e8d9;color:#102332}
+ .qSheet .caseImage{background:#030609;border-radius:12px;overflow:hidden;text-align:center;min-width:0}
+ .qSheet .caseImage .qPhoto{display:block;width:min(100%,51vh);width:min(100%,51dvh);margin:auto}
+ .qSheet .qPhoto img{left:0;top:0}
+ @supports not (aspect-ratio:1){.qSheet .qPhoto::before{content:'';display:block;padding-top:100%}}
+ .qSheet .caseCue{font:600 16px/1.32 system-ui,Arial,sans-serif;color:#a6f1e2;overflow-wrap:anywhere}
+ .qSheet .caseDisplay small{color:#c0d0dc;margin:0;font:14px/1.3 system-ui,Arial,sans-serif}
+ .qSheet .caseLinks a{display:flex;align-items:center;min-height:44px;background:#1a3444;border:1px solid #395e72;border-radius:11px;color:#dcf7ff;padding:8px;overflow-wrap:anywhere}
+ .qSheet .caseLinks a[hidden]{display:none!important}
+ .qSheet .qRow a{min-height:44px}
+ .qSheet .caseDisplay .caseLinks a{box-sizing:border-box}
+ .qSheet .qTool::after{content:'›'}
+ .qSheet .qRow .qPhoto{display:block}
+ .qSheet .qBody>.qTool,.qSheet .qBody details a.qTool{box-sizing:border-box;min-height:44px}
+ .qSheet .qHead strong,.qSheet .qBody,.qSheet .qTopics>*,.qSheet .qFast>a{min-width:0;overflow-wrap:anywhere}
+ .qSheet .qBody>.qPrompt{color:#98e9d8;font:600 15px/1.25 system-ui,Arial,sans-serif;margin:1px 0}
+ .qSheet .qBody>.qTools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:5px}
+ .qSheet .qDestination{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+ .qSheet .qBody>.qTools a{min-height:46px;padding:7px 8px;box-sizing:border-box}
+ .qSheet .qTools .qTool span{min-width:0;overflow-wrap:anywhere}
+ .qSheet .qBody>.qTools .qTool small{display:block;margin-top:3px}
+ @media(max-height:480px) and (min-width:620px){
+  .qSheet .caseDisplay{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;align-items:start}
+  .qSheet .caseImage{grid-row:1/4}
+  .qSheet .caseImage .qPhoto{width:min(100%,62vh)}
+ }
+ @media(max-width:22em){.qSheet .qTopics,.qSheet .qChoices{grid-template-columns:minmax(0,1fr)}}
  @media(min-width:740px){.atlasQuick .qGrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
  `;
  document.head.append(s);
@@ -335,6 +356,8 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
  // Session state also covers the area's explicit header link from a clinical case.
  function remember(key,url,section,fromAll,direct=false,compare=false){
   const state={key,url,top:dlg.scrollTop,topic:section?.title,fromAll,direct,compare};
+  const panel=dlg.querySelector('.regionalWork');
+  if(panel)state.reader=panel.captureWork?.();
   try{history.replaceState({...history.state,[positionKey]:state},'')}catch{}
   try{sessionStorage.setItem(positionKey,JSON.stringify(state))}catch{}
  }
@@ -347,7 +370,8 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
  }
  function knownTarget(state){
   const group=groups.get(state?.key);
-  return !!(group&&state.url&&(group.branch?.links.some(a=>a.url===state.url)||group.action?.url===state.url||group.scheme?.url===state.url||group.links?.some(a=>a.url===state.url)||group.topics?.some(t=>t.links?.some(a=>a.url===state.url))||group.rows.some(row=>row.url===state.url)));
+  return !!(group&&state.url&&(
+   (group.branch&&state.reader?.id===area+'/'+(group.branch.key||group.branch.title))||group.branch?.links.some(a=>a.url===state.url)||group.action?.url===state.url||group.scheme?.url===state.url||group.links?.some(a=>a.url===state.url)||group.topics?.some(t=>t.links?.some(a=>a.url===state.url))||group.rows.some(row=>row.url===state.url)));
  }
  function restore(){
   let state=history.state?.[positionKey];
@@ -362,6 +386,10 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
    const selection=groups.get(state.key).topics?.find(t=>t.title===state.topic&&
     (t.rows?.includes(state.url)||t.links?.some(a=>a.url===state.url)));
    cards(state.key,state.top,state.url,selection,state.fromAll,state.direct);
+   const panel=dlg.querySelector('.regionalWork');
+   if(state.reader&&panel)panel.resumeWork(state.reader).then(()=>{
+    if(panel.isConnected)dlg.scrollTop=state.top;
+   });
   }
  }
  // Keep the actual case URLs, crops and orientation of the regional examples.
@@ -388,41 +416,39 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
   const rows=choicesFor(key,mode);
   if(!rows.length)return false;
   const body=sheet(mode==='normal'?'Норма / Патология':'С чем перепутать?',()=>cards(key,0,null,null,fromAll));
-  const box=el('div','','qCompare18');
-  box.append(el('strong',comparisons18[area+'/'+key][0]),el('small','Проверьте серию и плоскость. Масштаб снимков независимый.'));
-  const zoom=el('div','','qZoom18');
-  zoom.hidden=true;
-  const toggles=[];
-  function photo(r){
-   const frame=el('span','','qPhoto'),img=el('img');img.src=r.file;img.alt=r.title;
-   if(r.flipY)frame.style.transform='scaleY(-1)';
-   if(r.crop){
-    const [w,h,x,y]=r.crop;
+  dlg.classList.add('qGuide');
+  const box=el('section','','qCompare18'),tabs=el('div','','caseSwitch'),stage=el('div','','caseDisplay');
+  const legend=el('strong',comparisons18[area+'/'+key][0]);
+  const image=el('div','','caseImage'),cue=el('div','','caseCue'),caption=el('small'),source=el('div','','caseLinks');
+  const failed=el('span','Снимок недоступен. Откройте исходный случай.');
+  tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Переключить пример');
+  cue.setAttribute('aria-live','polite');stage.append(image,cue,caption,source);
+  box.append(legend,tabs,stage);body.append(box);
+  function show(i){
+   const row=rows[i];
+   [...tabs.children].forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+   [...source.children].forEach((el,j)=>el.hidden=i!==j);
+   const frame=el('span','','qPhoto'),img=el('img');
+   img.alt=row.title;img.onerror=()=>{if(frame.isConnected)image.replaceChildren(failed)};
+   if(row.flipY)frame.style.transform='scaleY(-1)';
+   if(row.crop){
+    const [w,h,x,y]=row.crop;
     img.style.cssText='width:'+100*w+'%;height:'+100*h+'%;left:'+(-100*x)+'%;top:'+(-100*y)+'%';
    }
-   frame.append(img);return frame;
+   frame.append(img);image.replaceChildren(frame);img.src=row.file;
+   cue.textContent=row.cue;
+   caption.textContent=[row.caption!==row.title&&row.caption!==row.cue?row.caption:'',row.badge].filter(Boolean).join(' · ');
+   caption.hidden=!caption.textContent;
   }
-  for(const r of rows){
-   const item=el('div','','qRow'),open=el('a'),caption=el('span',(mode==='normal'?(r.normal?'Норма · ':'Находка · '):'')+r.title);
-   if(r.caption&&r.caption!==r.title)caption.append(el('small',r.caption));
-   if(r.badge)caption.append(el('small',r.badge,'qBadge'));
-   open.href=r.url;open.append(caption,el('small',r.normal?'Открыть ориентир →':'Открыть случай →'));
-   open.onclick=()=>remember(key,r.url,null,fromAll,false,mode);
-   const toggle=btn('',()=>{
-    const active=toggle.getAttribute('aria-pressed')!=='true';
-    for(const b of toggles)b.setAttribute('aria-pressed',String(active&&toggle===b));
-    zoom.replaceChildren();zoom.hidden=!active;
-    if(active){
-     zoom.append(photo(r),el('strong',r.title),el('p',r.cue));
-     zoom.scrollIntoView({block:'nearest'});
-    }
-   });
-   toggle.append(photo(r));toggle.setAttribute('aria-label','Увеличить · '+r.title);
-   toggle.setAttribute('aria-pressed','false');toggles.push(toggle);
-   if(last===r.url)item.classList.add('qLast');
-   const cue=el('small',r.cue);cue.style.cssText='flex-basis:100%;color:#afe8dd;line-height:1.35';item.append(toggle,open,cue);box.append(item);
-  }
-  box.append(zoom);body.append(box);dlg.scrollTop=top;
+  rows.forEach((r,i)=>{
+   const label=(mode==='normal'?(r.normal?'Норма · ':'Находка · '):'')+r.title;
+   const control=btn(label,()=>show(i));
+   const link=el('a',(r.normal?'Открыть ориентир':'Открыть случай')+' · '+r.title+' ›');
+   link.href=r.url;link.onclick=()=>remember(key,r.url,null,fromAll,false,mode);
+   tabs.append(control);source.append(link);
+  });
+  const selected=rows.findIndex(r=>r.url===last);
+  show(selected<0?0:selected);dlg.scrollTop=top;
   return true;
  }
  function cards(key,top=0,last,topic,fromAll=false,direct=false){
@@ -431,17 +457,27 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
   const prompt=findingQuestions[area]?.[key];
   const body=sheet(section?.title||(prompt?group.title+' · '+prompt:group.head),section?()=>cards(key,0,null,null,fromAll):fromAll?allFindings:null);
   if(group.topics)dlg.classList.add('qGuide');
+  const links=el('nav','','qTools');
+  links.setAttribute('aria-label','Перейти к разделу');
   function jump({title,url,detail}){
    const a=el('a',title,'qTool');a.href=url;
    if(detail){const label=el('span',title);label.append(el('small',detail));a.replaceChildren(label)}
    if(url===last)a.classList.add('qLast');
-   a.onclick=()=>remember(key,url,section,fromAll);body.append(a);
+   a.onclick=()=>remember(key,url,section,fromAll);
+   if(!links.parentNode)body.append(links);
+   const item=el('div','','qDestination');
+   item.append(a);links.append(item);
   }
   if(!section&&group.branch){
    const box=el('details'),label=el('summary','С чем сравнить · '+group.branch.title);
    label.style.cssText='padding:12px 6px;min-height:44px;box-sizing:border-box;color:#92e2d5;cursor:pointer';
    box.append(label);
-   addWork(body,area,group.branch);body.append(box);
+   const reader=addWork(body,area,group.branch);
+   reader.addEventListener('click',event=>{
+    const a=event.target.closest('a[href]');
+    if(a&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey)remember(key,a.getAttribute('href'),null,fromAll,true);
+   });
+   body.append(box);
    for(const {title,url} of group.branch.links){
     const a=el('a',title,'qTool');a.href=url;
     if(url===last){box.open=true;a.classList.add('qLast')}
@@ -451,6 +487,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
   }
   if(group.links?.length){
    dlg.classList.add('qGuide');
+   if(!prompt&&group.links.length>1)body.append(el('div','Что нужно уточнить?','qPrompt'));
    group.links.forEach(jump);dlg.scrollTop=top;return;
   }
   if(group.topics&&!section){
@@ -491,6 +528,7 @@ export function mountQuickAccess(host,{area,id=area+'Start',groups:input,routes,
     }
     b.style.setProperty('--tone',t.color);b.append(el('small',t.hint));tiles.append(b);
    }
+   if(!prompt&&group.topics.length>1)body.append(el('div','Выберите вариант','qPrompt'));
    body.append(tiles);dlg.scrollTop=top;return;
   }
   if(section)for(const a of section.links||[])jump(a);

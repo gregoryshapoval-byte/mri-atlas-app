@@ -76,7 +76,19 @@ export function installReader(library){
   if(target&&profiles23[c.zone].some(([key])=>key===c.key))
    dest=target+'.html?guide='+c.key+'&frame='+(Number(frame)||0)+'#ligGuide';
   if(dest){
-   if(incoming)location.replace(dest);else location.assign(dest);
+   if(incoming){
+    // A legacy case link is replaced before the reader opens. Its parent
+    // remains the original search, guide or finding sheet, not this redirect.
+    const entry=history.state?.atlasEntry;
+    if(entry?.panel||entry?.search||entry?.filtered){
+     try{
+      const scope=window.frameElement?.dataset.entryScope;
+      const key='atlas-entry-433'+(scope?':'+scope:'');
+      sessionStorage.setItem(key,JSON.stringify({...entry,to:dest.split(/[?#]/)[0],time:Date.now()}));
+     }catch{}
+    }
+    location.replace(dest);
+   }else location.assign(dest);
    return;
   }
   dispose();current=c;

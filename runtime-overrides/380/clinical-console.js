@@ -58,7 +58,11 @@ function goTo(node,bar,focusFrame=false){
  revealReview(node);reveal(node);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
    const offset=getComputedStyle(bar).position==='sticky'?bar.offsetHeight+8:6;
-   if(focusFrame){node=activeFrame()||node;reveal(node)}
+   if(focusFrame){
+    const frame=[...node.querySelectorAll(frameSelectors)].find(n=>n.getClientRects().length&&!n.closest('[hidden],details:not([open])'));
+    node=frame||(node.getClientRects().length?node:activeFrame())||node;
+    reveal(node);
+   }
    node.style.scrollMarginTop=offset+'px';
    node.scrollIntoView({block:'start',behavior:'instant'});
  }));
@@ -90,12 +94,18 @@ function taskLinks(page,title){
    }
    goTo(dest,byId('clinicalKeys')||nav);
   };
-  nav.append(control(label,jump));
+  const b=control(label,()=>{
+   for(const action of nav.children)action.setAttribute('aria-pressed',String(action===b));
+   jump();
+  });
+  b.setAttribute('aria-controls',id);
+  nav.append(b);
  }
  if(!nav.childElementCount)return;
  document.head.append(make('style',`
  #atlasTasks{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0;grid-column:1/-1}
- #atlasTasks button{flex:1 1 65px;min-width:0;min-height:44px;padding:4px 2px;white-space:normal;overflow-wrap:anywhere;cursor:pointer;background:#16323d;color:#a6eee0;border:1px solid #33586a;border-radius:10px;font:600 clamp(12px,3.3vw,14px)/1.2 system-ui}
+ #atlasTasks button[aria-pressed=true]{background:#99e7d6;color:#102637}
+ #atlasTasks button{flex:1 1 85px;min-width:0;min-height:44px;padding:4px 2px;white-space:normal;overflow-wrap:anywhere;cursor:pointer;background:#16323d;color:#a6eee0;border:1px solid #33586a;border-radius:10px;font:600 14px/1.2 system-ui,Arial,sans-serif}
  `));
  title.after(nav);
  byId('formLink18')?.joinTasks?.(nav);
@@ -285,7 +295,10 @@ function nativeKeys(page,main,title){
   if(name==='Описание'&&hasExamples(page)){const sample=control('Описание и заключение',e=>showPageExample(page,e.currentTarget));
   sample.dataset.pageSample='';bar.append(sample);continue}
   const button=control(name,()=>{
-   const dest=path.split('|').map(s=>main.querySelector(s)).find(n=>n&&(!n.closest('[hidden]')||n.matches('[role=tabpanel]')));
+   const candidates=path.split('|').flatMap(s=>[...main.querySelectorAll(s)]);
+   const dest=candidates.find(n=>n.getClientRects().length&&!n.closest('[hidden]'))||
+    candidates.find(n=>!n.closest('[hidden]')||n.matches('[role=tabpanel]'))||
+    candidates.find(n=>n.closest('[role=tabpanel]'));
    if(!dest)return;
    for(const x of bar.children)x.setAttribute('aria-pressed',String(x===button));
    goTo(dest,bar);

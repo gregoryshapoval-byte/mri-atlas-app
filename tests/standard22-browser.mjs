@@ -187,6 +187,10 @@ export async function scenarios22(context,base,cases=routeCases(),checkReturns=t
     await browserPage.setViewportSize({width,height:width===820?390:760});
     await browserPage.evaluate(screenContract,target);
    }
+   await browserPage.setViewportSize({width:320,height:704});
+   await browserPage.locator('#openGuide419').click();
+   await browserPage.evaluate(guideContract,area);
+   await browserPage.locator('#guide419 header button[aria-label="Закрыть"]').first().click();
   }
   await browserPage.goto(base+'region.html?area=knee');
   await browserPage.locator('#moduleSearch').fill('NME');
@@ -199,6 +203,8 @@ export async function scenarios22(context,base,cases=routeCases(),checkReturns=t
   assert.equal(await browserPage.locator('#moduleSearch').inputValue(),'NME');
   await browserPage.locator('.lookupActions button').click();
   await browserPage.locator('.qGrid').waitFor();
+  await comparisonContract(browserPage,base);
+  await browserPage.setViewportSize({width:430,height:760});
   for(const url of ['endometriosis.html?tab=location','orads-mri.html?cat252=4#ov-guide']){
    await browserPage.goto(base+url);
    await browserPage.locator(url.startsWith('endo')?'.endoMapCard [data-endo-example]':'#ovGuideContent[data-criterion]').first().waitFor({state:'attached'});
@@ -279,6 +285,76 @@ async function screenContract(target){
   }
  }
  check(total===22,'O-RADS MRI coverage');
+}
+
+// Exercise actual guide entries. A topic can belong to several tasks, but a
+// new entry without a task must be caught before a release.
+function guideContract(area){
+ const guide=document.getElementById('guide419');
+ const [scope,task,organ]=guide.querySelectorAll('.guideFilters select');
+ const urls=()=>Array.from(guide.querySelectorAll('section a[href]'),a=>a.getAttribute('href'));
+ const check=(ok,message)=>{if(!ok)throw Error(area+' · '+message)};
+ const pick=(select,key)=>{
+  select.value=key;select.dispatchEvent(new Event('change',{bubbles:true}));
+  check(select.value===key&&urls().length,'empty filter '+key);
+ };
+ const all=urls(),covered=new Set();
+ for(const opt of Array.from(task.options).slice(1)){
+  pick(task,opt.value);for(const u of urls())covered.add(u);
+ }
+ check(all.length&&all.every(u=>covered.has(u)), 'missing task');
+ guide.querySelector('.guideStatus button').click();
+ check(JSON.stringify(all)===JSON.stringify(urls()),'filters lost an entry');
+ if(area==='abdomen'){
+  const organs=new Set();
+  for(const opt of Array.from(organ.options).slice(1)){
+   pick(organ,opt.value);for(const u of urls())organs.add(u);
+  }
+  check(all.every(u=>organs.has(u)),'missing organ');
+  pick(organ,'Почки');pick(task,'Измерения');
+  check(urls().some(u=>u.includes('roi456')),'renal enhancement');
+  guide.querySelector('.guideStatus button').click();
+ }
+ check(scope.offsetWidth&&guide.scrollWidth<=guide.clientWidth+2,'guide width');
+}
+async function comparisonContract(page,base){
+ await page.setViewportSize({width:360,height:704});
+ await page.goto(base+'region.html?area=breast');
+ await page.locator('.qGrid button').filter({hasText:'Узел'}).first().click();
+ const sheet=page.locator('.qSheet[open]');
+ await sheet.locator('.qCompareButton').first().click();
+ const choices=sheet.locator('.caseSwitch button');
+ const files=new Set();
+ for(const button of await choices.all()){
+  await button.click();
+  const img=sheet.locator('.caseImage img');
+  await img.evaluate(el=>el.decode());
+  assert.equal(await button.getAttribute('aria-pressed'),'true');
+  assert.equal(await sheet.locator('.caseLinks a:visible').count(),1);
+  assert((await sheet.locator('.caseCue').textContent()).trim().length>0);
+  assert((await img.boundingBox()).width>=200);
+  files.add(await img.getAttribute('src'));
+ }
+ assert(files.size>1);
+ await choices.nth(1).click();
+ const selected=await sheet.locator('.caseSwitch [aria-pressed=true]').textContent();
+ await sheet.locator('.caseLinks a:visible').click();
+ await page.waitForURL(/breast-real\.html/);
+ await page.goBack();
+ await sheet.locator('.caseSwitch [aria-pressed=true]').waitFor();
+ assert.equal(await sheet.locator('.caseSwitch [aria-pressed=true]').textContent(),selected);
+ await sheet.locator('.qBack').click();
+ await sheet.locator('[data-mode=photos]').click();
+ await sheet.locator('[data-frame] [data-mag="2"]').click();
+ const src=await sheet.locator('.viewport419 img').getAttribute('src');
+ await sheet.locator('.caseLink').click();
+ await page.waitForURL(/breast-real\.html/);
+ await page.goBack();
+ await sheet.locator('[data-frame][data-zoom="2"]').waitFor();
+ assert.equal(await sheet.locator('.viewport419 img').getAttribute('src'),src);
+ await sheet.locator('[data-mode=report]').click();
+ assert.equal(await sheet.locator('[data-linked-file]').getAttribute('data-linked-file'),src);
+ await sheet.locator('button[aria-label="Закрыть"]').first().click();
 }
 
 // The drawer and the case reader are both used while dictating. Selecting a
