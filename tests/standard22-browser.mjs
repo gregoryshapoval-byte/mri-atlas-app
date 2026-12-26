@@ -34,6 +34,11 @@ export async function scenarios22(context,base,cases=routeCases(),checkReturns=t
    page.setDefaultTimeout(5000);
    page.on('pageerror',err=>failures.push(query+' '+err.message));
    await page.goto(hrefs[rank]);
+   const split=await page.locator('nav, .kTabs, .tumorShortcuts, .pcBar, .shBar, .wBar, .hepNav, #clinicalKeys, #orbitBar, #reports').evaluateAll(groups=>groups.some(group=>{
+    const names=Array.from(group.querySelectorAll(':scope > button, :scope > a, :scope > details > summary'),n=>n.textContent.trim());
+    return names.includes('Описание')&&(names.includes('Заключение')||names.includes('Вывод'));
+   }));
+   assert.equal(split,false,'В одной панели есть отдельные кнопки описания и заключения');
    if(id==='normal:7428'){
     await page.locator('#roots button[aria-pressed=true]').waitFor();
     await page.locator('#scan img').waitFor();
@@ -70,7 +75,7 @@ export async function scenarios22(context,base,cases=routeCases(),checkReturns=t
      pair=page.locator('dialog.f18[open] .casePair421');
     }else{
     const reader=page.locator('#kReader[open]');
-    await reader.locator('.kTabs').getByRole('button',{name:'Описание',exact:true}).click();
+    await reader.locator('.kTabs').getByRole('button',{name:'Описание и заключение',exact:true}).click();
     pair=reader.locator('.kBody .casePair421:visible');
     }
    }else{

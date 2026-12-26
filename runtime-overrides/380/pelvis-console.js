@@ -74,7 +74,7 @@ const style=`
 .pcStrip .pcHead{display:flex;gap:6px;align-items:center;color:#95ddcf;background:#152733;padding:5px 8px;border-radius:8px;font-size:13px;font-weight:650}
 .pcStrip .pcHead span{flex:1}
 .pcStrip strong{display:block;color:#f0f7ff;font-size:15px;line-height:1.2}
-.pcStrip .pcBar{display:grid;grid-template-columns:1fr 1fr 1.08fr 1.28fr;gap:3px;background:#101b24;padding:4px 0}
+.pcStrip .pcBar{display:grid;grid-template-columns:1fr 1fr 1.65fr;gap:3px;background:#101b24;padding:4px 0}
 .pcStrip button,.pcStrip a{display:block;width:auto;border:1px solid #416470;border-radius:8px;color:#b9f1e7;background:#18333d;padding:6px;font:600 13px/1.2 system-ui;min-height:40px;margin:0;text-align:center;white-space:normal;text-decoration:none}
 .pcStrip .pcBar button{padding:3px 0;font-size:clamp(10px,3vw,14px)}
 .pcStrip button[aria-pressed=true]{color:#10222c;background:#89dfcd}
@@ -205,18 +205,17 @@ export function pelvicCase(host,c,kind,config={}){
    }
    body.append(nav);
   }else{
-   const desc=i===2;
    const {description,conclusion:end}=active;
    if(!appendCasePair(body,c.title,description,end&&end.length<6?c.title+' · '+end:end,c.id,active.notice,active.refs))
     body.append(el('strong',c.title),el('p',sign));
-   if(!desc)body.append(el('p',trap));
+   if(trap)body.append(el('p',trap));
    if(c.panels?.some(f=>f.method==='КТ'))body.append(el('small','В подборке есть КТ. Уточните метод выбранной панели.'));
    if(kind==='fistula'&&scope!=='fistula')body.append(el('small','Часы и классификации относятся к условному примеру.'));
 
   }
   if(i)body.append(button('К ориентирам и снимкам',()=>{show(0);jump()}))
  };
- bar.append(...[config.missing?'Схема':'Снимки','Отличия','Описание','Заключение'].map((name,i)=>button(name,()=>{show(i);jump()})));
+ bar.append(...[config.missing?'Схема':'Снимки','Отличия','Описание и заключение'].map((name,i)=>button(name,()=>{show(i);jump()})));
  host.querySelector(':scope > .pcCompareBelow')?.remove();
  if(peer&&!ref&&diff&&image?.parentElement===host&&!config.missing){
   const below=button('Отличия и ограничения',()=>{show(1);jump()});

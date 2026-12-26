@@ -170,8 +170,8 @@ for(const id of Object.keys(views)){
  const nav=card.querySelector('.breast-card-jumps')||el('nav','','breast-card-jumps');
  card.classList.add('bCase');
  const report=byId(bpe?'report-bpe':id+'-report');
- if(bpe){grid.before(nav);nav.append(link('Снимки','#'+id),link('Описание','#report-bpe'))}
- else [...nav.children].forEach((a,i)=>a.textContent=['Снимки','Схема',birads?'Описание и заключение':'Описание'][i]);
+ if(bpe){grid.before(nav);nav.append(link('Снимки','#'+id),link('Описание и заключение','#report-bpe'))}
+ else [...nav.children].forEach((a,i)=>a.textContent=['Снимки','Схема','Описание и заключение'][i]);
  nav.before(brief(prompts[id]||[c.sign,c.diff,c.trap]));
  viewers.set(card,viewer(id,grid));
  const comparisonKey=topicFor(id);
@@ -206,9 +206,6 @@ for(const id of Object.keys(views)){
  }
  if(!bpe){
   new ResizeObserver(()=>card.style.setProperty('--b-offset',nav.offsetHeight+6+'px')).observe(nav);
-  const conclusion=[...report.querySelectorAll('p')].find(p=>p.textContent.trim().startsWith('Заключение'));
-  if(conclusion&&!birads)nav.append(action('Заключение',()=>{revealReview(conclusion);conclusion.scrollIntoView({block:'center'})}));
-
  }
  if(!birads){
   const plate=card.querySelector('.case-scheme,.breast-case-scheme,[id$="-scheme"]');

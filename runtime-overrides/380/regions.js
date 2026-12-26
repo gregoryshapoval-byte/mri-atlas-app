@@ -857,7 +857,7 @@ const consoleRoutes=[
   ["Эндометриоз · карта распространения", "endometriosis.html?desk18=location#location", "esur эндометриоз локализация", "female-pelvis"],
   ["Ответ на лечение · сопоставление МРТ", "breast-response.html?desk18=reading#reading", "нахт динамика", "breast"]
  ]],
- ['Описания',[
+ ['Описание и заключение',[
   ['Латеральные связки · разрыв','ankle-ligaments.html?case274=lateral-complete#report274','птмс atfl','foot'],
   ['Дельтовидная связка · глубокий слой','ankle-ligaments.html?case274=deltoid-deep-partial#report274','медиальная','foot'],
   ['Ахиллово сухожилие · полный разрыв','ankle-tendons.html?case274=g10#report274','ахилл','foot'],
@@ -1055,7 +1055,7 @@ function render(){
  }
  consoleLinks(host,r,search.value.trim());
  if(!search.value.trim()&&!compact419[area]){
-  const section=[...host.querySelectorAll('.consoleRoutes details')].find(d=>d.querySelector('summary').textContent==='Описания');
+  const section=[...host.querySelectorAll('.consoleRoutes details')].find(d=>d.querySelector('summary').textContent==='Описание и заключение');
   if(section){
    const b=document.createElement('button');b.type='button';b.setAttribute('aria-haspopup','dialog');
    b.textContent='Примеры описаний и заключений';

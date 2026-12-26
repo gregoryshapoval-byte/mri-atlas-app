@@ -191,9 +191,7 @@ export function makeCaseTools(page,entry,{scheme,comparison,timeline,reference,r
  if(isStage8Page(page))check.append(e('p',stage8Practical(page)));
  if(entry.trap)check.append(e('p',entry.trap));
  if(reference)check.append(button('Протокол и критерии выбранного паттерна',()=>{const r=reference();if(r){for(const d of r.querySelectorAll(':scope > details'))d.open=true;reveal(r);}}));
- shortcuts.append(button('Описание',()=>reveal(report)));
- const end=report.querySelectorAll('h4')[1];
- if(explicit&&end)shortcuts.append(button('Заключение',()=>reveal(end)));
+ shortcuts.append(button('Описание и заключение',()=>reveal(report)));
  if(scheme)shortcuts.append(button('Схема',()=>reveal(scheme)));
  if(timeline)shortcuts.append(button(entry.id==='completion-mixed'?'Разные участки':'Динамика',()=>reveal(timeline)));
  if(comparison)shortcuts.append(button('Сравнение',()=>reveal(comparison)));

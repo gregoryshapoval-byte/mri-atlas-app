@@ -61,7 +61,7 @@ export function femalePanel(kind,c,anchor,after=anchor,extra={}){
   .fcStrip{background:#122530;color:#e5f1f5;border:1px solid #335361;border-radius:12px;padding:8px;margin:6px 0;scroll-margin-top:8px;text-align:left;font:14px/1.3 system-ui}
   .fcStrip strong{color:#fff;font-size:15px}.fcStrip b,.fcStrip small{color:#8fe3d2}
   .fcStrip p{font:14px/1.3 system-ui;color:#e2eef3;margin:4px 0}
-  .fcStrip nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px}
+  .fcStrip nav{display:grid;grid-template-columns:1fr 1fr 1.65fr;gap:4px;margin-top:6px}
   .fcStrip button,.fcBelow button,.fcStrip a{width:auto;min-width:0;min-height:40px;padding:5px 3px;border-radius:8px;border:1px solid #426375;font:600 13px/1.2 system-ui;background:#1a3642;color:#b9f1e7;white-space:normal;overflow-wrap:anywhere}
   .fcStrip a{display:block;margin:6px 0}.fcStrip button[aria-pressed=true]{background:#265950;color:white}
   .fcStrip textarea{width:100%;min-height:110px;box-sizing:border-box;color:white;background:#0d1924;font:15px/1.3 system-ui}
@@ -143,7 +143,7 @@ export function femalePanel(kind,c,anchor,after=anchor,extra={}){
   }
  }
  bar.append(button('Снимки',()=>{show(0);jump()}));
- for(const [i,s] of ['Отличия','Описание','Заключение'].entries())bar.append(button(s,()=>{show(current===i+1?0:i+1);jump()}));
+ for(const [i,s] of ['Отличия','Описание и заключение'].entries())bar.append(button(s,()=>{show(current===i+1?0:i+1);jump()}));
  below.append(button('Сопоставить с '+(pairs.some(p=>p.includes(id))?'похожим случаем':'нормой'),()=>{show(1);jump()}));
  show(0);
  queueMicrotask(()=>{

@@ -181,24 +181,18 @@ export function installReader(library){
      const linked=node('div');
      showPair(linked,row);
      detail.append(node('small','По материалам иллюстрации · кадр '+(i+1)+' из '+c.frames.length),linked);
-     if(mode===3)linked.querySelector('[data-section=conclusion]').dataset.focusConclusion='1';
      if(f.source)detail.append(node('small',f.source.replace(/<[^>]*>/g,'')));
     }else{
      detail.append(node('small',f?'Для этого кадра нет связанного описания.':'Карточка без МР-кадра.'));
      appendDifferential(detail,c.id);
      example.open=true;
-     if(mode===3)example.lastElementChild.previousElementSibling.dataset.focusConclusion='1';
     }
     if(form)example.append(action('Если есть сомнения · что проверить',e=>openForms([{...form,title:c.title,description:c.report,conclusion:c.conclusion}],e.currentTarget,form.id,true)));
     detail.append(example);
    }
    body.scrollTop=0;
-   if(mode===3){
-    const heading=detail.querySelector('[data-focus-conclusion]');
-    if(heading)body.scrollTop+=heading.getBoundingClientRect().top-body.getBoundingClientRect().top-12;
-   }
   };
-  [c.frames.length?'Снимки':'Ориентиры','Отличия','Описание','Заключение'].forEach((label,i)=>tabs.append(action(label,()=>show(i))));
+  [c.frames.length?'Снимки':'Ориентиры','Отличия','Описание и заключение'].forEach((label,i)=>tabs.append(action(label,()=>show(i))));
   show(0);
   if(!dlg.open){previousFocus=document.activeElement;dlg.showModal();document.documentElement.classList.add('kReading')}
   back.focus({preventScroll:true});

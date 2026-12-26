@@ -52,7 +52,7 @@ const groupAxis={
 };
 const css=`
 body.shWork .shBar button,body.shWork #cuff-stage3 .shBar button{font:600 clamp(11px,3vw,14px)/1.1 system-ui;padding:2px;min-height:44px}
-body.shWork .shBar{grid-template-columns:1fr 1fr 1.05fr 1.35fr}
+body.shWork .shBar{grid-template-columns:1fr 1fr 1.65fr}
 body.shWork .shPick summary{box-sizing:border-box;padding:9px 6px}
 .shWork .atlasTools251{display:flex;flex-flow:row wrap;gap:4px;padding-block:2px;margin:2px 0}
 .shWork .atlasTools251 small,.shWork .eyebrow{display:none}
@@ -65,7 +65,7 @@ body.shWork .shPick summary{box-sizing:border-box;padding:9px 6px}
 .shWork .shPick{padding:0;border:1px solid #335466;border-radius:11px;background:#152838}
 .shWork .shPick summary{cursor:pointer;min-height:44px;box-sizing:border-box;padding:11px 8px;color:#a6e7dc;font:600 14px/1.35 system-ui}
 .shWork .shPick[open]{padding:0 6px 6px}
-.shWork .shBar{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;position:sticky;top:0;z-index:16;background:#0d1924;padding:4px 0}
+.shWork .shBar{display:grid!important;grid-template-columns:1fr 1fr 1.65fr;gap:4px;position:sticky;top:0;z-index:16;background:#0d1924;padding:4px 0}
 .shWork .shBar button,.shWork .shAction button,.shWork .shPanel button,.shWork .shPanel a{font:600 clamp(11px,3vw,14px)/1.15 system-ui;min-width:0;min-height:44px;padding:4px;border:1px solid #38566a;background:#192d3e;color:#b1e6e5;border-radius:10px;overflow-wrap:anywhere;white-space:normal;cursor:pointer;margin:0}
 .shWork .shBar button[aria-pressed=true]{color:#092437;background:#86decf}
 .shWork .shBrief,.shWork .shPanel{border-inline-start:3px solid #7ae2ce;border-radius:9px;padding:6px 9px;background:#122d38}
@@ -256,7 +256,7 @@ export function shoulderConsole(kind,c,cases,frame,extra={}){
   }
   panel.append(button('К ориентирам и снимкам',()=>{show(0);jump(brief)}));jump(panel);
  }
- bar.replaceChildren(...[empty?'Разбор':'Снимки','Отличия','Описание','Заключение'].map((label,i)=>button(label,()=>show(i))));
+ bar.replaceChildren(...[empty?'Разбор':'Снимки','Отличия','Описание и заключение'].map((label,i)=>button(label,()=>show(i))));
  bar.firstChild.setAttribute('aria-pressed','true');
  import('./personal252.js').then(m=>m.caseTools(root));
  root.querySelector('.shAction')?.remove();

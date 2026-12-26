@@ -48,6 +48,7 @@ summary{color:#9fe0d5}
 .kHead h2,.kTools span{flex:1;margin:0;font-size:14px}
 .kHead a,.kMore a{display:flex;align-items:center;text-decoration:none}
 .kTabs{padding:4px 0}
+#kReader .kTabs button:last-child{flex:1.65;white-space:normal;overflow-wrap:anywhere}
 #kReader .kTabs button{flex:1;padding:2px;font-size:clamp(11px,3vw,14px)}
 .kBody{overflow:auto;overscroll-behavior:contain}
 .kBrief{background:#112b35;padding:6px 9px;border-left:3px solid #78dfce;border-radius:8px;margin-bottom:6px}

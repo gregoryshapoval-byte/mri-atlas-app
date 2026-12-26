@@ -59,9 +59,8 @@ function route(){
   for(const d of $('modesList').querySelectorAll('details'))d.open=d.id===id;
  }
  if(id==='errors'&&new URLSearchParams(location.search).get('reportBI')==='4'){
-  const conclusion=$('reports').lastElementChild;
-  conclusion.open=true;
-  requestAnimationFrame(()=>conclusion.scrollIntoView({block:'center',behavior:'instant'}));
+  pairedExample.open=true;
+  requestAnimationFrame(()=>pairedExample.scrollIntoView({block:'start',behavior:'instant'}));
  }else requestAnimationFrame(()=>mode?$(id).scrollIntoView():window.scrollTo(0,0));
 }
 window.addEventListener('hashchange',route);
@@ -516,18 +515,22 @@ for(const key of ['mix','motion'])$(key).onclick=()=>{zone=0;mode=mode===key?'si
 $('palette').onclick=()=>{reverse=!reverse;renderLab()};
 $('threshold').onchange=renderLab;
 renderLab();
+const pairedExample=el('details');
+pairedExample.append(el('summary','Описание и заключение'));
+$('reports').append(pairedExample);
 for(const [title,body] of [
  ['Описание','Учебный пример. В солидном компоненте узла отмечается быстрое раннее накопление контрастного препарата с последующим вымыванием. В других участках усиление продолжается.'],
  ['Ограничение','Учебный пример. Из-за движения между фазами и несовпадения положения очага достоверно оценить кинетику усиления не удаётся.'],
  ['Заключение','Учебный пример. Узловое образование левой молочной железы с подозрительными МР-признаками. BI-RADS 4. Рекомендована морфологическая верификация.']
 ]){
- const box=el('details'),status=el('small'),fallback=el('textarea');
+ const limit=title==='Ограничение';
+ const box=el(limit?'details':'section'),status=el('small'),fallback=el('textarea');
  fallback.readOnly=true;fallback.value=body;fallback.hidden=true;fallback.setAttribute('aria-label','Выделить вручную');
- box.append(el('summary',title),el('p',body),button('Копировать',async()=>{
+ box.append(el(limit?'summary':'h4',title),el('p',body),button('Копировать',async()=>{
   try{await navigator.clipboard.writeText(body);status.textContent='Скопировано'}
   catch{fallback.hidden=false;fallback.focus();fallback.select();status.textContent='Скопируй выделенный текст'}
  }),status,fallback);
- $('reports').append(box);
+ (limit?$('reports'):pairedExample).append(box);
 }
 for(const [title,url] of [
  ['Анализ SER по интенсивности сигнала','https://pmc.ncbi.nlm.nih.gov/articles/PMC5777541/'],

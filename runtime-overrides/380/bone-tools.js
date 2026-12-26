@@ -249,10 +249,10 @@ export function essentials(anchor) {
 }
 export function tools(page) {
   const nav=document.createElement('nav');
-  nav.style.cssText='position:sticky;top:0;z-index:10;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 38px;gap:3px;padding:4px 0;background:#10171f';
+  nav.style.cssText='position:sticky;top:0;z-index:10;display:grid;grid-template-columns:1fr 1fr 1.65fr 38px;gap:3px;padding:4px 0;background:#10171f';
   nav.setAttribute('aria-label','Быстрый переход');
   const guide=page==='guide';
-  const actions=[['Снимки',guide?'comparison':'topic'],['Отличия','pattern'],['Описание','description'],['Вывод','conclusion']];
+  const actions=[['Снимки',guide?'comparison':'topic'],['Отличия','pattern'],['Описание и заключение','description']];
   for(const [label,id] of actions){
     const b=button(label,()=>{
       const el=byId(id);revealReview(el);
@@ -261,7 +261,6 @@ export function tools(page) {
       target.style.scrollMarginTop=nav.offsetHeight+6+'px';
       target.scrollIntoView({block:'start'});
     });
-    if(id==='conclusion')b.setAttribute('aria-label','Заключение');
     nav.append(b);
   }
   let link;

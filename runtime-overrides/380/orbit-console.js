@@ -69,7 +69,7 @@ export function mountOrbit(){
  .orbitDesk #topic{font-size:15px;margin:4px 0;text-overflow:ellipsis}
  #orbitBrief,#orbitDetail,#orbitBar{border-radius:10px;padding:7px;background:#142833;color:#ebf4fb;font:14px/1.3 system-ui;overflow-wrap:anywhere}
  #orbitBrief b,#orbitDetail b{color:#92e3d3}#orbitBrief div+div{margin-top:4px}
- #orbitBar{display:grid;grid-template-columns:0.83fr 0.94fr 1.05fr 1.22fr;gap:4px;margin:4px 0;padding:3px}
+ #orbitBar{display:grid;grid-template-columns:1fr 1fr 1.65fr;gap:4px;margin:4px 0;padding:3px}
  #orbitBar button,.orbitDesk #media button{font:600 13px/1.15 system-ui;min-width:0;padding:5px 2px;white-space:normal;overflow-wrap:anywhere}
  #orbitDetail textarea{display:block;width:100%;height:112px;background:#0d1924;color:white;font:15px/1.35 system-ui;padding:8px;margin:6px 0}
  .orbitDesk #media{padding:5px;margin:4px 0}.orbitDesk #frameTitle{font-size:13px;font-weight:500;margin:2px 0 5px}
@@ -105,12 +105,13 @@ export function mountOrbit(){
     detail.append(node('p'),link('Открыть второй разбор →',f?.route||peer.id))
    }
   }else if(i>1){
-   detail.append(node('b',i===2?'Описание · учебный пример':'Заключение · учебный пример'),node('p',i===2?topic.report:topic.conclusion));
+   detail.append(node('small','Учебный пример'),node('b','Описание'),node('p',topic.report),
+    node('b','Заключение'),node('p',topic.conclusion));
   }
   if(i)detail.append(node('p'),action('К исходному кадру',()=>show(0)));
   select.scrollIntoView({block:'start',behavior:'instant'})
  }
- for(const [i,s] of ['Снимки','Отличия','Описание','Заключение'].entries())bar.append(action(s,()=>show(active===i?0:i)));
+ for(const [i,s] of ['Снимки','Отличия','Описание и заключение'].entries())bar.append(action(s,()=>show(active===i?0:i)));
  function update(){
   topic=modules[page].topics.find(t=>t.id===select.value);if(!topic)return;
   const key=prefix+':'+topic.id;

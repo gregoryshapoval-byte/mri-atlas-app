@@ -48,7 +48,7 @@ jumps.className = 'wrist-case-jumps';
 jumps.setAttribute('aria-label','Разделы примера');
 const photoJump = jump('Снимки', photos);
 const figureJump = jump('Схема', figure);
-const reportJump = jump('Описание');
+const reportJump = jump('Описание и заключение');
 jumps.append(photoJump,figureJump,reportJump,anatomy,otherAnatomy);
 caseView.prepend(title,photos,scanHint);
 caseView.append(clinicalNotes,returnButton);

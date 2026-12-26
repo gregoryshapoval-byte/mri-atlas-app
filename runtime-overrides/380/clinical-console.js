@@ -187,7 +187,7 @@ export function installClinicalKeys(){
    const actions=[
     control('Сравнить',run('[aria-expanded]')),
     control('Норма',run('a[href*="elbow-mri"]')),
-    control('Описание',run('[data-elbow-report]'))
+    control('Описание и заключение',run('[data-elbow-report]'))
    ];
    const update=()=>{
     const item=bursae[byId('elbow-case')?.value];
@@ -241,14 +241,13 @@ export function installClinicalKeys(){
  if(['ankle-ligaments','ankle-tendons','talar-olt','ankle-impingement','heel-pain'].includes(page)){
    jump('Снимки',()=>byId('photos274')||byId('scheme274'));
    jump('Отличия',()=>byId('ligReview')||details||brief);
-   jump('Описание',()=>byId('notes274'));
-   jump('Заключение',()=>byId('ankleConclusion')||byId('notes274'));
+   jump('Описание и заключение',()=>byId('notes274'));
    bar.append(control('Пример',()=>{
      const current=byId('report274');
      if(current)current.click();
      else showPageExample(page,bar.lastChild)
    }));
-   bar.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';
+   bar.style.gridTemplateColumns='1fr 1fr 1.65fr 1fr';
    return;
  }
  const firstPanel=target(tabs[0])||get(['topics271','features','patterns','primary','criteria']);

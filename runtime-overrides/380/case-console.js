@@ -64,8 +64,10 @@ function init(){
  }
  const frame=()=>id('missing')&&!id('missing').hidden?id('missing'):id('viewer')||id('mri')||id('ls4-view')||id('case');
  bar.append(action('Снимки',()=>jump(frame(),bar)),action('Отличия',()=>jump(id('diff')||id('pitfall')||id('ls4-trap')||id('criteria'),bar)));
- if(report)bar.append(action('Описание',()=>jump(report,bar)));
- if(conclusion)bar.append(action('Вывод',()=>jump(conclusion,bar)));
- else if(id('limit'))bar.append(action('1,5 Т',()=>jump(id('limit'),bar)));
+ if(report||conclusion)bar.append(action('Описание и заключение',()=>{
+   for(let p=conclusion;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
+   jump(report||conclusion,bar);
+ }));
+ if(!conclusion&&id('limit'))bar.append(action('1,5 Т',()=>jump(id('limit'),bar)));
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();

@@ -143,7 +143,7 @@ function mount(card,id,figures,indices,menu=false){
  const entry=catalog.find(e=>e.url===route(id));
  if(entry){compare.append(favoriteButton(entry));if(!menu&&!by('cases').hidden)rememberCase(entry.id)}
  const goto=n=>()=>{revealReview(n);n.scrollIntoView({block:'center'})};
- nav.append(btn('Снимки',()=>card.scrollIntoView()),btn('Отличия',goto(compare)),btn('Описание',goto(r.querySelector('.hepDesc'))),btn('Заключение',goto(r.querySelector('.hepConclusion'))));
+ nav.append(btn('Снимки',()=>card.scrollIntoView()),btn('Отличия',goto(compare)),btn('Описание и заключение',goto(r)));
  header.after(notes,nav);gallery.after(bar,compare);card.append(r);
  const initial={inflammatory:3,'mucin-shine':4,aml:1,cyst:1,hydatid:2}[id]||0;
  let i=read(key,menu?0:initial),full=false,pin=null,other=null;

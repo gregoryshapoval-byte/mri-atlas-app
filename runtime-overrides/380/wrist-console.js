@@ -49,7 +49,7 @@ const style=`
 .wPick summary{cursor:pointer;padding:9px 0;font-weight:650;color:#d9eef6}
 .wWork .wPick label{display:block;font-size:13px}
 .wWork .wPick select{width:100%;min-width:0}
-.wWork .wBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;position:sticky;top:0;z-index:20;background:#101b24;padding:3px 0}
+.wWork .wBar{display:grid;grid-template-columns:${anatomy?'repeat(4,minmax(0,1fr))':'1fr 1fr 1.65fr'};gap:3px;position:sticky;top:0;z-index:20;background:#101b24;padding:3px 0}
 .wWork .wBar button,.wWork .wPanel button,.wWork .wLinks button,.wWork .wLinks a,.wWork .wPanel a{display:block;min-width:0;width:auto;height:auto;min-height:40px;padding:6px;border:1px solid #416470;border-radius:8px;background:#18333d;color:#b5ece5;font:600 13px/1.15 system-ui;text-align:center;margin:0;white-space:normal;overflow-wrap:anywhere}
 .wWork .wBar button{padding:3px 0;font-size:clamp(10px,3.1vw,14px)}
 .wWork .wBar button[aria-pressed=true]{background:#89e1cd;color:#10242e}
@@ -203,7 +203,7 @@ function present(t,resolve,image){
   }
   panel.append(button('К ориентирам и снимкам',()=>{show(0);jump(brief)}));jump(panel)
  }
- bar.replaceChildren(...(anatomy?['Срез','Отличия','Анатомия','1,5 Т']:['Снимки','Отличия','Описание','Заключение']).map((name,i)=>button(name,()=>show(i))));
+ bar.replaceChildren(...(anatomy?['Срез','Отличия','Анатомия','1,5 Т']:['Снимки','Отличия','Описание и заключение']).map((name,i)=>button(name,()=>show(i))));
  bar.firstChild.setAttribute('aria-pressed','true');
  links.replaceChildren();if(peer&&!ref&&peer.sign)links.append(button('С чем перепутать?',()=>show(1)));
 }

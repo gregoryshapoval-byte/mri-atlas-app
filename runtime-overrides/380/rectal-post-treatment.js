@@ -157,7 +157,7 @@ function render() {
   const report = caseReport(entry);
   const comparison = buildComparison(entry);
   galleryRoot.querySelector('.warning').after(report,comparison,original);
-  const shortcuts=caseJumps([['Снимки',gallery],['Схема',scheme],['Описание',report],['Сравнить',comparison]]);
+  const shortcuts=caseJumps([['Снимки',gallery],['Схема',scheme],['Описание и заключение',report],['Сравнить',comparison]]);
   gallery.after(shortcuts);
   galleryRoot.querySelector('h2').classList.add('pcOld');
   const context=scenarios.postoperative.ids.includes(entry.id)?'postop':entry.id.startsWith('ww-')||entry.id==='growth-08'?'surveillance':'crt';

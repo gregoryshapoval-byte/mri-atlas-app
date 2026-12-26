@@ -182,7 +182,7 @@ function jump(label, target) {
 }
 const photosJump = jump('Снимки', gallery);
 jump('Схема', figure);
-const reportJump = jump('Описание', notes);
+const reportJump = jump('Описание и заключение', notes);
 reportJump.dataset.elbowReport='';
 const signsJump = jump('Признаки', description);
 const pairBox=h('div');pairBox.className='tendonTools';

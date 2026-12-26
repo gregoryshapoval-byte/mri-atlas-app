@@ -363,9 +363,9 @@ function install(){
  body:has(.intro14[aria-expanded=false]) .rectal-heading h1{font-size:17px!important;line-height:1.2;margin:3px 0}
  body:has(.intro14[aria-expanded=false]) .rectal6-view .pcHead span{font-size:0;line-height:0}
  body:has(.intro14[aria-expanded=false]) .rectal6-stage{--stage-h:clamp(240px,72vw,360px)}
- body .fcStrip nav{grid-template-columns:1fr 1fr 1.14fr 1.28fr}
+ body .fcStrip nav{grid-template-columns:1fr 1fr 1.65fr}
  body .fcStrip nav button{font-size:clamp(10px,3vw,13px);padding-inline:1px;overflow-wrap:normal;word-break:normal}
- @media(max-width:360px){body .fcStrip nav{grid-template-columns:repeat(2,minmax(0,1fr))}body .fcStrip nav button{font-size:12px}}
+ @media(max-width:360px){body .fcStrip nav button{font-size:12px}}
  body:has(.intro14[aria-expanded=false]) :is(.tabs,.sectionTabs,.rectal-tabs):not([hidden]){display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding-block:3px;margin-block:4px}
  body:has(.intro14[aria-expanded=false]) :is(.tabs,.sectionTabs,.rectal-tabs)>*{flex:0 0 auto;min-height:42px;width:auto;white-space:nowrap}
  body:has(atlas-ab) main h1{font-size:clamp(16px,4.5vw,19px);line-height:1.2;margin-block:5px}

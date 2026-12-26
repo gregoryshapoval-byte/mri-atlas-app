@@ -102,7 +102,7 @@ body.adnexa { --mint:#93e5d4; --line:#324957; --dim:#b3c9d5; background:#101a23;
 .adnexa #real>.ovTools summary::before{content:'⌕';margin-right:6px;font-size:22px}
 .adnexa .ovStableFigure{margin:0}
 .adnexa #ovCases .fcStrip{margin-top:0;padding:8px;overflow-wrap:anywhere}
-.adnexa #ovCases .fcStrip nav{grid-template-columns:1fr 1.15fr 1.25fr 1.55fr;gap:3px}
+.adnexa #ovCases .fcStrip nav{grid-template-columns:1fr 1fr 1.65fr;gap:3px}
 .adnexa #ovCases .fcStrip button{min-height:44px;padding-inline:2px;font-size:clamp(11px,3.25vw,14px)}
 .adnexa .fcStrip.fcBrief>div>p{margin:3px 0}
 .adnexa .ovStableStage{height:clamp(245px,38dvh,445px)}

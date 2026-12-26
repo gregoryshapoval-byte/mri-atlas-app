@@ -178,7 +178,7 @@ export function buildDesk(cases){
   row(['dysgerminoma']),row(['hematosalpinx',2]),el('h3','Воспаление'),row(['pyosalpinx',2]));
  desk.append(home,atlas,findings,details,urgent);
  const tools=el('div','','adLinks');
- for(const [title,hash] of [['Критерии','ov-guide'],['Кривые DCE','ov-borderline'],['Схемы 0–5','schemes'],['Отличия','compare'],['Распространение','spread-stage4'],['Протокол','scan280'],['Описание','report280'],['Источники','ov-sources']])tools.append(link(title,'#'+hash));
+ for(const [title,hash] of [['Критерии','ov-guide'],['Кривые DCE','ov-borderline'],['Схемы 0–5','schemes'],['Отличия','compare'],['Распространение','spread-stage4'],['Протокол','scan280'],['Описание и заключение','report280'],['Источники','ov-sources']])tools.append(link(title,'#'+hash));
  home.append(tools);
  return function route(hash){
   const sign=signs.find(([k])=>hash==='ov-sign-'+k);

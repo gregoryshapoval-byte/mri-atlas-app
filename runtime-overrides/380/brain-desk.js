@@ -51,19 +51,26 @@ function bloodLesson(page,entry){
  const pair=entry.condition==='blood-other'?causes[entry.id.split('-')[0]]:stages[entry.condition];
  if(pair)return {title:entry.title,description:pair[0],conclusion:pair[1],notice:'Учебный пример по теме. Срок кровоизлияния ориентировочный. Это не описание отдельного кадра.'};
 }
-function reading(root,entry,conclusion,index){
+function reading(root,entry,index){
  const dialog=node('dialog');dialog.className='brainReading';
- const titles=[...root.querySelectorAll('.tumorCaseStudy > details > h4')];
- const heading=titles.find(h=>h.textContent.startsWith(conclusion?'Заключение':'Описание'));
- const lines=[];
- for(let el=heading?.nextElementSibling;el?.tagName==='P';el=el.nextElementSibling)lines.push(el.textContent);
+ dialog.setAttribute('aria-label','Описание и заключение');
  const page=location.pathname.split('/').pop().replace('.html','');
  const study=linkedStudy(page,entry,index);
- const lesson=!study&&!lines.length&&(bloodLesson(page,entry)||topic426(page,entry));
- if(lesson)lines.splice(0,lines.length,lesson[conclusion?'conclusion':'description']);
- if(study)lines.splice(0,lines.length,study.report[conclusion?1:0]);
- dialog.append(action('Закрыть',()=>dialog.close()),node('h3',conclusion?'Заключение':'Описание'),node('strong',entry.title),
- node('h4',lesson?lesson.notice:study?'Учебный пример по всей серии':heading?.textContent.includes('подписей')?'Из подписей к снимкам':lines.length?'Учебный пример':conclusion?'Ограничения заключения':'Из подписей к снимкам'),node('p',lines.join(' ')||(conclusion?['Отдельного заключения к этим кадрам нет.',entry.trap||entry.note].filter(Boolean).join(' '):entry.note||'Недостаточно данных.')));
+ const titles=[...root.querySelectorAll('.tumorCaseStudy > details > h4')];
+ const parts=['Описание','Заключение'].map(label=>{
+  const heading=titles.find(h=>h.textContent.startsWith(label));
+  const lines=[];
+  for(let el=heading?.nextElementSibling;el?.tagName==='P';el=el.nextElementSibling)lines.push(el.textContent);
+  return lines.join(' ');
+ });
+ // Use one source for both fields. Never borrow an impression from a different case.
+ const lesson=!study&&!parts[1]&&(bloodLesson(page,entry)||topic426(page,entry));
+ const pair=study?study.report:lesson?[lesson.description,lesson.conclusion]:parts;
+ const notice=study?'Учебный пример по всей серии':lesson?lesson.notice:parts[1]?'Учебный пример':'Из подписей к снимкам';
+ dialog.append(action('Закрыть',()=>dialog.close()),node('h3','Описание и заключение'),node('strong',entry.title),
+  node('p',notice),node('h4','Описание'),node('p',pair[0]||entry.note||'Недостаточно данных.'),
+  node('h4','Заключение'),node('p',pair[1]||'Отдельного заключения к этим кадрам нет.'));
+ if(!pair[1]&&entry.trap)dialog.append(node('p',entry.trap));
  if(study){
   const link=node('a','Открыть серию на этом кадре');link.href=study.url;link.style.color='#95e7db';
   dialog.append(link)
@@ -126,7 +133,7 @@ export function brainDesk(root,page,entry,index,shot,compare,cases,figure){
    jump(compare)
   }))
  }
- nav.append(action('Описание',()=>reading(root,entry,false,index)),action('Заключение',()=>reading(root,entry,true,index)));
+ nav.append(action('Описание и заключение',()=>reading(root,entry,index)));
  box.append(nav);shot.before(box)
  if(page==='nvc310'||page==='chiari'){
   const normal=root.querySelector('.tumorShortcuts a[href*="returnCase"]');

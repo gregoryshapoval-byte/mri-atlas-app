@@ -469,7 +469,7 @@ try{
   await review();
   await elbowJumps.getByRole('button',{name:'Схема'}).click();
   assert(await elbowFigure.evaluate(figure=>document.activeElement===figure));
-  await elbowJumps.getByRole('button',{name:'Описание'}).click();
+  await elbowJumps.getByRole('button',{name:'Описание и заключение',exact:true}).click();
   const tendonExample=page.locator('.elbow-lateral-notes:visible');
   assert(await tendonExample.evaluate(n=>document.activeElement===n));
   assert(await tendonExample.getByText('Учебный пример · размеры условные',{exact:true}).isVisible());
