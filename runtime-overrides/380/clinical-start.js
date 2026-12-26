@@ -79,6 +79,9 @@ const style=`
  display:flex;align-items:center;justify-content:center;text-decoration:none;padding:6px;
  color:#b0f3e8;border:1px solid #406a72;background:#14373c;border-radius:10px;font:600 14px/1.2 system-ui,Arial,sans-serif}
 .clinicalStart .advancedRoutes>details,.clinicalStart .advancedRoutes>#breastHome{flex-basis:100%}
+.clinicalStart .advancedRoutes .brainRow>img{width:32px;height:32px;flex:none;margin-right:8px}
+.clinicalStart .advancedRoutes .brainRowText{min-width:0;text-align:left}
+.clinicalStart .advancedRoutes .brainRowDescription{display:block;color:#a8c9dc;font:13px/1.3 system-ui}
 .clinicalStart .personalMenu .areaMatches:empty{display:none}
 .clinicalStart .personalMenu .areaMatches a{max-width:100%;overflow-wrap:anywhere}
 .clinicalStart .personalMenu>summary::before{content:'☆'}
@@ -304,7 +307,7 @@ export function clinicalStart(area,input,host){
   const all=quick.querySelector('.qAll');if(all)personalBar.prepend(all);
   head.remove();
   if(area==='foot'){
-   const nav=[...host.children].find(n=>n.tagName==='DETAILS'&&n.querySelector('summary')?.textContent.includes('Диагностический навигатор'));
+   const nav=host.querySelector(':scope > details[data-ankle-navigator]');
    if(nav){nav.querySelector('.brainRowTitle').textContent='Подробный подбор';advanced.append(nav)}
   }
   if(area==='breast'){

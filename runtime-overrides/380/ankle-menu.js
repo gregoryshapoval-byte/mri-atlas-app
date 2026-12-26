@@ -117,6 +117,7 @@ export function ankleMenu(host,row){
  rows[0].querySelector('.brainRowDescription').textContent='Голеностоп и стопа · 284 среза T1 и PD';
  const panel=document.createElement('details');
  panel.style.gridColumn='1/-1';
+ panel.dataset.ankleNavigator='';
  panel.append(row('summary',{title:'Диагностический навигатор',description:'Где и что видно на МРТ',thumb:icon(1)}));
  const zones=document.createElement('div'),choices=document.createElement('div');
  zones.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin:8px 0';

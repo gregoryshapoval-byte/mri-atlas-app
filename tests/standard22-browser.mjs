@@ -192,6 +192,19 @@ export async function scenarios22(context,base,cases=routeCases(),checkReturns=t
    await browserPage.evaluate(guideContract,area);
    await browserPage.locator('#guide419 header button[aria-label="Закрыть"]').first().click();
    await browserPage.locator('.findingPicker21>summary').click();
+   await browserPage.evaluate(key=>{
+    const panel=document.querySelector('.findingPicker21[open] .advancedRoutes');
+    if(panel.scrollWidth>panel.clientWidth+1)throw Error(key+' picker overflow');
+    for(const entry of panel.querySelectorAll('summary')){
+     if(entry.offsetHeight>90||entry.scrollWidth>entry.clientWidth+1)throw Error(key+' picker label clipped');
+    }
+    if(key==='foot'){
+     const detail=panel.querySelector('[data-ankle-navigator]');
+     detail.open=true;
+     if(!detail.querySelector('input').checkVisibility()||!detail.querySelector('a[href]'))throw Error('Missing ankle findings');
+     detail.open=false;
+    }
+   },area);
    await browserPage.locator('[data-case-index]').click();
    await browserPage.evaluate(caseIndexContract,area);
    await browserPage.locator('#guide419 header button[aria-label="Закрыть"]').first().click();
