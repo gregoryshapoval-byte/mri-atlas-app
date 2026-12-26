@@ -1813,12 +1813,12 @@ export const regions=[
         "contentKind": "reference"
       },
       {
-        "title": "Фасции и пространства таза",
-        "description": "МРТ · от входа в таз до промежности · 6 уровней",
-        "url": "peritoneum-spaces.html",
-        "type": "АНАТОМИЧЕСКИЕ СХЕМЫ",
+        "title": "Фасции и пространства",
+        "description": "МРТ · посрезовые слои на T2 в трёх плоскостях",
+        "url": "male-pelvis-mri.html?layers=spaces&series=312-contraste_&frame=23",
+        "type": "МРТ",
         "thumb": "menu-thumbs/peritoneum-spaces.svg",
-        "contentKind": "reference"
+        "contentKind": "mri"
       },
       {
         "title": "Недостаточностные переломы таза",
@@ -2072,12 +2072,20 @@ export const regions=[
         "contentKind": "reference"
       },
       {
-        "title": "Фасции и пространства таза",
-        "description": "МРТ · от входа в таз до промежности · 6 уровней",
-        "url": "peritoneum-spaces.html",
-        "type": "АНАТОМИЧЕСКИЕ СХЕМЫ",
+        "title": "Фасции и пространства",
+        "description": "МРТ · посрезовые слои на T2 в трёх плоскостях",
+        "url": "female-pelvis-mri.html?layers=spaces&series=629-contraste_&frame=10",
+        "type": "МРТ",
         "thumb": "menu-thumbs/peritoneum-spaces.svg",
-        "contentKind": "reference"
+        "contentKind": "mri"
+      },
+      {
+        "title": "Компартменты таза · ESUR 2025",
+        "description": "Нормальная анатомия и эндометриоз",
+        "url": "female-pelvis-mri.html?layers=esur&series=629-contraste_&frame=10",
+        "type": "МРТ",
+        "thumb": "menu-thumbs/endometriosis.svg",
+        "contentKind": "mri"
       },
       {
         "title": "Недостаточностные переломы таза",
@@ -2220,12 +2228,12 @@ export const regions=[
         "contentKind": "clinical"
       },
       {
-        "title": "Брюшина, фасции и пространства",
-        "description": "МРТ · от диафрагмы до корня брыжейки · 6 уровней",
-        "url": "peritoneum-spaces.html",
-        "type": "АНАТОМИЧЕСКИЕ СХЕМЫ",
+        "title": "Фасции и пространства",
+        "description": "МРТ · нативные аксиальные T2",
+        "url": "abdomen-mri.html?layers=spaces&slice=16",
+        "type": "МРТ",
         "thumb": "menu-thumbs/peritoneum-spaces.svg",
-        "contentKind": "reference"
+        "contentKind": "mri"
       }
     ],
     "homeThumb": "abdomen-ct-source/f82e8c547904414bc58539f79df7eadb5f11adcd919e0ed69f10cbd65a9cb7c9.jpg",

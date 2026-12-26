@@ -111,7 +111,11 @@ class Viewer{
    this.series=data.series.find(s=>s.id===this.select.value);
    if(moduleName==='ct-face'&&old.sourceSeries===this.series.sourceSeries){this.render();updateViewerPair();save();return}
    this.index=clamp(pelvicAtlas?initialIndex(this.series):this.index,0,this.series.frames.length-1);
-   if(pelvicAtlas&&this.ann)this.ann.selected=null;
+   if(pelvicAtlas&&this.ann){
+    this.ann.selected=null;
+    const index=this.layerIndex?.(this.series);
+    if(index>=0)this.index=index;
+   }
    this.reset();this.render();updateViewerPair();save();
   };
   q('.prev').onclick=()=>this.move(this.index-1);q('.next').onclick=()=>this.move(this.index+1);this.range.oninput=()=>this.move(+this.range.value);
@@ -197,10 +201,12 @@ function updateViewerPair(){
   ? (link.checked?'Сопоставленная пара T1/T2. Совместное листание включено.':'Сопоставленная пара T1/T2.')
   : 'Серии листаются независимо.';
 }
-let elbowModule;
+let elbowModule,layerTools;
 function build(restore,opening=false){
  const ss=data.series.filter(s=>s.group===group),count=$('#compare').checked?2:1;for(const p of panels){p.ann.frameLoader.version++;p.sizeObserver?.disconnect();p.setFullscreen(false)}panels=[];$('#viewers').replaceChildren();$('#viewers').classList.toggle('compare',count===2);
- for(let i=0;i<count;i++){const series=ss.find(s=>s.id===restore?.ids?.[i])||(i===0&&ss.find(s=>s.id===document.body.dataset.defaultSeries))||((femalePelvis||wrist||moduleName==='ct-face')&&i===1&&ss.find(s=>pairedSequence(panels[0].series,s)))||((pelvicAtlas||wrist)&&i===1&&ss.find(s=>s!==panels[0].series))||ss[i]||ss[0];const p=new Viewer(series,restore?.indices?.[i]??(i===1&&moduleName==='ct-face'?panels[0].index:initialIndex(series)));panels.push(p);if(pelvicAtlas&&!Object.hasOwn(pelvisPositions,series.id))pelvisPositions[series.id]=p.index;$('#viewers').append(p.el);p.ann=new AnnotationLayer(p,annotationData);annotationData.faceUI?.attach(p);p.reset();
+ for(let i=0;i<count;i++){const series=ss.find(s=>s.id===restore?.ids?.[i])||(i===0&&ss.find(s=>s.id===document.body.dataset.defaultSeries))||((femalePelvis||wrist||moduleName==='ct-face')&&i===1&&ss.find(s=>pairedSequence(panels[0].series,s)))||((pelvicAtlas||wrist)&&i===1&&ss.find(s=>s!==panels[0].series))||ss[i]||ss[0];const p=new Viewer(series,restore?.indices?.[i]??(i===1&&moduleName==='ct-face'?panels[0].index:initialIndex(series)));panels.push(p);if(pelvicAtlas&&!Object.hasOwn(pelvisPositions,series.id))pelvisPositions[series.id]=p.index;$('#viewers').append(p.el);p.ann=new AnnotationLayer(p,annotationData);annotationData.faceUI?.attach(p);
+ if(pelvicAtlas)layerTools.attachPelvis(p,femalePelvis?'female':'male',ss);
+ p.reset();
  if(group==='multiplanar')annotationData.bursaMenu?.attach(p,i===0&&opening&&location.hash===annotationData.bursaMenu.hash);
  if(elbowModule&&group==='multiplanar'){
   try{elbowModule.attachElbow(p,ss,new URLSearchParams(location.search),i===0&&opening)}catch(error){console.error('Elbow landmarks',error)}
@@ -238,6 +244,7 @@ try{
   readViewerJSON('-labels.json')
  ]);
  if(moduleName==='temporal-bone-ct')annotationData.temporalUI=await import('./temporal-ct-ui.js');
+ if(pelvicAtlas)layerTools=await import('./anatomy-layers.js');
  if(pelvicAtlas||nodalOverview){
   const {preparePelvicNodes}=await import('./pelvic-nodes.js');
   nodalLayer=preparePelvicNodes(moduleName,()=>panels,data.series,(seriesId,sourceFrame)=>{

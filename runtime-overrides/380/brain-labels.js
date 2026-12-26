@@ -151,6 +151,14 @@ export class AnnotationLayer{
   viewer.stage.addEventListener('click',e=>{if(Date.now()<(this.v.gestures?.suppressClickUntil||0))return;if(this.down&&Math.hypot(e.clientX-this.down.x,e.clientY-this.down.y)>12)return;const el=e.target.closest('[data-structure]');if(e.target.closest('.pointPopup,button,input,select,a'))return;
    this.fieldSelection=null;
    if(el){this.selected=+el.dataset.structure;this.render();return}
+   if(viewer.tissueLayer&&!this.on&&this.displayedFrame===viewer.series.frames[viewer.index]){
+    const f=this.displayedFrame,at=fieldCoordinates(e.clientX,e.clientY,viewer.stage.getBoundingClientRect(),f,viewer);
+    clearTimeout(this.zoneTap);
+    if(at)this.zoneTap=setTimeout(()=>{
+     if(viewer.el.isConnected&&viewer.series.frames[viewer.index]===f&&viewer.gestures.lastTap&&!viewer.gestures.points.size)
+      viewer.tissueLayer.locate(at[0]/f.width,at[1]/f.height);
+    },310);
+   }
    const hit=this.fieldHits;
    if(!this.on||!this.masks||!hit||hit.frame!==this.displayedFrame||hit.frame!==this.v.series.frames[this.v.index])return;
    const pixel=fieldCoordinates(e.clientX,e.clientY,this.v.stage.getBoundingClientRect(),hit.frame,this.v);
@@ -933,7 +941,7 @@ export class AnnotationLayer{
   this.refreshFace?.();
   const masks=this.data.faceUI?(this.on&&this.masks?[{src:f.field}]:[]):masksFor(a);
   const fieldKey=interactive&&masks.length?[...active].sort((a,b)=>a-b).join(',')+'|':'';
-  const key=fieldKey+(compare?'compare|':'')+f.src+(f.crop?'|crop:'+f.crop.join(','):'')+'|'+masks.map(m=>(m.cacheKey||m.src)+(m.onlyStructures?':'+[...m.onlyStructures].join(','):'')).join('|');
+  const key=(v.tissueLayer?'layers'+v.tissueLayer.serial+'|':'')+fieldKey+(compare?'compare|':'')+f.src+(f.crop?'|crop:'+f.crop.join(','):'')+'|'+masks.map(m=>(m.cacheKey||m.src)+(m.onlyStructures?':'+[...m.onlyStructures].join(','):'')).join('|');
   const ready=()=>{
    delete v.stage.dataset.rasterError;
    v.el.querySelector('.failed').hidden=true;
@@ -964,6 +972,7 @@ export class AnnotationLayer{
    else for(const {image,opacity} of layers){
     ctx.globalAlpha=opacity;ctx.drawImage(image,ix,iy,iw,ih);
    }
+   v.tissueLayer?.paint(ctx,[ix,iy,iw,ih],series.id,f,a?.points);
    this.fieldHits=fields;
    this.fieldSelection=null;
    this.rasterKey=key;this.displayedFrame=f;this.displayedIndex=index;this.displayedSeries=series;v.nodalFrameChanged?.();ready();this.transform();refreshBrainLayerControls(this);

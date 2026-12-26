@@ -3887,7 +3887,10 @@
     "ct-face.html",
     "atlas-point-colors.js",
     "ct-face.js",
-    "ct-face-private.js"
+    "ct-face-private.js",
+    "anatomy-layers.js",
+    "esur-zones.js",
+    "space-geometry.js"
   ],
   "override_directory": "runtime-overrides/380",
   "signing": {

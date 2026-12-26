@@ -3,7 +3,8 @@ export const femalePelvisNodesUrl='female-pelvis-mri.html?nodes=all&series=629-c
 export const femalePelvisGroups=[
  {direct:true,icon:'navigator',urls:['female-pelvis-navigator.html']},
  {direct:true,icon:'normal',urls:['female-pelvis-mri.html']},
- {direct:true,icon:'fascia',urls:['peritoneum-spaces.html']},
+ {direct:true,icon:'fascia',urls:['female-pelvis-mri.html?layers=spaces&series=629-contraste_&frame=10']},
+ {direct:true,icon:'normal',urls:['female-pelvis-mri.html?layers=esur&series=629-contraste_&frame=10']},
   {direct:true,icon:'nodes',urls:[femalePelvisNodesUrl]},
  {direct:true,icon:'ovary',urls:['orads-mri.html']},
  {direct:true,icon:'endometriosis',urls:['endometriosis.html']},

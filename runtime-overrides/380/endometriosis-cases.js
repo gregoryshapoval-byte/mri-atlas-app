@@ -1,6 +1,7 @@
+import {zones,normalURL} from './esur-zones.js';
 import {femalePanel} from './female-console.js';
 import {data} from './endometriosis-data.js';
-import {figures} from './endometriosis-figures.js';
+
 import {panelGuides} from './panel-guides256-data.js';
 import {cases as legacy,source} from './endometriosis-cases-data.js';
 import {esurCases,legacyPanels} from './endo-stage5-data.js';
@@ -24,19 +25,6 @@ el('caseZoom').querySelector('.close').onclick=()=>el('caseZoom').close();
 const profiles={endometrioma:'adnexa',tube:'adnexa',usl:'ligaments',douglas:'spaces',rectovag:'vagina',bowel:'rectum',bladder:'urinary',ureter:'parametrium',lateral:'nerves',scar:'overview',adenomyosis:'uterus'};
 const structureNames={endometrioma:/яичник$/i,tube:/маточная труба/i,usl:/крестцово.маточная|прямокишечно.маточная связка/i,douglas:/прямокишечно.маточ/i,rectovag:/влагалище|задний свод/i,bowel:/прямая кишка/i,bladder:/мочевой пузырь/i,ureter:/мочеточник/i,lateral:/седалищный нерв/i,scar:/прямая мышца живота/i,adenomyosis:/миометрий|тело матки/i};
 function normalLinks(host,c){if(['esur-cecum','esur-appendix','esur-umbilical','esur-inguinal'].includes(c.id)){host.append(make('p','Эта локализация не представлена полностью в тазовой серии нормы; не подменяется другой анатомией.','hint'));return;}const round=c.id==='esur-round';const nerveTarget={'nerve-ihp':/нижнее гипогастральное сплетение/i,'nerve-roots':/крестцовое сплетение/i,'nerve-pudendal':/половой нерв/i,'nerve-obturator':/запирательный нерв/i,'nerve-femoral':/бедренный нерв/i,'nerve-gluteal':/верхний ягодичный нерв/i};const regex=round?/круглая связка матки/i:nerveTarget[c.id]||structureNames[c.feature];Promise.all([fetch('female-pelvis-mri-data.json').then(r=>r.json()),fetch('female-pelvis-mri-labels.json').then(r=>r.json())]).then(([atlas,labels])=>{if(!host.isConnected)return;for(const [idx,plane] of atlas.series.slice(0,3).entries()){const candidates=plane.frames.flatMap(f=>(labels.slices[f.annotation]?.points||[]).filter(p=>regex?.test(p.name)).map(p=>({f,p})));const target=candidates[Math.floor(candidates.length/2)];const a=make('a','Норма · '+['AX','SAG','COR'][idx]);const q=new URLSearchParams({series:plane.id,profile:round?'ligaments':profiles[c.feature]||'overview',returnEndo:c.id,returnFrame:frame,pelvisOrigin:'female'});if(target){q.set('frame',target.f.sourceFrame);q.set('structure',target.p.structure);}else{a.textContent+=' (обзор, без метки цели)';}a.href='female-pelvis-mri.html?'+q;a.onclick=()=>{q.set('returnFrame',frame);a.href='female-pelvis-mri.html?'+q;};host.append(a);}}).catch(()=>{if(host.isConnected)host.append(make('p','Нормальная анатомия доступна из меню таза.'));});}
-function scheme(c){if(c.nerve){const chain={
- 'nerve-ihp':['Заднелатеральный параметрий','Нижнее гипогастральное сплетение','Органные ветви'],
- 'nerve-roots':['Крестцовые отверстия','Корешки S3–S4','Крестцовое сплетение'],
- 'nerve-sciatic':['Крестцовое сплетение','Седалищный нерв · большая вырезка','Задняя поверхность бедра'],
- 'nerve-gluteal':['Крестцовое сплетение','Верхний ягодичный нерв','Средняя / малая ягодичные мышцы'],
- 'nerve-pudendal':['S2–S4','Половой нерв · седалищная ость','Канал Алькока'],
- 'nerve-obturator':['Латеральный параметрий','Запирательный нерв · канал','Приводящие мышцы'],
- 'nerve-femoral':['Подвздошно-поясничная область','Бедренный нерв · под паховой связкой','Передняя группа мышц бедра']
- }[c.id];return '<div class="endoTopology">'+chain.map((s,i)=>'<span class="'+(i===1?'endoTarget':'')+'">'+s+'</span>').join('<b aria-hidden="true">↓</b>')+'</div><p class="hint">Условная топография хода нерва, не МР-карта инфильтрации.</p>';}if(['esur-round','esur-inguinal','esur-umbilical','esur-cecum','esur-appendix'].includes(c.id)){
- const labels={'esur-round':['Рог матки','Круглая связка','Паховое кольцо'],'esur-inguinal':['Матка','Круглая связка','Паховый канал'],'esur-umbilical':['Кожа / пупок','Подкожная клетчатка','Фасция / брюшина'],'esur-cecum':['Подвздошная кишка','Слепая кишка','Аппендикс'],'esur-appendix':['Слепая кишка','Основание аппендикса','Аппендикс']}[c.id];
- const idx=c.id==='esur-inguinal'?2:c.id==='esur-umbilical'?0:1;
- return '<div class="endoTopology">'+labels.map((s,i)=>'<span class="'+(i===idx?'endoTarget':'')+'">'+s+'</span>').join('<b aria-hidden="true">↓</b>')+'</div><p class="hint">Условная топографическая схема; выделена целевая зона, не реконструкция пациентки.</p>';
- }return figures[c.feature]||'';}
 const hipLinks={
  'nerve-roots':[['s3','S3'],['s4','S4'],['plexus','Крестцовое сплетение'],['sci','Седалищный нерв']],
  'nerve-gluteal':[['glut','Верхний ягодичный нерв'],['sci','Седалищный нерв']],
@@ -64,7 +52,24 @@ function renderCase(){const c=selected,root=el('realCase');root.replaceChildren(
  function selectFrame(i){frame=Math.max(0,Math.min(c.panels.length-1,i));full=false;update(true);}
  function update(write){const p=c.panels[frame];display(stage,p,!full);count.textContent=(frame+1)+' / '+c.panels.length;caption.textContent=p.label+(panelGuides[p.src]?.cues[frame]?' · '+panelGuides[p.src].cues[frame]:'');toggle.textContent=full?'Прицельно':'Весь кадр';prev.disabled=frame===0;next.disabled=frame===c.panels.length-1;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===frame)));for(const a of root.querySelectorAll('.endoNorm a,.hipNerveLinks a')){const u=new URL(a.href);u.searchParams.set('returnFrame',frame);a.href=u.href;}if(write)remember();}
  root.append(stage,page,caption,choices);addHipLinks(root,c);femalePanel('endo',c,stage,page);full=false;update(!el("cases").hidden);
- const graphic=make('div',null,'endoScheme');graphic.innerHTML=scheme(c);root.append(make('h4','Учебная схема · не МРТ'),graphic);if(!c.nerve&&!['esur-round','esur-inguinal','esur-umbilical','esur-cecum','esur-appendix'].includes(c.id)){const list=make('ol');for(const text of data.features.find(f=>f.id===c.feature)?.legend||[])list.append(make('li',text));root.append(list);}
+ const back=make('div',null,'endoNorm f12-links');
+ const q=new URLSearchParams(location.search),origin=q.get('zone');
+ const links=zones.filter(z=>z[3].split(' ').includes(c.id));
+ for(const [id,title] of links.sort((a,b)=>Number(b[0]===origin)-Number(a[0]===origin))){
+  const a=make('a','Норма · '+title);
+  const from=id===origin&&q.get('endocase')===c.id&&/^63[01]-contraste_$|^629-contraste_$/.test(q.get('normalSeries'))&&/^[1-9]\d?$/.test(q.get('normalFrame'));
+  a.href=from?normalURL(id,q.get('normalSeries'),q.get('normalFrame')):normalURL(id);
+  back.append(a);
+ }
+ if(links.length)page.before(back);
+ else{
+  // Adnexal disease and extrapelvic lesions are assessed separately.
+  const path=({ovary:'ov',tube:'ov','esur-ovaries':'ov',scar:'ex','esur-scar':'ex','esur-umbilical':'ex','esur-cecum':'ex','esur-appendix':'ex'})[c.id];
+  if(path){
+   const a=make('a',path==='ov'?'Яичники и трубы · разбор':'Внетазовые локализации · разбор');
+   a.href='endometriosis.html?tab=location&zone='+path;back.append(a);page.before(back);
+  }
+ }
  const normals=make('div',null,'endoNorm');root.append(normals);normalLinks(normals,c);
  for(const [title,body] of [['Описание по опубликованным кадрам',c.finding],['Учебное заключение по видимому (не полный протокол)','МР-картина опубликованного наблюдения: '+c.title.toLowerCase()+'. '+c.trap],['Что передать хирургу',c.check],['Диагностическая ловушка',c.trap]])root.append(make('h4',title),make('p',body));
  const f=data.features.find(f=>f.id===c.feature);if(f)root.append(btn('Критерии и дифференциальный ряд →',()=>{el('tab-features').click();document.querySelector(`[data-feature="${c.feature}"]`)?.click()}));

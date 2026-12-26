@@ -1,5 +1,6 @@
 import {categories,paintPoint} from './atlas-point-colors.js';
-import {linkedSpace} from './space-masks22.js'
+import {masks} from './space-masks22.js';
+import {attachLayers} from './anatomy-layers.js';
 const $=id=>document.getElementById(id)
 // Native superior-first indices, CT sourceFrame and T2 landmarks.
 const levels=[
@@ -11,7 +12,7 @@ const levels=[
  ['Ворота почек · аорта',14,18,57,[[77,151,'Правая почка'],[173,154,'Левая почка'],[133,119,'Аорта']]],
  ['Нижние отделы почек',20,21,66,[[77,151,'Правая почка'],[174,151,'Левая почка']]]
 ]
-const organs=[['liver','Печень'],['biliary-mrcp','МРХПГ'],['pancreas','Поджелудочная железа'],['spleen','Селезёнка'],['kidneys','Почки'],['adrenals','Надпочечники'],['retroperitoneum','Забрюшинное пространство'],['peritoneum-spaces','Брюшина и фасции'],['bowel79','Брюшина и кишечник']]
+const organs=[['liver','Печень'],['biliary-mrcp','МРХПГ'],['pancreas','Поджелудочная железа'],['spleen','Селезёнка'],['kidneys','Почки'],['adrenals','Надпочечники'],['retroperitoneum','Забрюшинное пространство'],['bowel79','Брюшина и кишечник']]
 for(const [url,name] of organs){const a=document.createElement('a');a.href=url+'.html';a.textContent=name;$('links').append(a)}
 const canvas=$('view'),ctx=canvas.getContext('2d'),key='abdMR420'
 let {s=1,i=12,z=1,x=128,y=128,show=true}=JSON.parse(sessionStorage.getItem(key)||'{}')
@@ -26,8 +27,15 @@ const img=await Promise.all(['abd-mr0.webp','abd-mr1.webp','abd-k.png'].map(asyn
 levels.forEach(([name],j)=>$('level').add(new Option(name,j)))
 $('level').add(new Option('Выбрать ориентир…',''))
 const clamp=(v,a,b)=>Math.max(a,Math.min(v,b))
-let space=restore?.linked!==false&&query.has('slice')&&!query.has('level')&&/^\d+$/.test(query.get('slice'))
- ?linkedSpace(query.get('space262'),Number(query.get('slice'))):null
+const entry=query.get('space262');
+const layered=query.has('layers')||!!entry;
+if(layered&&!restore){
+ s=1;i=masks.abd[entry]?.[0]?.[0]??(query.has('slice')?i:16);
+ x=y=128;z=1;show=false;
+}
+const layers=attachLayers('abd',$('level'),draw,id=>{
+ s=1;i=masks.abd[id][0][0];z=1;x=y=128;draw()
+});
 function target(X,Y,color,number,approximate=false){
  if(X<0||Y<0||X>=256||Y>=256)return false
  ctx.save()
@@ -73,12 +81,9 @@ function draw(){
   }
   ctx.putImageData(base,0,0);msg=[...seen].join(' · ')
  }
+ layers.paint(ctx,[0,0,256,256],s?'t2':'t1',{sourceFrame:i});
  if(z>1)ctx.drawImage(canvas,x-r,y-r,2*r,2*r,0,0,256,256)
- const atSpace=s&&show&&space&&i===Number(query.get('slice'))
- if(atSpace){
-  const seen=target((space.x-x)*z+128,(space.y-y)*z+128,categories.spaces.color,null,true)
-  msg=(seen?'Зона поиска · ':'Ориентир за краем кадра · ')+space.caption
- }else if(s&&show&&exact){
+ if(s&&show&&exact){
   msg=near[4].map(([a,b,label],j)=>{
    const X=(a-x)*z+128,Y=(b-y)*z+128
    const approx=/^(Зона|Область)/.test(label)
@@ -86,9 +91,9 @@ function draw(){
    if(target(X,Y,color,j+1,approx))return (approx?'≈ ':'')+(j+1)+' · '+label
   }).filter(Boolean).join('   ')||'Метки за краем кадра. Уменьшите масштаб.'
  }
- if(s&&show&&exact&&near===levels[2]&&!atSpace)msg+=' · Пунктирные кольца — ориентировочные зоны, контуры желез на этой серии не прослеживаются уверенно.'
- $('txt').textContent=msg||(show?'На этом срезе нет разметки. Выберите ориентир выше.':'Метки скрыты')
- const state={s,i,x,y,z,show,linked:!!space}
+ if(s&&show&&exact&&near===levels[2])msg+=' · Пунктирные кольца — ориентировочные зоны, контуры желез на этой серии не прослеживаются уверенно.'
+ $('txt').textContent=msg||(show?'Нет точечных ориентиров на срезе.':'')
+ const state={s,i,x,y,z,show,linked:layered}
  sessionStorage.setItem(key,JSON.stringify(state))
  clearTimeout(persistTimer)
  persistTimer=setTimeout(()=>history.replaceState({...history.state,abdMR79:state},''),100)
@@ -98,14 +103,14 @@ function change(n){if(n===s)return
  const j=anchors.findIndex(a=>a[1+s]>=i),a=anchors[Math.max(0,j-1)],b=anchors[j]
  i=j===0?b[1+n]:Math.round(a[1+n]+(i-a[1+s])*(b[1+n]-a[1+n])/(b[1+s]-a[1+s]))
  s=n;x=y=128;z=1;draw()}
-$('level').onchange=e=>{if(e.target.value!==''){space=null;i=levels[e.target.value][1+s];z=1;show=true;draw()}}
+$('level').onchange=e=>{if(e.target.value!==''){i=levels[e.target.value][1+s];z=1;show=true;draw()}}
 $('t1').onclick=()=>change(0);$('t2').onclick=()=>change(1)
 $('mask').onclick=()=>{show=!show;draw()}
 $('zoom').onclick=()=>{z=z===1?2:z===2?3:1;draw()}
 $('pos').oninput=e=>{i=+e.target.value;draw()}
 $('prev').onclick=()=>{i--;draw()};$('next').onclick=()=>{i++;draw()}
 document.addEventListener('click',e=>{
- if(e.target.closest('a'))history.replaceState({...history.state,abdMR79:{s,i,x,y,z,show,linked:!!space}},'')
+ if(e.target.closest('a'))history.replaceState({...history.state,abdMR79:{s,i,x,y,z,show,linked:layered}},'')
 },true)
 let drag
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,x,y,i]}
